@@ -35,7 +35,8 @@ async function play(page, steps, until = () => false) {
       const tip = tipOf(st.words);
       if (tip) out.tips.push({ tip, turn: `${st.who}/${st.round}`, button: st.panel.join(" / ") });
       if (st.panel.some((b) => /^Pass the die/.test(b))) out.pass.push(st.words.trim());
-      await page.locator(".guide-panel .gp-buttons button").first().click();
+      // Math mode is off: Mr. Lin's invitation to activate it (M4) is answered "Not now", so the card is not used
+      await page.locator(".guide-panel .gp-buttons button:not(:text-is('Yes, activate Math mode'))").first().click();
     } else if (st.act.some((b) => /^Roll/.test(b))) {
       await page.locator(".act button").first().click();
       out.rolls++;
@@ -49,9 +50,11 @@ async function play(page, steps, until = () => false) {
 const twice = (list) => list.filter((t, i) => list.indexOf(t) !== i);
 
 export async function checkTips(browser, url, report, G) {
-  // 1. One person and three robots: two games, then "How to play"
+  // 1. One person and three robots: two games, then "How to play". Math mode (M4) on with a saved nickname, so the
+  // person uses the Bonus card as before (without it, Mr. Lin would first invite to activate Math mode)
   {
     const { ctx, page, errors } = await newPage(browser);
+    await ctx.addInitScript(() => { try { localStorage.setItem("dgm.math.on.v1", "yes"); if (!localStorage.getItem("dgm.math.v1")) localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [{ nick: "Tiger", age: 10, done: {}, block: {}, gifts: [], gift: null }] })); } catch {} });
     await page.goto(url + "/?fast");
     await page.waitForSelector(".setup .go");
     await page.click(".setup .go");

@@ -16,6 +16,19 @@ export interface GuideButton {
   label: string;
   value: string;
   primary?: boolean;
+  /** In a grid of buttons (`grid`): how many columns it takes (M4, "14 or older"). */
+  span?: number;
+  /** In a grid of buttons: under the grid, in a row of their own that never scrolls ("A new nickname", "Back"). */
+  foot?: boolean;
+  /** Checks the text box first (`field`): the panel stays open, with the note, while it is not right. */
+  submit?: boolean;
+}
+
+/** A text box in his panel (M4, the nickname): its label, its longest length, and what is wrong with a text (or null). */
+export interface GuideField {
+  label: string;
+  max: number;
+  check: (text: string) => string | null;
 }
 
 export interface GuideContent {
@@ -33,6 +46,9 @@ export interface GuideContent {
    * after his story. */
   says?: boolean;
   buttons?: GuideButton[];
+  /** Many short buttons (M4: the ages, the nicknames): a grid instead of a row. */
+  grid?: "ages" | "names";
+  field?: GuideField;
 }
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,6 +56,9 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export class GuidePanel {
   private el: HTMLElement | null = null;
   private done: ((v: string) => void) | null = null;
+  private field: GuideField | null = null;
+  /** What was written in the text box when its button was pressed. */
+  text = "";
 
   /**
    * `host`: the panel it covers (the zoomed square, the die and the action area). `wide`: the whole game screen, for
@@ -85,10 +104,18 @@ export class GuidePanel {
       back.classList.remove("gp-wide");
       if (back.parentElement !== this.host) this.host.append(back);
     }
-    if (place() || !this.wide) return;
-    back.classList.add("gp-wide"); // the whole game screen; the quote is tried again there (audit, D2)
-    this.wide.append(back);
-    place();
+    if (!place() && this.wide) {
+      back.classList.add("gp-wide"); // the whole game screen; the quote is tried again there (audit, D2)
+      this.wide.append(back);
+      place();
+    }
+    this.fade();
+  }
+
+  /** Many buttons in a grid that scrolls (M4, the nicknames): a soft paper fade at its bottom while more are below. */
+  private fade(): void {
+    const g = this.el?.querySelector<HTMLElement>(".gp-cells");
+    g?.classList.toggle("more", g.scrollTop + g.clientHeight < g.scrollHeight - 2);
   }
 
   /** Opens the panel (replacing what it showed). Resolves with the button pressed, or "replaced". */
@@ -106,8 +133,9 @@ export class GuidePanel {
         ${c.text ? `<p class="gp-text">${c.text}${c.question && c.says ? `<span class="gp-says">${c.question}</span>` : ""}</p>` : ""}
         ${c.outcome ? `<p class="gp-outcome">${c.outcome}</p>` : ""}
         ${c.question && !(c.text && c.says) ? `<p class="${c.text ? "gp-question" : "gp-text"}">${c.question}</p>` : "" /* his question alone is his quote (D3) */}
+        ${c.field ? `<label class="gp-field"><span>${esc(c.field.label)}</span><input type="text" maxlength="${c.field.max}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="gp-note" role="alert" hidden></p>` : ""}
       </div></div>
-      <div class="gp-buttons"></div>`;
+      <div class="gp-buttons${c.grid ? ` gp-grid gp-${c.grid}` : ""}"></div>`;
     // owner, 26 Nov 2026: a little space around it, so it reads as a popup; the space is a dark backdrop, so what is
     // behind does not show through
     const back = document.createElement("div");
@@ -117,7 +145,15 @@ export class GuidePanel {
     this.fit();
     if (!reduced()) el.animate([{ opacity: 0, transform: "translateY(.75rem)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
     const p = new Promise<string>((r) => (this.done = r));
+    this.field = c.field ?? null;
+    this.text = "";
     if (c.buttons?.length) void this.buttons(c.buttons);
+    const input = el.querySelector<HTMLInputElement>(".gp-field input");
+    if (input) {
+      input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); el.querySelector<HTMLButtonElement>("[data-submit]")?.click(); } };
+      input.oninput = () => { const n = el.querySelector<HTMLElement>(".gp-note")!; if (!n.hidden) { n.hidden = true; this.fit(); } };
+      input.focus({ preventScroll: true });
+    }
     this.fit();
     return p;
   }
@@ -131,14 +167,26 @@ export class GuidePanel {
       const prev = this.done;
       this.done = (v) => { prev?.(v); r(v); };
     });
-    row.replaceChildren(...list.map((b) => {
+    const make = (b: GuideButton): HTMLButtonElement => {
       const btn = document.createElement("button");
       btn.textContent = b.label; // plain text (S3)
       btn.className = b.primary || list.length === 1 ? "primary big" : "big";
-      btn.onclick = () => this.answer(b.value);
+      if (b.span) btn.style.gridColumn = `span ${b.span}`;
+      if (b.submit) btn.dataset.submit = "";
+      btn.onclick = () => (b.submit ? this.submit(b.value) : this.answer(b.value));
       return btn;
-    }));
-    row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    };
+    if (row.classList.contains("gp-grid")) {
+      // a grid (it scrolls when there are many), and under it the row of the buttons that are always in view (M4)
+      const grid = document.createElement("div"), foot = document.createElement("div");
+      grid.className = "gp-cells";
+      foot.className = "gp-foot";
+      grid.append(...list.filter((b) => !b.foot).map(make));
+      foot.append(...list.filter((b) => b.foot).map(make));
+      row.replaceChildren(grid, ...(foot.childElementCount ? [foot] : []));
+      grid.onscroll = () => this.fade();
+    } else row.replaceChildren(...list.map(make));
+    if (!el.querySelector(".gp-field")) row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     this.fit();
     return p;
   }
@@ -153,6 +201,24 @@ export class GuidePanel {
     this.el = null;
     this.done = null;
     d?.("replaced");
+  }
+
+  /** The text box's button: its text is checked; a problem is shown under the box and the panel stays. */
+  private submit(v: string): void {
+    const el = this.el, input = el?.querySelector<HTMLInputElement>(".gp-field input");
+    if (!el || !input || !this.field) return this.answer(v);
+    const why = this.field.check(input.value);
+    if (why) {
+      const n = el.querySelector<HTMLElement>(".gp-note")!;
+      n.textContent = why; // plain text (S3)
+      n.hidden = false;
+      this.fit();
+      input.focus({ preventScroll: true });
+      n.scrollIntoView({ block: "nearest" }); // a short screen (a phone with its keyboard open): the note stays in view
+      return;
+    }
+    this.text = input.value;
+    this.answer(v);
   }
 
   private answer(v: string): void {

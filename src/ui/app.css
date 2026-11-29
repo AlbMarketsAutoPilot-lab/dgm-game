@@ -671,3 +671,40 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 /* His own question after his story, inside the same quote (owner, 27 Nov 2026: "To begin your journey…" is said by
    Mr. Lin) */
 .gp-says { display: block; margin-top: .5em; }
+
+/* ---- Math mode, activation (M4): Mr. Lin's panel outside the game, over the whole screen, in a box in the middle ---- */
+.math-layer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--table); }
+.math-box { position: relative; width: min(48rem, 100%); height: min(46rem, 100%); }
+/* "Deactivate Math mode" (M4, owner 29 Nov 2026): a quiet line under the players, only while Math mode is on */
+.setup .s-math { display: flex; align-items: center; justify-content: center; gap: .625rem; margin: var(--gap) auto 0; max-width: 32rem;
+  min-height: var(--btn); font-size: 1.15rem; cursor: pointer; }
+.setup .s-math input { appearance: none; width: 1.75rem; height: 1.75rem; margin: 0; flex: 0 0 auto; cursor: pointer; display: grid; place-items: center;
+  background: #fffdf6; border: .1875rem solid var(--ink); border-radius: .5rem; box-shadow: 0 .1875rem 0 var(--ink); }
+.setup .s-math input:checked { background: var(--ink); }
+.setup .s-math input:checked::after { content: ""; width: .45rem; height: .85rem; margin-top: -.2rem; border: solid #fff4c8; border-width: 0 .22rem .22rem 0; transform: rotate(45deg); }
+.setup .s-math input:focus-visible { outline: .1875rem solid #f2c230; outline-offset: .125rem; }
+/* Screen B, the ages (M4): many short buttons in a grid; "14 or older" takes 3 columns, "Back" a row of its own */
+.gp-buttons.gp-grid { display: flex; flex-direction: column; flex-wrap: nowrap; min-height: 0; }
+.gp-cells { display: grid; gap: inherit; }
+.gp-foot { display: flex; gap: inherit; } .gp-foot button { flex: 1 1 0; }
+.gp-ages .gp-cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 5–10 · 11–13 and "14 or older" */
+@container (min-width: 40rem) { .gp-ages .gp-cells { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* one row */
+/* Screen E, the saved nicknames (M4): as many columns as fit; many nicknames scroll inside their grid, never the words,
+   and "A new nickname" · "Back" stay in view under them */
+.gp-names .gp-cells { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); max-height: 42cqh; overflow-y: auto; padding: .125rem .125rem .3125rem; }
+.gp-buttons.gp-grid button { min-width: 0; padding-inline: .25rem; }
+.gp-cells.more { mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent); }
+/* the person's token beside the title, on every size */
+.mm-who { display: inline-flex; align-items: center; gap: .5rem; }
+.mm-who .mini { width: 1.6em; height: 1.6em; flex: 0 0 auto; }
+/* where the big token shows as the picture, the small one beside the title is not needed */
+.guide-panel:not(.gp-noart) .mm-who .mini { display: none; }
+.gp-art > svg.tok { padding: 12%; box-sizing: border-box; }
+/* Screen C, the nickname (M4): a text box in Mr. Lin's panel, in the game's ink, with its label above it */
+.gp-field { display: flex; flex-direction: column; gap: .25rem; margin: .625rem 0 0; font-size: 1.1rem; }
+.gp-field input { font: inherit; font-size: 1.35rem; color: var(--ink); background: #fffdf6; padding: .375rem .75rem; min-height: 2.75rem; width: 100%;
+  box-sizing: border-box; border: .1875rem solid var(--ink); border-radius: .75rem; box-shadow: inset 0 .1875rem 0 rgba(75, 35, 119, .12); }
+.gp-field input:focus { outline: .1875rem solid #f2c230; outline-offset: .0625rem; }
+.gp-note { margin: .375rem 0 0; padding: .25rem .625rem; font-size: 1.05rem; line-height: 1.25; color: #9c2b20; background: #f6e0d8;
+  border-left: .375rem solid var(--bad); border-radius: .5rem; }
+.gp-note[hidden] { display: none; }

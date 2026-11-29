@@ -12,6 +12,8 @@ import { loadGame, type SavedGame } from "./save";
 import { RT, showRecords } from "./records-page";
 import { sound } from "./sound";
 import { switchButtons, wireSwitches } from "./sound-switch";
+import { mathOn, setMathOn } from "../math/progress";
+import { confirmDeactivate } from "./math-mode";
 
 /** Start screen. `start` gets the saved game too when the players continue it (U1). */
 export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setup, resume?: SavedGame) => void): void {
@@ -29,6 +31,7 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
         <section class="s-players"><h2>Players</h2>
           <div class="row">${[2, 3, 4].map((n) => `<button class="pick num" data-players="${n}" aria-pressed="${players === n}">${n}</button>`).join("")}</div>
           <div class="seats">${PLAYERS.slice(0, players).map((p, i) => `<button class="seat" data-seat="${i}">${tokenSvg(i, "mini")}<span>${esc(p.name)}</span><b>${computer[i] ? "Computer" : "Person"}</b></button>`).join("")}</div>
+          ${mathOn() ? `<label class="s-math"><input type="checkbox"><span>Deactivate Math mode</span></label>` : ""}
         </section>
         <footer class="s-go"><button class="go primary">Let's go!</button>${switchButtons()}<div class="s-more"><button class="album-open">Postcards · ${POSTCARDS.filter((p) => album.has(p.id)).length} / ${POSTCARDS.length}</button><button class="records-open">${RT.button}</button><button class="how-open">How to play</button></div></footer>
         <p class="s-legal">© 2026 Connect AL · <a href="./copyright.html">Copyright</a> · <a href="./privacy.html">Privacy</a></p>
@@ -39,8 +42,14 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
     wireSwitches(root);
     root.querySelector<HTMLButtonElement>(".records-open")!.onclick = () => void showRecords().then(render);
     root.querySelector<HTMLButtonElement>(".how-open")!.onclick = () => void showGuide().then(render);
+    const off = root.querySelector<HTMLInputElement>(".s-math input");
+    // "Deactivate Math mode" (M4, owner 29 Nov 2026): Mr. Lin asks first; "Deactivate" switches it off at once (the line
+    // goes), "Changed my mind" takes the tick away
+    if (off) off.onchange = () => {
+      if (off.checked) void confirmDeactivate().then((yes) => { if (yes) { setMathOn(false); render(); } else off.checked = false; });
+    };
     const cont = root.querySelector<HTMLButtonElement>(".continue");
-    if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer] }, saved);
+    if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer], ...(saved.nicks ? { nicks: [...saved.nicks] } : {}) }, saved);
     root.querySelector<HTMLButtonElement>(".go")!.onclick = () => start({ players, computer: computer.slice(0, players) });
   };
   render();

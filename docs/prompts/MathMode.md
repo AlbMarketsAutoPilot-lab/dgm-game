@@ -245,3 +245,58 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   block 2; and so on (owner, 29 Nov 2026: after block 5, back to block 1). The next block per chapter is
   part of each nickname's saved math progress (to be added to the data of section 7 in M4 and carried by the QR code
   in M8).
+
+## Step M4: activation (owner, 29 Nov 2026)
+
+- **All or nobody:** Math mode is one switch for the device: on for every person at the table, or for nobody (it
+  replaces "optional, per person" of §1). Robots have nothing to do with it; it is not part of the engine.
+- **It stays on:** once activated, Math mode stays active and Mr. Lin never invites to it until it is deactivated. The
+  only way to deactivate it: the line with a check mark "Deactivate Math mode" on the start screen, shown only while
+  Math mode is on.
+- **After deactivating,** screen A is never shown again (it would irritate players). Mr. Lin invites only in the game:
+  tapping "Use Bonus card" makes him say it works only with Math mode active and invite to activate; refused → roll for
+  a 6.
+- Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 start like
+  grown-ups (Grades 6–8, then Algebra 1).
+- **Screen A (approved, word for word):** asked once on the device, after "How to play" and before the start screen,
+  in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveller: would you
+  like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and
+  receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game."
+  (owner: "activate Math mode in the game", not "play with Math mode", so it never looks like another game); buttons
+  "Yes, activate Math mode" · "Not now". "Yes" only switches Math mode on; the nicknames are asked after "Let's go!".
+- **"Deactivate Math mode?" (approved, word for word):** when the line is ticked, Mr. Lin's panel opens over the start
+  screen with the Bonus card picture: title "Deactivate Math mode?"; "By deactivating Math mode you will not receive
+  Bonus cards and other game bonuses."; buttons "Deactivate" · "Changed my mind" (the main button, so a quick tap keeps
+  Math mode). "Deactivate" switches Math mode off at once and the line goes; "Changed my mind" takes the tick away.
+- **Screen B "Your age" (approved, 29 Nov 2026):** after "Let's go!" while Math mode is on, for each person at the table
+  in seat order (robots never); the person's token is the picture (beside the title where there is no room). Buttons
+  5–13 and "14 or older" (two full rows on phones held upright, one row on wider screens), then "Back" (to the start
+  screen).
+- **Screen C "Your nickname" (approved, 29 Nov 2026):** after the age, in Mr. Lin's panel with the person's token: the
+  approved text, the label "Nickname", a text box, "Save nickname" · "Back" (to the age). Up to 12 letters (any
+  language), numbers and single spaces; "Tiger" and "tiger" are the same nickname. Notes under the box, word for word:
+  "Please write a nickname." / "This nickname is already used on this device. Please choose another one." / "Use only
+  letters and numbers, up to 12." The nickname and the age are saved at once on the device (`src/math/progress.ts`,
+  storage `dgm.math.v1`: per nickname the age, the chapters done as right/wrong per question, the next block of each
+  word/idea chapter, the Gifts), so two people at one table can never take the same nickname.
+- **Screen D "Math mode is on" (approved, 29 Nov 2026):** right after a new nickname is saved, with the person's token:
+  "Welcome, {nickname}! From now on, your math progress is kept on this device under your nickname. Each new game, pick
+  your nickname to play with Math mode." and "I understand" (on to the next person, then the game).
+- **Screen E "Who plays Blue?" (approved, 29 Nov 2026):** after "Let's go!" for each person, in seat order, when the
+  device has saved nicknames not yet picked in this game (otherwise straight to the age): "Pick your nickname to play
+  with Math mode, so I can show you the right math questions and keep your math progress." The saved nicknames as
+  buttons (as many columns as fit; many scroll in their own list with a soft paper fade), then "A new nickname" (age,
+  nickname, welcome) and "Back" (to the start screen) in a row of their own, as filled buttons (owner). No "Without
+  Math mode" (all or nobody). "Back" on the age goes back to E, or to the start screen when E was not shown. The saved
+  game keeps each seat's nickname, so "Continue game" asks nothing.
+- **Using a Bonus card without Math mode (approved, 29 Nov 2026):** when a person taps "Use Bonus card" while Math mode
+  is off (at Home, at the fallen tree, or to cancel a red square), Mr. Lin's game panel shows the Bonus card: title
+  "Math mode"; "The Bonus card works only with Math mode active. Would you like to activate Math mode in the game?";
+  "Yes, activate Math mode" · "Not now". Yes: each person at the table picks or makes a nickname (E, or B, C, D in his
+  game panel), Math mode is on for everyone, the card works (the quiz before it comes in M5). "Not now", or "Back" in
+  the nicknames: Math mode stays off for everyone and the card is not used (roll for a 6). Robots never; no engine change.
+- **Left for M5 (owner, 29 Nov 2026):** the popup to EARN a card on the three gift squares (The Ranger's Gift, The Tea
+  Picker's Gift, The Lantern Maker's Gift) without Math mode, its own popup ("You need Math mode on to get this Bonus
+  card", wording to be approved), then the activation; and the area bonuses: Mr. Lin's existing area announcement with
+  one line added only when Math mode is off ("you need Math mode active to enjoy this bonus", wording to be approved)
+  and the activation buttons. Both change what the game gives, so they come with the engine rule changes and tests.

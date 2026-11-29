@@ -28,6 +28,8 @@ export interface SavedGame {
   cards: string[];
   /** For the start screen: the round of the next turn. */
   round: number;
+  /** Math mode (M4): each seat's nickname (null for robots); missing when Math mode was off (and in older saves). */
+  nicks?: (string | null)[];
 }
 
 /** A short fingerprint of a destination's rules, squares and areas. */
@@ -50,6 +52,8 @@ export function parseSave(x: unknown): SavedGame | null {
   if (!Array.isArray(s.answers) || !s.answers.every((a) => typeof a === "boolean" || isInt(a, 0, s.players - 1))) return null;
   if (!isInt(s.turns, 0, 1e6) || !isInt(s.round, 0, 1e6)) return null;
   if (!Array.isArray(s.cards) || !s.cards.every((c) => typeof c === "string")) return null;
+  if (s.nicks !== undefined && (!Array.isArray(s.nicks) || s.nicks.length !== s.players
+    || !s.nicks.every((n, i) => (n === null) === s.computer[i] && (n === null || (typeof n === "string" && n.length <= 40))))) return null;
   return s;
 }
 
