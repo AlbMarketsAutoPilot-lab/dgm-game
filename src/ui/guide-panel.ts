@@ -16,8 +16,10 @@ export interface GuideButton {
   label: string;
   value: string;
   primary?: boolean;
-  /** In a grid of buttons (`grid`): how many columns it takes, or "all" for a row of its own (M4, the ages). */
-  span?: number | "all";
+  /** In a grid of buttons (`grid`): how many columns it takes (M4, "14 or older"). */
+  span?: number;
+  /** In a grid of buttons: under the grid, in a row of their own that never scrolls ("A new nickname", "Back"). */
+  foot?: boolean;
   /** Checks the text box first (`field`): the panel stays open, with the note, while it is not right. */
   submit?: boolean;
 }
@@ -44,8 +46,8 @@ export interface GuideContent {
    * after his story. */
   says?: boolean;
   buttons?: GuideButton[];
-  /** Many short buttons (the ages, M4): a grid instead of a row. */
-  grid?: boolean;
+  /** Many short buttons (M4: the ages, the nicknames): a grid instead of a row. */
+  grid?: "ages" | "names";
   field?: GuideField;
 }
 
@@ -102,10 +104,18 @@ export class GuidePanel {
       back.classList.remove("gp-wide");
       if (back.parentElement !== this.host) this.host.append(back);
     }
-    if (place() || !this.wide) return;
-    back.classList.add("gp-wide"); // the whole game screen; the quote is tried again there (audit, D2)
-    this.wide.append(back);
-    place();
+    if (!place() && this.wide) {
+      back.classList.add("gp-wide"); // the whole game screen; the quote is tried again there (audit, D2)
+      this.wide.append(back);
+      place();
+    }
+    this.fade();
+  }
+
+  /** Many buttons in a grid that scrolls (M4, the nicknames): a soft paper fade at its bottom while more are below. */
+  private fade(): void {
+    const g = this.el?.querySelector<HTMLElement>(".gp-cells");
+    g?.classList.toggle("more", g.scrollTop + g.clientHeight < g.scrollHeight - 2);
   }
 
   /** Opens the panel (replacing what it showed). Resolves with the button pressed, or "replaced". */
@@ -125,7 +135,7 @@ export class GuidePanel {
         ${c.question && !(c.text && c.says) ? `<p class="${c.text ? "gp-question" : "gp-text"}">${c.question}</p>` : "" /* his question alone is his quote (D3) */}
         ${c.field ? `<label class="gp-field"><span>${esc(c.field.label)}</span><input type="text" maxlength="${c.field.max}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="gp-note" role="alert" hidden></p>` : ""}
       </div></div>
-      <div class="gp-buttons${c.grid ? " gp-grid" : ""}"></div>`;
+      <div class="gp-buttons${c.grid ? ` gp-grid gp-${c.grid}` : ""}"></div>`;
     // owner, 26 Nov 2026: a little space around it, so it reads as a popup; the space is a dark backdrop, so what is
     // behind does not show through
     const back = document.createElement("div");
@@ -157,15 +167,25 @@ export class GuidePanel {
       const prev = this.done;
       this.done = (v) => { prev?.(v); r(v); };
     });
-    row.replaceChildren(...list.map((b) => {
+    const make = (b: GuideButton): HTMLButtonElement => {
       const btn = document.createElement("button");
       btn.textContent = b.label; // plain text (S3)
       btn.className = b.primary || list.length === 1 ? "primary big" : "big";
-      if (b.span) btn.style.gridColumn = b.span === "all" ? "1 / -1" : `span ${b.span}`;
+      if (b.span) btn.style.gridColumn = `span ${b.span}`;
       if (b.submit) btn.dataset.submit = "";
       btn.onclick = () => (b.submit ? this.submit(b.value) : this.answer(b.value));
       return btn;
-    }));
+    };
+    if (row.classList.contains("gp-grid")) {
+      // a grid (it scrolls when there are many), and under it the row of the buttons that are always in view (M4)
+      const grid = document.createElement("div"), foot = document.createElement("div");
+      grid.className = "gp-cells";
+      foot.className = "gp-foot";
+      grid.append(...list.filter((b) => !b.foot).map(make));
+      foot.append(...list.filter((b) => b.foot).map(make));
+      row.replaceChildren(grid, ...(foot.childElementCount ? [foot] : []));
+      grid.onscroll = () => this.fade();
+    } else row.replaceChildren(...list.map(make));
     if (!el.querySelector(".gp-field")) row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     this.fit();
     return p;

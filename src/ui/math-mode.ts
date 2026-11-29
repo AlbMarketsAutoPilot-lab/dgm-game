@@ -5,7 +5,7 @@ import { DESTINATIONS } from "../engine/v3";
 import { cardFace } from "../render/art-modern";
 import { esc } from "../render/html";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
-import { tokenSvg } from "./players";
+import { PLAYERS, tokenSvg } from "./players";
 import { NICK_MAX, addPerson, loadPeople, nickProblem, type MathPerson } from "../math/progress";
 
 const MT = {
@@ -31,6 +31,9 @@ const MT = {
   welcomeTitle: "Math mode is on",
   welcome: (nick: string) => `Welcome, ${nick}! From now on, your math progress is kept on this device under your nickname. Each new game, pick your nickname to play with Math mode.`,
   understand: "I understand",
+  whoTitle: (colour: string) => `Who plays ${colour}?`,
+  who: "Pick your nickname to play with Math mode, so I can show you the right math questions and keep your math progress.",
+  newNick: "A new nickname",
 };
 
 /** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
@@ -83,8 +86,8 @@ const forSeat = (seat: number, title: string): string => `<span class="mm-who">$
 export async function askAge(seat: number): Promise<number | null> {
   const ages: GuideButton[] = [];
   for (let a = 5; a < OLDER; a++) ages.push({ label: String(a), value: String(a) });
-  ages.push({ label: MT.older, value: String(OLDER), span: 3 }, { label: MT.back, value: "back", span: "all" });
-  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: tokenSvg(seat, "tok", true), text: MT.age, buttons: ages, grid: true });
+  ages.push({ label: MT.older, value: String(OLDER), span: 3 }, { label: MT.back, value: "back", foot: true });
+  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: tokenSvg(seat, "tok", true), text: MT.age, buttons: ages, grid: "ages" });
   return v === "back" || v === "replaced" ? null : Number(v);
 }
 
@@ -108,24 +111,46 @@ export async function welcome(seat: number, p: MathPerson): Promise<void> {
   await talk({ title: forSeat(seat, MT.welcomeTitle), art: tokenSvg(seat, "tok", true), text: MT.welcome(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] });
 }
 
+/** Screen E: which saved nickname plays this seat. The nickname, "new" (a new one), or null ("Back"). */
+export async function askWho(seat: number, free: MathPerson[]): Promise<string | null> {
+  const v = await talk({
+    title: forSeat(seat, MT.whoTitle(PLAYERS[seat].name)), art: tokenSvg(seat, "tok", true), text: MT.who, grid: "names",
+    buttons: [...free.map((p) => ({ label: p.nick, value: `nick:${p.nick}` })), { label: MT.newNick, value: "new", foot: true, primary: true }, { label: MT.back, value: "back", foot: true, primary: true }],
+  });
+  return v.startsWith("nick:") ? v.slice(5) : v === "new" ? "new" : null;
+}
+
+/** A new person at `seat`: the age (B), the nickname (C), the welcome (D). Null: "Back" on the age. */
+async function newPerson(seat: number): Promise<MathPerson | null> {
+  for (;;) {
+    const age = await askAge(seat);
+    if (age === null) return null;
+    const p = await askNick(seat, age); // "Back": the age again
+    if (p) { await welcome(seat, p); return p; }
+  }
+}
+
 /**
  * After "Let's go!" while Math mode is on (owner, 29 Nov 2026: on for every person at the table or for nobody): each
- * person, in seat order, is asked in turn; robots never. Null: "Back", to the start screen; else each seat's person
- * (null for robots).
- * M4, built one screen at a time: the age (B), the nickname (C) and the welcome (D) now; the saved nicknames (E) next.
+ * person, in seat order, picks a saved nickname (E) or makes a new one (B, C, D); robots are never asked. A nickname is
+ * picked by one seat only. Null: "Back", to the start screen; else each seat's nickname (null for robots).
+ * "Back" on the age goes back to E, or to the start screen when E was not shown (no saved nickname free).
  */
-export async function meetPlayers(computer: boolean[]): Promise<(MathPerson | null)[] | null> {
-  const out: (MathPerson | null)[] = [];
+export async function meetPlayers(computer: boolean[]): Promise<(string | null)[] | null> {
+  const out: (string | null)[] = [];
   for (let seat = 0; seat < computer.length; seat++) {
     if (computer[seat]) { out.push(null); continue; }
-    let p: MathPerson | null = null;
-    while (!p) {
-      const age = await askAge(seat);
-      if (age === null) return null;
-      p = await askNick(seat, age); // "Back": the age again
+    let nick: string | null = null;
+    while (!nick) {
+      const free = loadPeople().filter((p) => !out.includes(p.nick));
+      const who = free.length ? await askWho(seat, free) : "new";
+      if (who === null) return null;
+      if (who !== "new") { nick = who; break; }
+      const p = await newPerson(seat);
+      if (p) nick = p.nick;
+      else if (!free.length) return null; // E was not shown: "Back" goes to the start screen
     }
-    await welcome(seat, p);
-    out.push(p);
+    out.push(nick);
   }
   return out;
 }

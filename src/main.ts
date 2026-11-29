@@ -15,9 +15,15 @@ let last: Setup | null = null;
 
 /** A new game, or a saved one continued (U1). */
 async function play(s: Setup, resume?: SavedGame): Promise<void> {
+  last = s; // "Back" keeps the players just chosen
+  // Math mode (M4): each new game, every person at the table picks their nickname first; "Back" returns to the start
+  // screen. A continued game keeps the nicknames it was saved with.
+  if (!resume) {
+    const nicks = mathOn() ? await meetPlayers(s.computer) : undefined;
+    if (nicks === null) return menu();
+    s = { players: s.players, computer: s.computer, ...(nicks ? { nicks } : {}) };
+  }
   last = s;
-  // Math mode (M4): each new game, every person at the table is asked first; "Back" returns to the start screen
-  if (!resume && mathOn() && !(await meetPlayers(s.computer))) return menu();
   new GameScreen(root, s, (again) => (again ? void play(s) : menu()), resume);
 }
 

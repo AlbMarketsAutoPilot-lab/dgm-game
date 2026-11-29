@@ -34,6 +34,8 @@ export interface Setup {
   players: number;
   /** true = robot (GCD §8.6) for that seat. */
   computer: boolean[];
+  /** Math mode (M4): each seat's nickname (null for robots); none when Math mode is off. */
+  nicks?: (string | null)[];
 }
 
 const DEST: DestinationId = "lantern-festival";
@@ -356,6 +358,7 @@ export class GameScreen {
     saveGame({
       destination: DEST, players: this.setup.players, computer: this.setup.computer, seed: this.seed, first: this.game.first,
       answers: this.answers, turns: this.turns, cards: this.newCards.map((c) => c.id), round: this.roundOf(this.game.next),
+      ...(this.setup.nicks ? { nicks: this.setup.nicks } : {}),
     });
   }
 

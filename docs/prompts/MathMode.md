@@ -282,3 +282,10 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
 - **Screen D "Math mode is on" (approved, 29 Nov 2026):** right after a new nickname is saved, with the person's token:
   "Welcome, {nickname}! From now on, your math progress is kept on this device under your nickname. Each new game, pick
   your nickname to play with Math mode." and "I understand" (on to the next person, then the game).
+- **Screen E "Who plays Blue?" (approved, 29 Nov 2026):** after "Let's go!" for each person, in seat order, when the
+  device has saved nicknames not yet picked in this game (otherwise straight to the age): "Pick your nickname to play
+  with Math mode, so I can show you the right math questions and keep your math progress." The saved nicknames as
+  buttons (as many columns as fit; many scroll in their own list with a soft paper fade), then "A new nickname" (age,
+  nickname, welcome) and "Back" (to the start screen) in a row of their own, as filled buttons (owner). No "Without
+  Math mode" (all or nobody). "Back" on the age goes back to E, or to the start screen when E was not shown. The saved
+  game keeps each seat's nickname, so "Continue game" asks nothing.

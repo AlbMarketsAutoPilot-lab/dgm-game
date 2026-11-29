@@ -684,9 +684,16 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .setup .s-math input:checked::after { content: ""; width: .45rem; height: .85rem; margin-top: -.2rem; border: solid #fff4c8; border-width: 0 .22rem .22rem 0; transform: rotate(45deg); }
 .setup .s-math input:focus-visible { outline: .1875rem solid #f2c230; outline-offset: .125rem; }
 /* Screen B, the ages (M4): many short buttons in a grid; "14 or older" takes 3 columns, "Back" a row of its own */
-.gp-buttons.gp-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 5–10 · 11–13 and "14 or older" */
-@container (min-width: 40rem) { .gp-buttons.gp-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* one row */
+.gp-buttons.gp-grid { display: flex; flex-direction: column; flex-wrap: nowrap; min-height: 0; }
+.gp-cells { display: grid; gap: inherit; }
+.gp-foot { display: flex; gap: inherit; } .gp-foot button { flex: 1 1 0; }
+.gp-ages .gp-cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 5–10 · 11–13 and "14 or older" */
+@container (min-width: 40rem) { .gp-ages .gp-cells { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* one row */
+/* Screen E, the saved nicknames (M4): as many columns as fit; many nicknames scroll inside their grid, never the words,
+   and "A new nickname" · "Back" stay in view under them */
+.gp-names .gp-cells { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); max-height: 42cqh; overflow-y: auto; padding: .125rem .125rem .3125rem; }
 .gp-buttons.gp-grid button { min-width: 0; padding-inline: .25rem; }
+.gp-cells.more { mask-image: linear-gradient(to bottom, #000 calc(100% - 2.25rem), transparent); }
 /* the person's token beside the title, on every size */
 .mm-who { display: inline-flex; align-items: center; gap: .5rem; }
 .mm-who .mini { width: 1.6em; height: 1.6em; flex: 0 0 auto; }
