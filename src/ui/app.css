@@ -675,3 +675,11 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 /* ---- Math mode, activation (M4): Mr. Lin's panel outside the game, over the whole screen, in a box in the middle ---- */
 .math-layer { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--table); }
 .math-box { position: relative; width: min(48rem, 100%); height: min(46rem, 100%); }
+/* "Deactivate Math mode" (M4, owner 29 Nov 2026): a quiet line under the players, only while Math mode is on */
+.setup .s-math { display: flex; align-items: center; justify-content: center; gap: .625rem; margin: var(--gap) auto 0; max-width: 32rem;
+  min-height: var(--btn); font-size: 1.15rem; cursor: pointer; }
+.setup .s-math input { appearance: none; width: 1.75rem; height: 1.75rem; margin: 0; flex: 0 0 auto; cursor: pointer; display: grid; place-items: center;
+  background: #fffdf6; border: .1875rem solid var(--ink); border-radius: .5rem; box-shadow: 0 .1875rem 0 var(--ink); }
+.setup .s-math input:checked { background: var(--ink); }
+.setup .s-math input:checked::after { content: ""; width: .45rem; height: .85rem; margin-top: -.2rem; border: solid #fff4c8; border-width: 0 .22rem .22rem 0; transform: rotate(45deg); }
+.setup .s-math input:focus-visible { outline: .1875rem solid #f2c230; outline-offset: .125rem; }

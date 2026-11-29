@@ -12,6 +12,7 @@ import { loadGame, type SavedGame } from "./save";
 import { RT, showRecords } from "./records-page";
 import { sound } from "./sound";
 import { switchButtons, wireSwitches } from "./sound-switch";
+import { mathOn, setMathOn } from "../math/progress";
 
 /** Start screen. `start` gets the saved game too when the players continue it (U1). */
 export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setup, resume?: SavedGame) => void): void {
@@ -19,6 +20,9 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
   const computer = last ? [...last.computer] : [false, true, true, true];
   while (computer.length < 4) computer.push(true);
   sound.music("menu");
+  /** "Deactivate Math mode" ticked (M4, owner 29 Nov 2026): done when the game starts, so a wrong tick can be undone. */
+  let mathOff = false;
+  const begin = () => { if (mathOff) setMathOn(false); };
   const render = () => {
     const album = loadAlbum(), saved = loadGame();
     // Groups, so the screen can lay them out in one column (portrait) or two (sideways phones, tablets, PC).
@@ -29,6 +33,7 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
         <section class="s-players"><h2>Players</h2>
           <div class="row">${[2, 3, 4].map((n) => `<button class="pick num" data-players="${n}" aria-pressed="${players === n}">${n}</button>`).join("")}</div>
           <div class="seats">${PLAYERS.slice(0, players).map((p, i) => `<button class="seat" data-seat="${i}">${tokenSvg(i, "mini")}<span>${esc(p.name)}</span><b>${computer[i] ? "Computer" : "Person"}</b></button>`).join("")}</div>
+          ${mathOn() ? `<label class="s-math"><input type="checkbox"${mathOff ? " checked" : ""}><span>Deactivate Math mode</span></label>` : ""}
         </section>
         <footer class="s-go"><button class="go primary">Let's go!</button>${switchButtons()}<div class="s-more"><button class="album-open">Postcards · ${POSTCARDS.filter((p) => album.has(p.id)).length} / ${POSTCARDS.length}</button><button class="records-open">${RT.button}</button><button class="how-open">How to play</button></div></footer>
         <p class="s-legal">© 2026 Connect AL · <a href="./copyright.html">Copyright</a> · <a href="./privacy.html">Privacy</a></p>
@@ -39,9 +44,11 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
     wireSwitches(root);
     root.querySelector<HTMLButtonElement>(".records-open")!.onclick = () => void showRecords().then(render);
     root.querySelector<HTMLButtonElement>(".how-open")!.onclick = () => void showGuide().then(render);
+    const off = root.querySelector<HTMLInputElement>(".s-math input");
+    if (off) off.onchange = () => { mathOff = off.checked; };
     const cont = root.querySelector<HTMLButtonElement>(".continue");
-    if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer] }, saved);
-    root.querySelector<HTMLButtonElement>(".go")!.onclick = () => start({ players, computer: computer.slice(0, players) });
+    if (cont && saved) cont.onclick = () => { begin(); start({ players: saved.players, computer: [...saved.computer] }, saved); };
+    root.querySelector<HTMLButtonElement>(".go")!.onclick = () => { begin(); start({ players, computer: computer.slice(0, players) }); };
   };
   render();
 }
