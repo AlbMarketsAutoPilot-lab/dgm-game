@@ -279,3 +279,6 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   letters and numbers, up to 12." The nickname and the age are saved at once on the device (`src/math/progress.ts`,
   storage `dgm.math.v1`: per nickname the age, the chapters done as right/wrong per question, the next block of each
   word/idea chapter, the Gifts), so two people at one table can never take the same nickname.
+- **Screen D "Math mode is on" (approved, 29 Nov 2026):** right after a new nickname is saved, with the person's token:
+  "Welcome, {nickname}! From now on, your math progress is kept on this device under your nickname. Each new game, pick
+  your nickname to play with Math mode." and "I understand" (on to the next person, then the game).

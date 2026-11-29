@@ -3,6 +3,7 @@
 // the screen, in the middle. Every text below is owner-approved (29 Nov 2026), word for word.
 import { DESTINATIONS } from "../engine/v3";
 import { cardFace } from "../render/art-modern";
+import { esc } from "../render/html";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { tokenSvg } from "./players";
 import { NICK_MAX, addPerson, loadPeople, nickProblem, type MathPerson } from "../math/progress";
@@ -27,6 +28,9 @@ const MT = {
   empty: "Please write a nickname.",
   taken: "This nickname is already used on this device. Please choose another one.",
   bad: "Use only letters and numbers, up to 12.",
+  welcomeTitle: "Math mode is on",
+  welcome: (nick: string) => `Welcome, ${nick}! From now on, your math progress is kept on this device under your nickname. Each new game, pick your nickname to play with Math mode.`,
+  understand: "I understand",
 };
 
 /** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
@@ -99,11 +103,16 @@ export async function askNick(seat: number, age: number): Promise<MathPerson | n
   }
 }
 
+/** Screen D: the welcome, once a new nickname is saved. */
+export async function welcome(seat: number, p: MathPerson): Promise<void> {
+  await talk({ title: forSeat(seat, MT.welcomeTitle), art: tokenSvg(seat, "tok", true), text: MT.welcome(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] });
+}
+
 /**
  * After "Let's go!" while Math mode is on (owner, 29 Nov 2026: on for every person at the table or for nobody): each
  * person, in seat order, is asked in turn; robots never. Null: "Back", to the start screen; else each seat's person
  * (null for robots).
- * M4, built one screen at a time: the age (B) and the nickname (C) now; the welcome (D) and the saved nicknames (E) next.
+ * M4, built one screen at a time: the age (B), the nickname (C) and the welcome (D) now; the saved nicknames (E) next.
  */
 export async function meetPlayers(computer: boolean[]): Promise<(MathPerson | null)[] | null> {
   const out: (MathPerson | null)[] = [];
@@ -115,6 +124,7 @@ export async function meetPlayers(computer: boolean[]): Promise<(MathPerson | nu
       if (age === null) return null;
       p = await askNick(seat, age); // "Back": the age again
     }
+    await welcome(seat, p);
     out.push(p);
   }
   return out;
