@@ -229,3 +229,19 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   Hard 2 values 60,000–90,000, the right one a "× 10²" or "× 10³" form, never the biggest exponent or the biggest starting
   number. 34 is never used (the introduction's example is 34 × 10³). `test/math-gen.test.ts` checks every question the
   generator can make (about 4,400): 4 different options, exactly one right, and every sum written in its texts.
+
+## Content safety: word and idea chapters (owner, 29 Nov 2026, very important)
+
+- **The gap:** the computer can check every question of a *number* chapter (all its sums, one right answer among 4
+  different options; see M3b). It **cannot** check *word and idea* chapters (geometry, word problems, Algebra 1, and any
+  chapter that is not pure numbers): a question there can be unclear or have two defensible answers, and only careful
+  reading finds it. This is the main danger for the quality of the math.
+- **The rule:** word and idea chapters **never use a generator** and never reuse an existing question with changed
+  numbers or parameters. Each one gets **5 blocks: 5 complete sets of 6 new, different problems** (2 easy, 2 medium,
+  2 hard), each with its own corrections, written fresh by Claude, checked by Claude, and approved by the owner word for
+  word. Their introduction covers all 5 blocks (the introductions rule of Step M3). Pure number chapters keep generators,
+  with every possible question checked by the tests.
+- **No repetition:** a nickname gets the blocks in turn: the first time a chapter is played, block 1; the next time,
+  block 2; and so on (Claude's proposal, to be confirmed: after block 5, back to block 1). The next block per chapter is
+  part of each nickname's saved math progress (to be added to the data of section 7 in M4 and carried by the QR code
+  in M8).
