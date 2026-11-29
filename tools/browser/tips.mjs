@@ -3,7 +3,7 @@
 // person rolls, no notification left after the tap, never a roll button in a popup), his words when the die is passed,
 // and blocked storage (no tips, no error).
 import fs from "node:fs";
-import { ROOT, newPage } from "./common.mjs";
+import { ROOT, newPage, quizStep } from "./common.mjs";
 
 // the approved tip texts, read from the game's own file
 const src = fs.readFileSync(`${ROOT}src/ui/tips.ts`, "utf8");
@@ -26,6 +26,7 @@ async function play(page, steps, until = () => false) {
       win: !!document.querySelector(".pop.win"),
     }));
     if (st.win) break;
+    if (await page.locator(".quiz").count()) { await quizStep(page); continue; } // M5: the quiz before a card or a bonus
     if (st.panel.some((b) => /^Roll/.test(b))) out.bad.add("a roll button in Mr. Lin's panel");
     if (st.panel.length && st.act.some((b) => /^Roll/.test(b))) out.bad.add("a popup open at a roll");
     if (st.panel.length) {

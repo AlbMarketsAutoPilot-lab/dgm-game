@@ -78,8 +78,11 @@ const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
   "g5-1.1.3": powerOfTenQuiz,
 };
 
-/** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator, else a fixed set. */
-export function questionsFor(ch: Chapter, rnd: () => number = Math.random): Question[] {
+/** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter
+ * gives the nickname's block (1–5, in turn: Content safety); else a fixed set at random. */
+export function questionsFor(ch: Chapter, rnd: () => number = Math.random, block?: number): Question[] {
   const gen = GENERATORS[ch.id];
-  return gen ? gen(rnd) : ch.sets[Math.floor(rnd() * ch.sets.length)].questions;
+  if (gen) return gen(rnd);
+  if (ch.kind === "words" && block !== undefined) return ch.sets[(block - 1) % ch.sets.length].questions;
+  return ch.sets[Math.floor(rnd() * ch.sets.length)].questions;
 }

@@ -29,8 +29,11 @@ import { clearGame, newGame, replay, saveGame, type DestinationId, type SavedGam
 import { TIPS, Tips, type TipId } from "./tips";
 import { standingWords } from "./standing";
 import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "./turn-info";
-import { mathOn } from "../math/progress";
+import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
+import { COURSE, loadChapter } from "../math/course";
+import { afterQuiz, offerFor } from "../math/play";
 import { inviteMathMode } from "./math-mode";
+import { showQuiz } from "./quiz";
 
 export interface Setup {
   players: number;
@@ -133,6 +136,8 @@ export class GameScreen {
   private stones = false;
   /** Mr. Lin has just told a person what the square does: its notification is not repeated (owner, 27 Nov 2026). */
   private toldSquare = false;
+  /** The whole game screen: the quiz covers it (M5). */
+  private readonly screen: HTMLElement;
   /** Stops listening to the sound switch when the screen goes (audit, B10). */
   private readonly offSound: () => void;
 
@@ -167,7 +172,8 @@ export class GameScreen {
     const ov = root.querySelector<HTMLElement>(".overview")!;
     this.overview = new Overview(ov, this.board, players, (pos) => this.squareInfo(pos));
     this.notes = new Notes(ov); // under the popups (made after it, they lie on top)
-    this.pops = new Popups(ov, root.querySelector(".game")!, root.querySelector(".controls")!);
+    this.screen = root.querySelector<HTMLElement>(".game")!;
+    this.pops = new Popups(ov, this.screen, root.querySelector(".controls")!);
     this.stage = new Stage(root.querySelector(".stage")!, this.board);
     this.guide = new GuidePanel(root.querySelector(".stage-panel")!, this.board.guide?.name ?? "", root.querySelector<HTMLElement>(".game")!);
     this.dice = new Dice(root.querySelector(".dice")!);
@@ -483,6 +489,23 @@ export class GameScreen {
     return true;
   }
 
+  /**
+   * M5: the quiz for the person at `seat`, over the whole game screen: their nickname's next chapters (`offerFor`). True
+   * once all 6 questions are answered, right or wrong (the bonus); the result is then kept under the nickname. Dismissed
+   * before the 6th answer: false, nothing kept (owner, 29 Nov 2026).
+   */
+  private async quiz(seat: number): Promise<boolean> {
+    const nick = this.setup.nicks?.[seat], p = nick ? findPerson(nick) : null;
+    if (!p) return false;
+    this.guide.close();
+    let t = 0; // ?fast (tests only): the 15-second rule off
+    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined });
+    if (!r?.done) return false;
+    const e = COURSE.find((c) => c.id === r.chapter), ch = e ? loadChapter(e) : null;
+    updatePerson(afterQuiz(p, r, ch?.kind ?? "number"));
+    return true;
+  }
+
   /** A person's choice (R19), in Mr. Lin's panel; a robot answers itself (R20). */
   private async decide(d: Decision3): Promise<Answer3> {
     if (!this.person(d.player)) return robot(d, this.game);
@@ -495,7 +518,7 @@ export class GameScreen {
         if (home && !this.homeTold[d.player]) { this.homeTold[d.player] = true; title = esc(M.home?.title ?? ""); text = esc(M.home?.guide ?? ""); }
         // at the tree the question itself tells of the tree (owner's rule: Mr. Lin never says it twice)
         v = await this.talk({ title, text, art: artFor(home ? "house" : "great-tree", ""), question: home ? T.homeQ : T.treeQ, says: true, buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.noCard, value: "roll" }] });
-        return v === "card" && (await this.mathMode()); // without Math mode: "Not now" → roll for a 6
+        return v === "card" && (await this.mathMode()) && (await this.quiz(d.player)); // "Not now" or no quiz → roll for a 6
       }
       case "punishment": {
         const tile = d.tile, without = this.outcome(tile);
@@ -504,7 +527,7 @@ export class GameScreen {
           outcome: without ? `${T.without} ${esc(without)}` : undefined, question: T.cancelQ,
           buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.keepCard, value: "keep" }],
         });
-        return v === "card" && (await this.mathMode());
+        return v === "card" && (await this.mathMode()) && (await this.quiz(d.player));
       }
       case "swapMarket": {
         const tile = B.tiles[this.places[d.player]];
@@ -512,12 +535,12 @@ export class GameScreen {
         v = await this.talk({ title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), art: tile ? this.tileArt(tile) : undefined, question: d.give ? T.giveQ : T.takeQ, buttons });
         return Number(v);
       }
-      // M5, built popup by popup with the owner: for now (no quiz yet) the card or the bonus comes with Math mode on
-      case "receive": return mathOn();
+      // M5, Mr. Lin's popups are built one by one with the owner: for now the quiz comes straight, with Math mode on
+      case "receive": return mathOn() && (await this.quiz(d.player));
       case "areaBonus": {
         const a = B.areas[d.area];
         if (a.announce) await this.story({ title: esc(a.name), text: esc(a.announce), art: artFor(a.icon ?? "", "") });
-        return mathOn();
+        return mathOn() && (await this.quiz(d.player));
       }
     }
   }

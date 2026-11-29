@@ -91,7 +91,7 @@ const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""><
  * Shows the quiz over `host` (the whole game screen) and resolves when it is closed: after "Back to the game", or
  * "Dismiss quiz" (then `done` is false). `offered`: the 4 chapters to choose from.
  */
-export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean } = {}): Promise<QuizResult | null> {
+export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean; block?: (chapter: string) => number } = {}): Promise<QuizResult | null> {
   styleArt();
   return new Promise((resolve) => {
     const root = document.createElement("section");
@@ -145,7 +145,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
         const e = offered[Number(b.dataset.i)], ch = loadChapter(e);
         if (!ch) return;
         entry = e;
-        quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd), opts.now, opts.rnd);
+        quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
         intro(true);
       });
     }

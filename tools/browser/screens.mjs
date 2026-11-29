@@ -98,8 +98,8 @@ const SETUP_GAME = async (kind) => {
     case "turn": Object.assign(p, { skip: 0, dbl: false }); s.render(); s.setAct([{ label: "Roll die", value: "roll", primary: true }]); s.dice.ready(true); break;
     case "home": Object.assign(p, { pos: 0, home: true, skip: 0 }); s.places[0] = 0; s.homeTold[0] = false; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "home", tries: 0 }); break;
     case "tree": Object.assign(p, { pos: 27, stuck: true, skip: 0 }); s.places[0] = 27; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "tree", tries: 2 }); break;
-    case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad, area: null }); break;
-    case "area": void s.decide({ kind: "punishment", player: 0, square: 80, tile: null, area: long([...B.areas.filter((a) => a.effect?.type === "backward" || a.effect?.type === "swapBehind")], (a) => a.announce ?? "").effect.type }); break;
+    case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad }); break;
+    case "area": void s.decide({ kind: "areaBonus", player: 0, area: B.areas.indexOf(area), effect: area.effect.type }); break; // M5: the area bonus question
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
     case "tip": void s.guide.show({ text: long(Object.values(TIPS), (t) => t), buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;

@@ -15,7 +15,7 @@ async function open(browser, url, { seed, computer, tips }) {
   const { ctx, page, errors } = await newPage(browser, { viewport: { width: 1366, height: 768 } });
   await page.goto(`${url}/?fast`);
   const hash = await page.evaluate(async () => (await import("/src/ui/save.ts")).boardHash((await import("/src/engine/v3/index.ts")).DESTINATIONS["lantern-festival"]));
-  const save = { v: 4, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, cards: [], round: 1 };
+  const save = { v: 5, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, cards: [], round: 1 };
   await page.evaluate(([s, t]) => { localStorage.setItem("dgm.game.v1", s); localStorage.setItem("dgm.tips.v1", t); }, [JSON.stringify(save), JSON.stringify(tips)]);
   await page.reload();
   await page.click(".continue");
@@ -49,8 +49,8 @@ async function leave(page) {
 
 export async function checkMoments(browser, url, report) {
   const G = "chosen moments";
-  { // B1: 3 players, the Swap Market's choice comes in the 12th turn
-    const { ctx, page, errors } = await open(browser, url, { seed: 13331, computer: [false, false, true], tips: ["sixes", "tap", "bump", "card", "exact", "records"] });
+  { // B1: 3 players, the Swap Market's choice comes in the 13th turn (M5 rules: seed 891)
+    const { ctx, page, errors } = await open(browser, url, { seed: 891, computer: [false, false, true], tips: ["sixes", "tap", "bump", "card", "exact", "records"] });
     const st = await playUntil(page, (s) => s.buttons.some((b) => /^Give it to|^Take /.test(b)));
     if (st) await leave(page);
     report.add(G, "Leave while choosing at the Swap Market", !!st && !errors.length, !st ? "the choice never came" : errors.length ? errors.slice(0, 2).join(" | ") : "no error, back at the start screen");
@@ -64,13 +64,13 @@ export async function checkMoments(browser, url, report) {
     report.add(G, "Leave at \"Pass the die\": nothing more happens", !!st && !tips.includes("records") && !errors.length, !st ? "no Pass the die" : tips.includes("records") ? "a tip was used up after Leave" : errors.length ? errors[0] : "no tip used up, no error");
     await ctx.close();
   }
-  { // B3: 4 people, a 6 on the second stone in the 12th turn
-    const { ctx, page, errors } = await open(browser, url, { seed: 5494, computer: [false, false, false, false], tips: ["sixes", "tap", "bump", "card", "exact", "records"] });
+  { // B3: 4 people, a 6 on the second stone in the 16th turn (M5 rules: seed 1175)
+    const { ctx, page, errors } = await open(browser, url, { seed: 1175, computer: [false, false, false, false], tips: ["sixes", "tap", "bump", "card", "exact", "records"] });
     let stones = false, again = false;
     const st = await playUntil(page, (s) => {
       if (s.words.includes("Skipping Stones")) stones = true;
       if (stones && s.buttons.includes("Roll again")) again = true;
-      return s.turns >= 12;
+      return s.turns >= 16;
     });
     report.add(G, "Skipping Stones: a 6 gives no \"Roll again\"", !!st && stones && !again && !errors.length, !stones ? "Skipping Stones never came" : again ? "\"Roll again\" at Skipping Stones" : errors.length ? errors[0] : "three rolls, no \"Roll again\"");
     await ctx.close();

@@ -1,0 +1,54 @@
+// Math mode M5: the quiz joined to the game (docs/prompts/MathMode.md §4 and the owner's decisions of 29 Nov 2026).
+import { describe, expect, it } from "vitest";
+import { COURSE, questionsFor, type Chapter, type ChapterEntry } from "../src/math/course";
+import { SAMPLE, afterQuiz, offerFor } from "../src/math/play";
+import type { MathPerson } from "../src/math/progress";
+
+const person = (age: number, done: Record<string, string> = {}): MathPerson => ({ nick: "Tiger", age, done, block: {}, gifts: [], gift: null });
+const ids = (l: ChapterEntry[]) => l.map((e) => e.id);
+const sample = COURSE.find((e) => e.id === SAMPLE)!;
+/** A course of one lesson after another (only the sample chapter has its questions). */
+const course = (n: number): ChapterEntry[] => Array.from({ length: n }, (_, i) =>
+  i === 2 ? sample : { ...sample, id: `g5-1.${1 + Math.floor(i / 4)}.${1 + (i % 4)}`, number: `x${i}`, file: undefined });
+
+describe("the chapters a quiz offers", () => {
+  it("the next 4 not yet done, in course order (MathMode.md §4: after 1.1.2, 1.1.1, 1.1.3, 1.1.4 and 1.2.1)", () => {
+    const c = course(8);
+    expect(ids(offerFor(person(10), c))).toEqual(ids(c.slice(0, 4)));
+    expect(ids(offerFor(person(10, { [c[1].id]: "101101" }), c))).toEqual([c[0].id, c[2].id, c[3].id, c[4].id]);
+  });
+  it("a 10-year-old starts at Grade 5; the sample chapter is among the first 4", () => {
+    expect(ids(offerFor(person(10)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
+  });
+  it("until M9: when none of the next 4 has its questions, the sample chapter's lesson again (test only)", () => {
+    expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
+    expect(ids(offerFor(person(14)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]); // Grade 6 and up: none yet
+  });
+});
+
+describe("what a quiz keeps", () => {
+  const played = (done: boolean, right: (boolean | null)[]) => ({ chapter: SAMPLE, done, right });
+  it("a finished quiz: right or wrong per question, in the chapter's order", () => {
+    const p = afterQuiz(person(10), played(true, [true, false, true, true, false, true]), "number");
+    expect(p.done).toEqual({ [SAMPLE]: "101101" });
+    expect(p.block).toEqual({});
+  });
+  it("a quiz dismissed before its 6th answer keeps nothing", () => {
+    const p = person(10);
+    expect(afterQuiz(p, played(false, [true, false, true, null, null, null]), "number")).toBe(p);
+    expect(afterQuiz(p, played(true, [true, false, true, null, true, true]), "number")).toBe(p);
+  });
+  it("a word or idea chapter moves on to its next block (after 5, block 1)", () => {
+    const six = [true, true, true, true, true, true];
+    const a = afterQuiz(person(10), { chapter: "g5-2.1.1", done: true, right: six }, "words");
+    expect(a.block).toEqual({ "g5-2.1.1": 2 });
+    const b = afterQuiz({ ...person(10), block: { "g5-2.1.1": 5 } }, { chapter: "g5-2.1.1", done: true, right: six }, "words");
+    expect(b.block).toEqual({ "g5-2.1.1": 1 });
+  });
+  it("a word or idea chapter gives the questions of the nickname's block", () => {
+    const q = (n: number) => [{ level: "easy" as const, points: 1, question: `block ${n}`, answer: "a", wrong: [], right: "" }];
+    const ch: Chapter = { id: "g5-2.1.1", number: "2.1.1", name: "", kind: "words", intro: [], sets: [1, 2, 3, 4, 5].map((n) => ({ questions: q(n) })) };
+    expect(questionsFor(ch, Math.random, 3)[0].question).toBe("block 3");
+    expect(questionsFor(ch, Math.random, 5)[0].question).toBe("block 5");
+  });
+});

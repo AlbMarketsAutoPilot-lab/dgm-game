@@ -3,7 +3,7 @@
 // A game can be reloaded or left in the middle and continued: it must come back exactly as it was.
 // Step I phase C8: the Lantern Festival and the v3 engine. Mr. Lin's panel holds the people's choices; it must never
 // open during a robot's turn (owner: he never tells the robots' story), and robots must show notifications.
-import { newPage } from "./common.mjs";
+import { newPage, quizStep } from "./common.mjs";
 
 const STATE = () => ({
   act: [...document.querySelectorAll(".act button")].map((b) => b.textContent),
@@ -16,12 +16,14 @@ const STATE = () => ({
   who: document.querySelector(".hud b")?.textContent,
   round: document.querySelector(".hud .st")?.textContent,
   notes: [...document.querySelectorAll(".notes .note")].map((n) => n.textContent.trim()),
+  quiz: !!document.querySelector(".quiz"),
 });
 
 // The people's answers, the same in the engine below: no card at Home and at the tree, the card on every punishment,
-// the first player offered at the Swap Market; then whatever moves the game on.
+// the first player offered at the Swap Market, every card and area bonus received (M5: each after a whole quiz); then
+// whatever moves the game on.
 const PANEL = (list) => list.find((t) => t === "No Bonus card this turn") ?? list.find((t) => t === "Use Bonus card") ?? list[0];
-const people = (d) => (d.kind === "waitCard" ? false : d.kind === "punishment" ? true : d.candidates[0]);
+const people = (d) => (d.kind === "waitCard" ? false : d.kind === "swapMarket" ? d.candidates[0] : true);
 
 /**
  * The Records (Step I phase E, owner 26 Nov 2026), on a device with no records yet: a person's uninterrupted win is
@@ -81,6 +83,7 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
       };
       break;
     }
+    if (s.quiz) { await quizStep(page); continue; }
     const buttons = s.panel.length ? s.panel : s.act;
     if (buttons.length) {
       const t = s.panel.length ? PANEL(s.panel) : buttons[0];
@@ -114,6 +117,8 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
     while (!g.over) {
       // a turn of "exactly 1 square" (square 7) needs no tap, so the screen recorded no start for it
       if (allPeople && turns[i] && g.players[g.next].slow && turns[i].who !== `${NAMES[g.next]}'s turn`) { runTurn3(g, answer); continue; }
+      // the Big City's extra turn (M5): the same player again, so the screen recorded no new turn for it
+      if (i > 0 && g.next === g.current) { runTurn3(g, answer); continue; }
       if (allPeople && turns[i]) {
         const t = turns[i], seat = g.next;
         if (t.who !== `${NAMES[seat]}'s turn`) diffs.push(`turn ${i + 1}: screen says ${t.who}, engine ${NAMES[seat]}`);
