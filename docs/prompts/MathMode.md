@@ -242,6 +242,6 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   word. Their introduction covers all 5 blocks (the introductions rule of Step M3). Pure number chapters keep generators,
   with every possible question checked by the tests.
 - **No repetition:** a nickname gets the blocks in turn: the first time a chapter is played, block 1; the next time,
-  block 2; and so on (Claude's proposal, to be confirmed: after block 5, back to block 1). The next block per chapter is
+  block 2; and so on (owner, 29 Nov 2026: after block 5, back to block 1). The next block per chapter is
   part of each nickname's saved math progress (to be added to the data of section 7 in M4 and carried by the QR code
   in M8).
