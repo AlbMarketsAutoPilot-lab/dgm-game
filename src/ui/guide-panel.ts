@@ -16,6 +16,8 @@ export interface GuideButton {
   label: string;
   value: string;
   primary?: boolean;
+  /** In a grid of buttons (`grid`): how many columns it takes, or "all" for a row of its own (M4, the ages). */
+  span?: number | "all";
 }
 
 export interface GuideContent {
@@ -33,6 +35,8 @@ export interface GuideContent {
    * after his story. */
   says?: boolean;
   buttons?: GuideButton[];
+  /** Many short buttons (the ages, M4): a grid instead of a row. */
+  grid?: boolean;
 }
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -107,7 +111,7 @@ export class GuidePanel {
         ${c.outcome ? `<p class="gp-outcome">${c.outcome}</p>` : ""}
         ${c.question && !(c.text && c.says) ? `<p class="${c.text ? "gp-question" : "gp-text"}">${c.question}</p>` : "" /* his question alone is his quote (D3) */}
       </div></div>
-      <div class="gp-buttons"></div>`;
+      <div class="gp-buttons${c.grid ? " gp-grid" : ""}"></div>`;
     // owner, 26 Nov 2026: a little space around it, so it reads as a popup; the space is a dark backdrop, so what is
     // behind does not show through
     const back = document.createElement("div");
@@ -135,6 +139,7 @@ export class GuidePanel {
       const btn = document.createElement("button");
       btn.textContent = b.label; // plain text (S3)
       btn.className = b.primary || list.length === 1 ? "primary big" : "big";
+      if (b.span) btn.style.gridColumn = b.span === "all" ? "1 / -1" : `span ${b.span}`;
       btn.onclick = () => this.answer(b.value);
       return btn;
     }));

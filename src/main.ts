@@ -5,8 +5,8 @@ import { GameScreen, type Setup } from "./ui/app";
 import type { SavedGame } from "./ui/save";
 import { guideSeen, showGuide } from "./ui/guide";
 import { showSetup } from "./ui/setup";
-import { mathAsked, setMathAsked, setMathOn } from "./math/progress";
-import { askMathMode } from "./ui/math-mode";
+import { mathAsked, mathOn, setMathAsked, setMathOn } from "./math/progress";
+import { askMathMode, meetPlayers } from "./ui/math-mode";
 import { back, inApp } from "./ui/android";
 import { startWindowsApp, windowsApp } from "./ui/windows";
 
@@ -14,13 +14,15 @@ const root = document.querySelector<HTMLElement>("#app")!;
 let last: Setup | null = null;
 
 /** A new game, or a saved one continued (U1). */
-function play(s: Setup, resume?: SavedGame): void {
+async function play(s: Setup, resume?: SavedGame): Promise<void> {
   last = s;
-  new GameScreen(root, s, (again) => (again ? play(s) : menu()), resume);
+  // Math mode (M4): each new game, every person at the table is asked first; "Back" returns to the start screen
+  if (!resume && mathOn() && !(await meetPlayers(s.computer))) return menu();
+  new GameScreen(root, s, (again) => (again ? void play(s) : menu()), resume);
 }
 
 function menu(): void {
-  showSetup(root, last, play);
+  showSetup(root, last, (s, resume) => void play(s, resume));
 }
 
 /** Math mode (M4): asked once on this device, before the start screen. */

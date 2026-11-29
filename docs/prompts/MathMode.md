@@ -268,3 +268,7 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   screen with the Bonus card picture: title "Deactivate Math mode?"; "By deactivating Math mode you will not receive
   Bonus cards and other game bonuses."; buttons "Deactivate" · "Changed my mind" (the main button, so a quick tap keeps
   Math mode). "Deactivate" switches Math mode off at once and the line goes; "Changed my mind" takes the tick away.
+- **Screen B "Your age" (approved, 29 Nov 2026):** after "Let's go!" while Math mode is on, for each person at the table
+  in seat order (robots never); the person's token is the picture (beside the title where there is no room). Buttons
+  5–13 and "14 or older" (two full rows on phones held upright, one row on wider screens), then "Back" (to the start
+  screen).
