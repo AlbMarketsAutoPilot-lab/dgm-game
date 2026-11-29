@@ -34,6 +34,9 @@
 
 ## 2. Bonus cards and quizzes
 
+> **Built in Step M5** (end of this file): the texts below marked "to be worded" were worded and approved there, and the
+> Swap Market was added (a card taken or given there needs a quiz too).
+
 - **Everyone starts with 1 Bonus card** (no quiz to get it).
 - **Using any Bonus card** (the first one included) needs **a quiz done**: all 6 questions answered, right or wrong.
   Passing is not a condition; the message says so clearly.
@@ -53,6 +56,10 @@
 - Robots receive cards as today.
 
 ## 3. Areas
+
+> **Replaced in Step M5** (end of this file): the bonus table below is out of date. Home Town has no bonus; the
+> Countryside's bonus is one more roll; the Forest keeps you safe from bumps while you stay there; the Seaside swaps
+> within ten squares and never gives a card; the announcements were rewritten. People only, after a quiz.
 
 - **Area effects are for people only**; the engine gives robots no area effect at all.
 - **Every area gives a bonus** (the punishments are replaced; owner, 29 Nov 2026):
@@ -300,3 +307,80 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   card", wording to be approved), then the activation; and the area bonuses: Mr. Lin's existing area announcement with
   one line added only when Math mode is off ("you need Math mode active to enjoy this bonus", wording to be approved)
   and the activation buttons. Both change what the game gives, so they come with the engine rule changes and tests.
+
+## Step M5: cards and areas joined to quizzes (owner, 29 Nov 2026)
+
+Built on branch `claude/math-M5`. Rules in GCD §8.2a (R6, R14, R16, R19, R20), measured in
+`docs/analysis/M5_measure.md` (`tools/sim/m5.mjs`).
+
+### The rules (final, after several rounds; these replace §2 and §3 where they differ)
+
+| | Math mode on | Math mode off |
+|---|---|---|
+| Area bonuses | People, after a quiz; robots never | Nobody (people are invited to activate) |
+| Bonus cards, using and receiving | People, after a quiz; robots automatically, as before (R20) | People: the invitation; robots as before |
+| Home Town | No bonus | No bonus |
+
+- **Robots and Math mode:** robots never take quizzes, never get an area bonus, and receive and use Bonus cards exactly as
+  before; the engine does not know whether Math mode is on (owner: "go back to that version"). Math mode stays outside
+  the engine; the engine only asks a person ("receive this card?", "take this area bonus?") and the game screen answers
+  with the quiz.
+- **The area bonuses** (people only, the first entry by a plain roll, as R16): **Countryside** whatever you rolled counts
+  as a 6: roll once more and move by that roll (a 6 keeps rolling; the square where it ends acts) · **Forest** while you
+  stay in the Forest, nobody can bump you (a player landing on you shares the square) · **Mountains** your next roll
+  counts double · **Seaside** swap with the next traveller ahead if within ten squares, otherwise nothing (area bonuses
+  never give a Bonus card) · **Big City** as soon as your turn ends, one more whole turn (same round). Home Town: none.
+  "No" or a dismissed quiz: the area is entered without its bonus and is used up. The Mountains bonus can be lost when an
+  event carries you into the Mountains (rules as they are, owner).
+- **Cards received:** the gift squares and the Swap Market (taking one, or being given one, in anyone's turn). No: no card;
+  a card given stays with the giver.
+- **A quiz dismissed before its 6th answer** (owner, 29 Nov 2026): no bonus, nothing saved in the game or the Records; the
+  chapter is offered again next time, from the beginning.
+- **Until M9** (owner): when none of a nickname's next 4 chapters has its questions (and for ages 11 and up, who have no
+  chapters yet), the quiz offers the lesson of the sample chapter 1.1.3 again: test only, removed in M9.
+- **Saved games:** version 5 (games saved before M5 are dropped).
+
+### Screens (all approved, 29 Nov 2026; one layout before every quiz: Mr. Lin's panel, the quiz line, "Take the quiz")
+
+- **A, using a card** (Math mode on, after "Use Bonus card"; without Math mode the M4 invitation comes first): title
+  "Math quiz", the Bonus card picture, "To use your Bonus card, take a short math quiz first. Answer all 6 questions,
+  whether right or wrong."; "Take the quiz" · "Not now". Not now / dismissed: the card is not used.
+- **B, a gift square:** the square's title and story, then (on) "To receive this Bonus card, take a short math quiz first.
+  Answer all 6 questions, whether right or wrong." with "Take the quiz" · "No, thank you"; (off) "You need Math mode on to
+  get this Bonus card. Would you like to activate Math mode in the game?" with "Yes, activate Math mode" · "Not now"; after
+  the activation, the "Math quiz" popup with the card picture and the receive line.
+- **C, the Swap Market:** taking a card: the market's story with the receive line (then "Whose Bonus card do you take?"
+  with 3–4 players). Given a card: title "The Swap Market" with the person's token as the picture (it can be someone
+  else's turn), "Red gives you a Bonus card.", the receive line. Off: as B.
+- **D, areas:** Mr. Lin's announcement (the area's sign), then (on) "To receive this bonus, take a short math quiz first.
+  Answer all 6 questions, whether right or wrong." with "Take the quiz" · "No, thank you"; (off) "You need Math mode on to
+  receive this bonus. Would you like to activate Math mode in the game?" with "Yes, activate Math mode" · "Not now"; after
+  the activation, the "Math quiz" popup with the area's sign and the area line.
+- **The announcements (word for word):** Countryside: "In the Countryside they say, "Even a sheet of paper is lighter
+  when lifted together." The farmers lend you a hand: whatever you rolled, roll once more and walk on." · Forest:
+  "Welcome to the Forest! As they say, "Deep roots do not fear the wind," and the forest keeps you safe: while you stay in
+  the Forest, no traveller can bump you back Home." (shortened by the owner to keep the 2-sentence rule) · Mountains:
+  unchanged · Seaside: "At the Seaside they say, "The waves behind push the waves ahead." If the next traveller ahead is
+  within ten squares, you change places." · Big City: "In the Big City they say, "Strike while the iron is hot." As soon
+  as your turn ends, you play one more whole turn: the city never stops, and neither do you."
+- **Notifications:** "{p} goes on without the Bonus card." · "{Area}: {p} goes on without the bonus." · "Countryside: {p}
+  rolls once more." · "Forest: {p} shares the square with {q}." · "Seaside: nobody within ten squares ahead of {p}." ("ten"
+  in words: no number above 6 in texts) · "Big City: {p} plays one more turn after this one." · "{p} plays one more turn."
+- **How to play:** Bonus card page, added at the end: "**With Math mode**, a short quiz comes before each card you use or
+  receive." Areas page: "The board has **6 areas**. The first time you enter a new area with your own roll, a short math
+  quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveller ahead, or one more
+  turn. You are told which as you arrive. Computer players get no area bonus."
+- **Mr. Lin's panel** (approved): on small screens a small picture is tried before none at all, so a phone held upright
+  shows no empty panel (all of his panels).
+
+### Measured (about 100,000 games per row, `docs/analysis/M5_measure.md`)
+
+A person who does every quiz wins about 3 points above a fair share against robots; a person who never does one 7–14
+points below (18% of them wait 10+ turns without moving, robots 2%); 4 robots play 31 rounds (30 before M5), 4 people
+without quizzes 39.
+
+### Left for M6
+
+The Records (points, lantern rating, Details, practice) read the results kept by M5 (`dgm.math.v1`: right/wrong per
+question per chapter); the win timers are removed in M6. The prompt for the new session is in
+`docs/prompts/MathMode_M6.md`.
