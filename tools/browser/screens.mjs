@@ -109,6 +109,17 @@ export const SETUP_GAME = async (kind) => {
       void s.decide({ kind: "receive", player: 0, source: "square" });
       break;
     }
+    case "market-take": case "market-given": { // M5, popup C: the Swap Market (Math mode on)
+      localStorage.setItem("dgm.math.on.v1", "yes");
+      const msq = Number(Object.keys(B.tiles).find((k) => B.tiles[k].type === "swapMarket"));
+      const lander = kind === "market-take" ? 0 : 1;
+      Object.assign(s.game.players[lander], { pos: msq, home: false, skip: 0 }); Object.assign(p, { skip: 0, dbl: false, cards: kind === "market-take" ? 0 : 1 });
+      s.places[lander] = msq; s.cards[0] = p.cards; s.seat = lander;
+      s.overview.setPlace(lander, msq); s.overview.setCurrent(lander); s.stage.show(lander, msq); s.render();
+      s.game.events.push({ type: "square", player: lander, square: msq, tile: B.tiles[msq] });
+      void s.decide(kind === "market-take" ? { kind: "receive", player: 0, source: "market" } : { kind: "receive", player: 0, source: "market", from: 1 });
+      break;
+    }
     case "quiz-use": Object.assign(p, { skip: 0, dbl: false }); s.render(); void s.quizToUse(0); break; // M5, popup A: Mr. Lin asks for the quiz first
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
@@ -131,7 +142,7 @@ export const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {

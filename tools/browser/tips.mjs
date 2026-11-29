@@ -32,7 +32,8 @@ async function play(page, steps, until = () => false) {
     if (st.panel.length) {
       // his welcome opens every game before the first turn, whoever starts (a robot too): not a robot's turn
       const welcome = st.panel.join() === "Let's go" && st.words.trim() === WELCOME;
-      if (st.robot && !welcome && !st.panel.some((b) => /^Pass the die/.test(b))) out.bad.add(`Mr. Lin's panel in a robot's turn: ${st.panel.join("/")}`);
+      const given = st.words.includes("gives you a Bonus card"); // M5, popup C: a person asked in a robot's turn
+      if (st.robot && !welcome && !given && !st.panel.some((b) => /^Pass the die/.test(b))) out.bad.add(`Mr. Lin's panel in a robot's turn: ${st.panel.join("/")}`);
       const tip = tipOf(st.words);
       if (tip) out.tips.push({ tip, turn: `${st.who}/${st.round}`, button: st.panel.join(" / ") });
       if (st.panel.some((b) => /^Pass the die/.test(b))) out.pass.push(st.words.trim());

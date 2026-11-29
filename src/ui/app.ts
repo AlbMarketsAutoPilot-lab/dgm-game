@@ -32,7 +32,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { askQuizToReceive, askQuizToUse, inviteMathMode } from "./math-mode";
+import { askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -543,11 +543,12 @@ export class GameScreen {
         return Number(v);
       }
       case "receive": {
-        if (d.source !== "square") return mathOn() && (await this.quiz(d.player)); // M5: the Swap Market's popup comes next
-        // popup B: a gift square's card; Mr. Lin tells the square's story with the question (owner, 29 Nov 2026)
+        // popup B: a gift square's card, popup C: taking a card at the Swap Market; Mr. Lin tells the square's story
+        // with the question. Popup C: given a card at the Swap Market (in someone else's turn too): who gives it
         let tile: Board3["tiles"][string] | null = null;
-        for (let i = this.game.events.length - 1; i >= 0 && !tile; i--) { const e = this.game.events[i]; if (e.type === "square" && e.player === d.player) tile = e.tile; }
-        const told: GuideContent = { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: "good", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
+        for (let i = this.game.events.length - 1; i >= 0 && !tile; i--) { const e = this.game.events[i]; if (e.type === "square" && e.player === (d.from ?? d.player)) tile = e.tile; }
+        const told: GuideContent = d.from !== undefined ? marketGift(d.player, esc(tile?.title ?? ""), this.name(d.from))
+          : { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: d.source === "square" ? "good" : "", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
         const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
         if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
         return r.quiz && (await this.quiz(d.player));

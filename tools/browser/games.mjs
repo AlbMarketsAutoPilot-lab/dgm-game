@@ -2,7 +2,8 @@
 // must show each token where the engine has it, the round and the player must match, and the winner too.
 // A game can be reloaded or left in the middle and continued: it must come back exactly as it was.
 // Step I phase C8: the Lantern Festival and the v3 engine. Mr. Lin's panel holds the people's choices; it must never
-// open during a robot's turn (owner: he never tells the robots' story), and robots must show notifications.
+// open during a robot's turn (owner: he never tells the robots' story), and robots must show notifications. M5: except
+// to ask a person given a Bonus card at the Swap Market (popup C).
 import { newPage, quizStep } from "./common.mjs";
 
 const STATE = () => ({
@@ -72,7 +73,7 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
     if (s.save) save = JSON.parse(s.save);
     for (const n of s.notes) if (!seen.has(n)) { seen.add(n); if (!seats.includes(NAMES.indexOf(n.split(/[ :]/)[0]))) robotNotes++; }
     const whoSeat = NAMES.indexOf(s.who?.replace("'s turn", "") ?? "");
-    if (s.words && s.words !== lastWords && whoSeat >= 0 && !seats.includes(whoSeat) && !s.panel.some((t) => t.startsWith("Pass the die")) && !(turns.length === 0 && s.panel.includes("Let's go"))) robotPanels.add(`Mr. Lin's panel in ${NAMES[whoSeat]}'s turn (a robot): "${s.words.slice(0, 40)}"`);
+    if (s.words && s.words !== lastWords && whoSeat >= 0 && !seats.includes(whoSeat) && !s.panel.some((t) => t.startsWith("Pass the die")) && !(turns.length === 0 && s.panel.includes("Let's go")) && !s.words.includes("gives you a Bonus card")) robotPanels.add(`Mr. Lin's panel in ${NAMES[whoSeat]}'s turn (a robot): "${s.words.slice(0, 40)}"`);
     lastWords = s.words;
     if (s.who !== lastWho) { lastWho = s.who; fresh = true; } // a new turn on screen
     if (s.win) {

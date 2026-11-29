@@ -43,6 +43,7 @@ const MT = {
   quizReceive: "To receive this Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
   noThanks: "No, thank you",
   needCard: "You need Math mode on to get this Bonus card. Would you like to activate Math mode in the game?",
+  given: (giver: string) => `${giver} gives you a Bonus card.`,
 };
 
 /** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
@@ -194,6 +195,12 @@ async function activateWith(c: GuideContent, t: Talker, computer: boolean[]): Pr
   if (nicks) setMathOn(true);
   return nicks;
 }
+
+/** M5, popup C: at the Swap Market another player gives a card to the person at `seat` (it may not be their turn): the
+ * market's name with their token, so they know the question is theirs. `giver`: the giver's name (HTML). */
+export const marketGift = (seat: number, market: string, giver: string): GuideContent => ({
+  title: forSeat(seat, market), art: tokenSvg(seat, "tok", true), text: MT.given(giver), tone: "good", // their token (as in M4)
+});
 
 /**
  * M5, popup B (owner, 29 Nov 2026): a person is about to receive a Bonus card (a gift square). `told`: the square's
