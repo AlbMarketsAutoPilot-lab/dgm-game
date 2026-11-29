@@ -33,6 +33,10 @@ describe("what a quiz keeps", () => {
     expect(p.done).toEqual({ [SAMPLE]: "101101" });
     expect(p.block).toEqual({});
   });
+  it("the first time counts (MathMode.md §5): a chapter done again keeps its first result", () => {
+    const p = afterQuiz(person(10, { [SAMPLE]: "101101" }), played(true, [true, true, true, true, true, true]), "number");
+    expect(p.done).toEqual({ [SAMPLE]: "101101" });
+  });
   it("a quiz dismissed before its 6th answer keeps nothing", () => {
     const p = person(10);
     expect(afterQuiz(p, played(false, [true, false, true, null, null, null]), "number")).toBe(p);

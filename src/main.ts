@@ -9,6 +9,7 @@ import { mathAsked, mathOn, setMathAsked, setMathOn } from "./math/progress";
 import { askMathMode, meetPlayers } from "./ui/math-mode";
 import { back, inApp } from "./ui/android";
 import { startWindowsApp, windowsApp } from "./ui/windows";
+import { dropWinTimes } from "./ui/records-page";
 
 const root = document.querySelector<HTMLElement>("#app")!;
 let last: Setup | null = null;
@@ -38,6 +39,9 @@ async function firstMath(): Promise<void> {
   if (await askMathMode()) setMathOn(true);
   setMathAsked();
 }
+
+// M6: the win times of Step I phase E are no longer kept; any left on this device are taken off.
+dropWinTimes();
 
 // The first time on this device: the short "How to play" guide, then the Math mode question, then the start screen.
 document.fonts.load('100px "Patrick Hand"').finally(() => void (guideSeen() ? Promise.resolve() : showGuide()).then(firstMath).then(menu));

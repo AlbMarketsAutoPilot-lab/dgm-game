@@ -140,9 +140,9 @@ export const SETUP_GAME = async (kind) => {
     case "card": s.cardInfo(); break;
     case "square": s.squareInfo(sq); break;
     case "leave": s.gone = false; void s.leave(); break;
-    case "win": { // phase E: the longest Records line (R12) and the 3 buttons
-      const { RT, rankingLine } = await import("/src/ui/records-page.ts");
-      s.pops.show({ kind: "win", tone: "good", art: "", kicker: B.destination.name, title: "Yellow made it!", text: B.moments.finish.guide.replace("{p}", "Yellow"), more: `<p class="pop-sub rec-line">${rankingLine({ kind: "blocked" }, 3723)}</p><p class="pop-sub">New postcards: <b>Home Town, Countryside, Forest, Mountains, Straight Off the Boat, Six Sixes</b></p>`, buttons: [{ label: "New game", value: "new", primary: true }, { label: "Postcard album", value: "album" }, { label: RT.button, value: "records" }] });
+    case "win": { // M6: no Records line and no postcards line (owner, 29 Nov 2026); the 3 buttons
+      const { RT } = await import("/src/ui/records-page.ts");
+      s.pops.show({ kind: "win", tone: "good", art: "", kicker: B.destination.name, title: "Yellow made it!", text: B.moments.finish.guide.replace("{p}", "Yellow"), buttons: [{ label: "New game", value: "new", primary: true }, { label: "Postcard album", value: "album" }, { label: RT.button, value: "records" }] });
       break;
     }
     case "sound": void s.soundSwitches(); break;
@@ -162,8 +162,6 @@ export async function checkScreens(browser, url, sizes = SIZES) {
       if (scr === "setup" || scr === "album" || scr.startsWith("records") || scr.startsWith("guide")) {
         await page.goto(url + "/");
         await page.evaluate(() => localStorage.setItem("dgm.game.v1", "{}")); // the Continue button's room is kept
-        // phase E: 10 records with the longest cells (the slowest time, the longest colour name), or none
-        await page.evaluate((full) => { if (full) localStorage.setItem("dgm.records.v1", JSON.stringify(Array.from({ length: 10 }, (_, i) => ({ s: 3600 + 3723 * i, seat: 3, date: "2026-11-26", players: 4, destination: "lantern-festival" })))); else localStorage.removeItem("dgm.records.v1"); }, scr === "records");
         await page.waitForSelector(".go");
         await page.click('[data-players="4"]');
         if (scr === "album") { await page.click(".album-open"); await page.waitForSelector(".album"); }

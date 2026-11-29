@@ -28,11 +28,12 @@ export interface Played {
   right: (boolean | null)[];
 }
 
-/** The person after a quiz: a finished quiz keeps right or wrong per question, and a word or idea chapter moves on to its
- * next block; a quiz not finished keeps nothing. */
+/** The person after a quiz: a finished quiz keeps right or wrong per question (only the first time a chapter is done),
+ * and a word or idea chapter moves on to its next block; a quiz not finished keeps nothing. */
 export function afterQuiz(p: MathPerson, r: Played, kind: "number" | "words"): MathPerson {
   if (!r.done || r.right.length !== 6 || r.right.some((x) => x === null)) return p;
-  const done = { ...p.done, [r.chapter]: r.right.map((x) => (x ? "1" : "0")).join("") };
+  // the first time counts (§5): a chapter played again (until M9, the sample chapter) keeps its first result
+  const done = r.chapter in p.done ? p.done : { ...p.done, [r.chapter]: r.right.map((x) => (x ? "1" : "0")).join("") };
   const block = kind === "words" ? { ...p.block, [r.chapter]: nextBlock(p, r.chapter) } : p.block;
   return { ...p, done, block };
 }

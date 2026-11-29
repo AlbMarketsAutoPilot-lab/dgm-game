@@ -31,8 +31,8 @@ questions (`app.ts`). Rules: `docs/GCD.md` §8.2a; every decision of Step I: `do
 - **Continue and Leave** (`save.ts`, U1 / U2): after every turn the seed, the first player and every answer given
   to the engine are saved on this device (version 4); "Continue game" plays the game again up to that turn. "Leave"
   asks first; once left, nothing more of that game happens.
-- **The win clock and the Records** (`clock.ts`, `records.ts`, `records-page.ts`): a person's time from leaving Home
-  to the finish, only in a game never interrupted; the 10 fastest on this device.
+- **The Records** (`records-page.ts`, Math mode M6): the math points and lanterns of each nickname on this device; no
+  timers (the win times of Step I phase E were removed in M6).
 - **Journey postcards** (`postcards.ts`, GCD §12): 17 for the Lantern Festival (6 areas, 11 moments), earned by the
   people at the table from the engine's events, kept only on this device.
 - **How to play** (`guide.ts`): eight pages, rules only, each with a picture of the real game screen
