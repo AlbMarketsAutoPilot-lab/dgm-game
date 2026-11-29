@@ -48,7 +48,8 @@ async function serve(outDir) {
 /** A page that collects errors (script errors, failed promises, console errors, security-policy violations). */
 export async function newPage(browser, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", ...opts });
-  if (opts.guideSeen !== false) await ctx.addInitScript(() => { try { localStorage.setItem("dgm.guide.v1", "seen"); } catch {} });
+  // a device that has seen the guide has also answered Mr. Lin's Math mode question (M4); Math mode stays off
+  if (opts.guideSeen !== false) await ctx.addInitScript(() => { try { localStorage.setItem("dgm.guide.v1", "seen"); localStorage.setItem("dgm.math.asked.v1", "yes"); } catch {} });
   await ctx.addInitScript(() => {
     addEventListener("unhandledrejection", (e) => console.error(`unhandled promise: ${e.reason}`));
     document.addEventListener("securitypolicyviolation", (e) => console.error(`security policy: ${e.violatedDirective} ${e.blockedURI}`));

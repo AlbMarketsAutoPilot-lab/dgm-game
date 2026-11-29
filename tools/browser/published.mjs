@@ -7,10 +7,11 @@ import { checkTips } from "./tips.mjs";
 
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
-/** Clicks through a game for a while (people at every seat), returns the errors seen. */
+/** Clicks through a game for a while (people at every seat), returns the errors seen. Math mode is off: when a card is
+ * used, Mr. Lin's invitation to activate it (M4) is answered "Not now", so the card is not used. */
 async function someTurns(page, clicks) {
   for (let i = 0; i < clicks; i++) {
-    const b = page.locator(".guide-panel .gp-buttons button, .act button").first(); // Mr. Lin's panel holds the choices
+    const b = page.locator(".guide-panel .gp-buttons button:not(:text-is('Yes, activate Math mode')), .act button").first(); // Mr. Lin's panel holds the choices
     if (await b.count()) await b.click(); else await page.waitForTimeout(40);
   }
 }
@@ -36,15 +37,18 @@ export async function checkPublished(browser, pub, report) {
     }
     const last = shown && (await page.textContent(".g-next")) === "Let's play!";
     if (shown) await page.click(".g-next");
+    // Math mode M4: then Mr. Lin asks once whether to activate Math mode; "Not now" opens the start screen
+    const math = await page.locator(".math-layer .guide-panel").waitFor({ timeout: 5000 }).then(() => true, () => false);
+    if (math) await page.locator(".math-layer button", { hasText: "Not now" }).click();
     const setupAfter = await page.locator(".setup .go").waitFor({ timeout: 5000 }).then(() => true, () => false);
     await page.reload();
     await page.waitForSelector(".setup .go");
-    const notAgain = !(await page.locator(".howto").count());
+    const notAgain = !(await page.locator(".howto, .math-layer").count());
     await page.click(".how-open"); await page.waitForSelector(".howto");
     await page.keyboard.press("Escape");
     const escClosed = !(await page.locator(".howto").count());
-    report.add(G, `first visit: the guide shows once, ${pages} pages (${pics} pictures of the game), then the start screen; How to play; Escape`, shown && pages === 8 && pics === 8 && last && setupAfter && notAgain && escClosed && !errors.length,
-      [!shown && "no guide", pages !== 8 && `${pages} pages`, pics !== 8 && `${pics} of 8 pictures`, !last && "last page", !setupAfter && "no start screen", !notAgain && "shown again", !escClosed && "Escape", ...errors].filter(Boolean).join(", "));
+    report.add(G, `first visit: the guide shows once, ${pages} pages (${pics} pictures of the game), then Mr. Lin's Math mode question once, then the start screen; How to play; Escape`, shown && pages === 8 && pics === 8 && last && math && setupAfter && notAgain && escClosed && !errors.length,
+      [!shown && "no guide", pages !== 8 && `${pages} pages`, pics !== 8 && `${pics} of 8 pictures`, !last && "last page", !math && "no Math mode question", !setupAfter && "no start screen", !notAgain && "shown again", !escClosed && "Escape", ...errors].filter(Boolean).join(", "));
     await ctx.close();
   }
 
@@ -91,7 +95,12 @@ export async function checkPublished(browser, pub, report) {
     await page.locator(".guide-panel button", { hasText: "Let's go" }).click();
     await someTurns(page, 40);
     // the speaker is under Mr. Lin's panel while it is open: answer it first, as a player would
-    for (let i = 0; i < 40 && await page.locator(".gp-back").count(); i++) await someTurns(page, 1);
+    // (his panel opens only once the pieces stop: wait until none has been open for a moment)
+    for (let i = 0; i < 80; i++) {
+      if (await page.locator(".gp-back").count()) { await someTurns(page, 1); continue; }
+      await page.waitForTimeout(800);
+      if (!(await page.locator(".gp-back").count())) break;
+    }
     await page.click(".snd-open");
     await page.locator(".pop button", { hasText: "Music: on" }).click();
     const switched = await page.locator(".pop button", { hasText: "Music: off" }).count() === 1;
@@ -245,7 +254,8 @@ export async function checkPublished(browser, pub, report) {
       report.add(G, `accessibility: ${where}`, !v.length, v.join(", "));
     };
     await page.goto(url + "/"); await page.waitForSelector(".howto"); await scan("the guide");
-    await page.keyboard.press("Escape"); await page.waitForSelector(".setup .go"); await scan("the start screen");
+    await page.keyboard.press("Escape"); await page.waitForSelector(".math-layer .guide-panel"); await scan("Mr. Lin's Math mode question");
+    await page.locator(".math-layer button", { hasText: "Not now" }).click(); await page.waitForSelector(".setup .go"); await scan("the start screen");
     await page.click(".album-open"); await scan("the postcard album"); await page.keyboard.press("Escape");
     // Step I phase E: the Records page, with records in its table (written straight into this test window's storage)
     await page.evaluate(() => localStorage.setItem("dgm.records.v1", JSON.stringify([{ s: 754, seat: 1, date: "2026-11-26", players: 3, destination: "lantern-festival" }, { s: 3723, seat: 3, date: "2026-11-20", players: 4, destination: "lantern-festival" }])));

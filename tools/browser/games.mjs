@@ -48,6 +48,12 @@ function recordsCheck(winner, seats, players, brk, end) {
 /** Plays one game; `brk` = { kind: "reload" | "leave", at: n } interrupts it at the n-th turn and continues it. */
 export async function playGame(browser, url, { players, people: seats, brk }) {
   const { ctx, page, errors } = await newPage(browser);
+  // Math mode (M4) is on, with a saved nickname for each seat: each person picks the first one free ("Who plays …?"),
+  // and the Bonus card works as the engine below has it (without Math mode, Mr. Lin would first invite to activate it)
+  await ctx.addInitScript(() => {
+    localStorage.setItem("dgm.math.on.v1", "yes");
+    if (!localStorage.getItem("dgm.math.v1")) localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: ["Tiger", "Luna", "Owl", "Fox"].map((nick) => ({ nick, age: 10, done: {}, block: {}, gifts: [], gift: null })) }));
+  });
   await page.goto(`${url}/?fast`);
   await page.waitForSelector(".setup .go");
   await page.click(`[data-players="${players}"]`);
