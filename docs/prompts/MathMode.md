@@ -289,3 +289,14 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   nickname, welcome) and "Back" (to the start screen) in a row of their own, as filled buttons (owner). No "Without
   Math mode" (all or nobody). "Back" on the age goes back to E, or to the start screen when E was not shown. The saved
   game keeps each seat's nickname, so "Continue game" asks nothing.
+- **Using a Bonus card without Math mode (approved, 29 Nov 2026):** when a person taps "Use Bonus card" while Math mode
+  is off (at Home, at the fallen tree, or to cancel a red square), Mr. Lin's game panel shows the Bonus card: title
+  "Math mode"; "The Bonus card works only with Math mode active. Would you like to activate Math mode in the game?";
+  "Yes, activate Math mode" · "Not now". Yes: each person at the table picks or makes a nickname (E, or B, C, D in his
+  game panel), Math mode is on for everyone, the card works (the quiz before it comes in M5). "Not now", or "Back" in
+  the nicknames: Math mode stays off for everyone and the card is not used (roll for a 6). Robots never; no engine change.
+- **Left for M5 (owner, 29 Nov 2026):** the popup to EARN a card on the three gift squares (The Ranger's Gift, The Tea
+  Picker's Gift, The Lantern Maker's Gift) without Math mode, its own popup ("You need Math mode on to get this Bonus
+  card", wording to be approved), then the activation; and the area bonuses: Mr. Lin's existing area announcement with
+  one line added only when Math mode is off ("you need Math mode active to enjoy this bonus", wording to be approved)
+  and the activation buttons. Both change what the game gives, so they come with the engine rule changes and tests.

@@ -6,7 +6,7 @@ import { cardFace } from "../render/art-modern";
 import { esc } from "../render/html";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { PLAYERS, tokenSvg } from "./players";
-import { NICK_MAX, addPerson, loadPeople, nickProblem, type MathPerson } from "../math/progress";
+import { NICK_MAX, addPerson, loadPeople, nickProblem, setMathOn, type MathPerson } from "../math/progress";
 
 const MT = {
   askTitle: "Math mode",
@@ -34,18 +34,31 @@ const MT = {
   whoTitle: (colour: string) => `Who plays ${colour}?`,
   who: "Pick your nickname to play with Math mode, so I can show you the right math questions and keep your math progress.",
   newNick: "A new nickname",
+  inviteTitle: "Math mode",
+  invite: "The Bonus card works only with Math mode active. Would you like to activate Math mode in the game?",
 };
+
+/** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
+export interface Talker {
+  show(c: GuideContent): Promise<string>;
+  /** What was written in the text box when its button was pressed. */
+  readonly text: string;
+}
 
 /** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
 export const OLDER = 14;
 
 const guideName = (): string => DESTINATIONS["lantern-festival"].guide?.name ?? "";
 
-/** Mr. Lin's panel over the whole screen (outside the game), in a box in the middle. Resolves with the button pressed
- * (and, with a text box, what was written in it). */
-async function talk(c: GuideContent): Promise<string>;
-async function talk(c: GuideContent, withText: true): Promise<[string, string]>;
-async function talk(c: GuideContent, withText?: true): Promise<string | [string, string]> {
+/** Mr. Lin's panel over the whole screen (outside the game), in a box in the middle, or in the game's own panel (`t`).
+ * Resolves with the button pressed (and, with a text box, what was written in it). */
+async function talk(c: GuideContent, t?: Talker): Promise<string>;
+async function talk(c: GuideContent, t: Talker | undefined, withText: true): Promise<[string, string]>;
+async function talk(c: GuideContent, t?: Talker, withText?: true): Promise<string | [string, string]> {
+  if (t) {
+    const v = await t.show(c);
+    return withText ? [v, t.text] : v;
+  }
   const layer = document.createElement("div");
   layer.className = "math-layer";
   layer.innerHTML = `<div class="math-box"></div>`;
@@ -83,23 +96,23 @@ export async function confirmDeactivate(): Promise<boolean> {
 const forSeat = (seat: number, title: string): string => `<span class="mm-who">${tokenSvg(seat, "mini", true)}${title}</span>`;
 
 /** Screen B: the age of the person at `seat`. Null: "Back". */
-export async function askAge(seat: number): Promise<number | null> {
+export async function askAge(seat: number, t?: Talker): Promise<number | null> {
   const ages: GuideButton[] = [];
   for (let a = 5; a < OLDER; a++) ages.push({ label: String(a), value: String(a) });
   ages.push({ label: MT.older, value: String(OLDER), span: 3 }, { label: MT.back, value: "back", foot: true });
-  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: tokenSvg(seat, "tok", true), text: MT.age, buttons: ages, grid: "ages" });
+  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: tokenSvg(seat, "tok", true), text: MT.age, buttons: ages, grid: "ages" }, t);
   return v === "back" || v === "replaced" ? null : Number(v);
 }
 
 /** Screen C: a new nickname for the person at `seat`, saved with their age. Null: "Back". */
-export async function askNick(seat: number, age: number): Promise<MathPerson | null> {
+export async function askNick(seat: number, age: number, t?: Talker): Promise<MathPerson | null> {
   const why = { empty: MT.empty, bad: MT.bad, taken: MT.taken };
   for (;;) {
     const [v, text] = await talk({
       title: forSeat(seat, MT.nickTitle), art: tokenSvg(seat, "tok", true), text: MT.nick,
       field: { label: MT.nickLabel, max: NICK_MAX, check: (t) => { const p = nickProblem(t, loadPeople()); return p ? why[p] : null; } },
       buttons: [{ label: MT.save, value: "save", primary: true, submit: true }, { label: MT.back, value: "back" }],
-    }, true);
+    }, t, true);
     if (v !== "save") return null;
     const p = addPerson(text, age);
     if (typeof p !== "string") return p; // (checked again against what is stored now: asked again if it was just taken)
@@ -107,26 +120,26 @@ export async function askNick(seat: number, age: number): Promise<MathPerson | n
 }
 
 /** Screen D: the welcome, once a new nickname is saved. */
-export async function welcome(seat: number, p: MathPerson): Promise<void> {
-  await talk({ title: forSeat(seat, MT.welcomeTitle), art: tokenSvg(seat, "tok", true), text: MT.welcome(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] });
+export async function welcome(seat: number, p: MathPerson, t?: Talker): Promise<void> {
+  await talk({ title: forSeat(seat, MT.welcomeTitle), art: tokenSvg(seat, "tok", true), text: MT.welcome(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] }, t);
 }
 
 /** Screen E: which saved nickname plays this seat. The nickname, "new" (a new one), or null ("Back"). */
-export async function askWho(seat: number, free: MathPerson[]): Promise<string | null> {
+export async function askWho(seat: number, free: MathPerson[], t?: Talker): Promise<string | null> {
   const v = await talk({
     title: forSeat(seat, MT.whoTitle(PLAYERS[seat].name)), art: tokenSvg(seat, "tok", true), text: MT.who, grid: "names",
     buttons: [...free.map((p) => ({ label: p.nick, value: `nick:${p.nick}` })), { label: MT.newNick, value: "new", foot: true, primary: true }, { label: MT.back, value: "back", foot: true, primary: true }],
-  });
+  }, t);
   return v.startsWith("nick:") ? v.slice(5) : v === "new" ? "new" : null;
 }
 
 /** A new person at `seat`: the age (B), the nickname (C), the welcome (D). Null: "Back" on the age. */
-async function newPerson(seat: number): Promise<MathPerson | null> {
+async function newPerson(seat: number, t?: Talker): Promise<MathPerson | null> {
   for (;;) {
-    const age = await askAge(seat);
+    const age = await askAge(seat, t);
     if (age === null) return null;
-    const p = await askNick(seat, age); // "Back": the age again
-    if (p) { await welcome(seat, p); return p; }
+    const p = await askNick(seat, age, t); // "Back": the age again
+    if (p) { await welcome(seat, p, t); return p; }
   }
 }
 
@@ -136,21 +149,38 @@ async function newPerson(seat: number): Promise<MathPerson | null> {
  * picked by one seat only. Null: "Back", to the start screen; else each seat's nickname (null for robots).
  * "Back" on the age goes back to E, or to the start screen when E was not shown (no saved nickname free).
  */
-export async function meetPlayers(computer: boolean[]): Promise<(string | null)[] | null> {
+export async function meetPlayers(computer: boolean[], t?: Talker): Promise<(string | null)[] | null> {
   const out: (string | null)[] = [];
   for (let seat = 0; seat < computer.length; seat++) {
     if (computer[seat]) { out.push(null); continue; }
     let nick: string | null = null;
     while (!nick) {
       const free = loadPeople().filter((p) => !out.includes(p.nick));
-      const who = free.length ? await askWho(seat, free) : "new";
+      const who = free.length ? await askWho(seat, free, t) : "new";
       if (who === null) return null;
       if (who !== "new") { nick = who; break; }
-      const p = await newPerson(seat);
+      const p = await newPerson(seat, t);
       if (p) nick = p.nick;
       else if (!free.length) return null; // E was not shown: "Back" goes to the start screen
     }
     out.push(nick);
   }
   return out;
+}
+
+/**
+ * In the game (owner, 29 Nov 2026): a person taps "Use Bonus card" while Math mode is off. Mr. Lin says the card works
+ * only with Math mode and invites to activate it; on "Yes", every person at the table picks or makes a nickname (E, or
+ * B, C, D) in his game panel, then Math mode is on for everyone. Null: "Not now" or "Back" (Math mode stays off; the card
+ * is not used). Robots are never asked.
+ */
+export async function inviteMathMode(t: Talker, computer: boolean[]): Promise<(string | null)[] | null> {
+  const v = await talk({
+    title: MT.inviteTitle, text: MT.invite, art: cardFace("bonus", ""),
+    buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }],
+  }, t);
+  if (v !== "yes") return null;
+  const nicks = await meetPlayers(computer, t);
+  if (nicks) setMathOn(true);
+  return nicks;
 }

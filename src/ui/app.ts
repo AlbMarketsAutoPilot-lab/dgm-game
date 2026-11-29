@@ -29,6 +29,8 @@ import { clearGame, newGame, replay, saveGame, type DestinationId, type SavedGam
 import { TIPS, Tips, type TipId } from "./tips";
 import { standingWords } from "./standing";
 import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "./turn-info";
+import { mathOn } from "../math/progress";
+import { inviteMathMode } from "./math-mode";
 
 export interface Setup {
   players: number;
@@ -469,6 +471,20 @@ export class GameScreen {
     this.setAct([]);
   }
 
+  /**
+   * Math mode (M4, owner 29 Nov 2026): a Bonus card works only with Math mode on. When it is off, Mr. Lin invites to
+   * activate it for everyone at the table (each person's nickname in his panel); false: not activated, the card is not
+   * used. (M5 adds the quiz before the card.)
+   */
+  private async mathMode(): Promise<boolean> {
+    if (mathOn()) return true;
+    const guide = this.guide;
+    const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer);
+    if (!nicks) return false;
+    this.setup.nicks = nicks; // kept with the saved game
+    return true;
+  }
+
   /** A person's choice (R19), in Mr. Lin's panel; a robot answers itself (R20). */
   private async decide(d: Decision3): Promise<Answer3> {
     if (!this.person(d.player)) return robot(d, this.game);
@@ -481,7 +497,7 @@ export class GameScreen {
         if (home && !this.homeTold[d.player]) { this.homeTold[d.player] = true; title = esc(M.home?.title ?? ""); text = esc(M.home?.guide ?? ""); }
         // at the tree the question itself tells of the tree (owner's rule: Mr. Lin never says it twice)
         v = await this.talk({ title, text, art: artFor(home ? "house" : "great-tree", ""), question: home ? T.homeQ : T.treeQ, says: true, buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.noCard, value: "roll" }] });
-        return v === "card";
+        return v === "card" && (await this.mathMode()); // without Math mode: "Not now" → roll for a 6
       }
       case "punishment": {
         const tile = d.tile, area = d.area ? B.areas.find((a) => a.effect?.type === d.area) : null;
@@ -492,7 +508,7 @@ export class GameScreen {
           outcome: without ? `${T.without} ${esc(without)}` : undefined, question: T.cancelQ,
           buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.keepCard, value: "keep" }],
         });
-        return v === "card";
+        return v === "card" && (await this.mathMode());
       }
       case "swapMarket": {
         const tile = B.tiles[this.places[d.player]];
