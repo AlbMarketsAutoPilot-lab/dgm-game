@@ -159,3 +159,19 @@ One step at a time; each step's texts and screens approved by the owner before t
 | M9 | Content, grade by grade, from the owner's chapter lists | L | Quality of the math |
 
 Then phase G: version 2.0 with Math mode.
+
+## Step M2: the sample chapter (approved 29 Nov 2026)
+
+- **Chapter 1.1.3** "Multiply a whole number by a power of ten" (Grade 5, Topic 1, Lesson 1.1): the introduction, the
+  6 questions and their corrections are approved word for word, in `data/math/g5/1.1.3.json`.
+- **Corrections:** a wrong answer shows the line written for the option that was picked, then "Right answer:" and why.
+- **Files:** `data/math/course.json` holds the course order (grades → Topics → Lessons → Chapters, with their shown
+  numbers); each chapter has its own file `data/math/<grade>/<number>.json`. A chapter's id carries the grade
+  (`g5-1.1.3`) because every grade starts again at Topic 1; players see only "1.1.3".
+- **Question sets:** always 6 questions (2 easy 1 pt, 2 medium 3 pts, 2 hard 6 pts), 4 options each, one right, shown
+  in shuffled order. **Number chapters use a question generator** (built in M3): new numbers each time, the right
+  answer worked out by the code, the wrong options from the same real mistakes, tests that check every generated
+  question has 4 different options and exactly one right. The approved questions are set 1 and the generator's
+  approved question types. Chapters of words and ideas keep fixed sets (2 extra, 5 for Grade 8 and Algebra 1).
+- **Mr. Lin in quizzes** (owner): only his picture, shown inside the introduction and the corrections, for continuity.
+  No quote card, no sayings, no voice of his: the texts stay exactly as written.
