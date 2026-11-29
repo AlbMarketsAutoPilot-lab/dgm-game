@@ -245,3 +245,22 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   block 2; and so on (owner, 29 Nov 2026: after block 5, back to block 1). The next block per chapter is
   part of each nickname's saved math progress (to be added to the data of section 7 in M4 and carried by the QR code
   in M8).
+
+## Step M4: activation (owner, 29 Nov 2026)
+
+- **All or nobody:** Math mode is one switch for the device: on for every person at the table, or for nobody (it
+  replaces "optional, per person" of §1). Robots have nothing to do with it; it is not part of the engine.
+- **It stays on:** once activated, Math mode stays active and Mr. Lin never invites to it until it is deactivated. The
+  only way to deactivate it: the line with a check mark "Deactivate Math mode" on the start screen, shown only while
+  Math mode is on.
+- **After deactivating,** screen A is never shown again (it would irritate players). Mr. Lin invites only in the game:
+  tapping "Use Bonus card" makes him say it works only with Math mode active and invite to activate; refused → roll for
+  a 6.
+- Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 start like
+  grown-ups (Grades 6–8, then Algebra 1).
+- **Screen A (approved, word for word):** asked once on the device, after "How to play" and before the start screen,
+  in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveller: would you
+  like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and
+  receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game."
+  (owner: "activate Math mode in the game", not "play with Math mode", so it never looks like another game); buttons
+  "Yes, activate Math mode" · "Not now". "Yes" only switches Math mode on; the nicknames are asked after "Let's go!".

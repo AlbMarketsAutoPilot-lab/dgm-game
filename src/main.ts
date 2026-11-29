@@ -5,6 +5,8 @@ import { GameScreen, type Setup } from "./ui/app";
 import type { SavedGame } from "./ui/save";
 import { guideSeen, showGuide } from "./ui/guide";
 import { showSetup } from "./ui/setup";
+import { mathAsked, setMathAsked, setMathOn } from "./math/progress";
+import { askMathMode } from "./ui/math-mode";
 import { back, inApp } from "./ui/android";
 import { startWindowsApp, windowsApp } from "./ui/windows";
 
@@ -21,8 +23,16 @@ function menu(): void {
   showSetup(root, last, play);
 }
 
-// The first time on this device: the short "How to play" guide, then the start screen.
-document.fonts.load('100px "Patrick Hand"').finally(() => (guideSeen() ? menu() : void showGuide().then(menu)));
+/** Math mode (M4): asked once on this device, before the start screen. */
+async function firstMath(): Promise<void> {
+  if (mathAsked()) return;
+  // "Yes" switches Math mode on for everyone (owner, 29 Nov 2026); the nicknames are asked after "Let's go!"
+  if (await askMathMode()) setMathOn(true);
+  setMathAsked();
+}
+
+// The first time on this device: the short "How to play" guide, then the Math mode question, then the start screen.
+document.fonts.load('100px "Patrick Hand"').finally(() => void (guideSeen() ? Promise.resolve() : showGuide()).then(firstMath).then(menu));
 
 // The Android app (Step 8): its Back button asks the page first (B2). Not on the web.
 if (inApp()) (window as Window & { dgmBack?: () => boolean }).dgmBack = () => back();
