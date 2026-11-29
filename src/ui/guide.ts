@@ -41,11 +41,11 @@ export const GUIDE: Page[] = [
   },
   {
     pic: cardShot, alt: "The players at the top of the screen; the small card next to each player shows how many Bonus cards they hold, and is shown large below", title: "Bonus card",
-    text: "Use it to <b>leave Home</b> or <b>pass the fallen tree</b> without a 6, or to <b>cancel your own bad luck</b>. It cannot stop a bump or a swap. One use per card; win more on the way.",
+    text: "Use it to <b>leave Home</b> or <b>pass the fallen tree</b> without a 6, or to <b>cancel your own bad luck</b>. It cannot stop a bump or a swap. One use per card; win more on the way. <b>With Math mode</b>, a short quiz comes before each card you use or receive.",
   },
   {
     pic: areasShot, alt: 'A token entering a new area: the sign "Now entering · Mountains"', title: "Areas",
-    text: "The board has <b>6 areas</b>. The first time you enter a new area with your own roll, something happens: a free 6, a move backward, a roll that counts double, a swap, a Bonus card or a lost turn. You are told which as you arrive.",
+    text: "The board has <b>6 areas</b>. The first time you enter a new area with your own roll, a short math quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveller ahead, or one more turn. You are told which as you arrive. Computer players get no area bonus.",
   },
   {
     pic: bumpShot, alt: "A bump: Blue lands on Red's square, Red goes back Home and needs no 6 to leave", title: "Bump!",
