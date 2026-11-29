@@ -51,7 +51,7 @@ describe("quiz rules", () => {
   const clock = () => { let t = 0; return { now: () => t, wait: (ms: number) => (t += ms) }; };
 
   it("takes no answer in the first 15 seconds, and no correction closes in its first 15 seconds", () => {
-    const c = clock(), q = new Quiz(ch, 0, c.now);
+    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
     q.ask(0);
     c.wait(MIN_MS - 1);
     expect(q.answer(q.slots[0].q.answer)).toBe("early");
@@ -64,7 +64,7 @@ describe("quiz rules", () => {
   });
 
   it("counts points and is done only when all 6 are answered, right or wrong", () => {
-    const c = clock(), q = new Quiz(ch, 0, c.now);
+    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
     expect(q.total).toBe(20);
     q.slots.forEach((s, i) => {
       expect(q.done).toBe(false);
@@ -81,7 +81,7 @@ describe("quiz rules", () => {
   });
 
   it("shuffles the 4 options, keeping all of them", () => {
-    const q = new Quiz(ch, 0, () => 0, () => 0);
+    const q = new Quiz(ch, ch.sets[0].questions, () => 0, () => 0);
     for (const s of q.slots) expect([...s.options].sort()).toEqual([s.q.answer, ...s.q.wrong.map((w) => w.option)].sort());
   });
 });

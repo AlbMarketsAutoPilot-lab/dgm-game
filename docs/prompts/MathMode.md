@@ -221,5 +221,11 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   §4 and §5; designed in M6).
 - **Introductions (owner):** every chapter's introduction teaches the concepts needed by all 6 questions, from the easiest
   to the hardest, and never answers any of them (its example uses other numbers).
-- **Next, M3b:** the question generator for 1.1.3 (the 6 approved questions as its types), shown to the owner with sample
-  questions before it is used.
+- **M3b, the question generator (approved 29 Nov 2026):** `src/math/gen-power-of-ten.ts` makes chapter 1.1.3's 6
+  questions with new numbers every time; the sentences are the approved set 1 texts, only numbers and number words change
+  (with set 1's numbers it gives set 1 back word for word). Ranges: Easy 1 a = 2–9 × 100 or 1,000; Easy 2 a = 2–9 × 10²
+  or 10³ (never the same a as Easy 1); Medium 1 a number ending in one zero (20–90, 110–990) × 1,000; Medium 2 a two-digit
+  number, two different digits, no 0, with 10², 10³ or 10⁴; Hard 1 the lantern crates, 12–99 with no 0, × 10² or 10³;
+  Hard 2 values 60,000–90,000, the right one a "× 10²" or "× 10³" form, never the biggest exponent or the biggest starting
+  number. 34 is never used (the introduction's example is 34 × 10³). `test/math-gen.test.ts` checks every question the
+  generator can make (about 4,400): 4 different options, exactly one right, and every sum written in its texts.

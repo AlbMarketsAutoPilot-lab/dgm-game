@@ -1,5 +1,6 @@
 // Development page (npm run dev → /quiz.html): the Math mode quiz on its own (M3), for review, before it is joined to
-// the game (M5). ?fast: the 15-second rule is off (for screenshots only).
+// the game (M5). ?fast: the 15-second rule is off (for screenshots only). ?set1: the approved set 1 instead of generated
+// questions (also with ?long).
 import "@fontsource/patrick-hand";
 import "./ui/app.css";
 import { COURSE, loadChapter } from "./math/course";
@@ -22,5 +23,6 @@ if (new URLSearchParams(location.search).has("long")) {
     q0.right = q0.right + more;
   }
 }
-const run = (): void => void showQuiz(document.body, COURSE.slice(0, 4), { now }).then(run);
+const sp = new URLSearchParams(location.search), set1 = sp.has("set1") || sp.has("long");
+const run = (): void => void showQuiz(document.body, COURSE.slice(0, 4), { now, set1 }).then(run);
 document.fonts.load('100px "Patrick Hand"').finally(run);

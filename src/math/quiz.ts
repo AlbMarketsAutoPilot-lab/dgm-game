@@ -23,8 +23,9 @@ export class Quiz {
   private open = -1;
   private correctionAt = -1;
 
-  constructor(readonly chapter: Chapter, set = 0, private readonly now: () => number = () => Date.now(), rnd: () => number = Math.random) {
-    this.slots = chapter.sets[set].questions.map((q) => ({ q, options: shuffle([q.answer, ...q.wrong.map((w) => w.option)], rnd), right: null }));
+  /** `questions`: the quiz's 6 questions (`questionsFor` in course.ts: generated, or a fixed set). */
+  constructor(readonly chapter: Chapter, questions: Question[], private readonly now: () => number = () => Date.now(), rnd: () => number = Math.random) {
+    this.slots = questions.map((q) => ({ q, options: shuffle([q.answer, ...q.wrong.map((w) => w.option)], rnd), right: null }));
   }
 
   get total(): number { return this.slots.reduce((a, s) => a + s.q.points, 0); }

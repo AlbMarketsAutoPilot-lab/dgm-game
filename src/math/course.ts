@@ -1,6 +1,7 @@
 // Math mode (docs/prompts/MathMode.md): the course and its chapters, from data/math/ (owner-approved texts, M2).
 // Independent of the game engine: nothing here knows the board or the rules.
 import courseJson from "../../data/math/course.json";
+import { powerOfTenQuiz } from "./gen-power-of-ten";
 
 export type Level = "easy" | "medium" | "hard";
 
@@ -70,4 +71,15 @@ for (const g of (courseJson as CourseFile).grades)
 /** The chapter's texts, or null while it has none yet. */
 export function loadChapter(e: ChapterEntry): Chapter | null {
   return e.file ? files[`../../data/math/${e.file}`] ?? null : null;
+}
+
+/** Number chapters with a question generator (new numbers every time, answers worked out by the code; M2/M3b). */
+const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
+  "g5-1.1.3": powerOfTenQuiz,
+};
+
+/** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator, else a fixed set. */
+export function questionsFor(ch: Chapter, rnd: () => number = Math.random): Question[] {
+  const gen = GENERATORS[ch.id];
+  return gen ? gen(rnd) : ch.sets[Math.floor(rnd() * ch.sets.length)].questions;
 }
