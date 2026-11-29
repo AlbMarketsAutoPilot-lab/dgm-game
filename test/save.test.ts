@@ -1,5 +1,5 @@
 // Continue a game after closing the app (U1): the seed, the first player and the answers bring back the same game.
-// Step I phase C4: the v3 rules (save version 4); saves of the old version are dropped.
+// Step I phase C4: the v3 rules; Math mode M5: the area bonuses (save version 5); saves of an older version are dropped.
 import { describe, expect, it } from "vitest";
 import { DESTINATIONS, robot, runTurn3, type Answer3 } from "../src/engine/v3";
 import { boardHash, newGame, parseSave, replay, type SavedGame } from "../src/ui/save";
@@ -15,7 +15,7 @@ function played(players: number, seed: number, first: number, turns: number) {
     answers.push(a);
     return a;
   });
-  const save: SavedGame = { v: 4, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, cards: [], round: g.round };
+  const save: SavedGame = { v: 5, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, cards: [], round: g.round };
   return { g, save };
 }
 
@@ -44,7 +44,7 @@ describe("saved games", () => {
   it("refuses saves that cannot be continued: other version, changed board, tampered fields", () => {
     const { save } = played(2, 21, 0, 10);
     expect(parseSave(save)).not.toBeNull();
-    expect(parseSave({ ...save, v: 3 })).toBeNull(); // the old version is dropped
+    expect(parseSave({ ...save, v: 4 })).toBeNull(); // version 4 (before the M5 rules) is dropped
     expect(parseSave({ ...save, boardHash: "x" })).toBeNull();
     expect(parseSave({ ...save, destination: "__proto__" as never })).toBeNull();
     expect(parseSave({ ...save, first: 2 })).toBeNull();

@@ -19,12 +19,12 @@ describe("which events earn which postcard", () => {
     expect(POSTCARDS.find((p) => p.id === "festival")?.title).toBe("The Lantern Festival");
   });
   it("every area has its postcard", () => {
-    for (const a of LF.areas) expect(ids({ type: "move", player: 0, from: 1, to: Math.max(1, a.from), dir: 1, by: "roll", doubled: false }), a.name).toHaveLength(1);
+    for (const a of LF.areas) expect(ids({ type: "move", player: 0, from: 1, to: Math.max(1, a.from), by: "roll", doubled: false }), a.name).toHaveLength(1);
   });
   const sq = (n: number): Event3 => ({ type: "square", player: 0, square: n, tile: LF.tiles[n] });
   it.each([
-    [{ type: "move", player: 0, from: 0, to: 5, dir: 1, by: "roll", doubled: false }, ["home-town"]],
-    [{ type: "move", player: 0, from: 0, to: 11, dir: 1, by: "roll", doubled: false }, ["home-town", "countryside"]],
+    [{ type: "move", player: 0, from: 0, to: 5, by: "roll", doubled: false }, ["home-town"]],
+    [{ type: "move", player: 0, from: 0, to: 11, by: "roll", doubled: false }, ["home-town", "countryside"]],
     [{ type: "jump", player: 0, from: 69, to: 97, cause: "boat" }, ["big-city", "dragon-boat"]],
     [{ type: "win", player: 0, boat: false }, ["festival"]],
     [{ type: "win", player: 0, boat: true }, ["festival", "straight-off-the-boat"]],

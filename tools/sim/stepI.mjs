@@ -1,4 +1,5 @@
 // Step I phase A3: the v3 rules on the Lantern Festival (data/lantern-festival.json), measured with tools/sim/engine3.mjs.
+// Phase A's measurement of the rules of 25 Nov 2026 (the old area effects; Math mode M5 replaced them: tools/sim/m5.mjs).
 // Usage: node tools/sim/stepI.mjs [games] [out.md]   (default 100000 games per row; prints the tables)
 import fs from "node:fs";
 import { simulate3 } from "./engine3.mjs";

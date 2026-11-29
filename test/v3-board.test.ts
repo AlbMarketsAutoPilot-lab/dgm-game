@@ -21,11 +21,12 @@ describe("Lantern Festival (v3)", () => {
     expect(LF.tiles[99].then).toBe("skip2");
   });
 
-  it("has the agreed areas (R15) and effects (R16)", () => {
+  it("has the agreed areas (R15) and bonuses (R16; Math mode M5, owner 29 Nov 2026)", () => {
     expect(LF.areas.map((a) => [a.name, a.from, a.to, a.effect?.type ?? null])).toEqual([
-      ["Home Town", 0, 9, null], ["Countryside", 10, 22, "gifted6"], ["Forest", 23, 38, "backward"],
-      ["Mountains", 39, 56, "double"], ["Seaside", 57, 76, "swapAhead"], ["Big City", 77, 100, "swapBehind"],
+      ["Home Town", 0, 9, null], ["Countryside", 10, 22, "rollAgain"], ["Forest", 23, 38, "safe"],
+      ["Mountains", 39, 56, "double"], ["Seaside", 57, 76, "swapAhead"], ["Big City", 77, 100, "extraTurn"],
     ]);
+    expect(LF.areas[4].effect).toEqual({ type: "swapAhead", range: 10 });
     expect(areaOf(LF, 0).name).toBe("Home Town");
     expect(areaOf(LF, 27).name).toBe("Forest");
     expect(areaOf(LF, 100).name).toBe("Big City");

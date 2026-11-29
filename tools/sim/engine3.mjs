@@ -5,13 +5,18 @@
 //
 // Player types: "robot" (GCD R20, the app's computer player) and "simple" (simulator only: uses its Bonus card at the
 // first chance it gets, and picks the Swap Market partner at random).
+// Math mode step M5 (owner, 29 Nov 2026, docs/prompts/MathMode.md §2–3): area bonuses are for people only (robots get
+// none), and a person is asked before receiving a Bonus card and before an area bonus (in the app: the quiz). People:
+// "simple" and "quiz" say yes to every quiz (use the card at the first chance, receive every card, take every area
+// bonus); "noquiz" never does a quiz (never uses or receives a card, takes no area bonus). "quiz" and "noquiz" pick the
+// Swap Market partner as the robot does, so the app's engine can play the same games (test/v3-equivalence.test.ts).
 import { rng } from "./rng.mjs";
 
 export { rng };
 
 export const OPTIONS = {
   players: 4,
-  types: null, // per seat: "robot" | "simple"; null = all robots
+  types: null, // per seat: "robot" | "simple" | "quiz" | "noquiz"; null = all robots
   maxRounds: 3000, // the game stops without a winner (counted as capped)
   // Test hooks: diceScript = fixed die faces; setup = starting state per seat; turns = stop after N player turns
   // and return the players; perGame = keep a record of every game (for the app's engine to compare with).
@@ -30,6 +35,7 @@ export function simulate3(board, options, games, seed) {
   board.areas.forEach((a, i) => { for (let k = a.from; k <= a.to; k++) AREA[k] = i; });
   const FX = board.areas.map((a) => a.effect);
   const boatSq = Number(Object.keys(T).find((k) => T[k].type === "dragonBoat") ?? -1);
+  const SAFE = FX.findIndex((f) => f?.type === "safe"); // the Forest: nobody can bump a player holding its bonus there
   const MID = Math.floor(LAST / 2), LATE = Math.ceil(LAST * 0.75), BIG = Math.round(LAST * 0.1);
   const typeOf = (i) => (s.types ? s.types[i] : "robot");
 
@@ -39,26 +45,34 @@ export function simulate3(board, options, games, seed) {
     close: 0, finishGap: 0, jackpots: 0, falls: 0, bumps: 0, playerGames: 0,
     waitHome: 0, waitTree: 0, skipped: 0, maxDry: 0, dry10: 0, homeRun10: 0, treeRun10: 0, maxHomeRun: 0, maxTreeRun: 0,
     treeStuck: 0, boatRides: 0, boatWins: 0, boatBack: 0, winsByBoat: 0,
-    cardGot: { square: 0, seaside: 0, market: 0 }, cardUsed: { home: 0, tree: 0, forced: 0, square: 0, area: 0 }, marketMoves: 0,
-    fx: Object.fromEntries(FX.filter(Boolean).map((f) => [f.type, 0])), fxOther: { card: 0, loseTurn: 0 }, fxSkippedByEvent: 0,
+    cardGot: { square: 0, market: 0 }, cardUsed: { home: 0, tree: 0, forced: 0, square: 0 }, marketMoves: 0,
+    refused: { card: 0, area: 0 }, shared: 0, seasideNone: 0, extraTurns: 0,
+    fx: Object.fromEntries(FX.filter(Boolean).map((f) => [f.type, 0])), fxSkippedByEvent: 0,
     sixRuns: [0, 0, 0, 0], // runs of 3, 4, 5, 6+ sixes in a row
   };
 
   for (let g = 0; g < games; g++) {
     const P = Array.from({ length: s.players }, () => ({
-      pos: 0, home: true, cards: R.startCards, stuck: false, skip: 0, slow: false, dbl: false, back: false, boat: false, tries: 0,
-      done: FX.map(() => false),
+      pos: 0, home: true, cards: R.startCards, stuck: false, skip: 0, slow: false, dbl: false, safe: false, extra: false, boat: false,
+      tries: 0, done: FX.map(() => false),
       waitHome: 0, waitTree: 0, homeRun: 0, treeRun: 0, maxHomeRun: 0, maxTreeRun: 0, skipped: 0, dry: 0, maxDry: 0,
       bumped: 0, bumps: 0, treeStuck: 0, boatRides: 0,
-      got: { square: 0, seaside: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0, area: 0 },
+      got: { square: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0 }, refused: { card: 0, area: 0 }, shared: 0,
       fx: 0, sixRuns: [0, 0, 0, 0],
     }));
     if (s.setup) s.setup.forEach((st, i) => Object.assign(P[i], st));
     let winner = -1, gJack = 0, gFall = 0, gLate = 0, byBoat = false, turnCount = 0;
 
     // ---- decisions (R19, R20) ----
-    const useCardWaiting = (pi) => P[pi].cards > 0 && typeOf(pi) === "simple"; // the robot always rolls for the 6
-    const cancels = (pi) => P[pi].cards > 0; // robot and simple player: the card on the first punishment met
+    const person = (pi) => typeOf(pi) !== "robot";
+    const quizzes = (pi) => typeOf(pi) === "simple" || typeOf(pi) === "quiz"; // a person who does every quiz
+    const useCardWaiting = (pi) => P[pi].cards > 0 && quizzes(pi); // the robot always rolls for the 6
+    const cancels = (pi) => P[pi].cards > 0 && typeOf(pi) !== "noquiz"; // the card on the first punishment met
+    const receives = (pi) => { // M5: a person is asked before receiving a card; a robot just receives it
+      if (!person(pi) || quizzes(pi)) return true;
+      P[pi].refused.card++;
+      return false;
+    };
     const pickPartner = (pi, cands, give) => {
       if (cands.length === 1) return cands[0];
       if (typeOf(pi) === "simple") return cands[Math.floor(choice() * cands.length)];
@@ -80,7 +94,8 @@ export function simulate3(board, options, games, seed) {
       if (sq < 1 || sq > LAST) return;
       P.forEach((q, i) => {
         if (i === pi || q.pos !== sq) return;
-        q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.back = false; q.tries = 0; q.skip = 0; q.treeRun = 0;
+        if (q.safe && AREA[sq] === SAFE) { q.shared++; return; } // the Forest's bonus: they share the square
+        q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.tries = 0; q.skip = 0; q.treeRun = 0;
         q.bumped++; P[pi].bumps++;
       });
     };
@@ -94,7 +109,6 @@ export function simulate3(board, options, games, seed) {
       P[a].boat = false; P[b].boat = false;
     };
     const ahead = (pi) => { let best = -1; for (const q of others(pi)) if (P[q].pos > P[pi].pos && P[q].pos < END && (best < 0 || P[q].pos < P[best].pos)) best = q; return best; };
-    const behind = (pi) => { let best = -1; for (const q of others(pi)) if (P[q].pos < P[pi].pos && P[q].pos >= 1 && (best < 0 || P[q].pos > P[best].pos)) best = q; return best; };
     const leaderAhead = (pi) => { let best = -1; for (const q of others(pi)) if (P[q].pos > P[pi].pos && P[q].pos < END && (best < 0 || P[q].pos > P[best].pos)) best = q; return best; };
 
     // A forward move by dice. how = "roll" (a plain roll: may give an area effect) | "dice" (an event's dice: no area effect)
@@ -106,12 +120,6 @@ export function simulate3(board, options, games, seed) {
       if (T[to]) squareEvent(pi, to, T[to]);
       if (how === "roll" && winner < 0) areaEntry(pi, from, to);
     };
-    const backward = (pi, n) => { // Forest effect: never past Home; no square event, no area effect; a bump happens
-      const p = P[pi];
-      p.stuck = false;
-      p.pos = Math.max(0, p.pos - n);
-      if (p.pos === 0) p.home = false; else bump(pi, p.pos);
-    };
 
     const squareEvent = (pi, sq, t) => {
       const p = P[pi];
@@ -121,7 +129,7 @@ export function simulate3(board, options, games, seed) {
         case "slowNext": p.slow = true; break;
         case "doubleOthers": for (const q of others(pi)) P[q].dbl = true; break;
         case "jump": jumpTo(pi, t.to); if (t.then === "skip2") p.skip += 2; break;
-        case "card": p.cards++; p.got.square++; break;
+        case "card": if (receives(pi)) { p.cards++; p.got.square++; } break;
         case "nearest": { // R11: the next square of that category, and it applies
           let k = sq + 1;
           while (k <= LAST && !(T[k] && T[k].cat === t.target)) k++;
@@ -135,10 +143,12 @@ export function simulate3(board, options, games, seed) {
         case "swapMarket": { // R18
           if (p.cards > 0) {
             const q = pickPartner(pi, others(pi), true);
+            if (!receives(q)) break; // a person given a card is asked; no: it stays with the giver
             p.cards--; P[q].cards++; P[q].got.market++; A.marketMoves++;
           } else {
             const c = others(pi).filter((q) => P[q].cards > 0);
             if (!c.length) break;
+            if (!receives(pi)) break; // a person taking a card is asked first
             const q = pickPartner(pi, c, false);
             P[q].cards--; p.cards++; p.got.market++; A.marketMoves++;
           }
@@ -147,25 +157,21 @@ export function simulate3(board, options, games, seed) {
       }
     };
 
-    // R16: the first entry into an area by a plain roll gives its effect, after the square's own event, if the player is
-    // still in that area. An entry by an event gives nothing and does not use the area up.
+    // R16: the first entry into an area by a plain roll gives its bonus, after the square's own event, if the player is
+    // still in that area. An entry by an event gives nothing and does not use it up. M5: people only, if they take it.
     const areaEntry = (pi, from, to) => {
       const p = P[pi], a = AREA[to], fx = FX[a];
-      if (a === AREA[from] || !fx || p.done[a]) return;
+      if (a === AREA[from] || !fx || p.done[a] || !person(pi)) return;
       if (p.pos >= END || AREA[p.pos] !== a) { A.fxSkippedByEvent++; return; }
-      p.done[a] = true; p.fx++; A.fx[fx.type]++;
+      p.done[a] = true;
+      if (!quizzes(pi)) { p.refused.area++; return; }
+      p.fx++; A.fx[fx.type]++;
       switch (fx.type) {
-        case "gifted6": forward(pi, 6 + rollRun(pi), "dice"); break;
-        case "backward": if (cancels(pi)) { p.cards--; p.used.area++; } else p.back = true; break;
+        case "rollAgain": forward(pi, rollRun(pi), "dice"); break; // whatever was rolled counts as a 6
+        case "safe": p.safe = true; break;
         case "double": p.dbl = true; break;
-        case "swapAhead": { const q = ahead(pi); if (q >= 0 && P[q].pos - p.pos <= fx.range) swap(pi, q); else { p.cards++; p.got.seaside++; A.fxOther.card++; } break; }
-        case "swapBehind": {
-          const q = behind(pi);
-          if (q >= 0 && p.pos - P[q].pos <= fx.range) swap(pi, q);
-          else if (cancels(pi)) { p.cards--; p.used.area++; }
-          else { p.skip++; A.fxOther.loseTurn++; }
-          break;
-        }
+        case "swapAhead": { const q = ahead(pi); if (q >= 0 && P[q].pos - p.pos <= fx.range) swap(pi, q); else A.seasideNone++; break; }
+        case "extraTurn": p.extra = true; break;
       }
     };
 
@@ -175,13 +181,11 @@ export function simulate3(board, options, games, seed) {
       if (p.slow) { p.slow = false; forward(pi, 1, "roll"); return; } // R9 (7): exactly 1; a pending double or backward waits
       let n = given ?? rollRun(pi);
       if (p.dbl) { n *= 2; p.dbl = false; } // Mountains / square 72: never more than ×2
-      if (p.back) { p.back = false; backward(pi, n); return; }
       forward(pi, n, "roll");
     };
 
     const waitingTurn = (pi) => { // R1 / R6: at Home or stuck at the tree
       const p = P[pi], home = p.home;
-      if (!home && p.back) { moveTurn(pi); return; } // R6: a pending Forest move happens at once and frees you
       const free = () => { p.tries = 0; if (home) p.home = false; else p.stuck = false; p.homeRun = 0; p.treeRun = 0; };
       if (useCardWaiting(pi)) { p.cards--; p.used[home ? "home" : "tree"]++; free(); moveTurn(pi); return; }
       const r = d6();
@@ -208,13 +212,18 @@ export function simulate3(board, options, games, seed) {
     while (winner < 0 && round < s.maxRounds) {
       round++;
       for (let pi = 0; pi < s.players && winner < 0; pi++) {
-        const p = P[pi], before = p.pos;
-        if (p.skip > 0) { p.skip--; p.skipped++; }
-        else if (p.boat) boatTurn(pi);
-        else if (p.home || p.stuck) waitingTurn(pi);
-        else moveTurn(pi);
-        if (p.pos !== before) p.dry = 0; else if (++p.dry > p.maxDry) p.maxDry = p.dry;
-        if (s.turns && ++turnCount >= s.turns) return { players: P };
+        const p = P[pi];
+        for (let again = true; again && winner < 0; ) { // the Big City's bonus: one more whole turn, in the same round
+          const before = p.pos;
+          if (p.skip > 0) { p.skip--; p.skipped++; }
+          else if (p.boat) boatTurn(pi);
+          else if (p.home || p.stuck) waitingTurn(pi);
+          else moveTurn(pi);
+          if (p.pos !== before) p.dry = 0; else if (++p.dry > p.maxDry) p.maxDry = p.dry;
+          if (s.turns && ++turnCount >= s.turns) return { players: P };
+          again = p.extra && winner < 0;
+          if (again) { p.extra = false; A.extraTurns++; }
+        }
       }
       const li = leaderIdx();
       if (leader >= 0 && li !== leader) { A.leadChanges++; if (P[li].pos >= LATE) gLate++; }
@@ -244,6 +253,8 @@ export function simulate3(board, options, games, seed) {
       A.bumps += p.bumps; A.treeStuck += p.treeStuck; A.boatRides += p.boatRides;
       for (const k in A.cardGot) A.cardGot[k] += p.got[k];
       for (const k in A.cardUsed) A.cardUsed[k] += p.used[k];
+      for (const k in A.refused) A.refused[k] += p.refused[k];
+      A.shared += p.shared;
       p.sixRuns.forEach((v, k) => { A.sixRuns[k] += v; });
     }
   }
@@ -255,7 +266,7 @@ function record(q) {
   return {
     pos: q.pos, cards: q.cards, bumped: q.bumped, bumps: q.bumps, waitHome: q.waitHome, waitTree: q.waitTree, skipped: q.skipped,
     maxDry: q.maxDry, treeStuck: q.treeStuck, boatRides: q.boatRides, fx: q.fx, sixRuns: [...q.sixRuns],
-    got: { ...q.got }, used: { ...q.used },
+    got: { ...q.got }, used: { ...q.used }, refused: { ...q.refused }, shared: q.shared,
   };
 }
 
@@ -283,10 +294,12 @@ function summarize(s, A) {
     places: {
       treeStuckPerGame: per(A.treeStuck), boatRidesPerGame: per(A.boatRides), boatMissesPerGame: per(A.boatBack),
       pctWinsByBoat: f(100 * A.winsByBoat / n), areaEffectsPerGame: map(A.fx, (v) => per(v)),
-      seasideCardPerGame: per(A.fxOther.card), bigCityLoseTurnPerGame: per(A.fxOther.loseTurn), areaSkippedByEventPerGame: per(A.fxSkippedByEvent),
+      seasideNoSwapPerGame: per(A.seasideNone), forestBumpsKeptOffPerGame: per(A.shared), extraTurnsPerGame: per(A.extraTurns),
+      areaSkippedByEventPerGame: per(A.fxSkippedByEvent),
     },
     cards: {
       gotPerGame: map(A.cardGot, (v) => per(v)), usedPerGame: map(A.cardUsed, (v) => per(v)), swapMarketMovesPerGame: per(A.marketMoves),
+      refusedPerGame: map(A.refused, (v) => per(v)),
     },
     sixes: { runsOf3_4_5_6PerGame: A.sixRuns.map((v) => per(v, 3)) },
   };

@@ -6,9 +6,9 @@ import lf from "../data/lantern-festival.json";
 import { simulate3 } from "../tools/sim/engine3.mjs";
 
 interface P3 {
-  pos: number; home: boolean; cards: number; stuck: boolean; skip: number; slow: boolean; dbl: boolean; back: boolean;
+  pos: number; home: boolean; cards: number; stuck: boolean; skip: number; slow: boolean; dbl: boolean; safe: boolean;
   boat: boolean; tries: number; done: boolean[]; bumped: number; waitHome: number; waitTree: number; sixRuns: number[];
-  used: Record<string, number>; got: Record<string, number>;
+  used: Record<string, number>; got: Record<string, number>; refused: Record<string, number>; shared: number; extra: boolean;
 }
 // Areas: 0 Home Town, 1 Countryside, 2 Forest, 3 Mountains, 4 Seaside, 5 Big City.
 const HT = 0, CS = 1, FO = 2, MO = 3, SE = 4, BC = 5;
@@ -94,13 +94,9 @@ describe("v3 simulator: the fallen tree (R6)", () => {
     const P = play({ dice: [2], turns: 1, setup: [{ pos: 25 }, { pos: 27, stuck: true }] });
     expect([P[1].pos, P[1].stuck, P[0].stuck]).toEqual([0, false, true]);
   });
-  it("a pending Forest backward move happens at once and frees you", () => {
-    const [p] = play({ dice: [4], turns: 1, setup: [{ pos: 27, stuck: true, back: true }] });
-    expect([p.pos, p.stuck, p.back]).toEqual([23, false, false]);
-  });
-  it("entering the Forest on the tree: stuck, and the backward move is pending", () => {
-    const [p] = play({ dice: [6, 2], turns: 1, setup: [{ pos: 19, done: fresh(FO) }] });
-    expect([p.pos, p.stuck, p.back]).toEqual([27, true, true]);
+  it("entering the Forest on the tree: stuck all the same, with the Forest's bonus", () => {
+    const [p] = play({ dice: [6, 2], turns: 1, setup: [{ pos: 19, done: fresh(FO) }], types: ["quiz"] });
+    expect([p.pos, p.stuck, p.safe]).toEqual([27, true, true]);
   });
 });
 
@@ -138,59 +134,75 @@ describe("v3 simulator: event squares (R8–R11, R14)", () => {
   it("R14: card squares 30, 45, 85 give one", () => {
     expect(play({ dice: [5], turns: 1, setup: [{ pos: 40 }] })[0].cards).toBe(1);
   });
+  it("M5: a person receives a card only after the quiz; without it, no card (a robot just receives it)", () => {
+    expect(play({ dice: [5], turns: 1, setup: [{ pos: 40 }], types: ["quiz"] })[0].cards).toBe(1);
+    const [n] = play({ dice: [5], turns: 1, setup: [{ pos: 40 }], types: ["noquiz"] });
+    expect([n.cards, n.got.square, n.refused.card]).toEqual([0, 0, 1]);
+  });
+  it("M5: a person without the quiz never uses a card (Home, the tree, a red square)", () => {
+    const [h] = play({ dice: [3], turns: 1, setup: [{ ...HOME }], types: ["noquiz"] });
+    expect([h.pos, h.cards]).toEqual([0, 1]);
+    const [r] = play({ dice: [1], turns: 1, setup: [{ pos: 48, cards: 1 }], types: ["noquiz"] });
+    expect([r.pos, r.cards]).toEqual([31, 1]);
+  });
 });
 
-describe("v3 simulator: area effects (R16, owner 25 Nov 2026)", () => {
-  it("Countryside: a gifted 6 + a new roll, one move (8 +3 -> 11, then 6+4 -> 21)", () => {
-    const [p] = play({ dice: [3, 4], turns: 1, setup: [{ pos: 8, done: fresh(CS) }] });
-    expect([p.pos, p.done[CS]]).toEqual([21, true]);
+describe("v3 simulator: area bonuses (R16; Math mode M5, owner 29 Nov 2026: people only, after the quiz)", () => {
+  const Q = ["quiz"];
+  it("Countryside: whatever you rolled counts as a 6: roll once more and move by that roll (8 +3 -> 11, then 4 -> 15)", () => {
+    const [p] = play({ dice: [3, 4], turns: 1, setup: [{ pos: 8, done: fresh(CS) }], types: Q });
+    expect([p.pos, p.done[CS]]).toEqual([15, true]);
+    const [s6] = play({ dice: [3, 6, 2], turns: 1, setup: [{ pos: 8, done: fresh(CS) }], types: Q });
+    expect(s6.pos).toBe(19); // a 6 keeps rolling: 11 + 6 + 2
   });
-  it("the gifted 6 is an event: it carries you into the Forest with no Forest effect, and the Forest is not used up", () => {
-    const [p] = play({ dice: [4, 5], turns: 1, setup: [{ pos: 9, done: fresh(CS, FO) }] });
-    expect([p.pos, p.back, p.done[FO]]).toEqual([24, false, false]);
+  it("the Countryside's roll is a move by dice: its square acts (8 +2 -> 10 -> 16, then 1 -> 17 -> 33), no Forest bonus", () => {
+    const [p] = play({ dice: [2, 1], turns: 1, setup: [{ pos: 8, done: fresh(CS, FO) }], types: Q });
+    expect([p.pos, p.safe, p.done[FO]]).toEqual([33, false, false]);
+    const [f] = play({ dice: [4, 6, 4], turns: 1, setup: [{ pos: 9, done: fresh(CS, FO) }], types: Q });
+    expect([f.pos, f.safe, f.done[FO]]).toEqual([23, false, false]); // carried into the Forest: not used up
   });
-  it("Forest: your next move goes backward (no square event where you land), never past Home", () => {
-    const [p] = play({ dice: [4, 3], turns: 2, setup: [{ pos: 21, done: fresh(FO) }], players: 1 });
-    expect([p.pos, p.back]).toEqual([22, false]);
-    const [h] = play({ dice: [6, 6, 6, 6, 1], turns: 1, setup: [{ pos: 24, back: true }] });
-    expect([h.pos, h.home]).toEqual([0, false]);
+  it("robots get no area bonus (and the area stays as it was); a person without the quiz enters without it", () => {
+    const [r] = play({ dice: [3], turns: 1, setup: [{ pos: 8, done: fresh(CS) }] });
+    expect([r.pos, r.done[CS]]).toEqual([11, false]);
+    const [n] = play({ dice: [3, 4], turns: 1, setup: [{ pos: 8, done: fresh(CS) }], types: ["noquiz"] });
+    expect([n.pos, n.done[CS], n.refused.area]).toEqual([11, true, 1]);
   });
-  it("Forest: the robot cancels it with its card", () => {
-    const [p] = play({ dice: [4], turns: 1, setup: [{ pos: 21, cards: 1, done: fresh(FO) }] });
-    expect([p.back, p.cards, p.used.area]).toEqual([false, 0, 1]);
+  it("Forest: while you stay in the Forest, nobody can bump you (the player landing shares the square)", () => {
+    const P = play({ dice: [3], turns: 1, setup: [{ pos: 22 }, { pos: 25, safe: true }], types: ["robot", "quiz"] });
+    expect([P[0].pos, P[1].pos, P[1].bumped, P[1].shared]).toEqual([25, 25, 0, 1]);
+    const O = play({ dice: [3], turns: 1, setup: [{ pos: 40 }, { pos: 43, safe: true }], types: ["robot", "quiz"] });
+    expect([O[0].pos, O[1].pos, O[1].bumped]).toEqual([43, 0, 1]); // out of the Forest: bumped as usual
+    const [e] = play({ dice: [4], turns: 1, setup: [{ pos: 21, done: fresh(FO) }], types: Q });
+    expect([e.pos, e.safe]).toEqual([25, true]);
   });
   it("Mountains: the next roll counts double", () => {
-    const [p] = play({ dice: [5, 3], turns: 2, setup: [{ pos: 36, done: fresh(MO) }], players: 1 });
+    const [p] = play({ dice: [5, 3], turns: 2, setup: [{ pos: 36, done: fresh(MO) }], players: 1, types: Q });
     expect(p.pos).toBe(47);
   });
-  it("Seaside: swap with the player just in front within 20; otherwise (or leading) a card", () => {
-    const P = play({ dice: [4], turns: 1, setup: [{ pos: 54, done: fresh(SE) }, { pos: 70 }, { pos: 90 }] });
-    expect([P[0].pos, P[1].pos]).toEqual([70, 58]);
-    const Q = play({ dice: [4], turns: 1, setup: [{ pos: 54, done: fresh(SE) }, { pos: 80 }] });
-    expect([Q[0].pos, Q[0].cards]).toEqual([58, 1]);
+  it("Seaside: swap with the player just in front within 10; otherwise nothing (no card)", () => {
+    const P = play({ dice: [4], turns: 1, setup: [{ pos: 54, done: fresh(SE) }, { pos: 65 }, { pos: 90 }], types: ["quiz", "robot", "robot"] });
+    expect([P[0].pos, P[1].pos]).toEqual([65, 58]);
+    const N = play({ dice: [4], turns: 1, setup: [{ pos: 54, done: fresh(SE) }, { pos: 70 }], types: ["quiz", "robot"] });
+    expect([N[0].pos, N[0].cards, N[1].pos]).toEqual([58, 0, 70]);
   });
-  it("Big City: swap with the player just behind within 10; otherwise lose your next turn (the card cancels that)", () => {
-    const P = play({ dice: [5], turns: 1, setup: [{ pos: 75, done: fresh(BC) }, { pos: 73 }] });
-    expect([P[0].pos, P[1].pos]).toEqual([73, 80]);
-    const Q = play({ dice: [5], turns: 1, setup: [{ pos: 75, done: fresh(BC) }, { pos: 40 }] });
-    expect([Q[0].pos, Q[0].skip]).toEqual([80, 1]);
-    const C = play({ dice: [5], turns: 1, setup: [{ pos: 75, cards: 1, done: fresh(BC) }, { pos: 40 }] });
-    expect([C[0].skip, C[0].cards]).toEqual([0, 0]);
+  it("Big City: one more whole turn as soon as this turn ends, in the same round", () => {
+    const P = play({ dice: [5, 2, 1], turns: 3, setup: [{ pos: 75, done: fresh(BC) }, { pos: 10 }], types: ["quiz", "robot"] });
+    expect([P[0].pos, P[0].extra, P[1].pos]).toEqual([82, false, 11]);
   });
-  it("entering an area through a square's event gives nothing and does not use it up (17 -> 33, 20 -> 36, 69 -> 97)", () => {
-    const [a] = play({ dice: [3], turns: 1, setup: [{ pos: 14, done: fresh(CS, FO) }] });
-    expect([a.pos, a.back, a.done[FO]]).toEqual([33, false, false]);
-    const [b] = play({ dice: [2], turns: 1, setup: [{ pos: 67, done: fresh(BC) }] });
-    expect([b.pos, b.boat, b.skip, b.done[BC]]).toEqual([97, true, 0, false]);
+  it("entering an area through a square's event gives nothing and does not use it up (17 -> 33, 69 -> 97)", () => {
+    const [a] = play({ dice: [3], turns: 1, setup: [{ pos: 14, done: fresh(CS, FO) }], types: Q });
+    expect([a.pos, a.safe, a.done[FO]]).toEqual([33, false, false]);
+    const [b] = play({ dice: [2], turns: 1, setup: [{ pos: 67, done: fresh(BC) }], types: Q });
+    expect([b.pos, b.boat, b.extra, b.done[BC]]).toEqual([97, true, false, false]);
   });
-  it("a roll into a new area whose square's event takes you out of it: no effect (8 +9 -> 17 -> 33)", () => {
-    const [p] = play({ dice: [6, 3], turns: 1, setup: [{ pos: 8, done: fresh(CS, FO) }] });
-    expect([p.pos, p.back, p.done[CS], p.done[FO]]).toEqual([33, false, false, false]);
+  it("a roll into a new area whose square's event takes you out of it: no bonus (8 +9 -> 17 -> 33)", () => {
+    const [p] = play({ dice: [6, 3], turns: 1, setup: [{ pos: 8, done: fresh(CS, FO) }], types: Q });
+    expect([p.pos, p.safe, p.done[CS], p.done[FO]]).toEqual([33, false, false, false]);
   });
   it("each area once per player: entering again gives nothing; Home Town has none", () => {
-    const [p] = play({ dice: [4], turns: 1, setup: [{ pos: 21 }] });
-    expect(p.back).toBe(false);
-    const [h] = play({ dice: [6, 3], turns: 1, setup: [{ ...HOME, done: fresh(HT) }] });
+    const [p] = play({ dice: [4], turns: 1, setup: [{ pos: 21 }], types: Q });
+    expect(p.safe).toBe(false);
+    const [h] = play({ dice: [6, 3], turns: 1, setup: [{ ...HOME, cards: 0, done: fresh(HT) }], types: Q });
     expect(h.pos).toBe(3);
   });
 });
@@ -221,6 +233,12 @@ describe("v3 simulator: the Dragon Boat (R17) and the Swap Market (R18)", () => 
     expect([T[0].cards, T[1].cards]).toEqual([1, 1]);
     const N = play({ dice: [1], turns: 1, setup: [{ pos: 78 }, { pos: 10 }] });
     expect([N[0].cards, N[1].cards]).toEqual([0, 0]);
+  });
+  it("M5: a person without the quiz takes no card, and a card given to them stays with the giver", () => {
+    const T = play({ dice: [1], turns: 1, setup: [{ pos: 78 }, { pos: 10, cards: 2 }], types: ["noquiz", "robot"] });
+    expect([T[0].cards, T[1].cards, T[0].refused.card]).toEqual([0, 2, 1]);
+    const G = play({ dice: [1], turns: 1, setup: [{ pos: 78, cards: 1 }, { pos: 10 }], types: ["robot", "noquiz"] });
+    expect([G[0].cards, G[1].cards, G[1].refused.card]).toEqual([1, 0, 1]);
   });
   it("robot: gives to the player furthest behind; takes from the leader among the players holding a card", () => {
     const G = play({ dice: [1], turns: 1, setup: [{ pos: 78, cards: 1 }, { pos: 50 }, { pos: 20 }, { pos: 90 }] });

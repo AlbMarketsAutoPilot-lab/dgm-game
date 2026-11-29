@@ -6,7 +6,7 @@ import type { Area, Board3, Tile3, TileType3 } from "./types";
 const TYPES: readonly TileType3[] = [
   "slowNext", "jump", "tree", "card", "nearest", "swapLeader", "rollSum", "dragonBoat", "doubleOthers", "swapMarket",
 ];
-const EFFECTS = ["gifted6", "backward", "double", "swapAhead", "swapBehind"];
+const EFFECTS = ["rollAgain", "safe", "double", "swapAhead", "extraTurn"];
 
 function fail(id: string, msg: string): never {
   throw new Error(`Destination "${id}": ${msg}`);
@@ -52,11 +52,7 @@ export function parseBoard3(json: unknown): Board3 {
     next = a.to + 1;
     if (a.effect === null) continue;
     if (!EFFECTS.includes(a.effect.type)) fail(id, `area ${a.name}: unknown effect ${String(a.effect.type)}`);
-    if (a.effect.type === "swapAhead" || a.effect.type === "swapBehind") {
-      if (!int(a.effect.range) || a.effect.range < 1) fail(id, `area ${a.name}: a swap needs a range`);
-      const other = a.effect.type === "swapAhead" ? "card" : "loseTurn";
-      if (a.effect.otherwise !== other) fail(id, `area ${a.name}: otherwise must be ${other}`);
-    }
+    if (a.effect.type === "swapAhead" && (!int(a.effect.range) || a.effect.range < 1)) fail(id, `area ${a.name}: a swap needs a range`);
   }
   if (next !== b.endTile) fail(id, `areas must end at square ${b.lastTile}`);
   if (areas[0].effect !== null) fail(id, "the first area (Home Town) has no effect");
