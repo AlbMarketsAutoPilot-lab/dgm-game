@@ -1,0 +1,318 @@
+// Math mode, the quiz screen (M3, docs/prompts/MathMode.md §4 and Step M2): it covers the whole game screen in the
+// game's paper and ink, like a Jeopardy board. Chapter choice (the next 4 in course order) → introduction → the board of
+// 6 squares (Easy 1 · Medium 3 · Hard 6, any order) → a question with 4 answers → "Right!" or the correction → after
+// the 6th answer, "Quiz complete!" (the bonus is joined there in M5). "Dismiss quiz" is on every screen, with a warning, at the far left of the bar (owner, 29 Nov 2026).
+// Mr. Lin appears only as his picture, in the blue bar of the introduction and the corrections, as in the game (owner,
+// 29 Nov 2026: not inside the text): no quote, no voice.
+// Every text below is owner-approved (29 Nov 2026), word for word.
+import "./quiz.css";
+import { esc } from "../render/html";
+import { artCss, artFor } from "../render/art";
+import { PUNISH, REWARD } from "../render/palette";
+import { A, C, INK } from "../render/art-kit";
+import face from "../assets/guide/mr-lin.webp";
+import { loadChapter, type ChapterEntry, type Level } from "../math/course";
+import { Quiz } from "../math/quiz";
+
+const pts = (n: number) => `${n} ${n === 1 ? "point" : "points"}`;
+
+const QT = {
+  chooseTitle: "Choose a chapter",
+  chooseSub: "Answer all 6 questions to get the bonus. Right or wrong, it counts!",
+  soon: "Coming soon",
+  start: "Start the questions",
+  backToQuestions: "Back to the questions",
+  level: { easy: "Easy", medium: "Medium", hard: "Hard" } as Record<Level, string>,
+  pointsLine: (p: number, t: number) => `Points: ${p} of ${t}`,
+  seeIntro: "See the introduction",
+  tooFast: "You are going too fast. Think a bit more.",
+  right: (p: number) => `Right! You get ${pts(p)}.`,
+  next: "Choose the next question",
+  notQuite: "Not quite",
+  rightAnswer: "Right answer:",
+  understand: "I understand",
+  readFirst: "Please read the correction first.",
+  dismiss: "Dismiss quiz",
+  stopTitle: "Stop the quiz?",
+  stopText: "If you stop now you will not get the bonus.",
+  cont: "Continue quiz",
+  doneTitle: "Quiz complete! Bonus earned!",
+  doneText: (r: number, n: number, p: number) =>
+    `You answered ${r} of ${n} questions right. You got ${pts(p)}! You can see your points, gifts and ratings in the Records.`,
+  backToGame: "Back to the game",
+};
+
+export interface QuizResult {
+  chapter: string;
+  /** All 6 answered: the quiz counts (the bonus). */
+  done: boolean;
+  points: number;
+  total: number;
+  /** Right or wrong per question, in the chapter's order (null = not answered). */
+  right: (boolean | null)[];
+}
+
+/** Text → HTML with exponents drawn as raised digits (the game's handwriting font has no ² ³ … of its own). */
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const m = (t: string) => esc(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`);
+/** Plain text → HTML: a new line is a line break, **…** is bold. */
+const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+/** The game's own pictures (the Lantern Festival's lanterns): Math mode is part of the game (owner, 29 Nov 2026). */
+let artStyled = false;
+function styleArt(): void {
+  if (artStyled) return;
+  artStyled = true;
+  const st = document.createElement("style");
+  st.textContent = artCss();
+  document.head.append(st);
+}
+const pic = (name: string, cls: string) => `<div class="qz-pic ${cls}" aria-hidden="true">${artFor(name, "")}</div>`;
+/** The level's paper lantern on each question square (owner, 29 Nov 2026): green Easy, yellow Medium, red Hard,
+ * swaying like the game's lanterns (still with "reduce motion"). The colour is never alone: the column says the level. */
+const LANTERN: Record<Level, [string, string]> = { easy: ["#6fb352", "#4e8c38"], medium: [C.yellow, "#c99a1c"], hard: [C.red, "#a8322b"] };
+const lantern = (l: Level) => {
+  const [fill, rib] = LANTERN[l], x = 15, y = 1, o = `stroke="${INK}" stroke-linejoin="round" stroke-linecap="round"`;
+  let ribs = "";
+  for (const k of [-0.62, -0.22, 0.22, 0.62]) ribs += `<path d="M${x + k * 10} ${y + 9.8}q${k * 5.5} 7.2 0 14.4" fill="none" stroke="${rib}" stroke-width=".9"/>`;
+  return `<svg class="art qz-lantern" viewBox="0 0 30 40" aria-hidden="true"><g${A("sway", { r: 7, d: 2.4, o: [x, y] })}>`
+    + `<path d="M${x} ${y}v6" ${o} stroke-width="1.3"/>`
+    + `<ellipse cx="${x}" cy="${y + 17}" rx="10.5" ry="8.6" fill="${fill}" ${o} stroke-width="1.5"/>${ribs}`
+    + `<path d="M${x - 7.4} ${y + 14.5}q1.4-3.6 4.6-4.8" fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-linecap="round"/>`
+    + `<rect x="${x - 4.5}" y="${y + 6.2}" width="9" height="3" rx="1" fill="${C.gold}" ${o} stroke-width="1.2"/>`
+    + `<rect x="${x - 4.5}" y="${y + 24.8}" width="9" height="3" rx="1" fill="${C.gold}" ${o} stroke-width="1.2"/>`
+    + [-2, -1, 0, 1, 2].map((k) => `<path d="M${x + k * 0.5} ${y + 28}l${k * 0.7} 6" stroke="#d9a520" stroke-width=".9" stroke-linecap="round"/>`).join("")
+    + `</g></svg>`;
+};
+/** The game's own marks of good and bad squares, as drawn on the board (overview.ts): a filled green ▲ / red ▼. */
+const mark = (ok: boolean) => `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${ok ? "M0 14L10 0 20 14z" : "M0 0l10 14L20 0z"}" fill="${ok ? REWARD : PUNISH}"/></svg>`;
+const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""></div>`;
+
+/**
+ * Shows the quiz over `host` (the whole game screen) and resolves when it is closed: after "Back to the game", or
+ * "Dismiss quiz" (then `done` is false). `offered`: the 4 chapters to choose from.
+ */
+export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number } = {}): Promise<QuizResult | null> {
+  styleArt();
+  return new Promise((resolve) => {
+    const root = document.createElement("section");
+    root.className = "quiz";
+    root.setAttribute("role", "dialog");
+    root.setAttribute("aria-modal", "true");
+    host.append(root);
+    let quiz: Quiz | null = null;
+    let entry: ChapterEntry | null = null;
+    let justAnswered = -1;
+
+    const result = (): QuizResult | null => quiz && entry
+      ? { chapter: entry.id, done: quiz.done, points: quiz.points, total: quiz.total, right: quiz.slots.map((s) => s.right) }
+      : null;
+    /** Fits the screen now shown again when the window changes (the question's layout). */
+    let refit: (() => void) | null = null;
+    const onResize = () => refit?.();
+    addEventListener("resize", onResize);
+    const close = (r: QuizResult | null) => { removeEventListener("resize", onResize); root.remove(); resolve(r); };
+
+    function frame(body: string, buttons = "", cls = "", withLin = false): void {
+      refit = null;
+      const head = quiz && entry
+        ? `<div class="qz-where"><small>${esc(entry.number)}</small> ${esc(entry.short)}</div><div class="qz-points">${esc(QT.pointsLine(quiz.points, quiz.total))}</div>`
+        : `<h2 class="qz-where qz-htitle">${esc(QT.chooseTitle)}</h2>`;
+      root.innerHTML = `<header class="qz-head"><button class="qz-stop">${esc(QT.dismiss)}</button>${head}${withLin ? lin : ""}</header>
+        <div class="qz-body ${cls}">${body}</div>${buttons ? `<div class="qz-buttons">${buttons}</div>` : ""}`;
+      root.querySelector<HTMLButtonElement>(".qz-stop")!.onclick = stop;
+      root.querySelector<HTMLElement>(".qz-buttons button.primary")?.focus({ preventScroll: true });
+    }
+    const on = (sel: string, f: (b: HTMLButtonElement) => void) =>
+      root.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => (b.onclick = () => f(b)));
+    const note = (text: string) => {
+      const n = root.querySelector<HTMLElement>(".qz-note")!;
+      n.textContent = text;
+      n.hidden = false;
+      refit?.(); // the note takes room on the correction: the screen fits itself again
+    };
+
+    function choose(): void {
+      const cards = offered.map((e, i) => {
+        const ready = !!loadChapter(e);
+        return `<button class="qz-chapter" data-i="${i}" ${ready ? "" : 'aria-disabled="true"'}>
+          <span class="qz-num">${esc(e.number)}</span>
+          <span class="qz-cname">${esc(e.short)}</span>
+          <span class="qz-lesson">Lesson ${esc(e.lesson.number)} · ${esc(e.lesson.short)}</span>
+          ${ready ? "" : `<span class="qz-soon">${esc(QT.soon)}</span>`}</button>`;
+      }).join("");
+      frame(`${pic("lanterns", "qz-top")}<p class="qz-sub">${esc(QT.chooseSub)}</p><div class="qz-chapters">${cards}</div>`, "", "qz-choose");
+      on(".qz-chapter", (b) => {
+        const e = offered[Number(b.dataset.i)], ch = loadChapter(e);
+        if (!ch) return;
+        entry = e;
+        quiz = new Quiz(ch, 0, opts.now, opts.rnd);
+        intro(true);
+      });
+    }
+
+    /** `back`: where "Back to the questions" leads (the board, or the question that was open: its 15 seconds go on). */
+    function intro(first: boolean, back: () => void = board): void {
+      const ch = quiz!.chapter;
+      const parts = ch.intro.map((p) => `<h3>${esc(p.heading)}</h3><p>${rich(p.text)}</p>`).join("");
+      frame(`<article class="qz-card qz-intro">${parts}</article>`,
+        `<button class="primary qz-go">${esc(first ? QT.start : QT.backToQuestions)}</button>`, "qz-read", true);
+      on(".qz-go", () => back());
+    }
+
+    function board(): void {
+      const q = quiz!;
+      const cols = (["easy", "medium", "hard"] as Level[]).map((lv) => {
+        const cells = q.slots.map((s, i) => ({ s, i })).filter((x) => x.s.q.level === lv).map(({ s, i }) => {
+          // once answered, the lantern turns into the result (owner, 29 Nov 2026): the game's green ▲ / red ▼, floating gently
+          // where the lantern was; the square just answered shows the change (the lantern fades, the mark grows)
+          const fresh = i === justAnswered;
+          const top = s.right === null ? lantern(lv)
+            : `<span class="qz-res${fresh ? " fresh" : ""}">${fresh ? `<span class="qz-was">${lantern(lv)}</span>` : ""}<span class="a-bob" style="--a:${s.right ? 3 : -3};--d:1.6">${mark(!!s.right)}</span></span>`;
+          return `<button class="qz-sq ${lv}${s.right === null ? "" : " used"}" data-i="${i}" ${s.right === null ? "" : 'aria-disabled="true"'}><span class="qz-sqin">${top}<b>${esc(pts(s.q.points))}</b></span></button>`;
+        }).join("");
+        return `<div class="qz-col"><h3 class="qz-lv ${lv}">${esc(QT.level[lv])}</h3>${cells}</div>`;
+      }).join("");
+      justAnswered = -1;
+      frame(`<div class="qz-board">${cols}</div>`, `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, "qz-boardwrap");
+      on(".qz-sq", (b) => {
+        const i = Number(b.dataset.i);
+        if (q.slots[i].right === null) ask(i);
+      });
+      on(".qz-intro-again", () => intro(false));
+    }
+
+    function ask(i: number): void {
+      quiz!.ask(i);
+      question(i);
+    }
+    // owner, 29 Nov 2026: nothing but the question and its answers (no level tag, no lantern: the text gets the room);
+    // the note shows only after a tap that came too fast, and "See the introduction" is here too
+    function question(i: number): void {
+      const q = quiz!, s = q.slots[i];
+      const opts = s.options.map((o, k) => `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
+      frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
+        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${m(s.q.question)}</h2></div><p class="qz-note" role="status" hidden></p></div>
+        <div class="qz-opts${s.options.some((o) => o.length > 14) ? " one-col" : ""}">${opts}</div>`,
+        `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
+      on(".qz-intro-again", () => intro(false, () => question(i)));
+      on(".qz-opt", (b) => {
+        const r = q.answer(s.options[Number(b.dataset.k)]);
+        if (r === "early") return note(QT.tooFast);
+        justAnswered = i;
+        if (r === "right") return q.done ? finish(s.q.points) : right(s.q.points, i);
+        correction(i);
+      });
+      refit = fitQuestion;
+      fitQuestion();
+    }
+
+    /**
+     * Long questions (owner, 29 Nov 2026): the answers are always in view. A question that fits above its answers keeps the
+     * plain layout. One that does not: on screens wider than tall, two columns (the question on the left, the answers
+     * stacked on the right); upright, the answers stay at the bottom. Then the question's text gets smaller, down to a size
+     * still easy to read, and only then scrolls in its own area, with a soft paper fade at its edge while more is below.
+     */
+    function fitQuestion(): void {
+      const body = root.querySelector<HTMLElement>(".qz-ask"), text = root.querySelector<HTMLElement>(".qz-qtext");
+      if (!body || !text) return;
+      body.classList.remove("long", "cols");
+      body.style.removeProperty("--qf");
+      if (body.scrollHeight <= body.clientHeight + 1) return;
+      body.classList.add("long");
+      if (body.clientWidth > body.clientHeight * 1.2) body.classList.add("cols");
+      for (const f of [0.92, 0.85, 0.78, 0.72]) {
+        if (text.scrollHeight <= text.clientHeight + 1) break;
+        body.style.setProperty("--qf", String(f));
+      }
+      const fade = () => text.classList.toggle("more", text.scrollTop + text.clientHeight < text.scrollHeight - 2);
+      text.onscroll = fade;
+      fade();
+    }
+
+    /** "Right!": as on the board, the question's lantern turns into the game's green ▲, floating gently (owner, 29 Nov 2026). */
+    const turned = (l: Level, ok: boolean) =>
+      `<div class="qz-res fresh qz-big" aria-hidden="true"><span class="qz-was">${lantern(l)}</span><span class="a-bob" style="--a:${ok ? 3 : -3};--d:1.6">${mark(ok)}</span></div>`;
+
+    function right(p: number, i: number): void {
+      const s = quiz!.slots[i];
+      frame(`${turned(s.q.level, true)}<p class="qz-stamp">${esc(QT.right(p))}</p>
+        <article class="qz-card qz-ok"><p class="qz-qsmall">${m(s.q.question)}</p><p class="qz-right"><b>${m(s.q.answer)}</b></p></article>`, `<button class="primary qz-go">${esc(QT.next)}</button>`, "qz-mid", true); // part of the correction: Mr. Lin in the bar (owner, 29 Nov 2026)
+      refit = fitMid;
+      fitMid();
+      on(".qz-go", () => board());
+    }
+
+    /** "Not quite" (owner, 29 Nov 2026: as "Right!"): the lantern turns into the red ▼; the picked answer and what was wrong
+     * with it, then the right answer and why. A long question's recap goes first when the screen is short. */
+    function correction(i: number): void {
+      const s = quiz!.slots[i], why = s.q.wrong.find((w) => w.option === s.picked)!;
+      frame(`${turned(s.q.level, false)}<h2 class="qz-title qz-bad">${esc(QT.notQuite)}</h2>
+        <article class="qz-card qz-fix"><p class="qz-qsmall">${m(s.q.question)}</p>
+          <p class="qz-why"><b class="qz-picked">${m(s.picked ?? "")}</b> ${m(why.text)}</p>
+          <p class="qz-right"><b>${esc(QT.rightAnswer)}</b> ${m(s.q.right)}</p></article><p class="qz-note" role="status" hidden></p>`,
+        `<button class="primary qz-go">${esc(QT.understand)}</button>`, "qz-mid qz-wrong", true);
+      on(".qz-go", () => {
+        if (!quiz!.canClose()) return note(QT.readFirst);
+        if (quiz!.done) finish(0);
+        else board();
+      });
+      refit = fitMid;
+      fitMid();
+    }
+
+    /**
+     * "Right!" and "Not quite" on a screen too small for them (owner, 29 Nov 2026: long corrections in the higher grades):
+     * first the question's recap goes (the player has just read it), then the ▲ / ▼; if the explanation is still too
+     * long, only the card scrolls, with a soft paper fade while more is below. The title and the button stay in view.
+     */
+    function fitMid(): void {
+      const body = root.querySelector<HTMLElement>(".qz-mid"), card = body?.querySelector<HTMLElement>(".qz-card");
+      if (!body || !card) return;
+      body.classList.remove("tight", "tighter", "scroll");
+      for (const c of ["tight", "tighter", "scroll"]) {
+        if (body.scrollHeight <= body.clientHeight + 1) break;
+        body.classList.add(c);
+      }
+      const fade = () => card.classList.toggle("more", card.scrollTop + card.clientHeight < card.scrollHeight - 2);
+      card.onscroll = fade;
+      fade();
+    }
+
+    /** "Quiz complete!": the festival's lanterns, and the 6 answers as the board left them (▲ / ▼ on their level's colour). */
+    function finish(lastRight: number): void {
+      const q = quiz!;
+      frame(`${pic("lanterns", "qz-mid-pic")}${lastRight ? `<p class="qz-stamp">${esc(QT.right(lastRight))}</p>` : ""}
+        <h2 class="qz-title qz-done">${esc(QT.doneTitle)}</h2>
+        <div class="qz-tally" aria-hidden="true">${(["easy", "medium", "hard"] as Level[]).map((l) => q.slots.filter((x) => x.q.level === l)
+          .map((x) => `<span class="qz-tile ${l}">${mark(!!x.right)}<b>${esc(pts(x.right ? x.q.points : 0))}</b></span>`).join("")).join("")}</div>
+        <p class="qz-sub">${esc(QT.doneText(q.rightCount, q.slots.length, q.points))}</p>`,
+        `<button class="primary qz-go">${esc(QT.backToGame)}</button>`, "qz-mid", lastRight > 0); // "Right!" is part of the correction: Mr. Lin
+      root.querySelector(".qz-stop")?.remove(); // the quiz is done: nothing left to dismiss
+      // a small screen: the lanterns' picture goes first
+      refit = () => {
+        const body = root.querySelector<HTMLElement>(".qz-mid");
+        if (!body) return;
+        body.classList.remove("tight");
+        if (body.scrollHeight > body.clientHeight + 1) body.classList.add("tight");
+      };
+      refit();
+      on(".qz-go", () => close(result()));
+    }
+
+    /** "Stop the quiz?" is a dialogue (owner, 29 Nov 2026): Mr. Lin's own panel head, as when the game asks about a Bonus card. */
+    function stop(): void {
+      const w = document.createElement("div");
+      w.className = "qz-warn-back";
+      w.innerHTML = `<div class="qz-warn" role="alertdialog" aria-labelledby="qz-warn-t"><header class="gp-head qz-warn-head"><p class="gp-name">Mr. Lin</p>${lin.replace("qz-face", "gp-face")}</header><h2 id="qz-warn-t" class="qz-title">${esc(QT.stopTitle)}</h2>
+        <p class="qz-sub">${esc(QT.stopText)}</p>
+        <div class="qz-buttons"><button class="qz-yes">${esc(QT.dismiss)}</button><button class="primary qz-no">${esc(QT.cont)}</button></div></div>`;
+      root.append(w);
+      w.querySelector<HTMLButtonElement>(".qz-no")!.focus();
+      w.querySelector<HTMLButtonElement>(".qz-yes")!.onclick = () => close(result() ? { ...result()!, done: false } : null);
+      // "Continue quiz": only the warning closes; the screen under it stays as it was (its 15 seconds go on)
+      w.querySelector<HTMLButtonElement>(".qz-no")!.onclick = () => w.remove();
+    }
+
+    choose();
+  });
+}

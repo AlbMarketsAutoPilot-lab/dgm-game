@@ -1,0 +1,87 @@
+// Math mode (M2–M3): the course file, the sample chapter's math, and the quiz rules (docs/prompts/MathMode.md §4).
+import { describe, expect, it } from "vitest";
+import { COURSE, loadChapter } from "../src/math/course";
+import { MIN_MS, Quiz } from "../src/math/quiz";
+
+/** Works out an option like "250,000", "6 × 10²", "10³" or "10 × 3". */
+const value = (s: string): number => s.split("×").map((f) => {
+  const t = f.trim().replace(/,/g, "");
+  const m = /^10([²³⁴⁵⁶⁷⁸⁹])$/.exec(t);
+  return m ? 10 ** "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(m[1]) : Number(t);
+}).reduce((a, b) => a * b, 1);
+
+const entry = COURSE.find((e) => e.id === "g5-1.1.3")!;
+const ch = loadChapter(entry)!;
+
+describe("course", () => {
+  it("is in course order with unique ids carrying the grade", () => {
+    expect(COURSE.map((e) => e.number)).toEqual(["1.1.1", "1.1.2", "1.1.3", "1.1.4"]);
+    expect(new Set(COURSE.map((e) => e.id)).size).toBe(COURSE.length);
+    for (const e of COURSE) expect(e.id).toBe(`${e.grade.id}-${e.number}`);
+  });
+  it("chapter 1.1.3 has 2 easy, 2 medium, 2 hard questions worth 20 points", () => {
+    expect(ch.id).toBe(entry.id);
+    const q = ch.sets[0].questions;
+    expect(q.map((x) => `${x.level}:${x.points}`).sort()).toEqual(["easy:1", "easy:1", "hard:6", "hard:6", "medium:3", "medium:3"]);
+  });
+  it("every question has 4 different options and exactly one right", () => {
+    for (const q of ch.sets[0].questions) {
+      const opts = [q.answer, ...q.wrong.map((w) => w.option)];
+      expect(new Set(opts).size).toBe(4);
+      expect(q.wrong.every((w) => w.text.length > 0) && q.right.length > 0).toBe(true);
+    }
+  });
+  it("the math of 1.1.3 is right", () => {
+    const [e1, e2, m1, m2, h1, h2] = ch.sets[0].questions;
+    expect(value("7 × 100")).toBe(value(e1.answer));
+    expect(value("6 × 10²")).toBe(value(e2.answer));
+    expect(value("250 × 1,000")).toBe(value(m1.answer));
+    expect(38 * value(m2.answer)).toBe(38_000);
+    for (const w of m2.wrong) expect(38 * value(w.option)).not.toBe(38_000);
+    expect(24 * value("10³")).toBe(value(h1.answer));
+    for (const w of [e1, e2, m1, h1].flatMap((q) => q.wrong.map((w) => [q, w] as const)))
+      expect(value(w[1].option)).not.toBe(value(w[0].answer));
+    const all = [h2.answer, ...h2.wrong.map((w) => w.option)].map(value);
+    expect(Math.max(...all)).toBe(value(h2.answer));
+    expect(new Set(all).size).toBe(4);
+  });
+});
+
+describe("quiz rules", () => {
+  const clock = () => { let t = 0; return { now: () => t, wait: (ms: number) => (t += ms) }; };
+
+  it("takes no answer in the first 15 seconds, and no correction closes in its first 15 seconds", () => {
+    const c = clock(), q = new Quiz(ch, 0, c.now);
+    q.ask(0);
+    c.wait(MIN_MS - 1);
+    expect(q.answer(q.slots[0].q.answer)).toBe("early");
+    c.wait(1);
+    expect(q.answer(q.slots[0].q.wrong[0].option)).toBe("wrong");
+    c.wait(MIN_MS - 1);
+    expect(q.canClose()).toBe(false);
+    c.wait(1);
+    expect(q.canClose()).toBe(true);
+  });
+
+  it("counts points and is done only when all 6 are answered, right or wrong", () => {
+    const c = clock(), q = new Quiz(ch, 0, c.now);
+    expect(q.total).toBe(20);
+    q.slots.forEach((s, i) => {
+      expect(q.done).toBe(false);
+      q.ask(i);
+      c.wait(MIN_MS);
+      q.answer(i % 2 ? s.q.wrong[0].option : s.q.answer);
+      c.wait(MIN_MS);
+      q.canClose();
+    });
+    expect(q.done).toBe(true);
+    expect(q.rightCount).toBe(3);
+    expect(q.points).toBe(q.slots.filter((_, i) => i % 2 === 0).reduce((a, s) => a + s.q.points, 0));
+    expect(() => q.ask(0)).toThrow();
+  });
+
+  it("shuffles the 4 options, keeping all of them", () => {
+    const q = new Quiz(ch, 0, () => 0, () => 0);
+    for (const s of q.slots) expect([...s.options].sort()).toEqual([s.q.answer, ...s.q.wrong.map((w) => w.option)].sort());
+  });
+});

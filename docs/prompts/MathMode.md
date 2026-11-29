@@ -175,3 +175,47 @@ Then phase G: version 2.0 with Math mode.
   approved question types. Chapters of words and ideas keep fixed sets (2 extra, 5 for Grade 8 and Algebra 1).
 - **Mr. Lin in quizzes** (owner): only his picture, shown inside the introduction and the corrections, for continuity.
   No quote card, no sayings, no voice of his: the texts stay exactly as written.
+
+## Step M3: the quiz screen (approved 29 Nov 2026)
+
+M3a, the quiz screen with the sample chapter: logic in `src/math/` (independent of the game engine), screen in
+`src/ui/quiz.ts` and `src/ui/quiz.css`, a development page `quiz.html` (not in the game build; `?fast` turns the 15-second
+rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question). The quiz is joined to the game in M5.
+
+- **Screens, in order (all approved by the owner):** Choose a chapter → introduction → the board → a question → "Right!"
+  or "Not quite" → after the 6th answer, "Quiz complete! Bonus earned!". "Stop the quiz?" opens over any screen from
+  "Dismiss quiz". All 6 answered, right or wrong, = quiz done and bonus earned.
+- **Texts (approved word for word):** "Choose a chapter"; "Answer all 6 questions to get the bonus. Right or wrong, it
+  counts!"; "Coming soon"; "Start the questions"; "Back to the questions"; "Easy" · "Medium" · "Hard"; "1 point" /
+  "3 points" / "6 points"; "Points: 4 of 20"; "See the introduction"; "You are going too fast. Think a bit more.";
+  "Right! You get 3 points." (singular "1 point"); "Choose the next question"; "Not quite"; "Right answer:";
+  "I understand"; "Please read the correction first."; "Dismiss quiz"; "Stop the quiz?"; "If you stop now you will not
+  get the bonus."; "Continue quiz"; "Quiz complete! Bonus earned!"; "You answered 4 of 6 questions right. You got 12
+  points! You can see your points, gifts and ratings in the Records." (singular "1 point"); "Back to the game".
+- **Short titles:** `data/math/course.json` keeps the owner's full titles (`name`) and the approved short ones the game
+  shows (`short`): Place value; Exponents and powers of ten; Evaluate powers of ten; Powers of ten as exponents; Whole
+  number × power of ten; Understanding powers of ten.
+- **Flow:** after the 6th answer, a wrong one shows its correction, then "I understand" leads to "Quiz complete!"; a
+  right one goes straight there, with "Right! You get 6 points." on top. No "See the result" step.
+- **Design (owner):** calm, the game's zen look, built from the game's own pictures, so Math mode never looks added
+  later. No stripes or loud bars. Board: plain paper level tags; soft washes (green Easy, gold Medium, peach Hard); one
+  swinging paper lantern per square (green, yellow, red); once answered, the lantern turns into the game's filled green ▲
+  or red ▼ (as the board draws good and bad squares), floating gently. Questions: no level tag, no lantern; only the
+  question and its answers. "Right!" / "Not quite": the question's lantern turns into ▲ / ▼. "Quiz complete!": the
+  festival's lanterns and the 6 results as ▲ / ▼ tiles. "Dismiss quiz" at the far left of the bar. Every later Math mode
+  screen follows this spirit.
+- **Mr. Lin:** only his picture, in the blue bar, on the introduction, "Right!", "Not quite" and "Quiz complete!" after a
+  right 6th answer; "Stop the quiz?" is a dialogue and has his panel head ("Mr. Lin" and his medallion), as when the game
+  asks about a Bonus card. No quote card, no sayings, no voice.
+- **Long texts (grades 7–8, 3-step problems):** the answers are always in view and "See the introduction" stays with the
+  buttons on every screen. A question that does not fit above its answers: two columns where the screen is wider than
+  tall (question left, answers stacked right), answers at the bottom when upright; the text gets smaller (down to an
+  easily readable size), then only it scrolls, with a soft paper fade. Long answers go to one column. "Right!" / "Not
+  quite" too long for the screen: the question recap goes, then the ▲ / ▼, then only the card scrolls; the title and
+  the button stay. The too-fast note shows only after a too-fast tap.
+- **Rating (owner):** lanterns instead of stars: lanterns light up by the % of the total score (replaces the 5 stars of
+  §4 and §5; designed in M6).
+- **Introductions (owner):** every chapter's introduction teaches the concepts needed by all 6 questions, from the easiest
+  to the hardest, and never answers any of them (its example uses other numbers).
+- **Next, M3b:** the question generator for 1.1.3 (the 6 approved questions as its types), shown to the owner with sample
+  questions before it is used.
