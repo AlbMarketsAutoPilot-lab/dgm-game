@@ -87,13 +87,15 @@ export class GuidePanel {
     const body = back.querySelector<HTMLElement>(".gp-body")!, over = () => body.scrollHeight > body.clientHeight + 2;
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     const art = !!el.querySelector(".gp-art"), quote = !!el.querySelector(".gp-text");
-    // the best that fits: picture and quote, picture and small quote, quote, small quote, picture and plain words, plain
-    const tries: [boolean, "" | "gp-quote" | "small"][] = [[true, "gp-quote"], [true, "small"], [false, "gp-quote"], [false, "small"], [true, ""], [false, ""]];
+    // the best that fits: picture and quote, picture and small quote, a small picture and small quote (M5: a phone held
+    // upright keeps the picture instead of an empty panel), quote, small quote, picture and plain words, plain
+    const tries: [boolean, "" | "gp-quote" | "small", boolean?][] = [[true, "gp-quote"], [true, "small"], [true, "small", true], [false, "gp-quote"], [false, "small"], [true, ""], [false, ""]];
     const place = (): boolean => {
-      for (const [pic, q] of tries) {
+      for (const [pic, q, mini] of tries) {
         if (pic && !art) continue;
         if (q && !(quote && body.clientWidth > 17 * rem)) continue;
         el.classList.toggle("gp-noart", !pic);
+        el.classList.toggle("gp-miniart", !!mini);
         el.classList.toggle("gp-quote", !!q);
         el.classList.toggle("small", q === "small");
         if (!over()) return true;

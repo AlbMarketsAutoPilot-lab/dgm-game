@@ -76,7 +76,7 @@ const CHECK = () => {
 };
 // Opens a game screen, stops its own play loop, and shows one kind of popup in it (private parts of the game screen
 // are reached on purpose: this is a test). The longest texts of the destination file are used.
-const SETUP_GAME = async (kind) => {
+export const SETUP_GAME = async (kind) => {
   const { GameScreen } = await import("/src/ui/app.ts");
   const { TIPS } = await import("/src/ui/tips.ts"); // Mr. Lin's tips (Step I phase F)
   const root = document.querySelector("#app") ?? document.body.appendChild(Object.assign(document.createElement("main"), { id: "app" }));
@@ -98,8 +98,37 @@ const SETUP_GAME = async (kind) => {
     case "turn": Object.assign(p, { skip: 0, dbl: false }); s.render(); s.setAct([{ label: "Roll die", value: "roll", primary: true }]); s.dice.ready(true); break;
     case "home": Object.assign(p, { pos: 0, home: true, skip: 0 }); s.places[0] = 0; s.homeTold[0] = false; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "home", tries: 0 }); break;
     case "tree": Object.assign(p, { pos: 27, stuck: true, skip: 0 }); s.places[0] = 27; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "tree", tries: 2 }); break;
-    case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad, area: null }); break;
-    case "area": void s.decide({ kind: "punishment", player: 0, square: 80, tile: null, area: long([...B.areas.filter((a) => a.effect?.type === "backward" || a.effect?.type === "swapBehind")], (a) => a.announce ?? "").effect.type }); break;
+    case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad }); break;
+    case "area": void s.decide({ kind: "areaBonus", player: 0, area: B.areas.indexOf(area), effect: area.effect.type }); break; // M5: the area bonus question
+    case "receive-on": case "receive-off": { // M5, popup B: a gift square's card (the longest gift story)
+      const [gsq, gift] = long(tiles.filter(([, t]) => t.type === "card"), ([, t]) => t.guide ?? "");
+      if (kind === "receive-on") localStorage.setItem("dgm.math.on.v1", "yes"); else localStorage.removeItem("dgm.math.on.v1");
+      Object.assign(p, { pos: gsq, skip: 0, dbl: false, cards: 1 }); s.places[0] = gsq; s.cards[0] = 1; s.seat = 0;
+      s.overview.setPlace(0, gsq); s.overview.setCurrent(0); s.stage.show(0, gsq); s.render();
+      s.game.events.push({ type: "square", player: 0, square: gsq, tile: gift });
+      void s.decide({ kind: "receive", player: 0, source: "square" });
+      break;
+    }
+    case "market-take": case "market-given": { // M5, popup C: the Swap Market (Math mode on)
+      localStorage.setItem("dgm.math.on.v1", "yes");
+      const msq = Number(Object.keys(B.tiles).find((k) => B.tiles[k].type === "swapMarket"));
+      const lander = kind === "market-take" ? 0 : 1;
+      Object.assign(s.game.players[lander], { pos: msq, home: false, skip: 0 }); Object.assign(p, { skip: 0, dbl: false, cards: kind === "market-take" ? 0 : 1 });
+      s.places[lander] = msq; s.cards[0] = p.cards; s.seat = lander;
+      s.overview.setPlace(lander, msq); s.overview.setCurrent(lander); s.stage.show(lander, msq); s.render();
+      s.game.events.push({ type: "square", player: lander, square: msq, tile: B.tiles[msq] });
+      void s.decide(kind === "market-take" ? { kind: "receive", player: 0, source: "market" } : { kind: "receive", player: 0, source: "market", from: 1 });
+      break;
+    }
+    case "area-on-1": case "area-on-2": case "area-on-3": case "area-on-4": case "area-on-5": case "area-off-2": { // M5, popup D
+      const ai = Number(kind.at(-1)), ar = B.areas[ai], sq = ar.from + 1;
+      if (kind.includes("-on-")) localStorage.setItem("dgm.math.on.v1", "yes"); else localStorage.removeItem("dgm.math.on.v1");
+      Object.assign(p, { pos: sq, skip: 0, dbl: false, cards: 1 }); s.places[0] = sq; s.cards[0] = 1; s.seat = 0;
+      s.overview.setPlace(0, sq); s.overview.setCurrent(0); s.stage.show(0, sq); s.render();
+      void s.decide({ kind: "areaBonus", player: 0, area: ai, effect: ar.effect.type });
+      break;
+    }
+    case "quiz-use": Object.assign(p, { skip: 0, dbl: false }); s.render(); void s.quizToUse(0); break; // M5, popup A: Mr. Lin asks for the quiz first
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
     case "tip": void s.guide.show({ text: long(Object.values(TIPS), (t) => t), buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
@@ -121,7 +150,7 @@ const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "area-on-1", "area-on-2", "area-on-3", "area-on-4", "area-on-5", "area-off-2", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {

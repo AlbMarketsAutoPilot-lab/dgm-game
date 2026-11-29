@@ -69,3 +69,13 @@ export class Report {
   add(group, name, ok, detail = "") { this.rows.push({ group, name, ok, detail }); console.log(`${ok ? "✓" : "✗"} ${group}: ${name}${detail ? ` (${detail})` : ""}`); }
   get ok() { return this.rows.every((r) => r.ok); }
 }
+
+/** M5: a person does every quiz: the first chapter with questions, then every question (its first answer), to the end.
+ * One step per call; with ?fast the 15-second rule is off. */
+export async function quizStep(page) {
+  for (const sel of [".quiz .qz-chapter:not([aria-disabled])", ".quiz .qz-sq:not(.used)", ".quiz .qz-opt", ".quiz .qz-go"]) {
+    const b = page.locator(sel).first();
+    if (await b.count()) { await b.click(); return; }
+  }
+  await page.waitForTimeout(25);
+}

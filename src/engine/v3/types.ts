@@ -35,12 +35,15 @@ export interface Tile3 {
   note?: string;
 }
 
+/** Area bonuses (owner, 29 Nov 2026, Math mode step M5; docs/prompts/MathMode.md §3): for people only, robots get none.
+ * Countryside: roll once more · Forest: nobody can bump you while you stay in the Forest · Mountains: the next roll counts
+ * double · Seaside: swap with the player just in front if within `range` · Big City: one more whole turn. */
 export type AreaEffect =
-  | { type: "gifted6" }
-  | { type: "backward" }
+  | { type: "rollAgain" }
+  | { type: "safe" }
   | { type: "double" }
-  | { type: "swapAhead"; range: number; otherwise: "card" }
-  | { type: "swapBehind"; range: number; otherwise: "loseTurn" };
+  | { type: "swapAhead"; range: number }
+  | { type: "extraTurn" };
 
 export interface Area {
   name: string;

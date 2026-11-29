@@ -7,6 +7,10 @@
 // Phase C1 (owner, 26 Nov 2026): every thing that happens is also written to `events`, in order, for the screens
 // (moving the tokens, Mr. Lin's popups, the notifications, the postcards). Writing them never throws a die, so the games
 // stay throw for throw the simulator's (test/v3-equivalence.test.ts).
+// Math mode step M5 (owner, 29 Nov 2026, docs/prompts/MathMode.md §2–3): the area bonuses replace the area effects and
+// are for people only (robots get none); a person is asked before receiving a Bonus card and before an area bonus (the
+// game screen answers with the quiz: done = yes). Robots receive cards as before and are never asked. Math mode itself
+// is not part of the engine.
 import { type Rng, d6, randomSeed, rng } from "../rng";
 import type { AreaEffect, Board3, Tile3 } from "./types";
 
@@ -25,8 +29,10 @@ export interface Player3 {
   slow: boolean;
   /** Mountains / square 72: the next roll counts double. */
   dbl: boolean;
-  /** Forest: the next move goes backward. */
-  back: boolean;
+  /** The Forest's bonus: while in the Forest, nobody can bump this player (a player landing there shares the square). */
+  safe: boolean;
+  /** The Big City's bonus: one more whole turn when this turn ends. */
+  extra: boolean;
   /** R17: waiting on the Dragon Boat's square for the exact roll. */
   boat: boolean;
   /** Throws without a 6 in this stay at Home or at the tree (R20). */
@@ -38,17 +44,26 @@ export interface Player3 {
   skipped: number; dry: number; maxDry: number; bumped: number; bumps: number; treeStuck: number; boatRides: number; fx: number;
   /** Runs of 3, 4, 5, 6+ sixes in a row. */
   sixRuns: number[];
-  got: { square: number; seaside: number; market: number };
-  used: { home: number; tree: number; forced: number; square: number; area: number };
+  got: { square: number; market: number };
+  used: { home: number; tree: number; forced: number; square: number };
+  /** A person said no (or did not finish the quiz): a Bonus card not received, an area bonus not taken. */
+  refused: { card: number; area: number };
+  /** Bumps the Forest's bonus kept off this player. */
+  shared: number;
 }
 
 export type Decision3 =
   /** R1 / R6: at Home or stuck at the tree, holding a card: use it (true) or roll for a 6 (false). Asked every turn. */
   | { kind: "waitCard"; player: number; where: "home" | "tree"; tries: number }
-  /** R14: a punishment of your own, holding a card: cancel it with the card (true) or take it (false). */
-  | { kind: "punishment"; player: number; square: number; tile: Tile3 | null; area: AreaEffect["type"] | null }
+  /** R14: a red square of your own, holding a card: cancel it with the card (true) or take it (false). */
+  | { kind: "punishment"; player: number; square: number; tile: Tile3 }
   /** R18 with 3–4 players: the partner at the Swap Market (a seat from `candidates`, in turn order after the player). */
-  | { kind: "swapMarket"; player: number; give: boolean; candidates: number[] };
+  | { kind: "swapMarket"; player: number; give: boolean; candidates: number[] }
+  /** M5: a person is about to receive a Bonus card (a card square, or the Swap Market: `from` = the giver, missing when
+   * the person takes one): receive it (true) or not (false). Robots are never asked. */
+  | { kind: "receive"; player: number; source: "square" | "market"; from?: number }
+  /** M5: a person enters an area by a plain roll for the first time: take its bonus (true) or not (false). */
+  | { kind: "areaBonus"; player: number; area: number; effect: AreaEffect["type"] };
 
 export type Answer3 = boolean | number;
 
@@ -58,7 +73,7 @@ export type RollWhy = "move" | "wait" | "boat" | "dice";
 
 /** What happens in a turn, in order (phase C1). Squares are numbers here; the screens never show them (R1 of Part 2). */
 export type Event3 =
-  | { type: "turn"; player: number }
+  | { type: "turn"; player: number; extra?: true }
   /** A missed turn; `left` = turns still to miss after this one. */
   | { type: "skip"; player: number; left: number }
   /** One throw of the die. */
@@ -69,8 +84,8 @@ export type Event3 =
   | { type: "noSix"; player: number; where: "home" | "tree"; tries: number }
   /** R1 / R6 / R20: free to go; then the player rolls to move (`forced`: the robot's card, moving by that same throw). */
   | { type: "free"; player: number; where: "home" | "tree"; by: "six" | "card" | "forced" }
-  /** A move by dice, square by square: `dir` -1 = the Forest's backward move. `doubled`: a pending double was used. */
-  | { type: "move"; player: number; from: number; to: number; dir: 1 | -1; by: "roll" | "slow" | "dice"; doubled: boolean }
+  /** A move by dice, square by square. `doubled`: a pending double was used. */
+  | { type: "move"; player: number; from: number; to: number; by: "roll" | "slow" | "dice"; doubled: boolean }
   /** R7: the total passes the finish, the token stays. */
   | { type: "overshoot"; player: number; squares: number }
   /** The square's event starts (before any Bonus card question). */
@@ -79,18 +94,24 @@ export type Event3 =
   | { type: "jump"; player: number; from: number; to: number; cause: "tile" | "nearest" | "boat" | "boatBack" }
   /** R4: `victim` goes Home. */
   | { type: "bump"; player: number; victim: number; square: number }
+  /** The Forest's bonus: `player` lands on `other`, who stays (they share the square). */
+  | { type: "shared"; player: number; other: number; square: number }
   /** R10 / R16: places swapped. */
-  | { type: "swap"; player: number; other: number; cause: "leader" | "ahead" | "behind" }
+  | { type: "swap"; player: number; other: number; cause: "leader" | "ahead" }
   /** R10: Plot Twist with nobody ahead. */
   | { type: "noLeader"; player: number }
-  /** R16: an area's effect starts (before any Bonus card question). */
+  /** R16: a person enters an area with a bonus (before the question whether to take it). */
   | { type: "area"; player: number; area: number; effect: AreaEffect["type"] }
-  /** Something waits for a later turn: exactly 1 (7), a double (Mountains, 72), backward (Forest), turns to miss. */
-  | { type: "pending"; player: number; what: "slow" | "double" | "back" | "skip"; turns?: number }
-  /** A Bonus card gained: a card square, the Seaside, the Swap Market (`from` = the giver). */
-  | { type: "card"; player: number; source: "square" | "seaside" | "market"; from?: number }
-  /** A Bonus card used: leave Home, leave the tree, the robot's forced card, cancel a square or an area effect. */
-  | { type: "cardUsed"; player: number; use: "home" | "tree" | "forced" | "square" | "area" }
+  /** The Seaside's bonus with nobody close enough in front: nothing happens. */
+  | { type: "areaNone"; player: number; area: number }
+  /** M5: a person said no: no Bonus card (`what` card) or no area bonus (`what` area, `area` = which). */
+  | { type: "refused"; player: number; what: "card" | "area"; area?: number }
+  /** Something waits: exactly 1 (7), a double (Mountains, 72), turns to miss; the Forest's shelter, the Big City's turn. */
+  | { type: "pending"; player: number; what: "slow" | "double" | "skip" | "safe" | "extra"; turns?: number }
+  /** A Bonus card gained: a card square, the Swap Market (`from` = the giver). */
+  | { type: "card"; player: number; source: "square" | "market"; from?: number }
+  /** A Bonus card used: leave Home, leave the tree, the robot's forced card, cancel a red square. */
+  | { type: "cardUsed"; player: number; use: "home" | "tree" | "forced" | "square" }
   /** R18: nobody can give or take a card. */
   | { type: "marketNone"; player: number }
   | { type: "win"; player: number; boat: boolean };
@@ -142,6 +163,10 @@ export class Game3 implements GameView3 {
   private readonly LAST: number;
   private readonly area: Int8Array;
   private readonly boatSq: number;
+  /** The area whose bonus keeps a player from being bumped (the Forest), or -1. */
+  private readonly safeArea: number;
+  /** The Big City's bonus: the player who just played plays the next turn too. */
+  private again = false;
 
   constructor(board: Board3, opts: GameOptions3) {
     if (!Number.isInteger(opts.players) || opts.players < 1 || opts.players > 4) throw new Error("players must be 1–4");
@@ -156,12 +181,13 @@ export class Game3 implements GameView3 {
     board.areas.forEach((a, i) => { for (let k = a.from; k <= a.to; k++) this.area[k] = i; });
     const boat = Object.keys(board.tiles).find((k) => board.tiles[k].type === "dragonBoat");
     this.boatSq = boat === undefined ? -1 : Number(boat);
+    this.safeArea = board.areas.findIndex((a) => a.effect?.type === "safe");
     this.players = Array.from({ length: opts.players }, (_, seat) => ({
-      seat, pos: 0, home: true, cards: board.rules.startCards, stuck: false, skip: 0, slow: false, dbl: false, back: false,
-      boat: false, tries: 0, done: board.areas.map(() => false),
+      seat, pos: 0, home: true, cards: board.rules.startCards, stuck: false, skip: 0, slow: false, dbl: false, safe: false,
+      extra: false, boat: false, tries: 0, done: board.areas.map(() => false),
       waitHome: 0, waitTree: 0, homeRun: 0, treeRun: 0, maxHomeRun: 0, maxTreeRun: 0, skipped: 0, dry: 0, maxDry: 0,
       bumped: 0, bumps: 0, treeStuck: 0, boatRides: 0, fx: 0, sixRuns: [0, 0, 0, 0],
-      got: { square: 0, seaside: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0, area: 0 },
+      got: { square: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0 }, refused: { card: 0, area: 0 }, shared: 0,
     }));
     opts.setup?.forEach((s, i) => Object.assign(this.players[i], s));
     this.first = opts.first ?? 0;
@@ -178,32 +204,42 @@ export class Game3 implements GameView3 {
     return this.winner !== null || this.capped;
   }
 
-  /** The seat that plays the next turn. */
+  /** The seat that plays the next turn (the same one after the Big City's bonus). */
   get next(): number {
-    return (this.seat + 1) % this.players.length;
+    return this.again ? this.seat : (this.seat + 1) % this.players.length;
   }
 
-  /** Plays the next player's turn. */
+  /** Plays the next player's turn. The Big City's extra turn belongs to the same round. */
   *turn(): Turn {
     if (this.over) throw new Error("the game is over");
-    this.seat = this.next;
-    if (this.seat === this.first) {
-      if (this.round >= this.maxRounds) { this.capped = true; return; }
-      this.round++;
+    const extra = this.again;
+    this.again = false;
+    if (!extra) {
+      this.seat = (this.seat + 1) % this.players.length;
+      if (this.seat === this.first) {
+        if (this.round >= this.maxRounds) { this.capped = true; return; }
+        this.round++;
+      }
     }
     const pi = this.seat, p = this.players[pi], before = p.pos;
-    this.emit({ type: "turn", player: pi });
+    this.emit(extra ? { type: "turn", player: pi, extra: true } : { type: "turn", player: pi });
     if (p.skip > 0) { p.skip--; p.skipped++; this.emit({ type: "skip", player: pi, left: p.skip }); }
     else if (p.boat) this.boatTurn(pi);
     else if (p.home || p.stuck) yield* this.waitingTurn(pi);
     else yield* this.moveTurn(pi);
     if (p.pos !== before) p.dry = 0; else if (++p.dry > p.maxDry) p.maxDry = p.dry;
+    if (p.extra && !this.over) { p.extra = false; this.again = true; } // the Big City: one more whole turn
   }
 
   // ---- helpers ----
 
   private emit(e: Event3): void {
     this.events.push(e);
+  }
+
+  /** People are asked about cards and area bonuses; robots never (M5). */
+  private person(pi: number): boolean {
+    return !this.robots[pi];
   }
 
   private others(pi: number): number[] {
@@ -229,7 +265,8 @@ export class Game3 implements GameView3 {
     if (sq < 1 || sq > this.LAST) return;
     this.players.forEach((q, i) => {
       if (i === pi || q.pos !== sq) return;
-      q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.back = false; q.tries = 0; q.skip = 0; q.treeRun = 0;
+      if (q.safe && this.area[sq] === this.safeArea) { q.shared++; this.emit({ type: "shared", player: pi, other: i, square: sq }); return; } // the Forest's bonus
+      q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.tries = 0; q.skip = 0; q.treeRun = 0;
       q.bumped++; this.players[pi].bumps++;
       this.emit({ type: "bump", player: pi, victim: i, square: sq });
     });
@@ -241,7 +278,7 @@ export class Game3 implements GameView3 {
     this.bump(pi, to);
   }
 
-  private swap(a: number, b: number, cause: "leader" | "ahead" | "behind"): void { // swaps bump nobody, trigger nothing, and end a Dragon Boat deal
+  private swap(a: number, b: number, cause: "leader" | "ahead"): void { // swaps bump nobody, trigger nothing, and end a Dragon Boat deal
     this.emit({ type: "swap", player: a, other: b, cause });
     const P = this.players, t = P[a].pos;
     P[a].pos = P[b].pos; P[b].pos = t;
@@ -255,13 +292,6 @@ export class Game3 implements GameView3 {
     return best;
   }
 
-  private behind(pi: number): number {
-    const P = this.players;
-    let best = -1;
-    for (const q of this.others(pi)) if (P[q].pos < P[pi].pos && P[q].pos >= 1 && (best < 0 || P[q].pos > P[best].pos)) best = q;
-    return best;
-  }
-
   private leaderAhead(pi: number): number {
     const P = this.players;
     let best = -1;
@@ -270,9 +300,18 @@ export class Game3 implements GameView3 {
   }
 
   /** R14: asked only when the player holds a card. True = the card cancels it. */
-  private *cancels(pi: number, square: number, tile: Tile3 | null, area: AreaEffect["type"] | null): Generator<Decision3, boolean, Answer3> {
+  private *cancels(pi: number, square: number, tile: Tile3): Generator<Decision3, boolean, Answer3> {
     if (this.players[pi].cards <= 0) return false;
-    return (yield { kind: "punishment", player: pi, square, tile, area }) === true;
+    return (yield { kind: "punishment", player: pi, square, tile }) === true;
+  }
+
+  /** M5: a person is asked before receiving a Bonus card (a robot just receives it). False: no card. */
+  private *receives(pi: number, source: "square" | "market", from?: number): Generator<Decision3, boolean, Answer3> {
+    if (!this.person(pi)) return true;
+    if ((yield from === undefined ? { kind: "receive", player: pi, source } : { kind: "receive", player: pi, source, from }) === true) return true;
+    this.players[pi].refused.card++;
+    this.emit({ type: "refused", player: pi, what: "card" });
+    return false;
   }
 
   // ---- moves ----
@@ -281,7 +320,7 @@ export class Game3 implements GameView3 {
   private *forward(pi: number, n: number, how: "roll" | "dice", by: "roll" | "slow" | "dice" = how, doubled = false): Turn {
     const p = this.players[pi], from = p.pos, to = from + n;
     if (to > this.END) { this.emit({ type: "overshoot", player: pi, squares: n }); return; } // R7: exact; too big = stay
-    this.emit({ type: "move", player: pi, from, to, dir: 1, by, doubled });
+    this.emit({ type: "move", player: pi, from, to, by, doubled });
     if (to === this.END) { p.pos = this.END; this.winner = pi; this.emit({ type: "win", player: pi, boat: false }); return; }
     p.pos = to;
     this.bump(pi, to);
@@ -290,18 +329,10 @@ export class Game3 implements GameView3 {
     if (how === "roll" && this.winner === null) yield* this.areaEntry(pi, from, to);
   }
 
-  private backward(pi: number, n: number, doubled: boolean): void { // Forest: never past Home; no square event or area effect; a bump
-    const p = this.players[pi], to = Math.max(0, p.pos - n);
-    this.emit({ type: "move", player: pi, from: p.pos, to, dir: -1, by: "roll", doubled });
-    p.stuck = false;
-    p.pos = to;
-    if (p.pos === 0) p.home = false; else this.bump(pi, p.pos);
-  }
-
   private *squareEvent(pi: number, sq: number, t: Tile3): Turn {
     const P = this.players, p = P[pi];
     this.emit({ type: "square", player: pi, square: sq, tile: t });
-    if (t.cat === "P" && t.type !== "tree" && (yield* this.cancels(pi, sq, t, null))) {
+    if (t.cat === "P" && t.type !== "tree" && (yield* this.cancels(pi, sq, t))) {
       p.cards--; p.used.square++; this.emit({ type: "cardUsed", player: pi, use: "square" }); return;
     }
     switch (t.type) {
@@ -312,7 +343,10 @@ export class Game3 implements GameView3 {
         this.jumpTo(pi, t.to!, "tile");
         if (t.then === "skip2") { p.skip += 2; this.emit({ type: "pending", player: pi, what: "skip", turns: p.skip }); }
         break;
-      case "card": p.cards++; p.got.square++; this.emit({ type: "card", player: pi, source: "square" }); break;
+      case "card":
+        if (!(yield* this.receives(pi, "square"))) break;
+        p.cards++; p.got.square++; this.emit({ type: "card", player: pi, source: "square" });
+        break;
       case "nearest": { // R11: the next square of that category, and it applies
         let k = sq + 1;
         while (k <= this.LAST && !(this.board.tiles[k] && this.board.tiles[k].cat === t.target)) k++;
@@ -337,12 +371,14 @@ export class Game3 implements GameView3 {
         const give = p.cards > 0;
         const cands = give ? this.others(pi) : this.others(pi).filter((q) => P[q].cards > 0);
         if (!cands.length) { this.emit({ type: "marketNone", player: pi }); break; }
+        if (!give && !(yield* this.receives(pi, "market"))) break; // a person taking a card is asked first
         let q = cands[0];
         if (cands.length > 1) {
           const a = yield { kind: "swapMarket", player: pi, give, candidates: cands };
           if (typeof a !== "number" || !cands.includes(a)) throw new Error("swapMarket: answer a seat from the candidates");
           q = a;
         }
+        if (give && !(yield* this.receives(q, "market", pi))) break; // a person given a card is asked; no: it stays with the giver
         if (give) { p.cards--; P[q].cards++; P[q].got.market++; this.emit({ type: "card", player: q, source: "market", from: pi }); }
         else { P[q].cards--; p.cards++; p.got.market++; this.emit({ type: "card", player: pi, source: "market", from: q }); }
         break;
@@ -350,34 +386,29 @@ export class Game3 implements GameView3 {
     }
   }
 
-  /** R16: the first entry into an area by a plain roll, after the square's event, if the player is still there. */
+  /** R16: the first entry into an area by a plain roll, after the square's event, if the player is still there. Area
+   * bonuses are for people only, and only if they take them (M5: after the quiz); robots get none. */
   private *areaEntry(pi: number, from: number, to: number): Turn {
     const p = this.players[pi], a = this.area[to], fx = this.board.areas[a].effect;
-    if (a === this.area[from] || !fx || p.done[a]) return;
+    if (a === this.area[from] || !fx || p.done[a] || !this.person(pi)) return;
     if (p.pos >= this.END || this.area[p.pos] !== a) return;
-    p.done[a] = true; p.fx++;
+    p.done[a] = true;
     this.emit({ type: "area", player: pi, area: a, effect: fx.type });
-    const cardUsed = () => { p.cards--; p.used.area++; this.emit({ type: "cardUsed", player: pi, use: "area" }); };
+    if ((yield { kind: "areaBonus", player: pi, area: a, effect: fx.type }) !== true) {
+      p.refused.area++; this.emit({ type: "refused", player: pi, what: "area", area: a }); return;
+    }
+    p.fx++;
     switch (fx.type) {
-      case "gifted6": yield* this.forward(pi, 6 + this.rollRun(pi, "dice"), "dice"); break;
-      case "backward":
-        if (yield* this.cancels(pi, p.pos, null, "backward")) cardUsed();
-        else { p.back = true; this.emit({ type: "pending", player: pi, what: "back" }); }
-        break;
+      case "rollAgain": yield* this.forward(pi, this.rollRun(pi, "dice"), "dice"); break; // whatever was rolled counts as a 6
+      case "safe": p.safe = true; this.emit({ type: "pending", player: pi, what: "safe" }); break;
       case "double": p.dbl = true; this.emit({ type: "pending", player: pi, what: "double" }); break;
       case "swapAhead": {
         const q = this.ahead(pi);
         if (q >= 0 && this.players[q].pos - p.pos <= fx.range) this.swap(pi, q, "ahead");
-        else { p.cards++; p.got.seaside++; this.emit({ type: "card", player: pi, source: "seaside" }); }
+        else this.emit({ type: "areaNone", player: pi, area: a });
         break;
       }
-      case "swapBehind": {
-        const q = this.behind(pi);
-        if (q >= 0 && p.pos - this.players[q].pos <= fx.range) this.swap(pi, q, "behind");
-        else if (yield* this.cancels(pi, p.pos, null, "swapBehind")) cardUsed();
-        else { p.skip++; this.emit({ type: "pending", player: pi, what: "skip", turns: p.skip }); }
-        break;
-      }
+      case "extraTurn": p.extra = true; this.emit({ type: "pending", player: pi, what: "extra" }); break;
     }
   }
 
@@ -388,13 +419,11 @@ export class Game3 implements GameView3 {
     let n = given ?? this.rollRun(pi, "move");
     const doubled = p.dbl;
     if (p.dbl) { n *= 2; p.dbl = false; } // never more than ×2
-    if (p.back) { p.back = false; this.backward(pi, n, doubled); return; }
     yield* this.forward(pi, n, "roll", "roll", doubled);
   }
 
   private *waitingTurn(pi: number): Turn { // R1 / R6
     const p = this.players[pi], home = p.home;
-    if (!home && p.back) { yield* this.moveTurn(pi); return; } // R6: the pending Forest move frees you
     const where = home ? "home" : "tree";
     const free = (by: "six" | "card" | "forced") => {
       p.tries = 0; if (home) p.home = false; else p.stuck = false; p.homeRun = 0; p.treeRun = 0;
@@ -422,7 +451,7 @@ export class Game3 implements GameView3 {
     const p = this.players[pi], r = this.roll(pi, "boat");
     p.dbl = false; p.boat = false;
     if (r === this.board.tiles[this.boatSq].need) {
-      this.emit({ type: "move", player: pi, from: p.pos, to: this.END, dir: 1, by: "roll", doubled: false }); // ashore
+      this.emit({ type: "move", player: pi, from: p.pos, to: this.END, by: "roll", doubled: false }); // ashore
       p.pos = this.END; this.winner = pi; this.wonByBoat = true; this.emit({ type: "win", player: pi, boat: true }); return;
     }
     this.jumpTo(pi, this.boatSq, "boatBack");
@@ -445,6 +474,7 @@ export const robot: Decider3 = (d, g) => {
   switch (d.kind) {
     case "waitCard": return false;
     case "punishment": return true;
+    case "receive": case "areaBonus": return true; // never asked of a robot by the engine (tests ask people this way)
     case "swapMarket": {
       let best = d.candidates[0];
       for (const q of d.candidates) {
@@ -460,7 +490,7 @@ export const robot: Decider3 = (d, g) => {
 export interface PlayerRecord3 {
   pos: number; cards: number; bumped: number; bumps: number; waitHome: number; waitTree: number; skipped: number;
   maxDry: number; treeStuck: number; boatRides: number; fx: number; sixRuns: number[];
-  got: Player3["got"]; used: Player3["used"];
+  got: Player3["got"]; used: Player3["used"]; refused: Player3["refused"]; shared: number;
 }
 export interface GameRecord3 { rounds: number; winner: number; players: PlayerRecord3[] }
 
@@ -470,7 +500,7 @@ export function recordOf3(g: Game3): GameRecord3 {
     players: g.players.map((q) => ({
       pos: q.pos, cards: q.cards, bumped: q.bumped, bumps: q.bumps, waitHome: q.waitHome, waitTree: q.waitTree, skipped: q.skipped,
       maxDry: q.maxDry, treeStuck: q.treeStuck, boatRides: q.boatRides, fx: q.fx, sixRuns: [...q.sixRuns],
-      got: { ...q.got }, used: { ...q.used },
+      got: { ...q.got }, used: { ...q.used }, refused: { ...q.refused }, shared: q.shared,
     })),
   };
 }

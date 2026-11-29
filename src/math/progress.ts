@@ -133,6 +133,19 @@ export function addPerson(raw: string, age: number): MathPerson | "empty" | "bad
   return p;
 }
 
+/** Keeps a person's new progress (the person with the same nickname is replaced). False: not kept (storage blocked). */
+export function updatePerson(p: MathPerson): boolean {
+  const people = loadPeople(), i = people.findIndex((q) => sameNick(q.nick, p.nick));
+  if (i < 0) return false;
+  people[i] = p;
+  return savePeople(people);
+}
+
+/** The saved person with this nickname, or null. */
+export function findPerson(nick: string): MathPerson | null {
+  return loadPeople().find((q) => sameNick(q.nick, nick)) ?? null;
+}
+
 // ---- Where a person's course stands (§4: the age chooses the course) ----
 
 /** The grades in course order (data/math/course.json uses these ids). */

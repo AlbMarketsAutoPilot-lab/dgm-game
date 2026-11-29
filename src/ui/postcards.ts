@@ -64,7 +64,7 @@ export function postcardsFor(board: Board3, e: Event3, person: (seat: number) =>
     case "win": return [SPECIAL.festival, ...(e.boat ? [SPECIAL.ashore] : [])];
     case "square": return e.tile.type === "tree" ? [SPECIAL.tree] : e.tile.icon === "lantern-torn" ? [SPECIAL.outAgain] : [];
     case "sixes": return [SPECIAL.six3, SPECIAL.six4, SPECIAL.six5, SPECIAL.six6].slice(0, Math.min(4, e.count - 2));
-    case "cardUsed": return e.use === "square" || e.use === "area" ? [SPECIAL.dodged] : [];
+    case "cardUsed": return e.use === "square" ? [SPECIAL.dodged] : [];
     default: return [];
   }
 }
