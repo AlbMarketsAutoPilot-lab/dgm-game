@@ -159,3 +159,89 @@ One step at a time; each step's texts and screens approved by the owner before t
 | M9 | Content, grade by grade, from the owner's chapter lists | L | Quality of the math |
 
 Then phase G: version 2.0 with Math mode.
+
+## Step M2: the sample chapter (approved 29 Nov 2026)
+
+- **Chapter 1.1.3** "Multiply a whole number by a power of ten" (Grade 5, Topic 1, Lesson 1.1): the introduction, the
+  6 questions and their corrections are approved word for word, in `data/math/g5/1.1.3.json`.
+- **Corrections:** a wrong answer shows the line written for the option that was picked, then "Right answer:" and why.
+- **Files:** `data/math/course.json` holds the course order (grades → Topics → Lessons → Chapters, with their shown
+  numbers); each chapter has its own file `data/math/<grade>/<number>.json`. A chapter's id carries the grade
+  (`g5-1.1.3`) because every grade starts again at Topic 1; players see only "1.1.3".
+- **Question sets:** always 6 questions (2 easy 1 pt, 2 medium 3 pts, 2 hard 6 pts), 4 options each, one right, shown
+  in shuffled order. **Number chapters use a question generator** (built in M3): new numbers each time, the right
+  answer worked out by the code, the wrong options from the same real mistakes, tests that check every generated
+  question has 4 different options and exactly one right. The approved questions are set 1 and the generator's
+  approved question types. Chapters of words and ideas keep fixed sets (2 extra, 5 for Grade 8 and Algebra 1).
+- **Mr. Lin in quizzes** (owner): only his picture, for continuity. No quote card, no sayings, no voice of his: the
+  texts stay exactly as written. *(Where his picture goes was changed in Step M3: in the blue bar, not inside the text;
+  see "Mr. Lin" under Step M3.)*
+
+## Step M3: the quiz screen (approved 29 Nov 2026)
+
+M3a, the quiz screen with the sample chapter: logic in `src/math/` (independent of the game engine), screen in
+`src/ui/quiz.ts` and `src/ui/quiz.css`, a development page `quiz.html` (not in the game build; `?fast` turns the 15-second
+rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question). The quiz is joined to the game in M5.
+
+- **Screens, in order (all approved by the owner):** Choose a chapter → introduction → the board → a question → "Right!"
+  or "Not quite" → after the 6th answer, "Quiz complete! Bonus earned!". "Stop the quiz?" opens over any screen from
+  "Dismiss quiz". All 6 answered, right or wrong, = quiz done and bonus earned.
+- **Texts (approved word for word):** "Choose a chapter"; "Answer all 6 questions to get the bonus. Right or wrong, it
+  counts!"; "Coming soon"; "Start the questions"; "Back to the questions"; "Easy" · "Medium" · "Hard"; "1 point" /
+  "3 points" / "6 points"; "Points: 4 of 20"; "See the introduction"; "You are going too fast. Think a bit more.";
+  "Right! You get 3 points." (singular "1 point"); "Choose the next question"; "Not quite"; "Right answer:";
+  "I understand"; "Please read the correction first."; "Dismiss quiz"; "Stop the quiz?"; "If you stop now you will not
+  get the bonus."; "Continue quiz"; "Quiz complete! Bonus earned!"; "You answered 4 of 6 questions right. You got 12
+  points! You can see your points, gifts and ratings in the Records." (singular "1 point"); "Back to the game".
+- **Short titles:** `data/math/course.json` keeps the owner's full titles (`name`) and the approved short ones the game
+  shows (`short`): Place value; Exponents and powers of ten; Evaluate powers of ten; Powers of ten as exponents; Whole
+  number × power of ten; Understanding powers of ten.
+- **Titles rule (owner):** the Topic / Lesson / Chapter titles the owner supplies are long teaching names. Claude shortens
+  each for the screen, always keeping the mathematical meaning intact, and shows the short titles to the owner for
+  approval; the full title stays in `name`, the short one in `short`.
+- **Flow:** after the 6th answer, a wrong one shows its correction, then "I understand" leads to "Quiz complete!"; a
+  right one goes straight there, with "Right! You get 6 points." on top. No "See the result" step.
+- **Design (owner):** calm, the game's zen look, built from the game's own pictures, so Math mode never looks added
+  later. No stripes or loud bars. Board: plain paper level tags; soft washes (green Easy, gold Medium, peach Hard); one
+  swinging paper lantern per square (green, yellow, red); once answered, the lantern turns into the game's filled green ▲
+  or red ▼ (as the board draws good and bad squares), floating gently. Questions: no level tag, no lantern; only the
+  question and its answers. "Right!" / "Not quite": the question's lantern turns into ▲ / ▼. "Quiz complete!": the
+  festival's lanterns and the 6 results as ▲ / ▼ tiles. "Dismiss quiz" at the far left of the bar. Every later Math mode
+  screen follows this spirit.
+- **Mr. Lin:** only his picture, in the blue bar, on the introduction, "Right!", "Not quite" and "Quiz complete!" after a
+  right 6th answer; "Stop the quiz?" is a dialogue and has his panel head ("Mr. Lin" and his medallion), as when the game
+  asks about a Bonus card. No quote card, no sayings, no voice.
+- **Long texts (grades 7–8, 3-step problems):** the answers are always in view and "See the introduction" stays with the
+  buttons on every screen. A question that does not fit above its answers: two columns where the screen is wider than
+  tall (question left, answers stacked right), answers at the bottom when upright; the text gets smaller (down to an
+  easily readable size), then only it scrolls, with a soft paper fade. Long answers go to one column. "Right!" / "Not
+  quite" too long for the screen: the question recap goes, then the ▲ / ▼, then only the card scrolls; the title and
+  the button stay. The too-fast note shows only after a too-fast tap.
+- **Rating (owner):** lanterns instead of stars: lanterns light up by the % of the total score (replaces the 5 stars of
+  §4 and §5; designed in M6).
+- **Introductions (owner):** every chapter's introduction teaches the concepts needed by all 6 questions, from the easiest
+  to the hardest, and never answers any of them (its example uses other numbers).
+- **M3b, the question generator (approved 29 Nov 2026):** `src/math/gen-power-of-ten.ts` makes chapter 1.1.3's 6
+  questions with new numbers every time; the sentences are the approved set 1 texts, only numbers and number words change
+  (with set 1's numbers it gives set 1 back word for word). Ranges: Easy 1 a = 2–9 × 100 or 1,000; Easy 2 a = 2–9 × 10²
+  or 10³ (never the same a as Easy 1); Medium 1 a number ending in one zero (20–90, 110–990) × 1,000; Medium 2 a two-digit
+  number, two different digits, no 0, with 10², 10³ or 10⁴; Hard 1 the lantern crates, 12–99 with no 0, × 10² or 10³;
+  Hard 2 values 60,000–90,000, the right one a "× 10²" or "× 10³" form, never the biggest exponent or the biggest starting
+  number. 34 is never used (the introduction's example is 34 × 10³). `test/math-gen.test.ts` checks every question the
+  generator can make (about 4,400): 4 different options, exactly one right, and every sum written in its texts.
+
+## Content safety: word and idea chapters (owner, 29 Nov 2026, very important)
+
+- **The gap:** the computer can check every question of a *number* chapter (all its sums, one right answer among 4
+  different options; see M3b). It **cannot** check *word and idea* chapters (geometry, word problems, Algebra 1, and any
+  chapter that is not pure numbers): a question there can be unclear or have two defensible answers, and only careful
+  reading finds it. This is the main danger for the quality of the math.
+- **The rule:** word and idea chapters **never use a generator** and never reuse an existing question with changed
+  numbers or parameters. Each one gets **5 blocks: 5 complete sets of 6 new, different problems** (2 easy, 2 medium,
+  2 hard), each with its own corrections, written fresh by Claude, checked by Claude, and approved by the owner word for
+  word. Their introduction covers all 5 blocks (the introductions rule of Step M3). Pure number chapters keep generators,
+  with every possible question checked by the tests.
+- **No repetition:** a nickname gets the blocks in turn: the first time a chapter is played, block 1; the next time,
+  block 2; and so on (Claude's proposal, to be confirmed: after block 5, back to block 1). The next block per chapter is
+  part of each nickname's saved math progress (to be added to the data of section 7 in M4 and carried by the QR code
+  in M8).

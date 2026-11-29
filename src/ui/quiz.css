@@ -1,0 +1,250 @@
+/* Math mode, the quiz screen (M3): the whole game screen, the game's paper, ink and crayon colours; the board's squares
+   are drawn like the game's event squares (crayon stripes, ink frame), in design only. */
+.quiz {
+  position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; min-height: 0;
+  padding: calc(.625em + var(--cut-t, 0px)) calc(.625em + var(--cut-r, 0px)) calc(.625em + var(--cut-b, 0px)) calc(.625em + var(--cut-l, 0px));
+  background: var(--table); color: var(--ink); container-type: size; font-size: 1rem;
+  --easy: #dfeccf; --medium: #f6e7bd; --hard: #f5dccb; /* soft washes, like the board's areas */
+}
+.quiz > * { background: var(--paper); border-inline: .3125em solid var(--ink); }
+.qz-head {
+  flex: 0 0 auto; display: flex; align-items: center; gap: .75em; padding: .375em .75em .375em .5em; min-height: 3.75em;
+  background: var(--ink); color: #fff4c8; border: .3125em solid var(--ink); border-bottom: 0; border-radius: 1.25em 1.25em 0 0;
+}
+.qz-where { flex: 1 1 auto; min-width: 0; font-size: 1.3em; line-height: 1.1; }
+.qz-htitle { margin: 0; font-weight: normal; font-size: 1.6em; }
+.qz-where small { display: inline-block; margin-right: .375em; padding: .0625em .5em; border-radius: .5em; background: #f2c230; color: var(--ink); font-size: 1.05em; }
+.qz-points { flex: 0 0 auto; font-size: 1.3em; white-space: nowrap; }
+.qz-stop { flex: 0 0 auto; margin-right: .25em; font-size: 1.05em; min-height: 2.75em; padding: .125em .875em; background: #fff4c8; box-shadow: 0 .1875em 0 #2b1248; border-color: #fff4c8; }
+.qz-body {
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 1em 1.25em; display: flex; flex-direction: column; align-items: center;
+  box-shadow: inset 0 0 0 .1875em #f2c230;
+}
+.qz-body > * { width: 100%; max-width: 54em; }
+.qz-body::before, .qz-body::after { content: ""; flex: 1 1 0; max-width: 0; } /* centred, scrolling from the top when too long */
+.qz-buttons {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .625em; padding: .625em 1em .875em;
+  border-bottom: .3125em solid var(--ink); border-radius: 0 0 1.25em 1.25em; box-shadow: inset 0 -.1875em 0 #f2c230;
+}
+.qz-body:last-child { border-bottom: .3125em solid var(--ink); border-radius: 0 0 1.25em 1.25em; }
+.qz-buttons button { flex: 0 1 22em; font-size: 1.35em; }
+.qz-title { margin: 0 0 .25em; font-weight: normal; font-size: 2em; line-height: 1.1; text-align: center; }
+.qz-sub { margin: 0 0 .75em; font-size: 1.3em; line-height: 1.35; text-align: center; }
+
+/* chapter choice: 4 cards */
+.qz-chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap: .875em; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-chapter { min-height: 7.5em; } .qz-cname { font-size: 1.6em; } }
+.qz-chapter {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "num name" "num lesson"; align-items: center;
+  column-gap: .875em; text-align: left; padding: .75em 1em; min-height: 6em; border-radius: 1em; background: #fffaf0;
+}
+.qz-num { grid-area: num; font-size: 1.6em; padding: .25em .625em; border-radius: .75em; background: var(--ink); color: #fff4c8; }
+.qz-cname { grid-area: name; font-size: 1.4em; line-height: 1.15; }
+.qz-lesson { grid-area: lesson; font-size: 1em; line-height: 1.2; opacity: .8; margin-top: .25em; }
+.qz-chapter[aria-disabled="true"] { padding-top: 1.1em; cursor: default; background: var(--paper-2); box-shadow: 0 .1875em 0 rgba(75, 35, 119, .45); border-color: rgba(75, 35, 119, .45); }
+.qz-chapter[aria-disabled="true"] > :not(.qz-soon) { opacity: .55; }
+.qz-chapter[aria-disabled="true"]:active { transform: none; }
+.qz-soon { position: absolute; right: .625em; top: -.75em; padding: 0 .625em; border-radius: .5em; background: #f2c230; border: .125em solid var(--ink); font-size: 1em; }
+
+/* reading cards (introduction, correction): Mr. Lin's picture only, in his gold medallion, at the top right */
+.qz-card { position: relative; padding: 1.125em 1.5em 1.25em; background: #fffaf0; border: .1875em solid #d9a92a; border-radius: 1.25em;
+  box-shadow: 0 .3125em 0 rgba(75, 35, 119, .16); font-size: 1.25em; line-height: 1.4; }
+.qz-card h3 { margin: .75em 0 .125em; font-weight: normal; font-size: 1.5em; line-height: 1.1; color: var(--ink); display: table; border-bottom: .125em solid #d9a92a; padding-bottom: .0625em; }
+.qz-card h3:first-of-type { margin-top: 0; }
+.qz-card p { margin: 0; }
+.quiz sup { font-size: .62em; line-height: 0; vertical-align: .9em; margin-left: .04em; }
+.qz-card b { font-weight: normal; padding: 0 .25em; border-radius: .375em; background: #f2c23055; }
+.qz-face { flex: 0 0 auto; width: 5.5em; aspect-ratio: 1; margin-block: -.25em -1.75em; border-radius: 50%; position: relative; z-index: 1;
+  background: #fff4c8; border: .25em solid #f2c230; box-shadow: 0 0 0 .1875em var(--ink); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+.qz-face img { height: 90%; width: auto; display: block; transform-origin: 50% 100%; animation: lin-breathe 2.2s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .qz-face img { animation: none; transform: translateY(1%); } }
+.qz-fix .qz-title { text-align: left; color: var(--bad); }
+.qz-qsmall { opacity: .8; font-size: 1.15em; }
+.qz-why, .qz-right { clear: none; margin-top: .75em !important; padding: .5em .75em; border-radius: .75em; }
+.qz-why { background: #f6e0d8; border-left: .375em solid var(--bad); }
+.qz-right { background: #e5f0dc; border-left: .375em solid var(--good); }
+.qz-fix .qz-picked { background: transparent; color: #9c2b20; text-decoration: line-through .125em; margin-right: .25em; }
+.qz-right b { background: transparent; padding: 0; color: var(--good); }
+.qz-fix::after { content: ""; display: block; clear: both; }
+
+/* the board (Jeopardy): 3 columns, 2 squares each */
+.qz-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5em, 2cqw, 1.25em); height: 100%; max-height: 34em; max-width: 50em; }
+.qz-col { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr 1fr; gap: clamp(.5em, 1.6cqh, 1em); min-height: 0; }
+.qz-lv { margin: 0; font-weight: normal; text-align: center; font-size: 1.5em; line-height: 1.1; padding: .25em .5em .375em; border-radius: .875em; background: var(--paper); color: var(--ink); border: .125em solid rgba(75, 35, 119, .35); display: flex; flex-direction: column; align-items: center; gap: .125em; }
+.qz-lv.easy, .qz-sq.easy { --c: var(--easy); } .qz-lv.medium, .qz-sq.medium { --c: var(--medium); } .qz-lv.hard, .qz-sq.hard { --c: var(--hard); }
+.qz-sq {
+  position: relative; min-height: 5.5em; padding: .5em; border-radius: 1em; display: grid; place-items: center;
+  background: var(--c); border-width: .1875em; box-shadow: 0 .25em 0 var(--ink);
+}
+.qz-sq b { font-weight: normal; font-size: clamp(1.4em, 4cqmin, 2.2em); line-height: 1; }
+.qz-sq.used { cursor: default; background: var(--paper-2); box-shadow: 0 .125em 0 var(--ink); }
+.qz-sq.used b { opacity: .5; }
+.qz-sq.used:active { transform: none; }
+
+/* a question: the level, the question, 4 big answers */
+.qz-kicker { margin: 0 auto .5em; width: auto !important; display: flex; align-items: center; gap: .5em; padding: .25em 1em; border-radius: .875em; font-size: 1.2em; background: var(--c); border: .125em solid rgba(75, 35, 119, .35); }
+.qz-kicker.easy { --c: var(--easy); } .qz-kicker.medium { --c: var(--medium); } .qz-kicker.hard { --c: var(--hard); }
+.qz-q { margin: 0 0 1.25em; font-weight: normal; font-size: clamp(1.6em, 4.2cqmin, 2.4em); line-height: 1.25; text-align: center; }
+.qz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875em; max-width: 44em; }
+.qz-opt { min-height: 4.5em; font-size: clamp(1.4em, 3.6cqmin, 2em); background: #fffaf0; border-radius: 1em; }
+.qz-note { margin: 1em auto 0; width: auto !important; padding: .375em .875em; border-radius: .75em; background: #fff4c8; border: .1875em solid #d9a92a; font-size: 1.25em; text-align: center; }
+
+/* "Right!" and the end */
+.qz-mid { justify-content: center; text-align: center; }
+.qz-stamp { margin: 0 auto 1em; width: auto !important; padding: .375em 1.25em; font-size: clamp(1.8em, 5cqmin, 2.8em); line-height: 1.15; color: var(--good);
+  border-radius: 1em; background: #e5f0dc; }
+.qz-done { font-size: clamp(2em, 6cqmin, 3em); }
+
+/* "Stop the quiz?" */
+.qz-warn-back { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 1em; background: rgba(43, 18, 72, .45); border: 0; }
+.qz-warn { width: min(100%, 30em); padding: 0 1em; overflow: hidden; container-type: inline-size; background: var(--paper); border: .3125em solid var(--ink); border-radius: 1.25em; box-shadow: inset 0 0 0 .1875em #f2c230, 0 .5em 1.5em rgba(43, 18, 72, .35); }
+.qz-warn .qz-buttons { border: 0; box-shadow: none; padding-inline: 0; background: transparent; }
+.qz-warn .qz-buttons button { flex: 1 1 10em; }
+
+/* big screens (PC, tablets): everything a quarter larger, so the screen is never half empty */
+@media (min-width: 1100px) and (min-height: 760px) { .quiz { font-size: 1.15rem; } .qz-fix { font-size: 1.5em; } .qz-fix .qz-qsmall { font-size: 1em; } }
+
+/* small screens: phones upright and sideways */
+@media (max-width: 560px), (max-height: 560px) {
+  .quiz { padding: .25em; }
+  .qz-head { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "where where" "stop points"; min-height: 3em; gap: .25em .5em; padding: .375em .75em; }
+  .qz-head > .qz-where { grid-area: where; } .qz-head > .qz-points { grid-area: points; justify-self: end; } .qz-head > .qz-stop { grid-area: stop; justify-self: start; }
+  .qz-head > .qz-htitle { font-size: 1.4em; }
+  .qz-head:has(.qz-face) { grid-template-columns: auto 1fr auto; grid-template-areas: "where where face" "stop points face"; padding-right: .375em; }
+  .qz-head > .qz-face { grid-area: face; width: 4.75em; margin-block: 0; align-self: center; }
+  .qz-where { font-size: 1.05em; } .qz-points { font-size: 1.05em; }
+  .qz-body { padding: .625em .75em; }
+  .qz-card { padding: .75em 1em; font-size: 1.1em; line-height: 1.35; }
+  .qz-card h3 { font-size: 1.25em; }
+  .qz-title { font-size: 1.6em; } .qz-sub { font-size: 1.1em; }
+  .qz-chapter { min-height: 4.5em; padding: .5em .75em; } .qz-cname { font-size: 1.15em; } .qz-num { font-size: 1.3em; }
+  .qz-opts { gap: .5em; } .qz-opt { min-height: 3.5em; }
+  .qz-sq { min-height: 4em; }
+  .qz-buttons { padding: .5em .75em .625em; } .qz-buttons button { font-size: 1.2em; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .qz-head { display: flex; min-height: 2.75em; } .qz-head > .qz-face { width: 3.75em; margin-block: -.25em -.75em; } .qz-head > .qz-htitle { font-size: 1.3em; }
+  .qz-sub { margin-bottom: .875em; }
+  .qz-chapters { gap: .625em; } .qz-chapter { min-height: 0; padding: .375em .625em; } .qz-chapter[aria-disabled="true"] { padding-top: .625em; }
+  .qz-lesson { font-size: .85em; margin-top: .125em; }
+  /* the introduction in two columns, so it is read without scrolling */
+  .qz-intro { columns: 2; column-gap: 1.5em; font-size: .95em; line-height: 1.3; padding: .5em .875em; max-width: none; }
+  .qz-intro h3 { break-after: avoid; font-size: 1.15em; margin-top: .375em; }
+  .qz-buttons { padding-block: .375em .5em; } .qz-buttons button { min-height: 2.75em; }
+}
+@media (orientation: portrait) and (max-width: 560px) {
+  .qz-q { font-size: 1.9em; } .qz-opt { min-height: 4.2em; font-size: 1.7em; }
+}
+
+/* the game's own pictures */
+.qz-lv .qz-sq { min-width: 0; overflow: hidden; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-sq b { font-size: 2.2em; } }
+.qz-pic { margin: 0 auto; line-height: 0; }
+.qz-pic .art { width: 100%; height: 100%; display: block; }
+.qz-top { width: 10em; height: 6em; margin-bottom: .25em; }
+.qz-mid-pic { width: 8em; height: 8em; margin-bottom: .75em; }
+.qz-warn-pic { width: 6em; height: 6em; border-radius: 1em; overflow: hidden; margin-bottom: .5em; border: .1875em solid var(--ink); }
+@media (orientation: landscape) and (max-height: 560px) { .qz-sq { min-height: 0; padding: .25em; } .qz-lv { flex-direction: row; justify-content: center; font-size: 1.25em; padding: .125em .5em; gap: .5em; } .qz-top { display: none; } .qz-mid-pic { width: 5em; height: 5em; margin-bottom: .375em; } .qz-warn-pic { width: 4em; height: 4em; } }
+@media (orientation: portrait) and (max-width: 560px) {
+  .qz-sq { padding: .25em; } .qz-sq b { font-size: 1.25em; } .qz-lv { font-size: 1.3em; min-width: 0; }
+  .qz-lv }
+.qz-sqin { display: flex; flex-direction: column; align-items: center; gap: .25em; }
+.qz-lantern { width: 3em; height: 4em; display: block; overflow: visible; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-lantern { width: 4.5em; height: 6em; } }
+@media (orientation: landscape) and (max-height: 560px) { .qz-sqin { flex-direction: row; gap: .5em; } .qz-lantern { width: 1.6em; height: 2.2em; } }
+@media (orientation: portrait) and (max-width: 560px) { .qz-lantern { width: 2.6em; height: 3.5em; } }
+@media (prefers-reduced-motion: reduce) { .qz-lantern .a-sway { animation: none; } }
+/* the result where the lantern was: the game's ▲ / ▼ (no chip), floating gently; the square just answered shows the
+   lantern fading into it */
+.qz-res { position: relative; display: grid; place-items: center; width: 3em; height: 4em; }
+.qz-res .cmark { width: 2.6em; height: 1.9em; display: block; overflow: visible; }
+.qz-res .a-bob { display: block; }
+.qz-was { position: absolute; inset: 0; animation: qz-out .7s ease-in forwards; }
+.qz-res.fresh > .a-bob { animation: qz-in .6s ease-out .45s both, k-bob calc(var(--d, 2) * 1s) ease-in-out 1.05s infinite alternate; }
+@keyframes qz-out { to { opacity: 0; transform: scale(.4); } }
+@keyframes qz-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-res { width: 4.5em; height: 6em; } .qz-res .cmark { width: 3.6em; height: 2.7em; } }
+@media (orientation: portrait) and (max-width: 560px) { .qz-res { width: 2.6em; height: 3.5em; } .qz-res .cmark { width: 2.2em; height: 1.6em; } }
+@media (orientation: landscape) and (max-height: 560px) { .qz-res { width: 1.6em; height: 2.2em; } .qz-res .cmark { width: 1.5em; height: 1.1em; } }
+@media (prefers-reduced-motion: reduce) { .qz-res .a-bob, .qz-res.fresh > .a-bob { animation: none; } .qz-was { display: none; } }
+.qz-kicker .qz-lantern { width: 1.6em; height: 2.15em; margin-block: -.25em; }
+.qz-ask .qz-kicker { font-size: 1.35em; }
+/* the question fills big screens (never a half-empty page) */
+@media (min-width: 1100px) and (min-height: 760px) {
+  .qz-ask .qz-kicker { font-size: 1.6em; } .qz-ask .qz-kicker .qz-lantern { width: 1.8em; height: 2.4em; }
+  .qz-q { font-size: 3.2em; margin-bottom: .75em; }
+  .qz-ask > .qz-opts { max-width: 64em; gap: 1.25em; } .qz-opt { font-size: 3em; min-height: 2.8em; }
+  .qz-note { font-size: 1.6em; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .qz-ask .qz-kicker { font-size: 1.1em; margin-bottom: .25em; } .qz-q { font-size: 1.5em; margin-bottom: .5em; }
+  .qz-opts { gap: .375em; } .qz-opt { min-height: 2.6em; } .qz-note { margin-top: .5em; font-size: 1.05em; padding: .25em .75em; }
+}
+@media (orientation: landscape) and (max-height: 560px) { .qz-ask { padding-block: .375em; } .qz-q { margin-bottom: .375em; } .qz-opt { min-height: 2.4em; } }
+/* small phones: everything of a question still fits without scrolling */
+@media (orientation: portrait) and (max-height: 700px) { .qz-q { font-size: 1.6em; margin-bottom: .625em; } .qz-opt { min-height: 3em; font-size: 1.5em; } .qz-note { margin-top: .5em; } }
+@media (orientation: landscape) and (max-height: 380px) { .qz-q { font-size: 1.35em; } .qz-opt { min-height: 2.1em; font-size: 1.25em; } .qz-head { min-height: 2.5em; } .qz-buttons button { min-height: 2.5em; } }
+
+/* ---- the question's layout (owner, 29 Nov 2026): the answers always in view, long texts scroll on their own ---- */
+.qz-qwrap { position: relative; padding-bottom: 2.75em; }
+.qz-ask .qz-q { margin: 0; }
+.qz-ask .qz-note { position: absolute; left: 50%; bottom: .25em; transform: translateX(-50%); margin: 0; width: max-content !important; max-width: 100%;
+  box-shadow: 0 .25em .75em rgba(43, 18, 72, .25); z-index: 1; }
+.qz-opts.one-col { grid-template-columns: minmax(0, 1fr); }
+/* a long question: its text gets the room left by the answers, smaller first (--qf), then scrolling with a paper fade */
+.qz-ask.long { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75em; overflow: hidden; align-items: stretch; }
+.qz-ask.long::before, .qz-ask.long::after { display: none; }
+.qz-ask.long > * { max-width: none; margin: 0; }
+.qz-ask.long .qz-qwrap { min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
+.qz-ask.long .qz-qtext { flex: 1 1 auto; min-height: 0; overflow-y: auto; font-size: calc(var(--qf, 1) * 1em); padding: .125em .25em .5em; }
+.qz-ask.long .qz-q { text-align: left; }
+.qz-qtext.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); }
+.qz-ask.long .qz-opts { max-width: none; }
+.qz-ask.long:not(.cols) .qz-opt { min-height: 2.6em; }
+/* wider than tall: the question on the left, the answers stacked on the right */
+.qz-ask.long.cols { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1.5fr) minmax(12em, 1fr); gap: 1.25em; }
+.qz-ask.long.cols .qz-opts { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .5em; }
+.qz-ask.long.cols .qz-opt { min-height: 2.4em; }
+.qz-res.qz-big { width: 7em !important; height: 7em; margin: 0 auto .75em; }
+.qz-res.qz-big .qz-lantern { width: 100%; height: 100%; }
+.qz-res.qz-big .cmark { width: 5em; height: 3.6em; }
+@media (orientation: landscape) and (max-height: 560px) { .qz-res.qz-big { width: 4.5em !important; height: 4.5em; margin-bottom: .375em; } .qz-res.qz-big .cmark { width: 3.4em; height: 2.4em; } }
+.qz-ok { width: auto !important; max-width: 40em !important; margin: 0 auto; text-align: center; padding: .75em 1.25em; }
+.qz-ok .qz-right { margin-top: .5em !important; border-left: 0; display: inline-block; padding: .25em 1.25em; }
+.qz-ok .qz-right b { font-size: 1.5em; color: var(--good); }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-mid .qz-stamp { font-size: 3em; } .qz-ok { font-size: 1.6em; } .qz-res.qz-big { width: 9em !important; height: 9em; } .qz-res.qz-big .cmark { width: 6.5em; height: 4.6em; } }
+@media (orientation: landscape) and (max-height: 560px) { .qz-mid .qz-stamp { margin-bottom: .5em; font-size: 1.6em; } .qz-ok { padding: .375em 1em; } .qz-ok .qz-right { margin-top: .25em !important; } }
+.qz-mid.tight .qz-card .qz-qsmall { display: none; } .qz-mid.tight .qz-ok .qz-right { margin-top: 0 !important; }
+@media (orientation: landscape) and (max-height: 380px) { .qz-res.qz-big { width: 3.4em !important; height: 3.4em; margin-bottom: .25em; } .qz-res.qz-big .cmark { width: 2.6em; height: 1.8em; } .qz-mid .qz-stamp { font-size: 1.35em; padding: .25em 1em; } }
+/* "Not quite" */
+.qz-wrong { position: relative; }
+.qz-bad { color: var(--bad); margin-bottom: .5em; }
+.qz-wrong .qz-fix { text-align: left; max-width: 44em !important; }
+.qz-wrong .qz-fix .qz-qsmall { text-align: center; }
+.qz-mid.tight .qz-fix .qz-qsmall { display: none; } .qz-mid.tight .qz-fix .qz-why { margin-top: 0 !important; }
+.qz-wrong .qz-note { margin: .625em auto 0; width: max-content !important; max-width: 100%; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-wrong .qz-fix { font-size: 1.6em; } .qz-bad { font-size: 2.6em; } }
+@media (orientation: landscape) and (max-height: 560px) { .qz-bad { font-size: 1.4em; margin-bottom: .25em; } .qz-wrong .qz-fix { font-size: 1em; padding: .5em .875em; } .qz-why, .qz-right { margin-top: .375em !important; padding: .25em .625em; } }
+.qz-mid.tighter .qz-res { display: none; }
+/* a long explanation: only the card scrolls (title and button stay), with the same paper fade as long questions */
+.qz-mid.scroll { overflow: hidden; }
+.qz-mid.scroll::before, .qz-mid.scroll::after { flex: 0 0 0; }
+.qz-mid.scroll .qz-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.qz-card.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); }
+.qz-mid > * { flex-shrink: 0; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-warn { font-size: 1.35em; } .qz-warn-pic { width: 7em; height: 7em; } }
+.qz-warn-head { margin: 0 -1em .875em; border-radius: 0; }
+.qz-warn-head .gp-face { width: 4.5em; margin-block: -.25em -1.25em; }
+.qz-warn .qz-title { margin-top: .25em; }
+.qz-warn .gp-name { font-size: 1.35em; }
+/* "Quiz complete!": the six results in a row, as on the board */
+.qz-tally { display: flex; justify-content: center; gap: .5em; margin: .25em auto 1em; width: auto !important; flex-wrap: wrap; }
+.qz-tile { display: flex; flex-direction: column; align-items: center; gap: .25em; width: 4.2em; padding: .5em .25em .375em; border-radius: .75em;
+  background: var(--c); border: .1875em solid var(--ink); box-shadow: 0 .1875em 0 var(--ink); }
+.qz-tile.easy { --c: var(--easy); } .qz-tile.medium { --c: var(--medium); } .qz-tile.hard { --c: var(--hard); }
+.qz-tile .cmark { width: 1.8em; height: 1.3em; display: block; }
+.qz-tile b { font-weight: normal; font-size: .9em; line-height: 1; white-space: nowrap; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-tally { font-size: 1.5em; } .qz-done + .qz-tally + .qz-sub, .qz-mid .qz-sub { font-size: 1.6em; } .qz-done { font-size: 3.2em; } }
+@media (orientation: portrait) and (max-width: 560px) { .qz-tally { gap: .375em; } .qz-tile { width: 3.3em; } }
+@media (orientation: landscape) and (max-height: 560px) { .qz-tally { margin-bottom: .375em; } .qz-tile { padding: .25em; } .qz-done { font-size: 1.5em; } }
+.qz-mid.tight > .qz-mid-pic { display: none; }
