@@ -173,8 +173,9 @@ Then phase G: version 2.0 with Math mode.
   answer worked out by the code, the wrong options from the same real mistakes, tests that check every generated
   question has 4 different options and exactly one right. The approved questions are set 1 and the generator's
   approved question types. Chapters of words and ideas keep fixed sets (2 extra, 5 for Grade 8 and Algebra 1).
-- **Mr. Lin in quizzes** (owner): only his picture, shown inside the introduction and the corrections, for continuity.
-  No quote card, no sayings, no voice of his: the texts stay exactly as written.
+- **Mr. Lin in quizzes** (owner): only his picture, for continuity. No quote card, no sayings, no voice of his: the
+  texts stay exactly as written. *(Where his picture goes was changed in Step M3: in the blue bar, not inside the text;
+  see "Mr. Lin" under Step M3.)*
 
 ## Step M3: the quiz screen (approved 29 Nov 2026)
 
@@ -195,6 +196,9 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
 - **Short titles:** `data/math/course.json` keeps the owner's full titles (`name`) and the approved short ones the game
   shows (`short`): Place value; Exponents and powers of ten; Evaluate powers of ten; Powers of ten as exponents; Whole
   number × power of ten; Understanding powers of ten.
+- **Titles rule (owner):** the Topic / Lesson / Chapter titles the owner supplies are long teaching names. Claude shortens
+  each for the screen, always keeping the mathematical meaning intact, and shows the short titles to the owner for
+  approval; the full title stays in `name`, the short one in `short`.
 - **Flow:** after the 6th answer, a wrong one shows its correction, then "I understand" leads to "Quiz complete!"; a
   right one goes straight there, with "Right! You get 6 points." on top. No "See the result" step.
 - **Design (owner):** calm, the game's zen look, built from the game's own pictures, so Math mode never looks added
