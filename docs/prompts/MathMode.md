@@ -1,0 +1,161 @@
+# Math mode: the owner's decisions (29 Nov 2026)
+
+> Agreed with the owner on 28–29 Nov 2026, point by point. **This file is what counts** for Math mode; every later
+> decision is added at the end, under its step. Every text a player sees and every screen is still shown to the owner
+> for approval before it goes into any file.
+
+## Background
+
+- **The Carnival board is removed completely** (owner, 29 Nov 2026: "i want this carnival version completely gone").
+  It was built on branch `claude/stepI-D` (board file, measurement, a zig-zag snake board, four mask tokens) and
+  deleted again; nothing of it is on main. The other new destinations of Step I phase D are not being worked on.
+- **Math mode is part of version 2.0.** Version 2.0 (phase G of `docs/prompts/StepI_destinations.md`: Android 2.0.0,
+  versionCode 4, and Windows 2.0.0.0) is released only once Math mode is done.
+- The game stays: no sign-up, no sign-in, no server, no data leaving the device. Math mode turns the game into a
+  math game **by choice**.
+
+## 1. Math mode (people only)
+
+- **Optional, per person.** Before the first screen (where the players and the game are chosen) the game asks whether
+  to activate Math mode; it explains that it gives the chance of bonuses in the game. Wording: to be proposed.
+- **On activating:** the person enters an **age** and a **nickname**. The age chooses the math (questions right for the
+  age); the nickname keeps each person's math progress apart when several people play on the same device. **Two people
+  on one device can never have the same nickname.** The nickname screen says it should **not be your real name**
+  (owner, 29 Nov 2026). Every popup that asks for age and nickname explains why: to show the right math questions and
+  to keep the math progress.
+- **Age, not school grade** (owner: children play with their parents; a parent enters their own age).
+- **After the first time,** every new game asks each person to pick their nickname before playing.
+- **Mid-game activation:** a person who refused at the start can activate Math mode during a game (age and nickname are
+  asked then, with the same explanation).
+- **Robots never have Math mode, never get quizzes, and play as now**: at Home and at the fallen tree they roll for a 6
+  and on the 3rd throw without a 6 they use their Bonus card with no quiz (GCD R20). Owner: yes, this gives robots an
+  advantage, and that is the point: a person who sees a robot's progress wants Math mode.
+- **All dialogues are Mr. Lin's**, in his panel and his own voice; no other character.
+
+## 2. Bonus cards and quizzes
+
+- **Everyone starts with 1 Bonus card** (no quiz to get it).
+- **Using any Bonus card** (the first one included) needs **a quiz done**: all 6 questions answered, right or wrong.
+  Passing is not a condition; the message says so clearly.
+- **With Math mode on:** Mr. Lin asks as today ("use your Bonus card?"); when a person says yes, he says a quiz is needed
+  to use it (doing it is enough); after the quiz the card works as today (leave Home, pass the fallen tree, cancel a
+  punishment).
+- **Without Math mode:** Mr. Lin still asks the same question **every time** (the game rules do not change; this is the
+  invitation). On yes: "You can use Bonus cards only if you activate Math mode. Would you like to activate it now?" (to
+  be worded). Yes: activate (age, nickname), quiz, use the card. No: the card stays frozen and the person keeps rolling
+  for a 6. Same at the fallen tree. **No change at the fallen tree's waiting** (owner, 29 Nov 2026: if they are stuck it
+  is their own choice; no fix, no measurement).
+- **Cards from squares** (the green card squares, and any other way the game gives a card during play): a person with
+  Math mode on is asked by Mr. Lin to take a quiz to receive it; after the quiz the card is theirs. Without Math mode:
+  "To receive this Bonus card you need to activate Math mode and do a quiz. Would you like to?" (to be worded). Yes:
+  activate, quiz, card. No: no card. A person who never activates Math mode never receives extra cards; their first
+  card stays frozen.
+- Robots receive cards as today.
+
+## 3. Areas
+
+- **Area effects are for people only**; the engine gives robots no area effect at all.
+- **Every area gives a bonus** (the punishments are replaced; owner, 29 Nov 2026):
+
+  | Area | Bonus |
+  |---|---|
+  | Countryside | the gifted 6 (as today) |
+  | Forest | **"The bending bamboo"**: the next red square you land on does nothing to you (the forest shelters you once). Saying: "The bamboo that bends is stronger than the oak that resists." |
+  | Mountains | your next roll counts double (as today) |
+  | Seaside | swap with the player just in front, otherwise a Bonus card (as today) |
+  | Big City | **"Strike while the iron is hot"**: as soon as your turn ends, you play one more whole turn |
+
+  Mr. Lin says each area's announcement himself, with a real traditional saying that tells the bonus (as decided in
+  phase B); the exact words are approved later.
+- **A person gets the area bonus only after a quiz.** With Math mode on, Mr. Lin's announcement is followed by a line
+  like "To receive this bonus you need to take a math quiz. Would you like to?" Yes: quiz, then the bonus. No: the area
+  is entered without the bonus. Without Math mode the line asks to activate Math mode and take a quiz.
+- These are changes to the game rules (`src/engine/v3`, `tools/sim/engine3.mjs`, GCD §8.2a): made in step M5 with the
+  tests that keep both engines equal.
+
+## 4. Quizzes
+
+- **Independent of the game engine:** everything for quizzes is built apart from the engine (different logic).
+- **The quiz covers the whole game screen** (the board is hidden on both sides). It keeps the game's design and colours.
+  It looks like a **Jeopardy board** (squares like the game's board, in design only).
+- **Structure:** Topic / Lesson / Chapter, with strict numbering, e.g. Topic 1 "Understanding place value" → Lesson 1.1
+  "Patterns with Exponents and Powers of Ten" → Chapters 1.1.1 "Evaluate powers of ten", 1.1.2 "Write powers of ten with
+  exponents", 1.1.3 "Multiply a whole number by a power of ten", 1.1.4 "Understanding powers of ten"; then Lesson 1.2
+  "Understand Whole-Number Place Value" → 1.2.1 "Convert between standard and expanded form", and so on. **No person is
+  ever served chapters out of their order.**
+- **Choosing:** each quiz first shows **4 chapters**: the next 4 not yet done, in course order. A chapter done in a game
+  is never offered again in games (it can be practised from the Records). Example, first quiz: 1.1.1–1.1.4; after doing
+  1.1.2 the next quiz offers 1.1.1, 1.1.3, 1.1.4 and 1.2.1.
+- **A chapter has 6 questions:** 2 easy (1 point each), 2 medium (3 points each), 2 hard (6 points each); 20 points in
+  all. The person picks them in any order. Each has **4 answer buttons**.
+- **Introduction** before the questions: the concept in brief and an example (useful to parents who forgot).
+- **Correction** after a wrong answer: what was wrong, what is right and why. A right answer gives the points and the
+  person picks the next question.
+- **Valid quiz = all 6 answered** (right or wrong). Then the bonus (receive a card, use a card, the area bonus), the
+  points, and a line like "You got 12 points! You can see your points, gifts and ratings in the Records."
+- **Dismiss at any time** (a button): a warning first ("if you stop now you will not get the bonus"), with "Dismiss
+  quiz" (back to the game, no bonus) and "Continue quiz". Unanswered questions count as wrong for the stars.
+- **The 15-second rule** (against tapping fast): no answer is accepted in the first 15 seconds of a question; an early tap
+  shows a note like "You are going too fast. Think a bit more." A correction cannot be closed in its first 15 seconds.
+  **No visible timer, no time limit, no auto-dismiss:** only the person closes anything. "Dismiss quiz" works at any
+  time.
+- **The course by age:** Kindergarten to Grade 8 (age 10 → Grade 5, and so on); a person who finishes their grade goes
+  on to the next grade's Topic 1. **Grown-ups get Grades 6–8, then Algebra 1** (owner, 29 Nov 2026: no Algebra 2, no
+  Integrated 1–3).
+- **Content:** the owner supplies the Topic / Lesson / Chapter lists; Claude writes the introduction, 6 questions and
+  their corrections per chapter. Extra question sets against repetition: about 2 per chapter, 5 for Grade 8 and
+  Algebra 1 (to be settled in M2/M9; question generators with checked answers are proposed for number chapters).
+- **Stars:** the % of correct answers out of all questions given, in half stars like review sites (owner, 29 Nov 2026:
+  90% or more = 5 stars, 70% = 3.5 stars).
+
+## 5. Records (replaced)
+
+- **All timers and time measuring are removed** (the win clock of phase E and everything that watches the app being
+  hidden or interrupted).
+- The Records show, **per nickname**, the math points and the 5-star rating, with a **"Details"** button: each chapter
+  done, its points out of its total.
+- **Practice:** each chapter in the Details can be taken again (a link); this never changes the points or the stars
+  (the first time counts).
+
+## 6. Gifts (replace the Postcards)
+
+- **Gifts:** token icons a nickname unlocks with math points (e.g. 100, 1000 points); the "Postcards" button becomes
+  "Gifts". At first every icon is greyed with a line like "Earn math points to unlock icons" / "You need 100 math points
+  to unlock this icon"; once unlocked: "Use this icon to play games if you want". A nickname can then play with it.
+- Proposed (M7): thresholds 50, 100, 250, 500, 1000, 2000 (a perfect chapter is 20 points); the seat's colour stays as
+  a ring around the icon, so two players with the same icon are still told apart and colour is never alone.
+
+## 7. Transfer of math progress (M1 design, approved 29 Nov 2026)
+
+- **Only math progress** moves, never game progress, device details or anything else. **Keep it simple** (owner: a
+  transfer between personal devices, not a security system).
+- **Saved on the device, per nickname, and nothing else:** the nickname and the age; for each chapter done in a game,
+  which of its 6 questions were right or wrong (points, totals, stars and the Details follow from it); the Gifts
+  unlocked and the one chosen. Where the course stands is worked out from the age and the chapters done.
+- **One nickname at a time.** Old device: Records → the nickname → **Transfer progress**: a **QR code** (everything;
+  can be saved as a picture, printed or sent) and a **short code** under it (backup). New device: Records → **Import
+  progress**: scan the QR code with the camera, or open the saved QR picture (no camera needed), or type the short code.
+  If the nickname already exists: "Replace it?" Yes / No.
+- **The QR code** carries everything (about 1 bit per question: even a whole course fits easily). **The short code**
+  carries the nickname, age, total points, stars and how far in the course, e.g. `ED-10-K7P9-24M2`; after a short-code
+  import the Details show the totals but not each chapter. A check letter catches typing mistakes.
+- To check in M8: a QR library usable under its licence and fully offline; whether the Android and Windows apps need a
+  camera permission; a privacy page row (owner approval).
+
+## Plan (approved 29 Nov 2026)
+
+One step at a time; each step's texts and screens approved by the owner before they go into files.
+
+| Step | What | Cost | Risk |
+|---|---|---|---|
+| M1 ✅ | Progress data and transfer design (section 7) | S | Low |
+| M2 | One sample chapter (1.1.3) with introduction, 6 questions and corrections, for the owner's approval of the format | S | Low |
+| M3 | The quiz screen (Jeopardy board, 15-second rule, dismiss) with the sample chapter | M | Medium |
+| M4 | Nicknames and activation (start screen, mid-game popups) | M | Medium |
+| M5 | Cards and areas joined to quizzes; the rule changes in both engines and their tests | M | Medium |
+| M6 | The new Records (points, stars, Details, practice); the win timers removed | M | Low |
+| M7 | Gifts instead of Postcards | M | Low (pictures take time) |
+| M8 | Transfer: QR code and short code | M | Medium |
+| M9 | Content, grade by grade, from the owner's chapter lists | L | Quality of the math |
+
+Then phase G: version 2.0 with Math mode.
