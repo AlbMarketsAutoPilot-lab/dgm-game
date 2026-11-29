@@ -10,6 +10,10 @@ const MT = {
   ask: "Before the journey begins, traveller: would you like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game.",
   yes: "Yes, activate Math mode",
   notNow: "Not now",
+  offTitle: "Deactivate Math mode?",
+  off: "By deactivating Math mode you will not receive Bonus cards and other game bonuses.",
+  offYes: "Deactivate",
+  offNo: "Changed my mind",
 };
 
 const guideName = (): string => DESTINATIONS["lantern-festival"].guide?.name ?? "";
@@ -36,4 +40,14 @@ export async function askMathMode(): Promise<boolean> {
     buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }],
   });
   return v === "yes";
+}
+
+/** "Deactivate Math mode" ticked on the start screen (owner, 29 Nov 2026). True: deactivate now. "Changed my mind" is the
+ * main button, so a quick tap keeps Math mode. */
+export async function confirmDeactivate(): Promise<boolean> {
+  const v = await talk({
+    title: MT.offTitle, text: MT.off, art: cardFace("bonus", ""),
+    buttons: [{ label: MT.offYes, value: "off" }, { label: MT.offNo, value: "keep", primary: true }],
+  });
+  return v === "off";
 }

@@ -264,3 +264,7 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game."
   (owner: "activate Math mode in the game", not "play with Math mode", so it never looks like another game); buttons
   "Yes, activate Math mode" · "Not now". "Yes" only switches Math mode on; the nicknames are asked after "Let's go!".
+- **"Deactivate Math mode?" (approved, word for word):** when the line is ticked, Mr. Lin's panel opens over the start
+  screen with the Bonus card picture: title "Deactivate Math mode?"; "By deactivating Math mode you will not receive
+  Bonus cards and other game bonuses."; buttons "Deactivate" · "Changed my mind" (the main button, so a quick tap keeps
+  Math mode). "Deactivate" switches Math mode off at once and the line goes; "Changed my mind" takes the tick away.
