@@ -5,6 +5,7 @@ import { DESTINATIONS } from "../engine/v3";
 import { cardFace } from "../render/art-modern";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { tokenSvg } from "./players";
+import { NICK_MAX, addPerson, loadPeople, nickProblem, type MathPerson } from "../math/progress";
 
 const MT = {
   askTitle: "Math mode",
@@ -19,6 +20,13 @@ const MT = {
   age: "How old are you? I ask so that I can show you the right math questions for your age, and keep your math progress.",
   older: "14 or older",
   back: "Back",
+  nickTitle: "Your nickname",
+  nick: "Choose a nickname: it should not be your real name. I ask so that I can show you the right math questions and keep your math progress apart from everyone else's on this device.",
+  nickLabel: "Nickname",
+  save: "Save nickname",
+  empty: "Please write a nickname.",
+  taken: "This nickname is already used on this device. Please choose another one.",
+  bad: "Use only letters and numbers, up to 12.",
 };
 
 /** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
@@ -26,15 +34,19 @@ export const OLDER = 14;
 
 const guideName = (): string => DESTINATIONS["lantern-festival"].guide?.name ?? "";
 
-/** Mr. Lin's panel over the whole screen (outside the game), in a box in the middle. Resolves with the button pressed. */
-async function talk(c: GuideContent): Promise<string> {
+/** Mr. Lin's panel over the whole screen (outside the game), in a box in the middle. Resolves with the button pressed
+ * (and, with a text box, what was written in it). */
+async function talk(c: GuideContent): Promise<string>;
+async function talk(c: GuideContent, withText: true): Promise<[string, string]>;
+async function talk(c: GuideContent, withText?: true): Promise<string | [string, string]> {
   const layer = document.createElement("div");
   layer.className = "math-layer";
   layer.innerHTML = `<div class="math-box"></div>`;
   document.body.append(layer);
   const panel = new GuidePanel(layer.firstElementChild as HTMLElement, guideName());
   try {
-    return await panel.show(c);
+    const v = await panel.show(c);
+    return withText ? [v, panel.text] : v;
   } finally {
     panel.dispose();
     layer.remove();
@@ -72,15 +84,38 @@ export async function askAge(seat: number): Promise<number | null> {
   return v === "back" || v === "replaced" ? null : Number(v);
 }
 
+/** Screen C: a new nickname for the person at `seat`, saved with their age. Null: "Back". */
+export async function askNick(seat: number, age: number): Promise<MathPerson | null> {
+  const why = { empty: MT.empty, bad: MT.bad, taken: MT.taken };
+  for (;;) {
+    const [v, text] = await talk({
+      title: forSeat(seat, MT.nickTitle), art: tokenSvg(seat, "tok", true), text: MT.nick,
+      field: { label: MT.nickLabel, max: NICK_MAX, check: (t) => { const p = nickProblem(t, loadPeople()); return p ? why[p] : null; } },
+      buttons: [{ label: MT.save, value: "save", primary: true, submit: true }, { label: MT.back, value: "back" }],
+    }, true);
+    if (v !== "save") return null;
+    const p = addPerson(text, age);
+    if (typeof p !== "string") return p; // (checked again against what is stored now: asked again if it was just taken)
+  }
+}
+
 /**
  * After "Let's go!" while Math mode is on (owner, 29 Nov 2026: on for every person at the table or for nobody): each
- * person, in seat order, is asked in turn; robots never. False: "Back", to the start screen.
- * M4, built one screen at a time: the age (B) now; the nickname (C), the welcome (D) and the saved nicknames (E) next.
+ * person, in seat order, is asked in turn; robots never. Null: "Back", to the start screen; else each seat's person
+ * (null for robots).
+ * M4, built one screen at a time: the age (B) and the nickname (C) now; the welcome (D) and the saved nicknames (E) next.
  */
-export async function meetPlayers(computer: boolean[]): Promise<boolean> {
+export async function meetPlayers(computer: boolean[]): Promise<(MathPerson | null)[] | null> {
+  const out: (MathPerson | null)[] = [];
   for (let seat = 0; seat < computer.length; seat++) {
-    if (computer[seat]) continue;
-    if ((await askAge(seat)) === null) return false;
+    if (computer[seat]) { out.push(null); continue; }
+    let p: MathPerson | null = null;
+    while (!p) {
+      const age = await askAge(seat);
+      if (age === null) return null;
+      p = await askNick(seat, age); // "Back": the age again
+    }
+    out.push(p);
   }
-  return true;
+  return out;
 }

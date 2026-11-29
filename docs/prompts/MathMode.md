@@ -272,3 +272,10 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   in seat order (robots never); the person's token is the picture (beside the title where there is no room). Buttons
   5–13 and "14 or older" (two full rows on phones held upright, one row on wider screens), then "Back" (to the start
   screen).
+- **Screen C "Your nickname" (approved, 29 Nov 2026):** after the age, in Mr. Lin's panel with the person's token: the
+  approved text, the label "Nickname", a text box, "Save nickname" · "Back" (to the age). Up to 12 letters (any
+  language), numbers and single spaces; "Tiger" and "tiger" are the same nickname. Notes under the box, word for word:
+  "Please write a nickname." / "This nickname is already used on this device. Please choose another one." / "Use only
+  letters and numbers, up to 12." The nickname and the age are saved at once on the device (`src/math/progress.ts`,
+  storage `dgm.math.v1`: per nickname the age, the chapters done as right/wrong per question, the next block of each
+  word/idea chapter, the Gifts), so two people at one table can never take the same nickname.

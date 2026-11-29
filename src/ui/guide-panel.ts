@@ -18,6 +18,15 @@ export interface GuideButton {
   primary?: boolean;
   /** In a grid of buttons (`grid`): how many columns it takes, or "all" for a row of its own (M4, the ages). */
   span?: number | "all";
+  /** Checks the text box first (`field`): the panel stays open, with the note, while it is not right. */
+  submit?: boolean;
+}
+
+/** A text box in his panel (M4, the nickname): its label, its longest length, and what is wrong with a text (or null). */
+export interface GuideField {
+  label: string;
+  max: number;
+  check: (text: string) => string | null;
 }
 
 export interface GuideContent {
@@ -37,6 +46,7 @@ export interface GuideContent {
   buttons?: GuideButton[];
   /** Many short buttons (the ages, M4): a grid instead of a row. */
   grid?: boolean;
+  field?: GuideField;
 }
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,6 +54,9 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 export class GuidePanel {
   private el: HTMLElement | null = null;
   private done: ((v: string) => void) | null = null;
+  private field: GuideField | null = null;
+  /** What was written in the text box when its button was pressed. */
+  text = "";
 
   /**
    * `host`: the panel it covers (the zoomed square, the die and the action area). `wide`: the whole game screen, for
@@ -110,6 +123,7 @@ export class GuidePanel {
         ${c.text ? `<p class="gp-text">${c.text}${c.question && c.says ? `<span class="gp-says">${c.question}</span>` : ""}</p>` : ""}
         ${c.outcome ? `<p class="gp-outcome">${c.outcome}</p>` : ""}
         ${c.question && !(c.text && c.says) ? `<p class="${c.text ? "gp-question" : "gp-text"}">${c.question}</p>` : "" /* his question alone is his quote (D3) */}
+        ${c.field ? `<label class="gp-field"><span>${esc(c.field.label)}</span><input type="text" maxlength="${c.field.max}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="gp-note" role="alert" hidden></p>` : ""}
       </div></div>
       <div class="gp-buttons${c.grid ? " gp-grid" : ""}"></div>`;
     // owner, 26 Nov 2026: a little space around it, so it reads as a popup; the space is a dark backdrop, so what is
@@ -121,7 +135,15 @@ export class GuidePanel {
     this.fit();
     if (!reduced()) el.animate([{ opacity: 0, transform: "translateY(.75rem)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
     const p = new Promise<string>((r) => (this.done = r));
+    this.field = c.field ?? null;
+    this.text = "";
     if (c.buttons?.length) void this.buttons(c.buttons);
+    const input = el.querySelector<HTMLInputElement>(".gp-field input");
+    if (input) {
+      input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); el.querySelector<HTMLButtonElement>("[data-submit]")?.click(); } };
+      input.oninput = () => { const n = el.querySelector<HTMLElement>(".gp-note")!; if (!n.hidden) { n.hidden = true; this.fit(); } };
+      input.focus({ preventScroll: true });
+    }
     this.fit();
     return p;
   }
@@ -140,10 +162,11 @@ export class GuidePanel {
       btn.textContent = b.label; // plain text (S3)
       btn.className = b.primary || list.length === 1 ? "primary big" : "big";
       if (b.span) btn.style.gridColumn = b.span === "all" ? "1 / -1" : `span ${b.span}`;
-      btn.onclick = () => this.answer(b.value);
+      if (b.submit) btn.dataset.submit = "";
+      btn.onclick = () => (b.submit ? this.submit(b.value) : this.answer(b.value));
       return btn;
     }));
-    row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
+    if (!el.querySelector(".gp-field")) row.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
     this.fit();
     return p;
   }
@@ -158,6 +181,24 @@ export class GuidePanel {
     this.el = null;
     this.done = null;
     d?.("replaced");
+  }
+
+  /** The text box's button: its text is checked; a problem is shown under the box and the panel stays. */
+  private submit(v: string): void {
+    const el = this.el, input = el?.querySelector<HTMLInputElement>(".gp-field input");
+    if (!el || !input || !this.field) return this.answer(v);
+    const why = this.field.check(input.value);
+    if (why) {
+      const n = el.querySelector<HTMLElement>(".gp-note")!;
+      n.textContent = why; // plain text (S3)
+      n.hidden = false;
+      this.fit();
+      input.focus({ preventScroll: true });
+      n.scrollIntoView({ block: "nearest" }); // a short screen (a phone with its keyboard open): the note stays in view
+      return;
+    }
+    this.text = input.value;
+    this.answer(v);
   }
 
   private answer(v: string): void {
