@@ -40,6 +40,9 @@ const MT = {
   quizTitle: "Math quiz",
   quizUse: "To use your Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
   takeQuiz: "Take the quiz",
+  quizReceive: "To receive this Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
+  noThanks: "No, thank you",
+  needCard: "You need Math mode on to get this Bonus card. Would you like to activate Math mode in the game?",
 };
 
 /** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
@@ -179,14 +182,32 @@ export async function meetPlayers(computer: boolean[], t?: Talker): Promise<(str
  * is not used). Robots are never asked.
  */
 export async function inviteMathMode(t: Talker, computer: boolean[]): Promise<(string | null)[] | null> {
-  const v = await talk({
-    title: MT.inviteTitle, text: MT.invite, art: cardFace("bonus", ""),
-    buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }],
-  }, t);
+  return activateWith({ title: MT.inviteTitle, text: MT.invite, art: cardFace("bonus", "") }, t, computer);
+}
+
+/** Mr. Lin's words `c` with "Yes, activate Math mode" · "Not now"; on yes, every person's nickname (E, or B, C, D) and
+ * Math mode on for everyone. Null: "Not now" or "Back" (Math mode stays off). */
+async function activateWith(c: GuideContent, t: Talker, computer: boolean[]): Promise<(string | null)[] | null> {
+  const v = await talk({ ...c, buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }] }, t);
   if (v !== "yes") return null;
   const nicks = await meetPlayers(computer, t);
   if (nicks) setMathOn(true);
   return nicks;
+}
+
+/**
+ * M5, popup B (owner, 29 Nov 2026): a person is about to receive a Bonus card (a gift square). `told`: the square's
+ * story. Math mode on: the story with the quiz line ("Take the quiz" · "No, thank you"). Off: the story with "You need
+ * Math mode on to get this Bonus card…" and the activation; once activated, the quiz line in the "Math quiz" popup.
+ * The nicknames when Math mode was just activated (to keep with the game), and whether to take the quiz now.
+ */
+export async function askQuizToReceive(told: GuideContent, t: Talker, computer: boolean[], on: boolean): Promise<{ quiz: boolean; nicks?: (string | null)[] }> {
+  const ask = async (c: GuideContent) =>
+    (await talk({ ...c, buttons: [{ label: MT.takeQuiz, value: "quiz", primary: true }, { label: MT.noThanks, value: "no" }] }, t)) === "quiz";
+  if (on) return { quiz: await ask({ ...told, question: MT.quizReceive }) };
+  const nicks = await activateWith({ ...told, question: MT.needCard }, t, computer);
+  if (!nicks) return { quiz: false };
+  return { quiz: await ask({ title: MT.quizTitle, text: MT.quizReceive, art: cardFace("bonus", "") }), nicks };
 }
 
 /**

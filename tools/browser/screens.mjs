@@ -76,7 +76,7 @@ const CHECK = () => {
 };
 // Opens a game screen, stops its own play loop, and shows one kind of popup in it (private parts of the game screen
 // are reached on purpose: this is a test). The longest texts of the destination file are used.
-const SETUP_GAME = async (kind) => {
+export const SETUP_GAME = async (kind) => {
   const { GameScreen } = await import("/src/ui/app.ts");
   const { TIPS } = await import("/src/ui/tips.ts"); // Mr. Lin's tips (Step I phase F)
   const root = document.querySelector("#app") ?? document.body.appendChild(Object.assign(document.createElement("main"), { id: "app" }));
@@ -100,6 +100,15 @@ const SETUP_GAME = async (kind) => {
     case "tree": Object.assign(p, { pos: 27, stuck: true, skip: 0 }); s.places[0] = 27; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "tree", tries: 2 }); break;
     case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad }); break;
     case "area": void s.decide({ kind: "areaBonus", player: 0, area: B.areas.indexOf(area), effect: area.effect.type }); break; // M5: the area bonus question
+    case "receive-on": case "receive-off": { // M5, popup B: a gift square's card (the longest gift story)
+      const [gsq, gift] = long(tiles.filter(([, t]) => t.type === "card"), ([, t]) => t.guide ?? "");
+      if (kind === "receive-on") localStorage.setItem("dgm.math.on.v1", "yes"); else localStorage.removeItem("dgm.math.on.v1");
+      Object.assign(p, { pos: gsq, skip: 0, dbl: false, cards: 1 }); s.places[0] = gsq; s.cards[0] = 1; s.seat = 0;
+      s.overview.setPlace(0, gsq); s.overview.setCurrent(0); s.stage.show(0, gsq); s.render();
+      s.game.events.push({ type: "square", player: 0, square: gsq, tile: gift });
+      void s.decide({ kind: "receive", player: 0, source: "square" });
+      break;
+    }
     case "quiz-use": Object.assign(p, { skip: 0, dbl: false }); s.render(); void s.quizToUse(0); break; // M5, popup A: Mr. Lin asks for the quiz first
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
@@ -122,7 +131,7 @@ const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {

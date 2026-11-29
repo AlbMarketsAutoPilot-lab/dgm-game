@@ -32,7 +32,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { askQuizToUse, inviteMathMode } from "./math-mode";
+import { askQuizToReceive, askQuizToUse, inviteMathMode } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -542,8 +542,16 @@ export class GameScreen {
         v = await this.talk({ title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), art: tile ? this.tileArt(tile) : undefined, question: d.give ? T.giveQ : T.takeQ, buttons });
         return Number(v);
       }
-      // M5, Mr. Lin's popups are built one by one with the owner: for now the quiz comes straight, with Math mode on
-      case "receive": return mathOn() && (await this.quiz(d.player));
+      case "receive": {
+        if (d.source !== "square") return mathOn() && (await this.quiz(d.player)); // M5: the Swap Market's popup comes next
+        // popup B: a gift square's card; Mr. Lin tells the square's story with the question (owner, 29 Nov 2026)
+        let tile: Board3["tiles"][string] | null = null;
+        for (let i = this.game.events.length - 1; i >= 0 && !tile; i--) { const e = this.game.events[i]; if (e.type === "square" && e.player === d.player) tile = e.tile; }
+        const told: GuideContent = { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: "good", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
+        const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
+        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        return r.quiz && (await this.quiz(d.player));
+      }
       case "areaBonus": {
         const a = B.areas[d.area];
         if (a.announce) await this.story({ title: esc(a.name), text: esc(a.announce), art: artFor(a.icon ?? "", "") });
@@ -718,6 +726,7 @@ export class GameScreen {
         break;
       }
       case "marketNone": this.notes.push(e.player, esc(T.marketNone), ""); await this.wait(600); break;
+      case "refused": if (e.what === "card") { this.note("refusedCard", e.player); await this.wait(700); } break; // M5: a person said no
       case "win":
         this.winTime = this.clock.finish(e.player); // the last square: the clock stops here
         if (e.boat) {
