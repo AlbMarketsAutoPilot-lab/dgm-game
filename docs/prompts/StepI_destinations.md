@@ -395,3 +395,6 @@ S = 1 session, M = 2–3, L = 4+.
 | D | Destination screen + new board shapes, then destinations 1–4 one at a time, each measured, each a later app update | L per destination | High cost, low rule risk |
 
 Order: A0 → A → B → C → E → F → G (the improved Lantern Festival is released first), then D.
+
+**Owner, 29 Nov 2026:** the Carnival destination built in phase D was removed completely; **Math mode is part of
+version 2.0**, so phase G waits for it. Math mode's decisions and plan: `docs/prompts/MathMode.md`.
