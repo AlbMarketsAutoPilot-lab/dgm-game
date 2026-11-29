@@ -32,7 +32,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { inviteMathMode } from "./math-mode";
+import { askQuizToUse, inviteMathMode } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -506,6 +506,13 @@ export class GameScreen {
     return true;
   }
 
+  /** M5, popup A: using a Bonus card (Math mode on, or just activated): Mr. Lin asks for the quiz first, then the quiz.
+   * True: all 6 answered, the card works. */
+  private async quizToUse(seat: number): Promise<boolean> {
+    const guide = this.guide;
+    return (await askQuizToUse({ show: (c) => this.talk(c), get text() { return guide.text; } })) && (await this.quiz(seat));
+  }
+
   /** A person's choice (R19), in Mr. Lin's panel; a robot answers itself (R20). */
   private async decide(d: Decision3): Promise<Answer3> {
     if (!this.person(d.player)) return robot(d, this.game);
@@ -518,7 +525,7 @@ export class GameScreen {
         if (home && !this.homeTold[d.player]) { this.homeTold[d.player] = true; title = esc(M.home?.title ?? ""); text = esc(M.home?.guide ?? ""); }
         // at the tree the question itself tells of the tree (owner's rule: Mr. Lin never says it twice)
         v = await this.talk({ title, text, art: artFor(home ? "house" : "great-tree", ""), question: home ? T.homeQ : T.treeQ, says: true, buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.noCard, value: "roll" }] });
-        return v === "card" && (await this.mathMode()) && (await this.quiz(d.player)); // "Not now" or no quiz → roll for a 6
+        return v === "card" && (await this.mathMode()) && (await this.quizToUse(d.player)); // "Not now" or no quiz → roll for a 6
       }
       case "punishment": {
         const tile = d.tile, without = this.outcome(tile);
@@ -527,7 +534,7 @@ export class GameScreen {
           outcome: without ? `${T.without} ${esc(without)}` : undefined, question: T.cancelQ,
           buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.keepCard, value: "keep" }],
         });
-        return v === "card" && (await this.mathMode()) && (await this.quiz(d.player));
+        return v === "card" && (await this.mathMode()) && (await this.quizToUse(d.player));
       }
       case "swapMarket": {
         const tile = B.tiles[this.places[d.player]];

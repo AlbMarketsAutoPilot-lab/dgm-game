@@ -100,6 +100,7 @@ const SETUP_GAME = async (kind) => {
     case "tree": Object.assign(p, { pos: 27, stuck: true, skip: 0 }); s.places[0] = 27; s.render(); void s.decide({ kind: "waitCard", player: 0, where: "tree", tries: 2 }); break;
     case "punish": void s.decide({ kind: "punishment", player: 0, square: sq, tile: bad }); break;
     case "area": void s.decide({ kind: "areaBonus", player: 0, area: B.areas.indexOf(area), effect: area.effect.type }); break; // M5: the area bonus question
+    case "quiz-use": Object.assign(p, { skip: 0, dbl: false }); s.render(); void s.quizToUse(0); break; // M5, popup A: Mr. Lin asks for the quiz first
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
     case "tip": void s.guide.show({ text: long(Object.values(TIPS), (t) => t), buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
@@ -121,7 +122,7 @@ const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {

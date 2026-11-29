@@ -36,6 +36,10 @@ const MT = {
   newNick: "A new nickname",
   inviteTitle: "Math mode",
   invite: "The Bonus card works only with Math mode active. Would you like to activate Math mode in the game?",
+  // M5 (owner-approved, 29 Nov 2026)
+  quizTitle: "Math quiz",
+  quizUse: "To use your Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
+  takeQuiz: "Take the quiz",
 };
 
 /** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
@@ -183,4 +187,16 @@ export async function inviteMathMode(t: Talker, computer: boolean[]): Promise<(s
   const nicks = await meetPlayers(computer, t);
   if (nicks) setMathOn(true);
   return nicks;
+}
+
+/**
+ * M5, popup A (owner, 29 Nov 2026): a person with Math mode on said "Use Bonus card"; Mr. Lin says a quiz comes first
+ * (doing all 6 is enough). True: "Take the quiz"; false: "Not now" (the card is not used).
+ */
+export async function askQuizToUse(t: Talker): Promise<boolean> {
+  const v = await talk({
+    title: MT.quizTitle, text: MT.quizUse, art: cardFace("bonus", ""),
+    buttons: [{ label: MT.takeQuiz, value: "quiz", primary: true }, { label: MT.notNow, value: "no" }],
+  }, t);
+  return v === "quiz";
 }
