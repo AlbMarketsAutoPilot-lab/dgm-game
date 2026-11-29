@@ -44,6 +44,8 @@ const MT = {
   noThanks: "No, thank you",
   needCard: "You need Math mode on to get this Bonus card. Would you like to activate Math mode in the game?",
   given: (giver: string) => `${giver} gives you a Bonus card.`,
+  quizArea: "To receive this bonus, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
+  needArea: "You need Math mode on to receive this bonus. Would you like to activate Math mode in the game?",
 };
 
 /** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
@@ -209,12 +211,23 @@ export const marketGift = (seat: number, market: string, giver: string): GuideCo
  * The nicknames when Math mode was just activated (to keep with the game), and whether to take the quiz now.
  */
 export async function askQuizToReceive(told: GuideContent, t: Talker, computer: boolean[], on: boolean): Promise<{ quiz: boolean; nicks?: (string | null)[] }> {
+  return askQuizFor(told, MT.quizReceive, MT.needCard, cardFace("bonus", ""), t, computer, on);
+}
+
+/** M5, popup D (owner, 29 Nov 2026): a person enters an area with a bonus. `told`: Mr. Lin's announcement (the area's
+ * name, picture and saying). As popup B, with the area bonus lines; after the activation the "Math quiz" popup shows the
+ * area's picture. */
+export async function askQuizForArea(told: GuideContent, t: Talker, computer: boolean[], on: boolean): Promise<{ quiz: boolean; nicks?: (string | null)[] }> {
+  return askQuizFor(told, MT.quizArea, MT.needArea, told.art ?? cardFace("bonus", ""), t, computer, on);
+}
+
+async function askQuizFor(told: GuideContent, line: string, need: string, art: string, t: Talker, computer: boolean[], on: boolean): Promise<{ quiz: boolean; nicks?: (string | null)[] }> {
   const ask = async (c: GuideContent) =>
     (await talk({ ...c, buttons: [{ label: MT.takeQuiz, value: "quiz", primary: true }, { label: MT.noThanks, value: "no" }] }, t)) === "quiz";
-  if (on) return { quiz: await ask({ ...told, question: MT.quizReceive }) };
-  const nicks = await activateWith({ ...told, question: MT.needCard }, t, computer);
+  if (on) return { quiz: await ask({ ...told, question: line }) };
+  const nicks = await activateWith({ ...told, question: need }, t, computer);
   if (!nicks) return { quiz: false };
-  return { quiz: await ask({ title: MT.quizTitle, text: MT.quizReceive, art: cardFace("bonus", "") }), nicks };
+  return { quiz: await ask({ title: MT.quizTitle, text: line, art }), nicks };
 }
 
 /**

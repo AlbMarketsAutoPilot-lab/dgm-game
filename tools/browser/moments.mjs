@@ -8,7 +8,7 @@
 import { newPage } from "./common.mjs";
 
 const SEL = ".act button, .guide-panel button, .pop:not([hidden]) .pop-buttons button";
-const PLAIN = ["Let's go on!", "Let's go", "I understand", "Roll die", "Roll again", "No Bonus card this turn", "Keep my card", "Skip this turn"];
+const PLAIN = ["Let's go on!", "Let's go", "I understand", "Roll die", "Roll again", "No Bonus card this turn", "Keep my card", "Skip this turn", "Not now"]; // M5: "Not now" = no card, no area bonus (Math mode off)
 
 /** A page with a saved game of this seed, continued; `tips`: the tips already shown on the device. */
 async function open(browser, url, { seed, computer, tips }) {

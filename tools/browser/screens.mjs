@@ -120,6 +120,14 @@ export const SETUP_GAME = async (kind) => {
       void s.decide(kind === "market-take" ? { kind: "receive", player: 0, source: "market" } : { kind: "receive", player: 0, source: "market", from: 1 });
       break;
     }
+    case "area-on-1": case "area-on-2": case "area-on-3": case "area-on-4": case "area-on-5": case "area-off-2": { // M5, popup D
+      const ai = Number(kind.at(-1)), ar = B.areas[ai], sq = ar.from + 1;
+      if (kind.includes("-on-")) localStorage.setItem("dgm.math.on.v1", "yes"); else localStorage.removeItem("dgm.math.on.v1");
+      Object.assign(p, { pos: sq, skip: 0, dbl: false, cards: 1 }); s.places[0] = sq; s.cards[0] = 1; s.seat = 0;
+      s.overview.setPlace(0, sq); s.overview.setCurrent(0); s.stage.show(0, sq); s.render();
+      void s.decide({ kind: "areaBonus", player: 0, area: ai, effect: ar.effect.type });
+      break;
+    }
     case "quiz-use": Object.assign(p, { skip: 0, dbl: false }); s.render(); void s.quizToUse(0); break; // M5, popup A: Mr. Lin asks for the quiz first
     case "market": s.places[0] = 79; void s.decide({ kind: "swapMarket", player: 0, give: true, candidates: [1, 2, 3] }); break;
     case "story": void s.guide.show({ title: area.name, text: area.announce, buttons: [{ label: "I understand", value: "ok", primary: true }] }); break;
@@ -142,7 +150,7 @@ export const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "album", "records", "records-empty", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "area-on-1", "area-on-2", "area-on-3", "area-on-4", "area-on-5", "area-off-2", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {

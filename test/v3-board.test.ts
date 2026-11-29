@@ -88,7 +88,7 @@ describe("Lantern Festival (v3): texts and pictures", () => {
     expect(DONE_AREAS).toEqual(LF.areas.map((a) => a.name));
     expect(LF.destination?.name && LF.destination.icon && LF.guide?.name).toBeTruthy();
     for (const [sq, l] of Object.entries(LF.landmarks ?? {})) expect(l.icon, `landmark ${sq}`).toBeTruthy();
-    expect(Object.keys(LF.notes ?? {}).length).toBe(29); // 25 shared patterns (phase B) + 3 area notes named by their area (owner, 27 Nov 2026) + M5: no Bonus card
+    expect(Object.keys(LF.notes ?? {}).length).toBe(30); // phase B and C patterns; M5 (owner, 29 Nov 2026): the old area effects out, the bonuses and the "no" notes in
     // "swapMarket" is kept for the partner choice, written with the buttons in phase C.
     for (const k of MOMENT_KEYS.filter((m) => m !== "swapMarket")) expect(LF.moments?.[k]?.guide, `moment ${k}`).toBeTruthy();
     // Step I phase F: Mr. Lin's words when the die is passed, and where a traveller stands in each area

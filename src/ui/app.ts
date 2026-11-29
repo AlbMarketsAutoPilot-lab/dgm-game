@@ -32,7 +32,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
+import { askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -553,10 +553,14 @@ export class GameScreen {
         if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
         return r.quiz && (await this.quiz(d.player));
       }
-      case "areaBonus": {
-        const a = B.areas[d.area];
-        if (a.announce) await this.story({ title: esc(a.name), text: esc(a.announce), art: artFor(a.icon ?? "", "") });
-        return mathOn() && (await this.quiz(d.player));
+      case "areaBonus": { // popup D: Mr. Lin's announcement with the question (owner, 29 Nov 2026)
+        const a = B.areas[d.area], guide = this.guide;
+        const told: GuideContent = { title: esc(a.name), text: esc(a.announce ?? ""), art: artFor(a.icon ?? "", ""), tone: "good" };
+        const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
+        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        const yes = r.quiz && (await this.quiz(d.player));
+        if (yes && d.effect === "rollAgain") this.areaNote("areaRollAgain", d.player, "good"); // then "Roll die" for the farmers' roll
+        return yes;
       }
     }
   }
@@ -586,7 +590,7 @@ export class GameScreen {
   private async play(e: Event3, after: Event3[], asked: Decision3 | null): Promise<void> {
     const st = this.stage, me = this.person(e.player) && e.player === this.seat, B = this.board;
     switch (e.type) {
-      case "turn": break;
+      case "turn": if (e.extra) { this.note("extraTurn", e.player, "good"); await this.wait(700); } break; // the Big City's bonus
       case "skip": this.note("missTurn", e.player); await this.wait(600); break;
       case "roll": sound.play("dice"); await this.dice.roll(e.value);
         if (e.value === 6 && (e.why === "move" || e.why === "dice") && after[0]?.type === "roll" && !this.stones) { sound.play("six"); st.celebrate("good"); st.stamp("good", "A six!"); }
@@ -699,6 +703,7 @@ export class GameScreen {
         if (e.what === "slow") { if (!this.toldSquare) this.note("slowNext", e.player, "bad"); }
         // the Mountains' bonus: Mr. Lin has just said it to a person (owner's rule; audit, C3)
         else if (e.what === "double" && e.player === this.seat) { if (!(me && this.areaFx === "double")) this.areaNote("areaDouble", e.player, "good"); }
+        else if (e.what === "extra") this.areaNote("areaExtra", e.player, "good");
         else if (e.what === "double") { if (!this.toldSquare && !after.some((x) => x.type === "pending" && x.what === "double")) this.notes.push(null, esc(B.notes?.doubleOthers ?? ""), "bad"); }
         this.render();
         await this.wait(500);
@@ -727,7 +732,17 @@ export class GameScreen {
         break;
       }
       case "marketNone": this.notes.push(e.player, esc(T.marketNone), ""); await this.wait(600); break;
-      case "refused": if (e.what === "card") { this.note("refusedCard", e.player); await this.wait(700); } break; // M5: a person said no
+      case "refused": // M5: a person said no (or did not finish the quiz)
+        if (e.what === "card") this.note("refusedCard", e.player); else this.areaNote("refusedArea", e.player);
+        await this.wait(700);
+        break;
+      case "areaNone": this.areaNote("areaNone", e.player); await this.wait(700); break; // the Seaside: nobody close in front
+      case "shared": { // the Forest's bonus: nobody is bumped there
+        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaShared;
+        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "good");
+        await this.wait(900);
+        break;
+      }
       case "win":
         this.winTime = this.clock.finish(e.player); // the last square: the clock stops here
         if (e.boat) {
