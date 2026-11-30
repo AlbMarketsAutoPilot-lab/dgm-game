@@ -258,7 +258,7 @@ function box(n: number): string {
 
 /** Two rows to compare: lined up and joined by dotted lines (matching), or spaced differently (counting). */
 function pair(top: Thing[], bottom: Thing[], match: boolean): string {
-  const cell = 50, W = 5 * cell + 30, H = 132, y1 = 38, y2 = 98;
+  const most = Math.max(5, top.length, bottom.length), cell = most > 5 ? 44 : 50, W = most * cell + 30, H = 132, y1 = 38, y2 = 98; // up to 10 in a row
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
     + `<path d="M12 ${H / 2}H${W - 12}" stroke="#eadfca" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
   // matching: both rows start at the left, one column each; counting: the bottom row is spread wider or closer

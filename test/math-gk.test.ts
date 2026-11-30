@@ -42,7 +42,7 @@ function check(q: Question): void {
     if ((r = /^There are (more|fewer) (.+) than (.+)\.$/.exec(t))) return cmp(c(r[2]), r[1], c(r[3]));
     if ((r = /^There are as many (.+) as (.+)\.$/.exec(t))) return c(r[1]) === c(r[2]);
     if ((r = /^The number of (.+) is (greater|less|equal) (?:than|to) the number of (.+)\.$/.exec(t))) return cmp(c(r[1]), r[2], c(r[3]));
-    if ((r = /^(\d) is (greater|less|equal) (?:than|to) (\d)\.$/.exec(t))) return cmp(Number(r[1]), r[2], Number(r[3]));
+    if ((r = /^(\d+) is (greater|less|equal) (?:than|to) (\d+)\.$/.exec(t))) return cmp(Number(r[1]), r[2], Number(r[3]));
     throw new Error(`a sentence this test does not know: ${t}`);
   };
   const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
@@ -56,8 +56,8 @@ function check(q: Question): void {
     expect(c(m[1] ?? m[3]) + c(m[2] ?? m[4])).toBeGreaterThan(0);
     return exactlyOne((o) => holds(o, c));
   }
-  if ((m = /^Which sentence about (\d) and (\d) is true\?$/.exec(q.question))) return exactlyOne((o) => holds(o, () => 0));
-  if ((m = /^Which number is (greater|less) than (\d)\?$/.exec(q.question))) { expect(q.shuffle).toBe(true); return exactlyOne((o) => cmp(Number(o), m![1], Number(m![2]))); }
+  if ((m = /^Which sentence about (\d+) and (\d+) is true\?$/.exec(q.question))) return exactlyOne((o) => holds(o, () => 0));
+  if ((m = /^Which number is (greater|less) than (\d+)\?$/.exec(q.question))) { expect(q.shuffle).toBe(true); return exactlyOne((o) => cmp(Number(o), m![1], Number(m![2]))); }
   if ((m = /^(?:Match|Count) the (.+) and the (.+)\. How many (more|fewer) (.+) are there\?$/.exec(q.question))) {
     const a = countIn(q.pic!, m[1]), b = countIn(q.pic!, m[2]), asked = countIn(q.pic!, m[4]), other = asked === a ? b : a;
     expect(cmp(asked, m[3], other), q.question).toBe(true);
@@ -83,6 +83,20 @@ function check(q: Question): void {
   if ((m = /^(\d+) is (\d+) and ___\.$/.exec(q.question))) return exactlyOne((o) => Number(o) + Number(m![2]) === Number(m![1]));
   if ((m = /^Which pair makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o.split(" and ").map(Number).reduce((x, y) => x + y) === Number(m![1]));
   if ((m = /^Count forward: ([\d, ]+), ___, ___\. Which numbers come next\?$/.exec(q.question))) { const l = Number(m[1].split(", ").pop()); return exactlyOne((o) => o === `${l + 1}, ${l + 2}`); }
+  // ---- Topic 4: count then compare, counting back, one more / one less ----
+  if ((m = /^Count the (\w+)\. Which number is (greater than|less than|equal to) the number of \w+\?$/.exec(q.question))) { const n = countIn(q.pic!, m[1]); return exactlyOne((o) => cmp(Number(o), m![2].split(" ")[0], n)); }
+  if ((m = /^Count back: ([\d, ]+), ___\. What number comes next\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![1].split(", ").pop()) - 1);
+  if ((m = /^There (?:is|are) (\d+) (\w+)(?: on the ten frame)?\. (One more \w+ comes|One \w+ goes away)\. How many (\w+) are there now\?$/.exec(q.question))) {
+    expect(countIn(q.pic!, m[4])).toBe(Number(m[1]));
+    return exactlyOne((o) => Number(o) === Number(m![1]) + (m![3].startsWith("One more") ? 1 : -1));
+  }
+  if ((m = /^Which (?:picture|ten frame) shows one (more|fewer) (\w+) than this one\?$/.exec(q.question))) {
+    const n = countIn(q.pic!, SING.get(m[2])!), plural = SING.get(m[2])!;
+    for (const o of opts) expect(countIn(q.optionPics![o], o.split(" ")[0] === "1" ? plural : o.split(" ").slice(1).join(" ")), o).toBe(Number(o.split(" ")[0]));
+    return exactlyOne((o) => Number(o.split(" ")[0]) === n + (m![1] === "more" ? 1 : -1));
+  }
+  if ((m = /^What is one (more|less) than (\d+)\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![2]) + (m![1] === "more" ? 1 : -1));
+  if ((m = /^One (more|less) than ___ is (\d+)\.$/.exec(q.question))) return exactlyOne((o) => Number(o) + (m![1] === "more" ? 1 : -1) === Number(m![2]));
   if (q.optionPics) {
     // picture answers: each picture holds the number its name says; the right one the number asked (or heard)
     for (const o of opts) {

@@ -1,0 +1,257 @@
+{
+  "id": "gk-4.4.3",
+  "number": "4.4.3",
+  "name": "Count pictures and show a number that is greater, less, or equal - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count first",
+      "text": "Count the things in the picture. Then compare: a greater number comes after it when we count, a less number comes before it, and an equal number is the same."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds: 13 is greater than 12, 11 is less, and **12** is equal."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the coins. Which number is equal to the number of coins?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "There are 6 coins, and 5 is less than 6."
+            },
+            {
+              "option": "7",
+              "text": "There are 6 coins, and 7 is greater than 6."
+            },
+            {
+              "option": "8",
+              "text": "There are 6 coins, and 8 is greater than 6."
+            }
+          ],
+          "right": "6. There are 6 coins, and 6 is equal to 6.",
+          "say": "q-count-the-coins-which-number-is-equal-to-the-number-of-coins",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the mooncakes. Which number is greater than the number of mooncakes?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "There are 3 mooncakes, and 1 is less than 3."
+            },
+            {
+              "option": "2",
+              "text": "There are 3 mooncakes, and 2 is less than 3."
+            },
+            {
+              "option": "3",
+              "text": "There are 3 mooncakes, and 3 is equal to 3, not greater."
+            }
+          ],
+          "right": "4. There are 3 mooncakes, and when we count, four comes after three.",
+          "say": "q-count-the-mooncakes-which-number-is-greater-than-the-number-of-mooncakes",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              []
+            ],
+            "bg": "card"
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the stars. Which number is less than the number of stars?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "There are 7 stars, and 7 is equal to 7, not less."
+            },
+            {
+              "option": "8",
+              "text": "There are 7 stars, and 8 is greater than 7."
+            },
+            {
+              "option": "9",
+              "text": "There are 7 stars, and 9 is greater than 7."
+            }
+          ],
+          "right": "6. There are 7 stars, and when we count, six comes before seven.",
+          "say": "q-count-the-stars-which-number-is-less-than-the-number-of-stars",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the hearts. Which number is greater than the number of hearts?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "There are 9 hearts, and 7 is less than 9."
+            },
+            {
+              "option": "8",
+              "text": "There are 9 hearts, and 8 is less than 9."
+            },
+            {
+              "option": "9",
+              "text": "There are 9 hearts, and 9 is equal to 9, not greater."
+            }
+          ],
+          "right": "10. There are 9 hearts, and when we count, ten comes after nine.",
+          "say": "q-count-the-hearts-which-number-is-greater-than-the-number-of-hearts",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 720743
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the coins. Which number is less than the number of coins?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "There are 9 coins, and 9 is equal to 9, not less."
+            },
+            {
+              "option": "10",
+              "text": "There are 9 coins, and 10 is greater than 9."
+            },
+            {
+              "option": "11",
+              "text": "There are 9 coins, and 11 is greater than 9."
+            }
+          ],
+          "right": "8. There are 9 coins, and when we count, eight comes before nine.",
+          "say": "q-count-the-coins-which-number-is-less-than-the-number-of-coins",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 425797
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the lanterns. Which number is less than the number of lanterns?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "There are 5 lanterns, and 5 is equal to 5, not less."
+            },
+            {
+              "option": "6",
+              "text": "There are 5 lanterns, and 6 is greater than 5."
+            },
+            {
+              "option": "7",
+              "text": "There are 5 lanterns, and 7 is greater than 5."
+            }
+          ],
+          "right": "4. There are 5 lanterns, and when we count, four comes before five.",
+          "say": "q-count-the-lanterns-which-number-is-less-than-the-number-of-lanterns",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              null,
+              null,
+              null,
+              "lantern",
+              null,
+              "lantern",
+              "lantern",
+              null,
+              "lantern"
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

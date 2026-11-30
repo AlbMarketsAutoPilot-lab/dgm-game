@@ -1,0 +1,411 @@
+{
+  "id": "gk-4.5.4",
+  "number": "4.5.4",
+  "name": "One less with pictures - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One more, one less",
+      "text": "One more is the next number when we count: count on one step. One less is the number just before: count back one step."
+    },
+    {
+      "heading": "Pictures and frames",
+      "text": "Count the things, then think of one going away. On a ten frame, one less empties the last full box."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds, and one flies away: count back from twelve, eleven. There are **11** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 6 coins. One coin goes away. How many coins are there now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many there are now, before the change. One goes away: count back one."
+            },
+            {
+              "option": "7",
+              "text": "7 is one more. One less is the number just before 6."
+            },
+            {
+              "option": "8",
+              "text": "One less than 6 is only one step away from 6, not 2."
+            }
+          ],
+          "right": "5. One less than 6 is 5: count back from six, five.",
+          "say": "q-there-are-6-coins-one-coin-goes-away-how-many-coins-are-there-now",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 3 mooncakes. One mooncake goes away. How many mooncakes are there now?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "One less than 3 is only one step away from 3, not 3."
+            },
+            {
+              "option": "1",
+              "text": "One less than 3 is only one step away from 3, not 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many there are now, before the change. One goes away: count back one."
+            }
+          ],
+          "right": "2. One less than 3 is 2: count back from three, two.",
+          "say": "q-there-are-3-mooncakes-one-mooncake-goes-away-how-many-mooncakes-are-there-now",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              []
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows one fewer star than this one?",
+          "answer": "7 stars",
+          "wrong": [
+            {
+              "option": "6 stars",
+              "text": "This picture has 6 stars: that is 2 fewer than 8, not one fewer."
+            },
+            {
+              "option": "8 stars",
+              "text": "This picture has 8 stars, the same as the question's picture."
+            },
+            {
+              "option": "9 stars",
+              "text": "This picture has 9 stars: that is 1 more than 8, not one fewer."
+            }
+          ],
+          "right": "7 stars. 8 and one fewer is 7: count back one.",
+          "say": "q-which-picture-shows-one-fewer-star-than-this-one",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          },
+          "optionPics": {
+            "6 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "7 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "8 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "9 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 8 hearts. One heart goes away. How many hearts are there now?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One less than 8 is only one step away from 8, not 2."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many there are now, before the change. One goes away: count back one."
+            },
+            {
+              "option": "9",
+              "text": "9 is one more. One less is the number just before 8."
+            }
+          ],
+          "right": "7. One less than 8 is 7: count back from eight, seven.",
+          "say": "q-there-are-8-hearts-one-heart-goes-away-how-many-hearts-are-there-now",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows one fewer coin than this one?",
+          "answer": "9 coins",
+          "wrong": [
+            {
+              "option": "6 coins",
+              "text": "This picture has 6 coins: that is 4 fewer than 10, not one fewer."
+            },
+            {
+              "option": "7 coins",
+              "text": "This picture has 7 coins: that is 3 fewer than 10, not one fewer."
+            },
+            {
+              "option": "8 coins",
+              "text": "This picture has 8 coins: that is 2 fewer than 10, not one fewer."
+            }
+          ],
+          "right": "9 coins. 10 and one fewer is 9: count back one.",
+          "say": "q-which-picture-shows-one-fewer-coin-than-this-one",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          },
+          "optionPics": {
+            "6 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "7 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "8 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "9 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 10 stars. One star goes away. How many stars are there now?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One less than 10 is only one step away from 10, not 4."
+            },
+            {
+              "option": "7",
+              "text": "One less than 10 is only one step away from 10, not 3."
+            },
+            {
+              "option": "8",
+              "text": "One less than 10 is only one step away from 10, not 2."
+            }
+          ],
+          "right": "9. One less than 10 is 9: count back from ten, nine.",
+          "say": "q-there-are-10-stars-one-star-goes-away-how-many-stars-are-there-now",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        }
+      ]
+    }
+  ]
+}

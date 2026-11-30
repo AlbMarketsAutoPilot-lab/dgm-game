@@ -639,6 +639,12 @@ rules for M9:
   things in rows of 5, numbers by name to ten, counting order and counting forward ("Which numbers come next?" with
   two answers), before / after / between, filling a ten frame ("How many more fill the ten frame?", "How many boxes are
   empty?"), parts of a number ("8 is 5 and ___", "Which pair makes 9?", "7 things: 4 coins and some mooncakes").
+- **Topic 4 "Compare Numbers 0 to 10"** (owner's list, 13 chapters 4.1.1 to 4.5.5): the comparing questions of Topic 2
+  up to 10 (two rows of up to 10 to match or count, mixed groups, sentences about two numbers, greater / less than a
+  number), complete a sequence (missing numbers, counting forward, counting back "10, 9, 8, ___"), count the pictures
+  then choose a number greater / less than / equal to it, one more and one less (with pictures in rows of 5, on ten
+  frames, "Which picture shows one more coin than this one?", "What is one more than 6?", "One more than ___ is 7.").
+  The owner's first image ends at "Greater than or less than": taken as the last "Also consider" of Lesson 4-4.
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

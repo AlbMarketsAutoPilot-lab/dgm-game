@@ -1,0 +1,377 @@
+{
+  "id": "gk-4.5.5",
+  "number": "4.5.5",
+  "name": "One less on frames - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One more, one less",
+      "text": "One more is the next number when we count: count on one step. One less is the number just before: count back one step."
+    },
+    {
+      "heading": "Pictures and frames",
+      "text": "Count the things, then think of one going away. On a ten frame, one less empties the last full box."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds, and one flies away: count back from twelve, eleven. There are **11** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 6 lanterns on the ten frame. One lantern goes away. How many lanterns are there now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many there are now, before the change. One goes away: count back one."
+            },
+            {
+              "option": "7",
+              "text": "7 is one more. One less is the number just before 6."
+            },
+            {
+              "option": "8",
+              "text": "One less than 6 is only one step away from 6, not 2."
+            }
+          ],
+          "right": "5. One less than 6 is 5: count back from six, five.",
+          "say": "q-there-are-6-lanterns-on-the-ten-frame-one-lantern-goes-away-how-many-lanterns-are-there-now",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 3 coins on the ten frame. One coin goes away. How many coins are there now?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "One less than 3 is only one step away from 3, not 3."
+            },
+            {
+              "option": "1",
+              "text": "One less than 3 is only one step away from 3, not 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many there are now, before the change. One goes away: count back one."
+            }
+          ],
+          "right": "2. One less than 3 is 2: count back from three, two.",
+          "say": "q-there-are-3-coins-on-the-ten-frame-one-coin-goes-away-how-many-coins-are-there-now",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ten frame shows one fewer lantern than this one?",
+          "answer": "7 lanterns",
+          "wrong": [
+            {
+              "option": "6 lanterns",
+              "text": "This ten frame has 6 lanterns: that is 2 fewer than 8, not one fewer."
+            },
+            {
+              "option": "8 lanterns",
+              "text": "This ten frame has 8 lanterns, the same as the question's ten frame."
+            },
+            {
+              "option": "9 lanterns",
+              "text": "This ten frame has 9 lanterns: that is 1 more than 8, not one fewer."
+            }
+          ],
+          "right": "7 lanterns. 8 and one fewer is 7: count back one.",
+          "say": "q-which-ten-frame-shows-one-fewer-lantern-than-this-one",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null
+            ]
+          },
+          "optionPics": {
+            "6 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "7 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null
+              ]
+            },
+            "8 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null
+              ]
+            },
+            "9 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 8 mooncakes on the ten frame. One mooncake goes away. How many mooncakes are there now?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One less than 8 is only one step away from 8, not 2."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many there are now, before the change. One goes away: count back one."
+            },
+            {
+              "option": "9",
+              "text": "9 is one more. One less is the number just before 8."
+            }
+          ],
+          "right": "7. One less than 8 is 7: count back from eight, seven.",
+          "say": "q-there-are-8-mooncakes-on-the-ten-frame-one-mooncake-goes-away-how-many-mooncakes-are-there-now",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which ten frame shows one fewer coin than this one?",
+          "answer": "9 coins",
+          "wrong": [
+            {
+              "option": "6 coins",
+              "text": "This ten frame has 6 coins: that is 4 fewer than 10, not one fewer."
+            },
+            {
+              "option": "7 coins",
+              "text": "This ten frame has 7 coins: that is 3 fewer than 10, not one fewer."
+            },
+            {
+              "option": "8 coins",
+              "text": "This ten frame has 8 coins: that is 2 fewer than 10, not one fewer."
+            }
+          ],
+          "right": "9 coins. 10 and one fewer is 9: count back one.",
+          "say": "q-which-ten-frame-shows-one-fewer-coin-than-this-one",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          },
+          "optionPics": {
+            "6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "7 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            },
+            "8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "9 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 10 stars on the ten frame. One star goes away. How many stars are there now?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One less than 10 is only one step away from 10, not 4."
+            },
+            {
+              "option": "7",
+              "text": "One less than 10 is only one step away from 10, not 3."
+            },
+            {
+              "option": "8",
+              "text": "One less than 10 is only one step away from 10, not 2."
+            }
+          ],
+          "right": "9. One less than 10 is 9: count back from ten, nine.",
+          "say": "q-there-are-10-stars-on-the-ten-frame-one-star-goes-away-how-many-stars-are-there-now",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
