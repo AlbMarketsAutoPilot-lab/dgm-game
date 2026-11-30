@@ -492,18 +492,19 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .records.page .r-none-card .r-new { margin-top: .375rem; padding-block: .125rem; font-size: 1.05rem; }
 }
 .records .r-nothing { margin: 0; font-size: 1.1rem; line-height: 1.35; opacity: .85; }
-.records .r-details { margin-top: .25rem; min-width: 9rem; }
+.records .r-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .25rem; }
+.records .r-details, .records .r-gifts { min-width: 7.5rem; }
 /* sideways phones: compact cards, the lanterns beside the name and the points */
 @media (max-height: 420px) {
   .records .r-head { margin-top: .5rem; } .records .r-intro { font-size: 1.15rem; } .records .r-rule { font-size: .95rem; }
   .records .r-list { gap: .625rem; margin-top: .625rem; }
   /* left: the name, the points, "Details"; right: "Rating: 73%" above the lanterns (owner, 29 Nov 2026) */
-  .records .r-nick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 11rem); grid-template-areas: "name rating" "grade lan" "points lan" "go lan"; column-gap: .75rem; row-gap: .125rem; align-items: center; justify-items: start; text-align: left; padding: .625rem .875rem; }
+  .records .r-nick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 11rem); grid-template-areas: "name rating" "grade lan" "points lan" "go go"; column-gap: .75rem; row-gap: .125rem; align-items: center; justify-items: start; text-align: left; padding: .625rem .875rem; }
   .records .r-nick h3 { grid-area: name; } .records .r-nick .r-grade-now { grid-area: grade; margin: 0; } .records .r-nick .r-rating { grid-area: rating; justify-self: center; }
-  .records .r-nick .lantern-row { grid-area: lan; } .records .r-nick .r-points, .records .r-nick .r-nothing { grid-area: points; } .records .r-nick .r-details { grid-area: go; margin-top: .25rem; }
-  .records .r-nick:not(:has(.r-rating)) { grid-template-areas: "name lan" "grade lan" "points lan" "go lan"; }
+  .records .r-nick .lantern-row { grid-area: lan; } .records .r-nick .r-points, .records .r-nick .r-nothing { grid-area: points; } .records .r-nick .r-btns { grid-area: go; margin-top: .25rem; justify-content: flex-start; flex-wrap: nowrap; }
+  .records .r-nick:not(:has(.r-rating)) { grid-template-areas: "name lan" "grade lan" "points lan" "go go"; }
   .records .r-nick h3 { font-size: 1.35rem; } .records .r-points, .records .r-rating { font-size: 1.15rem; } .records .r-nothing { font-size: 1rem; }
-  .records .r-details { margin-top: 0; min-width: 7.5rem; padding-block: .375rem; font-size: 1.1rem; }
+  .records .r-details, .records .r-gifts { margin-top: 0; min-width: 6rem; padding-block: .375rem; font-size: 1.1rem; }
 }
 /* Details of one nickname: the rating card and the line, then the chapters done, by grade */
 .records { --easy: #dfeccf; --medium: #f6e7bd; --hard: #f5dccb; } /* the quiz's soft washes */
@@ -801,3 +802,17 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .gifts .g-nick h3 { font-size: 1.35rem; } .gifts .g-line { font-size: 1.1rem; } .gifts .g-see { margin-top: .125rem; min-width: 7.5rem; padding-block: .375rem; font-size: 1.1rem; }
   .gifts .g-none { margin-top: .75rem; padding: .75rem 1rem; } .gifts .g-none p { font-size: 1rem; }
 }
+/* one player's gifts: the collections, a small paper card per gift; locked greyed, the chosen one ringed in gold */
+.gifts .g-top { font-size: 1.35rem; } .gifts .g-frame { margin-top: .25rem !important; font-size: 1.1rem !important; opacity: .85; }
+.gifts .g-coll { max-width: 62.5rem; width: 100%; margin: 1.125rem auto 0; font-weight: normal; font-size: 1.45rem; }
+.gifts .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .75rem; max-width: 62.5rem; width: 100%; margin: .5rem auto 0; }
+.gifts .g-gift { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .625rem .625rem .75rem; text-align: center; background: #fffaf0; border: .1875rem solid #d9a92a; border-radius: 1rem; box-shadow: 0 .25rem 0 rgba(75, 35, 119, .14); }
+.gifts .g-pic { width: min(100%, 6.5rem); aspect-ratio: 1; } .gifts .g-pic svg { display: block; width: 100%; height: 100%; }
+.gifts .g-gift h4 { margin: 0; font-weight: normal; font-size: 1.25rem; line-height: 1.15; }
+.gifts .g-gift p { margin: 0; font-size: 1rem; line-height: 1.3; flex: 1 1 auto; }
+.gifts .g-pick { margin-top: .25rem; font-size: 1rem; padding: .25rem .75rem; min-height: 2.75rem; }
+.gifts .g-gift.locked { background: #f3ede0; border-color: #d8cfbd; box-shadow: none; }
+.gifts .g-gift.locked .g-pic svg { filter: grayscale(1); opacity: .32; } .gifts .g-gift.locked h4, .gifts .g-gift.locked p { opacity: .7; }
+.gifts .g-gift.chosen { border-color: var(--ink); box-shadow: 0 0 0 .25rem #f6d55c, 0 .25rem 0 .25rem rgba(75, 35, 119, .18); }
+@media (max-width: 380px) { .gifts .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .gifts .g-gift p { font-size: .9rem; } .gifts .g-pick { font-size: .9rem; padding-inline: .5rem; } }
+@media (max-height: 420px) { .gifts .g-coll { margin-top: .75rem; font-size: 1.25rem; } .gifts .g-pic { width: 4.5rem; } .gifts .g-top { font-size: 1.15rem; } }

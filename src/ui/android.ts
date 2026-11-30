@@ -21,7 +21,8 @@ export function back(doc: Pick<Document, "querySelector"> = document): boolean {
   const quiz = doc.querySelector(".quiz");
   if (quiz) { if (!doc.querySelector(".qz-warn")) doc.querySelector<HTMLButtonElement>(".quiz .qz-stop")?.click(); return true; }
   // the page's own Back (Math Quizzes has "New nickname" beside it: Back is .r-back)
-  const page = doc.querySelector<HTMLButtonElement>(".page .page-top .r-back, .howto .g-skip");
+  // the Gifts open over Math Quizzes (M7): the page on top answers first
+  const page = doc.querySelector<HTMLButtonElement>(".gifts .page-top .r-back") ?? doc.querySelector<HTMLButtonElement>(".page .page-top .r-back, .howto .g-skip");
   if (page) { page.click(); return true; }
   const leave = doc.querySelector<HTMLButtonElement>(".game .leave");
   if (!leave) return false;

@@ -12,6 +12,7 @@ import { COURSE, loadChapter, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
 import { lantern, mark, showQuiz } from "./quiz";
 import { newNickname } from "./math-mode";
+import { GT, showGifts } from "./gifts-page";
 
 export const RT = {
   button: "Math Quizzes", // M6 (owner, 30 Nov 2026): replaces "Records" on the start screen and in the win popup
@@ -108,7 +109,8 @@ function card(p: MathPerson, i: number): string {
   const sc = scoreOf(p), any = sc.chapters.length > 0;
   return `<article class="r-card r-nick"><h3>${esc(p.nick)}</h3><p class="r-grade-now">${esc(GRADE_NAMES[gradeOf(p)])}</p>`
     + (any ? summary(sc) : `${lanternRow(0)}<p class="r-nothing">${esc(RT.nothing)}</p>`)
-    + `<button class="r-details primary" data-i="${i}">${esc(RT.quizzes)}</button></article>`;
+    + `<div class="r-btns"><button class="r-details primary" data-i="${i}">${esc(RT.quizzes)}</button>`
+    + `<button class="r-gifts primary" data-i="${i}">${esc(GT.button)}</button></div></article>`; // M7: that player's gifts
 }
 
 /** Every nickname on this device, in the order they were made (each person's own progress, not a ranking). */
@@ -169,6 +171,7 @@ export function showRecords(): Promise<void> {
       page(RT.title, people.length ? listOf(people) : none(), close);
       // "New nickname" (owner, 30 Nov 2026): the age and the nickname in Mr. Lin's panel, then the list again
       el.querySelector<HTMLButtonElement>(".r-new")!.onclick = () => void newNickname().then(() => list());
+      el.querySelectorAll<HTMLButtonElement>(".r-gifts").forEach((b) => (b.onclick = () => void showGifts(people[Number(b.dataset.i)].nick).then(() => list())));
       el.querySelectorAll<HTMLButtonElement>(".r-details").forEach((b) => (b.onclick = () => {
         const nick = people[Number(b.dataset.i)].nick;
         const show = (grade: string) => {
@@ -190,7 +193,7 @@ export function showRecords(): Promise<void> {
     };
     const close = () => { document.removeEventListener("keydown", onKey); el.remove(); before?.focus?.({ preventScroll: true }); done(); };
     // Esc goes back a page; not while a quiz is open over it (the quiz has its own "Dismiss quiz")
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz")) { e.preventDefault(); back(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz, .gifts")) { e.preventDefault(); back(); } };
     document.addEventListener("keydown", onKey);
     document.body.append(el);
     list();
