@@ -30,7 +30,9 @@ export type CountPic =
   | { kind: "one"; t: Thing; big?: boolean }
   | { kind: "venn"; items: { t: Thing; big: boolean }[] }
   | { kind: "graph"; rows: [Thing, number][] }
-  | { kind: "sum"; a: Thing[]; b: Thing[] };
+  | { kind: "sum"; a: Thing[]; b: Thing[] }
+  | { kind: "away"; t: Thing; n: number; k: number }
+  | { kind: "trainAway"; n: number; k: number; colour: CubeColour };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -343,6 +345,33 @@ function sum(a: Thing[], b: Thing[]): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(a)}, plus ${label(b)}.">${s}</svg>`;
 }
 
+/** Taking away (Topic 7): n things in rows of 5 (always room for two rows, so the pictures of one question match), the
+ * last k crossed out. */
+function away(t: Thing, n: number, k: number): string {
+  const cell = 46, W = 5 * cell + 20, H = 2 * 52 + 18;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let i = 0; i < n; i++) {
+    // one row sits in the middle of the card; two rows fill it
+    const row = Math.floor(i / 5), inRow = Math.min(5, n - row * 5), x = W / 2 + ((i % 5) - (inRow - 1) / 2) * cell, y = n <= 5 ? H / 2 : 9 + row * 52 + 28;
+    s += thing(t, x, y, t === "lantern" ? 1.15 : 1.05, i);
+    if (i >= n - k) s += `<circle cx="${x}" cy="${y}" r="18" fill="#fffaf0" opacity=".45"/><path d="M${x - 14} ${y - 14}L${x + 14} ${y + 14}M${x + 14} ${y - 14}L${x - 14} ${y + 14}" stroke="#c0392b" stroke-width="4.2" stroke-linecap="round"/>`;
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(Array(n).fill(t))}, ${k} crossed out.">${s}</svg>`;
+}
+
+/** A cube train with k cubes taken off: the train of n − k, an arrow, then the k cubes set apart. */
+function trainAway(n: number, k: number, c: CubeColour): string {
+  const w = 26, gap = 40, keep = n - k, W = 10 * w + gap + 46, H = 74, x0 = (W - (n * w + gap)) / 2;
+  let s = "";
+  for (let i = k - 1; i >= 0; i--) s += cube(c, x0 + keep * w + gap + i * w, 34, true, i === k - 1);
+  for (let i = keep - 1; i >= 0; i--) s += cube(c, x0 + i * w, 30, true, i === keep - 1);
+  const ax = x0 + keep * w + 9;
+  s += `<path d="M${ax} 22h${gap - 16}m-6 -5l6 5l-6 5" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A train of ${n} cubes: ${k} taken off, ${keep} left.">`
+    + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
+    + `<path d="M12 ${H - 11}H${W - 12}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -382,5 +411,7 @@ export function countPic(p: CountPic): string {
     case "venn": return venn(p.items);
     case "graph": return graph(p.rows);
     case "sum": return sum(p.a, p.b);
+    case "away": return away(p.t, p.n, p.k);
+    case "trainAway": return trainAway(p.n, p.k, p.colour);
   }
 }

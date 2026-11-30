@@ -28,6 +28,8 @@ function countIn(p: CountPic, what: string): number {
     case "venn": return p.items.filter((x) => what === "shapes" || is(x.t)).length;
     case "graph": return p.rows.filter(([t]) => is(t)).reduce((a, [, n]) => a + n, 0);
     case "sum": return [...p.a, ...p.b].filter(is).length;
+    case "away": return is(p.t) ? p.n - p.k : 0;
+    case "trainAway": return p.n - p.k;
   }
 }
 
@@ -59,6 +61,43 @@ function check(q: Question): void {
     const c = (noun: string) => countIn(q.pic!, noun);
     expect(c(m[1] ?? m[3]) + c(m[2] ?? m[4])).toBeGreaterThan(0);
     return exactlyOne((o) => holds(o, c));
+  }
+  // ---- Topic 7: subtraction ----
+  {
+    const sub = (o: string) => (o.match(/\d+/g) ?? []).map(Number);
+    /** The start and the number taken away that a picture shows (things crossed out, cubes taken off). */
+    const nk = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; throw new Error(`no taking away in ${p.kind}`); };
+    const subOk = (o: string, n: number, k: number) => { const [x, y, z] = sub(o); return o.includes("−") && x - y === z && x === n && y === k; };
+    if ((m = /^How many (\w+) are left(?: in the train)?\?$/.exec(q.question))) { const [n, k] = nk(q.pic!); return exactlyOne((o) => Number(o) === n - k); }
+    if ((m = /^(\d+) − (\d+) = ___$/.exec(q.question))) { if (q.pic) expect(nk(q.pic)).toEqual([Number(m[1]), Number(m[2])]); return exactlyOne((o) => Number(o) === Number(m![1]) - Number(m![2])); }
+    if ((m = /^(\d+) − ___ = (\d+)$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![1]) - Number(m![2]));
+    if ((m = /^___ − (\d+) = (\d+)$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![1]) + Number(m![2]));
+    if (/^(Which subtraction sentence matches the (picture|cubes)\?|What does the model show\? Choose the subtraction sentence\.)$/.test(q.question)) { const [n, k] = nk(q.pic!); return exactlyOne((o) => subOk(o, n, k)); }
+    if (q.question.endsWith(" Which subtraction sentence matches the story?")) {
+      const [n, k] = sub(q.question);
+      if (q.pic) expect(nk(q.pic)).toEqual([n, k]);
+      return exactlyOne((o) => subOk(o, n, k));
+    }
+    if ((m = /^Which subtraction makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = sub(o); return x - y === Number(m![1]); });
+    if ((m = /^Which subtraction sentence says this\? (\w+) (?:minus|take away) (\w+) (?:equals|is) (\w+)\.$/.exec(q.question))) {
+      const [a, b, c] = [m[1].toLowerCase(), m[2], m[3]].map((w) => WORD.indexOf(w));
+      expect(a - b).toBe(c);
+      return exactlyOne((o) => o === `${a} − ${b} = ${c}`);
+    }
+    if ((m = /^Which picture shows (\d+) − (\d+)\?$/.exec(q.question))) { const [n, k] = [Number(m[1]), Number(m[2])]; return exactlyOne((o) => { const [x, y] = nk((q.optionPics ?? {})[o] as CountPic); return x === n && y === k; }); }
+    if ((m = /^There are (\d+) lanterns\. (\d+) (?:is|are) red\. How many are yellow\?$/.exec(q.question))) {
+      expect([countIn(q.pic!, "red lanterns"), countIn(q.pic!, "red lanterns") + countIn(q.pic!, "yellow lanterns")]).toEqual([Number(m[2]), Number(m[1])]);
+      return exactlyOne((o) => Number(o) === countIn(q.pic!, "yellow lanterns"));
+    }
+    const SUB_STORIES = [/^(\w+) has (\d+) \w+\. \1 gives (\d+) to \w+\. How many \w+ does \1 have now\?$/, /^There are (\d+) \w+ on the table\. \w+ takes (\d+)\. How many \w+ are on the table now\?$/,
+      /^There are (\d+) lanterns on a string\. (\d+) blows? away in the wind\. How many lanterns are on the string now\?$/, /^There are (\d+) lanterns\. (\d+) (?:is|are) red and the rest are yellow\. How many are yellow\?$/,
+      /^(\w+) has (\d+) \w+\. (\d+) (?:is|are) big and the rest are small\. How many are small\?$/, /^(\w+) has a train of (\d+) cubes\. \1 takes off (\d+)\. How many cubes are in the train now\?$/];
+    if (SUB_STORIES.some((r) => r.test(q.question))) {
+      const [n, k] = sub(q.question);
+      expect(q.say).toBeUndefined();
+      if (q.pic) expect(nk(q.pic)).toEqual([n, k]);
+      return exactlyOne((o) => Number(o) === n - k);
+    }
   }
   if ((m = /^Which sentence about (\d+) and (\d+) is true\?$/.exec(q.question))) return exactlyOne((o) => holds(o, () => 0));
   if ((m = /^Which number is (greater|less) than (\d+)\?$/.exec(q.question))) { expect(q.shuffle).toBe(true); return exactlyOne((o) => cmp(Number(o), m![1], Number(m![2]))); }

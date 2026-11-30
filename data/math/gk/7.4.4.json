@@ -1,0 +1,203 @@
+{
+  "id": "gk-7.4.4",
+  "number": "7.4.4",
+  "name": "Subtraction sentences up to 10 - what does the model show?",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The first number is how many there were, the number after − is how many were taken away, and the number after = is how many are left."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "5 − 4 = 1",
+          "wrong": [
+            {
+              "option": "5 − 3 = 2",
+              "text": "5 − 3 = 2 is true, but the model shows 5 take away 4."
+            },
+            {
+              "option": "5 − 4 = 2",
+              "text": "5 take away 4 leaves 1, not 2."
+            },
+            {
+              "option": "5 − 4 = 0",
+              "text": "5 take away 4 leaves 1, not 0."
+            }
+          ],
+          "right": "5 − 4 = 1. The model shows 5 take away 4, and that leaves 1.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "away",
+            "t": "star",
+            "n": 5,
+            "k": 4
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "2 − 1 = 1",
+          "wrong": [
+            {
+              "option": "3 − 1 = 1",
+              "text": "3 take away 1 leaves 2, not 1."
+            },
+            {
+              "option": "2 − 2 = 0",
+              "text": "2 − 2 = 0 is true, but the model shows 2 take away 1."
+            },
+            {
+              "option": "2 − 2 = 1",
+              "text": "2 take away 2 leaves 0, not 1."
+            }
+          ],
+          "right": "2 − 1 = 1. The model shows 2 take away 1, and that leaves 1.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "trainAway",
+            "n": 2,
+            "k": 1,
+            "colour": "red"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "6 − 2 = 4",
+          "wrong": [
+            {
+              "option": "6 − 2 = 5",
+              "text": "6 take away 2 leaves 4, not 5."
+            },
+            {
+              "option": "6 − 3 = 4",
+              "text": "6 take away 3 leaves 3, not 4."
+            },
+            {
+              "option": "5 − 1 = 4",
+              "text": "5 − 1 = 4 is true, but the model shows 6 take away 2."
+            }
+          ],
+          "right": "6 − 2 = 4. The model shows 6 take away 2, and that leaves 4.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "away",
+            "t": "mooncake",
+            "n": 6,
+            "k": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "5 − 1 = 4",
+          "wrong": [
+            {
+              "option": "6 − 1 = 4",
+              "text": "6 take away 1 leaves 5, not 4."
+            },
+            {
+              "option": "5 − 4 = 1",
+              "text": "5 − 4 = 1 is true, but the model shows 5 take away 1."
+            },
+            {
+              "option": "5 − 1 = 5",
+              "text": "5 take away 1 leaves 4, not 5."
+            }
+          ],
+          "right": "5 − 1 = 4. The model shows 5 take away 1, and that leaves 4.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "trainAway",
+            "n": 5,
+            "k": 1,
+            "colour": "red"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "9 − 2 = 7",
+          "wrong": [
+            {
+              "option": "9 − 2 = 8",
+              "text": "9 take away 2 leaves 7, not 8."
+            },
+            {
+              "option": "9 − 2 = 6",
+              "text": "9 take away 2 leaves 7, not 6."
+            },
+            {
+              "option": "9 − 7 = 2",
+              "text": "9 − 7 = 2 is true, but the model shows 9 take away 2."
+            }
+          ],
+          "right": "9 − 2 = 7. The model shows 9 take away 2, and that leaves 7.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 9,
+            "k": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the model show? Choose the subtraction sentence.",
+          "answer": "10 − 1 = 9",
+          "wrong": [
+            {
+              "option": "10 − 1 = 8",
+              "text": "10 take away 1 leaves 9, not 8."
+            },
+            {
+              "option": "10 − 9 = 1",
+              "text": "10 − 9 = 1 is true, but the model shows 10 take away 1."
+            },
+            {
+              "option": "9 − 1 = 8",
+              "text": "9 − 1 = 8 is true, but the model shows 10 take away 1."
+            }
+          ],
+          "right": "10 − 1 = 9. The model shows 10 take away 1, and that leaves 9.",
+          "say": "q-what-does-the-model-show-choose-the-subtraction-sentence",
+          "pic": {
+            "kind": "trainAway",
+            "n": 10,
+            "k": 1,
+            "colour": "red"
+          }
+        }
+      ]
+    }
+  ]
+}

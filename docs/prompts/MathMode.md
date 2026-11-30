@@ -667,6 +667,15 @@ rules for M9:
   (add to, put together, cube trains; names Mei, Tao, Ana, Sam, Lea, Kai, without he or she). Levels: easy sums up to 6,
   medium 4 to 8, hard 6 to 10. The voice reads a blank as "what number" and + and = as words (all clips with a blank were
   made again); the voice list is checked once with 20,000 quizzes per chapter, and clips no question uses are removed.
+- **Topic 7 "Understand Subtraction"** (owner's list, 20 chapters, and 2 created for Lessons 7-1 and 7-2, which list
+  none, as in Topic 1: 7.1.1 "Take away lanterns - up to 5", 7.2.1 "Take apart lanterns - up to 10"; 22 chapters 7.1.1
+  to 7.7.3): taking away (things crossed out with an X; cubes taken off a train, set apart after an arrow), taking apart
+  ("There are 8 lanterns. 3 are red. How many are yellow?"), subtraction sentences with − ("7 − 3 = ___", "7 − ___ = 4",
+  "___ − 3 = 4", "Which subtraction sentence matches the picture?", "Which subtraction makes 4?", "Seven minus three
+  equals four."), "Which picture shows 7 − 3?", and word problems (take from, take apart, cube trains; no voice). The
+  voice reads − as "minus".
+- **Topic 6 fixed:** a word problem with a picture now always tells of the things in its picture (before, a story about
+  shells could show stars).
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

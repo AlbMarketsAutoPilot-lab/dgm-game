@@ -1,0 +1,195 @@
+{
+  "id": "gk-7.3.2",
+  "number": "7.3.2",
+  "name": "Take apart numbers in different ways - sums up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking apart",
+      "text": "When a group has two kinds, take away the kind you know: what is left is the other kind."
+    },
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "Parts of a number",
+      "text": "The two kinds together make the whole group: a number is two parts put together."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve apples, 5 are red and the rest are green: 12 − 5 = **7** are green."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This train has 5 cubes. 1 is red. How many are blue?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 3 make 4, not 5."
+            },
+            {
+              "option": "5",
+              "text": "5 is all the cubes. Count only the blue ones."
+            },
+            {
+              "option": "6",
+              "text": "1 and 6 make 7, not 5."
+            }
+          ],
+          "right": "4. 1 red and 4 blue make 5: 1 + 4 = 5.",
+          "say": "q-this-train-has-5-cubes-1-is-red-how-many-are-blue",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This train has 6 cubes. 5 are red. How many are blue?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "5 and 0 make 5, not 6."
+            },
+            {
+              "option": "2",
+              "text": "5 and 2 make 7, not 6."
+            },
+            {
+              "option": "3",
+              "text": "5 and 3 make 8, not 6."
+            }
+          ],
+          "right": "1. 5 red and 1 blue make 6: 5 + 1 = 6.",
+          "say": "q-this-train-has-6-cubes-5-are-red-how-many-are-blue",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 − ___ = 5",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "7 − 1 = 6, not 5."
+            },
+            {
+              "option": "3",
+              "text": "7 − 3 = 4, not 5."
+            },
+            {
+              "option": "4",
+              "text": "7 − 4 = 3, not 5."
+            }
+          ],
+          "right": "2. 7 − 2 = 5: count back from 7 to 5, six, five: that is 2 numbers.",
+          "say": "q-7-minus-equals-5",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 is 4 and ___.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "4 and 2 make 6, not 8."
+            },
+            {
+              "option": "3",
+              "text": "4 and 3 make 7, not 8."
+            },
+            {
+              "option": "5",
+              "text": "4 and 5 make 9, not 8."
+            }
+          ],
+          "right": "4. 4 and 4 make 8: count on from 4, five, six, seven, eight.",
+          "say": "q-8-is-4-and",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction makes 3?",
+          "answer": "5 − 2",
+          "wrong": [
+            {
+              "option": "3 − 1",
+              "text": "3 − 1 leaves 2, not 3."
+            },
+            {
+              "option": "2 − 1",
+              "text": "2 − 1 leaves 1, not 3."
+            },
+            {
+              "option": "8 − 3",
+              "text": "8 − 3 leaves 5, not 3."
+            }
+          ],
+          "right": "5 − 2. 5 take away 2 leaves 3.",
+          "say": "q-which-subtraction-makes-3"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 − ___ = 1",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "6 − 2 = 4, not 1."
+            },
+            {
+              "option": "3",
+              "text": "6 − 3 = 3, not 1."
+            },
+            {
+              "option": "4",
+              "text": "6 − 4 = 2, not 1."
+            }
+          ],
+          "right": "5. 6 − 5 = 1: count back from 6 to 1, five, four, three, two, one: that is 5 numbers.",
+          "say": "q-6-minus-equals-1",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
