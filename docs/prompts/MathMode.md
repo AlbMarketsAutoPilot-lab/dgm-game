@@ -477,3 +477,62 @@ Quizzes, a game within the game.
 Only chapter 1.1.3 has questions: the other chapters show "Coming soon", no chapter can be locked yet, and games still
 offer the sample lesson (Step M5) to every age.
 
+
+## Step M7: Gifts (owner, 30 Nov 2026)
+
+Built on branch `claude/math-M7`. The plan, the thresholds, the 55 icons and the texts below are approved.
+
+### The Postcards are eliminated (work step 1)
+The album (`src/ui/postcards.ts`), the start screen's "Postcards", the win popup's "Postcard album", the "New postcard!"
+stamp, the postcards kept on a device (`dgm.postcards.v1`, taken off when the game starts), the saved game's list of
+postcards, the pictures only postcards used (Four, Five and Six Sixes; "Three Sixes" stays for Mr. Lin's sixes tip), the
+privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays when a gift is unlocked.
+
+### Gifts
+- **55 icons**, unlocked by a nickname's math points (one year of math is about 3,000 points; owner: rewards often, no long
+  gaps). Thresholds: 10, 25, 50, 75, 100, 150, 200, 250, 300, 350, 400, 500, 600, 700, 800, 900, 1,000; then every 200 to
+  3,000; then every 250 to 10,000 (the longest wait, 250 points, is about a month).
+- **Style (owner):** modern and precious, for 10–15 year olds and older too (pins, badges, rank emblems, rounded sticker
+  art, mascots, cozy themes); not 1940s pictures (Teapot, Lotus, Bamboo, Crane, Koi, Dragon were rejected). Sticker art:
+  a white die-cut edge, a soft shadow, the game's ink outline, small sparkles. No people.
+- **The icons, in order (names approved word for word):** *Cozy Snacks:* Boba Tea 10, Ramen Bowl 25, Dumplings 50,
+  Mochi 75, Pancake Stack 100, Taco 150, Donut 200 · *Pocket Pals:* Capybara 250, Axolotl 300, Red Panda 350, Shiba 400,
+  Penguin 500, Otter 600, Sloth 700 · *Street Gear:* Headphones 800, Sneakers 900, Skateboard 1,200, Game Controller
+  1,400, Instant Camera 1,600, Smartwatch 1,800, E-Scooter 2,200 · *Space Trip:* Rocket 2,400, Ringed Planet 2,600, UFO
+  2,800, Astronaut Helmet 3,250, Comet 3,500, Satellite 3,750, Galaxy 4,000 · *Wild Aesthetic:* Mushroom 4,250, Monstera
+  Leaf 4,500, Cactus 4,750, Diamonds 5,250, Rainbow Cloud 5,500, Butterfly 5,750, Sunflower 6,000 · *Game Day:*
+  Basketball 6,250, Soccer Ball 6,500, Surfboard 6,750, BMX 7,000, Snowboard 7,250, Boxing Gloves 7,750, Racing Helmet
+  8,000 · *Legends:* Kitsune 8,250, Phoenix 8,500, Dragon 8,750, Griffin 9,000, Fenrir 9,250, Kraken 9,500, Unicorn 9,750 ·
+  *Rank emblems:* Bronze Badge 1,000, Silver Badge 2,000, Gold Badge 3,000, Platinum Badge 5,000, Diamond Badge 7,500,
+  Legend Crown 10,000. (Owner changes: Sneakers redrawn, Crystal became Diamonds, Pegasus became Fenrir.)
+- **A gift in the game (owner):** the icon inside a very slim frame in the seat's own shape and colour (Blue round, Red
+  flower, Green square, Yellow hexagon), so shape and colour are never lost; wherever the token shows. Only for a nickname
+  picked in a game (Math mode on); robots keep their tokens; the engine does not change.
+- **Unlocking:** a gift is kept once unlocked. Every time a gift is unlocked: "Quiz complete!" adds "You unlocked a gift!
+  Visit "Gifts" to see and use it." (two at once: "You unlocked 2 gifts! Visit "Gifts" to see and use them."); in the game,
+  back on the board, the note "{nick} unlocked a gift!" with `postcard.mp3`.
+- **Where Gifts opens:** the start screen ("Gifts" in place of "Postcards"), the win popup ("Gifts" in place of "Postcard
+  album") and Math Quizzes ("Gifts" beside "Quizzes" on each nickname's card).
+- **Texts (approved word for word):** "Gifts" · "See gifts" · list intro "Math points unlock gift icons. A player can play
+  games with one of their own icons instead of the token." · card "{nick}", "Rating: 73%", "Points: 44 of 60", "Gifts: 2 of
+  6" · no nickname: "No gifts yet." / "Gifts belong to nicknames. Make a nickname in Math Quizzes and win math points to
+  unlock gift icons." · one player: title "{nick}", "Points: 44 of 60 · Gifts: 2 of 6", "Your icon plays inside your seat's
+  colour, so every player is still told apart." · locked: "You need 100 math points to unlock this icon." · unlocked: "Use
+  this icon to play games if you want." and "Play with this icon" · chosen: "You play games with this icon." and "Play
+  with my token".
+- **How players use it:** Gifts → their nickname → "See gifts" → "Play with this icon" on an unlocked icon (one at a time;
+  "Play with my token" goes back); in the next game with Math mode on, picking their nickname at "Who plays Blue?" makes
+  their token that icon for the whole game, "Continue game" included.
+- **Delete nickname (M7):** "Delete this nickname" at the bottom of a nickname's Quizzes page; Mr. Lin asks: title "Delete
+  {nick}?", "Deleting this nickname takes its math points, lanterns and gifts off this device. It cannot be undone." (if it
+  plays in the saved game: " The saved game it plays in ends too."), buttons "Delete" · "Changed my mind" (the main one).
+- **Privacy page:** the Math mode row adds "…, the gifts unlocked and the one chosen". Copyright page: "…rules texts and
+  guide;" and "…the gift icons…".
+
+### Forest bonus, changed again (owner, 30 Nov 2026, "memorize"): the bumper is bumped
+- When a person sheltered by the Forest's bonus (player 1) is landed on, **player 1 stays and the one who lands (player 2)
+  goes back Home**, like a normal bump (no 6 needed to leave Home again, R5). **Robots that land there bounce too.**
+  Swaps never bump, so they are not affected. The bonus itself stays as in Step M5: people only, after a quiz, only while
+  Math mode is on.
+- Notification (approved): "Forest: {q} is safe, and {p} goes back Home." Built at the end of M7 (both engines, their
+  tests and a new measurement).

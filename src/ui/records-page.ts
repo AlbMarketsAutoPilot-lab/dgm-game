@@ -1,6 +1,6 @@
 // The Records page (M6, docs/prompts/MathMode.md §5, owner 29 Nov 2026): the math points and lanterns of each nickname on
 // this device. It replaces the win times of Step I phase E: all win timers and time measuring are gone. Over the whole
-// screen, like the postcard album; opened from the start screen and from the win popup, "Back" closes it.
+// screen; opened from the start screen and from the win popup, "Back" closes it.
 // Every text a player sees is owner-approved, word for word.
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
@@ -149,17 +149,17 @@ export function dropWinTimes(): void {
 export function showRecords(): Promise<void> {
   return new Promise((done) => {
     const el = document.createElement("div");
-    el.className = "album records"; // the album's page: over everything, Back at the top
+    el.className = "page records"; // a full page: over everything, Back at the top
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
     const before = document.activeElement as HTMLElement | null;
     let back: () => void = () => {};
     const page = (title: string, body: string, onBack: () => void, extra = "") => {
       el.setAttribute("aria-label", title);
-      el.innerHTML = `<div class="album-top"><h2>${esc(title)}</h2><div class="r-topb">${extra}<button class="primary r-back">${RT.back}</button></div></div>${body}`;
+      el.innerHTML = `<div class="page-top"><h2>${esc(title)}</h2><div class="r-topb">${extra}<button class="primary r-back">${RT.back}</button></div></div>${body}`;
       el.scrollTop = 0;
       back = onBack;
-      const b = el.querySelector<HTMLButtonElement>(".album-top .r-back")!;
+      const b = el.querySelector<HTMLButtonElement>(".page-top .r-back")!;
       b.onclick = () => back();
       b.focus({ preventScroll: true });
     };

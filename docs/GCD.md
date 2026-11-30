@@ -212,6 +212,8 @@ For every event square, the simulator reports:
 > **Step I (owner, 25 Nov 2026):** a device-only leaderboard of human win times and new postcards (one set per destination) are added; see `docs/prompts/StepI_destinations.md`. **Phase C (26 Nov 2026):** the Lantern Festival's 17 postcards are built (`src/ui/postcards.ts`); the rematch button gave way to "New game" and, in phase E, "Records". **Phase E (26 Nov 2026):** the Records are built: the device's 10 fastest win times of people, only from games never interrupted (`src/ui/clock.ts`, `src/ui/records.ts`, `src/ui/records-page.ts`).
 >
 > **Math mode M6 (owner, 29–30 Nov 2026):** the win times, the win clock and everything that watched the app being hidden or interrupted are removed; "Records" becomes **Math Quizzes** (the math points, rating and lanterns of each nickname, and its Quizzes page); see `docs/prompts/MathMode.md` Step M6.
+>
+> **Math mode M7 (owner, 30 Nov 2026):** the Journey postcards are eliminated completely (the album, the start screen's "Postcards", the win popup's "Postcard album", the "New postcard!" stamp and the postcards kept on the device); **Gifts** take their place: icons each nickname unlocks with its math points and can play with as its token; see `docs/prompts/MathMode.md` Step M7.
 
 No accounts and no data leave the device (C1). Everything below lives on the device only.
 
@@ -219,7 +221,6 @@ No accounts and no data leave the device (C1). Everything below lives on the dev
 |---|---|---|
 | **Rematch button** on the win screen | Zero effort to play again | None |
 | **Jackpot and fall moments celebrated** (animation, sound) | Big moments get remembered and retold | None |
-| **Journey postcards:** one postcard per region or special event, collected over many games ("Snake Leader", "Forgot keys AGAIN!!!") | A collection you want to complete; it rewards playing again, not winning | Stored only on the device |
 | **Near-miss visible:** the board shows the jackpot you just missed by one square | "So close! Next time…" | None |
 | **Short board** for a quick game | Easy to say "just one more" | None |
 

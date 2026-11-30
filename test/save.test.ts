@@ -15,7 +15,7 @@ function played(players: number, seed: number, first: number, turns: number) {
     answers.push(a);
     return a;
   });
-  const save: SavedGame = { v: 5, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, cards: [], round: g.round };
+  const save: SavedGame = { v: 5, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, round: g.round };
   return { g, save };
 }
 

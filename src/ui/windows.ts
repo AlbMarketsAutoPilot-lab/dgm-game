@@ -12,7 +12,7 @@ export const windowsApp = (w: Window = window): AppView | undefined =>
 
 /**
  * Esc works like the Android Back button: on the game screen it shows "Leave this game?", on the start screen it closes
- * the app (owner, 18 Oct). A popup, the guide or the postcards take Esc first, as they always do (they prevent its
+ * the app (owner, 18 Oct). A popup, the guide or Math Quizzes take Esc first, as they always do (they prevent its
  * default, and they listen on the document, before the window). F11 switches full screen.
  */
 export function onWindowsKey(e: Pick<KeyboardEvent, "key" | "defaultPrevented" | "preventDefault">, view: AppView,

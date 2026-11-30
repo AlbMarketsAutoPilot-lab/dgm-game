@@ -15,7 +15,7 @@ async function open(browser, url, { seed, computer, tips }) {
   const { ctx, page, errors } = await newPage(browser, { viewport: { width: 1366, height: 768 } });
   await page.goto(`${url}/?fast`);
   const hash = await page.evaluate(async () => (await import("/src/ui/save.ts")).boardHash((await import("/src/engine/v3/index.ts")).DESTINATIONS["lantern-festival"]));
-  const save = { v: 5, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, cards: [], round: 1 };
+  const save = { v: 5, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, round: 1 };
   await page.evaluate(([s, t]) => { localStorage.setItem("dgm.game.v1", s); localStorage.setItem("dgm.tips.v1", t); }, [JSON.stringify(save), JSON.stringify(tips)]);
   await page.reload();
   await page.click(".continue");

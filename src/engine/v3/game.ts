@@ -5,7 +5,7 @@
 // A turn is a generator: it runs until a player must choose (R19), yields a Decision3 and continues with the answer
 // passed to next(). `runTurn3` plays a turn with a decider function (the robot, simulations, tests).
 // Phase C1 (owner, 26 Nov 2026): every thing that happens is also written to `events`, in order, for the screens
-// (moving the tokens, Mr. Lin's popups, the notifications, the postcards). Writing them never throws a die, so the games
+// (moving the tokens, Mr. Lin's popups, the notifications). Writing them never throws a die, so the games
 // stay throw for throw the simulator's (test/v3-equivalence.test.ts).
 // Math mode step M5 (owner, 29 Nov 2026, docs/prompts/MathMode.md §2–3): the area bonuses replace the area effects and
 // are for people only (robots get none); a person is asked before receiving a Bonus card and before an area bonus (the
@@ -78,7 +78,7 @@ export type Event3 =
   | { type: "skip"; player: number; left: number }
   /** One throw of the die. */
   | { type: "roll"; player: number; value: number; why: RollWhy }
-  /** R2: a run of 3 or more 6s (the sixes postcards). */
+  /** R2: a run of 3 or more 6s (the stamp and Mr. Lin's sixes tip). */
   | { type: "sixes"; player: number; count: number }
   /** R1 / R6: a throw without a 6 at Home or at the tree; `tries` = throws without a 6 in this stay. */
   | { type: "noSix"; player: number; where: "home" | "tree"; tries: number }
