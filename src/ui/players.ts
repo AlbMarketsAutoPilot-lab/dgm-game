@@ -1,5 +1,6 @@
 // The four tokens: buttons, each with its own colour AND shape (GCD §8.1, §14: never colour alone).
 import { esc } from "../render/html";
+import { giftInner } from "../render/art-gifts";
 
 export interface PlayerStyle {
   name: string;
@@ -34,8 +35,28 @@ function outline(shape: PlayerStyle["shape"]): string {
   }
 }
 
-/** A token as inline SVG (100 × 100): the button, its rim and four thread holes. `hidden`: the name is written next to it. */
+/** M7 (owner, 30 Nov 2026): the gift each seat plays with (a gift id), or null for its token. Set by the game screen
+ * for the people who chose a gift; robots and everyone else keep their tokens. */
+let seatIcon: (seat: number) => string | null = () => null;
+export function setSeatIcons(f: ((seat: number) => string | null) | null): void {
+  seatIcon = f ?? (() => null);
+}
+
+/** A seat playing with a gift (M7, owner 30 Nov 2026): the gift inside a very slim frame in the seat's own shape and
+ * colour, so shape and colour are never lost. */
+export function giftTokenSvg(seat: number, gift: string, cls = "token", hidden = false): string {
+  const p = PLAYERS[seat], o = outline(p.shape), k = p.shape === "hexagon" ? 1.07 : p.shape === "flower" ? 1 : 1.1;
+  return `<svg class="${cls}" viewBox="0 0 100 100" ${hidden ? `aria-hidden="true"` : `role="img" aria-label="${esc(p.name)}"`}>`
+    + `<g transform="translate(50 50) scale(${k}) translate(-50 -50)"><g fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round">${o}</g>`
+    + `<g fill="none" stroke="${p.colour}" stroke-width="6" stroke-linejoin="round">${o}</g><g fill="#fbf7ec">${o}</g></g>`
+    + `<g transform="translate(50 51) scale(.86) translate(-50 -49)">${giftInner(gift)}</g></svg>`;
+}
+
+/** A token as inline SVG (100 × 100): the button, its rim and four thread holes, or the seat's gift (M7). `hidden`: the
+ * name is written next to it. */
 export function tokenSvg(seat: number, cls = "token", hidden = false): string {
+  const gift = seatIcon(seat);
+  if (gift) return giftTokenSvg(seat, gift, cls, hidden);
   const p = PLAYERS[seat], o = outline(p.shape);
   return `<svg class="${cls}" viewBox="0 0 100 100" ${hidden ? `aria-hidden="true"` : `role="img" aria-label="${esc(p.name)}"`}>`
     + `<g fill="${INK}" transform="translate(3 4)" opacity=".25">${o}</g>`

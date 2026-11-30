@@ -7,7 +7,7 @@
 // No square numbers anywhere, except the "→ 24" label on the zoomed square; the screen-reader labels keep them.
 // All rules come from the engine (src/engine/v3): this file only shows its events, in order, and answers its questions.
 import { GT, showGifts } from "./gifts-page";
-import { withGifts } from "../math/gifts";
+import { chosenGift, withGifts } from "../math/gifts";
 import { DESTINATIONS, robot, type Answer3, type Board3, type Decision3, type Event3, type Game3, type Player3 } from "../engine/v3";
 import { randomSeed } from "../engine/rng";
 import { artFor } from "../render/art";
@@ -18,7 +18,7 @@ import { Dice } from "./dice";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { Notes } from "./notes";
 import { Overview } from "./overview";
-import { PLAYERS, tokenSvg } from "./players";
+import { PLAYERS, setSeatIcons, tokenSvg } from "./players";
 import { Popups, type PopupContent } from "./popup";
 import { sound } from "./sound";
 import { switchIcon } from "./sound-switch";
@@ -160,6 +160,7 @@ export class GameScreen {
         </section>
       </div>`;
     const ov = root.querySelector<HTMLElement>(".overview")!;
+    this.icons(); // M7: a person's gift is their token
     this.overview = new Overview(ov, this.board, players, (pos) => this.squareInfo(pos));
     this.notes = new Notes(ov); // under the popups (made after it, they lie on top)
     this.screen = root.querySelector<HTMLElement>(".game")!;
@@ -273,7 +274,25 @@ export class GameScreen {
   }
 
   /** The game screen goes: nothing more is shown or heard from it (audit, B10). */
+  /** M7 (owner, 30 Nov 2026): each person plays with the gift their nickname chose; robots, and people without a nickname
+   * or a gift, with their tokens. Read when the game starts and whenever the nicknames are picked during it. */
+  private icons(): void {
+    const ids = this.setup.computer.map((robot, seat) => {
+      const nick = robot ? null : this.setup.nicks?.[seat], p = nick ? findPerson(nick) : null;
+      return p ? chosenGift(p)?.id ?? null : null;
+    });
+    setSeatIcons((seat) => ids[seat] ?? null);
+  }
+
+  /** The nicknames were just picked (Math mode switched on during the game): the tokens show their gifts. */
+  private nicksPicked(): void {
+    this.icons();
+    this.overview.refreshTokens();
+    this.render();
+  }
+
   private quit(): void {
+    setSeatIcons(null);
     this.guide.close();
     this.guide.dispose();
     this.offSound();
@@ -450,6 +469,7 @@ export class GameScreen {
     const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer);
     if (!nicks) return false;
     this.setup.nicks = nicks; // kept with the saved game
+    this.nicksPicked();
     return true;
   }
 
@@ -514,14 +534,14 @@ export class GameScreen {
         const told: GuideContent = d.from !== undefined ? marketGift(d.player, esc(tile?.title ?? ""), this.name(d.from))
           : { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: d.source === "square" ? "good" : "", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
         const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
-        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         return r.quiz && (await this.quiz(d.player));
       }
       case "areaBonus": { // popup D: Mr. Lin's announcement with the question (owner, 29 Nov 2026)
         const a = B.areas[d.area], guide = this.guide;
         const told: GuideContent = { title: esc(a.name), text: esc(a.announce ?? ""), art: artFor(a.icon ?? "", ""), tone: "good" };
         const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
-        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         const yes = r.quiz && (await this.quiz(d.player));
         if (yes && d.effect === "rollAgain") this.areaNote("areaRollAgain", d.player, "good"); // then "Roll die" for the farmers' roll
         return yes;

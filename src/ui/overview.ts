@@ -176,14 +176,24 @@ export class Overview {
       const t = document.createElement("div");
       t.className = "ov-token";
       t.dataset.seat = String(i);
-      t.innerHTML = `<svg viewBox="-60 -60 120 120"><circle class="halo" r="58" fill="none" stroke="${INK}" stroke-width="8" stroke-dasharray="14 10"/>`
-        + `<g transform="translate(-40 -40) scale(.8)">${tokenSvg(i).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
+      t.innerHTML = this.tokenHtml(i);
       this.tokenLayer.append(t);
       this.tokens.push(t);
     }
     this.layoutTokens();
     if (this.current >= 0) this.setCurrent(this.current);
     this.setReach(this.reachFrom, this.reachDouble);
+  }
+
+  /** A token on the board: the seat's token (or its gift, M7) with the dashed halo of the player whose turn it is. */
+  private tokenHtml(i: number): string {
+    return `<svg viewBox="-60 -60 120 120"><circle class="halo" r="58" fill="none" stroke="${INK}" stroke-width="8" stroke-dasharray="14 10"/>`
+      + `<g transform="translate(-40 -40) scale(.8)">${tokenSvg(i).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
+  }
+
+  /** Draws the tokens again (M7: a person's gift, once their nickname is known). */
+  refreshTokens(): void {
+    this.tokens.forEach((t, i) => { t.innerHTML = this.tokenHtml(i); });
   }
 
   /** Back to the whole board (a new turn). */
