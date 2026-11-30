@@ -46,8 +46,6 @@ export interface Chapter {
   number: string;
   name: string;
   kind: "number" | "words";
-  /** The voice clip that reads the introduction aloud (Kindergarten, M9), with the speaker button. */
-  say?: string;
   intro: IntroPart[];
   sets: { questions: Question[] }[];
 }

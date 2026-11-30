@@ -1,0 +1,443 @@
+{
+  "id": "gk-3.5.3",
+  "number": "3.5.3",
+  "name": "Count out stickers - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Stickers",
+      "text": "Count each sticker once, in rows or spread out. When the question asks for one kind, count only that kind."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Six birds on a wire: point and count, one, two, three, four, five, six. There are **6** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many stickers are on the sheet?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You missed some stickers. Point to each sticker as you count."
+            },
+            {
+              "option": "7",
+              "text": "You missed some stickers. Point to each sticker as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed a sticker. Point to each sticker as you count."
+            }
+          ],
+          "right": "9. Point to each sticker once and count: one, two, three, four, five, six, seven, eight, nine. There are 9 stickers.",
+          "say": "q-how-many-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star-sticker",
+                "star-sticker",
+                "star-sticker",
+                "star-sticker",
+                "star-sticker"
+              ],
+              [
+                "star-sticker",
+                "star-sticker",
+                "star-sticker",
+                "star-sticker"
+              ]
+            ],
+            "bg": "sheet"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sheet has 7 stickers?",
+          "answer": "7 stickers",
+          "wrong": [
+            {
+              "option": "8 stickers",
+              "text": "This sheet has 8 stickers. That is more than 7."
+            },
+            {
+              "option": "9 stickers",
+              "text": "This sheet has 9 stickers. That is more than 7."
+            },
+            {
+              "option": "10 stickers",
+              "text": "This sheet has 10 stickers. That is more than 7."
+            }
+          ],
+          "right": "7 stickers. Point to each sticker and count: one, two, three, four, five, six, seven.",
+          "say": "q-which-sheet-has-7-stickers",
+          "optionPics": {
+            "7 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ],
+                [
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "8 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ],
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "9 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ],
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "10 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ],
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stickers are on the sheet?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You missed some stickers. Point to each sticker as you count."
+            },
+            {
+              "option": "7",
+              "text": "You missed some stickers. Point to each sticker as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed a sticker. Point to each sticker as you count."
+            }
+          ],
+          "right": "9. Point to each sticker once and count: one, two, three, four, five, six, seven, eight, nine. There are 9 stickers.",
+          "say": "q-how-many-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker"
+              ]
+            ],
+            "bg": "sheet",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sheet has 10 stickers?",
+          "answer": "10 stickers",
+          "wrong": [
+            {
+              "option": "7 stickers",
+              "text": "This sheet has only 7 stickers. You need 10: count again."
+            },
+            {
+              "option": "8 stickers",
+              "text": "This sheet has only 8 stickers. You need 10: count again."
+            },
+            {
+              "option": "9 stickers",
+              "text": "This sheet has only 9 stickers. You need 10: count again."
+            }
+          ],
+          "right": "10 stickers. Point to each sticker and count: one, two, three, four, five, six, seven, eight, nine, ten.",
+          "say": "q-which-sheet-has-10-stickers",
+          "optionPics": {
+            "7 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 403745
+            },
+            "8 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 247524
+            },
+            "9 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 154493
+            },
+            "10 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 489144
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many star stickers are on the sheet?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You counted something that is not a star sticker. Count only the star stickers."
+            },
+            {
+              "option": "8",
+              "text": "You counted things that are not star stickers. Count only the star stickers."
+            },
+            {
+              "option": "9",
+              "text": "You counted all the stickers. Count only the star stickers."
+            }
+          ],
+          "right": "6. Point to each star sticker once and count: one, two, three, four, five, six. There are 6 star stickers.",
+          "say": "q-how-many-star-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart-sticker",
+                "star-sticker",
+                "heart-sticker",
+                "star-sticker",
+                "heart-sticker"
+              ],
+              [
+                "star-sticker",
+                "star-sticker",
+                "star-sticker",
+                "star-sticker"
+              ]
+            ],
+            "bg": "sheet"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sheet has 10 heart stickers?",
+          "answer": "10 heart stickers",
+          "wrong": [
+            {
+              "option": "7 heart stickers",
+              "text": "This sheet has only 7 heart stickers. You need 10: count again."
+            },
+            {
+              "option": "8 heart stickers",
+              "text": "This sheet has only 8 heart stickers. You need 10: count again."
+            },
+            {
+              "option": "9 heart stickers",
+              "text": "This sheet has only 9 heart stickers. You need 10: count again."
+            }
+          ],
+          "right": "10 heart stickers. Point to each heart sticker and count: one, two, three, four, five, six, seven, eight, nine, ten.",
+          "say": "q-which-sheet-has-10-heart-stickers",
+          "optionPics": {
+            "7 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 770414
+            },
+            "8 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 726105
+            },
+            "9 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 402298
+            },
+            "10 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "star-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet",
+              "scatter": 868686
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

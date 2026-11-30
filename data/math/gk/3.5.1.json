@@ -1,0 +1,394 @@
+{
+  "id": "gk-3.5.1",
+  "number": "3.5.1",
+  "name": "Show numbers on ten frames - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Six birds on a wire: point and count, one, two, three, four, five, six. There are **6** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are on the ten frame?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You missed some lanterns. Point to each lantern as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "10",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            }
+          ],
+          "right": "9. Point to each lantern once and count: one, two, three, four, five, six, seven, eight, nine. There are 9 lanterns.",
+          "say": "q-how-many-lanterns-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ten frame shows 7 coins?",
+          "answer": "7 coins",
+          "wrong": [
+            {
+              "option": "6 coins",
+              "text": "This ten frame has only 6 coins. You need 7: count again."
+            },
+            {
+              "option": "8 coins",
+              "text": "This ten frame has 8 coins. That is more than 7."
+            },
+            {
+              "option": "9 coins",
+              "text": "This ten frame has 9 coins. That is more than 7."
+            }
+          ],
+          "right": "7 coins. Point to each coin and count: one, two, three, four, five, six, seven.",
+          "say": "q-which-ten-frame-shows-7-coins",
+          "optionPics": {
+            "6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "7 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            },
+            "8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "9 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many coins are on the ten frame?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "7",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "9. Point to each coin once and count: one, two, three, four, five, six, seven, eight, nine. There are 9 coins.",
+          "say": "q-how-many-coins-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ten frame shows 10 stars?",
+          "answer": "10 stars",
+          "wrong": [
+            {
+              "option": "7 stars",
+              "text": "This ten frame has only 7 stars. You need 10: count again."
+            },
+            {
+              "option": "8 stars",
+              "text": "This ten frame has only 8 stars. You need 10: count again."
+            },
+            {
+              "option": "9 stars",
+              "text": "This ten frame has only 9 stars. You need 10: count again."
+            }
+          ],
+          "right": "10 stars. Point to each star and count: one, two, three, four, five, six, seven, eight, nine, ten.",
+          "say": "q-which-ten-frame-shows-10-stars",
+          "optionPics": {
+            "7 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                null,
+                "star",
+                "star",
+                null,
+                "star",
+                "star",
+                null,
+                "star"
+              ]
+            },
+            "8 stars": {
+              "kind": "frame",
+              "cells": [
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "9 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                "star",
+                "star"
+              ]
+            },
+            "10 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many mooncakes are on the ten frame?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "9",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "10. Point to each mooncake once and count: one, two, three, four, five, six, seven, eight, nine, ten. There are 10 mooncakes.",
+          "say": "q-how-many-mooncakes-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which ten frame shows 9 mooncakes?",
+          "answer": "9 mooncakes",
+          "wrong": [
+            {
+              "option": "7 mooncakes",
+              "text": "This ten frame has only 7 mooncakes. You need 9: count again."
+            },
+            {
+              "option": "8 mooncakes",
+              "text": "This ten frame has only 8 mooncakes. You need 9: count again."
+            },
+            {
+              "option": "10 mooncakes",
+              "text": "This ten frame has 10 mooncakes. That is more than 9."
+            }
+          ],
+          "right": "9 mooncakes. Point to each mooncake and count: one, two, three, four, five, six, seven, eight, nine.",
+          "say": "q-which-ten-frame-shows-9-mooncakes",
+          "optionPics": {
+            "7 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                null,
+                "mooncake",
+                null
+              ]
+            },
+            "8 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                null
+              ]
+            },
+            "9 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "10 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

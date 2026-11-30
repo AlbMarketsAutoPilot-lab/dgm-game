@@ -1,0 +1,253 @@
+{
+  "id": "gk-3.2.3",
+  "number": "3.2.3",
+  "name": "Count on ten frames - up to 7",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "Eight birds on a wire: point and count, one, two, three, four, five, six, seven, eight. There are **8** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are on the ten frame?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some lanterns. Point to each lantern as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "7",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            }
+          ],
+          "right": "6. Point to each lantern once and count: one, two, three, four, five, six. There are 6 lanterns.",
+          "say": "q-how-many-lanterns-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the ten frame?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are on the ten frame?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "6. Point to each mooncake once and count: one, two, three, four, five, six. There are 6 mooncakes.",
+          "say": "q-how-many-mooncakes-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are on the ten frame?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed a star. Point to each star as you count."
+            }
+          ],
+          "right": "7. Point to each star once and count: one, two, three, four, five, six, seven. There are 7 stars.",
+          "say": "q-how-many-stars-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              "star",
+              "star",
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are on the ten frame?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted all the things. Count only the coins."
+            },
+            {
+              "option": "5",
+              "text": "You counted more things than there are. Point to each coin only once."
+            },
+            {
+              "option": "6",
+              "text": "You counted more things than there are. Point to each coin only once."
+            }
+          ],
+          "right": "3. Point to each coin once and count: one, two, three. There are 3 coins.",
+          "say": "q-how-many-coins-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              "coin",
+              null,
+              "mooncake",
+              "coin",
+              null,
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many stars are on the ten frame?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted something that is not a star. Count only the stars."
+            },
+            {
+              "option": "5",
+              "text": "You counted all the things. Count only the stars."
+            },
+            {
+              "option": "6",
+              "text": "You counted more things than there are. Point to each star only once."
+            }
+          ],
+          "right": "3. Point to each star once and count: one, two, three. There are 3 stars.",
+          "say": "q-how-many-stars-are-on-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              "star",
+              "heart",
+              null,
+              "star",
+              "star",
+              "heart"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

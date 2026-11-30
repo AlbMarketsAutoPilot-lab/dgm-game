@@ -1,0 +1,155 @@
+{
+  "id": "gk-3.7.2",
+  "number": "3.7.2",
+  "name": "Count forward - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count forward",
+      "text": "Counting forward means going on, one more each time. To find the next numbers, say the line of numbers and go on: the first number you add is one more than the last one."
+    },
+    {
+      "heading": "Example",
+      "text": "Ten, eleven, ___: count forward, and the next number is **12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes next? 5, 6, 7, ___",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is already in the line. The next number comes after 7."
+            },
+            {
+              "option": "6",
+              "text": "6 is already in the line. The next number comes after 7."
+            },
+            {
+              "option": "7",
+              "text": "7 is already in the line. The next number comes after 7."
+            }
+          ],
+          "right": "8. When we count, eight comes right after seven.",
+          "say": "q-what-number-comes-next-5-6-7"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes next? 6, 7, ___",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is already in the line. The next number comes after 7."
+            },
+            {
+              "option": "9",
+              "text": "You skipped a number. Count on by one: the next number comes right after 7."
+            },
+            {
+              "option": "10",
+              "text": "You skipped a number. Count on by one: the next number comes right after 7."
+            }
+          ],
+          "right": "8. When we count, eight comes right after seven.",
+          "say": "q-what-number-comes-next-6-7"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count forward: 5, 6, 7, ___, ___. Which numbers come next?",
+          "answer": "8, 9",
+          "wrong": [
+            {
+              "option": "9, 8",
+              "text": "These are swapped: counting forward, 8 comes before 9."
+            },
+            {
+              "option": "7, 8",
+              "text": "7 is already in the line. The next numbers come after 7."
+            },
+            {
+              "option": "8, 8",
+              "text": "You said 8 twice. After 8 comes 9."
+            }
+          ],
+          "right": "8, 9. Counting forward from 7: eight, nine.",
+          "say": "q-count-forward-5-6-7-which-numbers-come-next"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 6, 7, 8, ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is already in the line. The next number comes after 8."
+            },
+            {
+              "option": "8",
+              "text": "8 is already in the line. The next number comes after 8."
+            },
+            {
+              "option": "10",
+              "text": "You skipped a number. Count on by one: the next number comes right after 8."
+            }
+          ],
+          "right": "9. When we count, nine comes right after eight.",
+          "say": "q-what-number-comes-next-6-7-8"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count forward: 5, 6, ___, ___. Which numbers come next?",
+          "answer": "7, 8",
+          "wrong": [
+            {
+              "option": "7, 7",
+              "text": "You said 7 twice. After 7 comes 8."
+            },
+            {
+              "option": "6, 7",
+              "text": "6 is already in the line. The next numbers come after 6."
+            },
+            {
+              "option": "8, 7",
+              "text": "These are swapped: counting forward, 7 comes before 8."
+            }
+          ],
+          "right": "7, 8. Counting forward from 6: seven, eight.",
+          "say": "q-count-forward-5-6-which-numbers-come-next"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes next? 7, 8, ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 comes before the line starts. The next number comes after 8."
+            },
+            {
+              "option": "7",
+              "text": "7 is already in the line. The next number comes after 8."
+            },
+            {
+              "option": "8",
+              "text": "8 is already in the line. The next number comes after 8."
+            }
+          ],
+          "right": "9. When we count, nine comes right after eight.",
+          "say": "q-what-number-comes-next-7-8"
+        }
+      ]
+    }
+  ]
+}

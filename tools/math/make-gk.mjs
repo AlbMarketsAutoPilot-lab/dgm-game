@@ -16,7 +16,7 @@ try {
     const file = {
       id: ch.id, number: e.number, name: e.name,
       description: "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
-      kind: "number", say: `${ch.id}-intro`, intro: ch.intro, sets: [{ questions: ch.quiz(seeded(1)) }],
+      kind: "number", intro: ch.intro, sets: [{ questions: ch.quiz(seeded(1)) }],
     };
     writeFileSync(new URL(`data/math/gk/${e.number}.json`, root), JSON.stringify(file, null, 2) + "\n");
     e.file = `gk/${e.number}.json`;

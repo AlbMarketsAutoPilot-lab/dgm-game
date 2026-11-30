@@ -21,8 +21,6 @@ k = Kokoro(os.path.join(models, "kokoro-v1.0.onnx"), os.path.join(models, "voice
 clips = {}
 for path in sorted(glob.glob(os.path.join(root, "data", "math", "*", "*.json"))):
     ch = json.load(open(path, encoding="utf-8"))
-    if ch.get("say"):
-        clips[ch["say"]] = " ".join(f'{p["heading"]}. {p["text"]}' for p in ch["intro"])
     for s in ch["sets"]:
         for q in s["questions"]:
             if q.get("say"):
@@ -42,6 +40,6 @@ for name, text in sorted(clips.items()):
         wav = os.path.join(tmp, "clip.wav")
         sf.write(wav, samples, rate)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af",
-                        "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16", "-ar", "22050", "-ac", "1",
-                        "-b:a", "32k", os.path.join(out, name + ".mp3")], check=True)
+                        "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16", "-ar", "16000", "-ac", "1",
+                        "-b:a", "20k", os.path.join(out, name + ".mp3")], check=True)
     print(name, "-", text)

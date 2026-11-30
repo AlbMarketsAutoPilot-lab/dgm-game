@@ -1,7 +1,7 @@
 // Math mode M9: every Kindergarten chapter of src/math/gk.ts. Set 1 in its file is the generator with seed 1; thousands
 // of quizzes per chapter are checked: 2 easy, 2 medium, 2 hard; 4 different answers, exactly one right, worked out here
 // again from the question and its pictures (the things are counted from the picture's own data); every correction
-// fits its option; every voice clip exists. VOICE_LIST=<file> also writes the list of clips for tools/voice/make-voice.py.
+// fits its option; every question's voice clip exists (owner, 30 Nov 2026: no voice for introductions, a parent reads them). VOICE_LIST=<file> also writes the list of clips for tools/voice/make-voice.py.
 import { existsSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
@@ -71,6 +71,18 @@ function check(q: Question): void {
       if ((r = /^No: (\d) \w+ (?:has|have) no \w+\.$/.exec(o))) return -diff === Number(r[1]);
       throw new Error(o); });
   }
+  // ---- Topic 3: ten frames, parts of 10, counting forward ----
+  const empty = (p: CountPic) => (p.kind === "frame" ? p.cells.filter((c) => !c).length : -1);
+  if ((m = /^How many more (\w+) fill the ten frame\?$/.exec(q.question))) { expect(empty(q.pic!)).toBe(10 - countIn(q.pic!, m[1])); return exactlyOne((o) => Number(o) === 10 - countIn(q.pic!, m![1])); }
+  if ((m = /^A ten frame has 10 boxes, and (\d+) \w+ (?:is|are) on it\. How many more \w+ fill it\?$/.exec(q.question))) return exactlyOne((o) => Number(o) + Number(m![1]) === 10);
+  if (q.question === "How many boxes of the ten frame are empty?") return exactlyOne((o) => Number(o) === empty(q.pic!));
+  if ((m = /^There are (\d+) things on the ten frame: (\d+) (\w+) and some (\w+)\. How many (\w+) are there\?$/.exec(q.question))) {
+    expect([countIn(q.pic!, m[3]) === Number(m[2]) || SING.get(m[3]) !== undefined, countIn(q.pic!, m[3]) + countIn(q.pic!, m[4])]).toEqual([true, Number(m[1])]);
+    return exactlyOne((o) => Number(o) === countIn(q.pic!, m![5]));
+  }
+  if ((m = /^(\d+) is (\d+) and ___\.$/.exec(q.question))) return exactlyOne((o) => Number(o) + Number(m![2]) === Number(m![1]));
+  if ((m = /^Which pair makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o.split(" and ").map(Number).reduce((x, y) => x + y) === Number(m![1]));
+  if ((m = /^Count forward: ([\d, ]+), ___, ___\. Which numbers come next\?$/.exec(q.question))) { const l = Number(m[1].split(", ").pop()); return exactlyOne((o) => o === `${l + 1}, ${l + 2}`); }
   if (q.optionPics) {
     // picture answers: each picture holds the number its name says; the right one the number asked (or heard)
     for (const o of opts) {
@@ -102,7 +114,7 @@ function check(q: Question): void {
   if ((m = /^Choose the number (\w+)\.$/.exec(q.question))) return void expect(Number(q.answer)).toBe(WORD.indexOf(m[1]));
   if (q.question === "Listen, then choose the number that you hear.") return void expect(q.speak).toBe(`${WORD[Number(q.answer)][0].toUpperCase()}${WORD[Number(q.answer)].slice(1)}.`);
   if ((m = /^What number comes next\? ([\d, ]+), ___$/.exec(q.question))) return void expect(Number(q.answer)).toBe(Number(m[1].split(", ").pop()) + 1);
-  if ((m = /^What number comes right before (\d)\? ___, \d$/.exec(q.question))) return void expect(Number(q.answer)).toBe(Number(m[1]) - 1);
+  if ((m = /^What number comes right before (\d+)\? ___, \d+$/.exec(q.question))) return void expect(Number(q.answer)).toBe(Number(m[1]) - 1);
   if ((m = /^Which number is missing\? (.+)$/.exec(q.question))) {
     const parts = m[1].split(", "), i = parts.indexOf("___"), first = i === 0 ? Number(parts[1]) - 1 : Number(parts[0]) + 0;
     return void expect(Number(q.answer)).toBe(i === 0 ? first : Number(parts[i - 1]) + 1);
@@ -126,9 +138,6 @@ describe("Kindergarten chapters", () => {
       const ch = loadChapter(COURSE.find((e) => e.id === c.id)!)!;
       expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
       expect(ch.intro).toEqual(c.intro);
-      // read aloud in under a minute (the voice reads about 16 letters a second; the game's sounds stay under 60 s)
-      expect(c.intro.map((p) => `${p.heading}. ${p.text}`).join(" ").length, c.id).toBeLessThan(880);
-      expect(clip(ch.say!), ch.say).toBe(true);
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
     }
   });
@@ -146,7 +155,6 @@ describe("Kindergarten chapters", () => {
         }
       }
     }
-    for (const c of GK) says.set(`${c.id}-intro`, c.intro.map((p) => `${p.heading}. ${p.text}`).join(" "));
     if (process.env.VOICE_LIST) writeFileSync(process.env.VOICE_LIST, JSON.stringify(Object.fromEntries(says), null, 1));
     const missingClips = [...says.keys()].filter((s) => !clip(s));
     expect(missingClips).toEqual([]);

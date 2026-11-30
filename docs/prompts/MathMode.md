@@ -583,7 +583,7 @@ rules for M9:
   everything else shuffled. Layout (approved): the question, its picture and the answers grouped in the middle on phones
   held upright; question and picture left, answers right on wider screens; the picture as large as the room allows,
   never cut. The correction shows the picture again under the question.
-- **The voice** (owner chose the female voice): Kokoro-82M (Apache 2.0), voice "af_heart", speed 0.9, made once by
+- **The voice** (owner chose the female voice; changed later the same day, see below): Kokoro-82M (Apache 2.0), voice "af_heart", speed 0.9, made once by
   `tools/voice/make-voice.py` from the chapter files' own approved texts; MP3 clips in `src/assets/voice/` (offline,
   credits in its `CREDITS.txt`). A speaker button reads the question (`say` of a question) and the introduction (`say` of
   a chapter); it plays even with the sound effects off (the child asked for it). Corrections are not read (a parent reads
@@ -629,6 +629,16 @@ rules for M9:
   two numbers is true; which number is greater / less than a number (answers shuffled, not in counting order, so the
   answer is not always at one end); how many more / fewer (after matching, or counting on); are there enough ("Is there
   a plate for every mooncake?"). New pictures: two rows to compare (matched or not), plates.
+- **The voice, changed (owner, 30 Nov 2026):** at 11 MB for two Topics the voice would reach about 50 MB for Kindergarten
+  ("this is no good"). The owner chose: **voice only in Kindergarten, only for the questions** (and the numbers to hear);
+  **no voice for introductions** (a parent reads them; their clips and speaker were removed); **smaller clips** (16 kHz
+  mono, 20 kbit/s: about half the size, the owner heard both and chose the smaller one). From Grade 1 on, children read:
+  no voice.
+- **Topic 3 "Numbers 6 to 10"** (owner's list, 31 chapters 3.1.1 to 3.8.2, written on Claude's own as for Topic 2): ten
+  frames (two rows of 5), cube trains (room for 10) and towers, shapes in a ring ("choose one to start and go round"),
+  things in rows of 5, numbers by name to ten, counting order and counting forward ("Which numbers come next?" with
+  two answers), before / after / between, filling a ten frame ("How many more fill the ten frame?", "How many boxes are
+  empty?"), parts of a number ("8 is 5 and ___", "Which pair makes 9?", "7 things: 4 coins and some mooncakes").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

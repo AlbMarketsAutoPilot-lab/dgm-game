@@ -53,7 +53,6 @@ const QT = {
   pointsLine: (p: number, t: number) => `Points: ${p} of ${t}`,
   seeIntro: "See the introduction",
   listen: "Listen to the question", // M9 (owner-approved, 30 Nov 2026)
-  listenIntro: "Listen to the introduction", // M9 (owner-approved, 30 Nov 2026)
   tooFast: "You are going too fast. Think a bit more.",
   right: (p: number) => `Right! You get ${pts(p)}.`,
   next: "Choose the next question",
@@ -199,10 +198,9 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     /** `back`: where "Back to the questions" leads (the board, or the question that was open: its 15 seconds go on). */
     function intro(first: boolean, back: () => void = board): void {
       const ch = quiz!.chapter;
-      const parts = ch.intro.map((p, k) => `<h3>${k === 0 && ch.say ? speaker(QT.listenIntro) : ""}${esc(p.heading)}</h3><p>${rich(p.text)}</p>`).join("");
+      const parts = ch.intro.map((p) => `<h3>${esc(p.heading)}</h3><p>${rich(p.text)}</p>`).join("");
       frame(`<article class="qz-card qz-intro">${parts}</article>`,
         `<button class="primary qz-go">${esc(first ? QT.start : QT.backToQuestions)}</button>`, "qz-read", true);
-      on(".qz-say", () => say(ch.say!));
       on(".qz-go", () => back());
     }
 

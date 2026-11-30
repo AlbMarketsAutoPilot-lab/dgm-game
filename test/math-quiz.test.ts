@@ -16,8 +16,8 @@ const ch = loadChapter(entry)!;
 describe("course", () => {
   it("is in course order with unique ids carrying the grade", () => {
     expect(COURSE.filter((e) => e.grade.id === "g5").map((e) => e.number)).toEqual(["1.1.1", "1.1.2", "1.1.3", "1.1.4"]);
-    // Kindergarten (owner's lists, M9), Kindergarten first: Topic 1, 33 chapters from 1.1.1 to 1.10.2; Topic 2, 14 chapters from 2.1.1 to 2.5.4
-    for (const [t, n, first, last] of [["1", 33, "1.1.1", "1.10.2"], ["2", 14, "2.1.1", "2.5.4"]] as const) {
+    // Kindergarten (owner's lists, M9), Kindergarten first: Topic 1, 33 chapters from 1.1.1 to 1.10.2; Topic 2, 14 chapters from 2.1.1 to 2.5.4; Topic 3, 31 from 3.1.1 to 3.8.2
+    for (const [t, n, first, last] of [["1", 33, "1.1.1", "1.10.2"], ["2", 14, "2.1.1", "2.5.4"], ["3", 31, "3.1.1", "3.8.2"]] as const) {
       const gk = COURSE.filter((e) => e.grade.id === "gk" && e.topic.number === t);
       expect([gk.length, gk[0].number, gk[gk.length - 1].number]).toEqual([n, first, last]);
     }

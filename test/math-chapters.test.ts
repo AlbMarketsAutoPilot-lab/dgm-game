@@ -23,7 +23,6 @@ describe("chapter files", () => {
     for (const e of withFiles) {
       const ch = loadChapter(e)!;
       expect(ch.intro.length).toBeGreaterThan(0);
-      if (ch.say) expect(clip(ch.say), ch.say).toBe(true);
       expect(ch.kind === "words" ? ch.sets.length : 1).toBe(ch.kind === "words" ? 5 : 1); // words: 5 blocks (Content safety)
       for (const s of ch.sets) {
         expect(s.questions.map((q) => `${q.level}:${q.points}`)).toEqual(["easy:1", "easy:1", "medium:3", "medium:3", "hard:6", "hard:6"]);
