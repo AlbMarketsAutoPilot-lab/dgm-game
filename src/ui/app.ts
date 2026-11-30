@@ -6,6 +6,7 @@
 // - The notifications (notes.ts) on the left: short facts for everyone, from the destination file's approved patterns.
 // No square numbers anywhere, except the "→ 24" label on the zoomed square; the screen-reader labels keep them.
 // All rules come from the engine (src/engine/v3): this file only shows its events, in order, and answers its questions.
+import { GT, showGifts } from "./gifts-page";
 import { withGifts } from "../math/gifts";
 import { DESTINATIONS, robot, type Answer3, type Board3, type Decision3, type Event3, type Game3, type Player3 } from "../engine/v3";
 import { randomSeed } from "../engine/rng";
@@ -261,9 +262,10 @@ export class GameScreen {
       again = await this.pops.show({
         kind: "win", tone: "good", art: artFor(this.board.destination?.icon ?? "lanterns", dest), kicker: esc(dest),
         title: w === null ? esc(dest) : this.fill(T.win.title, w), text: w !== null && this.person(w) && finish ? this.fill(esc(finish), w) : undefined,
-        buttons: [{ label: T.win.newGame, value: "new", primary: true }, { label: RT.button, value: "records" }],
+        buttons: [{ label: T.win.newGame, value: "new", primary: true }, { label: GT.button, value: "gifts" }, { label: RT.button, value: "records" }],
       });
-      if (again === "records") await showRecords();
+      if (again === "gifts") await showGifts();
+      else if (again === "records") await showRecords();
       else break;
     }
     this.quit();
