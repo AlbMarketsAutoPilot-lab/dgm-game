@@ -70,7 +70,7 @@ const pic = (name: string, cls: string) => `<div class="qz-pic ${cls}" aria-hidd
 /** The level's paper lantern on each question square (owner, 29 Nov 2026): green Easy, yellow Medium, red Hard,
  * swaying like the game's lanterns (still with "reduce motion"). The colour is never alone: the column says the level. */
 const LANTERN: Record<Level, [string, string]> = { easy: ["#6fb352", "#4e8c38"], medium: [C.yellow, "#c99a1c"], hard: [C.red, "#a8322b"] };
-const lantern = (l: Level) => {
+export const lantern = (l: Level) => {
   const [fill, rib] = LANTERN[l], x = 15, y = 1, o = `stroke="${INK}" stroke-linejoin="round" stroke-linecap="round"`;
   let ribs = "";
   for (const k of [-0.62, -0.22, 0.22, 0.62]) ribs += `<path d="M${x + k * 10} ${y + 9.8}q${k * 5.5} 7.2 0 14.4" fill="none" stroke="${rib}" stroke-width=".9"/>`;

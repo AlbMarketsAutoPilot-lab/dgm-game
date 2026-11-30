@@ -2,7 +2,8 @@
 // and the lantern rating, worked out from what a nickname keeps (right or wrong per question of each chapter done, the
 // first time it was done in a game). No DOM, no game engine.
 import { COURSE, type ChapterEntry, type Level } from "./course";
-import { courseFor, type MathPerson } from "./progress";
+import { GRADES, courseFor, type MathPerson } from "./progress";
+import { OFFER } from "./play";
 
 /** A chapter's 6 questions, always in this order (MathMode.md Step M2): 2 easy, 2 medium, 2 hard. */
 export const LEVELS: Level[] = ["easy", "easy", "medium", "medium", "hard", "hard"];
@@ -55,4 +56,17 @@ export function gradeOf(p: MathPerson, course: ChapterEntry[] = COURSE): string 
     if (!chapters.length || chapters.some((e) => !(e.id in p.done))) return g;
   }
   return grades[grades.length - 1];
+}
+
+/**
+ * A chapter on the Quizzes page (owner, 30 Nov 2026): "done" (open to try again: the best result is kept); "open": one of
+ * the next 4 chapters of the nickname's course not yet done (the same ones games offer), or any chapter of a grade below
+ * the one its age starts at; "locked": every other chapter, until the chapters before it are done.
+ */
+export function chapterState(p: MathPerson, e: ChapterEntry, course: ChapterEntry[] = COURSE): "done" | "open" | "locked" {
+  if (e.id in p.done) return "done";
+  const grades = courseFor(p.age);
+  if (GRADES.indexOf(e.grade.id) < GRADES.indexOf(grades[0])) return "open";
+  const next = course.filter((c) => grades.includes(c.grade.id) && !(c.id in p.done)).slice(0, OFFER);
+  return next.some((c) => c.id === e.id) ? "open" : "locked";
 }

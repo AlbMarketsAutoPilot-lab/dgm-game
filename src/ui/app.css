@@ -539,6 +539,23 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 @media (max-width: 360px) { .records .r-ch { padding-inline: .625rem; } .records .r-ch .qz-tile b { font-size: .68em; } }
 /* a folded phone (280 px): two even rows of 3, so "3 points" stays whole */
 @media (max-width: 300px) { .records .r-ch .qz-tally { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 12rem; } .records .r-ch .qz-tile b { font-size: .78em; } }
+/* the Quizzes page (owner, 30 Nov 2026): "‹ Grade 5 ›" at the very top; Topics and Lessons as headings */
+.records .r-gnav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: .875rem auto 0; }
+.records .r-gname { margin: 0; min-width: 9rem; text-align: center; font-weight: normal; font-size: 1.9rem; }
+.records .r-arrow { width: 3rem; height: 3rem; min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.records .r-arrow svg { width: 1.5rem; height: 1.5rem; display: block; }
+.records .r-arrow:disabled { opacity: .3; cursor: default; }
+.records .r-topic { max-width: 62.5rem; width: 100%; margin: 1.25rem auto .125rem; font-weight: normal; font-size: 1.5rem; border-bottom: .125rem solid #d9a92a; padding-bottom: .125rem; }
+.records .r-lesson { max-width: 62.5rem; width: 100%; margin: .5rem auto .5rem; font-weight: normal; font-size: 1.2rem; opacity: .85; }
+/* a chapter not yet done: the quiz board's 6 lanterns (green Easy, yellow Medium, red Hard); dimmed and still while locked */
+.records .r-lans { display: flex; justify-content: center; gap: .375rem; margin: .125rem 0; }
+.records .r-lans .qz-lantern { width: 2rem; height: auto; display: block; overflow: visible; }
+.records .r-lans.dim { opacity: .38; } .records .r-lans.dim * { animation: none !important; }
+.records .r-locked, .records .r-soon { margin: .125rem 0 0; font-size: 1.1rem; opacity: .8; }
+.records .r-gsoon { max-width: 26rem; margin: 1.25rem auto 0; padding: 1rem 1.25rem; text-align: center; }
+.records .r-gsoon .lantern-row { max-width: 17rem; margin: 0 auto .5rem; } .records .r-gsoon p { margin: 0; font-size: 1.3rem; }
+@media (max-width: 360px) { .records .r-gnav { gap: .5rem; } .records .r-gname { min-width: 0; font-size: 1.6rem; } }
+@media (max-height: 420px) { .records .r-gnav { margin-top: .5rem; } .records .r-gname { font-size: 1.6rem; } .records .r-arrow { width: 2.75rem; height: 2.75rem; } }
 /* "Practise this chapter": a link, not a big button */
 .records .r-practise { background: none; border: 0; box-shadow: none; padding: .25rem .5rem; min-height: 2.75rem; font-size: 1.2rem; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 640px) { .records .r-dtop { grid-template-columns: minmax(0, 1fr); } .records .r-sum { width: min(100%, 22rem); margin: 0 auto; box-sizing: border-box; } }

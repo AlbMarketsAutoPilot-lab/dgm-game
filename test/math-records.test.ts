@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { COURSE } from "../src/math/course";
-import { CHAPTER_TOTAL, GRADE_NAMES, LEVELS, chapterPoints, gradeOf, halvesLit, scoreOf } from "../src/math/records";
+import { CHAPTER_TOTAL, GRADE_NAMES, LEVELS, chapterPoints, chapterState, gradeOf, halvesLit, scoreOf } from "../src/math/records";
+import type { ChapterEntry } from "../src/math/course";
 import { GRADES } from "../src/math/progress";
 import type { MathPerson } from "../src/math/progress";
 import { lanternLabel } from "../src/ui/lantern-row";
@@ -47,5 +48,14 @@ describe("the Records", () => {
     expect(gradeOf({ ...person({}), age: 5 })).toBe("gk");
     expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 13 })).toBe("g8"); // a lower grade's chapter: never back
     expect(GRADES.every((g) => GRADE_NAMES[g])).toBe(true);
+  });
+  it("Quizzes page: done chapters, the next 4, and lower grades are open; the rest is locked", () => {
+    const g5 = COURSE.find((e) => e.id === "g5-1.1.1")!;
+    const ch = (grade: string, n: number): ChapterEntry => ({ ...g5, id: `${grade}-1.1.${n}`, number: `1.1.${n}`, grade: { id: grade, name: "" } });
+    const course = [ch("g4", 1), ...[1, 2, 3, 4, 5, 6].map((n) => ch("g5", n)), ch("g6", 1)];
+    const tiger = { ...person({ "g5-1.1.2": "111111" }), age: 10 };
+    expect(course.map((e) => chapterState(tiger, e, course))).toEqual(["open", "open", "done", "open", "open", "open", "locked", "locked"]);
+    const grown = { ...person({}), age: 14 }; // starts at Grade 6: Grades 4 and 5 are open to practise
+    expect(course.map((e) => chapterState(grown, e, course))).toEqual(["open", "open", "open", "open", "open", "open", "open", "open"]);
   });
 });
