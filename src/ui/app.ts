@@ -725,10 +725,17 @@ export class GameScreen {
         await this.wait(700);
         break;
       case "areaNone": this.areaNote("areaNone", e.player); await this.wait(700); break; // the Seaside: nobody close in front
-      case "shared": { // the Forest's bonus: nobody is bumped there
-        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaShared;
-        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "good");
-        await this.wait(900);
+      case "bounced": { // M7 (owner, 30 Nov 2026), the Forest's bonus: the one who lands on a sheltered person goes back Home
+        sound.play("bump");
+        this.places[e.player] = 0;
+        this.overview.setPlace(e.player, 0);
+        this.homeTold[e.player] = true; // as after a bump: no Home story
+        st.celebrate("bump");
+        st.stamp("bad", "Bump!");
+        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaBounced;
+        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "bad"); // "Forest: Red is safe, and Blue goes back Home."
+        this.render();
+        await this.wait(1400);
         break;
       }
       case "win":

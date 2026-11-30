@@ -46,7 +46,7 @@ export function simulate3(board, options, games, seed) {
     waitHome: 0, waitTree: 0, skipped: 0, maxDry: 0, dry10: 0, homeRun10: 0, treeRun10: 0, maxHomeRun: 0, maxTreeRun: 0,
     treeStuck: 0, boatRides: 0, boatWins: 0, boatBack: 0, winsByBoat: 0,
     cardGot: { square: 0, market: 0 }, cardUsed: { home: 0, tree: 0, forced: 0, square: 0 }, marketMoves: 0,
-    refused: { card: 0, area: 0 }, shared: 0, seasideNone: 0, extraTurns: 0,
+    refused: { card: 0, area: 0 }, bounced: 0, seasideNone: 0, extraTurns: 0,
     fx: Object.fromEntries(FX.filter(Boolean).map((f) => [f.type, 0])), fxSkippedByEvent: 0,
     sixRuns: [0, 0, 0, 0], // runs of 3, 4, 5, 6+ sixes in a row
   };
@@ -57,7 +57,7 @@ export function simulate3(board, options, games, seed) {
       tries: 0, done: FX.map(() => false),
       waitHome: 0, waitTree: 0, homeRun: 0, treeRun: 0, maxHomeRun: 0, maxTreeRun: 0, skipped: 0, dry: 0, maxDry: 0,
       bumped: 0, bumps: 0, treeStuck: 0, boatRides: 0,
-      got: { square: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0 }, refused: { card: 0, area: 0 }, shared: 0,
+      got: { square: 0, market: 0 }, used: { home: 0, tree: 0, forced: 0, square: 0 }, refused: { card: 0, area: 0 }, bounced: 0,
       fx: 0, sixRuns: [0, 0, 0, 0],
     }));
     if (s.setup) s.setup.forEach((st, i) => Object.assign(P[i], st));
@@ -90,19 +90,26 @@ export function simulate3(board, options, games, seed) {
       if (sixes >= 3) P[pi].sixRuns[Math.min(sixes, 6) - 3]++;
       return total;
     };
-    const bump = (pi, sq) => { // R4: back Home, no 6 needed to leave (R5)
-      if (sq < 1 || sq > LAST) return;
+    const toHome = (i) => { // back Home after a bump (R4), no 6 needed to leave (R5)
+      const q = P[i];
+      q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.tries = 0; q.skip = 0; q.treeRun = 0; q.bumped++;
+    };
+    // R4: whoever stands on sq goes back Home; M7 (owner, 30 Nov 2026): landing on a person the Forest's bonus shelters
+    // sends the one who lands back Home instead (robots too). True: the mover itself went Home.
+    const bump = (pi, sq) => {
+      if (sq < 1 || sq > LAST) return false;
+      const safe = P.findIndex((q, i) => i !== pi && q.pos === sq && q.safe && AREA[sq] === SAFE);
+      if (safe >= 0) { toHome(pi); P[safe].bounced++; return true; }
       P.forEach((q, i) => {
         if (i === pi || q.pos !== sq) return;
-        if (q.safe && AREA[sq] === SAFE) { q.shared++; return; } // the Forest's bonus: they share the square
-        q.pos = 0; q.home = false; q.stuck = false; q.boat = false; q.tries = 0; q.skip = 0; q.treeRun = 0;
-        q.bumped++; P[pi].bumps++;
+        toHome(i); P[pi].bumps++;
       });
+      return false;
     };
     const jumpTo = (pi, to) => { // a fixed event move (R8): no square event, no area effect, a bump happens
       const d = to - P[pi].pos;
       if (d >= BIG) gJack++; else if (-d >= BIG) gFall++;
-      P[pi].pos = to; bump(pi, to);
+      P[pi].pos = to; return bump(pi, to);
     };
     const swap = (a, b) => { // swaps bump nobody, trigger nothing, and end a Dragon Boat deal (R17)
       const t = P[a].pos; P[a].pos = P[b].pos; P[b].pos = t;
@@ -116,7 +123,8 @@ export function simulate3(board, options, games, seed) {
       const p = P[pi], from = p.pos, to = from + n;
       if (to > END) return; // R7: exact; too big = stay
       if (to === END) { p.pos = END; winner = pi; return; }
-      p.pos = to; bump(pi, to);
+      p.pos = to;
+      if (bump(pi, to)) return; // M7: bounced Home by the Forest's bonus
       if (T[to]) squareEvent(pi, to, T[to]);
       if (how === "roll" && winner < 0) areaEntry(pi, from, to);
     };
@@ -128,18 +136,18 @@ export function simulate3(board, options, games, seed) {
         case "tree": p.stuck = true; p.tries = 0; p.treeRun = 0; p.treeStuck++; break; // R6
         case "slowNext": p.slow = true; break;
         case "doubleOthers": for (const q of others(pi)) P[q].dbl = true; break;
-        case "jump": jumpTo(pi, t.to); if (t.then === "skip2") p.skip += 2; break;
+        case "jump": if (!jumpTo(pi, t.to) && t.then === "skip2") p.skip += 2; break; // M7: not when bounced Home
         case "card": if (receives(pi)) { p.cards++; p.got.square++; } break;
         case "nearest": { // R11: the next square of that category, and it applies
           let k = sq + 1;
           while (k <= LAST && !(T[k] && T[k].cat === t.target)) k++;
           if (k > LAST) break;
-          jumpTo(pi, k); squareEvent(pi, k, T[k]);
+          if (!jumpTo(pi, k)) squareEvent(pi, k, T[k]); // M7: not when bounced Home
           break;
         }
         case "swapLeader": { const q = leaderAhead(pi); if (q >= 0) swap(pi, q); break; } // R10
         case "rollSum": { let n = 0; for (let i = 0; i < t.dice; i++) n += d6(); forward(pi, n, "dice"); break; }
-        case "dragonBoat": jumpTo(pi, t.to); p.boat = true; p.boatRides++; break; // R17
+        case "dragonBoat": if (!jumpTo(pi, t.to)) { p.boat = true; p.boatRides++; } break; // R17 (M7: unless bounced Home)
         case "swapMarket": { // R18
           if (p.cards > 0) {
             const q = pickPartner(pi, others(pi), true);
@@ -254,7 +262,7 @@ export function simulate3(board, options, games, seed) {
       for (const k in A.cardGot) A.cardGot[k] += p.got[k];
       for (const k in A.cardUsed) A.cardUsed[k] += p.used[k];
       for (const k in A.refused) A.refused[k] += p.refused[k];
-      A.shared += p.shared;
+      A.bounced += p.bounced;
       p.sixRuns.forEach((v, k) => { A.sixRuns[k] += v; });
     }
   }
@@ -266,7 +274,7 @@ function record(q) {
   return {
     pos: q.pos, cards: q.cards, bumped: q.bumped, bumps: q.bumps, waitHome: q.waitHome, waitTree: q.waitTree, skipped: q.skipped,
     maxDry: q.maxDry, treeStuck: q.treeStuck, boatRides: q.boatRides, fx: q.fx, sixRuns: [...q.sixRuns],
-    got: { ...q.got }, used: { ...q.used }, refused: { ...q.refused }, shared: q.shared,
+    got: { ...q.got }, used: { ...q.used }, refused: { ...q.refused }, bounced: q.bounced,
   };
 }
 
@@ -294,7 +302,7 @@ function summarize(s, A) {
     places: {
       treeStuckPerGame: per(A.treeStuck), boatRidesPerGame: per(A.boatRides), boatMissesPerGame: per(A.boatBack),
       pctWinsByBoat: f(100 * A.winsByBoat / n), areaEffectsPerGame: map(A.fx, (v) => per(v)),
-      seasideNoSwapPerGame: per(A.seasideNone), forestBumpsKeptOffPerGame: per(A.shared), extraTurnsPerGame: per(A.extraTurns),
+      seasideNoSwapPerGame: per(A.seasideNone), forestBouncesPerGame: per(A.bounced), extraTurnsPerGame: per(A.extraTurns),
       areaSkippedByEventPerGame: per(A.fxSkippedByEvent),
     },
     cards: {

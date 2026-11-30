@@ -536,3 +536,9 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
   Math mode is on.
 - Notification (approved): "Forest: {q} is safe, and {p} goes back Home." Built at the end of M7 (both engines, their
   tests and a new measurement).
+- **Built (work step 9):** both engines (`src/engine/v3/game.ts`, `tools/sim/engine3.mjs`): the one who lands goes Home
+  like a bumped player and nothing more happens to them on that move (no square event, no area bonus, no jump on, no
+  Dragon Boat ride); a new event "bounced" and its notification; GCD R16 updated; saved games are version 6 (games saved
+  before this rule are dropped, as in M5). Measured with `node tools/sim/m5.mjs 100000`: the change is small: a person
+  who does every quiz wins 0.2–0.3 points more than before against robots (quiz vs robot 52.9% instead of 52.6%; 2 quiz +
+  2 robots 53.4% instead of 53.1%); game lengths change by 0.2 rounds at most.

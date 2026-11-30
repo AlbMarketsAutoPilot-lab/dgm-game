@@ -6,7 +6,7 @@
 import { DESTINATIONS, Game3, type Answer3, type Board3 } from "../engine/v3";
 
 /** Bump when a rule change in the engine would play a saved game differently (old saves are then dropped). */
-const VERSION = 5; // 5 (owner, 29 Nov 2026, Math mode M5): area bonuses, and people asked about cards and bonuses; 4 and older are dropped
+const VERSION = 6; // 6 (owner, 30 Nov 2026, Math mode M7): the Forest sends the one who lands Home; 5 (M5): area bonuses and people asked about cards and bonuses; 5 and older are dropped
 const KEY = "dgm.game.v1";
 
 export type DestinationId = keyof typeof DESTINATIONS;
