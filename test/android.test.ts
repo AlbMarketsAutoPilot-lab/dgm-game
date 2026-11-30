@@ -47,6 +47,22 @@ describe("the Back button (B2)", () => {
     expect(p.clicks()).toBe(0);
   });
 
+  it("Math Quizzes (M6): its own Back, never \"New nickname\"; while Mr. Lin asks, his buttons answer", () => {
+    let clicked = "";
+    const doc = (layer: boolean) => ({
+      querySelector: (sel: string) => {
+        if (sel === ".math-layer") return layer ? {} : null;
+        if (sel.includes(".album-top .r-back")) return { click: () => { clicked = "back"; } };
+        return null;
+      },
+    }) as unknown as Pick<Document, "querySelector">;
+    expect(back(doc(false))).toBe(true);
+    expect(clicked).toBe("back");
+    clicked = "";
+    expect(back(doc(true))).toBe(true);
+    expect(clicked).toBe("");
+  });
+
   it("anywhere else (the start screen): the page does not take it, so the app closes", () => {
     expect(back(page(false).doc)).toBe(false);
   });

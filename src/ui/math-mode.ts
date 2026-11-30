@@ -3,6 +3,7 @@
 // the screen, in the middle. Every text below is owner-approved (29 Nov 2026), word for word.
 import { DESTINATIONS } from "../engine/v3";
 import { cardFace } from "../render/art-modern";
+import { artFor } from "../render/art";
 import { esc } from "../render/html";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { PLAYERS, tokenSvg } from "./players";
@@ -42,6 +43,9 @@ const MT = {
   quizReceive: "To receive this Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
   noThanks: "No, thank you",
   needCard: "You need Math mode on to get this Bonus card. Would you like to activate Math mode in the game?",
+  // M6 (owner-approved, 30 Nov 2026): a nickname made in Math Quizzes
+  savedTitle: "Your nickname is saved",
+  saved: (nick: string) => `Welcome, ${nick}! From now on, your math progress is kept on this device under your nickname, in Math Quizzes and in the game.`,
   given: (giver: string) => `${giver} gives you a Bonus card.`,
   quizArea: "To receive this bonus, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
   needArea: "You need Math mode on to receive this bonus. Would you like to activate Math mode in the game?",
@@ -92,24 +96,26 @@ export async function confirmDeactivate(): Promise<boolean> {
   return v === "off";
 }
 
-/** The seat's token beside the title, on every screen size, so each person knows the question is theirs. */
-const forSeat = (seat: number, title: string): string => `<span class="mm-who">${tokenSvg(seat, "mini", true)}${title}</span>`;
+/** The seat's token beside the title, on every screen size, so each person knows the question is theirs. In Math
+ * Quizzes (no seat, null): the title alone, and the festival's lanterns as the picture. */
+const forSeat = (seat: number | null, title: string): string => seat === null ? title : `<span class="mm-who">${tokenSvg(seat, "mini", true)}${title}</span>`;
+const picOf = (seat: number | null): string => (seat === null ? artFor("lanterns", "") : tokenSvg(seat, "tok", true));
 
 /** Screen B: the age of the person at `seat`. Null: "Back". */
-export async function askAge(seat: number, t?: Talker): Promise<number | null> {
+export async function askAge(seat: number | null, t?: Talker): Promise<number | null> {
   const ages: GuideButton[] = [];
   for (let a = 5; a < OLDER; a++) ages.push({ label: String(a), value: String(a) });
   ages.push({ label: MT.older, value: String(OLDER), span: 3 }, { label: MT.back, value: "back", foot: true });
-  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: tokenSvg(seat, "tok", true), text: MT.age, buttons: ages, grid: "ages" }, t);
+  const v = await talk({ title: forSeat(seat, MT.ageTitle), art: picOf(seat), text: MT.age, buttons: ages, grid: "ages" }, t);
   return v === "back" || v === "replaced" ? null : Number(v);
 }
 
 /** Screen C: a new nickname for the person at `seat`, saved with their age. Null: "Back". */
-export async function askNick(seat: number, age: number, t?: Talker): Promise<MathPerson | null> {
+export async function askNick(seat: number | null, age: number, t?: Talker): Promise<MathPerson | null> {
   const why = { empty: MT.empty, bad: MT.bad, taken: MT.taken };
   for (;;) {
     const [v, text] = await talk({
-      title: forSeat(seat, MT.nickTitle), art: tokenSvg(seat, "tok", true), text: MT.nick,
+      title: forSeat(seat, MT.nickTitle), art: picOf(seat), text: MT.nick,
       field: { label: MT.nickLabel, max: NICK_MAX, check: (t) => { const p = nickProblem(t, loadPeople()); return p ? why[p] : null; } },
       buttons: [{ label: MT.save, value: "save", primary: true, submit: true }, { label: MT.back, value: "back" }],
     }, t, true);
@@ -122,6 +128,20 @@ export async function askNick(seat: number, age: number, t?: Talker): Promise<Ma
 /** Screen D: the welcome, once a new nickname is saved. */
 export async function welcome(seat: number, p: MathPerson, t?: Talker): Promise<void> {
   await talk({ title: forSeat(seat, MT.welcomeTitle), art: tokenSvg(seat, "tok", true), text: MT.welcome(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] }, t);
+}
+
+/** Math Quizzes (M6, owner 30 Nov 2026): "New nickname" beside "Back". The age, the nickname, then the welcome, in Mr.
+ * Lin's panel over the whole screen. It does not switch Math mode on in the game. Null: "Back" on the age. */
+export async function newNickname(): Promise<MathPerson | null> {
+  for (;;) {
+    const age = await askAge(null);
+    if (age === null) return null;
+    const p = await askNick(null, age); // "Back": the age again
+    if (p) {
+      await talk({ title: MT.savedTitle, art: artFor("lanterns", ""), text: MT.saved(esc(p.nick)), buttons: [{ label: MT.understand, value: "ok", primary: true }] });
+      return p;
+    }
+  }
 }
 
 /** Screen E: which saved nickname plays this seat. The nickname, "new" (a new one), or null ("Back"). */

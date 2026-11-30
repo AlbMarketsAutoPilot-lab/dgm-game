@@ -2,7 +2,7 @@
 // and the lantern rating, worked out from what a nickname keeps (right or wrong per question of each chapter done, the
 // first time it was done in a game). No DOM, no game engine.
 import { COURSE, type ChapterEntry, type Level } from "./course";
-import type { MathPerson } from "./progress";
+import { courseFor, type MathPerson } from "./progress";
 
 /** A chapter's 6 questions, always in this order (MathMode.md Step M2): 2 easy, 2 medium, 2 hard. */
 export const LEVELS: Level[] = ["easy", "easy", "medium", "medium", "hard", "hard"];
@@ -35,4 +35,24 @@ export function scoreOf(p: MathPerson, course: ChapterEntry[] = COURSE): Score {
   const chapters = course.filter((e) => e.id in p.done).map((entry) => ({ entry, done: p.done[entry.id], points: chapterPoints(p.done[entry.id]) }));
   const points = chapters.reduce((a, c) => a + c.points, 0), total = chapters.length * CHAPTER_TOTAL;
   return { points, total, percent: total > 0 ? Math.round((points * 100) / total) : 0, halves: halvesLit(points, total), chapters };
+}
+
+/** The grades' names as the game shows them (owner, 30 Nov 2026: as in the course). */
+export const GRADE_NAMES: Record<string, string> = {
+  gk: "Kindergarten", g1: "Grade 1", g2: "Grade 2", g3: "Grade 3", g4: "Grade 4", g5: "Grade 5", g6: "Grade 6", g7: "Grade 7",
+  g8: "Grade 8", alg1: "Algebra 1",
+};
+
+/**
+ * A nickname's grade now (owner, 30 Nov 2026): the first grade of its course (from the age) with a chapter not yet done,
+ * or with no chapters in the course yet (they come in M9). Games serve this grade's chapters, never a lower one; when
+ * every grade is done, the last one.
+ */
+export function gradeOf(p: MathPerson, course: ChapterEntry[] = COURSE): string {
+  const grades = courseFor(p.age);
+  for (const g of grades) {
+    const chapters = course.filter((e) => e.grade.id === g);
+    if (!chapters.length || chapters.some((e) => !(e.id in p.done))) return g;
+  }
+  return grades[grades.length - 1];
 }

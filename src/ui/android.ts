@@ -11,12 +11,14 @@ export const inApp = (host: string = location.hostname): boolean => host === APP
 
 /**
  * B2, the Android Back button (owner: as in KAJ). The app calls `window.dgmBack()`: a full page on top (the postcard
- * album, the Records, How to play) closes first, as with its own Back or Skip (audit of 27 Nov 2026); on the game
+ * album, Math Quizzes, How to play) closes first, as with its own Back or Skip (audit of 27 Nov 2026); on the game
  * screen it shows the existing "Leave this game?" popup, the same as the Leave button (true: the page took it);
  * anywhere else the page does not take it (false) and the app closes.
  */
 export function back(doc: Pick<Document, "querySelector"> = document): boolean {
-  const page = doc.querySelector<HTMLButtonElement>(".album .album-top button, .howto .g-skip");
+  if (doc.querySelector(".math-layer")) return true; // Mr. Lin is asking (a new nickname in Math Quizzes): his buttons answer
+  // the page's own Back (Math Quizzes has "New nickname" beside it: Back is .r-back)
+  const page = doc.querySelector<HTMLButtonElement>(".album .album-top .r-back, .album:not(.records) .album-top button, .howto .g-skip");
   if (page) { page.click(); return true; }
   const leave = doc.querySelector<HTMLButtonElement>(".game .leave");
   if (!leave) return false;

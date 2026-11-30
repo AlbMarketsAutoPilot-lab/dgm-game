@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { COURSE } from "../src/math/course";
-import { CHAPTER_TOTAL, LEVELS, chapterPoints, halvesLit, scoreOf } from "../src/math/records";
+import { CHAPTER_TOTAL, GRADE_NAMES, LEVELS, chapterPoints, gradeOf, halvesLit, scoreOf } from "../src/math/records";
+import { GRADES } from "../src/math/progress";
 import type { MathPerson } from "../src/math/progress";
 import { lanternLabel } from "../src/ui/lantern-row";
 
@@ -36,5 +37,15 @@ describe("the Records", () => {
     expect([s.points, s.total, s.percent, s.halves]).toEqual([33, 40, 83, 8]);
     expect(scoreOf(person({ "g5-1.1.1": "111101", "g5-1.1.2": "110111", "g5-1.1.3": "101101" }))).toMatchObject({ points: 44, total: 60, percent: 73, halves: 7 });
     expect(scoreOf(person({}))).toMatchObject({ points: 0, total: 0, percent: 0, halves: 0, chapters: [] });
+  });
+  it("a nickname's grade: the first grade of its course not all done (or with no chapters yet), never a lower one", () => {
+    const g5 = COURSE.filter((e) => e.grade.id === "g5");
+    expect(gradeOf({ ...person({}), age: 10 })).toBe("g5");
+    expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 10 })).toBe("g5");
+    expect(gradeOf({ ...person(Object.fromEntries(g5.map((e) => [e.id, "101010"]))), age: 10 })).toBe("g6");
+    expect(gradeOf({ ...person({}), age: 14 })).toBe("g6"); // grown-ups start at Grade 6
+    expect(gradeOf({ ...person({}), age: 5 })).toBe("gk");
+    expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 13 })).toBe("g8"); // a lower grade's chapter: never back
+    expect(GRADES.every((g) => GRADE_NAMES[g])).toBe(true);
   });
 });
