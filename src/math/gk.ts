@@ -49,11 +49,13 @@ export const NOUN: Record<Thing | "cube", Noun> = {
 const of = (n: number, [s, p]: Noun) => `${n} ${n === 1 ? s : p}`;
 const there = (n: number, noun: Noun) => `There ${n === 1 ? "is" : "are"} ${of(n, noun)}.`;
 /** The voice clip of a sentence: "How many coins are there?" → "q-how-many-coins-are-there". */
-export const slug = (text: string) => "q-" + text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const slug = (text: string) => "q-" + text.toLowerCase().replace(/\+/g, " plus ").replace(/=/g, " equals ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const POINTS: Record<Level, number> = { easy: 1, medium: 3, hard: 6 };
 function make(level: Level, question: string, answer: string, wrong: [string, string][], right: string, extra: Partial<Question> = {}): Question {
-  return { level, points: POINTS[level], question, answer, wrong: wrong.map(([option, text]) => ({ option, text })), right, say: slug(question), ...extra };
+  const q: Question = { level, points: POINTS[level], question, answer, wrong: wrong.map(([option, text]) => ({ option, text })), right, say: slug(question), ...extra };
+  if (q.say === undefined) delete q.say;
+  return q;
 }
 
 /** What was wrong with counting `o` when there are `n` (things of one kind, nothing else in the picture). */
@@ -1400,6 +1402,190 @@ const I5 = {
   rightGraph: [{ heading: "Checking a graph", text: "Count each kind of thing on the card. A picture graph is right when each of its rows shows the same number as you counted for that kind." }, ex("3 apples and 2 birds: the right graph has **3** in the apple row and 2 in the bird row.")],
 };
 
+// ==== Topic 6: Understand Addition (owner, 30 Nov 2026: Kindergarten word problems have generators too) ====
+const NAMES = ["Mei", "Tao", "Ana", "Sam", "Lea", "Kai"];
+/** Count on from a: "four, five, six" (the numbers said after a, up to a + b). */
+const onFrom = (a: number, b: number) => Array.from({ length: b }, (_, i) => WORD[a + i + 1]).join(", ");
+/** Two parts for a sum up to `max` (each at least 1). */
+const parts = (rnd: Rnd, lo: number, max: number): [number, number] => { const s = int(rnd, Math.max(2, lo), max), a = int(rnd, 1, s - 1); return [a, s - a]; };
+/** A cube train of a cubes of one colour and b of another (joined). */
+const train2 = (rnd: Rnd, a: number, b: number): CountPic => { const [c, d] = shuffled(rnd, CUBES); return { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColour[]], across: true, slots: 10 }; };
+const sumPic = (t: Thing, a: number, b: number, u: Thing = t): CountPic => ({ kind: "sum", a: many(a, t), b: many(b, u) });
+
+/** The answer to a + b: corrections for each wrong total (only the first part, only the second, counted wrong). */
+function addWrong(a: number, b: number, o: number, first: string, second: string): string {
+  if (o === a) return `${a} is only ${first}. Add ${second} too: count on from ${a}, ${onFrom(a, b)}.`;
+  if (o === b) return `${b} is only ${second}. Add ${first} too: count on from ${b}, ${onFrom(b, a)}.`;
+  return `${a} and ${b} make ${a + b}, not ${o}: count on from ${a}, ${onFrom(a, b)}.`;
+}
+/** "How many … in all?" (or another question) whose answer is a + b. */
+function addQ(rnd: Rnd, level: Level, question: string, a: number, b: number, first: string, second: string, extra: Partial<Question> = {}): Question {
+  const s = a + b, opts = four(rnd, s, 0, 10);
+  return make(level, question, String(s), opts.filter((o) => o !== s).map((o) => [String(o), addWrong(a, b, o, first, second)]),
+    `${s}. ${a} and ${b} make ${s}: count on from ${a}, ${onFrom(a, b)}.`, extra);
+}
+/** "3 + 2 = ___" */
+const sumBlank = (rnd: Rnd, level: Level, a: number, b: number, pic?: CountPic) => addQ(rnd, level, `${a} + ${b} = ___`, a, b, `the ${a}`, `the ${b}`, pic ? { pic } : {});
+/** "3 + ___ = 7" */
+function addendBlank(rnd: Rnd, level: Level, a: number, s: number, pic?: CountPic): Question {
+  const b = s - a, opts = four(rnd, b, 0, 10);
+  return make(level, `${a} + ___ = ${s}`, String(b), opts.filter((o) => o !== b).map((o) => [String(o), o === s ? `${s} is the whole. Find the part that goes with ${a} to make ${s}.` : `${a} + ${o} = ${a + o}, not ${s}.`]),
+    `${b}. ${a} + ${b} = ${s}: count on from ${a} to ${s}, ${onFrom(a, b)}: that is ${b} ${b === 1 ? "number" : "numbers"}.`, { shuffle: true, ...(pic ? { pic } : {}) });
+}
+/** "Which addition sentence matches the picture?": one true sentence with the picture's parts; the others false, or true
+ * but with other parts. */
+function sentencePick(rnd: Rnd, level: Level, question: string, a: number, b: number, extra: Partial<Question> = {}): Question {
+  const s = a + b, right = `${a} + ${b} = ${s}`, seen = new Set([right, `${b} + ${a} = ${s}`]), wrong: [string, string][] = [];
+  const tries: [number, number, number][] = shuffled(rnd, [[a, b, s + 1], [a, b, s - 1], [a + 1, b, s + 1], [a, b + 1, s + 1], [a - 1, b, s - 1], [a, b - 1, s - 1], [a + 1, b, s], [a, b + 1, s], [a - 1, b + 1, s]]);
+  for (const [x, y, z] of tries) {
+    const t = `${x} + ${y} = ${z}`;
+    if (wrong.length === 3 || x < 0 || y < 0 || z < 0 || z > 10 || seen.has(t)) continue;
+    seen.add(t);
+    wrong.push([t, x + y !== z ? `${x} + ${y} makes ${x + y}, not ${z}.` : `${t} is true, but the picture shows ${a} and ${b}, not ${x} and ${y}.`]);
+  }
+  return make(level, question, right, wrong, `${right}. The picture shows ${a} and ${b}, and ${a} and ${b} make ${s}.`, extra);
+}
+/** "Which is a way to make 7?" ("3 + 4"; the others make other numbers). */
+function wayPick(rnd: Rnd, level: Level, s: number): Question {
+  const a = int(rnd, 1, s - 1), right = `${a} + ${s - a}`, bad = new Set<string>();
+  while (bad.size < 3) { const x = int(rnd, 1, 8), y = int(rnd, 1, 9); if (x + y !== s && x + y <= 10) bad.add(`${x} + ${y}`); }
+  return make(level, `Which is a way to make ${s}?`, right, [...bad].map((p) => { const [x, y] = p.split(" + ").map(Number); return [p, `${p} makes ${x + y}, not ${s}.`]; }),
+    `${right}. ${a} + ${s - a} = ${s}.`);
+}
+/** "Three plus four equals seven." → "3 + 4 = 7" */
+function wordsToSentence(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1): Question {
+  const s = a + b, words = form ? `${cap(WORD[a])} and ${WORD[b]} make ${WORD[s]}.` : `${cap(WORD[a])} plus ${WORD[b]} equals ${WORD[s]}.`;
+  const right = `${a} + ${b} = ${s}`;
+  const cand: [string, string][] = shuffled(rnd, [
+    [`${a} + ${b} = ${s + 1 <= 10 ? s + 1 : s - 1}`, `The words end with ${WORD[s]}: ${s}.`],
+    [`${a} + ${b + 1} = ${s + 1}`, `The words say ${WORD[b]}, not ${WORD[b + 1]}.`],
+    [`${a + 1} + ${b} = ${s + 1}`, `The words start with ${WORD[a]}, not ${WORD[a + 1]}.`],
+    [`${a} + ${a} = ${2 * a}`, `The words say ${WORD[a]} and ${WORD[b]}, not ${WORD[a]} twice.`],
+    [`${b} + ${b} = ${2 * b}`, `The words say ${WORD[a]} and ${WORD[b]}, not ${WORD[b]} twice.`],
+    [`${a} + ${b - 1} = ${s - 1}`, `The words say ${WORD[b]}, not ${WORD[b - 1]}.`],
+    [`${a - 1} + ${b} = ${s - 1}`, `The words start with ${WORD[a]}, not ${WORD[a - 1]}.`],
+    [`${a} + ${b} = ${s - 2}`, `The words end with ${WORD[s]}: ${s}.`],
+  ] as [string, string][]).filter(([t]) => t !== right && !t.split(/[^\d]+/).some((n) => Number(n) > 10));
+  const uniq = cand.filter(([t], i) => cand.findIndex(([u]) => u === t) === i).slice(0, 3);
+  return make(level, `Which addition sentence says this? ${words}`, right, uniq, `${right}. ${words.replace(/\.$/, "")}: ${a} + ${b} = ${s}.`);
+}
+
+/** Story problems (fixed sentences; only names, things and numbers change). Each returns the question and the two parts' names. */
+type Story = { q: string; first: string; second: string };
+const STORY_THINGS: [string, string][] = [["lantern", "lanterns"], ["coin", "coins"], ["mooncake", "mooncakes"], ["sticker", "stickers"], ["shell", "shells"]];
+function addToStory(rnd: Rnd, a: number, b: number): Story {
+  const n = pick(rnd, NAMES), [one, th] = pick(rnd, STORY_THINGS);
+  return pick(rnd, [
+    { q: `${n} has ${a} ${a === 1 ? one : th}. ${n} gets ${b} more. How many ${th} does ${n} have now?`, first: `what ${n} had`, second: `the ${b} more` },
+    { q: `There ${isAre(a)} ${a} ${a === 1 ? one : th} on the table. ${n} puts ${b} more on the table. How many ${th} are on the table now?`, first: "what was on the table", second: `the ${b} more` },
+  ]);
+}
+function putTogetherStory(rnd: Rnd, a: number, b: number): Story {
+  const [n, m] = shuffled(rnd, NAMES), [one, th] = pick(rnd, STORY_THINGS), [c, d] = shuffled(rnd, ["red", "yellow", "green"]);
+  return pick(rnd, [
+    { q: `${n} has ${a} ${a === 1 ? one : th}. ${m} has ${b} ${b === 1 ? one : th}. How many ${th} do they have in all?`, first: `${n}'s`, second: `${m}'s` },
+    { q: `There ${isAre(a)} ${a} ${c} ${a === 1 ? "lantern" : "lanterns"} and ${b} ${d} ${b === 1 ? "lantern" : "lanterns"}. How many lanterns are there in all?`, first: `the ${c} ones`, second: `the ${d} ones` },
+  ]);
+}
+/** Word problems have no voice (owner, 30 Nov 2026: their names, things and numbers would make thousands of clips; a parent reads them). */
+const NO_VOICE = { say: undefined };
+const storyQ = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}) => addQ(rnd, level, st.q, a, b, st.first, st.second, { ...extra, ...NO_VOICE });
+/** A story and its addition sentence: "Which addition sentence matches the story?" */
+const storySentence = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}) => {
+  const q = sentencePick(rnd, level, `${st.q.replace(/ How many .*$/, "")} Which addition sentence matches the story?`, a, b, { ...extra, ...NO_VOICE });
+  return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace("the picture shows", "the story has") })), right: q.right.replace("The picture shows", "The story has") };
+};
+/** A cube-train story: "Tao has a train of 4 cubes. Tao adds 3 more cubes. How many cubes are in the train now?" */
+function trainStory(rnd: Rnd, level: Level, a: number, b: number, withPic: boolean): Question {
+  const n = pick(rnd, NAMES);
+  return addQ(rnd, level, `${n} has a train of ${of(a, NOUN.cube)}. ${n} adds ${b} more. How many cubes are in the train now?`, a, b, "the first cubes", `the ${b} more`, withPic ? { pic: train2(rnd, a, b), ...NO_VOICE } : NO_VOICE);
+}
+/** "Which picture shows 3 + 4?" (sum pictures; never the same parts the other way round). */
+function modelPick(rnd: Rnd, level: Level, a: number, b: number, t: Thing): Question {
+  const N = NOUN[t], lab = (x: number, y: number) => `${of(x, N)} and ${of(y, N)}`;
+  const opts: Opt[] = [{ label: lab(a, b), pic: sumPic(t, a, b), ok: true, why: `It shows ${a} and ${b}: ${a} + ${b}.` }];
+  for (const [x, y] of shuffled(rnd, [[a + 1, b], [a, b + 1], [a - 1, b], [a, b - 1], [a + 1, b - 1], [a - 1, b + 1], [a + 2, b], [a, b + 2], [a + 1, b + 1]] as [number, number][])) {
+    if (opts.length === 4) break;
+    if (x < 1 || y < 1 || x > 5 || y > 5 || (x === b && y === a) || opts.some((o) => o.label === lab(x, y))) continue;
+    opts.push({ label: lab(x, y), pic: sumPic(t, x, y), ok: false, why: `It shows ${x} and ${y}: that is ${x} + ${y}, not ${a} + ${b}.` });
+  }
+  return pickOne(rnd, level, `Which picture shows ${a} + ${b}?`, opts);
+}
+/** "7 cubes: 4 are red. How many are blue?" (a train taken apart in two colours). */
+function takeApart(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const [c, d] = ["red", "blue"] as CubeColour[], n = a + b, opts = four(rnd, b, 0, 10); // always red and blue: one voice clip per pair of numbers
+  return make(level, `This train has ${n} cubes. ${a} ${isAre(a)} ${c}. How many are ${d}?`, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
+    o === n ? `${n} is all the cubes. Count only the ${d} ones.` : o === a ? `${a} is the ${c} cubes. Count the ${d} ones.` : `${a} and ${o} make ${a + o}, not ${n}.`]),
+  `${b}. ${a} ${c} and ${b} ${d} make ${n}: ${a} + ${b} = ${n}.`, { pic: { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColour[]], across: true, slots: 10 } });
+}
+
+const ADD = (to: number): IntroPart => ({ heading: "Adding", text: `To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to ${to}.` });
+const SENT: IntroPart = { heading: "Addition sentences", text: "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes." };
+const STORY: IntroPart = { heading: "Word problems", text: "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all." };
+const PARTS: IntroPart = { heading: "Taking apart", text: "A number can be taken apart into two parts. The two parts added together make the number again. To find a missing part, count on from the part you know." };
+const exAdd = ex("Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**.");
+const LV: Level[] = ["easy", "easy", "medium", "medium", "hard", "hard"];
+/** Two parts whose sum grows with the level: easy up to 6, medium 4 to 8, hard 6 to 10 (in "up to 5" chapters: 2–3, 3–4, 4–5);
+ * `five`: each part at most 5 (pictures of two groups). */
+function lp(rnd: Rnd, i: number, max: 5 | 10 = 10, five = false): [number, number] {
+  const [lo, hi] = max === 5 ? [[2, 3], [3, 4], [4, 5]][Math.floor(i / 2)] : [[2, 6], [4, 8], [6, 10]][Math.floor(i / 2)];
+  for (;;) { const [x, y] = parts(rnd, lo, hi); if (x + y >= lo && (!five || (x <= 5 && y <= 5))) return [x, y]; }
+}
+const six = <T>(f: (i: number, level: Level) => T): T[] => LV.map((level, i) => f(i, level));
+const THINGS4: Thing[] = ["coin", "mooncake", "star", "heart"];
+const T6 = {
+  cubes: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => {
+    const [a, b] = lp(rnd, i, max);
+    if (i < 2) return addQ(rnd, level, "How many cubes are there in all?", a, b, "the first cubes", "the other cubes", { pic: train2(rnd, a, b) });
+    if (i === 2) return addQ(rnd, level, `Put together ${of(a, NOUN.cube)} and ${of(b, NOUN.cube)}. How many cubes is that?`, a, b, `the ${a}`, `the ${b}`, { pic: train2(rnd, a, b) });
+    if (i === 3) return sumBlank(rnd, level, a, b, train2(rnd, a, b));
+    return i === 4 ? sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }) : sumBlank(rnd, level, a, b);
+  }),
+  trainWords: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp(rnd, i, max), i < 3)),
+  takeApart: (rnd: Rnd): Question[] => six((i, level) => {
+    const [a, b] = lp(rnd, i);
+    return i < 2 ? takeApart(rnd, level, a, b) : i === 2 ? partOf(rnd, level, a + b, a) : i === 3 ? addendBlank(rnd, level, a, a + b, train2(rnd, a, b)) : i === 4 ? addendBlank(rnd, level, a, a + b) : pairMakes(rnd, level, a + b);
+  }),
+  pictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [a, b] = lp(rnd, i, 10, true), t = ts[i % 4];
+    return i === 2 || i === 3 || i === 4 ? sumBlank(rnd, level, a, b, sumPic(t, a, b)) : addQ(rnd, level, `How many ${NOUN[t][1]} are there in all?`, a, b, "the first group", "the second group", { pic: sumPic(t, a, b) }); }); },
+  cubesAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
+    return i === 3 ? addQ(rnd, level, "How many cubes are there in all?", a, b, "the first cubes", "the other cubes", { pic: train2(rnd, a, b) }) : sumBlank(rnd, level, a, b, i < 4 ? train2(rnd, a, b) : undefined); }),
+  sentencePictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [a, b] = lp(rnd, i, 10, true);
+    return sentencePick(rnd, level, "Which addition sentence matches the picture?", a, b, { pic: sumPic(ts[i % 4], a, b) }); }); },
+  trainSentences: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
+    return i === 3 || i === 5 ? sumBlank(rnd, level, a, b, train2(rnd, a, b)) : sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }); }),
+  modelShows: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), [c, d] = shuffled(rnd, THINGS4);
+    return sentencePick(rnd, level, "What does the model show? Choose the addition sentence.", a, b, { pic: i % 2 ? { kind: "frame", cells: [...many(a, c), ...many(b, d), ...many(10 - a - b, null)] } : sumPic(c, a, b) }); }),
+  words: (rnd: Rnd): Question[] => six((i, level) => wordsToSentence(rnd, level, ...lp(rnd, i), (i % 2) as 0 | 1)),
+  takeApartSentences: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
+    return i === 0 || i === 3 ? sentencePick(rnd, level, "Which addition sentence shows how the train is taken apart?", a, b, { pic: train2(rnd, a, b) })
+      : i === 1 ? takeApart(rnd, level, a, b) : i === 5 ? wayPick(rnd, level, a + b) : addendBlank(rnd, level, a, a + b); }),
+  storyPictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true); return storyQ(rnd, level, addToStory(rnd, a, b), a, b, { pic: sumPic(pick(rnd, THINGS4), a, b) }); }),
+  storySentencePictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true); return storySentence(rnd, level, addToStory(rnd, a, b), a, b, { pic: sumPic(pick(rnd, THINGS4), a, b) }); }),
+  addTo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, addToStory(rnd, a, b), a, b); }),
+  putTogether: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b); }),
+  ways: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 2 ? addendBlank(rnd, level, a, a + b) : wayPick(rnd, level, Math.max(3, a + b)); }),
+  differentWays: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 0 ? pairMakes(rnd, level, Math.max(3, a + b)) : i % 3 === 1 ? wayPick(rnd, level, Math.max(3, a + b)) : addendBlank(rnd, level, a, a + b); }),
+  addTwo: (rnd: Rnd): Question[] => six((i, level) => sumBlank(rnd, level, ...lp(rnd, i))),
+  trainProblems: (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp(rnd, i), i < 4)),
+  modelWrite: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
+    return i % 2 ? storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b) : storySentence(rnd, level, i === 4 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
+  whichModel: (rnd: Rnd): Question[] => six((i, level) => { const [lo, hi] = [[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)]; return modelPick(rnd, level, int(rnd, lo, hi), int(rnd, lo, hi), pick(rnd, THINGS4)); }),
+  wordProblems: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, i % 2 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
+};
+const I6 = {
+  cubes: (to: number) => [ADD(to), { heading: "Cube trains", text: "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour." }, SENT, exAdd],
+  trainWords: (to: number) => [ADD(to), STORY, { heading: "Cube trains", text: "A cube train can show a story: the first cubes are what there was, the cubes added are the more. Count them all." }, exAdd],
+  takeApart: [PARTS, SENT, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
+  pictures: [ADD(10), SENT, exAdd],
+  sentences: [ADD(10), SENT, { heading: "Matching a sentence", text: "The numbers in the sentence must be the two groups of the picture, and the number after = must be what they make together." }, exAdd],
+  words: [SENT, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Three and two make five\" is also 3 + 2 = 5." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
+  stories: [ADD(10), STORY, SENT, exAdd],
+  ways: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, PARTS, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
+  addTwo: [ADD(10), SENT, exAdd],
+  model: [ADD(10), STORY, SENT, { heading: "Which model matches?", text: "A picture that shows 3 + 2 has 3 things in its first group and 2 in its second group." }, exAdd],
+};
+
 /** Every Kindergarten chapter with a generator here (1.1.1 has its own). */
 export const GK: GkChapter[] = [
   { id: "gk-1.2.1", intro: I.learn(3), quiz: learn(3) },
@@ -1498,4 +1684,27 @@ export const GK: GkChapter[] = [
   { id: "gk-5.3.1", intro: I5.compare, quiz: T5.compare },
   { id: "gk-5.3.2", intro: I5.graph, quiz: T5.graph },
   { id: "gk-5.4.1", intro: I5.rightGraph, quiz: T5.rightGraph },
+  { id: "gk-6.1.1", intro: I6.cubes(10), quiz: T6.cubes(10) },
+  { id: "gk-6.1.2", intro: I6.cubes(5), quiz: T6.cubes(5) },
+  { id: "gk-6.2.1", intro: I6.trainWords(10), quiz: T6.trainWords(10) },
+  { id: "gk-6.2.2", intro: I6.trainWords(5), quiz: T6.trainWords(5) },
+  { id: "gk-6.3.1", intro: I6.takeApart, quiz: T6.takeApart },
+  { id: "gk-6.4.1", intro: I6.pictures, quiz: T6.pictures },
+  { id: "gk-6.4.2", intro: I6.pictures, quiz: T6.cubesAdd },
+  { id: "gk-6.4.3", intro: I6.sentences, quiz: T6.sentencePictures },
+  { id: "gk-6.4.4", intro: I6.sentences, quiz: T6.trainSentences },
+  { id: "gk-6.4.5", intro: I6.sentences, quiz: T6.modelShows },
+  { id: "gk-6.4.6", intro: I6.words, quiz: T6.words },
+  { id: "gk-6.4.7", intro: I6.takeApart, quiz: T6.takeApartSentences },
+  { id: "gk-6.5.1", intro: I6.stories, quiz: T6.storyPictures },
+  { id: "gk-6.5.2", intro: I6.stories, quiz: T6.storySentencePictures },
+  { id: "gk-6.5.3", intro: I6.stories, quiz: T6.addTo },
+  { id: "gk-6.6.1", intro: I6.stories, quiz: T6.putTogether },
+  { id: "gk-6.7.1", intro: I6.ways, quiz: T6.ways },
+  { id: "gk-6.7.2", intro: I6.ways, quiz: T6.differentWays },
+  { id: "gk-6.7.3", intro: I6.addTwo, quiz: T6.addTwo },
+  { id: "gk-6.8.1", intro: I6.stories, quiz: T6.trainProblems },
+  { id: "gk-6.8.2", intro: I6.stories, quiz: T6.modelWrite },
+  { id: "gk-6.8.3", intro: I6.model, quiz: T6.whichModel },
+  { id: "gk-6.8.4", intro: I6.stories, quiz: T6.wordProblems },
 ];

@@ -22,9 +22,9 @@ try {
     e.file = `gk/${e.number}.json`;
   }
   let s = JSON.stringify(course, null, 2);
-  s = s.replace(/\{\n\s+"id": "([^"]+)",\n\s+"number": "([^"]+)",\n\s+"name": "([^"]+)",\n\s+"short": "([^"]+)"(,\n\s+"file": "([^"]+)")?\n\s+\}/g,
+  s = s.replace(/\{\n\s+"id": "([^"]+)",\n\s+"number": "([^"]+)",\n\s+"name": "((?:[^"\\]|\\.)+)",\n\s+"short": "((?:[^"\\]|\\.)+)"(,\n\s+"file": "([^"]+)")?\n\s+\}/g,
     (_, id, number, name, short, __, file) => `{ "id": "${id}", "number": "${number}", "name": "${name}", "short": "${short}"${file ? `, "file": "${file}"` : ""} }`)
-    .replace(/"name": "([^"]+)",\n\s+"short": "([^"]+)"/g, '"name": "$1", "short": "$2"');
+    .replace(/"name": "((?:[^"\\]|\\.)+)",\n\s+"short": "((?:[^"\\]|\\.)+)"/g, '"name": "$1", "short": "$2"');
   writeFileSync(coursePath, s + "\n");
   console.log(`${GK.length} chapters written`);
 } finally {

@@ -34,7 +34,8 @@ if len(sys.argv) > 2:
 for name, text in sorted(clips.items()):
     if os.path.exists(os.path.join(out, name + ".mp3")) and "--all" not in sys.argv:
         continue
-    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text).replace("\n", " ")
+    # a blank is read as "what number" ("One more than what number is 7."), + and = as words
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text).replace("\n", " ").replace("___", "what number").replace(" + ", " plus ").replace(" = ", " equals ")
     samples, rate = k.create(text, voice="af_heart", speed=0.9, lang="en-us")
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, "clip.wav")

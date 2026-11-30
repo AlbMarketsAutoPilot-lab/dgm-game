@@ -27,6 +27,7 @@ function countIn(p: CountPic, what: string): number {
     case "one": return is(p.t) ? 1 : 0;
     case "venn": return p.items.filter((x) => what === "shapes" || is(x.t)).length;
     case "graph": return p.rows.filter(([t]) => is(t)).reduce((a, [, n]) => a + n, 0);
+    case "sum": return [...p.a, ...p.b].filter(is).length;
   }
 }
 
@@ -73,6 +74,51 @@ function check(q: Question): void {
       if ((r = /^Yes, and (\d) \w+ (?:is|are) left over\.$/.exec(o))) return diff === Number(r[1]);
       if ((r = /^No: (\d) \w+ (?:has|have) no \w+\.$/.exec(o))) return -diff === Number(r[1]);
       throw new Error(o); });
+  }
+  // ---- Topic 6: addition ----
+  const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const nums = (t: string) => (t.match(/\d+/g) ?? []).map(Number);
+  /** The two parts a picture shows: the two groups of an addition picture, the two colours of a cube train, the two kinds on a frame. */
+  const partsOf = (p: CountPic): number[] => {
+    if (p.kind === "sum") return [p.a.length, p.b.length];
+    if (p.kind === "cubes") { const l = p.towers.flat(), k = [...new Set(l)]; return k.map((c) => l.filter((x) => x === c).length); }
+    if (p.kind === "frame") { const l = p.cells.filter(Boolean), k = [...new Set(l)]; return k.map((c) => l.filter((x) => x === c).length); }
+    throw new Error(`no parts in ${p.kind}`);
+  };
+  const sentenceOk = (o: string, ps: number[]) => { const [x, y, z] = nums(o); return x + y === z && [x, y].sort().join() === [...ps].sort().join(); };
+  if ((m = /^(\d+) \+ (\d+) = ___$/.exec(q.question))) { if (q.pic) expect(partsOf(q.pic).sort().join()).toBe([Number(m[1]), Number(m[2])].sort().join()); return exactlyOne((o) => Number(o) === Number(m![1]) + Number(m![2])); }
+  if ((m = /^(\d+) \+ ___ = (\d+)$/.exec(q.question))) return exactlyOne((o) => Number(o) + Number(m![1]) === Number(m![2]));
+  if (/^(Which addition sentence matches the (cubes|picture)\?|What does the model show\? Choose the addition sentence\.|Which addition sentence shows how the train is taken apart\?)$/.test(q.question))
+    return exactlyOne((o) => sentenceOk(o, partsOf(q.pic!)));
+  if (q.question.endsWith(" Which addition sentence matches the story?")) {
+    const ps = nums(q.question).slice(0, 2);
+    if (q.pic) expect(partsOf(q.pic).sort().join()).toBe([...ps].sort().join());
+    return exactlyOne((o) => sentenceOk(o, ps));
+  }
+  if ((m = /^Which is a way to make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => nums(o)[0] + nums(o)[1] === Number(m![1]));
+  if ((m = /^Which addition sentence says this\? (\w+) (?:plus|and) (\w+) (?:equals|make) (\w+)\.$/.exec(q.question))) {
+    const [a, b, c] = [m[1].toLowerCase(), m[2], m[3]].map((w) => WORD.indexOf(w));
+    expect(a + b).toBe(c);
+    return exactlyOne((o) => o === `${a} + ${b} = ${c}`);
+  }
+  if ((m = /^Which picture shows (\d+) \+ (\d+)\?$/.exec(q.question))) {
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    for (const o of opts) { const p = OP(o); if (p.kind !== "sum") throw new Error("not a sum"); expect(p.a.length === b && p.b.length === a && a !== b).toBe(false); }
+    return exactlyOne((o) => { const p = OP(o) as { a: string[]; b: string[] }; return p.a.length === a && p.b.length === b; });
+  }
+  if ((m = /^This train has (\d+) cubes\. (\d+) (?:is|are) (\w+)\. How many are (\w+)\?$/.exec(q.question))) {
+    const l = (q.pic as { towers: string[][] }).towers.flat();
+    expect([l.length, l.filter((c) => c === m![3]).length]).toEqual([Number(m[1]), Number(m[2])]);
+    return exactlyOne((o) => Number(o) === l.filter((c) => c === m![4]).length);
+  }
+  if ((m = /^Put together (\d+) cubes? and (\d+) cubes?\. How many cubes is that\?$/.exec(q.question))) { expect(countIn(q.pic!, "cubes")).toBe(Number(m[1]) + Number(m[2])); return exactlyOne((o) => Number(o) === Number(m![1]) + Number(m![2])); }
+  const STORIES = [/^(\w+) has (\d+) \w+\. \1 gets (\d+) more\. How many \w+ does \1 have now\?$/, /^There (?:is|are) (\d+) \w+ on the table\. \w+ puts (\d+) more on the table\. How many \w+ are on the table now\?$/,
+    /^(\w+) has (\d+) \w+\. (\w+) has (\d+) \w+\. How many \w+ do they have in all\?$/, /^There (?:is|are) (\d+) \w+ \w+ and (\d+) \w+ \w+\. How many lanterns are there in all\?$/,
+    /^(\w+) has a train of (\d+) cubes?\. \1 adds (\d+) more\. How many cubes are in the train now\?$/];
+  if (STORIES.some((r) => r.test(q.question))) {
+    const [a, b] = nums(q.question);
+    if (q.pic) expect(q.pic.kind === "cubes" ? countIn(q.pic, "cubes") : partsOf(q.pic).reduce((x, y) => x + y)).toBe(a + b);
+    return exactlyOne((o) => Number(o) === a + b);
   }
   // ---- Topic 5: sorting, same and different, Venn diagrams, picture graphs ----
   const pics = q.optionPics ?? {}, P = (o: string) => pics[o] as CountPic;
@@ -207,7 +253,7 @@ describe("Kindergarten chapters", () => {
     const says = new Map<string, string>();
     for (const c of [...GK, { id: "gk-1.1.1", quiz: countLanternsQuiz }]) {
       const rnd = seeded(2026);
-      for (let k = 0; k < 2000; k++) {
+      for (let k = 0; k < (process.env.VOICE_LIST ? 20000 : 2000); k++) { // the voice list: a wider sample, so no rare question goes without its clip
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
         for (const q of qs) {
@@ -219,5 +265,5 @@ describe("Kindergarten chapters", () => {
     if (process.env.VOICE_LIST) writeFileSync(process.env.VOICE_LIST, JSON.stringify(Object.fromEntries(says), null, 1));
     const missingClips = [...says.keys()].filter((s) => !clip(s));
     expect(missingClips).toEqual([]);
-  }, 120_000);
+  }, 1_200_000);
 });

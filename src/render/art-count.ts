@@ -29,7 +29,8 @@ export type CountPic =
   | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean }
   | { kind: "one"; t: Thing; big?: boolean }
   | { kind: "venn"; items: { t: Thing; big: boolean }[] }
-  | { kind: "graph"; rows: [Thing, number][] };
+  | { kind: "graph"; rows: [Thing, number][] }
+  | { kind: "sum"; a: Thing[]; b: Thing[] };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -323,6 +324,25 @@ function graph(rows: [Thing, number][]): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
 }
 
+/** An addition picture: two groups side by side with a plus sign between them (each group up to 5 things). */
+function sum(a: Thing[], b: Thing[]): string {
+  const pw = 150, ph = 116, gap = 36, W = 2 * pw + gap, H = ph;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  const side = (list: Thing[], x0: number, i0: number) => {
+    let t = `<rect x="${x0 + 6}" y="8" width="${pw - 12}" height="${ph - 16}" rx="8" fill="#f2e6c8" stroke="#d8c8a8" stroke-width="1.4"/>`;
+    const top = Math.min(3, list.length);
+    list.forEach((th, i) => {
+      const row = i < top ? 0 : 1, n = row === 0 ? top : list.length - top, k = row === 0 ? i : i - top;
+      const x = x0 + pw / 2 + (k - (n - 1) / 2) * 42, y = list.length <= 3 ? ph / 2 : row === 0 ? 38 : 80;
+      t += thing(th, x, y, 0.95, i0 + i);
+    });
+    return t;
+  };
+  s += side(a, 0, 0) + side(b, pw + gap, 10);
+  s += `<path d="M${pw + gap / 2 - 9} ${H / 2}h18M${pw + gap / 2} ${H / 2 - 9}v18" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(a)}, plus ${label(b)}.">${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -361,5 +381,6 @@ export function countPic(p: CountPic): string {
     case "one": return one(p.t, p.big ?? true);
     case "venn": return venn(p.items);
     case "graph": return graph(p.rows);
+    case "sum": return sum(p.a, p.b);
   }
 }

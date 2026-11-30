@@ -1,0 +1,466 @@
+{
+  "id": "gk-6.8.3",
+  "number": "6.8.3",
+  "name": "Addition sentences up to 10 - which model matches?",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 10."
+    },
+    {
+      "heading": "Word problems",
+      "text": "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Which model matches?",
+      "text": "A picture that shows 3 + 2 has 3 things in its first group and 2 in its second group."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 2 + 1?",
+          "answer": "2 stars and 1 star",
+          "wrong": [
+            {
+              "option": "4 stars and 1 star",
+              "text": "It shows 4 and 1: that is 4 + 1, not 2 + 1."
+            },
+            {
+              "option": "3 stars and 1 star",
+              "text": "It shows 3 and 1: that is 3 + 1, not 2 + 1."
+            },
+            {
+              "option": "1 star and 1 star",
+              "text": "It shows 1 and 1: that is 1 + 1, not 2 + 1."
+            }
+          ],
+          "right": "2 stars and 1 star. It shows 2 and 1: 2 + 1.",
+          "say": "q-which-picture-shows-2-plus-1",
+          "optionPics": {
+            "2 stars and 1 star": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star"
+              ],
+              "b": [
+                "star"
+              ]
+            },
+            "4 stars and 1 star": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star"
+              ]
+            },
+            "3 stars and 1 star": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star"
+              ]
+            },
+            "1 star and 1 star": {
+              "kind": "sum",
+              "a": [
+                "star"
+              ],
+              "b": [
+                "star"
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 1 + 1?",
+          "answer": "1 coin and 1 coin",
+          "wrong": [
+            {
+              "option": "3 coins and 1 coin",
+              "text": "It shows 3 and 1: that is 3 + 1, not 1 + 1."
+            },
+            {
+              "option": "1 coin and 2 coins",
+              "text": "It shows 1 and 2: that is 1 + 2, not 1 + 1."
+            },
+            {
+              "option": "1 coin and 3 coins",
+              "text": "It shows 1 and 3: that is 1 + 3, not 1 + 1."
+            }
+          ],
+          "right": "1 coin and 1 coin. It shows 1 and 1: 1 + 1.",
+          "say": "q-which-picture-shows-1-plus-1",
+          "optionPics": {
+            "1 coin and 1 coin": {
+              "kind": "sum",
+              "a": [
+                "coin"
+              ],
+              "b": [
+                "coin"
+              ]
+            },
+            "3 coins and 1 coin": {
+              "kind": "sum",
+              "a": [
+                "coin",
+                "coin",
+                "coin"
+              ],
+              "b": [
+                "coin"
+              ]
+            },
+            "1 coin and 2 coins": {
+              "kind": "sum",
+              "a": [
+                "coin"
+              ],
+              "b": [
+                "coin",
+                "coin"
+              ]
+            },
+            "1 coin and 3 coins": {
+              "kind": "sum",
+              "a": [
+                "coin"
+              ],
+              "b": [
+                "coin",
+                "coin",
+                "coin"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 2 + 2?",
+          "answer": "2 stars and 2 stars",
+          "wrong": [
+            {
+              "option": "3 stars and 2 stars",
+              "text": "It shows 3 and 2: that is 3 + 2, not 2 + 2."
+            },
+            {
+              "option": "2 stars and 4 stars",
+              "text": "It shows 2 and 4: that is 2 + 4, not 2 + 2."
+            },
+            {
+              "option": "1 star and 3 stars",
+              "text": "It shows 1 and 3: that is 1 + 3, not 2 + 2."
+            }
+          ],
+          "right": "2 stars and 2 stars. It shows 2 and 2: 2 + 2.",
+          "say": "q-which-picture-shows-2-plus-2",
+          "optionPics": {
+            "2 stars and 2 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star"
+              ]
+            },
+            "3 stars and 2 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star"
+              ]
+            },
+            "2 stars and 4 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "1 star and 3 stars": {
+              "kind": "sum",
+              "a": [
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 2 + 2?",
+          "answer": "2 coins and 2 coins",
+          "wrong": [
+            {
+              "option": "4 coins and 2 coins",
+              "text": "It shows 4 and 2: that is 4 + 2, not 2 + 2."
+            },
+            {
+              "option": "1 coin and 2 coins",
+              "text": "It shows 1 and 2: that is 1 + 2, not 2 + 2."
+            },
+            {
+              "option": "2 coins and 1 coin",
+              "text": "It shows 2 and 1: that is 2 + 1, not 2 + 2."
+            }
+          ],
+          "right": "2 coins and 2 coins. It shows 2 and 2: 2 + 2.",
+          "say": "q-which-picture-shows-2-plus-2",
+          "optionPics": {
+            "2 coins and 2 coins": {
+              "kind": "sum",
+              "a": [
+                "coin",
+                "coin"
+              ],
+              "b": [
+                "coin",
+                "coin"
+              ]
+            },
+            "4 coins and 2 coins": {
+              "kind": "sum",
+              "a": [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              "b": [
+                "coin",
+                "coin"
+              ]
+            },
+            "1 coin and 2 coins": {
+              "kind": "sum",
+              "a": [
+                "coin"
+              ],
+              "b": [
+                "coin",
+                "coin"
+              ]
+            },
+            "2 coins and 1 coin": {
+              "kind": "sum",
+              "a": [
+                "coin",
+                "coin"
+              ],
+              "b": [
+                "coin"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 4 + 3?",
+          "answer": "4 mooncakes and 3 mooncakes",
+          "wrong": [
+            {
+              "option": "3 mooncakes and 3 mooncakes",
+              "text": "It shows 3 and 3: that is 3 + 3, not 4 + 3."
+            },
+            {
+              "option": "5 mooncakes and 3 mooncakes",
+              "text": "It shows 5 and 3: that is 5 + 3, not 4 + 3."
+            },
+            {
+              "option": "4 mooncakes and 4 mooncakes",
+              "text": "It shows 4 and 4: that is 4 + 4, not 4 + 3."
+            }
+          ],
+          "right": "4 mooncakes and 3 mooncakes. It shows 4 and 3: 4 + 3.",
+          "say": "q-which-picture-shows-4-plus-3",
+          "optionPics": {
+            "4 mooncakes and 3 mooncakes": {
+              "kind": "sum",
+              "a": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              "b": [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "3 mooncakes and 3 mooncakes": {
+              "kind": "sum",
+              "a": [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              "b": [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "5 mooncakes and 3 mooncakes": {
+              "kind": "sum",
+              "a": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              "b": [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "4 mooncakes and 4 mooncakes": {
+              "kind": "sum",
+              "a": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              "b": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 3 + 4?",
+          "answer": "3 stars and 4 stars",
+          "wrong": [
+            {
+              "option": "2 stars and 4 stars",
+              "text": "It shows 2 and 4: that is 2 + 4, not 3 + 4."
+            },
+            {
+              "option": "5 stars and 4 stars",
+              "text": "It shows 5 and 4: that is 5 + 4, not 3 + 4."
+            },
+            {
+              "option": "3 stars and 3 stars",
+              "text": "It shows 3 and 3: that is 3 + 3, not 3 + 4."
+            }
+          ],
+          "right": "3 stars and 4 stars. It shows 3 and 4: 3 + 4.",
+          "say": "q-which-picture-shows-3-plus-4",
+          "optionPics": {
+            "3 stars and 4 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "2 stars and 4 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "5 stars and 4 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "3 stars and 3 stars": {
+              "kind": "sum",
+              "a": [
+                "star",
+                "star",
+                "star"
+              ],
+              "b": [
+                "star",
+                "star",
+                "star"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

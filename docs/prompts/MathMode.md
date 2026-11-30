@@ -653,6 +653,20 @@ rules for M9:
   not on the picture), picture graphs (one row per kind, its picture at the start: count a row, compare, how many more)
   and "Which picture graph shows these things?". New pictures: buttons, one thing big or small, the Venn diagram, the
   picture graph.
+- **Word problems in Kindergarten: an exception to Content safety** (owner, 30 Nov 2026, Topic 6): Kindergarten word
+  problems ("Mei has 3 lanterns. Mei gets 2 more lanterns. How many lanterns does Mei have now?") are number chapters with
+  a generator, not word chapters with 5 hand-written blocks: a few fixed story sentences per chapter, written and checked
+  once; only the names, the things and the numbers change; the test checks the sum of every question the generator can
+  make. From Grade 1 on, word problems follow the Content-safety rule as written. **Word problems have no voice**
+  (owner, 30 Nov 2026: their names, things and numbers would make about 12,000 clips, some 70 MB; a parent reads them).
+- **Topic 6 "Understand Addition"** (owner's list, 23 chapters 6.1.1 to 6.8.4): putting together (cube trains of two
+  colours, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
+  red. How many are blue?", "10 is 3 and ___", "3 + ___ = 7"), addition sentences ("Which addition sentence matches the
+  picture?": one true sentence with the picture's own numbers; the others false, or true with other numbers), words into
+  a sentence ("Three plus four equals seven."), ways to make a number, "Which picture shows 3 + 4?", and word problems
+  (add to, put together, cube trains; names Mei, Tao, Ana, Sam, Lea, Kai, without he or she). Levels: easy sums up to 6,
+  medium 4 to 8, hard 6 to 10. The voice reads a blank as "what number" and + and = as words (all clips with a blank were
+  made again); the voice list is checked once with 20,000 quizzes per chapter, and clips no question uses are removed.
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).
