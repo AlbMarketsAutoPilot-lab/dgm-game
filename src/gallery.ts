@@ -2,6 +2,8 @@
 import "@fontsource/patrick-hand";
 import "./ui/app.css";
 import { ART, artCss, artFor } from "./render/art";
+import { GIFTS } from "./math/gifts";
+import { giftSvg } from "./render/art-gifts";
 
 const style = document.createElement("style");
 style.textContent = artCss() + `
@@ -13,3 +15,10 @@ document.head.append(style);
 document.querySelector("#gallery")!.innerHTML = Object.keys(ART).sort().map((name) =>
   `<figure><div class="card ev" style="--c:#e8c25a"><div class="cart">${artFor(name, name)}</div></div><figcaption>${name}</figcaption></figure>`).join("");
 
+
+// ?gifts (M7): every gift's picture, in the order they unlock, with its points
+if (new URLSearchParams(location.search).has("gifts")) {
+  style.textContent += " .gift-art { display: block; width: 170px; height: 170px; margin: 0 auto 4px; }";
+  document.querySelector("#gallery")!.innerHTML = GIFTS.map((g) =>
+    `<figure>${giftSvg(g.id, g.name, "gift-art")}<figcaption>${g.name} · ${g.points}</figcaption></figure>`).join("");
+}
