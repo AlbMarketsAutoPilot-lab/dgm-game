@@ -175,8 +175,8 @@ One step at a time; each step's texts and screens approved by the owner before t
 | M4 | Nicknames and activation (start screen, mid-game popups) | M | Medium |
 | M5 | Cards and areas joined to quizzes; the rule changes in both engines and their tests | M | Medium |
 | M6 ✅ | Math Quizzes (points, lanterns, the Quizzes page, quizzes outside the game); the win timers removed; screen A removed (Step M6) | L | Medium |
-| M7 | Gifts instead of Postcards | M | Low (pictures take time) |
-| M8 | Transfer: QR code and short code | M | Medium |
+| M7 ✅ | Gifts instead of Postcards; the Forest's new rule (Step M7) | M | Low (pictures take time) |
+| M8 ✗ | Transfer: QR code and short code: **skipped** (owner, 30 Nov 2026; Step M8 below) | M | Medium |
 | M9 | Content, grade by grade, from the owner's chapter lists | L | Quality of the math |
 
 Then phase G: version 2.0 with Math mode.
@@ -542,3 +542,30 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
   before this rule are dropped, as in M5). Measured with `node tools/sim/m5.mjs 100000`: the change is small: a person
   who does every quiz wins 0.2–0.3 points more than before against robots (quiz vs robot 52.9% instead of 52.6%; 2 quiz +
   2 robots 53.4% instead of 53.1%); game lengths change by 0.2 rounds at most.
+
+## Step M8: skipped (owner, 30 Nov 2026)
+
+The owner skips M8 completely: no transfer of math progress (no QR code, no short code) is built. Section 7 stays as the
+M1 design only, not part of version 2.0 unless the owner asks for it again.
+
+## Step M9: the content, starting with Kindergarten (owner, 30 Nov 2026)
+
+The prompt for the session is `docs/prompts/MathMode_M9.md`. Everything above still counts; these are the owner's
+rules for M9:
+
+- **Kindergarten first** (age 5, grade id `gk`), then the other grades in the order the owner gives them.
+- **The owner's lists come as images:** the owner sends the Topic / Lesson / Chapter lists as pictures. The session
+  reads them and writes them out **exactly** (numbers and full titles, `name` in `data/math/course.json`), shows that
+  transcription to the owner for confirmation before it goes into any file, and proposes the short titles (`short`,
+  the titles rule of Step M3) for approval.
+- **For every chapter the session writes:** the **Introduction** (the explanation: concepts that cover all 6
+  questions, from the easiest to the hardest, never answering any of them; its example uses other numbers), the **6
+  questions** (2 easy 1 point, 2 medium 3 points, 2 hard 6 points; 4 answers each, exactly one right) and the
+  **Corrections** (for each wrong answer, the line for that mistake, then "Right answer:" and why), in the format of
+  `data/math/g5/1.1.3.json` (Step M2).
+- **Number or words:** a number chapter gets a question generator with the approved questions as its set 1 and question
+  types, and a test that checks every question it can make (Step M3, M3b); a word or idea chapter gets 5 blocks of 6
+  new problems, no generator (Content safety).
+- **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
+- **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+
