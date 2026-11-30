@@ -27,24 +27,15 @@ const PANEL = (list) => list.find((t) => t === "No Bonus card this turn") ?? lis
 const people = (d) => (d.kind === "waitCard" ? false : d.kind === "swapMarket" ? d.candidates[0] : true);
 
 /**
- * The Records (Step I phase E, owner 26 Nov 2026), on a device with no records yet: a person's uninterrupted win is
- * the first record; after a reload or Leave and Continue the time does not count (R13) and nothing is stored; a
- * robot's win gets no line and nothing is stored.
+ * The Records (M6, owner 29 Nov 2026): no win times any more. Whoever wins, the win popup has no Records line and no time
+ * is stored; its "Records" button stays, now "Math Quizzes" (owner, 30 Nov 2026).
  */
 function recordsCheck(winner, seats, players, brk, end) {
   if (!end || winner === null) return [];
-  const bad = [], person = seats.includes(winner);
-  if (!person) {
-    if (end.recLine) bad.push(`a robot's win has a Records line: "${end.recLine}"`);
-    if (end.records.length) bad.push("a robot's win was stored in the Records");
-  } else if (brk) {
-    if (end.recLine !== "Records count only games played without interruption.") bad.push(`interrupted game: Records line "${end.recLine}"`);
-    if (end.records.length) bad.push("an interrupted game was stored in the Records");
-  } else {
-    if (!/^Your win time, \d+:\d\d(:\d\d)?, sets the first record\.$/.test(end.recLine ?? "")) bad.push(`uninterrupted win: Records line "${end.recLine}"`);
-    const r = end.records[0];
-    if (end.records.length !== 1 || r.seat !== winner || r.players !== players || r.destination !== "lantern-festival") bad.push(`uninterrupted win: stored ${JSON.stringify(end.records)}`);
-  }
+  const bad = [];
+  if (end.recLine) bad.push(`the win popup has a Records line: "${end.recLine}"`);
+  if (end.times !== null) bad.push("a win time was stored");
+  if (!end.buttons.includes("Math Quizzes")) bad.push(`no Math Quizzes button in the win popup: ${end.buttons.join(" · ")}`);
   return bad;
 }
 
@@ -80,7 +71,8 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
       end = {
         board: s.board, title: await page.textContent(".pop.win .pop-title"),
         recLine: (await page.locator(".pop.win .rec-line").textContent().catch(() => null)) || null,
-        records: await page.evaluate(() => JSON.parse(localStorage.getItem("dgm.records.v1") ?? "[]")),
+        times: await page.evaluate(() => localStorage.getItem("dgm.records.v1")),
+        buttons: await page.locator(".pop.win button").allTextContents(),
       };
       break;
     }

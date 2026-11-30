@@ -37,9 +37,8 @@ export async function checkPublished(browser, pub, report) {
     }
     const last = shown && (await page.textContent(".g-next")) === "Let's play!";
     if (shown) await page.click(".g-next");
-    // Math mode M4: then Mr. Lin asks once whether to activate Math mode; "Not now" opens the start screen
-    const math = await page.locator(".math-layer .guide-panel").waitFor({ timeout: 5000 }).then(() => true, () => false);
-    if (math) await page.locator(".math-layer button", { hasText: "Not now" }).click();
+    // Math mode M6 (owner, 30 Nov 2026): no Math mode question before the start screen any more
+    const math = !(await page.locator(".math-layer").count());
     const setupAfter = await page.locator(".setup .go").waitFor({ timeout: 5000 }).then(() => true, () => false);
     await page.reload();
     await page.waitForSelector(".setup .go");
@@ -47,8 +46,8 @@ export async function checkPublished(browser, pub, report) {
     await page.click(".how-open"); await page.waitForSelector(".howto");
     await page.keyboard.press("Escape");
     const escClosed = !(await page.locator(".howto").count());
-    report.add(G, `first visit: the guide shows once, ${pages} pages (${pics} pictures of the game), then Mr. Lin's Math mode question once, then the start screen; How to play; Escape`, shown && pages === 8 && pics === 8 && last && math && setupAfter && notAgain && escClosed && !errors.length,
-      [!shown && "no guide", pages !== 8 && `${pages} pages`, pics !== 8 && `${pics} of 8 pictures`, !last && "last page", !math && "no Math mode question", !setupAfter && "no start screen", !notAgain && "shown again", !escClosed && "Escape", ...errors].filter(Boolean).join(", "));
+    report.add(G, `first visit: the guide shows once, ${pages} pages (${pics} pictures of the game), then the start screen with no Math mode question; How to play; Escape`, shown && pages === 8 && pics === 8 && last && math && setupAfter && notAgain && escClosed && !errors.length,
+      [!shown && "no guide", pages !== 8 && `${pages} pages`, pics !== 8 && `${pics} of 8 pictures`, !last && "last page", !math && "a Math mode question before the start screen", !setupAfter && "no start screen", !notAgain && "shown again", !escClosed && "Escape", ...errors].filter(Boolean).join(", "));
     await ctx.close();
   }
 
@@ -254,12 +253,10 @@ export async function checkPublished(browser, pub, report) {
       report.add(G, `accessibility: ${where}`, !v.length, v.join(", "));
     };
     await page.goto(url + "/"); await page.waitForSelector(".howto"); await scan("the guide");
-    await page.keyboard.press("Escape"); await page.waitForSelector(".math-layer .guide-panel"); await scan("Mr. Lin's Math mode question");
-    await page.locator(".math-layer button", { hasText: "Not now" }).click(); await page.waitForSelector(".setup .go"); await scan("the start screen");
+    await page.keyboard.press("Escape"); await page.waitForSelector(".setup .go"); await scan("the start screen");
     await page.click(".album-open"); await scan("the postcard album"); await page.keyboard.press("Escape");
-    // Step I phase E: the Records page, with records in its table (written straight into this test window's storage)
-    await page.evaluate(() => localStorage.setItem("dgm.records.v1", JSON.stringify([{ s: 754, seat: 1, date: "2026-11-26", players: 3, destination: "lantern-festival" }, { s: 3723, seat: 3, date: "2026-11-20", players: 4, destination: "lantern-festival" }])));
-    await page.click(".records-open"); await page.waitForSelector(".records .r-table"); await scan("the Records"); await page.keyboard.press("Escape");
+    // Math Quizzes (M6)
+    await page.click(".records-open"); await page.waitForSelector(".records"); await scan("Math Quizzes"); await page.keyboard.press("Escape");
     await page.click(".setup .go"); await page.locator(".guide-panel button", { hasText: "Let's go" }).waitFor(); await scan("the game screen with Mr. Lin's panel");
     await page.goto(url + "/copyright.html"); await scan("the copyright page");
     await page.goto(url + "/privacy.html"); await scan("the privacy page");

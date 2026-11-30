@@ -210,6 +210,8 @@ For every event square, the simulator reports:
 ## 12. "One more game" — replay pull (P5) ✅ (owner, I-1 §16 item 6: all)
 
 > **Step I (owner, 25 Nov 2026):** a device-only leaderboard of human win times and new postcards (one set per destination) are added; see `docs/prompts/StepI_destinations.md`. **Phase C (26 Nov 2026):** the Lantern Festival's 17 postcards are built (`src/ui/postcards.ts`); the rematch button gave way to "New game" and, in phase E, "Records". **Phase E (26 Nov 2026):** the Records are built: the device's 10 fastest win times of people, only from games never interrupted (`src/ui/clock.ts`, `src/ui/records.ts`, `src/ui/records-page.ts`).
+>
+> **Math mode M6 (owner, 29–30 Nov 2026):** the win times, the win clock and everything that watched the app being hidden or interrupted are removed; "Records" becomes **Math Quizzes** (the math points, rating and lanterns of each nickname, and its Quizzes page); see `docs/prompts/MathMode.md` Step M6.
 
 No accounts and no data leave the device (C1). Everything below lives on the device only.
 
@@ -237,7 +239,7 @@ No accounts and no data leave the device (C1). Everything below lives on the dev
 - Hand-drawn paper look: off-white textured paper, purple-ink tiles, crayon-coloured event squares, colourful button tokens.
 - Tokens move **square by square** (no teleporting); jumps follow their ladder or snake drawing; the camera follows smoothly, with pan and zoom.
 - Card inventory visible for each player.
-- Inclusive: every event has a colour **and** an icon; big buttons; one-tap play; high contrast; reduced motion; no timers (the Records' win clock is never shown during play: owner, Step I phase E). **No read-aloud** (owner, I-7; C3).
+- Inclusive: every event has a colour **and** an icon; big buttons; one-tap play; high contrast; reduced motion; no timers (Math mode M6: the win clock of Step I phase E is removed). **No read-aloud** (owner, I-7; C3).
 - **One "Roll die"**, only in the action area beside the die, never in a popup; popups are talking time and wait for their own button, the roll is game time with the whole board in view (owner, Step I phase F).
 
 ## 15. Technology ✅ (all free)

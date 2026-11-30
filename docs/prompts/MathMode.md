@@ -16,6 +16,10 @@
 
 ## 1. Math mode (people only)
 
+> **Changed in Step M6** (end of this file): the question before the start screen (screen A) is removed; Mr. Lin first
+> invites in the game. The start screen always shows "Activate Math mode" / "Deactivate Math mode". Nicknames can also
+> be made in Math Quizzes.
+
 - **Optional, per person.** Before the first screen (where the players and the game are chosen) the game asks whether
   to activate Math mode; it explains that it gives the chance of bonuses in the game. Wording: to be proposed.
 - **On activating:** the person enters an **age** and a **nickname**. The age chooses the math (questions right for the
@@ -82,6 +86,9 @@
 
 ## 4. Quizzes
 
+> **Changed in Step M6** (end of this file): quizzes can also be taken from Math Quizzes (the Quizzes page of a
+> nickname), and they count; a chapter taken again keeps its best result; the rating is the lanterns (Step M3).
+
 - **Independent of the game engine:** everything for quizzes is built apart from the engine (different logic).
 - **The quiz covers the whole game screen** (the board is hidden on both sides). It keeps the game's design and colours.
   It looks like a **Jeopardy board** (squares like the game's board, in design only).
@@ -117,6 +124,8 @@
 
 ## 5. Records (replaced)
 
+> **Replaced in Step M6** (end of this file): the Records became **Math Quizzes**; practice counts (best result).
+
 - **All timers and time measuring are removed** (the win clock of phase E and everything that watches the app being
   hidden or interrupted).
 - The Records show, **per nickname**, the math points and the 5-star rating, with a **"Details"** button: each chapter
@@ -125,6 +134,11 @@
   (the first time counts).
 
 ## 6. Gifts (replace the Postcards)
+
+> **Owner's idea for M7 (30 Nov 2026, "memorize"):** the Postcards are eliminated completely. Gifts are per player: a
+> first page lists the nicknames (Ed, Dad, Brother…) with their rating in %, their points (as in Math Quizzes) and their
+> number of gifts, each with a button "See gifts"; that player then sees their own gifts: icons they can look at, or use
+> as their token in the game. To be proposed and approved in M7.
 
 - **Gifts:** token icons a nickname unlocks with math points (e.g. 100, 1000 points); the "Postcards" button becomes
   "Gifts". At first every icon is greyed with a line like "Earn math points to unlock icons" / "You need 100 math points
@@ -160,7 +174,7 @@ One step at a time; each step's texts and screens approved by the owner before t
 | M3 | The quiz screen (Jeopardy board, 15-second rule, dismiss) with the sample chapter | M | Medium |
 | M4 | Nicknames and activation (start screen, mid-game popups) | M | Medium |
 | M5 | Cards and areas joined to quizzes; the rule changes in both engines and their tests | M | Medium |
-| M6 | The new Records (points, stars, Details, practice); the win timers removed | M | Low |
+| M6 ✅ | Math Quizzes (points, lanterns, the Quizzes page, quizzes outside the game); the win timers removed; screen A removed (Step M6) | L | Medium |
 | M7 | Gifts instead of Postcards | M | Low (pictures take time) |
 | M8 | Transfer: QR code and short code | M | Medium |
 | M9 | Content, grade by grade, from the owner's chapter lists | L | Quality of the math |
@@ -384,3 +398,82 @@ without quizzes 39.
 The Records (points, lantern rating, Details, practice) read the results kept by M5 (`dgm.math.v1`: right/wrong per
 question per chapter); the win timers are removed in M6. The prompt for the new session is in
 `docs/prompts/MathMode_M6.md`.
+
+## Step M6: Math Quizzes (owner, 29–30 Nov 2026)
+
+Built on branch `claude/math-M6`. Logic in `src/math/records.ts` (points, rating, lanterns, grade, open chapters) and
+`src/math/play.ts` (the best result); screens in `src/ui/records-page.ts`, `src/ui/lantern-row.ts`, `src/ui/setup.ts`,
+`src/ui/quiz.ts`, `src/ui/math-mode.ts`. The plan changed during M6 (owner, 30 Nov 2026): the Records became Math
+Quizzes, a game within the game.
+
+### What was removed
+- **All win timers and time measuring** (`clock.ts`, the time records `records.ts`, the Records line of the win popup,
+  everything that watched the app being hidden or interrupted). Win times left on a device (`dgm.records.v1`) are taken
+  off when the game starts. The win popup's "New postcards" line is removed too (owner).
+- **Screen A** ("Before the journey begins…", M4): no question before the start screen; its flag (`dgm.math.asked.v1`)
+  is taken off the device.
+
+### The rules
+- **One store for the game and Math Quizzes:** a nickname made in either is the same nickname; a chapter done in Math
+  Quizzes is done in games too (games offer the next chapters, never it again). Making a nickname in Math Quizzes does not
+  switch Math mode on in the game (the game still invites at "Use Bonus card").
+- **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 = Grade 8;
+  14 and older start at Grade 6. A nickname's grade is the first grade of its course not all done (or with no chapters
+  yet); games serve that grade's chapters and never go back.
+- **Open chapters (Quizzes page):** the next 4 chapters not done of the nickname's course (the same ones games offer),
+  every chapter already done (to improve it), and every chapter of a grade below the one the age starts at. Every other
+  chapter is locked.
+- **Every finished quiz counts** (points, lanterns, Gifts). **A chapter keeps its best result** (owner): a retry can raise
+  it up to 20 points, never add more; a tie keeps the earlier one. A quiz stopped before its 6th answer keeps nothing.
+- **The same quiz screens everywhere:** the introduction first, "See the introduction" on the board and every question,
+  Mr. Lin's corrections, the 15-second rule. From the Quizzes page there is no "Choose a chapter".
+- **The lantern rating** (owner, M3: lanterns instead of stars; round, like every lantern of the game): 5 of the game's
+  round red paper lanterns (gold caps, ribs, tassel); each is 20% of the points of the chapters done, a half lantern
+  (lit on its left half) 10%, rounded to the nearest half lantern (65% = 3½, 95% = 5). Lit: the candle glows and it sways;
+  unlit: deep red and still, as on the board. "Rating: 73%" is the share in whole %.
+- No password on nicknames (a family device); "Delete profile" to come in M7 or M8.
+
+### Screens (all approved, 29–30 Nov 2026)
+- **Start screen:** "Play Game" and "Math Quizzes", both blue, side by side ("Let's go!" and "Records" before); the sound
+  buttons plain (the icon shows on or off). The Math mode line always shows: "Activate Math mode" while it is off (ticked:
+  on at once; each person picks a nickname after "Play Game"), "Deactivate Math mode" while it is on (Mr. Lin asks first,
+  as in M4).
+- **Math Quizzes** (from the start screen and from the win popup's "Math Quizzes" button): title "Math Quizzes", "Back";
+  "The math points and lanterns of each nickname on this device." / "The lanterns light up with the share of all points
+  won. A chapter taken again keeps its best result."; "Don't see your nickname? Create new:" with "New nickname", above
+  the cards. One card per nickname, in the order they were made: the nickname, "Grade 5", "Rating: 73%", the lanterns,
+  "Points: 44 of 60", "Quizzes" (sideways phones: "Rating" above the lanterns on the right). No chapter done: the grade,
+  unlit lanterns, "No chapter done yet. The lanterns light up after the first math quiz.", "Quizzes". No nickname: "No
+  math records yet." / "Tap New nickname to begin. Every math quiz, here or in a game with Math mode, wins points and
+  lights the lanterns." and "New nickname" in the card.
+- **New nickname:** Mr. Lin's panel with the festival's lanterns: "Your age", "Your nickname" (M4 texts), then "Your
+  nickname is saved" / "Welcome, {nickname}! From now on, your math progress is kept on this device under your nickname,
+  in Math Quizzes and in the game." / "I understand", then the list.
+- **Quizzes page:** the nickname and "Back"; "‹ Grade 5 ›" at the very top (it opens at the nickname's grade; arrows read
+  "Previous grade" / "Next grade"; Kindergarten to Algebra 1); the rating card; "Each chapter with its 6 answers: ▲ right,
+  ▼ wrong. A chapter taken again keeps its best result." (▲ / ▼ drawn as the game's marks); "Topic 1 · Place value",
+  "Lesson 1.1 · Exponents and powers of ten", one card per chapter: done (points, the 6 answers as the tiles of "Quiz
+  complete!", "Try this chapter again"), open (the quiz board's 6 lanterns, "Practise this chapter", or "Coming soon"
+  while it has no questions), locked (the lanterns pale and still, "Opens when the chapters before it are done."). A grade
+  with no chapters yet: unlit lanterns and "Coming soon".
+- **A quiz from the Quizzes page:** stop warning "If you stop now, this quiz is not saved."; end title "Quiz complete!";
+  end text "You answered 4 of 6 questions right. You got 12 points!" (first time) · "You answered 5 of 6 questions right.
+  You got 17 points, your new best for this chapter!" · "You answered 3 of 6 questions right. You got 7 points. Your best
+  for this chapter stays 13 of 20 points." (singular "1 point"); button "Back to the quizzes".
+- **In the game:** "Quiz complete!" ends "…You can see your points, gifts and ratings in Math Quizzes."; Mr. Lin's
+  invitation (now his first): "The Bonus card works only with Math mode active: a short math quiz lets you use and
+  receive Bonus cards, and get the gift of each area. Would you like to activate Math mode now, or another time?"; tip
+  T6 (only while Math mode is on): "Your math points and lanterns are kept in Math Quizzes, under your nickname."; the
+  Bonus card tip no longer names the Seaside ("Some green squares and the Swap Market may place one in your hands.").
+- **Privacy page:** the row "Math mode: whether it is on; for each nickname, the age and the math progress (right or wrong
+  for each question of each chapter done, and which question set comes next)" / "To show the right math questions, keep
+  each player's math progress and show Math Quizzes"; in section 2 "With Math mode, the game asks each player for an age
+  and a nickname (not a real name) to choose the math questions; they stay on your device."; "A Math mode nickname should
+  not be a real name."; effective 30 November 2026.
+- **Back keys:** Android Back on Math Quizzes is the page's own "Back"; while Mr. Lin asks, his buttons answer; during
+  any quiz (in the game too) Back and Esc open "Stop the quiz?".
+
+### Until M9
+Only chapter 1.1.3 has questions: the other chapters show "Coming soon", no chapter can be locked yet, and games still
+offer the sample lesson (Step M5) to every age.
+

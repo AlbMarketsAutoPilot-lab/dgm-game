@@ -23,10 +23,13 @@ describe("copyright and privacy", () => {
 
   it("the privacy policy names every kind of data the game keeps on the device", () => {
     const keys = new Set<string>();
-    for (const f of fs.readdirSync(new URL("../src/ui", import.meta.url)).filter((f) => f.endsWith(".ts")))
-      for (const m of read(`src/ui/${f}`).matchAll(/"(dgm\.[a-z]+\.v\d+)"/g)) keys.add(m[1]);
+    // M6: src/math too (the Math mode data); keys the game only takes off the device are not kept, so not told
+    for (const dir of ["src/ui", "src/math"])
+      for (const f of fs.readdirSync(new URL(`../${dir}`, import.meta.url)).filter((f) => f.endsWith(".ts")))
+        for (const m of read(`${dir}/${f}`).matchAll(/"(dgm(?:\.[a-z]+)+\.v\d+)"/g)) keys.add(m[1]);
+    for (const dropped of ["dgm.records.v1", "dgm.math.asked.v1"]) keys.delete(dropped);
     // each storage key and the line of the policy that tells it
-    const told: Record<string, string> = { "dgm.game.v1": "The game in progress", "dgm.postcards.v1": "postcards", "dgm.records.v1": "The Records", "dgm.sound.v1": "sound effects or music", "dgm.guide.v1": "guide", "dgm.tips.v1": "Mr. Lin's tips" };
+    const told: Record<string, string> = { "dgm.game.v1": "The game in progress", "dgm.postcards.v1": "postcards", "dgm.sound.v1": "sound effects or music", "dgm.guide.v1": "guide", "dgm.tips.v1": "Mr. Lin's tips", "dgm.math.v1": "for each nickname, the age and the math progress", "dgm.math.on.v1": "Math mode: whether it is on" };
     const policy = read("public/privacy.html");
     expect([...keys].sort()).toEqual(Object.keys(told).sort()); // a new kind of saved data must be added to the policy
     for (const k of keys) expect(policy).toContain(told[k]);

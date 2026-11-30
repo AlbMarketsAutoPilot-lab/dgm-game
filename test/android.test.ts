@@ -47,6 +47,33 @@ describe("the Back button (B2)", () => {
     expect(p.clicks()).toBe(0);
   });
 
+  it("Math Quizzes (M6): its own Back, never \"New nickname\"; while Mr. Lin asks, his buttons answer", () => {
+    let clicked = "";
+    const doc = (layer: boolean) => ({
+      querySelector: (sel: string) => {
+        if (sel === ".math-layer") return layer ? {} : null;
+        if (sel.includes(".album-top .r-back")) return { click: () => { clicked = "back"; } };
+        return null;
+      },
+    }) as unknown as Pick<Document, "querySelector">;
+    expect(back(doc(false))).toBe(true);
+    expect(clicked).toBe("back");
+    clicked = "";
+    expect(back(doc(true))).toBe(true);
+    expect(clicked).toBe("");
+  });
+
+  it("a quiz is open: Back is its \"Dismiss quiz\" (which asks first), never the page under it", () => {
+    let stops = 0;
+    const doc = (warn: boolean) => ({
+      querySelector: (sel: string) => sel === ".quiz" ? {} : sel === ".qz-warn" ? (warn ? {} : null) : sel === ".quiz .qz-stop" ? { click: () => { stops++; } } : sel.includes(".r-back") ? { click: () => { throw new Error("page under the quiz"); } } : null,
+    }) as unknown as Pick<Document, "querySelector">;
+    expect(back(doc(false))).toBe(true);
+    expect(stops).toBe(1);
+    expect(back(doc(true))).toBe(true); // the warning is already shown: once is enough
+    expect(stops).toBe(1);
+  });
+
   it("anywhere else (the start screen): the page does not take it, so the app closes", () => {
     expect(back(page(false).doc)).toBe(false);
   });

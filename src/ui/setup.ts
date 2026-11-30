@@ -31,9 +31,9 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
         <section class="s-players"><h2>Players</h2>
           <div class="row">${[2, 3, 4].map((n) => `<button class="pick num" data-players="${n}" aria-pressed="${players === n}">${n}</button>`).join("")}</div>
           <div class="seats">${PLAYERS.slice(0, players).map((p, i) => `<button class="seat" data-seat="${i}">${tokenSvg(i, "mini")}<span>${esc(p.name)}</span><b>${computer[i] ? "Computer" : "Person"}</b></button>`).join("")}</div>
-          ${mathOn() ? `<label class="s-math"><input type="checkbox"><span>Deactivate Math mode</span></label>` : ""}
+          <label class="s-math"><input type="checkbox"><span>${mathOn() ? "Deactivate Math mode" : "Activate Math mode"}</span></label>
         </section>
-        <footer class="s-go"><button class="go primary">Let's go!</button>${switchButtons()}<div class="s-more"><button class="album-open">Postcards · ${POSTCARDS.filter((p) => album.has(p.id)).length} / ${POSTCARDS.length}</button><button class="records-open">${RT.button}</button><button class="how-open">How to play</button></div></footer>
+        <footer class="s-go"><div class="s-main"><button class="go primary">Play Game</button><button class="records-open primary">${RT.button}</button></div>${switchButtons()}<div class="s-more"><button class="album-open">Postcards · ${POSTCARDS.filter((p) => album.has(p.id)).length} / ${POSTCARDS.length}</button><button class="how-open">How to play</button></div></footer>
         <p class="s-legal">© 2026 Connect AL · <a href="./copyright.html">Copyright</a> · <a href="./privacy.html">Privacy</a></p>
       </div>`;
     root.querySelectorAll<HTMLButtonElement>("[data-players]").forEach((b) => b.onclick = () => { players = Number(b.dataset.players); render(); });
@@ -42,11 +42,14 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
     wireSwitches(root);
     root.querySelector<HTMLButtonElement>(".records-open")!.onclick = () => void showRecords().then(render);
     root.querySelector<HTMLButtonElement>(".how-open")!.onclick = () => void showGuide().then(render);
-    const off = root.querySelector<HTMLInputElement>(".s-math input");
-    // "Deactivate Math mode" (M4, owner 29 Nov 2026): Mr. Lin asks first; "Deactivate" switches it off at once (the line
-    // goes), "Changed my mind" takes the tick away
-    if (off) off.onchange = () => {
-      if (off.checked) void confirmDeactivate().then((yes) => { if (yes) { setMathOn(false); render(); } else off.checked = false; });
+    const tick = root.querySelector<HTMLInputElement>(".s-math input")!;
+    // The Math mode line, always shown (owner, 30 Nov 2026): "Activate Math mode" while it is off (ticked: on at once; each
+    // person picks a nickname after "Play Game"), "Deactivate Math mode" while it is on (M4: Mr. Lin asks first;
+    // "Deactivate" switches it off, "Changed my mind" takes the tick away)
+    tick.onchange = () => {
+      if (!tick.checked) return;
+      if (!mathOn()) { setMathOn(true); render(); return; }
+      void confirmDeactivate().then((yes) => { if (yes) { setMathOn(false); render(); } else tick.checked = false; });
     };
     const cont = root.querySelector<HTMLButtonElement>(".continue");
     if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer], ...(saved.nicks ? { nicks: [...saved.nicks] } : {}) }, saved);

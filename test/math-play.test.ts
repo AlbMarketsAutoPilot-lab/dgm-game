@@ -33,6 +33,12 @@ describe("what a quiz keeps", () => {
     expect(p.done).toEqual({ [SAMPLE]: "101101" });
     expect(p.block).toEqual({});
   });
+  it("the best result counts (owner, 30 Nov 2026): a better retry replaces it, a worse or equal one does not", () => {
+    const was = person(10, { [SAMPLE]: "101101" }); // 13 points
+    expect(afterQuiz(was, played(true, [true, true, true, true, true, true]), "number").done).toEqual({ [SAMPLE]: "111111" });
+    expect(afterQuiz(was, played(true, [true, false, false, false, false, false]), "number").done).toEqual({ [SAMPLE]: "101101" });
+    expect(afterQuiz(was, played(true, [false, true, true, true, false, true]), "number").done).toEqual({ [SAMPLE]: "101101" }); // 13 too
+  });
   it("a quiz dismissed before its 6th answer keeps nothing", () => {
     const p = person(10);
     expect(afterQuiz(p, played(false, [true, false, true, null, null, null]), "number")).toBe(p);

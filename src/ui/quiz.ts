@@ -38,8 +38,15 @@ const QT = {
   cont: "Continue quiz",
   doneTitle: "Quiz complete! Bonus earned!",
   doneText: (r: number, n: number, p: number) =>
-    `You answered ${r} of ${n} questions right. You got ${pts(p)}! You can see your points, gifts and ratings in the Records.`,
+    `You answered ${r} of ${n} questions right. You got ${pts(p)}! You can see your points, gifts and ratings in Math Quizzes.`, // M6 (owner-approved, 30 Nov 2026)
   backToGame: "Back to the game",
+  // M6 (owner-approved, 30 Nov 2026): a quiz started from the Quizzes page (no bonus; the best result of a chapter counts)
+  pageStop: "If you stop now, this quiz is not saved.",
+  pageDone: "Quiz complete!",
+  pageFirst: (r: number, n: number, p: number) => `You answered ${r} of ${n} questions right. You got ${pts(p)}!`,
+  pageBetter: (r: number, n: number, p: number) => `You answered ${r} of ${n} questions right. You got ${pts(p)}, your new best for this chapter!`,
+  pageKept: (r: number, n: number, p: number, b: number) => `You answered ${r} of ${n} questions right. You got ${pts(p)}. Your best for this chapter stays ${b} of 20 points.`,
+  backToQuizzes: "Back to the quizzes",
 };
 
 export interface QuizResult {
@@ -70,7 +77,7 @@ const pic = (name: string, cls: string) => `<div class="qz-pic ${cls}" aria-hidd
 /** The level's paper lantern on each question square (owner, 29 Nov 2026): green Easy, yellow Medium, red Hard,
  * swaying like the game's lanterns (still with "reduce motion"). The colour is never alone: the column says the level. */
 const LANTERN: Record<Level, [string, string]> = { easy: ["#6fb352", "#4e8c38"], medium: [C.yellow, "#c99a1c"], hard: [C.red, "#a8322b"] };
-const lantern = (l: Level) => {
+export const lantern = (l: Level) => {
   const [fill, rib] = LANTERN[l], x = 15, y = 1, o = `stroke="${INK}" stroke-linejoin="round" stroke-linecap="round"`;
   let ribs = "";
   for (const k of [-0.62, -0.22, 0.22, 0.62]) ribs += `<path d="M${x + k * 10} ${y + 9.8}q${k * 5.5} 7.2 0 14.4" fill="none" stroke="${rib}" stroke-width=".9"/>`;
@@ -84,14 +91,17 @@ const lantern = (l: Level) => {
     + `</g></svg>`;
 };
 /** The game's own marks of good and bad squares, as drawn on the board (overview.ts): a filled green ▲ / red ▼. */
-const mark = (ok: boolean) => `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${ok ? "M0 14L10 0 20 14z" : "M0 0l10 14L20 0z"}" fill="${ok ? REWARD : PUNISH}"/></svg>`;
+export const mark = (ok: boolean) => `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${ok ? "M0 14L10 0 20 14z" : "M0 0l10 14L20 0z"}" fill="${ok ? REWARD : PUNISH}"/></svg>`;
 const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""></div>`;
 
 /**
  * Shows the quiz over `host` (the whole game screen) and resolves when it is closed: after "Back to the game", or
  * "Dismiss quiz" (then `done` is false). `offered`: the 4 chapters to choose from.
  */
-export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean; block?: (chapter: string) => number } = {}): Promise<QuizResult | null> {
+export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean; block?: (chapter: string) => number;
+  /** From the Quizzes page (M6): the chapter starts at once (no "Choose a chapter"), and its best points so far (null: never
+   * done) choose the end screen's words. No bonus is spoken of. */
+  page?: { best: number | null } } = {}): Promise<QuizResult | null> {
   styleArt();
   return new Promise((resolve) => {
     const root = document.createElement("section");
@@ -141,13 +151,15 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
           ${ready ? "" : `<span class="qz-soon">${esc(QT.soon)}</span>`}</button>`;
       }).join("");
       frame(`${pic("lanterns", "qz-top")}<p class="qz-sub">${esc(QT.chooseSub)}</p><div class="qz-chapters">${cards}</div>`, "", "qz-choose");
-      on(".qz-chapter", (b) => {
-        const e = offered[Number(b.dataset.i)], ch = loadChapter(e);
-        if (!ch) return;
-        entry = e;
-        quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
-        intro(true);
-      });
+      on(".qz-chapter", (b) => begin(offered[Number(b.dataset.i)]));
+    }
+
+    function begin(e: ChapterEntry): void {
+      const ch = loadChapter(e);
+      if (!ch) return;
+      entry = e;
+      quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
+      intro(true);
     }
 
     /** `back`: where "Back to the questions" leads (the board, or the question that was open: its 15 seconds go on). */
@@ -278,15 +290,23 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       fade();
     }
 
+    /** The end screen's words: in a game, the bonus; on the Quizzes page, the points and the chapter's best result. */
+    function endText(): string {
+      const q = quiz!, best = opts.page?.best;
+      if (!opts.page) return QT.doneText(q.rightCount, q.slots.length, q.points);
+      if (best === null || best === undefined) return QT.pageFirst(q.rightCount, q.slots.length, q.points);
+      return q.points > best ? QT.pageBetter(q.rightCount, q.slots.length, q.points) : QT.pageKept(q.rightCount, q.slots.length, q.points, best);
+    }
+
     /** "Quiz complete!": the festival's lanterns, and the 6 answers as the board left them (▲ / ▼ on their level's colour). */
     function finish(lastRight: number): void {
       const q = quiz!;
       frame(`${pic("lanterns", "qz-mid-pic")}${lastRight ? `<p class="qz-stamp">${esc(QT.right(lastRight))}</p>` : ""}
-        <h2 class="qz-title qz-done">${esc(QT.doneTitle)}</h2>
+        <h2 class="qz-title qz-done">${esc(opts.page ? QT.pageDone : QT.doneTitle)}</h2>
         <div class="qz-tally" aria-hidden="true">${(["easy", "medium", "hard"] as Level[]).map((l) => q.slots.filter((x) => x.q.level === l)
           .map((x) => `<span class="qz-tile ${l}">${mark(!!x.right)}<b>${esc(pts(x.right ? x.q.points : 0))}</b></span>`).join("")).join("")}</div>
-        <p class="qz-sub">${esc(QT.doneText(q.rightCount, q.slots.length, q.points))}</p>`,
-        `<button class="primary qz-go">${esc(QT.backToGame)}</button>`, "qz-mid", lastRight > 0); // "Right!" is part of the correction: Mr. Lin
+        <p class="qz-sub">${esc(endText())}</p>`,
+        `<button class="primary qz-go">${esc(opts.page ? QT.backToQuizzes : QT.backToGame)}</button>`, "qz-mid", lastRight > 0); // "Right!" is part of the correction: Mr. Lin
       root.querySelector(".qz-stop")?.remove(); // the quiz is done: nothing left to dismiss
       // a small screen: the lanterns' picture goes first
       refit = () => {
@@ -304,7 +324,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       const w = document.createElement("div");
       w.className = "qz-warn-back";
       w.innerHTML = `<div class="qz-warn" role="alertdialog" aria-labelledby="qz-warn-t"><header class="gp-head qz-warn-head"><p class="gp-name">Mr. Lin</p>${lin.replace("qz-face", "gp-face")}</header><h2 id="qz-warn-t" class="qz-title">${esc(QT.stopTitle)}</h2>
-        <p class="qz-sub">${esc(QT.stopText)}</p>
+        <p class="qz-sub">${esc(opts.page ? QT.pageStop : QT.stopText)}</p>
         <div class="qz-buttons"><button class="qz-yes">${esc(QT.dismiss)}</button><button class="primary qz-no">${esc(QT.cont)}</button></div></div>`;
       root.append(w);
       w.querySelector<HTMLButtonElement>(".qz-no")!.focus();
@@ -313,6 +333,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       w.querySelector<HTMLButtonElement>(".qz-no")!.onclick = () => w.remove();
     }
 
-    choose();
+    if (opts.page && offered[0]) begin(offered[0]);
+    else choose();
   });
 }
