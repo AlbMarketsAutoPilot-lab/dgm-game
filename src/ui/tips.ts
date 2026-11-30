@@ -6,18 +6,22 @@
 //   T3 bump and T4 card (owner, 27 Nov 2026: a tip never shows unrelated): at the end of the same turn in which this
 //   person bumped someone (T3) or met a punishment the card could have cancelled, holding none (T4); never later.
 //   The others wait for a "quiet turn" (a person's turn where he says nothing at the start), in this order:
-//   T5 exact (the last square 6 or fewer squares away) · T2 tap · T6 records (after T2).
+//   T5 exact (the last square 6 or fewer squares away) · T2 tap · T6 records (after T2; M6: only while Math mode is on).
 // Storage: the list of tips shown, apart from the other saved data. Blocked storage: no tips at all (so they never
 // repeat every game); tampered storage: read as none shown. Neither ever shows an error.
+
+import { mathOn } from "../math/progress";
 
 /** The texts approved by the owner word for word (27 Nov 2026). */
 export const TIPS = {
   sixes: "Each 6 you roll opens the door to one more roll, and there is no end to such luck. All your rolls then join into a single move.",
   tap: "A wise traveller looks at the road before walking it. Tap any square on the board, and it will tell you what waits there.",
   bump: "On this road, each square has room for only one traveller: land on another, and they must return Home. Do not worry for them; they need no 6 to set off again.",
-  card: "A Bonus card is like an umbrella: light to carry, yet it can turn away your own bad luck. Some green squares, the Seaside and the Swap Market may place one in your hands.",
+  // M6 (owner, 30 Nov 2026): "the Seaside" taken out of the card tip: since M5 it never gives a card
+  card: "A Bonus card is like an umbrella: light to carry, yet it can turn away your own bad luck. Some green squares and the Swap Market may place one in your hands.",
   exact: "The last steps of a journey ask for the most care: only the exact number brings you into the festival. A 6 never ends the road, for it always asks for another roll.",
-  records: "The fastest journeys are remembered in the Records. But only a journey travelled without interruption is counted.",
+  // M6 (owner-approved, 30 Nov 2026; replaces the win-time tip): given only while Math mode is on
+  records: "Your math points and lanterns are kept in Math Quizzes, under your nickname.",
 } as const;
 
 export type TipId = keyof typeof TIPS;
@@ -96,7 +100,7 @@ export class Tips {
     for (const id of order) {
       if (shown.has(id)) continue;
       if (id === "exact" && !near) continue;
-      if (id === "records" && !shown.has("tap")) continue;
+      if (id === "records" && (!shown.has("tap") || !mathOn())) continue; // M6: only while Math mode is on
       return this.take(id);
     }
     return null;

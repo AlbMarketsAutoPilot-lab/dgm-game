@@ -6,7 +6,7 @@ const KEY = "dgm.tips.v1";
 let store: Map<string, string>;
 
 function storage(): void {
-  store = new Map();
+  store = new Map([["dgm.math.on.v1", "yes"]]); // Math mode on: the Math Quizzes tip (T6) is given only then (M6)
   vi.stubGlobal("localStorage", {
     getItem: (k: string) => store.get(k) ?? null,
     setItem: (k: string, v: string) => void store.set(k, v),
@@ -27,7 +27,8 @@ describe("Mr. Lin's tips", () => {
     const { TIPS } = await tips();
     expect(Object.keys(TIPS)).toEqual(["sixes", "tap", "bump", "card", "exact", "records"]);
     expect(TIPS.tap).toBe("A wise traveller looks at the road before walking it. Tap any square on the board, and it will tell you what waits there.");
-    expect(TIPS.records).toBe("The fastest journeys are remembered in the Records. But only a journey travelled without interruption is counted.");
+    expect(TIPS.card).toBe("A Bonus card is like an umbrella: light to carry, yet it can turn away your own bad luck. Some green squares and the Swap Market may place one in your hands."); // M6: the Seaside gives no card since M5
+    expect(TIPS.records).toBe("Your math points and lanterns are kept in Math Quizzes, under your nickname.");
   });
 
   it("shows each tip once on this device, across games", async () => {
@@ -65,6 +66,16 @@ describe("Mr. Lin's tips", () => {
     const got: (string | null)[] = [];
     for (let i = 0; i < 4; i++) { t.newTurn(); got.push(t.quiet(true)); }
     expect(got).toEqual([TIPS.exact, TIPS.tap, TIPS.records, null]);
+  });
+
+  it("never gives the Math Quizzes tip while Math mode is off (M6)", async () => {
+    storage();
+    store.delete("dgm.math.on.v1");
+    const { Tips, TIPS } = await tips();
+    const t = new Tips();
+    const got: (string | null)[] = [];
+    for (let i = 0; i < 3; i++) { t.newTurn(); got.push(t.quiet(true)); }
+    expect(got).toEqual([TIPS.exact, TIPS.tap, null]);
   });
 
   it("gives the bump and Bonus card tips at the end of the same turn, to the person it happened to, never later (owner, 27 Nov 2026)", async () => {

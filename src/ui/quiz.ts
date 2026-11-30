@@ -38,7 +38,7 @@ const QT = {
   cont: "Continue quiz",
   doneTitle: "Quiz complete! Bonus earned!",
   doneText: (r: number, n: number, p: number) =>
-    `You answered ${r} of ${n} questions right. You got ${pts(p)}! You can see your points, gifts and ratings in the Records.`,
+    `You answered ${r} of ${n} questions right. You got ${pts(p)}! You can see your points, gifts and ratings in Math Quizzes.`, // M6 (owner-approved, 30 Nov 2026)
   backToGame: "Back to the game",
   // M6 (owner-approved, 30 Nov 2026): a quiz started from the Quizzes page (no bonus; the best result of a chapter counts)
   pageStop: "If you stop now, this quiz is not saved.",

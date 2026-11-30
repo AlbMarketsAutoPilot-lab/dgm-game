@@ -164,7 +164,7 @@ async function newPerson(seat: number, t?: Talker): Promise<MathPerson | null> {
 }
 
 /**
- * After "Let's go!" while Math mode is on (owner, 29 Nov 2026: on for every person at the table or for nobody): each
+ * After "Play Game" while Math mode is on (owner, 29 Nov 2026: on for every person at the table or for nobody): each
  * person, in seat order, picks a saved nickname (E) or makes a new one (B, C, D); robots are never asked. A nickname is
  * picked by one seat only. Null: "Back", to the start screen; else each seat's nickname (null for robots).
  * "Back" on the age goes back to E, or to the start screen when E was not shown (no saved nickname free).

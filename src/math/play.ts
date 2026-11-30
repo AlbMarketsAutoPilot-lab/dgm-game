@@ -1,6 +1,6 @@
 // Math mode, the quiz in the game (M5, docs/prompts/MathMode.md §4): which chapters a nickname is offered and what is
 // kept after a quiz. No DOM, no game engine. Owner, 29 Nov 2026: a quiz dismissed before its 6th answer keeps nothing
-// (no bonus, nothing in the Records) and its chapter is offered again, from the beginning.
+// (no bonus, nothing in Math Quizzes) and its chapter is offered again, from the beginning.
 import { COURSE, loadChapter, type ChapterEntry } from "./course";
 import { courseFor, nextBlock, type MathPerson } from "./progress";
 import { chapterPoints } from "./records";
