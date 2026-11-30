@@ -16,6 +16,11 @@ const MT = {
   off: "By deactivating Math mode you will not receive Bonus cards and other game bonuses.",
   offYes: "Deactivate",
   offNo: "Changed my mind",
+  // M7 (owner-approved, 30 Nov 2026): deleting a nickname
+  delTitle: (nick: string) => `Delete ${nick}?`,
+  del: "Deleting this nickname takes its math points, lanterns and gifts off this device. It cannot be undone.",
+  delGame: " The saved game it plays in ends too.",
+  delYes: "Delete",
   ageTitle: "Your age",
   age: "How old are you? I ask so that I can show you the right math questions for your age, and keep your math progress.",
   older: "14 or older",
@@ -94,6 +99,16 @@ export async function confirmDeactivate(): Promise<boolean> {
     buttons: [{ label: MT.offYes, value: "off" }, { label: MT.offNo, value: "keep", primary: true }],
   });
   return v === "off";
+}
+
+/** M7 (owner-approved, 30 Nov 2026): Mr. Lin asks before a nickname is deleted; "Changed my mind" is the main button, so
+ * a quick tap keeps it. `inGame`: the nickname plays in the saved game, which then ends too. */
+export async function confirmDelete(nick: string, inGame: boolean): Promise<boolean> {
+  const v = await talk({
+    title: esc(MT.delTitle(nick)), text: esc(MT.del + (inGame ? MT.delGame : "")), art: artFor("lanterns", ""),
+    buttons: [{ label: MT.delYes, value: "delete" }, { label: MT.offNo, value: "keep", primary: true }],
+  });
+  return v === "delete";
 }
 
 /** The seat's token beside the title, on every screen size, so each person knows the question is theirs. In Math

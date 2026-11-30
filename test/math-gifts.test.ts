@@ -66,3 +66,17 @@ describe("the gifts", () => {
     expect(parsePerson(person({}, ["boba-tea"], "ramen-bowl"))?.gift).toBeNull();
   });
 });
+
+describe("Delete this nickname (M7)", () => {
+  it("takes that nickname off the device (any capitals) and keeps the others", async () => {
+    const { vi } = await import("vitest");
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) });
+    const { addPerson, deletePerson, loadPeople } = await import("../src/math/progress");
+    addPerson("Tiger", 10); addPerson("Dad", 14);
+    expect(deletePerson("tiger")).toBe(true);
+    expect(loadPeople().map((p) => p.nick)).toEqual(["Dad"]);
+    expect(deletePerson("Nobody")).toBe(false);
+    vi.unstubAllGlobals();
+  });
+});

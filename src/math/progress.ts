@@ -133,6 +133,13 @@ export function updatePerson(p: MathPerson): boolean {
   return savePeople(people);
 }
 
+/** Takes a nickname and all its math progress and gifts off this device (M7, "Delete this nickname"). False: no such
+ * nickname, or not kept (storage blocked). */
+export function deletePerson(nick: string): boolean {
+  const people = loadPeople(), rest = people.filter((q) => !sameNick(q.nick, nick));
+  return rest.length < people.length && savePeople(rest);
+}
+
 /** The saved person with this nickname, or null. */
 export function findPerson(nick: string): MathPerson | null {
   return loadPeople().find((q) => sameNick(q.nick, nick)) ?? null;

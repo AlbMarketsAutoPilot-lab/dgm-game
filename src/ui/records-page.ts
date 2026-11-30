@@ -6,12 +6,13 @@ import { newGifts, withGifts } from "../math/gifts";
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
 import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
-import { GRADES, blockFor, findPerson, updatePerson } from "../math/progress";
+import { GRADES, blockFor, deletePerson, findPerson, updatePerson } from "../math/progress";
 import { afterQuiz } from "../math/play";
 import { COURSE, loadChapter, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
 import { lantern, mark, showQuiz } from "./quiz";
-import { newNickname } from "./math-mode";
+import { confirmDelete, newNickname } from "./math-mode";
+import { clearGame, loadGame } from "./save";
 import { GT, showGifts } from "./gifts-page";
 
 export const RT = {
@@ -25,6 +26,7 @@ export const RT = {
   rating: (pc: number) => `Rating: ${pc}%`, // owner, 29 Nov 2026: under the name
   points: (p: number, t: number) => `Points: ${p} of ${t}`, // as in the quiz (M3)
   quizzes: "Quizzes",
+  remove: "Delete this nickname", // M7 (owner-approved, 30 Nov 2026), at the bottom of its Quizzes page
   detailsLine: "Each chapter with its 6 answers: ▲ right, ▼ wrong. A chapter taken again keeps its best result.", // 30 Nov 2026
   practise: "Practise this chapter",
   again: "Try this chapter again",
@@ -85,7 +87,7 @@ function quizzesPage(p: MathPerson, grade: string): string {
   let html = `<div class="r-gnav">${arrow(-1)}<h3 class="r-gname">${esc(GRADE_NAMES[grade])}</h3>${arrow(1)}</div>`
     + `<div class="r-dtop"><div class="r-card r-sum">${summary(sc)}</div><p class="r-dline">${line}</p></div>`;
   const chapters = COURSE.filter((e) => e.grade.id === grade);
-  if (!chapters.length) return html + `<div class="r-card r-gsoon">${lanternRow(0)}<p>${esc(RT.soon)}</p></div>`;
+  if (!chapters.length) return html + `<div class="r-card r-gsoon">${lanternRow(0)}<p>${esc(RT.soon)}</p></div>` + removeRow;
   let topic = "", lesson = "";
   for (const e of chapters) {
     if (e.topic.number !== topic) {
@@ -100,8 +102,15 @@ function quizzesPage(p: MathPerson, grade: string): string {
     }
     html += chapterCard(p, e);
   }
-  return html + (lesson ? "</div>" : "");
+  return html + (lesson ? "</div>" : "") + removeRow;
 }
+
+/** "Delete this nickname" (M7), at the very bottom of the nickname's Quizzes page, away from everything else. */
+const removeRow = `<div class="r-remove"><button class="r-del">${esc(RT.remove)}</button></div>`;
+
+/** Whether the saved game has this nickname at the table (deleting it ends that game too). */
+const inSavedGame = (nick: string): boolean =>
+  !!loadGame()?.nicks?.some((n) => n !== null && n.toLocaleLowerCase() === nick.toLocaleLowerCase());
 
 /** One nickname: its name and grade, its rating in %, its lanterns and its points (a nickname with no chapter done: N5
  * instead), and "Quizzes". */
@@ -184,6 +193,13 @@ export function showRecords(): Promise<void> {
             el.scrollTop = top; // back where the chapter was
             el.querySelector<HTMLButtonElement>(`.r-practise[data-ch="${c.dataset.ch}"]`)?.focus({ preventScroll: true });
           })));
+          // M7: Mr. Lin asks first; deleted, the list comes back without it (and a saved game it played in ends)
+          el.querySelector<HTMLButtonElement>(".r-del")!.onclick = () => void confirmDelete(p.nick, inSavedGame(p.nick)).then((yes) => {
+            if (!yes) return el.querySelector<HTMLButtonElement>(".r-del")?.focus({ preventScroll: true });
+            if (inSavedGame(p.nick)) clearGame();
+            deletePerson(p.nick);
+            list();
+          });
           el.querySelectorAll<HTMLButtonElement>(".r-arrow[data-grade]").forEach((a) => (a.onclick = () => {
             show(a.dataset.grade!);
             el.querySelector<HTMLButtonElement>(`.r-arrow[aria-label="${a.getAttribute("aria-label")}"]`)?.focus({ preventScroll: true });
@@ -194,7 +210,7 @@ export function showRecords(): Promise<void> {
     };
     const close = () => { document.removeEventListener("keydown", onKey); el.remove(); before?.focus?.({ preventScroll: true }); done(); };
     // Esc goes back a page; not while a quiz is open over it (the quiz has its own "Dismiss quiz")
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz, .gifts")) { e.preventDefault(); back(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz, .gifts, .math-layer")) { e.preventDefault(); back(); } };
     document.addEventListener("keydown", onKey);
     document.body.append(el);
     list();
