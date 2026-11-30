@@ -767,6 +767,10 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .gp-foot { display: flex; gap: inherit; } .gp-foot button { flex: 1 1 0; }
 .gp-ages .gp-cells { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 5–10 · 11–13 and "14 or older" */
 @container (min-width: 40rem) { .gp-ages .gp-cells { grid-template-columns: repeat(12, minmax(0, 1fr)); } } /* one row */
+/* a folded phone (M6 check): 4 columns, 5–8 · 9–12 · 13 and "14 or older", so no button is narrower than 40 px */
+@container (max-width: 17.5rem) { .gp-ages .gp-cells { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* a folded phone held sideways: slightly lower age buttons, so the words above them need not scroll */
+@media (max-height: 300px) { .gp-ages button { min-height: 2.5rem; padding-block: 0; } }
 /* Screen E, the saved nicknames (M4): as many columns as fit; many nicknames scroll inside their grid, never the words,
    and "A new nickname" · "Back" stay in view under them */
 .gp-names .gp-cells { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); max-height: 42cqh; overflow-y: auto; padding: .125rem .125rem .3125rem; }
