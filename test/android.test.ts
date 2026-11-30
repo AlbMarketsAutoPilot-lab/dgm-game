@@ -52,7 +52,7 @@ describe("the Back button (B2)", () => {
     const doc = (layer: boolean) => ({
       querySelector: (sel: string) => {
         if (sel === ".math-layer") return layer ? {} : null;
-        if (sel.includes(".album-top .r-back")) return { click: () => { clicked = "back"; } };
+        if (sel.includes(".page-top .r-back")) return { click: () => { clicked = "back"; } };
         return null;
       },
     }) as unknown as Pick<Document, "querySelector">;

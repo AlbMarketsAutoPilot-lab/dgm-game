@@ -62,7 +62,7 @@ const darkLantern = (x: number, y: number, standing = false) => {
 /** A wisp of smoke curling up from (x, y). */
 const smoke = (x: number, y: number) => [0, 1.3].map((dl) => `<g${A("puff", { d: 2.6, dl, x: 8, y: -16, s: 1.8 })}><path d="M${x} ${y}q-3-4 0-7t0-7" fill="none" stroke="#cfd3e6" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></g>`).join("");
 
-// ---- The sixes postcards (owner, 26 Nov 2026): 3, 4, 5 or 6 dice, every one showing 6, on a wooden table ----
+// ---- Three sixes (owner, 26 Nov 2026): 3 dice, every one showing 6, on a wooden table (Mr. Lin's sixes tip) ----
 /** One die seen from the front and a little above: the 6 on the front face, its top and right side in shade. */
 const die3d = (x: number, y: number, k = 1, tilt = 0) => {
   const w = 18 * k, d = 5.5 * k, r = 2.4 * k;
@@ -79,9 +79,6 @@ const die3d = (x: number, y: number, k = 1, tilt = 0) => {
 const sixes = (n: number) => {
   const spots: Record<number, [number, number, number, number][]> = { // x, y, size, tilt: every die stands on the table
     3: [[20, 55, 1.05, -4], [41, 53, 1.05, 3], [62, 56, 1.05, -2]],
-    4: [[24, 43, 0.92, 3], [52, 43, 0.92, -3], [14, 64, 0.98, -2], [62, 64, 0.98, 4]],
-    5: [[12, 45, 0.84, -3], [39, 44, 0.84, 2], [66, 45, 0.84, -2], [25, 65, 0.92, 3], [55, 66, 0.92, -3]],
-    6: [[10, 46, 0.8, 2], [38, 45, 0.8, -3], [66, 46, 0.8, 3], [8, 67, 0.84, -2], [38, 67, 0.84, 3], [68, 67, 0.84, -2]],
   };
   let t = `<rect x="-10" y="-10" width="120" height="120" fill="#f6ecd6"/>`
     + `<path d="M-10 52H110V110H-10z" fill="${C.brown}"/><path d="M-10 52H110" ${S}/>`
@@ -94,24 +91,9 @@ const sixes = (n: number) => {
 };
 
 export const LANTERN_ART: Record<string, Art> = {
-  "sixes-3": { // the postcard "Three Sixes" (owner, 26 Nov 2026): 3 dice, all showing 6
+  "sixes-3": { // "Three Sixes" (owner, 26 Nov 2026): 3 dice, all showing 6; the picture of Mr. Lin's sixes tip
     box: "0 0 100 100",
     svg: sixes(3),
-    css: "",
-  },
-  "sixes-4": { // the postcard "Four Sixes" (owner, 26 Nov 2026): 4 dice, all showing 6
-    box: "0 0 100 100",
-    svg: sixes(4),
-    css: "",
-  },
-  "sixes-5": { // the postcard "Five Sixes" (owner, 26 Nov 2026): 5 dice, all showing 6
-    box: "0 0 100 100",
-    svg: sixes(5),
-    css: "",
-  },
-  "sixes-6": { // the postcard "Six Sixes" (owner, 26 Nov 2026): 6 dice, all showing 6
-    box: "0 0 100 100",
-    svg: sixes(6),
     css: "",
   },
   "lantern-out": { // The Flame Goes Out (owner, 26 Nov 2026; replaces "Forgot Your Keys"): an evening street of an old town;

@@ -1,16 +1,19 @@
 // The Records page (M6, docs/prompts/MathMode.md §5, owner 29 Nov 2026): the math points and lanterns of each nickname on
 // this device. It replaces the win times of Step I phase E: all win timers and time measuring are gone. Over the whole
-// screen, like the postcard album; opened from the start screen and from the win popup, "Back" closes it.
+// screen; opened from the start screen and from the win popup, "Back" closes it.
 // Every text a player sees is owner-approved, word for word.
+import { newGifts, withGifts } from "../math/gifts";
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
 import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
-import { GRADES, blockFor, findPerson, updatePerson } from "../math/progress";
+import { GRADES, blockFor, deletePerson, findPerson, updatePerson } from "../math/progress";
 import { afterQuiz } from "../math/play";
 import { COURSE, loadChapter, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
 import { lantern, mark, showQuiz } from "./quiz";
-import { newNickname } from "./math-mode";
+import { confirmDelete, newNickname } from "./math-mode";
+import { clearGame, loadGame } from "./save";
+import { GT, showGifts } from "./gifts-page";
 
 export const RT = {
   button: "Math Quizzes", // M6 (owner, 30 Nov 2026): replaces "Records" on the start screen and in the win popup
@@ -23,6 +26,7 @@ export const RT = {
   rating: (pc: number) => `Rating: ${pc}%`, // owner, 29 Nov 2026: under the name
   points: (p: number, t: number) => `Points: ${p} of ${t}`, // as in the quiz (M3)
   quizzes: "Quizzes",
+  remove: "Delete this nickname", // M7 (owner-approved, 30 Nov 2026), at the bottom of its Quizzes page
   detailsLine: "Each chapter with its 6 answers: ▲ right, ▼ wrong. A chapter taken again keeps its best result.", // 30 Nov 2026
   practise: "Practise this chapter",
   again: "Try this chapter again",
@@ -83,7 +87,7 @@ function quizzesPage(p: MathPerson, grade: string): string {
   let html = `<div class="r-gnav">${arrow(-1)}<h3 class="r-gname">${esc(GRADE_NAMES[grade])}</h3>${arrow(1)}</div>`
     + `<div class="r-dtop"><div class="r-card r-sum">${summary(sc)}</div><p class="r-dline">${line}</p></div>`;
   const chapters = COURSE.filter((e) => e.grade.id === grade);
-  if (!chapters.length) return html + `<div class="r-card r-gsoon">${lanternRow(0)}<p>${esc(RT.soon)}</p></div>`;
+  if (!chapters.length) return html + `<div class="r-card r-gsoon">${lanternRow(0)}<p>${esc(RT.soon)}</p></div>` + removeRow;
   let topic = "", lesson = "";
   for (const e of chapters) {
     if (e.topic.number !== topic) {
@@ -98,8 +102,15 @@ function quizzesPage(p: MathPerson, grade: string): string {
     }
     html += chapterCard(p, e);
   }
-  return html + (lesson ? "</div>" : "");
+  return html + (lesson ? "</div>" : "") + removeRow;
 }
+
+/** "Delete this nickname" (M7), at the very bottom of the nickname's Quizzes page, away from everything else. */
+const removeRow = `<div class="r-remove"><button class="r-del">${esc(RT.remove)}</button></div>`;
+
+/** Whether the saved game has this nickname at the table (deleting it ends that game too). */
+const inSavedGame = (nick: string): boolean =>
+  !!loadGame()?.nicks?.some((n) => n !== null && n.toLocaleLowerCase() === nick.toLocaleLowerCase());
 
 /** One nickname: its name and grade, its rating in %, its lanterns and its points (a nickname with no chapter done: N5
  * instead), and "Quizzes". */
@@ -107,7 +118,8 @@ function card(p: MathPerson, i: number): string {
   const sc = scoreOf(p), any = sc.chapters.length > 0;
   return `<article class="r-card r-nick"><h3>${esc(p.nick)}</h3><p class="r-grade-now">${esc(GRADE_NAMES[gradeOf(p)])}</p>`
     + (any ? summary(sc) : `${lanternRow(0)}<p class="r-nothing">${esc(RT.nothing)}</p>`)
-    + `<button class="r-details primary" data-i="${i}">${esc(RT.quizzes)}</button></article>`;
+    + `<div class="r-btns"><button class="r-details primary" data-i="${i}">${esc(RT.quizzes)}</button>`
+    + `<button class="r-gifts primary" data-i="${i}">${esc(GT.button)}</button></div></article>`; // M7: that player's gifts
 }
 
 /** Every nickname on this device, in the order they were made (each person's own progress, not a ranking). */
@@ -129,8 +141,9 @@ async function takeQuiz(nick: string, chapter: string): Promise<void> {
   const r = await showQuiz(document.body, [e], {
     page: { best: p.done[e.id] !== undefined ? chapterPoints(p.done[e.id]) : null },
     block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+    gifts: (r) => newGifts(p, withGifts(afterQuiz(p, r, ch.kind))).map((g) => g.id), // M7: "You unlocked a gift!"
   });
-  if (r?.done) updatePerson(afterQuiz(p, r, ch.kind));
+  if (r?.done) updatePerson(withGifts(afterQuiz(p, r, ch.kind))); // M7: the gifts its points now reach are kept
 }
 
 /** The win times of Step I phase E, no longer kept (M6): taken off the device. */
@@ -149,17 +162,17 @@ export function dropWinTimes(): void {
 export function showRecords(): Promise<void> {
   return new Promise((done) => {
     const el = document.createElement("div");
-    el.className = "album records"; // the album's page: over everything, Back at the top
+    el.className = "page records"; // a full page: over everything, Back at the top
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-modal", "true");
     const before = document.activeElement as HTMLElement | null;
     let back: () => void = () => {};
     const page = (title: string, body: string, onBack: () => void, extra = "") => {
       el.setAttribute("aria-label", title);
-      el.innerHTML = `<div class="album-top"><h2>${esc(title)}</h2><div class="r-topb">${extra}<button class="primary r-back">${RT.back}</button></div></div>${body}`;
+      el.innerHTML = `<div class="page-top"><h2>${esc(title)}</h2><div class="r-topb">${extra}<button class="primary r-back">${RT.back}</button></div></div>${body}`;
       el.scrollTop = 0;
       back = onBack;
-      const b = el.querySelector<HTMLButtonElement>(".album-top .r-back")!;
+      const b = el.querySelector<HTMLButtonElement>(".page-top .r-back")!;
       b.onclick = () => back();
       b.focus({ preventScroll: true });
     };
@@ -168,6 +181,7 @@ export function showRecords(): Promise<void> {
       page(RT.title, people.length ? listOf(people) : none(), close);
       // "New nickname" (owner, 30 Nov 2026): the age and the nickname in Mr. Lin's panel, then the list again
       el.querySelector<HTMLButtonElement>(".r-new")!.onclick = () => void newNickname().then(() => list());
+      el.querySelectorAll<HTMLButtonElement>(".r-gifts").forEach((b) => (b.onclick = () => void showGifts(people[Number(b.dataset.i)].nick).then(() => list())));
       el.querySelectorAll<HTMLButtonElement>(".r-details").forEach((b) => (b.onclick = () => {
         const nick = people[Number(b.dataset.i)].nick;
         const show = (grade: string) => {
@@ -179,6 +193,13 @@ export function showRecords(): Promise<void> {
             el.scrollTop = top; // back where the chapter was
             el.querySelector<HTMLButtonElement>(`.r-practise[data-ch="${c.dataset.ch}"]`)?.focus({ preventScroll: true });
           })));
+          // M7: Mr. Lin asks first; deleted, the list comes back without it (and a saved game it played in ends)
+          el.querySelector<HTMLButtonElement>(".r-del")!.onclick = () => void confirmDelete(p.nick, inSavedGame(p.nick)).then((yes) => {
+            if (!yes) return el.querySelector<HTMLButtonElement>(".r-del")?.focus({ preventScroll: true });
+            if (inSavedGame(p.nick)) clearGame();
+            deletePerson(p.nick);
+            list();
+          });
           el.querySelectorAll<HTMLButtonElement>(".r-arrow[data-grade]").forEach((a) => (a.onclick = () => {
             show(a.dataset.grade!);
             el.querySelector<HTMLButtonElement>(`.r-arrow[aria-label="${a.getAttribute("aria-label")}"]`)?.focus({ preventScroll: true });
@@ -189,7 +210,7 @@ export function showRecords(): Promise<void> {
     };
     const close = () => { document.removeEventListener("keydown", onKey); el.remove(); before?.focus?.({ preventScroll: true }); done(); };
     // Esc goes back a page; not while a quiz is open over it (the quiz has its own "Dismiss quiz")
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz")) { e.preventDefault(); back(); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz, .gifts, .math-layer")) { e.preventDefault(); back(); } };
     document.addEventListener("keydown", onKey);
     document.body.append(el);
     list();

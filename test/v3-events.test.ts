@@ -32,6 +32,7 @@ describe("v3 events: the whole story of every game", () => {
             case "move": case "jump": expect(pos[e.player]).toBe(e.from); pos[e.player] = e.to; break;
             case "swap": [pos[e.player], pos[e.other]] = [pos[e.other], pos[e.player]]; break;
             case "bump": expect(pos[e.victim]).toBe(e.square); pos[e.victim] = 0; break;
+            case "bounced": expect(pos[e.player]).toBe(e.square); pos[e.player] = 0; break; // M7: the Forest sends the lander Home
             case "card": cards[e.player]++; if (e.from !== undefined) cards[e.from]--; break;
             case "cardUsed": cards[e.player]--; break;
           }
@@ -93,8 +94,12 @@ describe("v3 events: the moments, in order", () => {
     const g = new Game3(LF, { players: 1, dice: scripted([3]), robots: [true], setup: [{ pos: 21, home: false, cards: 0, done: [true, true, false, true, true, true] }] });
     expect(runTurn3(g, robot).filter((e) => e.type !== "turn").map((e) => e.type)).toEqual(["roll", "move"]);
   });
-  it("the Forest's shelter: a player landing there shares the square", () => {
-    expect(oneTurn([3], [{ pos: 22 }, { pos: 25, safe: true }]).ev.at(-1)).toEqual({ type: "shared", player: 0, other: 1, square: 25 });
+  it("the Forest's shelter (M7): the one who lands goes back Home, and nothing more happens to them", () => {
+    const { ev } = oneTurn([3], [{ pos: 22 }, { pos: 25, safe: true }]);
+    expect(ev.at(-1)).toEqual({ type: "bounced", player: 0, other: 1, square: 25 });
+    expect(ev.some((e) => e.type === "bump")).toBe(false);
+    const card = oneTurn([2], [{ pos: 28 }, { pos: 30, safe: true }]).ev; // square 30 gives a Bonus card: not to the one bounced
+    expect(card.filter((e) => e.type === "square" || e.type === "card")).toEqual([]);
   });
   it("the Seaside with nobody within 10 squares in front: nothing", () => {
     expect(oneTurn([4], [{ pos: 54, done: [true, true, true, true, false, true] }, { pos: 70 }], () => true).ev.at(-1)).toEqual({ type: "areaNone", player: 0, area: 4 });

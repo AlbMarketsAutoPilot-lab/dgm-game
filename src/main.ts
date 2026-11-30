@@ -36,6 +36,12 @@ function menu(): void {
 dropWinTimes();
 // M6 (owner, 30 Nov 2026): Mr. Lin no longer asks about Math mode before the start screen; he first invites in the game.
 dropMathAsked();
+// M7 (owner, 30 Nov 2026): the Postcards are eliminated completely; the postcards kept on this device are taken off.
+try {
+  localStorage.removeItem("dgm.postcards.v1");
+} catch {
+  // storage blocked: nothing was kept there either
+}
 
 // The first time on this device: the short "How to play" guide, then the start screen.
 document.fonts.load('100px "Patrick Hand"').finally(() => void (guideSeen() ? Promise.resolve() : showGuide()).then(menu));

@@ -8,7 +8,7 @@ import { simulate3 } from "../tools/sim/engine3.mjs";
 interface P3 {
   pos: number; home: boolean; cards: number; stuck: boolean; skip: number; slow: boolean; dbl: boolean; safe: boolean;
   boat: boolean; tries: number; done: boolean[]; bumped: number; waitHome: number; waitTree: number; sixRuns: number[];
-  used: Record<string, number>; got: Record<string, number>; refused: Record<string, number>; shared: number; extra: boolean;
+  used: Record<string, number>; got: Record<string, number>; refused: Record<string, number>; bounced: number; extra: boolean;
 }
 // Areas: 0 Home Town, 1 Countryside, 2 Forest, 3 Mountains, 4 Seaside, 5 Big City.
 const HT = 0, CS = 1, FO = 2, MO = 3, SE = 4, BC = 5;
@@ -167,9 +167,16 @@ describe("v3 simulator: area bonuses (R16; Math mode M5, owner 29 Nov 2026: peop
     const [n] = play({ dice: [3, 4], turns: 1, setup: [{ pos: 8, done: fresh(CS) }], types: ["noquiz"] });
     expect([n.pos, n.done[CS], n.refused.area]).toEqual([11, true, 1]);
   });
-  it("Forest: while you stay in the Forest, nobody can bump you (the player landing shares the square)", () => {
+  it("Forest (M7): nobody can bump you there; the one who lands on you goes back Home instead, robots too", () => {
     const P = play({ dice: [3], turns: 1, setup: [{ pos: 22 }, { pos: 25, safe: true }], types: ["robot", "quiz"] });
-    expect([P[0].pos, P[1].pos, P[1].bumped, P[1].shared]).toEqual([25, 25, 0, 1]);
+    expect([P[0].pos, P[0].home, P[0].bumped, P[1].pos, P[1].bumped, P[1].bounced]).toEqual([0, false, 1, 25, 0, 1]);
+    const N = play({ dice: [3], turns: 1, setup: [{ pos: 22 }, { pos: 25, safe: true }], types: ["quiz", "quiz"] });
+    expect([N[0].pos, N[0].home, N[1].pos, N[1].bounced]).toEqual([0, false, 25, 1]); // a person too
+    // nothing more happens to the one bounced: no Bonus card from square 30, no jump on from square 17
+    const C = play({ dice: [2], turns: 1, setup: [{ pos: 28 }, { pos: 30, safe: true }], types: ["robot", "quiz"] });
+    expect([C[0].pos, C[0].cards, C[0].got.square]).toEqual([0, 0, 0]);
+    const J = play({ dice: [3], turns: 1, setup: [{ pos: 14 }, { pos: 33, safe: true }], types: ["robot", "quiz"] });
+    expect([J[0].pos, J[1].pos, J[1].bounced]).toEqual([0, 33, 1]); // square 17 jumps to 33: bounced Home there
     const O = play({ dice: [3], turns: 1, setup: [{ pos: 40 }, { pos: 43, safe: true }], types: ["robot", "quiz"] });
     expect([O[0].pos, O[1].pos, O[1].bumped]).toEqual([43, 0, 1]); // out of the Forest: bumped as usual
     const [e] = play({ dice: [4], turns: 1, setup: [{ pos: 21, done: fresh(FO) }], types: Q });

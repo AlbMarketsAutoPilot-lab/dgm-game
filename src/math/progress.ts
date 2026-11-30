@@ -1,5 +1,5 @@
-// Math mode, what the device keeps (M4, docs/prompts/MathMode.md §1 and §7): apart from the saved game, the Records and
-// the postcards, and only on this device (C1). Blocked or tampered storage never gives an error: the game goes on.
+// Math mode, what the device keeps (M4, docs/prompts/MathMode.md §1 and §7): apart from the saved game and the other small
+// settings, and only on this device (C1). Blocked or tampered storage never gives an error: the game goes on.
 
 /** M4's "Math mode?" question before the start screen was removed in M6 (owner, 30 Nov 2026); its flag is taken off. */
 const ASKED = "dgm.math.asked.v1";
@@ -131,6 +131,13 @@ export function updatePerson(p: MathPerson): boolean {
   if (i < 0) return false;
   people[i] = p;
   return savePeople(people);
+}
+
+/** Takes a nickname and all its math progress and gifts off this device (M7, "Delete this nickname"). False: no such
+ * nickname, or not kept (storage blocked). */
+export function deletePerson(nick: string): boolean {
+  const people = loadPeople(), rest = people.filter((q) => !sameNick(q.nick, nick));
+  return rest.length < people.length && savePeople(rest);
 }
 
 /** The saved person with this nickname, or null. */

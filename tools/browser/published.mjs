@@ -209,13 +209,13 @@ export async function checkPublished(browser, pub, report) {
 
   // 3. Tampered or blocked storage: no crash, nothing runs, no Continue for a broken save
   for (const [name, setup] of [
-    ["broken values", () => { localStorage.setItem("dgm.postcards.v1", "{not json"); localStorage.setItem("dgm.game.v1", '{"v":1,"board":"__proto__"}'); }],
-    ["markup in the data", () => { localStorage.setItem("dgm.postcards.v1", JSON.stringify(['<img src=x onerror="window.__x=1">'])); localStorage.setItem("dgm.game.v1", JSON.stringify({ v: 1, board: "short", answers: ["<b>"] })); }],
+    ["broken values", () => { localStorage.setItem("dgm.math.v1", "{not json"); localStorage.setItem("dgm.game.v1", '{"v":1,"board":"__proto__"}'); }],
+    ["markup in the data", () => { localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [{ nick: '<img src=x onerror="window.__x=1">', age: 10, done: {}, block: {}, gifts: ["<b>"], gift: "<b>" }] })); localStorage.setItem("dgm.game.v1", JSON.stringify({ v: 1, board: "short", answers: ["<b>"] })); }],
   ]) {
     const { ctx, page, errors } = await newPage(browser);
     await page.goto(url + "/"); await page.evaluate(setup); await page.reload();
     await page.waitForSelector(".setup .go");
-    await page.click(".album-open"); await page.waitForSelector(".album");
+    await page.click(".records-open"); await page.waitForSelector(".records");
     const ran = await page.evaluate(() => !!window.__x), cont = await page.locator(".continue").count();
     report.add(G, `tampered storage (${name}): no error, nothing runs, no Continue`, !errors.length && !ran && !cont, [...errors, ran && "script ran", cont && "Continue shown"].filter(Boolean).join(", "));
     await ctx.close();
@@ -254,7 +254,6 @@ export async function checkPublished(browser, pub, report) {
     };
     await page.goto(url + "/"); await page.waitForSelector(".howto"); await scan("the guide");
     await page.keyboard.press("Escape"); await page.waitForSelector(".setup .go"); await scan("the start screen");
-    await page.click(".album-open"); await scan("the postcard album"); await page.keyboard.press("Escape");
     // Math Quizzes (M6)
     await page.click(".records-open"); await page.waitForSelector(".records"); await scan("Math Quizzes"); await page.keyboard.press("Escape");
     await page.click(".setup .go"); await page.locator(".guide-panel button", { hasText: "Let's go" }).waitFor(); await scan("the game screen with Mr. Lin's panel");

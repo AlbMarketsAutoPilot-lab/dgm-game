@@ -380,24 +380,10 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .pop-art > svg, .pop-art .art { position: relative; filter: drop-shadow(0 .25rem .1875rem rgba(43, 18, 72, .35)); }
 @media (prefers-reduced-motion: reduce) { .pop-art::before, .pop-art::after { animation: none; } }
 
-/* ---- Journey postcards (GCD §12) and the album ---- */
-.pc { position: relative; width: 100%; aspect-ratio: 3 / 2; display: grid; grid-template-columns: 42% 1fr; gap: .625rem; padding: .625rem;
-  background: #fffdf6; border: .1875rem solid var(--ink); border-radius: .75rem; box-shadow: 0 .3125rem 0 rgba(75, 35, 119, .25); color: var(--ink); text-align: center; }
-.pc .pic { border: .1875rem solid var(--ink); border-radius: .5rem; overflow: hidden; background: var(--paper); align-self: center; aspect-ratio: 1; }
-.pc .pic .art { width: 100%; height: 100%; display: block; }
-.pc .side { position: relative; display: flex; flex-direction: column; justify-content: center; border-left: .125rem dashed rgba(75, 35, 119, .35); padding-left: .625rem; }
-.pc h3 { margin: 0; font-weight: normal; font-size: 1.3rem; line-height: 1.05; }
-.pc p { margin: .375rem 0 0; font-size: 1rem; line-height: 1.2; }
-.pc .post { position: absolute; right: 0; top: 0; width: 1.875rem; height: 2.25rem; border: .125rem dashed var(--ink); border-radius: .1875rem; background: #f2c230; }
-.pc .mark { position: absolute; right: 1.375rem; top: 1.375rem; width: 2.125rem; height: 2.125rem; border: .125rem solid rgba(75, 35, 119, .45); border-radius: 50%; }
-.pc.locked { background: var(--paper-2); }
-.pc.locked .pic { opacity: .18; filter: grayscale(1); }
-.pc.locked h3 { opacity: .6; } .pc.locked .post { background: #e0d6c0; }
-.pc .how { font-size: .9rem; opacity: .85; }
-.album { position: fixed; inset: 0; z-index: 10; overflow: auto; background: var(--paper); padding: 0 calc(.75rem + var(--cut-r, 0px)) calc(1.875rem + var(--cut-b, 0px)) calc(.75rem + var(--cut-l, 0px)); border-top: var(--cut-t, 0px) solid var(--paper); }
-.album-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0; background: var(--paper); border-bottom: .125rem dashed rgba(75, 35, 119, .3); }
-.album-top h2 { margin: 0; font-weight: normal; font-size: 1.8rem; } .album-top h2 span { font-size: 1.2rem; opacity: .8; }
-.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: .875rem; max-width: 62.5rem; margin: .875rem auto 0; }
+/* ---- A full page over everything (Math Quizzes): Back at the top ---- */
+.page { position: fixed; inset: 0; z-index: 10; overflow: auto; background: var(--paper); padding: 0 calc(.75rem + var(--cut-r, 0px)) calc(1.875rem + var(--cut-b, 0px)) calc(.75rem + var(--cut-l, 0px)); border-top: var(--cut-t, 0px) solid var(--paper); }
+.page-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 0; background: var(--paper); border-bottom: .125rem dashed rgba(75, 35, 119, .3); }
+.page-top h2 { margin: 0; font-weight: normal; font-size: 1.8rem; } .page-top h2 span { font-size: 1.2rem; opacity: .8; }
 
 
 
@@ -418,7 +404,6 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 }
 @media (orientation: landscape) and (max-height: 420px) {
   .setup .go, .setup .s-main .records-open { font-size: 1.35rem; padding-inline: 1.25rem; }
-  .setup .album-open { font-size: 1.05rem; padding-inline: .75rem; }
   .setup .sub { display: none; }
 }
 /* Very narrow (folded phones) or very short (phones held sideways): no balancing space opposite Leave */
@@ -469,12 +454,12 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .g-art { grid-row: 1 / span 3; width: 5rem; } .g-art.shot { width: auto; max-width: 14rem; height: auto; margin-top: 0; } .g-art.shot img { width: 100%; height: auto; max-height: 50vh; object-fit: contain; }
   .g-dots, .g-buttons { grid-column: 1 / -1; justify-self: center; } .g-step, .g-card h2 { padding-right: 4rem; }
 }
-/* Postcards and How to play: side by side under "Let's go!" */
+/* How to play, under "Play Game" and "Math Quizzes" */
 .setup .s-more { display: flex; gap: .5rem; justify-content: center; flex: 0 1 auto; }
 .setup .s-more button { flex: 0 1 auto; font-size: 1.05rem; padding-inline: .75rem; white-space: nowrap; }
 @media (max-width: 360px) { .setup .s-more button { font-size: .95rem; padding-inline: .5rem; } }
 
-/* ---- The Records (M6): the album's page; its layout is built screen by screen ---- */
+/* ---- The Records (M6): a full page; its layout is built screen by screen ---- */
 .setup .s-more { flex-wrap: wrap; }
 .records { display: flex; flex-direction: column; }
 /* a paper card, as the quiz's (the board's soft paper, a gold rim) */
@@ -491,7 +476,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .records .r-rating { margin: 0; font-size: 1.3rem; }
 .records .r-grade-now { margin: -.125rem 0 0; font-size: 1.2rem; opacity: .8; }
 .records .r-topb { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
-.records .album-top h2 { white-space: nowrap; }
+.records .page-top h2 { white-space: nowrap; }
 .records .r-topb { flex-wrap: nowrap; flex: 0 0 auto; }
 /* "New nickname": under the page's words, above the nicknames */
 .records .r-newrow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .875rem; max-width: 62.5rem; width: 100%; margin: .75rem auto 0; }
@@ -501,24 +486,25 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 @media (min-width: 1100px) and (min-height: 760px) { .records .r-none-card .r-new { font-size: 1.4rem; } }
 @media (max-height: 420px) { .records .r-none-card .r-new { grid-column: 2; justify-self: start; margin-top: .5rem; } .records .r-newrow { margin-top: .5rem; } }
 @media (max-height: 340px) {
-  .records.album { padding-bottom: calc(.5rem + var(--cut-b, 0px)); } .records.album .album-top { padding-block: .375rem; }
-  .records.album .r-none { padding: 0; } .records.album .r-none-card { padding: .25rem 1rem; row-gap: 0; grid-template-columns: minmax(7rem, 8.5rem) 1fr; }
-  .records.album .r-none-card h3 { font-size: 1.25rem; } .records.album .r-none-card p { font-size: .95rem; line-height: 1.3; }
-  .records.album .r-none-card .r-new { margin-top: .375rem; padding-block: .125rem; font-size: 1.05rem; }
+  .records.page { padding-bottom: calc(.5rem + var(--cut-b, 0px)); } .records.page .page-top { padding-block: .375rem; }
+  .records.page .r-none { padding: 0; } .records.page .r-none-card { padding: .25rem 1rem; row-gap: 0; grid-template-columns: minmax(7rem, 8.5rem) 1fr; }
+  .records.page .r-none-card h3 { font-size: 1.25rem; } .records.page .r-none-card p { font-size: .95rem; line-height: 1.3; }
+  .records.page .r-none-card .r-new { margin-top: .375rem; padding-block: .125rem; font-size: 1.05rem; }
 }
 .records .r-nothing { margin: 0; font-size: 1.1rem; line-height: 1.35; opacity: .85; }
-.records .r-details { margin-top: .25rem; min-width: 9rem; }
+.records .r-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .25rem; }
+.records .r-details, .records .r-gifts { min-width: 7.5rem; }
 /* sideways phones: compact cards, the lanterns beside the name and the points */
 @media (max-height: 420px) {
   .records .r-head { margin-top: .5rem; } .records .r-intro { font-size: 1.15rem; } .records .r-rule { font-size: .95rem; }
   .records .r-list { gap: .625rem; margin-top: .625rem; }
   /* left: the name, the points, "Details"; right: "Rating: 73%" above the lanterns (owner, 29 Nov 2026) */
-  .records .r-nick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 11rem); grid-template-areas: "name rating" "grade lan" "points lan" "go lan"; column-gap: .75rem; row-gap: .125rem; align-items: center; justify-items: start; text-align: left; padding: .625rem .875rem; }
+  .records .r-nick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8.5rem, 11rem); grid-template-areas: "name rating" "grade lan" "points lan" "go go"; column-gap: .75rem; row-gap: .125rem; align-items: center; justify-items: start; text-align: left; padding: .625rem .875rem; }
   .records .r-nick h3 { grid-area: name; } .records .r-nick .r-grade-now { grid-area: grade; margin: 0; } .records .r-nick .r-rating { grid-area: rating; justify-self: center; }
-  .records .r-nick .lantern-row { grid-area: lan; } .records .r-nick .r-points, .records .r-nick .r-nothing { grid-area: points; } .records .r-nick .r-details { grid-area: go; margin-top: .25rem; }
-  .records .r-nick:not(:has(.r-rating)) { grid-template-areas: "name lan" "grade lan" "points lan" "go lan"; }
+  .records .r-nick .lantern-row { grid-area: lan; } .records .r-nick .r-points, .records .r-nick .r-nothing { grid-area: points; } .records .r-nick .r-btns { grid-area: go; margin-top: .25rem; justify-content: flex-start; flex-wrap: nowrap; }
+  .records .r-nick:not(:has(.r-rating)) { grid-template-areas: "name lan" "grade lan" "points lan" "go go"; }
   .records .r-nick h3 { font-size: 1.35rem; } .records .r-points, .records .r-rating { font-size: 1.15rem; } .records .r-nothing { font-size: 1rem; }
-  .records .r-details { margin-top: 0; min-width: 7.5rem; padding-block: .375rem; font-size: 1.1rem; }
+  .records .r-details, .records .r-gifts { margin-top: 0; min-width: 6rem; padding-block: .375rem; font-size: 1.1rem; }
 }
 /* Details of one nickname: the rating card and the line, then the chapters done, by grade */
 .records { --easy: #dfeccf; --medium: #f6e7bd; --hard: #f5dccb; } /* the quiz's soft washes */
@@ -671,8 +657,6 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 @container (max-height: 9rem) { .notes .note .tok { display: none; } }
 .notes .note .tok { width: 1.5em; height: 1.5em; flex: 0 0 auto; }
 .notes .note.good { background: #eef6e8; } .notes .note.bad { background: #fbece6; }
-/* The album shows one set per destination, under its name (Step I phase C6) */
-.album-dest { max-width: 62.5rem; margin: .875rem auto 0; font-weight: normal; font-size: 1.35rem; color: var(--ink); }
 
 /* Mr. Lin's figure (Step I phase C7, owner 26 Nov 2026): the owner's picture in a round medallion with a gold ring,
    breathing gently; still with "reduce motion" */
@@ -790,3 +774,48 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .gp-note { margin: .375rem 0 0; padding: .25rem .625rem; font-size: 1.05rem; line-height: 1.25; color: #9c2b20; background: #f6e0d8;
   border-left: .375rem solid var(--bad); border-radius: .5rem; }
 .gp-note[hidden] { display: none; }
+
+/* ---- The Gifts (M7): the Math Quizzes page's look: paper cards with a gold rim ---- */
+.gifts { display: flex; flex-direction: column; }
+.gifts .r-card { background: #fffaf0; border: .1875rem solid #d9a92a; border-radius: 1.25rem; box-shadow: 0 .3125rem 0 rgba(75, 35, 119, .16); }
+.gifts .g-head { max-width: 62.5rem; width: 100%; margin: .875rem auto 0; }
+.gifts .g-head p { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.gifts .g-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: .875rem; max-width: 62.5rem; width: 100%; margin: .875rem auto 0; }
+.gifts .g-nick { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; padding: .875rem 1rem 1.125rem; text-align: center; }
+.gifts .g-nick h3 { margin: 0 0 .125rem; font-weight: normal; font-size: 1.6rem; line-height: 1.15; overflow-wrap: anywhere; }
+.gifts .g-line { margin: 0; font-size: 1.25rem; }
+.gifts .g-count { font-size: 1.3rem; }
+.gifts .g-strip { display: flex; justify-content: center; gap: .25rem; width: 100%; max-width: 17rem; margin: .25rem 0; }
+.gifts .g-mini { flex: 1 1 0; min-width: 0; aspect-ratio: 1; }
+.gifts .g-mini svg { display: block; width: 100%; height: 100%; }
+.gifts .g-mini.locked svg { filter: grayscale(1); opacity: .32; }
+.gifts .g-see { margin-top: .25rem; min-width: 9rem; }
+.gifts .g-none { max-width: 34rem; width: 100%; margin: 1.5rem auto 0; padding: 1.25rem 1.5rem 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.gifts .g-none h3 { margin: 0; font-weight: normal; font-size: 1.6rem; }
+.gifts .g-none p { margin: 0; font-size: 1.2rem; line-height: 1.4; }
+/* phones held sideways: the words beside the row of gifts, two cards a row */
+@media (max-height: 420px) {
+  .gifts .g-head { margin-top: .5rem; } .gifts .g-head p { font-size: 1.1rem; }
+  .gifts .g-list { gap: .625rem; margin-top: .625rem; }
+  .gifts .g-nick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); column-gap: .75rem; row-gap: .125rem; align-items: center; justify-items: start; text-align: left; padding: .625rem .875rem; }
+  .gifts .g-nick > :not(.g-strip) { grid-column: 1; } .gifts .g-nick .g-strip { grid-column: 2; grid-row: 1 / span 5; margin: 0; }
+  .gifts .g-nick h3 { font-size: 1.35rem; } .gifts .g-line { font-size: 1.1rem; } .gifts .g-see { margin-top: .125rem; min-width: 7.5rem; padding-block: .375rem; font-size: 1.1rem; }
+  .gifts .g-none { margin-top: .75rem; padding: .75rem 1rem; } .gifts .g-none p { font-size: 1rem; }
+}
+/* one player's gifts: the collections, a small paper card per gift; locked greyed, the chosen one ringed in gold */
+.gifts .g-top { font-size: 1.35rem; } .gifts .g-frame { margin-top: .25rem !important; font-size: 1.1rem !important; opacity: .85; }
+.gifts .g-coll { max-width: 62.5rem; width: 100%; margin: 1.125rem auto 0; font-weight: normal; font-size: 1.45rem; }
+.gifts .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .75rem; max-width: 62.5rem; width: 100%; margin: .5rem auto 0; }
+.gifts .g-gift { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .625rem .625rem .75rem; text-align: center; background: #fffaf0; border: .1875rem solid #d9a92a; border-radius: 1rem; box-shadow: 0 .25rem 0 rgba(75, 35, 119, .14); }
+.gifts .g-pic { width: min(100%, 6.5rem); aspect-ratio: 1; } .gifts .g-pic svg { display: block; width: 100%; height: 100%; }
+.gifts .g-gift h4 { margin: 0; font-weight: normal; font-size: 1.25rem; line-height: 1.15; }
+.gifts .g-gift p { margin: 0; font-size: 1rem; line-height: 1.3; flex: 1 1 auto; }
+.gifts .g-pick { margin-top: .25rem; font-size: 1rem; padding: .25rem .75rem; min-height: 2.75rem; }
+.gifts .g-gift.locked { background: #f3ede0; border-color: #d8cfbd; box-shadow: none; }
+.gifts .g-gift.locked .g-pic svg { filter: grayscale(1); opacity: .32; } .gifts .g-gift.locked h4, .gifts .g-gift.locked p { opacity: .7; }
+.gifts .g-gift.chosen { border-color: var(--ink); box-shadow: 0 0 0 .25rem #f6d55c, 0 .25rem 0 .25rem rgba(75, 35, 119, .18); }
+@media (max-width: 380px) { .gifts .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .gifts .g-gift p { font-size: .9rem; } .gifts .g-pick { font-size: .9rem; padding-inline: .5rem; } }
+@media (max-height: 420px) { .gifts .g-coll { margin-top: .75rem; font-size: 1.25rem; } .gifts .g-pic { width: 4.5rem; } .gifts .g-top { font-size: 1.15rem; } }
+/* M7: "Delete this nickname", alone at the bottom of a nickname's Quizzes page */
+.records .r-remove { max-width: 62.5rem; width: 100%; margin: 2rem auto .5rem; padding-top: 1rem; border-top: .125rem dashed rgba(75, 35, 119, .3); display: flex; justify-content: center; }
+.records .r-del { font-size: 1.1rem; padding: .25rem 1.25rem; }

@@ -6,10 +6,10 @@ import type { Setup } from "./app";
 import { artFor } from "../render/art";
 import { esc } from "../render/html";
 import { PLAYERS, tokenSvg } from "./players";
-import { POSTCARDS, loadAlbum, showAlbum } from "./postcards";
 import { showGuide } from "./guide";
 import { loadGame, type SavedGame } from "./save";
 import { RT, showRecords } from "./records-page";
+import { GT, showGifts } from "./gifts-page";
 import { sound } from "./sound";
 import { switchButtons, wireSwitches } from "./sound-switch";
 import { mathOn, setMathOn } from "../math/progress";
@@ -22,7 +22,7 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
   while (computer.length < 4) computer.push(true);
   sound.music("menu");
   const render = () => {
-    const album = loadAlbum(), saved = loadGame();
+    const saved = loadGame();
     // Groups, so the screen can lay them out in one column (portrait) or two (sideways phones, tablets, PC).
     root.innerHTML = `
       <div class="setup">
@@ -33,14 +33,14 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
           <div class="seats">${PLAYERS.slice(0, players).map((p, i) => `<button class="seat" data-seat="${i}">${tokenSvg(i, "mini")}<span>${esc(p.name)}</span><b>${computer[i] ? "Computer" : "Person"}</b></button>`).join("")}</div>
           <label class="s-math"><input type="checkbox"><span>${mathOn() ? "Deactivate Math mode" : "Activate Math mode"}</span></label>
         </section>
-        <footer class="s-go"><div class="s-main"><button class="go primary">Play Game</button><button class="records-open primary">${RT.button}</button></div>${switchButtons()}<div class="s-more"><button class="album-open">Postcards · ${POSTCARDS.filter((p) => album.has(p.id)).length} / ${POSTCARDS.length}</button><button class="how-open">How to play</button></div></footer>
+        <footer class="s-go"><div class="s-main"><button class="go primary">Play Game</button><button class="records-open primary">${RT.button}</button></div>${switchButtons()}<div class="s-more"><button class="gifts-open">${GT.button}</button><button class="how-open">How to play</button></div></footer>
         <p class="s-legal">© 2026 Connect AL · <a href="./copyright.html">Copyright</a> · <a href="./privacy.html">Privacy</a></p>
       </div>`;
     root.querySelectorAll<HTMLButtonElement>("[data-players]").forEach((b) => b.onclick = () => { players = Number(b.dataset.players); render(); });
     root.querySelectorAll<HTMLButtonElement>("[data-seat]").forEach((b) => b.onclick = () => { const i = Number(b.dataset.seat); computer[i] = !computer[i]; render(); });
-    root.querySelector<HTMLButtonElement>(".album-open")!.onclick = () => void showAlbum().then(render);
     wireSwitches(root);
     root.querySelector<HTMLButtonElement>(".records-open")!.onclick = () => void showRecords().then(render);
+    root.querySelector<HTMLButtonElement>(".gifts-open")!.onclick = () => void showGifts().then(render);
     root.querySelector<HTMLButtonElement>(".how-open")!.onclick = () => void showGuide().then(render);
     const tick = root.querySelector<HTMLInputElement>(".s-math input")!;
     // The Math mode line, always shown (owner, 30 Nov 2026): "Activate Math mode" while it is off (ticked: on at once; each

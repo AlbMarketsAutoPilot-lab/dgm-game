@@ -6,6 +6,8 @@
 // - The notifications (notes.ts) on the left: short facts for everyone, from the destination file's approved patterns.
 // No square numbers anywhere, except the "→ 24" label on the zoomed square; the screen-reader labels keep them.
 // All rules come from the engine (src/engine/v3): this file only shows its events, in order, and answers its questions.
+import { GT, showGifts } from "./gifts-page";
+import { chosenGift, newGifts, withGifts } from "../math/gifts";
 import { DESTINATIONS, robot, type Answer3, type Board3, type Decision3, type Event3, type Game3, type Player3 } from "../engine/v3";
 import { randomSeed } from "../engine/rng";
 import { artFor } from "../render/art";
@@ -16,13 +18,12 @@ import { Dice } from "./dice";
 import { GuidePanel, type GuideButton, type GuideContent } from "./guide-panel";
 import { Notes } from "./notes";
 import { Overview } from "./overview";
-import { PLAYERS, tokenSvg } from "./players";
+import { PLAYERS, setSeatIcons, tokenSvg } from "./players";
 import { Popups, type PopupContent } from "./popup";
 import { sound } from "./sound";
 import { switchIcon } from "./sound-switch";
 import { Stage } from "./stage";
 import { RT, showRecords } from "./records-page";
-import { POSTCARDS, loadAlbum, postcardsFor, saveAlbum, showAlbum, type Postcard } from "./postcards";
 import { clearGame, newGame, replay, saveGame, type DestinationId, type SavedGame } from "./save";
 import { TIPS, Tips, type TipId } from "./tips";
 import { standingWords } from "./standing";
@@ -82,7 +83,8 @@ const T = {
     slow: "Next move: exactly 1 square.", boat: (n: number) => `On the Dragon Boat: needs exactly ${n}.`,
     finish: (n: number) => `Needs exactly ${n} to finish.`,
   }, // D12, D13
-  win: { title: "{p} made it!", newGame: "New game", album: "Postcard album" }, // D6
+  win: { title: "{p} made it!", newGame: "New game" }, // D6
+  giftNote: "{nick} unlocked a gift!", // M7 (owner-approved, 30 Nov 2026), with postcard.mp3
   sixes: "Sixes!", // D14
   understand: "I understand", // owner, Step I phase F: closes Mr. Lin's stories and tips
 };
@@ -103,9 +105,6 @@ export class GameScreen {
   private readonly act: HTMLElement;
   private round = 0;
   private seat = 0;
-  /** Postcards collected on this device, and the new ones from this game (GCD §12). */
-  private readonly album = loadAlbum();
-  private readonly newCards: Postcard[] = [];
   /** Where each token is shown, and each player's cards as shown (both follow the events, behind the engine). */
   private readonly places: number[];
   private readonly cards: number[];
@@ -146,7 +145,6 @@ export class GameScreen {
       this.game = again;
       this.answers.push(...resume.answers);
       this.turns = resume.turns;
-      this.newCards.push(...POSTCARDS.filter((c) => resume.cards.includes(c.id)));
     } else {
       this.seed = randomSeed();
       this.game = newGame(DEST, players, computer, this.seed, Math.floor(Math.random() * players));
@@ -163,6 +161,7 @@ export class GameScreen {
         </section>
       </div>`;
     const ov = root.querySelector<HTMLElement>(".overview")!;
+    this.icons(); // M7: a person's gift is their token
     this.overview = new Overview(ov, this.board, players, (pos) => this.squareInfo(pos));
     this.notes = new Notes(ov); // under the popups (made after it, they lie on top)
     this.screen = root.querySelector<HTMLElement>(".game")!;
@@ -265,9 +264,9 @@ export class GameScreen {
       again = await this.pops.show({
         kind: "win", tone: "good", art: artFor(this.board.destination?.icon ?? "lanterns", dest), kicker: esc(dest),
         title: w === null ? esc(dest) : this.fill(T.win.title, w), text: w !== null && this.person(w) && finish ? this.fill(esc(finish), w) : undefined,
-        buttons: [{ label: T.win.newGame, value: "new", primary: true }, { label: T.win.album, value: "album" }, { label: RT.button, value: "records" }],
+        buttons: [{ label: T.win.newGame, value: "new", primary: true }, { label: GT.button, value: "gifts" }, { label: RT.button, value: "records" }],
       });
-      if (again === "album") await showAlbum();
+      if (again === "gifts") await showGifts();
       else if (again === "records") await showRecords();
       else break;
     }
@@ -276,7 +275,25 @@ export class GameScreen {
   }
 
   /** The game screen goes: nothing more is shown or heard from it (audit, B10). */
+  /** M7 (owner, 30 Nov 2026): each person plays with the gift their nickname chose; robots, and people without a nickname
+   * or a gift, with their tokens. Read when the game starts and whenever the nicknames are picked during it. */
+  private icons(): void {
+    const ids = this.setup.computer.map((robot, seat) => {
+      const nick = robot ? null : this.setup.nicks?.[seat], p = nick ? findPerson(nick) : null;
+      return p ? chosenGift(p)?.id ?? null : null;
+    });
+    setSeatIcons((seat) => ids[seat] ?? null);
+  }
+
+  /** The nicknames were just picked (Math mode switched on during the game): the tokens show their gifts. */
+  private nicksPicked(): void {
+    this.icons();
+    this.overview.refreshTokens();
+    this.render();
+  }
+
   private quit(): void {
+    setSeatIcons(null);
     this.guide.close();
     this.guide.dispose();
     this.offSound();
@@ -344,7 +361,7 @@ export class GameScreen {
     if (this.game.over) return clearGame();
     saveGame({
       destination: DEST, players: this.setup.players, computer: this.setup.computer, seed: this.seed, first: this.game.first,
-      answers: this.answers, turns: this.turns, cards: this.newCards.map((c) => c.id), round: this.roundOf(this.game.next),
+      answers: this.answers, turns: this.turns, round: this.roundOf(this.game.next),
       ...(this.setup.nicks ? { nicks: this.setup.nicks } : {}),
     });
   }
@@ -393,7 +410,6 @@ export class GameScreen {
         }
         if (e.type === "free" || e.type === "move") last = 0;
         await this.play(e, fresh.slice(i + 1), r.done ? null : r.value);
-        this.collect(e);
       }
       if (r.done) break;
       const a = await this.decide(r.value);
@@ -412,18 +428,6 @@ export class GameScreen {
     const next = this.game.next;
     if (!me || next === seat || !this.person(next)) await this.wait(me ? 2200 : 1300);
     else await this.talk({ text: this.standing(seat), art: this.placeArt(seat), buttons: [{ label: T.pass(PLAYERS[next].name), value: "ok", primary: true }] }); // A9; a label is plain text
-  }
-
-  /** Journey postcards (GCD §12): a person earns one the first time on this device; a stamp on the square says so. */
-  private collect(e: Event3): void {
-    for (const c of postcardsFor(this.board, e, (seat) => this.person(seat))) {
-      if (this.album.has(c.id)) continue;
-      this.album.add(c.id);
-      this.newCards.push(c);
-      saveAlbum(this.album);
-      this.stage.stamp("good", "New postcard!"); // waits for the square's own stamp
-      sound.play("postcard");
-    }
   }
 
   /** A person's turn before the engine plays it: a missed turn, and Mr. Lin's word at Home, at the tree, on the boat. */
@@ -466,6 +470,7 @@ export class GameScreen {
     const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer);
     if (!nicks) return false;
     this.setup.nicks = nicks; // kept with the saved game
+    this.nicksPicked();
     return true;
   }
 
@@ -479,10 +484,14 @@ export class GameScreen {
     if (!p) return false;
     this.guide.close();
     let t = 0; // ?fast (tests only): the 15-second rule off
-    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined });
+    const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
+    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+      gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;
-    const e = COURSE.find((c) => c.id === r.chapter), ch = e ? loadChapter(e) : null;
-    updatePerson(afterQuiz(p, r, ch?.kind ?? "number"));
+    const after = withGifts(afterQuiz(p, r, kind(r.chapter))); // M7: the gifts its points now reach are kept
+    updatePerson(after);
+    // M7 (owner, 30 Nov 2026): back on the board, a note for every gift unlocked, with the postcards' old sound
+    if (newGifts(p, after).length) { this.notes.push(seat, T.giftNote.replace("{nick}", esc(p.nick)), "good"); sound.play("postcard"); }
     return true;
   }
 
@@ -530,14 +539,14 @@ export class GameScreen {
         const told: GuideContent = d.from !== undefined ? marketGift(d.player, esc(tile?.title ?? ""), this.name(d.from))
           : { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: d.source === "square" ? "good" : "", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
         const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
-        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         return r.quiz && (await this.quiz(d.player));
       }
       case "areaBonus": { // popup D: Mr. Lin's announcement with the question (owner, 29 Nov 2026)
         const a = B.areas[d.area], guide = this.guide;
         const told: GuideContent = { title: esc(a.name), text: esc(a.announce ?? ""), art: artFor(a.icon ?? "", ""), tone: "good" };
         const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
-        if (r.nicks) this.setup.nicks = r.nicks; // kept with the saved game
+        if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         const yes = r.quiz && (await this.quiz(d.player));
         if (yes && d.effect === "rollAgain") this.areaNote("areaRollAgain", d.player, "good"); // then "Roll die" for the farmers' roll
         return yes;
@@ -716,10 +725,17 @@ export class GameScreen {
         await this.wait(700);
         break;
       case "areaNone": this.areaNote("areaNone", e.player); await this.wait(700); break; // the Seaside: nobody close in front
-      case "shared": { // the Forest's bonus: nobody is bumped there
-        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaShared;
-        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "good");
-        await this.wait(900);
+      case "bounced": { // M7 (owner, 30 Nov 2026), the Forest's bonus: the one who lands on a sheltered person goes back Home
+        sound.play("bump");
+        this.places[e.player] = 0;
+        this.overview.setPlace(e.player, 0);
+        this.homeTold[e.player] = true; // as after a bump: no Home story
+        st.celebrate("bump");
+        st.stamp("bad", "Bump!");
+        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaBounced;
+        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "bad"); // "Forest: Red is safe, and Blue goes back Home."
+        this.render();
+        await this.wait(1400);
         break;
       }
       case "win":

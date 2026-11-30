@@ -49,7 +49,7 @@ describe("Esc and F11", () => {
     expect(press("Escape")).toEqual({ sent: ["leave"], clicks: 0, prevented: true });
   });
 
-  it("Esc already taken by a popup, the guide or the postcards: the app does nothing", () => {
+  it("Esc already taken by a popup, the guide or Math Quizzes: the app does nothing", () => {
     expect(press("Escape", { taken: true })).toEqual({ sent: [], clicks: 0, prevented: false });
     expect(press("Escape", { game: true, taken: true })).toEqual({ sent: [], clicks: 0, prevented: false });
   });

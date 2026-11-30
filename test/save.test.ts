@@ -15,7 +15,7 @@ function played(players: number, seed: number, first: number, turns: number) {
     answers.push(a);
     return a;
   });
-  const save: SavedGame = { v: 5, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, cards: [], round: g.round };
+  const save: SavedGame = { v: 6, destination: "lantern-festival", boardHash: boardHash(LF), players, computer, seed, first, answers, turns, round: g.round };
   return { g, save };
 }
 
@@ -45,6 +45,7 @@ describe("saved games", () => {
     const { save } = played(2, 21, 0, 10);
     expect(parseSave(save)).not.toBeNull();
     expect(parseSave({ ...save, v: 4 })).toBeNull(); // version 4 (before the M5 rules) is dropped
+    expect(parseSave({ ...save, v: 5 })).toBeNull(); // version 5 (before the M7 Forest rule) is dropped
     expect(parseSave({ ...save, boardHash: "x" })).toBeNull();
     expect(parseSave({ ...save, destination: "__proto__" as never })).toBeNull();
     expect(parseSave({ ...save, first: 2 })).toBeNull();

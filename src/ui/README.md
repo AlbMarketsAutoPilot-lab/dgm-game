@@ -10,7 +10,7 @@ questions (`app.ts`). Rules: `docs/GCD.md` §8.2a; every decision of Step I: `do
   1–5 mark where one throw stops (a 6 always rolls again; a doubled roll marks 2, 4 … 10; none while a 6, exactly 1
   square or a backward move waits: `turn-info.ts`). The tokens are page elements over the drawing (P1).
 - **Stage = the action area** (`stage.ts`): the big square with its picture, the token hopping square by square, an
-  event's move gliding; sparks, stamps ("Woohoo!", "Ouch!", "Bump!", "Dodged it!", "New postcard!"), the area sign "Now
+  event's move gliding; sparks, stamps ("Woohoo!", "Ouch!", "Bump!", "Dodged it!"), the area sign "Now
   entering · Countryside". Above it "Blue's turn", the round and the turn line (`T.where`), and the Bonus card slot; below
   it the die and **only "Roll die"** (or "Roll again" after a 6 that rolls again). A person's tap clears the
   notifications (game time).
@@ -33,18 +33,16 @@ questions (`app.ts`). Rules: `docs/GCD.md` §8.2a; every decision of Step I: `do
   asks first; once left, nothing more of that game happens.
 - **The Records** (`records-page.ts`, Math mode M6): the math points and lanterns of each nickname on this device; no
   timers (the win times of Step I phase E were removed in M6).
-- **Journey postcards** (`postcards.ts`, GCD §12): 17 for the Lantern Festival (6 areas, 11 moments), earned by the
-  people at the table from the engine's events, kept only on this device.
 - **How to play** (`guide.ts`): eight pages, rules only, each with a picture of the real game screen
   (`src/assets/guide/`, made by `npm run guide:shots`), once per device before the start screen and from "How to play".
 - **Start screen** (`setup.ts`): the Lantern Festival's picture where there is room, 2–4 players, each a person or a
-  computer player, Continue, Postcards, Records, How to play, the sound switches.
+  computer player, Continue, Play Game, Math Quizzes, How to play, the sound switches (the Postcards were removed in M7).
 - **Sound and music** (`sound.ts`, `sound-switch.ts`, U7): 17 sounds in `src/assets/sounds/` (CC0, `CREDITS.txt`),
   part of the package; two switches, on by default, kept on the device; the game never waits for a sound.
 - **Every screen size**: all sizes in `app.css` are rem; the root size grows on big screens and on tablets held
   upright. Checked at 22 sizes, from a folded phone (280 × 653, and 653 × 280 sideways) to 2560 × 1440
   (`tools/browser/screens.mjs`).
-- **Keyboard** (U5): Escape closes the popup on top, the album, the Records and the guide; the board is one Tab stop,
+- **Keyboard** (U5): Escape closes the popup on top, Math Quizzes and the guide; the board is one Tab stop,
   the arrow keys walk the road, Enter / Space tells what a square does. All text from data is escaped once, in
   `src/render/html.ts` (S3). `?fast` fast-forwards games (development and the browser-test build only, S4).
 - **Offline and install (Step 7):** `public/manifest.webmanifest` and `public/sw.js` (only in the built game; it touches

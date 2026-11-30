@@ -71,7 +71,7 @@ export class Popups {
     // U5: Escape closes the popup on top (a choice or the results are put aside, as with ✕). Ends with the screen.
     const onKey = (e: KeyboardEvent) => {
       if (!screen.isConnected) return document.removeEventListener("keydown", onKey);
-      if (e.key !== "Escape" || document.querySelector(".album, .howto")) return;
+      if (e.key !== "Escape" || document.querySelector(".page, .howto")) return;
       const top = this.infos.at(-1) ?? (this.base && !this.base.el.hidden ? this.base : null);
       if (top) { e.preventDefault(); this.answer(top, "close"); }
     };

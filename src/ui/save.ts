@@ -6,7 +6,7 @@
 import { DESTINATIONS, Game3, type Answer3, type Board3 } from "../engine/v3";
 
 /** Bump when a rule change in the engine would play a saved game differently (old saves are then dropped). */
-const VERSION = 5; // 5 (owner, 29 Nov 2026, Math mode M5): area bonuses, and people asked about cards and bonuses; 4 and older are dropped
+const VERSION = 6; // 6 (owner, 30 Nov 2026, Math mode M7): the Forest sends the one who lands Home; 5 (M5): area bonuses and people asked about cards and bonuses; 5 and older are dropped
 const KEY = "dgm.game.v1";
 
 export type DestinationId = keyof typeof DESTINATIONS;
@@ -24,8 +24,6 @@ export interface SavedGame {
   answers: Answer3[];
   /** Whole turns played. */
   turns: number;
-  /** Postcards earned in this game (for the end of the game). */
-  cards: string[];
   /** For the start screen: the round of the next turn. */
   round: number;
   /** Math mode (M4): each seat's nickname (null for robots); missing when Math mode was off (and in older saves). */
@@ -51,7 +49,6 @@ export function parseSave(x: unknown): SavedGame | null {
   if (!Array.isArray(s.computer) || s.computer.length !== s.players || !s.computer.every((c) => typeof c === "boolean")) return null;
   if (!Array.isArray(s.answers) || !s.answers.every((a) => typeof a === "boolean" || isInt(a, 0, s.players - 1))) return null;
   if (!isInt(s.turns, 0, 1e6) || !isInt(s.round, 0, 1e6)) return null;
-  if (!Array.isArray(s.cards) || !s.cards.every((c) => typeof c === "string")) return null;
   if (s.nicks !== undefined && (!Array.isArray(s.nicks) || s.nicks.length !== s.players
     || !s.nicks.every((n, i) => (n === null) === s.computer[i] && (n === null || (typeof n === "string" && n.length <= 40))))) return null;
   return s;
