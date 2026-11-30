@@ -1,0 +1,299 @@
+{
+  "id": "gk-1.2.4",
+  "number": "1.2.4",
+  "name": "Count out stickers - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.2.4-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Stickers",
+      "text": "Count each sticker on the sheet once, even when the stickers are spread out. There are star stickers and heart stickers: when the question asks for one kind, count only that kind."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "A sheet with two bird stickers. Point and count: one, two. There are **2** bird stickers."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many stickers are on the sheet?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a sticker. Point to each sticker as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a sticker twice. Point to each sticker only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more stickers than there are. Point to each sticker only once."
+            }
+          ],
+          "right": "2. Point to each sticker once and count: one, two. There are 2 stickers.",
+          "say": "q-how-many-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star-sticker",
+                "star-sticker"
+              ]
+            ],
+            "bg": "sheet"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many stickers are on the sheet?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a sticker twice. Point to each sticker only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more stickers than there are. Point to each sticker only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more stickers than there are. Point to each sticker only once."
+            }
+          ],
+          "right": "1. Point to each sticker once and count: one. There is 1 sticker.",
+          "say": "q-how-many-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart-sticker"
+              ]
+            ],
+            "bg": "sheet"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sheet has 2 stickers?",
+          "answer": "2 stickers",
+          "wrong": [
+            {
+              "option": "1 sticker",
+              "text": "This sheet has only 1 sticker. You need 2: count again."
+            },
+            {
+              "option": "3 stickers",
+              "text": "This sheet has 3 stickers. That is more than 2."
+            },
+            {
+              "option": "4 stickers",
+              "text": "This sheet has 4 stickers. That is more than 2."
+            }
+          ],
+          "right": "2 stickers. Point to each sticker and count: one, two.",
+          "say": "q-which-sheet-has-2-stickers",
+          "optionPics": {
+            "1 sticker": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "2 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "3 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "4 stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stickers are on the sheet?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some stickers. Point to each sticker as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a sticker. Point to each sticker as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a sticker twice. Point to each sticker only once."
+            }
+          ],
+          "right": "3. Point to each sticker once and count: one, two, three. There are 3 stickers.",
+          "say": "q-how-many-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart-sticker",
+                "heart-sticker",
+                "heart-sticker"
+              ]
+            ],
+            "bg": "sheet",
+            "scatter": 488788
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many star stickers are on the sheet?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a star sticker. Point to each star sticker as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted something that is not a star sticker. Count only the star stickers."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the stickers. Count only the star stickers."
+            }
+          ],
+          "right": "2. Point to each star sticker once and count: one, two. There are 2 star stickers.",
+          "say": "q-how-many-star-stickers-are-on-the-sheet",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart-sticker",
+                "heart-sticker",
+                "star-sticker",
+                "star-sticker"
+              ]
+            ],
+            "bg": "sheet"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sheet has 3 heart stickers?",
+          "answer": "3 heart stickers",
+          "wrong": [
+            {
+              "option": "1 heart sticker",
+              "text": "This sheet has only 1 heart sticker. You need 3: count again."
+            },
+            {
+              "option": "2 heart stickers",
+              "text": "This sheet has only 2 heart stickers. You need 3: count again."
+            },
+            {
+              "option": "4 heart stickers",
+              "text": "This sheet has 4 heart stickers. That is more than 3."
+            }
+          ],
+          "right": "3 heart stickers. Point to each heart sticker and count: one, two, three.",
+          "say": "q-which-sheet-has-3-heart-stickers",
+          "optionPics": {
+            "1 heart sticker": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "2 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "star-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "3 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "heart-sticker",
+                  "star-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            },
+            "4 heart stickers": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart-sticker",
+                  "star-sticker",
+                  "heart-sticker",
+                  "heart-sticker",
+                  "heart-sticker"
+                ]
+              ],
+              "bg": "sheet"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

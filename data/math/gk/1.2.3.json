@@ -1,0 +1,292 @@
+{
+  "id": "gk-1.2.3",
+  "number": "1.2.3",
+  "name": "Show numbers on frames - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.2.3-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Frames",
+      "text": "A frame has 5 boxes. Some boxes hold a thing and some are empty. Count only the boxes that hold the thing the question asks for, and skip the empty boxes."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Five boxes: an apple, an empty box, an apple, an empty box, an empty box. Count the apples: one, two. There are **2** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more lanterns than there are. Point to each lantern only once."
+            }
+          ],
+          "right": "2. Point to each lantern once and count: one, two. There are 2 lanterns.",
+          "say": "q-how-many-lanterns-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the frame?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "1. Point to each coin once and count: one. There is 1 coin.",
+          "say": "q-how-many-coins-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which frame shows 2 coins?",
+          "answer": "2 coins",
+          "wrong": [
+            {
+              "option": "1 coin",
+              "text": "This frame has only 1 coin. You need 2: count again."
+            },
+            {
+              "option": "3 coins",
+              "text": "This frame has 3 coins. That is more than 2."
+            },
+            {
+              "option": "4 coins",
+              "text": "This frame has 4 coins. That is more than 2."
+            }
+          ],
+          "right": "2 coins. Point to each coin and count: one, two.",
+          "say": "q-which-frame-shows-2-coins",
+          "optionPics": {
+            "1 coin": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "2 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            },
+            "3 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "4 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are on the frame?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            }
+          ],
+          "right": "3. Point to each mooncake once and count: one, two, three. There are 3 mooncakes.",
+          "say": "q-how-many-mooncakes-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted something that is not a coin. Count only the coins."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the things. Count only the coins."
+            }
+          ],
+          "right": "2. Point to each coin once and count: one, two. There are 2 coins.",
+          "say": "q-how-many-coins-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              null,
+              "coin",
+              "coin",
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which frame shows 3 mooncakes?",
+          "answer": "3 mooncakes",
+          "wrong": [
+            {
+              "option": "1 mooncake",
+              "text": "This frame has only 1 mooncake. You need 3: count again."
+            },
+            {
+              "option": "2 mooncakes",
+              "text": "This frame has only 2 mooncakes. You need 3: count again."
+            },
+            {
+              "option": "4 mooncakes",
+              "text": "This frame has 4 mooncakes. That is more than 3."
+            }
+          ],
+          "right": "3 mooncakes. Point to each mooncake and count: one, two, three.",
+          "say": "q-which-frame-shows-3-mooncakes",
+          "optionPics": {
+            "1 mooncake": {
+              "kind": "frame",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                "mooncake"
+              ]
+            },
+            "2 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                null,
+                null,
+                null,
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "3 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                null
+              ]
+            },
+            "4 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

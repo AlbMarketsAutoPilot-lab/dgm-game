@@ -1,0 +1,451 @@
+{
+  "id": "gk-1.8.4",
+  "number": "1.8.4",
+  "name": "Represent numbers with pictures - 0 to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.8.4-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Zero",
+      "text": "A picture with none of the things asked for shows 0, even when other things are in it."
+    },
+    {
+      "heading": "Example",
+      "text": "Which picture shows 0 birds? The one with no birds at all, even if it has an apple."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 2 coins?",
+          "answer": "2 coins",
+          "wrong": [
+            {
+              "option": "0 coins",
+              "text": "This picture has no coins. You need 2."
+            },
+            {
+              "option": "1 coin",
+              "text": "This picture has only 1 coin. You need 2: count again."
+            },
+            {
+              "option": "3 coins",
+              "text": "This picture has 3 coins. That is more than 2."
+            }
+          ],
+          "right": "2 coins. Point to each coin and count: one, two.",
+          "say": "q-which-picture-shows-2-coins",
+          "optionPics": {
+            "0 coins": {
+              "kind": "group",
+              "rows": [
+                []
+              ],
+              "bg": "card"
+            },
+            "1 coin": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 1 mooncake?",
+          "answer": "1 mooncake",
+          "wrong": [
+            {
+              "option": "2 mooncakes",
+              "text": "This picture has 2 mooncakes. That is more than 1."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has 3 mooncakes. That is more than 1."
+            },
+            {
+              "option": "4 mooncakes",
+              "text": "This picture has 4 mooncakes. That is more than 1."
+            }
+          ],
+          "right": "1 mooncake. Point to each mooncake and count: one.",
+          "say": "q-which-picture-shows-1-mooncake",
+          "optionPics": {
+            "1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 4 stars?",
+          "answer": "4 stars",
+          "wrong": [
+            {
+              "option": "2 stars",
+              "text": "This picture has only 2 stars. You need 4: count again."
+            },
+            {
+              "option": "3 stars",
+              "text": "This picture has only 3 stars. You need 4: count again."
+            },
+            {
+              "option": "5 stars",
+              "text": "This picture has 5 stars. That is more than 4."
+            }
+          ],
+          "right": "4 stars. Point to each star and count: one, two, three, four.",
+          "say": "q-which-picture-shows-4-stars",
+          "optionPics": {
+            "2 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 425797
+            },
+            "3 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 994822
+            },
+            "4 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 455271
+            },
+            "5 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 488788
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 5 coins?",
+          "answer": "5 coins",
+          "wrong": [
+            {
+              "option": "2 coins",
+              "text": "This picture has only 2 coins. You need 5: count again."
+            },
+            {
+              "option": "3 coins",
+              "text": "This picture has only 3 coins. You need 5: count again."
+            },
+            {
+              "option": "4 coins",
+              "text": "This picture has only 4 coins. You need 5: count again."
+            }
+          ],
+          "right": "5 coins. Point to each coin and count: one, two, three, four, five.",
+          "say": "q-which-picture-shows-5-coins",
+          "optionPics": {
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 403745
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 247524
+            },
+            "4 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 154493
+            },
+            "5 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 489144
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 0 mooncakes?",
+          "answer": "0 mooncakes",
+          "wrong": [
+            {
+              "option": "1 mooncake",
+              "text": "This picture has 1 mooncake. You need no mooncakes at all: 0."
+            },
+            {
+              "option": "2 mooncakes",
+              "text": "This picture has 2 mooncakes. You need no mooncakes at all: 0."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has 3 mooncakes. You need no mooncakes at all: 0."
+            }
+          ],
+          "right": "0 mooncakes. This picture has no mooncakes, and no mooncakes means 0.",
+          "say": "q-which-picture-shows-0-mooncakes",
+          "optionPics": {
+            "0 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "coin",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 5 hearts?",
+          "answer": "5 hearts",
+          "wrong": [
+            {
+              "option": "2 hearts",
+              "text": "This picture has only 2 hearts. You need 5: count again."
+            },
+            {
+              "option": "3 hearts",
+              "text": "This picture has only 3 hearts. You need 5: count again."
+            },
+            {
+              "option": "4 hearts",
+              "text": "This picture has only 4 hearts. You need 5: count again."
+            }
+          ],
+          "right": "5 hearts. Point to each heart and count: one, two, three, four, five.",
+          "say": "q-which-picture-shows-5-hearts",
+          "optionPics": {
+            "2 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart",
+                  "circle"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 205470
+            },
+            "3 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "circle",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 192814
+            },
+            "4 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "circle",
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 239334
+            },
+            "5 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "circle",
+                  "heart",
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 152089
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

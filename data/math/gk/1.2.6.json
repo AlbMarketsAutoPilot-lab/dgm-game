@@ -1,0 +1,337 @@
+{
+  "id": "gk-1.2.6",
+  "number": "1.2.6",
+  "name": "Represent numbers with shapes - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.2.6-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Shapes",
+      "text": "Shapes have names: a circle is round, a square has 4 equal sides, a triangle has 3 sides, and there are stars and hearts too. When the question names a shape, count only that shape."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "A row of shapes made of buttons: a round button, a square button, a round button. Count the round ones: one, two. There are **2** round buttons."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many circles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a circle. Point to each circle as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a circle twice. Point to each circle only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more circles than there are. Point to each circle only once."
+            }
+          ],
+          "right": "2. Point to each circle once and count: one, two. There are 2 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 1 square?",
+          "answer": "1 square",
+          "wrong": [
+            {
+              "option": "2 squares",
+              "text": "This picture has 2 squares. That is more than 1."
+            },
+            {
+              "option": "3 squares",
+              "text": "This picture has 3 squares. That is more than 1."
+            },
+            {
+              "option": "4 squares",
+              "text": "This picture has 4 squares. That is more than 1."
+            }
+          ],
+          "right": "1 square. Point to each square and count: one.",
+          "say": "q-which-picture-shows-1-square",
+          "optionPics": {
+            "1 square": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 squares": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 squares": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "square",
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 squares": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "square",
+                  "square",
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many triangles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a triangle. Point to each triangle as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a triangle twice. Point to each triangle only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more triangles than there are. Point to each triangle only once."
+            }
+          ],
+          "right": "2. Point to each triangle once and count: one, two. There are 2 triangles.",
+          "say": "q-how-many-triangles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 489144
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 3 stars?",
+          "answer": "3 stars",
+          "wrong": [
+            {
+              "option": "1 star",
+              "text": "This picture has only 1 star. You need 3: count again."
+            },
+            {
+              "option": "2 stars",
+              "text": "This picture has only 2 stars. You need 3: count again."
+            },
+            {
+              "option": "4 stars",
+              "text": "This picture has 4 stars. That is more than 3."
+            }
+          ],
+          "right": "3 stars. Point to each star and count: one, two, three.",
+          "say": "q-which-picture-shows-3-stars",
+          "optionPics": {
+            "1 star": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 767108
+            },
+            "2 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 285862
+            },
+            "3 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 190874
+            },
+            "4 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 42730
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many circles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a circle. Point to each circle as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted something that is not a circle. Count only the circles."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the shapes. Count only the circles."
+            }
+          ],
+          "right": "2. Point to each circle once and count: one, two. There are 2 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "heart",
+                "square",
+                "circle"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 3 triangles?",
+          "answer": "3 triangles",
+          "wrong": [
+            {
+              "option": "1 triangle",
+              "text": "This picture has only 1 triangle. You need 3: count again."
+            },
+            {
+              "option": "2 triangles",
+              "text": "This picture has only 2 triangles. You need 3: count again."
+            },
+            {
+              "option": "4 triangles",
+              "text": "This picture has 4 triangles. That is more than 3."
+            }
+          ],
+          "right": "3 triangles. Point to each triangle and count: one, two, three.",
+          "say": "q-which-picture-shows-3-triangles",
+          "optionPics": {
+            "1 triangle": {
+              "kind": "group",
+              "rows": [
+                [
+                  "triangle",
+                  "heart"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 triangles": {
+              "kind": "group",
+              "rows": [
+                [
+                  "triangle",
+                  "heart",
+                  "triangle"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 triangles": {
+              "kind": "group",
+              "rows": [
+                [
+                  "triangle",
+                  "heart",
+                  "triangle",
+                  "triangle"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 triangles": {
+              "kind": "group",
+              "rows": [
+                [
+                  "triangle",
+                  "triangle",
+                  "triangle",
+                  "heart",
+                  "triangle"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

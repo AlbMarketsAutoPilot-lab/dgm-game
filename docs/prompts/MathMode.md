@@ -569,3 +569,56 @@ rules for M9:
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
 - **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
 
+
+### Done in M9 (owner, 30 Nov 2026)
+
+- **Kindergarten, Topic 1 "Numbers 0 to 5"** (the owner's images, transcribed and approved with their short titles):
+  Lessons 1.1–1.10, **33 chapters** in `data/math/course.json` (30 from the owner's lists, the "Also consider" items
+  counted as chapters after the numbered ones; 3 created for the lessons the list gives none: 1.1.1 "Count lanterns - up
+  to 3", 1.4.1 "Count lanterns - up to 5", 1.7.1 "Find zero - 0 to 5"). One Topic at a time (owner).
+- **Picture questions** (owner: "be creative", like an online counting exercise): a question can carry a picture drawn
+  by the code from its numbers (`pic` in the chapter file, `src/render/art-count.ts`): a frame of boxes, or strings of
+  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each colour has its own shape** (red round, yellow tall,
+  green wide), so colour is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
+  everything else shuffled. Layout (approved): the question, its picture and the answers grouped in the middle on phones
+  held upright; question and picture left, answers right on wider screens; the picture as large as the room allows,
+  never cut. The correction shows the picture again under the question.
+- **The voice** (owner chose the female voice): Kokoro-82M (Apache 2.0), voice "af_heart", speed 0.9, made once by
+  `tools/voice/make-voice.py` from the chapter files' own approved texts; MP3 clips in `src/assets/voice/` (offline,
+  credits in its `CREDITS.txt`). A speaker button reads the question (`say` of a question) and the introduction (`say` of
+  a chapter); it plays even with the sound effects off (the child asked for it). Corrections are not read (a parent reads
+  them). Screen-reader names (approved): "Listen to the question", "Listen to the introduction"; picture descriptions:
+  "A string of lanterns: yellow, red, yellow, yellow." / "Top string: red, green. Bottom string: yellow, red." About
+  140 KB per introduction, 7 KB per question clip (about 5 MB for all of Kindergarten).
+- **Chapter gk-1.1.1** (texts and pictures approved word for word): number chapter, generator
+  `src/math/gen-count-lanterns.ts` (set 1 = the approved questions). Answers always 1–4 (4 = "you counted all the
+  lanterns"). Easy: one string, 1–3 lanterns of one colour, the two easy numbers differ. Medium: one string of 4 lanterns
+  in two colours, count one colour (1–3). Hard: two strings, 4 lanterns, the asked colour on both (2–3). Only numbers,
+  colours, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
+  right answer, counted again from the picture; every correction true of its picture); `test/math-chapters.test.ts`
+  checks every chapter file and its voice clips.
+- **The whole Topic without a round per chapter** (owner, 30 Nov 2026: "we are going way too slow … work independently for
+  the whole topic. I know now your methods and approve. If you have any questions, stop and ask … commit is final only at
+  the end of the topic"): from chapter 1.2.1 on, Claude writes and builds every chapter of the Topic with the same checks
+  (the math, one right answer among 4, introductions that never answer a question, nothing cut on screen) and asks only
+  when unsure; one commit at the end of the Topic.
+- **The other 32 chapters** (`src/math/gk.ts`; the files `data/math/gk/<number>.json` are written by
+  `tools/math/make-gk.mjs`: set 1 = each generator with seed 1): every chapter is a number chapter (pictures drawn from
+  numbers). Question kinds: count the things (coins, mooncakes, shapes, stickers, dots, cubes, lanterns on frames, strings
+  and in a box), count one kind among others (on two rows or strings: "you counted only the top row" is named), choose
+  the picture that shows a number (**picture answers**: 4 pictures as the answers), choose the number by its name, hear a
+  number and choose it (the voice says it), next / before / missing number, counting order, and (1.10) check someone's
+  count ("Mei says there are 4 cubes. Count them yourself"). Answers: 4 numbers in a row from the chapter's range ("up to
+  3": 1–4, "up to 5": 1–5, "0 to 5": 0–5). Introductions: counting, the chapter's own idea, and an example with things the
+  questions never use (apples, shells, birds, buttons; numbers by name with six).
+- **Pictures added:** gold coins with a square hole, mooncakes, flat shapes (circle, square, triangle, star, heart), die-cut
+  stickers on a sheet, dot cards (as on a die, or spread out), connecting cubes (towers, or a row), a wooden box of
+  lanterns; cards of the same size for 1 to 5 things, towers of the same height, so the pictures of one question never
+  differ in size. Picture answers: 2 × 2 on phones held upright, 4 in a row on wider screens; the correction shows the
+  picture that was picked.
+- **Tests:** `test/math-gk.test.ts` checks 2,000 quizzes of every chapter (the right answer worked out again from each
+  picture's own data, every correction fitting its option, set 1 = the file, a voice clip for every question and
+  introduction). The voice list for `tools/voice/make-voice.py` comes from the same test (`VOICE_LIST=<file>`).
+- **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
+  6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
+  pages (wording for approval).

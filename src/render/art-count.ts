@@ -1,0 +1,279 @@
+// Math mode M9 (Kindergarten): the pictures inside counting questions, drawn from the question's numbers, so the test
+// can check that every picture shows exactly the right answer. The game's own style: the purple ink outline, the
+// Lantern Festival's paper lanterns (lit, gold caps, ribs, tassel), lacquered wood, gentle sway.
+// Owner, 30 Nov 2026: each lantern colour has its own shape too (red round, yellow tall, green wide), so colour is never
+// alone and children who cannot tell red from green can still count.
+import { A, C, INK, S, S2 } from "./art-kit";
+
+export type LanternColour = "red" | "yellow" | "green";
+
+/** The things children count (M9): festival things, flat shapes, stickers, dots. Each has its own shape. */
+export type Thing = "lantern" | "coin" | "mooncake" | "circle" | "square" | "triangle" | "star" | "heart" | "star-sticker" | "heart-sticker" | "dot";
+export type CubeColour = "red" | "blue" | "yellow" | "green";
+
+/** A picture of a counting question, drawn from its numbers:
+ * - frame: a frame of boxes, each box empty (null) or holding one thing;
+ * - strings: strings of lanterns (one row per string, from the top);
+ * - group: things on a paper card (bg "card"), a sticker sheet ("sheet") or a dot card ("dots"), in rows (one row per
+ *   list), or scattered (`scatter`: the seed of their places);
+ * - cubes: connecting cubes, towers side by side (each tower from the bottom), or one train lying across (`across`);
+ * - box: a wooden box holding `n` lanterns (0 to 5). */
+export type CountPic =
+  | { kind: "frame"; cells: (Thing | null)[] }
+  | { kind: "strings"; rows: LanternColour[][] }
+  | { kind: "group"; rows: Thing[][]; bg: "card" | "sheet" | "dots"; scatter?: number }
+  | { kind: "cubes"; towers: CubeColour[][]; across?: boolean }
+  | { kind: "box"; n: number };
+
+const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
+
+/** The glow inside each colour of lantern (lit from within), and the colour of its ribs. */
+const GLOW: Record<LanternColour, [string, string, string, string, string]> = {
+  red: ["#ffd27a", "#f0743c", C.red, "#b8352e", "#a8322b"],
+  yellow: ["#fff6c4", "#ffe07a", C.yellow, "#d9a520", "#b8861a"],
+  green: ["#e4f7b0", "#9fd468", "#6fb352", "#4e8c38", "#3f7a2c"],
+};
+const defs = `<defs>${(Object.keys(GLOW) as LanternColour[]).map((c) => `<radialGradient id="qzLit-${c}" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="${GLOW[c][0]}"/><stop offset=".28" stop-color="${GLOW[c][1]}"/><stop offset=".7" stop-color="${GLOW[c][2]}"/><stop offset="1" stop-color="${GLOW[c][3]}"/></radialGradient>`).join("")}`
+  + `<radialGradient id="qzHalo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><linearGradient id="qzDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3163"/><stop offset="1" stop-color="#53407e"/></linearGradient></defs>`;
+
+const cap = (x: number, y: number, w: number) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="3.4" rx="1" fill="${C.gold}" ${S2} stroke-width="1.3"/>`;
+const tassel = (x: number, y: number) => [-2, -1, 0, 1, 2].map((k) => `<path d="M${x + k * 0.5} ${y}l${k * 0.7} 6" stroke="#d9a520" stroke-width="1" stroke-linecap="round"/>`).join("");
+const shine = (x: number, y: number) => `<path d="M${x} ${y}q2-4.5 6-5.2" fill="none" stroke="#ffffffb0" stroke-width="1.5" stroke-linecap="round"/>`;
+
+/** One lit paper lantern hanging from (x, y), swaying gently: red round, yellow tall, green wide. */
+function litLantern(x: number, y: number, i: number, colour: LanternColour = "red", k = 1): string {
+  const fill = `url(#qzLit-${colour})`, rib = GLOW[colour][4];
+  let body = "";
+  if (colour === "yellow") {
+    // tall: a paper cylinder with ring ribs
+    const w = 15, h = 25, top = y + 7.5;
+    body = `<rect x="${x - w / 2}" y="${top}" width="${w}" height="${h}" rx="5.5" fill="${fill}" ${S2}/>`
+      + [0.3, 0.5, 0.7].map((k) => `<path d="M${x - w / 2 + 1} ${top + h * k}q${w / 2 - 1} 2 ${w - 2} 0" fill="none" stroke="${rib}" stroke-width=".9"/>`).join("")
+      + shine(x - w / 2 + 2.5, top + 8) + cap(x, y + 5, 10) + cap(x, top + h - 1.6, 10) + tassel(x, top + h + 2);
+  } else {
+    // red round, green wide (a flat round lantern)
+    const [rx, ry] = colour === "green" ? [15.5, 8] : [12, 10.5], cy = y + 8 + ry;
+    let ribs = "";
+    for (const k of [-0.62, -0.22, 0.22, 0.62]) ribs += `<path d="M${x + k * rx} ${cy - ry * 0.86}q${k * rx * 0.5} ${ry * 0.86} 0 ${ry * 1.72}" fill="none" stroke="${rib}" stroke-width=".9"/>`;
+    body = `<ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${S2}/>${ribs}` + shine(x - rx + 3, cy - ry * 0.35)
+      + cap(x, y + 5, colour === "green" ? 12 : 10) + cap(x, cy + ry - 1.6, colour === "green" ? 12 : 10) + tassel(x, cy + ry + 2);
+  }
+  // lit from within: a soft warm halo around the paper (it also lifts the lantern off the dusk sky)
+  const halo = k > 1 ? `<circle cx="${x}" cy="${y + 20}" r="21" fill="url(#qzHalo)"/>` : "";
+  const g = `${halo}<path d="M${x} ${y}v5" ${S2} stroke-width="1.4"/>${body}`;
+  return `<g${A("sway", { r: 4, d: 2.6 + (i % 3) * 0.35, dl: i * 0.2, o: [x, y] })}>${k === 1 ? g : `<g transform="translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})">${g}</g>`}</g>`;
+}
+
+/** A frame of boxes (a five frame), lacquered wood with gold studs; each box empty or holding one thing. */
+function frame(cells: (Thing | null)[]): string {
+  const cw = 44, ch = 54, b = 7, W = cells.length * cw + 2 * b, H = ch + 2 * b;
+  let s = defs;
+  s += `<rect x="2" y="5" width="${W}" height="${H}" rx="8" fill="#2b124826"/>`; // soft shadow
+  s += `<rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="${WOOD}" ${S}/>`;
+  s += `<path d="M6 3.2H${W - 6}" stroke="${WOOD_HI}" stroke-width="1.6" stroke-linecap="round"/><path d="M6 ${H - 3.2}H${W - 6}" stroke="${WOOD_LO}" stroke-width="1.6" stroke-linecap="round"/>`;
+  cells.forEach((t, i) => {
+    const x = b + i * cw + 2, y = b + 2, w = cw - 4, h = ch - 4;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CELL}" stroke="${WOOD_LO}" stroke-width="1.4"/>`;
+    s += `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="5" rx="2" fill="#6e2f1f14"/>`; // the box's inner shade
+    if (t === "lantern") s += litLantern(x + w / 2, y + 3, i);
+    else if (t) s += thing(t, x + w / 2, y + h / 2 + 1, 0.95, i);
+  });
+  for (const [x, y] of [[4.5, 4.5], [W - 4.5, 4.5], [4.5, H - 4.5], [W - 4.5, H - 4.5]]) s += `<circle cx="${x}" cy="${y}" r="2.2" fill="${C.gold}" stroke="${INK}" stroke-width="1"/>`;
+  const n = cells.filter(Boolean).length;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(cells.filter((c): c is Thing => !!c))} on a frame of ${cells.length} boxes${n ? "" : ": all empty"}.">${s}</svg>`;
+}
+
+// ---- things to count (M9) ----
+const SHAPE: Record<"circle" | "square" | "triangle" | "star" | "heart", [string, string]> = {
+  circle: ["#5b8fd9", "#3d6db3"], square: ["#6fb352", "#4e8c38"], triangle: ["#e8862f", "#b8641c"], star: [C.yellow, "#c99a1c"], heart: ["#e8607f", "#b8405e"],
+};
+const STAR = (x: number, y: number, r: number) => {
+  let d = "";
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r;
+    d += `${k ? "L" : "M"}${(x + rr * Math.cos(a)).toFixed(2)} ${(y + rr * Math.sin(a)).toFixed(2)}`;
+  }
+  return d + "z";
+};
+const HEART = (x: number, y: number, r: number) => `M${x} ${y + r * 0.85}C${x - r * 1.5} ${y - r * 0.1} ${x - r * 0.9} ${y - r * 1.25} ${x} ${y - r * 0.45}C${x + r * 0.9} ${y - r * 1.25} ${x + r * 1.5} ${y - r * 0.1} ${x} ${y + r * 0.85}z`;
+const shapePath = (t: "circle" | "square" | "triangle" | "star" | "heart", x: number, y: number, r: number) =>
+  t === "circle" ? `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`
+    : t === "square" ? `M${x - r * 0.88} ${y - r * 0.88}h${r * 1.76}v${r * 1.76}h${-r * 1.76}z`
+      : t === "triangle" ? `M${x} ${y - r * 1.05}L${x + r * 1.08} ${y + r * 0.8}H${x - r * 1.08}z`
+        : t === "star" ? STAR(x, y + r * 0.08, r * 1.15) : HEART(x, y + r * 0.1, r);
+
+/** One thing to count, centred at (x, y), `k` its size (1 = about 34 units). */
+function thing(t: Thing, x: number, y: number, k = 1, i = 0): string {
+  const r = 14 * k;
+  if (t === "lantern") return litLantern(x, y - 20 * k, i, "red", k);
+  if (t === "coin") // a round gold coin with a square hole, as the festival's old coins
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f2c230" ${S2}/><circle cx="${x}" cy="${y}" r="${r * 0.78}" fill="none" stroke="#c99a1c" stroke-width="${1.6 * k}"/>`
+      + `<rect x="${x - r * 0.24}" y="${y - r * 0.24}" width="${r * 0.48}" height="${r * 0.48}" fill="#fff6dc" stroke="${INK}" stroke-width="${1.4 * k}"/>`
+      + [[0, -0.52], [0.52, 0], [0, 0.52], [-0.52, 0]].map(([a, b]) => `<path d="M${x + a * r - (b ? 2.6 * k : 0)} ${y + b * r - (a ? 2.6 * k : 0)}${b ? `h${5.2 * k}` : `v${5.2 * k}`}" stroke="#b8861a" stroke-width="${1.8 * k}" stroke-linecap="round"/>`).join("")
+      + `<path d="M${x - r * 0.62} ${y - r * 0.38}q${r * 0.2} ${-r * 0.32} ${r * 0.55} ${-r * 0.42}" fill="none" stroke="#fff6c8" stroke-width="${1.6 * k}" stroke-linecap="round"/>`;
+  if (t === "mooncake") { // a golden mooncake: scalloped rim, a stamped flower on top
+    let rim = "";
+    for (let q = 0; q < 12; q++) {
+      const a = (q * Math.PI) / 6, b = a + Math.PI / 6;
+      rim += `${q ? "" : `M${x + r * Math.cos(a)} ${y + r * Math.sin(a)}`}Q${(x + r * 1.18 * Math.cos((a + b) / 2)).toFixed(2)} ${(y + r * 1.18 * Math.sin((a + b) / 2)).toFixed(2)} ${(x + r * Math.cos(b)).toFixed(2)} ${(y + r * Math.sin(b)).toFixed(2)}`;
+    }
+    let petals = "";
+    for (let q = 0; q < 6; q++) {
+      const a = (q * Math.PI) / 3;
+      petals += `<ellipse cx="${(x + r * 0.36 * Math.cos(a)).toFixed(2)}" cy="${(y + r * 0.36 * Math.sin(a)).toFixed(2)}" rx="${r * 0.2}" ry="${r * 0.12}" transform="rotate(${q * 60} ${(x + r * 0.36 * Math.cos(a)).toFixed(2)} ${(y + r * 0.36 * Math.sin(a)).toFixed(2)})" fill="none" stroke="#9a5a22" stroke-width="${1.1 * k}"/>`;
+    }
+    return `<path d="${rim}z" fill="#d99a4e" ${S2}/><circle cx="${x}" cy="${y}" r="${r * 0.72}" fill="#e8b46a" stroke="#9a5a22" stroke-width="${1.3 * k}"/>${petals}`
+      + `<circle cx="${x}" cy="${y}" r="${r * 0.13}" fill="#9a5a22"/><path d="M${x - r * 0.55} ${y - r * 0.5}q${r * 0.25} ${-r * 0.22} ${r * 0.5} ${-r * 0.24}" fill="none" stroke="#fff0c8" stroke-width="${1.5 * k}" stroke-linecap="round"/>`;
+  }
+  if (t === "dot") return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="${C.red}" ${S2}/><circle cx="${x - r * 0.2}" cy="${y - r * 0.22}" r="${r * 0.16}" fill="#ffffff90"/>`;
+  if (t === "star-sticker" || t === "heart-sticker") { // a die-cut sticker: a white edge and a soft shadow
+    const sh = t === "star-sticker" ? "star" : "heart", [fill] = SHAPE[sh];
+    return `<path d="${shapePath(sh, x + 1.2 * k, y + 1.8 * k, r * 1.12)}" fill="#2b124822"/>`
+      + `<path d="${shapePath(sh, x, y, r * 1.12)}" fill="#ffffff" stroke="#d8d0c4" stroke-width="${1 * k}" stroke-linejoin="round"/>`
+      + `<path d="${shapePath(sh, x, y, r * 0.86)}" fill="${fill}" ${S2} stroke-width="${1.6 * k}"/>`
+      + `<path d="M${x - r * 0.42} ${y - r * 0.2}q${r * 0.1} ${-r * 0.3} ${r * 0.36} ${-r * 0.36}" fill="none" stroke="#ffffffc0" stroke-width="${1.5 * k}" stroke-linecap="round"/>`;
+  }
+  const [fill, dark] = SHAPE[t];
+  return `<path d="${shapePath(t, x, y, r)}" fill="${fill}" ${S2}/><path d="${shapePath(t, x + r * 0.08, y + r * 0.1, r * 0.62)}" fill="${dark}" opacity=".22"/>`
+    + `<path d="M${x - r * 0.45} ${y - r * 0.25}q${r * 0.12} ${-r * 0.28} ${r * 0.38} ${-r * 0.34}" fill="none" stroke="#ffffffb0" stroke-width="${1.5 * k}" stroke-linecap="round"/>`;
+}
+
+const NAME: Record<Thing, [string, string]> = {
+  lantern: ["lantern", "lanterns"], coin: ["coin", "coins"], mooncake: ["mooncake", "mooncakes"], circle: ["circle", "circles"], square: ["square", "squares"],
+  triangle: ["triangle", "triangles"], star: ["star", "stars"], heart: ["heart", "hearts"], "star-sticker": ["star sticker", "star stickers"],
+  "heart-sticker": ["heart sticker", "heart stickers"], dot: ["dot", "dots"],
+};
+/** "2 coins and 1 mooncake" (the picture's description for screen readers). */
+function label(things: Thing[]): string {
+  if (!things.length) return "Nothing";
+  const kinds = [...new Set(things)];
+  return kinds.map((t) => { const n = things.filter((x) => x === t).length; return `${n} ${NAME[t][n === 1 ? 0 : 1]}`; }).join(" and ");
+}
+
+/** A small seeded random (mulberry32): the same scattered places every time a picture is drawn. */
+const rand = (seed: number) => () => {
+  seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+/** The dots of a die for 1 to 6 (0: none), on a 3 × 3 grid. */
+const DICE: Record<number, [number, number][]> = {
+  0: [], 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]],
+};
+
+/** Things on a card, a sticker sheet or a dot card: in rows, or scattered (never touching). */
+function group(rows: Thing[][], bg: "card" | "sheet" | "dots", scatter?: number): string {
+  const all = rows.flat(), cell = 46;
+  let W: number, H: number, places: [number, number][];
+  if (bg === "dots" && scatter === undefined && all.length <= 6) { // a dot card: the dots as on a die
+    W = 150; H = 150;
+    places = DICE[all.length].map(([c, r]) => [32 + c * 43, 32 + r * 43]);
+  } else if (scatter !== undefined) { // scattered: each thing in its own cell of a grid (3 × 2 up to 4 things, else 4 × 2 or 4 × 3), off its centre
+    const [gc, gr] = all.length <= 4 ? [3, 2] : all.length <= 6 ? [4, 2] : [4, 3];
+    const rnd = rand(scatter), spots = Array.from({ length: gc * gr }, (_, i) => i);
+    for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+    W = gc * 56 + 16; H = gr * 54 + 16;
+    places = all.map((_, i) => [8 + (spots[i] % gc) * 56 + 28 + (rnd() - 0.5) * 14, 8 + Math.floor(spots[i] / gc) * 54 + 28 + (rnd() - 0.5) * 10]);
+  } else { // in rows, each row centred
+    const most = Math.max(5, ...rows.map((r) => r.length)); // the same card for 1 to 5 things: their sizes never differ
+    W = most * cell + 20; H = rows.length * 52 + 18;
+    places = rows.flatMap((r, ri) => r.map((_, i) => [W / 2 + (i - (r.length - 1) / 2) * cell, 9 + ri * 52 + 28] as [number, number]));
+  }
+  // a plain card is drawn with class "bgc": inside an answer button the button itself is the card (quiz.css)
+  let s = defs + `<rect${bg === "card" ? ' class="bgc"' : ""} x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/>`;
+  if (bg === "sheet") // a sticker sheet: paper with a dashed cut line and a turned-up corner
+    s += `<rect x="0" y="0" width="${W}" height="${H}" rx="6" fill="#f4f7fb" ${S}/><rect x="6" y="6" width="${W - 12}" height="${H - 12}" rx="4" fill="none" stroke="#b9c3d6" stroke-width="1.2" stroke-dasharray="4 3"/>`
+      + `<path d="M${W - 16} ${H}l16 -16v12a4 4 0 0 1 -4 4z" fill="#dde4ee" ${S2} stroke-width="1.4"/>`;
+  else if (bg === "dots") s += `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="${C.white}" ${S}/><rect x="5" y="5" width="${W - 10}" height="${H - 10}" rx="10" fill="none" stroke="#e8dcc4" stroke-width="1.4"/>`;
+  else s += `<rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/><path class="bgc" d="M10 ${H - 7}H${W - 10}" stroke="#eadfca" stroke-width="1.4" stroke-linecap="round"/>`;
+  all.forEach((t, i) => { const [x, y] = places[i]; s += thing(t, x, y, t === "lantern" ? 0.9 : bg === "dots" ? 1.25 : 1.15, i); });
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(all)}${bg === "sheet" ? " on a sticker sheet" : ""}.">${s}</svg>`;
+}
+
+const CUBE: Record<CubeColour, [string, string, string]> = {
+  red: [C.red, "#ee7a6f", "#a8322b"], blue: ["#4a7fd0", "#7aa6e6", "#2f5a9e"], yellow: [C.yellow, "#f8dc7a", "#c99a1c"], green: ["#5aa845", "#8acb6e", "#3f7a2c"],
+};
+/** One connecting cube, its front face at (x, y), seen a little from above and the right. */
+function cube(c: CubeColour, x: number, y: number, top: boolean, side: boolean): string {
+  const w = 26, d = 7, [f, hi, lo] = CUBE[c];
+  return (top ? `<path d="M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.6"/>`
+    + `<rect x="${x + 8}" y="${y - 7.5}" width="${w - 12}" height="6" rx="2" fill="${f}" ${S2} stroke-width="1.3"/>` : "")
+    + (side ? `<path d="M${x + w} ${y}l${d} ${-d}v${w}l${-d} ${d}z" fill="${lo}" ${S2} stroke-width="1.6"/>` : "")
+    + `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="2" fill="${f}" ${S2}/>`
+    + `<rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${w - 14}" rx="2" fill="none" stroke="${lo}" stroke-width="1.2" opacity=".7"/>`
+    + `<path d="M${x + 3.5} ${y + 5}v${w - 12}" stroke="#ffffff70" stroke-width="1.6" stroke-linecap="round"/>`;
+}
+/** Towers of connecting cubes standing side by side, or one train lying across. */
+function cubes(towers: CubeColour[][], across = false): string {
+  const w = 26;
+  let W: number, H: number, s = "";
+  if (across) {
+    const row = towers.flat();
+    W = Math.max(5, row.length) * w + 46; H = 74;
+    const x0 = (W - row.length * w) / 2;
+    // drawn from the right so each cube's side hides behind the next one
+    for (let i = row.length - 1; i >= 0; i--) s += cube(row[i], x0 + i * w, 30, true, i === row.length - 1);
+  } else {
+    const tall = Math.max(5, ...towers.map((t) => t.length)); // the same height for every tower picture: cubes never change size
+    W = Math.max(150, towers.length * 70 + 30); H = tall * w + 40;
+    towers.forEach((t, ti) => {
+      const x = W / 2 + (ti - (towers.length - 1) / 2) * 70 - w / 2 - 3;
+      for (let i = 0; i < t.length; i++) s += cube(t[i], x, H - 12 - (i + 1) * w, i === t.length - 1, true);
+    });
+  }
+  const n = towers.flat().length, many = towers.length > 1 && !across;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${many ? `${towers.length} towers of cubes: ${towers.map((t) => t.length).join(" and ")}` : `${n} ${n === 1 ? "cube" : "cubes"}`}.">`
+    + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
+    + `<path d="M12 ${H - 11}H${W - 12}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>${s}</svg>`;
+}
+
+/** A wooden box (seen from the front, open at the top) holding `n` lanterns, 0 to 5, their lit tops above its front. */
+function box(n: number): string {
+  const W = 200, H = 124, gap = Math.min(38, 160 / Math.max(n, 1));
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  // the box's back wall, the lanterns standing inside, then the low front wall
+  s += `<rect x="18" y="30" width="164" height="80" rx="4" fill="${WOOD_LO}" ${S2}/><path d="M24 36H176" stroke="#00000022" stroke-width="3"/>`;
+  for (let i = 0; i < n; i++) s += litLantern(100 + (i - (n - 1) / 2) * gap, 30, i, "red", 1.2);
+  s += `<rect x="14" y="88" width="172" height="26" rx="4" fill="${WOOD}" ${S}/>`
+    + `<path d="M20 101H180" stroke="${WOOD_LO}" stroke-width="1.4" opacity=".6"/><path d="M20 92H180" stroke="${WOOD_HI}" stroke-width="1.6" stroke-linecap="round"/>`
+    + [[22, 96], [178, 96], [22, 108], [178, 108]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${C.gold}" stroke="${INK}" stroke-width=".9"/>`).join("");
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A box with ${n === 0 ? "no lanterns" : `${n} ${n === 1 ? "lantern" : "lanterns"}`}.">${s}</svg>`;
+}
+
+/** A wooden pole with a gold top. */
+const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
+  + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
+  + `<circle cx="${x}" cy="${top - 2.5}" r="4" fill="${C.gold}" ${S2} stroke-width="1.4"/>`;
+
+/** Strings of lanterns at dusk between two wooden poles: one string per row, the lanterns spread evenly on it. */
+function strings(rows: LanternColour[][]): string {
+  const W = 236, RH = 68, top = 12, H = top + rows.length * RH + 2, L = 16, R = W - 16, K = 1.3;
+  let s = defs + `<rect x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/>`
+    + `<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="url(#qzDusk)" ${S}/>`;
+  for (const [x, y, d] of [[44, 9, 2.4], [118, 6, 3], [196, 11, 2.1]]) s += `<g${A("twinkle", { d, dl: x / 60 })}><path d="M${x} ${y - 2}l.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6 1.2-.6z" fill="#fff4c8"/></g>`;
+  s += pole(L, top, H - 3) + pole(R, top, H - 3);
+  let n = 0;
+  rows.forEach((row, r) => {
+    const y0 = top + 4 + r * RH, sag = 5;
+    // the string: a gentle curve from pole to pole (quadratic, its lowest point in the middle)
+    s += `<path d="M${L} ${y0}Q${W / 2} ${y0 + 2 * sag} ${R} ${y0}" fill="none" stroke="#e8d9b8" stroke-width="1.4"/>`;
+    row.forEach((c, i) => {
+      const t = (i + 0.5) / row.length, x = L + (R - L) * t, y = y0 + 4 * sag * t * (1 - t);
+      s += litLantern(x, y, n++, c, K);
+    });
+  });
+  const label = rows.length === 1 ? `A string of lanterns: ${rows[0].join(", ")}.` : `Top string: ${rows[0].join(", ")}. Bottom string: ${rows[1].join(", ")}.`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+}
+
+/** The picture of a counting question, as SVG. */
+export function countPic(p: CountPic): string {
+  switch (p.kind) {
+    case "frame": return frame(p.cells);
+    case "strings": return strings(p.rows);
+    case "group": return group(p.rows, p.bg, p.scatter);
+    case "cubes": return cubes(p.towers, p.across);
+    case "box": return box(p.n);
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "gk-1.3.1",
+  "number": "1.3.1",
+  "name": "Identify numbers - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.3.1-intro",
+  "intro": [
+    {
+      "heading": "Numbers have names",
+      "text": "Each number has a name and a way to write it: 1 is one, 2 is two, 3 is three, 4 is four."
+    },
+    {
+      "heading": "Which number tells how many",
+      "text": "Count the things in the picture. The last number you say tells how many: choose the written number with that name."
+    },
+    {
+      "heading": "Example",
+      "text": "Six shells: one, two, three, four, five, six. Six is written **6**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Choose the number two.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "This is 1, one. Look for two: 2."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. Look for two: 2."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. Look for two: 2."
+            }
+          ],
+          "right": "2. This is how we write two.",
+          "say": "q-choose-the-number-two"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Choose the number one.",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "This is 2, two. Look for one: 1."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. Look for one: 1."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. Look for one: 1."
+            }
+          ],
+          "right": "1. This is how we write one.",
+          "say": "q-choose-the-number-one"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Choose the number two.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "This is 1, one. Look for two: 2."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. Look for two: 2."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. Look for two: 2."
+            }
+          ],
+          "right": "2. This is how we write two.",
+          "say": "q-choose-the-number-two"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Choose the number three.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "This is 1, one. Look for three: 3."
+            },
+            {
+              "option": "2",
+              "text": "This is 2, two. Look for three: 3."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. Look for three: 3."
+            }
+          ],
+          "right": "3. This is how we write three.",
+          "say": "q-choose-the-number-three"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number tells how many coins there are?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "3. Point to each coin once and count: one, two, three. There are 3 coins.",
+          "say": "q-which-number-tells-how-many-coins-there-are",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number tells how many stars there are?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a star twice. Point to each star only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more stars than there are. Point to each star only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more stars than there are. Point to each star only once."
+            }
+          ],
+          "right": "1. Point to each star once and count: one. There is 1 star.",
+          "say": "q-which-number-tells-how-many-stars-there-are",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 138934
+          }
+        }
+      ]
+    }
+  ]
+}

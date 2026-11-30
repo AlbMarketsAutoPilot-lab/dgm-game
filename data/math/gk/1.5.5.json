@@ -1,0 +1,391 @@
+{
+  "id": "gk-1.5.5",
+  "number": "1.5.5",
+  "name": "Represent numbers with pictures - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.5.5-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "One picture shows four birds, another five. Which shows 4 birds? Count each: the first ends on four. That is the picture with **4** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 4 coins?",
+          "answer": "4 coins",
+          "wrong": [
+            {
+              "option": "2 coins",
+              "text": "This picture has only 2 coins. You need 4: count again."
+            },
+            {
+              "option": "3 coins",
+              "text": "This picture has only 3 coins. You need 4: count again."
+            },
+            {
+              "option": "5 coins",
+              "text": "This picture has 5 coins. That is more than 4."
+            }
+          ],
+          "right": "4 coins. Point to each coin and count: one, two, three, four.",
+          "say": "q-which-picture-shows-4-coins",
+          "optionPics": {
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "5 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 2 mooncakes?",
+          "answer": "2 mooncakes",
+          "wrong": [
+            {
+              "option": "1 mooncake",
+              "text": "This picture has only 1 mooncake. You need 2: count again."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has 3 mooncakes. That is more than 2."
+            },
+            {
+              "option": "4 mooncakes",
+              "text": "This picture has 4 mooncakes. That is more than 2."
+            }
+          ],
+          "right": "2 mooncakes. Point to each mooncake and count: one, two.",
+          "say": "q-which-picture-shows-2-mooncakes",
+          "optionPics": {
+            "1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 488788
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 5 coins?",
+          "answer": "5 coins",
+          "wrong": [
+            {
+              "option": "2 coins",
+              "text": "This picture has only 2 coins. You need 5: count again."
+            },
+            {
+              "option": "3 coins",
+              "text": "This picture has only 3 coins. You need 5: count again."
+            },
+            {
+              "option": "4 coins",
+              "text": "This picture has only 4 coins. You need 5: count again."
+            }
+          ],
+          "right": "5 coins. Point to each coin and count: one, two, three, four, five.",
+          "say": "q-which-picture-shows-5-coins",
+          "optionPics": {
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 247524
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 154493
+            },
+            "4 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 489144
+            },
+            "5 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 67370
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 5 mooncakes?",
+          "answer": "5 mooncakes",
+          "wrong": [
+            {
+              "option": "2 mooncakes",
+              "text": "This picture has only 2 mooncakes. You need 5: count again."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has only 3 mooncakes. You need 5: count again."
+            },
+            {
+              "option": "4 mooncakes",
+              "text": "This picture has only 4 mooncakes. You need 5: count again."
+            }
+          ],
+          "right": "5 mooncakes. Point to each mooncake and count: one, two, three, four, five.",
+          "say": "q-which-picture-shows-5-mooncakes",
+          "optionPics": {
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "coin",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "5 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many mooncakes are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the coin. Count only the mooncakes."
+            },
+            {
+              "option": "2",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "4. Point to each mooncake once and count: one, two, three, four. There are 4 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "coin",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 249213
+          }
+        }
+      ]
+    }
+  ]
+}

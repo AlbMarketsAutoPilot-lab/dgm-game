@@ -1,0 +1,245 @@
+{
+  "id": "gk-1.7.1",
+  "number": "1.7.1",
+  "name": "Find zero - 0 to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.7.1-intro",
+  "intro": [
+    {
+      "heading": "Zero",
+      "text": "When there is nothing to count, the number is zero. Zero is written 0. An empty box has 0 things in it."
+    },
+    {
+      "heading": "Finding zero",
+      "text": "Look at each box or frame: the one with nothing in it shows 0. When the question asks for one colour and there is no lantern of that colour, the answer is 0."
+    },
+    {
+      "heading": "Example",
+      "text": "A basket with no apples in it: how many apples? None. There are **0** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are in the box?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 means no lanterns at all, but there are lanterns here. Point to each lantern and count."
+            },
+            {
+              "option": "1",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            }
+          ],
+          "right": "2. Point to each lantern once and count: one, two. There are 2 lanterns.",
+          "say": "q-how-many-lanterns-are-in-the-box",
+          "pic": {
+            "kind": "box",
+            "n": 2
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are in the box?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Look again: there are no lanterns here. No lanterns means 0."
+            },
+            {
+              "option": "2",
+              "text": "Look again: there are no lanterns here. No lanterns means 0."
+            },
+            {
+              "option": "3",
+              "text": "Look again: there are no lanterns here. No lanterns means 0."
+            }
+          ],
+          "right": "0. There are no lanterns, and no lanterns means 0.",
+          "say": "q-how-many-lanterns-are-in-the-box",
+          "pic": {
+            "kind": "box",
+            "n": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which box has 0 lanterns?",
+          "answer": "0 lanterns",
+          "wrong": [
+            {
+              "option": "1 lantern",
+              "text": "This box has 1 lantern. You need no lanterns at all: 0."
+            },
+            {
+              "option": "2 lanterns",
+              "text": "This box has 2 lanterns. You need no lanterns at all: 0."
+            },
+            {
+              "option": "3 lanterns",
+              "text": "This box has 3 lanterns. You need no lanterns at all: 0."
+            }
+          ],
+          "right": "0 lanterns. This box has no lanterns, and no lanterns means 0.",
+          "say": "q-which-box-has-0-lanterns",
+          "optionPics": {
+            "0 lanterns": {
+              "kind": "box",
+              "n": 0
+            },
+            "1 lantern": {
+              "kind": "box",
+              "n": 1
+            },
+            "2 lanterns": {
+              "kind": "box",
+              "n": 2
+            },
+            "3 lanterns": {
+              "kind": "box",
+              "n": 3
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which frame has 0 lanterns?",
+          "answer": "0 lanterns",
+          "wrong": [
+            {
+              "option": "1 lantern",
+              "text": "This frame has 1 lantern. You need no lanterns at all: 0."
+            },
+            {
+              "option": "2 lanterns",
+              "text": "This frame has 2 lanterns. You need no lanterns at all: 0."
+            },
+            {
+              "option": "3 lanterns",
+              "text": "This frame has 3 lanterns. You need no lanterns at all: 0."
+            }
+          ],
+          "right": "0 lanterns. This frame has no lanterns, and no lanterns means 0.",
+          "say": "q-which-frame-has-0-lanterns",
+          "optionPics": {
+            "0 lanterns": {
+              "kind": "frame",
+              "cells": [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "1 lantern": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "2 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null
+              ]
+            },
+            "3 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many yellow lanterns are there?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Look again: there are no yellow lanterns here. No yellow lanterns means 0."
+            },
+            {
+              "option": "2",
+              "text": "You counted all the lanterns. Count only the yellow lanterns."
+            },
+            {
+              "option": "3",
+              "text": "Look again: there are no yellow lanterns here. No yellow lanterns means 0."
+            }
+          ],
+          "right": "0. There are no yellow lanterns here, and no yellow lanterns means 0.",
+          "say": "q-how-many-yellow-lanterns-are-there",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "red",
+                "red"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many red lanterns are there?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted all the lanterns. Count only the red lanterns."
+            },
+            {
+              "option": "2",
+              "text": "Look again: there are no red lanterns here. No red lanterns means 0."
+            },
+            {
+              "option": "3",
+              "text": "Look again: there are no red lanterns here. No red lanterns means 0."
+            }
+          ],
+          "right": "0. There are no red lanterns here, and no red lanterns means 0.",
+          "say": "q-how-many-red-lanterns-are-there",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

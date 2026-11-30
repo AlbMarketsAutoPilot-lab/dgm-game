@@ -1,0 +1,220 @@
+{
+  "id": "gk-1.3.5",
+  "number": "1.3.5",
+  "name": "Count on frames - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.3.5-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Frames",
+      "text": "A frame has 5 boxes. Count only the boxes that hold the thing the question asks for; skip the empty boxes and the boxes with other things."
+    },
+    {
+      "heading": "Example",
+      "text": "Boxes with an apple, a bird, an apple. Count the apples: one, two. There are **2** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more lanterns than there are. Point to each lantern only once."
+            }
+          ],
+          "right": "2. Point to each lantern once and count: one, two. There are 2 lanterns.",
+          "say": "q-how-many-lanterns-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the frame?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "1. Point to each coin once and count: one. There is 1 coin.",
+          "say": "q-how-many-coins-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "2. Point to each mooncake once and count: one, two. There are 2 mooncakes.",
+          "say": "q-how-many-mooncakes-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              null,
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are on the frame?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a star twice. Point to each star only once."
+            }
+          ],
+          "right": "3. Point to each star once and count: one, two, three. There are 3 stars.",
+          "say": "q-how-many-stars-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              null,
+              "star",
+              "star",
+              "star"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the mooncake. Count only the coins."
+            },
+            {
+              "option": "3",
+              "text": "You counted all the things. Count only the coins."
+            },
+            {
+              "option": "4",
+              "text": "You counted more things than there are. Point to each coin only once."
+            }
+          ],
+          "right": "2. Point to each coin once and count: one, two. There are 2 coins.",
+          "say": "q-how-many-coins-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              "mooncake",
+              "coin",
+              null,
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many stars are on the frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted something that is not a star. Count only the stars."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the things. Count only the stars."
+            }
+          ],
+          "right": "2. Point to each star once and count: one, two. There are 2 stars.",
+          "say": "q-how-many-stars-are-on-the-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              null,
+              "star",
+              "star",
+              "heart"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "gk-1.2.1",
+  "number": "1.2.1",
+  "name": "Learn to count to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.2.1-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "The counting numbers",
+      "text": "We always count in the same order: one, two, three. Each number is one more than the number before it: after one comes two. To find the next number, go on counting one more. Things can be in a row or spread out: count each one once."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Two apples sit on a plate. Point and count: one, two. There are **2** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "2. Point to each coin once and count: one, two. There are 2 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "1. Point to each mooncake once and count: one. There is 1 mooncake.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a star twice. Point to each star only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more stars than there are. Point to each star only once."
+            }
+          ],
+          "right": "2. Point to each star once and count: one, two. There are 2 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 1, 2, ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is already in the line. The next number comes after 2."
+            },
+            {
+              "option": "2",
+              "text": "2 is already in the line. The next number comes after 2."
+            },
+            {
+              "option": "4",
+              "text": "You skipped a number. Count on by one: the next number comes right after 2."
+            }
+          ],
+          "right": "3. When we count, three comes right after two.",
+          "say": "q-what-number-comes-next-1-2"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "3. Point to each coin once and count: one, two, three. There are 3 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 1 mooncake?",
+          "answer": "1 mooncake",
+          "wrong": [
+            {
+              "option": "2 mooncakes",
+              "text": "This picture has 2 mooncakes. That is more than 1."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has 3 mooncakes. That is more than 1."
+            },
+            {
+              "option": "4 mooncakes",
+              "text": "This picture has 4 mooncakes. That is more than 1."
+            }
+          ],
+          "right": "1 mooncake. Point to each mooncake and count: one.",
+          "say": "q-which-picture-shows-1-mooncake",
+          "optionPics": {
+            "1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

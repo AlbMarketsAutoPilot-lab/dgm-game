@@ -1,0 +1,256 @@
+{
+  "id": "gk-1.5.1",
+  "number": "1.5.1",
+  "name": "Learn to count to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-1.5.1-intro",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "The counting numbers",
+      "text": "We always count in the same order: one, two, three, four, five. Each number is one more than the number before it: after one comes two. To find the next number, go on counting one more. Things can be in a row or spread out: count each one once."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Four shells lie on the sand. Point and count: one, two, three, four. There are **4** shells."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "2. Point to each mooncake once and count: one, two. There are 2 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted a star twice. Point to each star only once."
+            }
+          ],
+          "right": "4. Point to each star once and count: one, two, three, four. There are 4 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 2, 3, 4, ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is already in the line. The next number comes after 4."
+            },
+            {
+              "option": "3",
+              "text": "3 is already in the line. The next number comes after 4."
+            },
+            {
+              "option": "4",
+              "text": "4 is already in the line. The next number comes after 4."
+            }
+          ],
+          "right": "5. When we count, five comes right after four.",
+          "say": "q-what-number-comes-next-2-3-4"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "5. Point to each coin once and count: one, two, three, four, five. There are 5 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 488788
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 4 mooncakes?",
+          "answer": "4 mooncakes",
+          "wrong": [
+            {
+              "option": "1 mooncake",
+              "text": "This picture has only 1 mooncake. You need 4: count again."
+            },
+            {
+              "option": "2 mooncakes",
+              "text": "This picture has only 2 mooncakes. You need 4: count again."
+            },
+            {
+              "option": "3 mooncakes",
+              "text": "This picture has only 3 mooncakes. You need 4: count again."
+            }
+          ],
+          "right": "4 mooncakes. Point to each mooncake and count: one, two, three, four.",
+          "say": "q-which-picture-shows-4-mooncakes",
+          "optionPics": {
+            "1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
