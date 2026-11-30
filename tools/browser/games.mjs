@@ -28,14 +28,14 @@ const people = (d) => (d.kind === "waitCard" ? false : d.kind === "swapMarket" ?
 
 /**
  * The Records (M6, owner 29 Nov 2026): no win times any more. Whoever wins, the win popup has no Records line and no time
- * is stored; its "Records" button stays.
+ * is stored; its "Records" button stays, now "Math Quizzes" (owner, 30 Nov 2026).
  */
 function recordsCheck(winner, seats, players, brk, end) {
   if (!end || winner === null) return [];
   const bad = [];
   if (end.recLine) bad.push(`the win popup has a Records line: "${end.recLine}"`);
   if (end.times !== null) bad.push("a win time was stored");
-  if (!end.buttons.includes("Records")) bad.push(`no Records button in the win popup: ${end.buttons.join(" · ")}`);
+  if (!end.buttons.includes("Math Quizzes")) bad.push(`no Math Quizzes button in the win popup: ${end.buttons.join(" · ")}`);
   return bad;
 }
 

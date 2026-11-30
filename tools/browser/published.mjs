@@ -255,8 +255,8 @@ export async function checkPublished(browser, pub, report) {
     await page.goto(url + "/"); await page.waitForSelector(".howto"); await scan("the guide");
     await page.keyboard.press("Escape"); await page.waitForSelector(".setup .go"); await scan("the start screen");
     await page.click(".album-open"); await scan("the postcard album"); await page.keyboard.press("Escape");
-    // the Records page (M6)
-    await page.click(".records-open"); await page.waitForSelector(".records"); await scan("the Records"); await page.keyboard.press("Escape");
+    // Math Quizzes (M6)
+    await page.click(".records-open"); await page.waitForSelector(".records"); await scan("Math Quizzes"); await page.keyboard.press("Escape");
     await page.click(".setup .go"); await page.locator(".guide-panel button", { hasText: "Let's go" }).waitFor(); await scan("the game screen with Mr. Lin's panel");
     await page.goto(url + "/copyright.html"); await scan("the copyright page");
     await page.goto(url + "/privacy.html"); await scan("the privacy page");
