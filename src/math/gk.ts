@@ -750,12 +750,12 @@ const T2 = {
     numPick(rnd, "medium", "greater", int(rnd, 3, 4)), numPick(rnd, "hard", "less", int(rnd, 2, 3)), numSentences(rnd, "hard", ...twoNums(rnd, 0, 5, true))],
 };
 
-const MATCH: IntroPart = { heading: "Matching", text: "To compare two groups, match them in pairs: one thing from the first group with one thing from the second. If some things are left over, their group has more, and the other group has fewer. If nothing is left over, the groups have the same number: there are as many of one as of the other." };
-const COUNT2: IntroPart = { heading: "Counting to compare", text: "You can also count each group. The number we say later when we count is greater, so its group has more. If both counts end on the same number, the groups are equal." };
+const MATCH: IntroPart = { heading: "Matching", text: "To compare two groups, match them in pairs, one with one. Things left over show which group has more; the other group has fewer. If nothing is left over, there are as many of one as of the other." };
+const COUNT2: IntroPart = { heading: "Counting to compare", text: "You can also count each group: the group with the greater number has more. The same count means the same number." };
 const GLE: IntroPart = { heading: "Greater, less, equal", text: "When we count, a number that comes later is greater, and a number that comes earlier is less. Two numbers that are the same are equal." };
-const TRUE1: IntroPart = { heading: "Which sentence is true?", text: "Check each sentence with the picture or the numbers. Only one sentence is true." };
+const TRUE1: IntroPart = { heading: "Which sentence is true?", text: "Check each sentence with the picture or the numbers: only one is true." };
 const HOWMANY: IntroPart = { heading: "How many more?", text: "After matching, count the things that are left over: that is how many more there are in one group, and how many fewer in the other." };
-const PICK2: IntroPart = { heading: "Choosing a picture", text: "Count the things in the question's picture. Then find the picture that has as many, more or fewer, as the question asks." };
+const PICK2: IntroPart = { heading: "Choosing a picture", text: "Count the things in the question's picture, then find the picture with as many, more or fewer, as asked." };
 const exA = ex("Three apples and two birds. Match each bird with an apple: one apple is left over. So there are **more** apples than birds, and **fewer** birds than apples.");
 const exN = ex("Which is greater, 6 or 4? When we count, four comes before six, so **6** is greater than 4, and 4 is less than 6.");
 const I2 = {

@@ -126,6 +126,8 @@ describe("Kindergarten chapters", () => {
       const ch = loadChapter(COURSE.find((e) => e.id === c.id)!)!;
       expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
       expect(ch.intro).toEqual(c.intro);
+      // read aloud in under a minute (the voice reads about 16 letters a second; the game's sounds stay under 60 s)
+      expect(c.intro.map((p) => `${p.heading}. ${p.text}`).join(" ").length, c.id).toBeLessThan(880);
       expect(clip(ch.say!), ch.say).toBe(true);
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
     }
