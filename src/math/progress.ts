@@ -1,22 +1,14 @@
 // Math mode, what the device keeps (M4, docs/prompts/MathMode.md §1 and §7): apart from the saved game, the Records and
 // the postcards, and only on this device (C1). Blocked or tampered storage never gives an error: the game goes on.
 
+/** M4's "Math mode?" question before the start screen was removed in M6 (owner, 30 Nov 2026); its flag is taken off. */
 const ASKED = "dgm.math.asked.v1";
 
-/** Whether the first question "Math mode?" has been answered on this device (it is asked only once). */
-export function mathAsked(): boolean {
+export function dropMathAsked(): void {
   try {
-    return localStorage.getItem(ASKED) === "yes";
+    localStorage.removeItem(ASKED);
   } catch {
-    return true; // storage blocked: never ask again and again
-  }
-}
-
-export function setMathAsked(): void {
-  try {
-    localStorage.setItem(ASKED, "yes");
-  } catch {
-    // not kept: asked again next time
+    // storage blocked: nothing was kept there either
   }
 }
 

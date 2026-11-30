@@ -9,8 +9,6 @@ import { PLAYERS, tokenSvg } from "./players";
 import { NICK_MAX, addPerson, loadPeople, nickProblem, setMathOn, type MathPerson } from "../math/progress";
 
 const MT = {
-  askTitle: "Math mode",
-  ask: "Before the journey begins, traveller: would you like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game.",
   yes: "Yes, activate Math mode",
   notNow: "Not now",
   offTitle: "Deactivate Math mode?",
@@ -35,7 +33,8 @@ const MT = {
   who: "Pick your nickname to play with Math mode, so I can show you the right math questions and keep your math progress.",
   newNick: "A new nickname",
   inviteTitle: "Math mode",
-  invite: "The Bonus card works only with Math mode active. Would you like to activate Math mode in the game?",
+  // M6 (owner, 30 Nov 2026): screen A is gone, so this is Mr. Lin's first invitation; it says what Math mode gives
+  invite: "The Bonus card works only with Math mode active: a short math quiz lets you use and receive Bonus cards, and get the gift of each area. Would you like to activate Math mode now, or another time?",
   // M5 (owner-approved, 29 Nov 2026)
   quizTitle: "Math quiz",
   quizUse: "To use your Bonus card, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
@@ -81,15 +80,6 @@ async function talk(c: GuideContent, t?: Talker, withText?: true): Promise<strin
     panel.dispose();
     layer.remove();
   }
-}
-
-/** Screen A: asked once on the device, before the start screen. True: the person wants to activate Math mode. */
-export async function askMathMode(): Promise<boolean> {
-  const v = await talk({
-    title: MT.askTitle, text: MT.ask, art: cardFace("bonus", ""),
-    buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }],
-  });
-  return v === "yes";
 }
 
 /** "Deactivate Math mode" ticked on the start screen (owner, 29 Nov 2026). True: deactivate now. "Changed my mind" is the

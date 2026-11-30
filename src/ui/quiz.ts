@@ -84,7 +84,7 @@ const lantern = (l: Level) => {
     + `</g></svg>`;
 };
 /** The game's own marks of good and bad squares, as drawn on the board (overview.ts): a filled green ▲ / red ▼. */
-const mark = (ok: boolean) => `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${ok ? "M0 14L10 0 20 14z" : "M0 0l10 14L20 0z"}" fill="${ok ? REWARD : PUNISH}"/></svg>`;
+export const mark = (ok: boolean) => `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${ok ? "M0 14L10 0 20 14z" : "M0 0l10 14L20 0z"}" fill="${ok ? REWARD : PUNISH}"/></svg>`;
 const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""></div>`;
 
 /**

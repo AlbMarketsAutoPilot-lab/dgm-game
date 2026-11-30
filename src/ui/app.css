@@ -323,6 +323,12 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .setup .seat span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .setup .s-go { display: flex; flex-wrap: wrap; gap: .625rem; justify-content: center; align-items: center; }
 .setup .go { font-size: 1.6rem; padding: .25rem 2.5rem; }
+/* M6 (owner, 30 Nov 2026): the two ways in, side by side: "Play Game" and "Math Quizzes" */
+.setup .s-main { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: .625rem; justify-content: center; }
+.setup .s-main .records-open { font-size: 1.6rem; padding: .25rem 1.75rem; }
+.setup .s-main > button { min-width: min(100%, 13rem); }
+/* phones held upright: the two side by side, sharing the row (stacked again on a folded phone) */
+@media (orientation: portrait) and (max-width: 560px) { .setup .s-main > .go, .setup .s-main > .records-open { flex: 1 1 9.5rem; min-width: 0; max-width: 15rem; font-size: clamp(1.15rem, 5.6vw, 1.45rem); padding-inline: .25rem; white-space: nowrap; } }
 .setup .continue { display: flex; flex-direction: column; align-items: center; justify-content: center; width: auto; max-width: 100%; font-size: 1.45rem; line-height: 1.1; padding: .25rem 1.75rem; }
 .setup .continue small { font-size: .95rem; opacity: .85; }
 /* Short portrait screens: the players in two columns, each with its name over Person / Computer */
@@ -411,7 +417,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .pop.compact .pop-text .line { margin-bottom: 0; }
 }
 @media (orientation: landscape) and (max-height: 420px) {
-  .setup .go { font-size: 1.35rem; padding-inline: 1.25rem; }
+  .setup .go, .setup .s-main .records-open { font-size: 1.35rem; padding-inline: 1.25rem; }
   .setup .album-open { font-size: 1.05rem; padding-inline: .75rem; }
   .setup .sub { display: none; }
 }
@@ -464,7 +470,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .g-dots, .g-buttons { grid-column: 1 / -1; justify-self: center; } .g-step, .g-card h2 { padding-right: 4rem; }
 }
 /* Postcards and How to play: side by side under "Let's go!" */
-.setup .s-more { display: flex; gap: .5rem; justify-content: center; flex: 1 1 100%; }
+.setup .s-more { display: flex; gap: .5rem; justify-content: center; flex: 0 1 auto; }
 .setup .s-more button { flex: 0 1 auto; font-size: 1.05rem; padding-inline: .75rem; white-space: nowrap; }
 @media (max-width: 360px) { .setup .s-more button { font-size: .95rem; padding-inline: .5rem; } }
 
@@ -497,6 +503,32 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   .records .r-nick h3 { font-size: 1.35rem; } .records .r-points, .records .r-rating { font-size: 1.15rem; } .records .r-nothing { font-size: 1rem; }
   .records .r-details { margin-top: 0; min-width: 7.5rem; padding-block: .375rem; font-size: 1.1rem; }
 }
+/* Details of one nickname: the rating card and the line, then the chapters done, by grade */
+.records { --easy: #dfeccf; --medium: #f6e7bd; --hard: #f5dccb; } /* the quiz's soft washes */
+.records .r-dtop { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: .5rem 1.25rem; align-items: center; max-width: 62.5rem; width: 100%; margin: .875rem auto 0; }
+.records .r-sum { display: flex; flex-direction: column; align-items: center; gap: .375rem; padding: .875rem 1.125rem 1rem; text-align: center; }
+.records .r-sum .lantern-row { max-width: 17rem; }
+.records .r-dline { margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.records .r-m { display: inline-block; vertical-align: -.05em; } .records .r-m .cmark { width: .95em; height: .7em; display: block; }
+.records .r-grade { max-width: 62.5rem; width: 100%; margin: 1.25rem auto .5rem; font-weight: normal; font-size: 1.5rem; border-bottom: .125rem solid #d9a92a; padding-bottom: .125rem; }
+.records .r-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: .875rem; max-width: 62.5rem; width: 100%; margin: 0 auto; }
+.records .r-ch { display: flex; flex-direction: column; align-items: center; gap: .375rem; padding: .75rem 1rem .875rem; text-align: center; }
+.records .r-ch h4 { margin: 0; font-weight: normal; font-size: 1.35rem; line-height: 1.2; } .records .r-num { opacity: .75; margin-right: .25rem; }
+.records .r-ch .r-points { font-size: 1.15rem; }
+/* the 6 answers always in one even row (2 easy, 2 medium, 2 hard) */
+.records .r-ch .qz-tally { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .3125rem; width: 100% !important; max-width: 26rem; font-size: 1rem; margin: .125rem auto .25rem; }
+.records .r-ch .qz-tile { width: auto; min-width: 0; padding: .375em .0625em .3125em; } .records .r-ch .qz-tile b { font-size: .78em; }
+.records .r-ch .qz-tile .cmark { width: 1.6em; height: 1.15em; }
+@media (max-width: 360px) { .records .r-ch { padding-inline: .625rem; } .records .r-ch .qz-tile b { font-size: .68em; } }
+/* a folded phone (280 px): two even rows of 3, so "3 points" stays whole */
+@media (max-width: 300px) { .records .r-ch .qz-tally { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 12rem; } .records .r-ch .qz-tile b { font-size: .78em; } }
+/* "Practise this chapter": a link, not a big button */
+.records .r-practise { background: none; border: 0; box-shadow: none; padding: .25rem .5rem; min-height: 2.75rem; font-size: 1.2rem; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 640px) { .records .r-dtop { grid-template-columns: minmax(0, 1fr); } .records .r-sum { width: min(100%, 22rem); margin: 0 auto; box-sizing: border-box; } }
+@media (max-height: 420px) {
+  .records .r-dtop { margin-top: .5rem; } .records .r-sum { padding: .5rem .75rem; } .records .r-sum .lantern-row { max-width: 12rem; }
+  .records .r-dline { font-size: 1.05rem; } .records .r-grade { margin-top: .75rem; font-size: 1.3rem; } .records .r-chapters { gap: .625rem; }
+}
 /* no nickname yet: one calm card in the middle of the page */
 .records .r-none { flex: 1 0 auto; display: grid; place-items: center; padding: 1rem 0; }
 .records .r-none-card { width: min(100%, 32rem); box-sizing: border-box; padding: 1.25rem 1.5rem 1.5rem; text-align: center; }
@@ -520,11 +552,11 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 /* ---- Sound switches (U7) ---- */
 .setup .s-go .snd { min-width: 2.75rem; width: 2.75rem; padding: 0; display: grid; place-items: center; }
 .snd svg, .snd-open svg { width: 1.5rem; height: 1.5rem; display: block; }
-.setup .snd[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* M6 (owner, 30 Nov 2026): plain like "How to play"; the icon itself shows on or off (crossed out when off) */
 .snd-open { flex: 0 0 auto; min-width: 2.75rem; width: 2.75rem; min-height: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; border-radius: 50%; box-shadow: none; border-width: .125rem; }
 .pop-art .snd-art svg { width: 55%; height: 55%; color: var(--ink); }
 /* A folded phone: "Let's go!" and the two switches stay on one line */
-@media (max-width: 340px) { .setup .go { padding-inline: 1rem; } .setup .s-go { gap: .5rem; } }
+@media (max-width: 340px) { .setup .go, .setup .s-main .records-open { padding-inline: 1rem; } .setup .s-go { gap: .5rem; } }
 
 /* ---- Copyright line (owner, 15 Oct): at the foot of the start screen; the links open the two pages. Sideways, it
    sits under the buttons; on a phone held sideways, under the players (the left side is full there) ---- */

@@ -5,8 +5,8 @@ import { GameScreen, type Setup } from "./ui/app";
 import type { SavedGame } from "./ui/save";
 import { guideSeen, showGuide } from "./ui/guide";
 import { showSetup } from "./ui/setup";
-import { mathAsked, mathOn, setMathAsked, setMathOn } from "./math/progress";
-import { askMathMode, meetPlayers } from "./ui/math-mode";
+import { dropMathAsked, mathOn } from "./math/progress";
+import { meetPlayers } from "./ui/math-mode";
 import { back, inApp } from "./ui/android";
 import { startWindowsApp, windowsApp } from "./ui/windows";
 import { dropWinTimes } from "./ui/records-page";
@@ -32,19 +32,13 @@ function menu(): void {
   showSetup(root, last, (s, resume) => void play(s, resume));
 }
 
-/** Math mode (M4): asked once on this device, before the start screen. */
-async function firstMath(): Promise<void> {
-  if (mathAsked()) return;
-  // "Yes" switches Math mode on for everyone (owner, 29 Nov 2026); the nicknames are asked after "Let's go!"
-  if (await askMathMode()) setMathOn(true);
-  setMathAsked();
-}
-
 // M6: the win times of Step I phase E are no longer kept; any left on this device are taken off.
 dropWinTimes();
+// M6 (owner, 30 Nov 2026): Mr. Lin no longer asks about Math mode before the start screen; he first invites in the game.
+dropMathAsked();
 
-// The first time on this device: the short "How to play" guide, then the Math mode question, then the start screen.
-document.fonts.load('100px "Patrick Hand"').finally(() => void (guideSeen() ? Promise.resolve() : showGuide()).then(firstMath).then(menu));
+// The first time on this device: the short "How to play" guide, then the start screen.
+document.fonts.load('100px "Patrick Hand"').finally(() => void (guideSeen() ? Promise.resolve() : showGuide()).then(menu));
 
 // The Android app (Step 8): its Back button asks the page first (B2). Not on the web.
 if (inApp()) (window as Window & { dgmBack?: () => boolean }).dgmBack = () => back();
