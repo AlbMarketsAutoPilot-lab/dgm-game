@@ -1,0 +1,207 @@
+{
+  "id": "gk-2.3.2",
+  "number": "2.3.2",
+  "name": "Less - compare by matching up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-2.3.2-intro",
+  "intro": [
+    {
+      "heading": "Matching",
+      "text": "To compare two groups, match them in pairs: one thing from the first group with one thing from the second. If some things are left over, their group has more, and the other group has fewer. If nothing is left over, the groups have the same number: there are as many of one as of the other."
+    },
+    {
+      "heading": "Greater, less, equal",
+      "text": "When we count, a number that comes later is greater, and a number that comes earlier is less. Two numbers that are the same are equal."
+    },
+    {
+      "heading": "Which sentence is true?",
+      "text": "Check each sentence with the picture or the numbers. Only one sentence is true."
+    },
+    {
+      "heading": "Example",
+      "text": "Which is greater, 6 or 4? When we count, four comes before six, so **6** is greater than 4, and 4 is less than 6."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Match the mooncakes and the coins. Which sentence is true?",
+          "answer": "The number of mooncakes is equal to the number of coins.",
+          "wrong": [
+            {
+              "option": "The number of coins is greater than the number of mooncakes.",
+              "text": "The number of coins is not greater than the number of mooncakes. Match them in pairs: every mooncake has a coin and none is left over, so the number of mooncakes is equal to the number of coins."
+            },
+            {
+              "option": "The number of coins is less than the number of mooncakes.",
+              "text": "The number of coins is not less than the number of mooncakes. Match them in pairs: every mooncake has a coin and none is left over, so the number of mooncakes is equal to the number of coins."
+            },
+            {
+              "option": "The number of mooncakes is less than the number of coins.",
+              "text": "The number of mooncakes is not less than the number of coins. Match them in pairs: every mooncake has a coin and none is left over, so the number of mooncakes is equal to the number of coins."
+            }
+          ],
+          "right": "The number of mooncakes is equal to the number of coins. Match them in pairs: every mooncake has a coin and none is left over, so the number of mooncakes is equal to the number of coins.",
+          "say": "q-match-the-mooncakes-and-the-coins-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "coin",
+              "coin"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Match the stars and the hearts. Which sentence is true?",
+          "answer": "The number of stars is greater than the number of hearts.",
+          "wrong": [
+            {
+              "option": "The number of stars is equal to the number of hearts.",
+              "text": "The number of stars is not equal to the number of hearts. Match them in pairs: 2 stars have no heart, so the number of stars is greater than the number of hearts."
+            },
+            {
+              "option": "The number of stars is less than the number of hearts.",
+              "text": "The number of stars is not less than the number of hearts. Match them in pairs: 2 stars have no heart, so the number of stars is greater than the number of hearts."
+            },
+            {
+              "option": "The number of hearts is greater than the number of stars.",
+              "text": "The number of hearts is not greater than the number of stars. Match them in pairs: 2 stars have no heart, so the number of stars is greater than the number of hearts."
+            }
+          ],
+          "right": "The number of stars is greater than the number of hearts. Match them in pairs: 2 stars have no heart, so the number of stars is greater than the number of hearts.",
+          "say": "q-match-the-stars-and-the-hearts-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is less than 1?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is equal to 1, not less."
+            },
+            {
+              "option": "2",
+              "text": "2 is greater than 1: when we count, two comes after one."
+            },
+            {
+              "option": "3",
+              "text": "3 is greater than 1: when we count, three comes after one."
+            }
+          ],
+          "right": "0. When we count, zero comes before one, so 0 is less than 1.",
+          "say": "q-which-number-is-less-than-1",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Match the hearts and the stars. Which sentence is true?",
+          "answer": "The number of hearts is greater than the number of stars.",
+          "wrong": [
+            {
+              "option": "The number of hearts is less than the number of stars.",
+              "text": "The number of hearts is not less than the number of stars. Match them in pairs: 1 heart has no star, so the number of hearts is greater than the number of stars."
+            },
+            {
+              "option": "The number of stars is greater than the number of hearts.",
+              "text": "The number of stars is not greater than the number of hearts. Match them in pairs: 1 heart has no star, so the number of hearts is greater than the number of stars."
+            },
+            {
+              "option": "The number of hearts is equal to the number of stars.",
+              "text": "The number of hearts is not equal to the number of stars. Match them in pairs: 1 heart has no star, so the number of hearts is greater than the number of stars."
+            }
+          ],
+          "right": "The number of hearts is greater than the number of stars. Match them in pairs: 1 heart has no star, so the number of hearts is greater than the number of stars.",
+          "say": "q-match-the-hearts-and-the-stars-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "bottom": [
+              "star",
+              "star",
+              "star"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence about 3 and 4 is true?",
+          "answer": "4 is greater than 3.",
+          "wrong": [
+            {
+              "option": "3 is equal to 4.",
+              "text": "3 is not equal to 4. When we count, three comes before four, so 4 is greater than 3 and 3 is less than 4."
+            },
+            {
+              "option": "4 is less than 3.",
+              "text": "4 is not less than 3. When we count, three comes before four, so 4 is greater than 3 and 3 is less than 4."
+            },
+            {
+              "option": "3 is greater than 4.",
+              "text": "3 is not greater than 4. When we count, three comes before four, so 4 is greater than 3 and 3 is less than 4."
+            }
+          ],
+          "right": "4 is greater than 3. When we count, three comes before four, so 4 is greater than 3 and 3 is less than 4.",
+          "say": "q-which-sentence-about-3-and-4-is-true"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is less than 3?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is equal to 3, not less."
+            },
+            {
+              "option": "4",
+              "text": "4 is greater than 3: when we count, four comes after three."
+            },
+            {
+              "option": "5",
+              "text": "5 is greater than 3: when we count, five comes after three."
+            }
+          ],
+          "right": "2. When we count, two comes before three, so 2 is less than 3.",
+          "say": "q-which-number-is-less-than-3",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

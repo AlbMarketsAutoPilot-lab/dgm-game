@@ -23,6 +23,7 @@ function countIn(p: CountPic, what: string): number {
     case "strings": return p.rows.flat().filter((c) => (colour ? c === colour : what === "lanterns")).length;
     case "cubes": expect(what).toBe("cubes"); return p.towers.flat().length;
     case "box": expect(what).toBe("lanterns"); return p.n;
+    case "pair": return [...p.top, ...p.bottom].filter(is).length;
   }
 }
 
@@ -33,6 +34,43 @@ function check(q: Question): void {
   expect(q.right.startsWith(q.answer), q.right).toBe(true);
   for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
   let m: RegExpExecArray | null;
+  // ---- Topic 2: comparing ----
+  const cmp = (x: number, rel: string, y: number) => rel === "more" || rel === "greater" ? x > y : rel === "fewer" || rel === "less" ? x < y : x === y;
+  /** Whether a sentence about the groups (or two numbers) is true, with `c` counting a noun. */
+  const holds = (t: string, c: (noun: string) => number): boolean => {
+    let r: RegExpExecArray | null;
+    if ((r = /^There are (more|fewer) (.+) than (.+)\.$/.exec(t))) return cmp(c(r[2]), r[1], c(r[3]));
+    if ((r = /^There are as many (.+) as (.+)\.$/.exec(t))) return c(r[1]) === c(r[2]);
+    if ((r = /^The number of (.+) is (greater|less|equal) (?:than|to) the number of (.+)\.$/.exec(t))) return cmp(c(r[1]), r[2], c(r[3]));
+    if ((r = /^(\d) is (greater|less|equal) (?:than|to) (\d)\.$/.exec(t))) return cmp(Number(r[1]), r[2], Number(r[3]));
+    throw new Error(`a sentence this test does not know: ${t}`);
+  };
+  const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
+  if ((m = /^Which picture has (as many|more|fewer) (.+?) (?:as|than) there are (.+)\?$/.exec(q.question))) {
+    const n = countIn(q.pic!, m[3]), rel = m[1] === "as many" ? "same" : m[1];
+    for (const o of opts) expect(countIn(q.optionPics![o], m[2]), o).toBe(Number(o.split(" ")[0]));
+    return exactlyOne((o) => cmp(Number(o.split(" ")[0]), rel, n));
+  }
+  if ((m = /^(?:Match|Count) the (.+) and the (.+)\. Which sentence is true\?$|^Which sentence is true about the (.+) and the (.+)\?$/.exec(q.question))) {
+    const c = (noun: string) => countIn(q.pic!, noun);
+    expect(c(m[1] ?? m[3]) + c(m[2] ?? m[4])).toBeGreaterThan(0);
+    return exactlyOne((o) => holds(o, c));
+  }
+  if ((m = /^Which sentence about (\d) and (\d) is true\?$/.exec(q.question))) return exactlyOne((o) => holds(o, () => 0));
+  if ((m = /^Which number is (greater|less) than (\d)\?$/.exec(q.question))) { expect(q.shuffle).toBe(true); return exactlyOne((o) => cmp(Number(o), m![1], Number(m![2]))); }
+  if ((m = /^(?:Match|Count) the (.+) and the (.+)\. How many (more|fewer) (.+) are there\?$/.exec(q.question))) {
+    const a = countIn(q.pic!, m[1]), b = countIn(q.pic!, m[2]), asked = countIn(q.pic!, m[4]), other = asked === a ? b : a;
+    expect(cmp(asked, m[3], other), q.question).toBe(true);
+    return exactlyOne((o) => Number(o) === Math.abs(a - b));
+  }
+  if ((m = /^Is there a (.+) for every (.+)\?$/.exec(q.question))) {
+    const b = countIn(q.pic!, SING.get(m[1])!), a = countIn(q.pic!, SING.get(m[2])!), diff = b - a;
+    return exactlyOne((o) => { let r: RegExpExecArray | null;
+      if (/^Yes, and no \w+ is left over\.$/.test(o)) return diff === 0;
+      if ((r = /^Yes, and (\d) \w+ (?:is|are) left over\.$/.exec(o))) return diff === Number(r[1]);
+      if ((r = /^No: (\d) \w+ (?:has|have) no \w+\.$/.exec(o))) return -diff === Number(r[1]);
+      throw new Error(o); });
+  }
   if (q.optionPics) {
     // picture answers: each picture holds the number its name says; the right one the number asked (or heard)
     for (const o of opts) {

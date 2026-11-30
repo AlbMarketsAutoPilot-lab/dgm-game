@@ -1,0 +1,240 @@
+{
+  "id": "gk-2.5.1",
+  "number": "2.5.1",
+  "name": "Are there enough? - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-2.5.1-intro",
+  "intro": [
+    {
+      "heading": "Are there enough?",
+      "text": "Match each thing with one partner. If every thing gets a partner, there are enough, and some partners may be left over. If a thing has no partner, there are not enough."
+    },
+    {
+      "heading": "Counting to compare",
+      "text": "You can also count each group. The number we say later when we count is greater, so its group has more. If both counts end on the same number, the groups are equal."
+    },
+    {
+      "heading": "Example",
+      "text": "Three birds and four nests: each bird gets a nest and one nest is left over, so there are **enough** nests."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is there a mooncake for every coin?",
+          "answer": "Yes, and 2 mooncakes are left over.",
+          "wrong": [
+            {
+              "option": "Yes, and no mooncake is left over.",
+              "text": "Count again: match them in pairs: every coin gets a mooncake and 2 mooncakes are left over."
+            },
+            {
+              "option": "No: 1 coin has no mooncake.",
+              "text": "Every coin has a mooncake: match them in pairs: every coin gets a mooncake and 2 mooncakes are left over."
+            },
+            {
+              "option": "No: 2 coins have no mooncake.",
+              "text": "Every coin has a mooncake: match them in pairs: every coin gets a mooncake and 2 mooncakes are left over."
+            }
+          ],
+          "right": "Yes, and 2 mooncakes are left over. Match them in pairs: every coin gets a mooncake and 2 mooncakes are left over.",
+          "say": "q-is-there-a-mooncake-for-every-coin",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "coin",
+              "coin"
+            ],
+            "bottom": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is there a plate for every mooncake?",
+          "answer": "Yes, and no plate is left over.",
+          "wrong": [
+            {
+              "option": "Yes, and 1 plate is left over.",
+              "text": "Count again: match them in pairs: every mooncake gets a plate and none is left over."
+            },
+            {
+              "option": "No: 2 mooncakes have no plate.",
+              "text": "Every mooncake has a plate: match them in pairs: every mooncake gets a plate and none is left over."
+            },
+            {
+              "option": "No: 1 mooncake has no plate.",
+              "text": "Every mooncake has a plate: match them in pairs: every mooncake gets a plate and none is left over."
+            }
+          ],
+          "right": "Yes, and no plate is left over. Match them in pairs: every mooncake gets a plate and none is left over.",
+          "say": "q-is-there-a-plate-for-every-mooncake",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "plate",
+              "plate",
+              "plate"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is there a heart for every star?",
+          "answer": "Yes, and no heart is left over.",
+          "wrong": [
+            {
+              "option": "No: 1 star has no heart.",
+              "text": "Every star has a heart: match them in pairs: every star gets a heart and none is left over."
+            },
+            {
+              "option": "Yes, and 1 heart is left over.",
+              "text": "Count again: match them in pairs: every star gets a heart and none is left over."
+            },
+            {
+              "option": "Yes, and 2 hearts are left over.",
+              "text": "Count again: match them in pairs: every star gets a heart and none is left over."
+            }
+          ],
+          "right": "Yes, and no heart is left over. Match them in pairs: every star gets a heart and none is left over.",
+          "say": "q-is-there-a-heart-for-every-star",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is there a mooncake for every coin?",
+          "answer": "No: 1 coin has no mooncake.",
+          "wrong": [
+            {
+              "option": "Yes, and no mooncake is left over.",
+              "text": "Not every coin has a mooncake: match them in pairs: 1 coin has no mooncake."
+            },
+            {
+              "option": "Yes, and 1 mooncake is left over.",
+              "text": "Not every coin has a mooncake: match them in pairs: 1 coin has no mooncake."
+            },
+            {
+              "option": "No: 2 coins have no mooncake.",
+              "text": "Count again: match them in pairs: 1 coin has no mooncake."
+            }
+          ],
+          "right": "No: 1 coin has no mooncake. Match them in pairs: 1 coin has no mooncake.",
+          "say": "q-is-there-a-mooncake-for-every-coin",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "coin",
+              "coin"
+            ],
+            "bottom": [
+              "mooncake"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Is there a plate for every mooncake?",
+          "answer": "Yes, and no plate is left over.",
+          "wrong": [
+            {
+              "option": "No: 1 mooncake has no plate.",
+              "text": "Every mooncake has a plate: count them: 2 mooncakes and 2 plates, so every mooncake gets a plate and none is left over."
+            },
+            {
+              "option": "No: 2 mooncakes have no plate.",
+              "text": "Every mooncake has a plate: count them: 2 mooncakes and 2 plates, so every mooncake gets a plate and none is left over."
+            },
+            {
+              "option": "Yes, and 2 plates are left over.",
+              "text": "Count again: count them: 2 mooncakes and 2 plates, so every mooncake gets a plate and none is left over."
+            }
+          ],
+          "right": "Yes, and no plate is left over. Count them: 2 mooncakes and 2 plates, so every mooncake gets a plate and none is left over.",
+          "say": "q-is-there-a-plate-for-every-mooncake",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "plate",
+              "plate"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Is there a heart for every star?",
+          "answer": "Yes, and 1 heart is left over.",
+          "wrong": [
+            {
+              "option": "No: 1 star has no heart.",
+              "text": "Every star has a heart: count them: 3 stars and 4 hearts, so every star gets a heart and 1 heart is left over."
+            },
+            {
+              "option": "No: 2 stars have no heart.",
+              "text": "Every star has a heart: count them: 3 stars and 4 hearts, so every star gets a heart and 1 heart is left over."
+            },
+            {
+              "option": "Yes, and 2 hearts are left over.",
+              "text": "Count again: count them: 3 stars and 4 hearts, so every star gets a heart and 1 heart is left over."
+            }
+          ],
+          "right": "Yes, and 1 heart is left over. Count them: 3 stars and 4 hearts, so every star gets a heart and 1 heart is left over.",
+          "say": "q-is-there-a-heart-for-every-star",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": false
+          }
+        }
+      ]
+    }
+  ]
+}

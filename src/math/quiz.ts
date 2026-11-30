@@ -28,7 +28,7 @@ export class Quiz {
     // small whole numbers (Kindergarten, M9) are shown in counting order, like a number line; everything else shuffled
     this.slots = questions.map((q) => {
       const opts = [q.answer, ...q.wrong.map((w) => w.option)];
-      return { q, options: opts.every((o) => /^\d{1,2}$/.test(o)) ? opts.sort((a, b) => Number(a) - Number(b)) : shuffle(opts, rnd), right: null };
+      return { q, options: !q.shuffle && opts.every((o) => /^\d{1,2}$/.test(o)) ? opts.sort((a, b) => Number(a) - Number(b)) : shuffle(opts, rnd), right: null };
     });
   }
 

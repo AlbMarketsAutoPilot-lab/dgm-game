@@ -31,6 +31,8 @@ export interface Question {
   /** Picture answers (M9): each option's picture, by the option's text (the button shows the picture; the text names it
    * for screen readers and in the correction). */
   optionPics?: Record<string, CountPic>;
+  /** Show the answers shuffled even when they are small numbers (where counting order would give the answer away). */
+  shuffle?: boolean;
 }
 
 export interface IntroPart {

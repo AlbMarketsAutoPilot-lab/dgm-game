@@ -8,7 +8,7 @@ import { A, C, INK, S, S2 } from "./art-kit";
 export type LanternColour = "red" | "yellow" | "green";
 
 /** The things children count (M9): festival things, flat shapes, stickers, dots. Each has its own shape. */
-export type Thing = "lantern" | "coin" | "mooncake" | "circle" | "square" | "triangle" | "star" | "heart" | "star-sticker" | "heart-sticker" | "dot";
+export type Thing = "lantern" | "coin" | "mooncake" | "circle" | "square" | "triangle" | "star" | "heart" | "star-sticker" | "heart-sticker" | "dot" | "plate";
 export type CubeColour = "red" | "blue" | "yellow" | "green";
 
 /** A picture of a counting question, drawn from its numbers:
@@ -17,13 +17,16 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - group: things on a paper card (bg "card"), a sticker sheet ("sheet") or a dot card ("dots"), in rows (one row per
  *   list), or scattered (`scatter`: the seed of their places);
  * - cubes: connecting cubes, towers side by side (each tower from the bottom), or one train lying across (`across`);
- * - box: a wooden box holding `n` lanterns (0 to 5). */
+ * - box: a wooden box holding `n` lanterns (0 to 5);
+ * - pair: two rows to compare (Topic 2), the top row and the bottom row; `match`: lined up in columns, each pair joined
+ *   by a dotted line (compare by matching); otherwise spaced differently, so they must be counted. */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
   | { kind: "strings"; rows: LanternColour[][] }
   | { kind: "group"; rows: Thing[][]; bg: "card" | "sheet" | "dots"; scatter?: number }
   | { kind: "cubes"; towers: CubeColour[][]; across?: boolean }
-  | { kind: "box"; n: number };
+  | { kind: "box"; n: number }
+  | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean };
 
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
 
@@ -125,6 +128,11 @@ function thing(t: Thing, x: number, y: number, k = 1, i = 0): string {
     return `<path d="${rim}z" fill="#d99a4e" ${S2}/><circle cx="${x}" cy="${y}" r="${r * 0.72}" fill="#e8b46a" stroke="#9a5a22" stroke-width="${1.3 * k}"/>${petals}`
       + `<circle cx="${x}" cy="${y}" r="${r * 0.13}" fill="#9a5a22"/><path d="M${x - r * 0.55} ${y - r * 0.5}q${r * 0.25} ${-r * 0.22} ${r * 0.5} ${-r * 0.24}" fill="none" stroke="#fff0c8" stroke-width="${1.5 * k}" stroke-linecap="round"/>`;
   }
+  if (t === "plate") // a white porcelain plate with a blue rim, seen a little from above
+    return `<ellipse cx="${x + 1}" cy="${y + 3 * k}" rx="${r * 1.25}" ry="${r * 0.62}" fill="#2b124822"/>`
+      + `<ellipse cx="${x}" cy="${y}" rx="${r * 1.25}" ry="${r * 0.62}" fill="#ffffff" ${S2}/>`
+      + `<ellipse cx="${x}" cy="${y}" rx="${r * 1.02}" ry="${r * 0.48}" fill="none" stroke="#5b8fd9" stroke-width="${1.4 * k}"/>`
+      + `<ellipse cx="${x}" cy="${y + 0.6 * k}" rx="${r * 0.66}" ry="${r * 0.28}" fill="#eef2f8" stroke="#c9d3e2" stroke-width="${1 * k}"/>`;
   if (t === "dot") return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="${C.red}" ${S2}/><circle cx="${x - r * 0.2}" cy="${y - r * 0.22}" r="${r * 0.16}" fill="#ffffff90"/>`;
   if (t === "star-sticker" || t === "heart-sticker") { // a die-cut sticker: a white edge and a soft shadow
     const sh = t === "star-sticker" ? "star" : "heart", [fill] = SHAPE[sh];
@@ -141,7 +149,7 @@ function thing(t: Thing, x: number, y: number, k = 1, i = 0): string {
 const NAME: Record<Thing, [string, string]> = {
   lantern: ["lantern", "lanterns"], coin: ["coin", "coins"], mooncake: ["mooncake", "mooncakes"], circle: ["circle", "circles"], square: ["square", "squares"],
   triangle: ["triangle", "triangles"], star: ["star", "stars"], heart: ["heart", "hearts"], "star-sticker": ["star sticker", "star stickers"],
-  "heart-sticker": ["heart sticker", "heart stickers"], dot: ["dot", "dots"],
+  "heart-sticker": ["heart sticker", "heart stickers"], dot: ["dot", "dots"], plate: ["plate", "plates"],
 };
 /** "2 coins and 1 mooncake" (the picture's description for screen readers). */
 function label(things: Thing[]): string {
@@ -241,6 +249,26 @@ function box(n: number): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A box with ${n === 0 ? "no lanterns" : `${n} ${n === 1 ? "lantern" : "lanterns"}`}.">${s}</svg>`;
 }
 
+/** Two rows to compare: lined up and joined by dotted lines (matching), or spaced differently (counting). */
+function pair(top: Thing[], bottom: Thing[], match: boolean): string {
+  const cell = 50, W = 5 * cell + 30, H = 132, y1 = 38, y2 = 98;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
+    + `<path d="M12 ${H / 2}H${W - 12}" stroke="#eadfca" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  // matching: both rows start at the left, one column each; counting: the bottom row is spread wider or closer
+  const xs = (n: number, row: 0 | 1) => {
+    if (match) return Array.from({ length: n }, (_, i) => 15 + cell / 2 + i * cell);
+    const gap = Math.min(row === 0 ? 42 : 54, (W - 56) / Math.max(n - 1, 1)), w = (n - 1) * gap;
+    const lo = 28 - (W / 2 - w / 2), hi = W - 28 - (W / 2 + w / 2);
+    const shift = Math.min(hi, Math.max(lo, row === 0 ? -12 : 12)); // off centre, never off the card
+    return Array.from({ length: n }, (_, i) => W / 2 - w / 2 + i * gap + shift);
+  };
+  const a = xs(top.length, 0), b = xs(bottom.length, 1);
+  if (match) for (let i = 0; i < Math.min(top.length, bottom.length); i++) s += `<path d="M${a[i]} ${y1 + 18}V${y2 - 18}" stroke="${INK}" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" opacity=".55"/>`;
+  top.forEach((t, i) => (s += thing(t, a[i], y1, 1.1, i)));
+  bottom.forEach((t, i) => (s += thing(t, b[i], y2, 1.1, i + 5)));
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="Top row: ${label(top)}. Bottom row: ${label(bottom)}.">${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -275,5 +303,6 @@ export function countPic(p: CountPic): string {
     case "group": return group(p.rows, p.bg, p.scatter);
     case "cubes": return cubes(p.towers, p.across);
     case "box": return box(p.n);
+    case "pair": return pair(p.top, p.bottom, p.match);
   }
 }

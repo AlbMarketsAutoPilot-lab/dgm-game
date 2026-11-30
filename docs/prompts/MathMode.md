@@ -619,6 +619,16 @@ rules for M9:
 - **Tests:** `test/math-gk.test.ts` checks 2,000 quizzes of every chapter (the right answer worked out again from each
   picture's own data, every correction fitting its option, set 1 = the file, a voice clip for every question and
   introduction). The voice list for `tools/voice/make-voice.py` comes from the same test (`VOICE_LIST=<file>`).
+- **Topic 2 "Compare Numbers 0 to 5"** (owner, 30 Nov 2026: "work on your own as we did till now"): the owner's list
+  written out in `data/math/course.json` as it is, 14 chapters (2.1.1 to 2.5.4, the "Also consider" items after the
+  numbered ones), short titles by Claude (e.g. "More, matching up to 5", "Greater, less, equal: counting", "Are there
+  enough?, up to 5"). Question kinds added in `src/math/gk.ts`: choose the picture with as many / more / fewer things
+  than the question's picture; which sentence is true about two groups (matched in pairs with dotted lines, in two rows
+  to count, or mixed on one card; "more / fewer / as many" or "the number of … is greater than / less than / equal to
+  …"; one true sentence and three false ones, each correction saying which is not true and why); which sentence about
+  two numbers is true; which number is greater / less than a number (answers shuffled, not in counting order, so the
+  answer is not always at one end); how many more / fewer (after matching, or counting on); are there enough ("Is there
+  a plate for every mooncake?"). New pictures: two rows to compare (matched or not), plates.
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

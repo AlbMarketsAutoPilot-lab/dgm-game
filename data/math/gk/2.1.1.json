@@ -1,0 +1,384 @@
+{
+  "id": "gk-2.1.1",
+  "number": "2.1.1",
+  "name": "Are there the same number? - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "say": "gk-2.1.1-intro",
+  "intro": [
+    {
+      "heading": "Matching",
+      "text": "To compare two groups, match them in pairs: one thing from the first group with one thing from the second. If some things are left over, their group has more, and the other group has fewer. If nothing is left over, the groups have the same number: there are as many of one as of the other."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "Count the things in the question's picture. Then find the picture that has as many, more or fewer, as the question asks."
+    },
+    {
+      "heading": "Which sentence is true?",
+      "text": "Check each sentence with the picture or the numbers. Only one sentence is true."
+    },
+    {
+      "heading": "Counting to compare",
+      "text": "You can also count each group. The number we say later when we count is greater, so its group has more. If both counts end on the same number, the groups are equal."
+    },
+    {
+      "heading": "Example",
+      "text": "Two apples and two birds: each bird gets an apple and none is left over. There are **as many** apples as birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture has as many coins as there are mooncakes?",
+          "answer": "2 coins",
+          "wrong": [
+            {
+              "option": "0 coins",
+              "text": "This picture has 0 coins: that is fewer than 2 mooncakes."
+            },
+            {
+              "option": "1 coin",
+              "text": "This picture has 1 coin: that is fewer than 2 mooncakes."
+            },
+            {
+              "option": "3 coins",
+              "text": "This picture has 3 coins: that is more than 2 mooncakes."
+            }
+          ],
+          "right": "2 coins. Match them in pairs: every mooncake gets a coin, and none is left over.",
+          "say": "q-which-picture-has-as-many-coins-as-there-are-mooncakes",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          },
+          "optionPics": {
+            "0 coins": {
+              "kind": "group",
+              "rows": [
+                []
+              ],
+              "bg": "card"
+            },
+            "1 coin": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Match the stars and the hearts. Which sentence is true?",
+          "answer": "There are as many stars as hearts.",
+          "wrong": [
+            {
+              "option": "There are fewer hearts than stars.",
+              "text": "There are not fewer hearts than stars. Match them in pairs: every star has a heart and none is left over, so there are as many stars as hearts."
+            },
+            {
+              "option": "There are fewer stars than hearts.",
+              "text": "There are not fewer stars than hearts. Match them in pairs: every star has a heart and none is left over, so there are as many stars as hearts."
+            },
+            {
+              "option": "There are more stars than hearts.",
+              "text": "There are not more stars than hearts. Match them in pairs: every star has a heart and none is left over, so there are as many stars as hearts."
+            }
+          ],
+          "right": "There are as many stars as hearts. Match them in pairs: every star has a heart and none is left over, so there are as many stars as hearts.",
+          "say": "q-match-the-stars-and-the-hearts-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture has as many stars as there are hearts?",
+          "answer": "5 stars",
+          "wrong": [
+            {
+              "option": "2 stars",
+              "text": "This picture has 2 stars: that is fewer than 5 hearts."
+            },
+            {
+              "option": "3 stars",
+              "text": "This picture has 3 stars: that is fewer than 5 hearts."
+            },
+            {
+              "option": "4 stars",
+              "text": "This picture has 4 stars: that is fewer than 5 hearts."
+            }
+          ],
+          "right": "5 stars. Match them in pairs: every heart gets a star, and none is left over.",
+          "say": "q-which-picture-has-as-many-stars-as-there-are-hearts",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          },
+          "optionPics": {
+            "2 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "5 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Match the mooncakes and the coins. Which sentence is true?",
+          "answer": "There are more coins than mooncakes.",
+          "wrong": [
+            {
+              "option": "There are as many mooncakes as coins.",
+              "text": "There are not as many mooncakes as coins. Match them in pairs: 1 coin has no mooncake, so there are more coins than mooncakes."
+            },
+            {
+              "option": "There are fewer coins than mooncakes.",
+              "text": "There are not fewer coins than mooncakes. Match them in pairs: 1 coin has no mooncake, so there are more coins than mooncakes."
+            },
+            {
+              "option": "There are more mooncakes than coins.",
+              "text": "There are not more mooncakes than coins. Match them in pairs: 1 coin has no mooncake, so there are more coins than mooncakes."
+            }
+          ],
+          "right": "There are more coins than mooncakes. Match them in pairs: 1 coin has no mooncake, so there are more coins than mooncakes.",
+          "say": "q-match-the-mooncakes-and-the-coins-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture has as many hearts as there are stars?",
+          "answer": "4 hearts",
+          "wrong": [
+            {
+              "option": "2 hearts",
+              "text": "This picture has 2 hearts: that is fewer than 4 stars."
+            },
+            {
+              "option": "3 hearts",
+              "text": "This picture has 3 hearts: that is fewer than 4 stars."
+            },
+            {
+              "option": "5 hearts",
+              "text": "This picture has 5 hearts: that is more than 4 stars."
+            }
+          ],
+          "right": "4 hearts. Match them in pairs: every star gets a heart, and none is left over.",
+          "say": "q-which-picture-has-as-many-hearts-as-there-are-stars",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          },
+          "optionPics": {
+            "2 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 294870
+            },
+            "3 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 205470
+            },
+            "4 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 658129
+            },
+            "5 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart",
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 546082
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the hearts and the stars. Which sentence is true?",
+          "answer": "There are fewer stars than hearts.",
+          "wrong": [
+            {
+              "option": "There are fewer hearts than stars.",
+              "text": "There are not fewer hearts than stars. Count them: 3 hearts and 2 stars. 3 is greater than 2, so there are fewer stars than hearts."
+            },
+            {
+              "option": "There are as many hearts as stars.",
+              "text": "There are not as many hearts as stars. Count them: 3 hearts and 2 stars. 3 is greater than 2, so there are fewer stars than hearts."
+            },
+            {
+              "option": "There are more stars than hearts.",
+              "text": "There are not more stars than hearts. Count them: 3 hearts and 2 stars. 3 is greater than 2, so there are fewer stars than hearts."
+            }
+          ],
+          "right": "There are fewer stars than hearts. Count them: 3 hearts and 2 stars. 3 is greater than 2, so there are fewer stars than hearts.",
+          "say": "q-count-the-hearts-and-the-stars-which-sentence-is-true",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "bottom": [
+              "star",
+              "star"
+            ],
+            "match": false
+          }
+        }
+      ]
+    }
+  ]
+}
