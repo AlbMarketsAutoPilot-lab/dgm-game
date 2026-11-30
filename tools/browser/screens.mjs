@@ -154,7 +154,7 @@ export const SETUP_GAME = async (kind) => {
   }
 };
 const GUIDE_PAGES = 8;
-export const SCREENS = ["setup", "setup-math", "records", "records-empty", "quizzes", "quizzes-low", "nick-age", "nick-name", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "area-on-1", "area-on-2", "area-on-3", "area-on-4", "area-on-5", "area-off-2", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
+export const SCREENS = ["setup", "setup-math", "records", "records-empty", "quizzes", "quizzes-low", "nick-age", "nick-name", "gifts", "gifts-empty", "gifts-player", "nick-delete", ...Array.from({ length: GUIDE_PAGES }, (_, i) => `guide-${i + 1}`), "turn", "home", "tree", "punish", "area", "quiz-use", "receive-on", "receive-off", "market-take", "market-given", "area-on-1", "area-on-2", "area-on-3", "area-on-4", "area-on-5", "area-off-2", "market", "story", "tip", "pass", "skip", "welcome-lin", "notes", "player", "card", "square", "leave", "win", "welcome", "sound"];
 
 /** Checks every screen at every size; returns the problems found. */
 export async function checkScreens(browser, url, sizes = SIZES) {
@@ -163,25 +163,30 @@ export async function checkScreens(browser, url, sizes = SIZES) {
   for (const [w, h, name] of sizes) {
     const { ctx, page, errors } = await newPage(browser, { viewport: { width: w, height: h } });
     for (const scr of SCREENS) {
-      if (scr.startsWith("setup") || scr.startsWith("records") || scr.startsWith("quizzes") || scr.startsWith("nick") || scr.startsWith("guide")) {
+      if (scr.startsWith("setup") || scr.startsWith("records") || scr.startsWith("quizzes") || scr.startsWith("nick") || scr.startsWith("gifts") || scr.startsWith("guide")) {
         await page.goto(url + "/");
         await page.evaluate(() => localStorage.setItem("dgm.game.v1", "{}")); // the Continue button's room is kept
         // M6: Math mode and nicknames: "setup-math" with Math mode on; Math Quizzes with 4 nicknames (the longest name, a
         // nickname with chapters done, one with none) or none at all; a Quizzes page with a chapter done
         await page.evaluate((scr) => {
-          const nick = (n, age, done) => ({ nick: n, age, done, block: {}, gifts: [], gift: null });
+          const nick = (n, age, done, gift = null) => ({ nick: n, age, done, block: {}, gifts: gift ? [gift] : [], gift });
           if (scr === "setup-math") localStorage.setItem("dgm.math.on.v1", "yes"); else localStorage.removeItem("dgm.math.on.v1");
-          if (scr === "records-empty" || scr.startsWith("nick")) localStorage.removeItem("dgm.math.v1");
+          // M7: the Gifts with the same 4 nicknames (one plays with a gift) or none; "nick-delete": Mr. Lin's question
+          if (scr === "records-empty" || scr === "gifts-empty" || scr === "nick-age" || scr === "nick-name") localStorage.removeItem("dgm.math.v1");
+          else if (scr === "nick-delete") localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [nick("Wwwwwwwwwwww", 10, { "g5-1.1.3": "101101" }, "boba-tea")] }));
           else if (scr.startsWith("quizzes")) localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [nick("Wwwwwwwwwwww", 10, { "g5-1.1.3": "101101" })] }));
-          else localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [nick("Wwwwwwwwwwww", 10, { "g5-1.1.1": "111101", "g5-1.1.2": "110111", "g5-1.1.3": "101101" }), nick("Luna", 9, { "g5-1.1.3": "111111" }), nick("Grandma Rose", 14, {}), nick("Fox", 11, { "g5-1.1.3": "110100" })] }));
+          else localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: [nick("Wwwwwwwwwwww", 10, { "g5-1.1.1": "111101", "g5-1.1.2": "110111", "g5-1.1.3": "101101" }), nick("Luna", 9, { "g5-1.1.3": "111111" }, "boba-tea"), nick("Grandma Rose", 14, {}), nick("Fox", 11, { "g5-1.1.3": "110100" })] }));
         }, scr);
         if (scr === "setup-math") await page.reload();
         await page.waitForSelector(".go");
         await page.click('[data-players="4"]');
         if (scr.startsWith("records") || scr.startsWith("quizzes") || scr.startsWith("nick")) await page.click(".records-open");
+        if (scr.startsWith("gifts")) { await page.click(".gifts-open"); await page.waitForSelector(".gifts"); }
+        if (scr === "gifts-player") { await page.locator(".g-see").nth(1).click(); await page.waitForSelector(".g-player"); }
+        if (scr === "nick-delete") { await page.click(".r-details"); await page.click(".r-del"); await page.waitForSelector(".math-layer .guide-panel"); }
         if (scr.startsWith("quizzes")) { await page.click(".r-details"); await page.waitForSelector(".r-gnav"); }
         if (scr === "quizzes-low") { await page.click('.r-arrow[aria-label="Previous grade"]'); await page.waitForSelector(".r-gsoon"); }
-        if (scr.startsWith("nick")) { await page.click(".r-new"); await page.waitForSelector(".math-layer .guide-panel"); }
+        if (scr === "nick-age" || scr === "nick-name") { await page.click(".r-new"); await page.waitForSelector(".math-layer .guide-panel"); }
         if (scr === "nick-name") { await page.locator(".math-layer button", { hasText: /^10$/ }).click(); await page.waitForSelector(".math-layer input"); }
         if (scr.startsWith("guide")) { await page.click(".how-open"); await page.waitForSelector(".howto"); for (let i = 1; i < Number(scr.slice(6)); i++) await page.click(".g-next"); }
       } else {

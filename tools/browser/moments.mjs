@@ -5,18 +5,21 @@
 //   - Skipping Stones: a 6 on a stone gives no "Roll again" (B3);
 //   - a robot's forced Bonus card at Home is told as leaving Home, not the tree (B4).
 // The seeds were found with the engine (src/engine/v3); a change of the rules or the board changes them.
-import { newPage } from "./common.mjs";
+import { newPage, quizStep } from "./common.mjs";
 
 const SEL = ".act button, .guide-panel button, .pop:not([hidden]) .pop-buttons button";
 const PLAIN = ["Let's go on!", "Let's go", "I understand", "Roll die", "Roll again", "No Bonus card this turn", "Keep my card", "Skip this turn", "Not now"]; // M5: "Not now" = no card, no area bonus (Math mode off)
 
 /** A page with a saved game of this seed, continued; `tips`: the tips already shown on the device. */
-async function open(browser, url, { seed, computer, tips }) {
+async function open(browser, url, { seed, computer, tips, nicks, people }) {
   const { ctx, page, errors } = await newPage(browser, { viewport: { width: 1366, height: 768 } });
   await page.goto(`${url}/?fast`);
   const hash = await page.evaluate(async () => (await import("/src/ui/save.ts")).boardHash((await import("/src/engine/v3/index.ts")).DESTINATIONS["lantern-festival"]));
-  const save = { v: 6, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, round: 1 };
-  await page.evaluate(([s, t]) => { localStorage.setItem("dgm.game.v1", s); localStorage.setItem("dgm.tips.v1", t); }, [JSON.stringify(save), JSON.stringify(tips)]);
+  const save = { v: 6, destination: "lantern-festival", boardHash: hash, players: computer.length, computer, seed, first: 0, answers: [], turns: 0, round: 1, ...(nicks ? { nicks } : {}) };
+  await page.evaluate(([s, t, p]) => {
+    localStorage.setItem("dgm.game.v1", s); localStorage.setItem("dgm.tips.v1", t);
+    if (p) { localStorage.setItem("dgm.math.on.v1", "yes"); localStorage.setItem("dgm.math.v1", p); } // M7: Math mode and its nicknames
+  }, [JSON.stringify(save), JSON.stringify(tips), people ? JSON.stringify({ v: 1, people }) : null]);
   await page.reload();
   await page.click(".continue");
   return { ctx, page, errors };
@@ -81,6 +84,33 @@ export async function checkMoments(browser, url, report) {
     const st = await playUntil(page, (s) => { s.notes.forEach((n) => seen.add(n)); return s.turns >= 6; });
     const home = [...seen].some((n) => n.includes("Red uses a Bonus card to leave Home")), tree = [...seen].some((n) => n.includes("Red uses a Bonus card to pass the tree"));
     report.add(G, "A robot's forced card at Home is told as leaving Home", !!st && home && !tree && !errors.length, tree ? "told as the tree" : !home ? "no note seen" : errors.length ? errors[0] : "\"Red uses a Bonus card to leave Home.\"");
+    await ctx.close();
+  }
+  { // M7: a person with 9 math points takes the game's quizzes (Bonus card, areas) until one wins a point: "Quiz complete!"
+    // says "You unlocked a gift!" and, back on the board, the note "Ed unlocked a gift!"; the gift is kept
+    const people = [{ nick: "Ed", age: 10, done: { "g5-1.1.1": "001001" }, block: {}, gifts: [], gift: null }];
+    const { ctx, page, errors } = await open(browser, url, { seed: 4242, computer: [false, true], tips: ["sixes", "tap", "bump", "card", "exact", "records"], nicks: ["Ed", null], people });
+    let line = false, note = false, quizzes = 0;
+    for (let i = 0; i < 6000 && !note; i++) {
+      if (await page.$(".quiz")) {
+        if (await page.$(".quiz .qz-gift")) line = true;
+        await quizStep(page);
+        continue;
+      }
+      const st = await page.evaluate((sel) => ({
+        buttons: [...document.querySelectorAll(sel)].filter((b) => b.offsetParent).map((b) => b.textContent),
+        notes: [...document.querySelectorAll(".note")].map((n) => n.textContent),
+      }), SEL);
+      if (st.notes.some((n) => n.includes("Ed unlocked a gift!"))) { note = true; break; }
+      // take every quiz the game offers: use the card, receive cards, take area bonuses
+      const pick = ["Use Bonus card", "Take the quiz"].find((b) => st.buttons.includes(b)) ?? st.buttons.find((b) => PLAIN.includes(b) || /^Pass the die/.test(b)) ?? st.buttons.find((b) => /^Give it to|^Take /.test(b));
+      if (pick === "Take the quiz") quizzes++;
+      if (pick) await page.evaluate(([sel, l]) => [...document.querySelectorAll(sel)].find((b) => b.offsetParent && b.textContent === l)?.click(), [SEL, pick]);
+      else await page.waitForTimeout(25);
+    }
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("dgm.math.v1") || "{}").people?.[0]?.gifts ?? []);
+    report.add(G, "A gift unlocked in a game: the quiz's line, the note on the board, the gift kept", line && note && kept.includes("boba-tea") && !errors.length,
+      !line ? `no "You unlocked a gift!" (${quizzes} quizzes)` : !note ? "no note on the board" : !kept.includes("boba-tea") ? "the gift was not kept" : errors.length ? errors[0] : `after ${quizzes} quiz${quizzes === 1 ? "" : "zes"}`);
     await ctx.close();
   }
 }
