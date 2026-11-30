@@ -17,6 +17,9 @@ export const inApp = (host: string = location.hostname): boolean => host === APP
  */
 export function back(doc: Pick<Document, "querySelector"> = document): boolean {
   if (doc.querySelector(".math-layer")) return true; // Mr. Lin is asking (a new nickname in Math Quizzes): his buttons answer
+  // a quiz is open (from the Quizzes page or in a game): Back is its "Dismiss quiz", which asks first ("Stop the quiz?")
+  const quiz = doc.querySelector(".quiz");
+  if (quiz) { if (!doc.querySelector(".qz-warn")) doc.querySelector<HTMLButtonElement>(".quiz .qz-stop")?.click(); return true; }
   // the page's own Back (Math Quizzes has "New nickname" beside it: Back is .r-back)
   const page = doc.querySelector<HTMLButtonElement>(".album .album-top .r-back, .album:not(.records) .album-top button, .howto .g-skip");
   if (page) { page.click(); return true; }

@@ -5,10 +5,11 @@
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
 import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
-import { GRADES } from "../math/progress";
+import { GRADES, blockFor, findPerson, updatePerson } from "../math/progress";
+import { afterQuiz } from "../math/play";
 import { COURSE, loadChapter, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
-import { lantern, mark } from "./quiz";
+import { lantern, mark, showQuiz } from "./quiz";
 import { newNickname } from "./math-mode";
 
 export const RT = {
@@ -115,6 +116,23 @@ function listOf(people: MathPerson[]): string {
     + `<div class="r-newrow"><p>${esc(RT.newLine)}</p>${newButton}</div><div class="r-list">${people.map(card).join("")}</div>`;
 }
 
+/** Development and tests only (?fast): the quiz's 15-second rule off, as in the game. */
+const fast = import.meta.env.MODE !== "production" && new URLSearchParams(location.search).has("fast");
+
+/** A quiz from the Quizzes page (owner, 30 Nov 2026): the same quiz screens as in a game (introduction, "See the
+ * introduction", Mr. Lin's corrections, the 15-second rule), straight into the chapter. A finished quiz counts: the
+ * chapter keeps its best result; a word or idea chapter moves on to its next block. A quiz stopped early keeps nothing. */
+async function takeQuiz(nick: string, chapter: string): Promise<void> {
+  const p = findPerson(nick), e = COURSE.find((c) => c.id === chapter), ch = e ? loadChapter(e) : null;
+  if (!p || !e || !ch) return;
+  let t = 0;
+  const r = await showQuiz(document.body, [e], {
+    page: { best: p.done[e.id] !== undefined ? chapterPoints(p.done[e.id]) : null },
+    block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+  });
+  if (r?.done) updatePerson(afterQuiz(p, r, ch.kind));
+}
+
 /** The win times of Step I phase E, no longer kept (M6): taken off the device. */
 const OLD_TIMES = "dgm.records.v1";
 
@@ -151,19 +169,27 @@ export function showRecords(): Promise<void> {
       // "New nickname" (owner, 30 Nov 2026): the age and the nickname in Mr. Lin's panel, then the list again
       el.querySelector<HTMLButtonElement>(".r-new")!.onclick = () => void newNickname().then(() => list());
       el.querySelectorAll<HTMLButtonElement>(".r-details").forEach((b) => (b.onclick = () => {
-        const p = people[Number(b.dataset.i)];
+        const nick = people[Number(b.dataset.i)].nick;
         const show = (grade: string) => {
+          const p = findPerson(nick) ?? people[Number(b.dataset.i)]; // read again: a quiz may have just changed it
           page(p.nick, quizzesPage(p, grade), list);
+          el.querySelectorAll<HTMLButtonElement>(".r-practise").forEach((c) => (c.onclick = () => void takeQuiz(nick, c.dataset.ch!).then(() => {
+            const top = el.scrollTop;
+            show(grade);
+            el.scrollTop = top; // back where the chapter was
+            el.querySelector<HTMLButtonElement>(`.r-practise[data-ch="${c.dataset.ch}"]`)?.focus({ preventScroll: true });
+          })));
           el.querySelectorAll<HTMLButtonElement>(".r-arrow[data-grade]").forEach((a) => (a.onclick = () => {
             show(a.dataset.grade!);
             el.querySelector<HTMLButtonElement>(`.r-arrow[aria-label="${a.getAttribute("aria-label")}"]`)?.focus({ preventScroll: true });
           }));
         };
-        show(gradeOf(p)); // the grade of the nickname's next chapter
+        show(gradeOf(people[Number(b.dataset.i)])); // the grade of the nickname's next chapter
       }));
     };
     const close = () => { document.removeEventListener("keydown", onKey); el.remove(); before?.focus?.({ preventScroll: true }); done(); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); back(); } };
+    // Esc goes back a page; not while a quiz is open over it (the quiz has its own "Dismiss quiz")
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".quiz")) { e.preventDefault(); back(); } };
     document.addEventListener("keydown", onKey);
     document.body.append(el);
     list();
