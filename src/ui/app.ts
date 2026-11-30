@@ -7,7 +7,7 @@
 // No square numbers anywhere, except the "→ 24" label on the zoomed square; the screen-reader labels keep them.
 // All rules come from the engine (src/engine/v3): this file only shows its events, in order, and answers its questions.
 import { GT, showGifts } from "./gifts-page";
-import { chosenGift, withGifts } from "../math/gifts";
+import { chosenGift, newGifts, withGifts } from "../math/gifts";
 import { DESTINATIONS, robot, type Answer3, type Board3, type Decision3, type Event3, type Game3, type Player3 } from "../engine/v3";
 import { randomSeed } from "../engine/rng";
 import { artFor } from "../render/art";
@@ -84,6 +84,7 @@ const T = {
     finish: (n: number) => `Needs exactly ${n} to finish.`,
   }, // D12, D13
   win: { title: "{p} made it!", newGame: "New game" }, // D6
+  giftNote: "{nick} unlocked a gift!", // M7 (owner-approved, 30 Nov 2026), with postcard.mp3
   sixes: "Sixes!", // D14
   understand: "I understand", // owner, Step I phase F: closes Mr. Lin's stories and tips
 };
@@ -483,10 +484,14 @@ export class GameScreen {
     if (!p) return false;
     this.guide.close();
     let t = 0; // ?fast (tests only): the 15-second rule off
-    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined });
+    const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
+    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+      gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;
-    const e = COURSE.find((c) => c.id === r.chapter), ch = e ? loadChapter(e) : null;
-    updatePerson(withGifts(afterQuiz(p, r, ch?.kind ?? "number"))); // M7: the gifts its points now reach are kept
+    const after = withGifts(afterQuiz(p, r, kind(r.chapter))); // M7: the gifts its points now reach are kept
+    updatePerson(after);
+    // M7 (owner, 30 Nov 2026): back on the board, a note for every gift unlocked, with the postcards' old sound
+    if (newGifts(p, after).length) { this.notes.push(seat, T.giftNote.replace("{nick}", esc(p.nick)), "good"); sound.play("postcard"); }
     return true;
   }
 

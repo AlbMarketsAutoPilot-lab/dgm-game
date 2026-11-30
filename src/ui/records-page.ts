@@ -2,7 +2,7 @@
 // this device. It replaces the win times of Step I phase E: all win timers and time measuring are gone. Over the whole
 // screen; opened from the start screen and from the win popup, "Back" closes it.
 // Every text a player sees is owner-approved, word for word.
-import { withGifts } from "../math/gifts";
+import { newGifts, withGifts } from "../math/gifts";
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
 import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
@@ -132,6 +132,7 @@ async function takeQuiz(nick: string, chapter: string): Promise<void> {
   const r = await showQuiz(document.body, [e], {
     page: { best: p.done[e.id] !== undefined ? chapterPoints(p.done[e.id]) : null },
     block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+    gifts: (r) => newGifts(p, withGifts(afterQuiz(p, r, ch.kind))).map((g) => g.id), // M7: "You unlocked a gift!"
   });
   if (r?.done) updatePerson(withGifts(afterQuiz(p, r, ch.kind))); // M7: the gifts its points now reach are kept
 }

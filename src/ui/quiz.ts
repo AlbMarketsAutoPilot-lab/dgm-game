@@ -5,6 +5,7 @@
 // Mr. Lin appears only as his picture, in the blue bar of the introduction and the corrections, as in the game (owner,
 // 29 Nov 2026: not inside the text): no quote, no voice.
 // Every text below is owner-approved (29 Nov 2026), word for word.
+import { giftSvg } from "../render/art-gifts";
 import "./quiz.css";
 import { esc } from "../render/html";
 import { artCss, artFor } from "../render/art";
@@ -47,6 +48,8 @@ const QT = {
   pageBetter: (r: number, n: number, p: number) => `You answered ${r} of ${n} questions right. You got ${pts(p)}, your new best for this chapter!`,
   pageKept: (r: number, n: number, p: number, b: number) => `You answered ${r} of ${n} questions right. You got ${pts(p)}. Your best for this chapter stays ${b} of 20 points.`,
   backToQuizzes: "Back to the quizzes",
+  // M7 (owner-approved, 30 Nov 2026): every time a quiz unlocks a gift
+  unlocked: (n: number) => (n === 1 ? `You unlocked a gift! Visit "Gifts" to see and use it.` : `You unlocked ${n} gifts! Visit "Gifts" to see and use them.`),
 };
 
 export interface QuizResult {
@@ -101,7 +104,9 @@ const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""><
 export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean; block?: (chapter: string) => number;
   /** From the Quizzes page (M6): the chapter starts at once (no "Choose a chapter"), and its best points so far (null: never
    * done) choose the end screen's words. No bonus is spoken of. */
-  page?: { best: number | null } } = {}): Promise<QuizResult | null> {
+  page?: { best: number | null };
+  /** M7: the gifts this finished quiz unlocks (their ids), for "You unlocked a gift!" and their pictures. */
+  gifts?: (r: QuizResult) => string[] } = {}): Promise<QuizResult | null> {
   styleArt();
   return new Promise((resolve) => {
     const root = document.createElement("section");
@@ -298,6 +303,13 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       return q.points > best ? QT.pageBetter(q.rightCount, q.slots.length, q.points) : QT.pageKept(q.rightCount, q.slots.length, q.points, best);
     }
 
+    /** M7: the gifts the quiz has just unlocked: their pictures and "You unlocked a gift! Visit "Gifts" to see and use it." */
+    function unlocked(): string {
+      const r = result(), ids = r && opts.gifts ? opts.gifts(r) : [];
+      if (!ids.length) return "";
+      return `<p class="qz-sub qz-gift"><span class="qz-gifts" aria-hidden="true">${ids.map((id) => giftSvg(id)).join("")}</span>${esc(QT.unlocked(ids.length))}</p>`;
+    }
+
     /** "Quiz complete!": the festival's lanterns, and the 6 answers as the board left them (▲ / ▼ on their level's colour). */
     function finish(lastRight: number): void {
       const q = quiz!;
@@ -305,7 +317,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
         <h2 class="qz-title qz-done">${esc(opts.page ? QT.pageDone : QT.doneTitle)}</h2>
         <div class="qz-tally" aria-hidden="true">${(["easy", "medium", "hard"] as Level[]).map((l) => q.slots.filter((x) => x.q.level === l)
           .map((x) => `<span class="qz-tile ${l}">${mark(!!x.right)}<b>${esc(pts(x.right ? x.q.points : 0))}</b></span>`).join("")).join("")}</div>
-        <p class="qz-sub">${esc(endText())}</p>`,
+        <p class="qz-sub">${esc(endText())}</p>${unlocked()}`,
         `<button class="primary qz-go">${esc(opts.page ? QT.backToQuizzes : QT.backToGame)}</button>`, "qz-mid", lastRight > 0); // "Right!" is part of the correction: Mr. Lin
       root.querySelector(".qz-stop")?.remove(); // the quiz is done: nothing left to dismiss
       // a small screen: the lanterns' picture goes first
