@@ -6,6 +6,7 @@
 // - The notifications (notes.ts) on the left: short facts for everyone, from the destination file's approved patterns.
 // No square numbers anywhere, except the "→ 24" label on the zoomed square; the screen-reader labels keep them.
 // All rules come from the engine (src/engine/v3): this file only shows its events, in order, and answers its questions.
+import { withGifts } from "../math/gifts";
 import { DESTINATIONS, robot, type Answer3, type Board3, type Decision3, type Event3, type Game3, type Player3 } from "../engine/v3";
 import { randomSeed } from "../engine/rng";
 import { artFor } from "../render/art";
@@ -463,7 +464,7 @@ export class GameScreen {
     const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined });
     if (!r?.done) return false;
     const e = COURSE.find((c) => c.id === r.chapter), ch = e ? loadChapter(e) : null;
-    updatePerson(afterQuiz(p, r, ch?.kind ?? "number"));
+    updatePerson(withGifts(afterQuiz(p, r, ch?.kind ?? "number"))); // M7: the gifts its points now reach are kept
     return true;
   }
 
