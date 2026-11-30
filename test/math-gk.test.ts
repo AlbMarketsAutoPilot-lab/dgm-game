@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
 import { GK, NOUN, seeded, WORD } from "../src/math/gk";
 import { countLanternsQuiz } from "../src/math/gen-count-lanterns";
-import type { CountPic } from "../src/render/art-count";
+import { vennWhere, type CountPic } from "../src/render/art-count";
 
 const clip = (name: string) => existsSync(new URL(`../src/assets/voice/${name}.mp3`, import.meta.url));
 const PLURAL = new Map(Object.entries(NOUN).map(([k, [, p]]) => [p, k]));
@@ -24,6 +24,9 @@ function countIn(p: CountPic, what: string): number {
     case "cubes": expect(what).toBe("cubes"); return p.towers.flat().length;
     case "box": expect(what).toBe("lanterns"); return p.n;
     case "pair": return [...p.top, ...p.bottom].filter(is).length;
+    case "one": return is(p.t) ? 1 : 0;
+    case "venn": return p.items.filter((x) => what === "shapes" || is(x.t)).length;
+    case "graph": return p.rows.filter(([t]) => is(t)).reduce((a, [, n]) => a + n, 0);
   }
 }
 
@@ -71,6 +74,50 @@ function check(q: Question): void {
       if ((r = /^No: (\d) \w+ (?:has|have) no \w+\.$/.exec(o))) return -diff === Number(r[1]);
       throw new Error(o); });
   }
+  // ---- Topic 5: sorting, same and different, Venn diagrams, picture graphs ----
+  const pics = q.optionPics ?? {}, P = (o: string) => pics[o] as CountPic;
+  const groupOf = (p: CountPic) => (p.kind === "group" ? p.rows.flat() : p.kind === "strings" ? p.rows.flat() : []);
+  if (q.question === "Which lantern belongs with these lanterns?") { const c = groupOf(q.pic!)[0]; return exactlyOne((o) => P(o).kind === "strings" && groupOf(P(o)).join() === c); }
+  if (q.question === "Which string is sorted by colour?") {
+    const together = (l: string[]) => l.every((c, i) => i === 0 || c === l[i - 1] || !l.slice(0, i).includes(c));
+    const sorted = (x: string[]) => [...x].sort().join();
+    for (const o of opts) expect(sorted(groupOf(P(o)))).toBe(sorted(groupOf(P(q.answer))));
+    return exactlyOne((o) => together(groupOf(P(o))));
+  }
+  if (q.question === "Sort the lanterns by colour. How many groups are there?" || q.question === "Sort the things. How many groups are there?") return exactlyOne((o) => Number(o) === new Set(groupOf(q.pic!)).size);
+  if (q.question === "Which one is the same as this one?" || q.question === "Which one is the same shape and size as this one?") {
+    const me = q.pic as { t: string; big?: boolean }, size = q.question.includes("size");
+    return exactlyOne((o) => { const x = P(o) as { t: string; big?: boolean }; return x.t === me.t && (!size || (x.big ?? true) === (me.big ?? true)); });
+  }
+  if (q.question === "Which group has things that are all the same?") return exactlyOne((o) => new Set(groupOf(P(o))).size === 1);
+  if (q.question === "Which group has one thing that is different?") return exactlyOne((o) => { const l = groupOf(P(o)), k = [...new Set(l)]; return k.length === 2 && Math.min(...k.map((t) => l.filter((x) => x === t).length)) === 1; });
+  if ((m = /^Which (?:one|button) belongs with (?:the \w+|these buttons)\?$/.exec(q.question))) { const t = groupOf(q.pic!)[0]; expect(new Set(groupOf(q.pic!)).size).toBe(1); return exactlyOne((o) => (P(o) as { t: string }).t === t); }
+  if (q.question === "Which picture is sorted into two groups?" || q.question === "Which picture is sorted by holes?")
+    return exactlyOne((o) => { const p = P(o) as { top: string[]; bottom: string[] }; return new Set(p.top).size === 1 && new Set(p.bottom).size === 1 && p.top[0] !== p.bottom[0]; });
+  if ((m = /^Sort the things\. Which group has the (most|fewest)\?$/.exec(q.question))) {
+    const ns = opts.filter((o) => o.startsWith("the ")).map((o) => countIn(q.pic!, o.slice(4))), best = m[1] === "most" ? Math.max(...ns) : Math.min(...ns);
+    expect(ns.filter((n) => n === best)).toHaveLength(1);
+    return exactlyOne((o) => o.startsWith("the ") && countIn(q.pic!, o.slice(4)) === best);
+  }
+  if ((m = /^The left ring is for stars\. The right ring is for big shapes\. How many shapes are (in the left ring|in the right ring|in both rings|outside the rings|only in the left ring|only in the right ring)\?$/.exec(q.question))) {
+    const v = q.pic!;
+    if (v.kind !== "venn") throw new Error("not a Venn diagram");
+    const items = v.items, c = (w: string) => items.filter((x) => vennWhere(x) === w).length;
+    const n = { "in the left ring": c("left") + c("both"), "in the right ring": c("right") + c("both"), "in both rings": c("both"), "outside the rings": c("out"), "only in the left ring": c("left"), "only in the right ring": c("right") }[m[1]]!;
+    for (const x of items) expect(vennWhere(x) === "left" || vennWhere(x) === "both" ? x.t : "star").toBe("star");
+    return exactlyOne((o) => Number(o) === n);
+  }
+  if ((m = /^Look at the picture graph\. How many (more|fewer) (.+) are there than (.+)\?$/.exec(q.question))) {
+    const x = countIn(q.pic!, m[2]), y = countIn(q.pic!, m[3]);
+    expect(cmp(x, m[1], y), q.question).toBe(true);
+    return exactlyOne((o) => Number(o) === Math.abs(x - y));
+  }
+  if (q.question === "Look at the picture graph. Which sentence is true?") return exactlyOne((o) => holds(o, (noun) => countIn(q.pic!, noun)));
+  if (q.question === "Which picture graph shows these things?") {
+    const said = (o: string) => o.split(" and ").map((part) => { const [k, ...w] = part.split(" "); const noun = w.join(" "); return [Number(k), k === "1" ? SING.get(noun)! : noun] as [number, string]; });
+    for (const o of opts) for (const [k, noun] of said(o)) expect(countIn(P(o), noun), o).toBe(k);
+    return exactlyOne((o) => said(o).every(([k, noun]) => countIn(q.pic!, noun) === k));
+  }
   // ---- Topic 3: ten frames, parts of 10, counting forward ----
   const empty = (p: CountPic) => (p.kind === "frame" ? p.cells.filter((c) => !c).length : -1);
   if ((m = /^How many more (\w+) fill the ten frame\?$/.exec(q.question))) { expect(empty(q.pic!)).toBe(10 - countIn(q.pic!, m[1])); return exactlyOne((o) => Number(o) === 10 - countIn(q.pic!, m![1])); }
@@ -109,7 +156,7 @@ function check(q: Question): void {
     return;
   }
   if (q.pic) {
-    const what = (m = /how many ([a-z ]+?) (?:are|there)\b/i.exec(q.question)) ? m[1].toLowerCase() : "";
+    const what = (m = /how many ([a-z0-9 ]+?) (?:are|there)\b/i.exec(q.question)) ? m[1].toLowerCase() : "";
     expect(what, q.question).not.toBe("");
     expect(Number(q.answer), q.question).toBe(countIn(q.pic, what));
     for (const w of q.wrong) {

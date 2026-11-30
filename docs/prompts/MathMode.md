@@ -645,6 +645,14 @@ rules for M9:
   then choose a number greater / less than / equal to it, one more and one less (with pictures in rows of 5, on ten
   frames, "Which picture shows one more coin than this one?", "What is one more than 6?", "One more than ___ is 7.").
   The owner's first image ends at "Greater than or less than": taken as the last "Also consider" of Lesson 4-4.
+- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by colour (the festival
+  lanterns, whose colours also have their own shapes, so colour is never alone; "Which string is sorted by colour?",
+  "How many groups?"), same and different (one thing, its shape and size; groups all the same or with one different),
+  sorting into two groups, sewing buttons with 2 or 4 holes (their colour only for variety), sort and count three kinds
+  (the most, the fewest), a Venn diagram (left ring stars, right ring big shapes; the ring names are in the question,
+  not on the picture), picture graphs (one row per kind, its picture at the start: count a row, compare, how many more)
+  and "Which picture graph shows these things?". New pictures: buttons, one thing big or small, the Venn diagram, the
+  picture graph.
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

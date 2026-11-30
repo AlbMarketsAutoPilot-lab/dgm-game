@@ -1,0 +1,261 @@
+{
+  "id": "gk-5.2.1",
+  "number": "5.2.1",
+  "name": "Classify, sort, and count",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sorting",
+      "text": "To sort, put things that are alike in the same group: the same colour, the same kind, the same size, or the same number of holes. Each group holds only one kind."
+    },
+    {
+      "heading": "Count each group",
+      "text": "After sorting, count each group. The group with the greatest number has the most; the group with the least number has the fewest."
+    },
+    {
+      "heading": "Example",
+      "text": "Shells: 2 white, 5 pink, 3 grey. The pink shells are the **most**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sort the things. How many circles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted something that is not a circle. Count only the circles."
+            },
+            {
+              "option": "4",
+              "text": "You counted things that are not circles. Count only the circles."
+            },
+            {
+              "option": "5",
+              "text": "You counted things that are not circles. Count only the circles."
+            }
+          ],
+          "right": "2. Point to each circle once and count: one, two. There are 2 circles.",
+          "say": "q-sort-the-things-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "square",
+                "circle",
+                "circle",
+                "square",
+                "mooncake",
+                "square",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 154493
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sort the things. How many mooncakes are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted something that is not a mooncake. Count only the mooncakes."
+            },
+            {
+              "option": "5",
+              "text": "You counted things that are not mooncakes. Count only the mooncakes."
+            },
+            {
+              "option": "6",
+              "text": "You counted things that are not mooncakes. Count only the mooncakes."
+            }
+          ],
+          "right": "3. Point to each mooncake once and count: one, two, three. There are 3 mooncakes.",
+          "say": "q-sort-the-things-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "square",
+                "circle",
+                "circle",
+                "square",
+                "mooncake",
+                "square",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 154493
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sort the things. How many groups are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "There are 2 kinds here: hearts and circles. Each makes one group, so not 1."
+            },
+            {
+              "option": "3",
+              "text": "There are 2 kinds here: hearts and circles. Each makes one group, so not 3."
+            },
+            {
+              "option": "4",
+              "text": "There are 2 kinds here: hearts and circles. Each makes one group, so not 4."
+            }
+          ],
+          "right": "2. Hearts and circles: one group for each kind.",
+          "say": "q-sort-the-things-how-many-groups-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "circle",
+                "circle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 294870
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sort the things. Which group has the most?",
+          "answer": "the mooncakes",
+          "wrong": [
+            {
+              "option": "the stars",
+              "text": "There is 1 star, but the mooncakes are more. Count each group: 6 mooncakes, 1 star, 3 circles."
+            },
+            {
+              "option": "the circles",
+              "text": "There are 3 circles, but the mooncakes are more. Count each group: 6 mooncakes, 1 star, 3 circles."
+            },
+            {
+              "option": "they all have the same number",
+              "text": "The groups are not the same: 6 mooncakes, 1 star, 3 circles."
+            }
+          ],
+          "right": "the mooncakes. Count each group: 6 mooncakes, 1 star, 3 circles. 6 is the greatest number.",
+          "say": "q-sort-the-things-which-group-has-the-most",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "circle",
+                "mooncake",
+                "circle",
+                "circle",
+                "mooncake",
+                "star",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 677215
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sort the things. Which group has the fewest?",
+          "answer": "the stars",
+          "wrong": [
+            {
+              "option": "the coins",
+              "text": "There are 5 coins, but the stars are fewer. Count each group: 5 coins, 4 mooncakes, 2 stars."
+            },
+            {
+              "option": "the mooncakes",
+              "text": "There are 4 mooncakes, but the stars are fewer. Count each group: 5 coins, 4 mooncakes, 2 stars."
+            },
+            {
+              "option": "they all have the same number",
+              "text": "The groups are not the same: 5 coins, 4 mooncakes, 2 stars."
+            }
+          ],
+          "right": "the stars. Count each group: 5 coins, 4 mooncakes, 2 stars. 2 is the least number.",
+          "say": "q-sort-the-things-which-group-has-the-fewest",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "star",
+                "coin",
+                "star",
+                "mooncake",
+                "coin",
+                "mooncake",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 163013
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the hearts and the stars. How many more hearts are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Not 1. Count them: 5 hearts and 3 stars. From 3, count on to 5: four, five. That is 2 numbers."
+            },
+            {
+              "option": "3",
+              "text": "Not 3. Count them: 5 hearts and 3 stars. From 3, count on to 5: four, five. That is 2 numbers."
+            },
+            {
+              "option": "4",
+              "text": "Not 4. Count them: 5 hearts and 3 stars. From 3, count on to 5: four, five. That is 2 numbers."
+            }
+          ],
+          "right": "2. Count them: 5 hearts and 3 stars. From 3, count on to 5: four, five. That is 2 numbers. So there are 2 more hearts.",
+          "say": "q-count-the-hearts-and-the-stars-how-many-more-hearts-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "heart",
+                "star",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 76113
+          }
+        }
+      ]
+    }
+  ]
+}

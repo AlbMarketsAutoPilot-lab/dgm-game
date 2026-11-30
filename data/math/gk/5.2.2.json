@@ -1,0 +1,333 @@
+{
+  "id": "gk-5.2.2",
+  "number": "5.2.2",
+  "name": "Count shapes in a Venn diagram",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two rings",
+      "text": "The left ring is for stars, and the right ring is for big shapes. A big star belongs to both, so it sits where the rings meet. Shapes that are neither stay outside."
+    },
+    {
+      "heading": "Counting in rings",
+      "text": "Everything inside a ring belongs to it, the middle too. \"Only in the left ring\" leaves out the middle."
+    },
+    {
+      "heading": "Example",
+      "text": "A small apple is not big: it stays **outside** a ring for big things."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are in the left ring?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the shapes in both rings. The left ring holds every star, small and big: count all the shapes inside it."
+            },
+            {
+              "option": "2",
+              "text": "2 is the shapes only in the left ring. The left ring holds every star, small and big: count all the shapes inside it."
+            },
+            {
+              "option": "4",
+              "text": "Count again. The left ring holds every star, small and big: count all the shapes inside it."
+            }
+          ],
+          "right": "3. The left ring holds every star, small and big: count all the shapes inside it: there are 3.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-in-the-left-ring",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "heart",
+                "big": false
+              },
+              {
+                "t": "heart",
+                "big": false
+              },
+              {
+                "t": "square",
+                "big": true
+              },
+              {
+                "t": "star",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "triangle",
+                "big": true
+              },
+              {
+                "t": "square",
+                "big": false
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are in the right ring?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count again. The right ring holds every big shape: count all the shapes inside it."
+            },
+            {
+              "option": "7",
+              "text": "Count again. The right ring holds every big shape: count all the shapes inside it."
+            },
+            {
+              "option": "8",
+              "text": "Count again. The right ring holds every big shape: count all the shapes inside it."
+            }
+          ],
+          "right": "5. The right ring holds every big shape: count all the shapes inside it: there are 5.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-in-the-right-ring",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "circle",
+                "big": true
+              },
+              {
+                "t": "circle",
+                "big": true
+              },
+              {
+                "t": "heart",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "square",
+                "big": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are in both rings?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 is the shapes only in the left ring. Both rings hold the shapes in the middle, where the rings meet: the big stars."
+            },
+            {
+              "option": "1",
+              "text": "1 is the shapes only in the right ring. Both rings hold the shapes in the middle, where the rings meet: the big stars."
+            },
+            {
+              "option": "2",
+              "text": "Count again. Both rings hold the shapes in the middle, where the rings meet: the big stars."
+            }
+          ],
+          "right": "3. Both rings hold the shapes in the middle, where the rings meet: the big stars: there are 3.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-in-both-rings",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "triangle",
+                "big": true
+              },
+              {
+                "t": "circle",
+                "big": false
+              },
+              {
+                "t": "triangle",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "circle",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are outside the rings?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count again. Outside the rings are the small shapes that are not stars."
+            },
+            {
+              "option": "5",
+              "text": "Count again. Outside the rings are the small shapes that are not stars."
+            },
+            {
+              "option": "6",
+              "text": "Count again. Outside the rings are the small shapes that are not stars."
+            }
+          ],
+          "right": "3. Outside the rings are the small shapes that are not stars: there are 3.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-outside-the-rings",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "star",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "triangle",
+                "big": true
+              },
+              {
+                "t": "circle",
+                "big": true
+              },
+              {
+                "t": "square",
+                "big": false
+              },
+              {
+                "t": "square",
+                "big": false
+              },
+              {
+                "t": "heart",
+                "big": false
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are only in the left ring?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is all the shapes in the left ring. Only in the left ring are the small stars, not where the rings meet."
+            },
+            {
+              "option": "2",
+              "text": "Count again. Only in the left ring are the small stars, not where the rings meet."
+            },
+            {
+              "option": "3",
+              "text": "3 is the shapes only in the right ring. Only in the left ring are the small stars, not where the rings meet."
+            }
+          ],
+          "right": "0. Only in the left ring are the small stars, not where the rings meet: there are 0.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-only-in-the-left-ring",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "triangle",
+                "big": true
+              },
+              {
+                "t": "heart",
+                "big": false
+              },
+              {
+                "t": "triangle",
+                "big": true
+              },
+              {
+                "t": "heart",
+                "big": true
+              },
+              {
+                "t": "star",
+                "big": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The left ring is for stars. The right ring is for big shapes. How many shapes are only in the right ring?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the shapes outside the rings. Only in the right ring are the big shapes that are not stars."
+            },
+            {
+              "option": "2",
+              "text": "2 is all the shapes in the left ring. Only in the right ring are the big shapes that are not stars."
+            },
+            {
+              "option": "3",
+              "text": "Count again. Only in the right ring are the big shapes that are not stars."
+            }
+          ],
+          "right": "0. Only in the right ring are the big shapes that are not stars: there are 0.",
+          "say": "q-the-left-ring-is-for-stars-the-right-ring-is-for-big-shapes-how-many-shapes-are-only-in-the-right-ring",
+          "pic": {
+            "kind": "venn",
+            "items": [
+              {
+                "t": "star",
+                "big": true
+              },
+              {
+                "t": "square",
+                "big": false
+              },
+              {
+                "t": "star",
+                "big": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

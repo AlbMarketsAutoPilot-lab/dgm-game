@@ -8,7 +8,7 @@ import { A, C, INK, S, S2 } from "./art-kit";
 export type LanternColour = "red" | "yellow" | "green";
 
 /** The things children count (M9): festival things, flat shapes, stickers, dots. Each has its own shape. */
-export type Thing = "lantern" | "coin" | "mooncake" | "circle" | "square" | "triangle" | "star" | "heart" | "star-sticker" | "heart-sticker" | "dot" | "plate";
+export type Thing = "lantern" | "coin" | "mooncake" | "circle" | "square" | "triangle" | "star" | "heart" | "star-sticker" | "heart-sticker" | "dot" | "plate" | "button2" | "button4";
 export type CubeColour = "red" | "blue" | "yellow" | "green";
 
 /** A picture of a counting question, drawn from its numbers:
@@ -26,8 +26,12 @@ export type CountPic =
   | { kind: "group"; rows: Thing[][]; bg: "card" | "sheet" | "dots"; scatter?: number; ring?: boolean }
   | { kind: "cubes"; towers: CubeColour[][]; across?: boolean; slots?: number }
   | { kind: "box"; n: number }
-  | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean };
+  | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean }
+  | { kind: "one"; t: Thing; big?: boolean }
+  | { kind: "venn"; items: { t: Thing; big: boolean }[] }
+  | { kind: "graph"; rows: [Thing, number][] };
 
+const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
 
 /** The glow inside each colour of lantern (lit from within), and the colour of its ribs. */
@@ -135,6 +139,13 @@ function thing(t: Thing, x: number, y: number, k = 1, i = 0): string {
       + `<ellipse cx="${x}" cy="${y}" rx="${r * 1.25}" ry="${r * 0.62}" fill="#ffffff" ${S2}/>`
       + `<ellipse cx="${x}" cy="${y}" rx="${r * 1.02}" ry="${r * 0.48}" fill="none" stroke="#5b8fd9" stroke-width="${1.4 * k}"/>`
       + `<ellipse cx="${x}" cy="${y + 0.6 * k}" rx="${r * 0.66}" ry="${r * 0.28}" fill="#eef2f8" stroke="#c9d3e2" stroke-width="${1 * k}"/>`;
+  if (t === "button2" || t === "button4") { // a sewing button: a raised rim and its holes (the colour only for variety)
+    const c = BUTTON[i % BUTTON.length], h = r * 0.2, d = r * 0.3;
+    const holes = t === "button2" ? [[-d, 0], [d, 0]] : [[-d, -d], [d, -d], [-d, d], [d, d]];
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${S2}/><circle cx="${x}" cy="${y}" r="${r * 0.74}" fill="none" stroke="#00000030" stroke-width="${1.6 * k}"/>`
+      + holes.map(([a, b]) => `<circle cx="${(x + a).toFixed(2)}" cy="${(y + b).toFixed(2)}" r="${h.toFixed(2)}" fill="#fffaf0" stroke="${INK}" stroke-width="${1.1 * k}"/>`).join("")
+      + `<path d="M${x - r * 0.62} ${y - r * 0.4}q${r * 0.16} ${-r * 0.3} ${r * 0.45} ${-r * 0.38}" fill="none" stroke="#ffffffa0" stroke-width="${1.5 * k}" stroke-linecap="round"/>`;
+  }
   if (t === "dot") return `<circle cx="${x}" cy="${y}" r="${r * 0.62}" fill="${C.red}" ${S2}/><circle cx="${x - r * 0.2}" cy="${y - r * 0.22}" r="${r * 0.16}" fill="#ffffff90"/>`;
   if (t === "star-sticker" || t === "heart-sticker") { // a die-cut sticker: a white edge and a soft shadow
     const sh = t === "star-sticker" ? "star" : "heart", [fill] = SHAPE[sh];
@@ -152,6 +163,7 @@ const NAME: Record<Thing, [string, string]> = {
   lantern: ["lantern", "lanterns"], coin: ["coin", "coins"], mooncake: ["mooncake", "mooncakes"], circle: ["circle", "circles"], square: ["square", "squares"],
   triangle: ["triangle", "triangles"], star: ["star", "stars"], heart: ["heart", "hearts"], "star-sticker": ["star sticker", "star stickers"],
   "heart-sticker": ["heart sticker", "heart stickers"], dot: ["dot", "dots"], plate: ["plate", "plates"],
+  button2: ["button with 2 holes", "buttons with 2 holes"], button4: ["button with 4 holes", "buttons with 4 holes"],
 };
 /** "2 coins and 1 mooncake" (the picture's description for screen readers). */
 function label(things: Thing[]): string {
@@ -276,6 +288,41 @@ function pair(top: Thing[], bottom: Thing[], match: boolean): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="Top row: ${label(top)}. Bottom row: ${label(bottom)}.">${s}</svg>`;
 }
 
+/** One thing alone on a small card (big or small). */
+function one(t: Thing, big = true): string {
+  const W = 120, H = 120;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A ${big ? "big" : "small"} ${NAME[t][0]}.">${defs}`
+    + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
+    + thing(t, W / 2, t === "lantern" ? H / 2 + 6 : H / 2, big ? 2 : 1.1) + `</svg>`;
+}
+
+/** A Venn diagram: the left ring holds the stars, the right ring the big shapes; a big star is in both. */
+export const vennWhere = (it: { t: Thing; big: boolean }) => (it.t === "star" ? (it.big ? "both" : "left") : it.big ? "right" : "out");
+function venn(items: { t: Thing; big: boolean }[]): string {
+  const W = 320, H = 210, L = [120, 105], R = [200, 105], r = 84;
+  const spots: Record<string, [number, number][]> = {
+    left: [[78, 72], [70, 138], [98, 106]], both: [[160, 70], [160, 140], [160, 105]], right: [[242, 72], [250, 138], [222, 106]], out: [[22, 22], [298, 22], [22, 188], [298, 188]],
+  };
+  const used: Record<string, number> = { left: 0, both: 0, right: 0, out: 0 };
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
+    + `<circle cx="${L[0]}" cy="${L[1]}" r="${r}" fill="#f2c23014" stroke="#c99a1c" stroke-width="2.4"/><circle cx="${R[0]}" cy="${R[1]}" r="${r}" fill="#5b8fd914" stroke="#3d6db3" stroke-width="2.4"/>`;
+  items.forEach((it, i) => { const w = vennWhere(it), [x, y] = spots[w][used[w]++]; s += thing(it.t, x, y, it.big ? 1.25 : 0.72, i); });
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="Two rings: the left ring for stars, the right ring for big shapes.">${s}</svg>`;
+}
+
+/** A picture graph: one row per kind, its picture at the start, then one picture per thing, lined up in columns. */
+function graph(rows: [Thing, number][]): string {
+  const cols = Math.max(6, ...rows.map(([, n]) => n)), cw = 40, lw = 58, W = lw + cols * cw + 16, H = rows.length * 50 + 16;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  rows.forEach(([t, n], ri) => {
+    const y = 8 + ri * 50;
+    s += `<rect x="8" y="${y}" width="${lw - 6}" height="44" rx="6" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>` + thing(t, 8 + (lw - 6) / 2, y + 22, 0.95, ri * 20);
+    for (let c = 0; c < cols; c++) s += `<rect x="${lw + 8 + c * cw}" y="${y}" width="${cw - 2}" height="44" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
+    for (let c = 0; c < n; c++) s += thing(t, lw + 8 + c * cw + (cw - 2) / 2, y + 22, 0.82, ri * 20 + c + 1);
+  });
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -311,5 +358,8 @@ export function countPic(p: CountPic): string {
     case "cubes": return cubes(p.towers, p.across, p.slots);
     case "box": return box(p.n);
     case "pair": return pair(p.top, p.bottom, p.match);
+    case "one": return one(p.t, p.big ?? true);
+    case "venn": return venn(p.items);
+    case "graph": return graph(p.rows);
   }
 }

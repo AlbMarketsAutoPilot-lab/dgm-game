@@ -1,0 +1,258 @@
+{
+  "id": "gk-5.3.1",
+  "number": "5.3.1",
+  "name": "Sort, count, and compare",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sorting",
+      "text": "To sort, put things that are alike in the same group: the same colour, the same kind, the same size, or the same number of holes. Each group holds only one kind."
+    },
+    {
+      "heading": "Compare the groups",
+      "text": "Count each group. A greater number means more; a less number means fewer. The greatest is the most, the least is the fewest."
+    },
+    {
+      "heading": "Example",
+      "text": "4 apples and 2 birds: there are **more** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "2",
+              "text": "You counted the coins. Count only the mooncakes."
+            },
+            {
+              "option": "3",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "4. Point to each mooncake once and count: one, two, three, four. There are 4 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 247524
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sentence is true about the stars and the hearts?",
+          "answer": "There are more stars than hearts.",
+          "wrong": [
+            {
+              "option": "There are as many stars as hearts.",
+              "text": "There are not as many stars as hearts. Count them: 3 stars and 1 heart. 3 is greater than 1, so there are more stars than hearts."
+            },
+            {
+              "option": "There are more hearts than stars.",
+              "text": "There are not more hearts than stars. Count them: 3 stars and 1 heart. 3 is greater than 1, so there are more stars than hearts."
+            },
+            {
+              "option": "There are fewer stars than hearts.",
+              "text": "There are not fewer stars than hearts. Count them: 3 stars and 1 heart. 3 is greater than 1, so there are more stars than hearts."
+            }
+          ],
+          "right": "There are more stars than hearts. Count them: 3 stars and 1 heart. 3 is greater than 1, so there are more stars than hearts.",
+          "say": "q-which-sentence-is-true-about-the-stars-and-the-hearts",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "heart",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 590382
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sort the things. Which group has the most?",
+          "answer": "the coins",
+          "wrong": [
+            {
+              "option": "the stars",
+              "text": "There are 4 stars, but the coins are more. Count each group: 4 stars, 2 circles, 5 coins."
+            },
+            {
+              "option": "the circles",
+              "text": "There are 2 circles, but the coins are more. Count each group: 4 stars, 2 circles, 5 coins."
+            },
+            {
+              "option": "they all have the same number",
+              "text": "The groups are not the same: 4 stars, 2 circles, 5 coins."
+            }
+          ],
+          "right": "the coins. Count each group: 4 stars, 2 circles, 5 coins. 5 is the greatest number.",
+          "say": "q-sort-the-things-which-group-has-the-most",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle",
+                "star",
+                "star",
+                "coin",
+                "coin",
+                "star",
+                "coin",
+                "star",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 576341
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence is true about the hearts and the stars?",
+          "answer": "The number of hearts is equal to the number of stars.",
+          "wrong": [
+            {
+              "option": "The number of hearts is less than the number of stars.",
+              "text": "The number of hearts is not less than the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            },
+            {
+              "option": "The number of hearts is greater than the number of stars.",
+              "text": "The number of hearts is not greater than the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            },
+            {
+              "option": "The number of stars is less than the number of hearts.",
+              "text": "The number of stars is not less than the number of hearts. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            }
+          ],
+          "right": "The number of hearts is equal to the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars.",
+          "say": "q-which-sentence-is-true-about-the-hearts-and-the-stars",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "star",
+                "heart",
+                "heart",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 952631
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the mooncakes and the coins. How many more mooncakes are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Not 2. Count them: 4 mooncakes and 3 coins. From 3, count on to 4: four. That is 1 number."
+            },
+            {
+              "option": "3",
+              "text": "Not 3. Count them: 4 mooncakes and 3 coins. From 3, count on to 4: four. That is 1 number."
+            },
+            {
+              "option": "4",
+              "text": "Not 4. Count them: 4 mooncakes and 3 coins. From 3, count on to 4: four. That is 1 number."
+            }
+          ],
+          "right": "1. Count them: 4 mooncakes and 3 coins. From 3, count on to 4: four. That is 1 number. So there is 1 more mooncake.",
+          "say": "q-count-the-mooncakes-and-the-coins-how-many-more-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 39448
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sort the things. Which group has the fewest?",
+          "answer": "the stars",
+          "wrong": [
+            {
+              "option": "the coins",
+              "text": "There are 3 coins, but the stars are fewer. Count each group: 3 coins, 2 stars, 6 circles."
+            },
+            {
+              "option": "the circles",
+              "text": "There are 6 circles, but the stars are fewer. Count each group: 3 coins, 2 stars, 6 circles."
+            },
+            {
+              "option": "they all have the same number",
+              "text": "The groups are not the same: 3 coins, 2 stars, 6 circles."
+            }
+          ],
+          "right": "the stars. Count each group: 3 coins, 2 stars, 6 circles. 2 is the least number.",
+          "say": "q-sort-the-things-which-group-has-the-fewest",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "coin",
+                "coin",
+                "star",
+                "coin",
+                "circle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 807990
+          }
+        }
+      ]
+    }
+  ]
+}

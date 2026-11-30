@@ -1,0 +1,237 @@
+{
+  "id": "gk-5.3.2",
+  "number": "5.3.2",
+  "name": "Interpret the picture graph - 2 categories",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start of the row tells the kind. Count the pictures in a row to know how many."
+    },
+    {
+      "heading": "Comparing rows",
+      "text": "The pictures line up in columns. The row that goes further has more; the pictures with nothing beside them in the other row show how many more."
+    },
+    {
+      "heading": "Example",
+      "text": "A row of 4 apples and a row of 2 birds: the apple row goes further, so there are **2** more apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the picture graph. How many mooncakes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 means no mooncakes at all, but there are mooncakes here. Point to each mooncake and count."
+            },
+            {
+              "option": "1",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            }
+          ],
+          "right": "2. In the row that starts with a mooncake, count the pictures: one, two.",
+          "say": "q-look-at-the-picture-graph-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                2
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the picture graph. How many coins are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the other row. Find the row that starts with a coin."
+            },
+            {
+              "option": "3",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "5. In the row that starts with a coin, count the pictures: one, two, three, four, five.",
+          "say": "q-look-at-the-picture-graph-how-many-coins-are-there",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                2
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the picture graph. Which sentence is true?",
+          "answer": "There are more hearts than stars.",
+          "wrong": [
+            {
+              "option": "There are as many stars as hearts.",
+              "text": "There are not as many stars as hearts. In the graph: 4 stars and 7 hearts. 4 is less than 7, so there are more hearts than stars."
+            },
+            {
+              "option": "There are fewer hearts than stars.",
+              "text": "There are not fewer hearts than stars. In the graph: 4 stars and 7 hearts. 4 is less than 7, so there are more hearts than stars."
+            },
+            {
+              "option": "There are more stars than hearts.",
+              "text": "There are not more stars than hearts. In the graph: 4 stars and 7 hearts. 4 is less than 7, so there are more hearts than stars."
+            }
+          ],
+          "right": "There are more hearts than stars. In the graph: 4 stars and 7 hearts. 4 is less than 7, so there are more hearts than stars.",
+          "say": "q-look-at-the-picture-graph-which-sentence-is-true",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "heart",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the picture graph. Which sentence is true?",
+          "answer": "The number of hearts is greater than the number of stars.",
+          "wrong": [
+            {
+              "option": "The number of hearts is equal to the number of stars.",
+              "text": "The number of hearts is not equal to the number of stars. In the graph: 7 hearts and 3 stars. 7 is greater than 3, so the number of hearts is greater than the number of stars."
+            },
+            {
+              "option": "The number of stars is greater than the number of hearts.",
+              "text": "The number of stars is not greater than the number of hearts. In the graph: 7 hearts and 3 stars. 7 is greater than 3, so the number of hearts is greater than the number of stars."
+            },
+            {
+              "option": "The number of hearts is less than the number of stars.",
+              "text": "The number of hearts is not less than the number of stars. In the graph: 7 hearts and 3 stars. 7 is greater than 3, so the number of hearts is greater than the number of stars."
+            }
+          ],
+          "right": "The number of hearts is greater than the number of stars. In the graph: 7 hearts and 3 stars. 7 is greater than 3, so the number of hearts is greater than the number of stars.",
+          "say": "q-look-at-the-picture-graph-which-sentence-is-true",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                7
+              ],
+              [
+                "star",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the picture graph. How many more hearts are there than stars?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Not 2. The two rows line up: 1 heart in the heart row has nothing below or above it."
+            },
+            {
+              "option": "3",
+              "text": "Not 3. The two rows line up: 1 heart in the heart row has nothing below or above it."
+            },
+            {
+              "option": "4",
+              "text": "4 is all the stars. The two rows line up: 1 heart in the heart row has nothing below or above it."
+            }
+          ],
+          "right": "1. The two rows line up: 1 heart in the heart row has nothing below or above it.",
+          "say": "q-look-at-the-picture-graph-how-many-more-hearts-are-there-than-stars",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "heart",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the picture graph. How many fewer hearts are there than stars?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Not 3. The two rows line up: 2 stars in the star row have nothing below or above them."
+            },
+            {
+              "option": "4",
+              "text": "4 is all the stars. The two rows line up: 2 stars in the star row have nothing below or above them."
+            },
+            {
+              "option": "5",
+              "text": "Not 5. The two rows line up: 2 stars in the star row have nothing below or above them."
+            }
+          ],
+          "right": "2. The two rows line up: 2 stars in the star row have nothing below or above them.",
+          "say": "q-look-at-the-picture-graph-how-many-fewer-hearts-are-there-than-stars",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                2
+              ],
+              [
+                "star",
+                4
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
