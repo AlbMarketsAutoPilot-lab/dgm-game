@@ -1,0 +1,271 @@
+{
+  "id": "gk-13.3.1",
+  "number": "13.3.1",
+  "name": "Identify faces of three-dimensional shapes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A sphere is round all over, like a ball. A cube has 6 flat faces, all squares. A cone has one flat face, a circle, and a point. A cylinder has two flat faces, both circles, and a curved side."
+    },
+    {
+      "heading": "Faces",
+      "text": "A face is a flat side of a solid shape. The faces of a cube are squares; a cylinder has two circle faces; a cone has one circle face; a long box has rectangle faces; a pyramid has triangle faces and a square at the bottom."
+    },
+    {
+      "heading": "Example",
+      "text": "The faces of a dice-shaped eraser are **squares**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which solid shape has a face like this one?",
+          "answer": "a pink box",
+          "wrong": [
+            {
+              "option": "an orange cylinder",
+              "text": "The flat faces of a cylinder are circles, not rectangles."
+            },
+            {
+              "option": "a blue cone",
+              "text": "The flat faces of a cone are circles, not rectangles."
+            },
+            {
+              "option": "a yellow sphere",
+              "text": "A sphere has no flat faces."
+            }
+          ],
+          "right": "a pink box. A box has a flat face shaped like a rectangle.",
+          "say": "q-which-solid-shape-has-a-face-like-this-one",
+          "optionPics": {
+            "a pink box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 4
+            },
+            "an orange cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 2
+            },
+            "a blue cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 0
+            },
+            "a yellow sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 3
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "rectangle",
+            "c": 2,
+            "rot": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What flat shape are the faces of a cube?",
+          "answer": "square",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Not a hexagon: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "circle",
+              "text": "Not a circle: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "triangle",
+              "text": "Not a triangle: a cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "square. A cube has 6 flat faces, and every face is a square.",
+          "say": "q-what-flat-shape-are-the-faces-of-a-cube"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which solid shape has a face like this one?",
+          "answer": "a yellow cube",
+          "wrong": [
+            {
+              "option": "a pink cone",
+              "text": "The flat faces of a cone are circles, not squares."
+            },
+            {
+              "option": "a green box",
+              "text": "The flat faces of a box are rectangles, not squares."
+            },
+            {
+              "option": "a purple cylinder",
+              "text": "The flat faces of a cylinder are circles, not squares."
+            }
+          ],
+          "right": "a yellow cube. A cube has a flat face shaped like a square.",
+          "say": "q-which-solid-shape-has-a-face-like-this-one",
+          "optionPics": {
+            "a yellow cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 3
+            },
+            "a pink cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 4
+            },
+            "a green box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 1
+            },
+            "a purple cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 5
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "square",
+            "c": 2,
+            "rot": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What flat shape are the two ends of a cylinder?",
+          "answer": "circle",
+          "wrong": [
+            {
+              "option": "triangle",
+              "text": "Not a triangle: a cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "hexagon",
+              "text": "Not a hexagon: a cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "square",
+              "text": "Not a square: a cylinder has two flat faces, both circles, and a curved side between them."
+            }
+          ],
+          "right": "circle. A cylinder has two flat faces, both circles, and a curved side between them.",
+          "say": "q-what-flat-shape-are-the-two-ends-of-a-cylinder"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which solid shape has a face like this one?",
+          "answer": "a green cylinder",
+          "wrong": [
+            {
+              "option": "an orange sphere",
+              "text": "A sphere has no flat faces."
+            },
+            {
+              "option": "a pink cube",
+              "text": "The flat faces of a cube are squares, not circles."
+            },
+            {
+              "option": "a blue box",
+              "text": "The flat faces of a box are rectangles, not circles."
+            }
+          ],
+          "right": "a green cylinder. A cylinder has a flat face shaped like a circle.",
+          "say": "q-which-solid-shape-has-a-face-like-this-one",
+          "optionPics": {
+            "a green cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 1
+            },
+            "an orange sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 2
+            },
+            "a pink cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 4
+            },
+            "a blue box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "circle",
+            "c": 2,
+            "rot": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which solid shape has a face like this one?",
+          "answer": "a yellow pyramid",
+          "wrong": [
+            {
+              "option": "a purple cylinder",
+              "text": "The flat faces of a cylinder are circles, not triangles."
+            },
+            {
+              "option": "a pink cone",
+              "text": "The flat faces of a cone are circles, not triangles."
+            },
+            {
+              "option": "a blue box",
+              "text": "The flat faces of a box are rectangles, not triangles."
+            }
+          ],
+          "right": "a yellow pyramid. A pyramid has a flat face shaped like a triangle.",
+          "say": "q-which-solid-shape-has-a-face-like-this-one",
+          "optionPics": {
+            "a yellow pyramid": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 3
+            },
+            "a purple cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 5
+            },
+            "a pink cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 4
+            },
+            "a blue box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "triangle",
+            "c": 2,
+            "rot": 0
+          }
+        }
+      ]
+    }
+  ]
+}

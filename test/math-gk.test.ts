@@ -25,6 +25,24 @@ const THINGS: Record<string, [string, string]> = { clock: ["clock", "circle"], c
   die: ["dice", "cube"], gift: ["gift", "cube"], icecream: ["ice cream", "cone"], partyhat: ["party hat", "cone"], can: ["can", "cylinder"], candle: ["candle", "cylinder"] };
 const nameOf = (t: string) => THINGS[t]?.[0] ?? t;
 /** The family a shape belongs to ("rectangle" also for a square: a square is a rectangle too). */
+/** Topic 13: vertices, edges and faces; what solids can do; the flat faces of each solid; the bottom face; pieces. */
+const VEF: Record<string, [number, number, number]> = { cube: [8, 12, 6], box: [8, 12, 6], pyramid: [5, 8, 5] };
+const ROLLS = ["sphere", "cylinder", "cone"], STACKS = ["cube", "cylinder", "box"];
+const FACES: Record<string, string[]> = { sphere: [], cube: ["square"], cone: ["circle"], cylinder: ["circle"], box: ["rectangle"], pyramid: ["square", "triangle"] };
+const BOTTOM: Record<string, string> = { cube: "square", cone: "circle", cylinder: "circle", box: "rectangle", pyramid: "square" };
+const PIECES: Record<string, [string, number]> = { sq2tri: ["square", 2], rect2sq: ["rectangle", 2], rect2tri: ["rectangle", 2], circ2half: ["circle", 2], hex2trap: ["hexagon", 2], hex6tri: ["hexagon", 6], sq4sq: ["square", 4], tri2tri: ["triangle", 2], sq2rect: ["square", 2], rect3sq: ["rectangle", 3] };
+/** A sentence about one shape ("It has 4 sides.") or two ("Both have curved parts."): whether it is true of shape k. */
+function says(t: string, k: string): boolean {
+  const [, sides, corners, curved, equal, sq] = F[k].slice(0) as [string | null, number, number, boolean, boolean, number];
+  const b = t.replace(/^(It|Both) (has|have) /, "").replace(/\.$/, ""); let r: RegExpExecArray | null;
+  if ((r = /^(\d) sides$/.exec(b))) return !curved && sides === Number(r[1]);
+  if (b === "curved parts") return curved;
+  if (b === "only straight sides") return !curved;
+  if (b === "4 square corners") return sq === 4;
+  if (b === "no corners") return corners === 0;
+  if (b === "all sides the same length") return !curved && equal;
+  throw new Error(`a sentence this test does not know: ${t}`);
+}
 const famIs = (k: string, fam: string) => (k in F ? F[k][0] === fam || (fam === "rectangle" && F[k][0] === "square") : k in SOL ? k === fam : false);
 
 const clip = (name: string) => existsSync(new URL(`../src/assets/voice/${name}.mp3`, import.meta.url));
@@ -51,7 +69,7 @@ function countIn(p: CountPic, what: string): number {
     case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
     case "tenRows": return is(p.t) ? p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -104,6 +122,34 @@ function check(q: Question): void {
     if (q.question === "What is the name of this shape?") { const k = shapeOf(q.pic!); return exactlyOne((o) => F[k][0] === o); }
     if (q.question === "What is the name of this solid shape?") return exactlyOne((o) => o === shapeOf(q.pic!));
     if ((r = /^Which shape is (solid|flat)\?$/.exec(q.question))) return pics((o) => (r![1] === "solid" ? OP(o).kind === "solid" : OP(o).kind === "flat"));
+    // Topic 13
+    if (q.question === "How many vertices does this shape have?" && q.pic?.kind === "flat") return exactlyOne((o) => Number(o) === F[q.pic!.kind === "flat" ? q.pic!.s : ""][2]);
+    if ((r = /^How many (vertices|edges|faces) does this shape have\?$/.exec(q.question)) && q.pic?.kind === "solid") { const v = VEF[q.pic.s], i = ["vertices", "edges", "faces"].indexOf(r[1]); return exactlyOne((o) => Number(o) === v[i]); }
+    if ((r = /^Which shape has (\d|no) (vertices|sides|straight sides)\?$/.exec(q.question))) { const n = r[1] === "no" ? 0 : Number(r[1]), i = r[2] === "vertices" ? 2 : 1; return pics((o) => flatOk(o, (f) => f[i] === n && (n > 0 || f[3]))); }
+    if ((r = /^Which shape has (the same number of|more|fewer) (sides|corners) (?:as|than) this one\?$/.exec(q.question))) {
+      const i = r[2] === "sides" ? 1 : 2, me = F[shapeOf(q.pic!)][i];
+      return pics((o) => flatOk(o, (f) => (r![1] === "more" ? f[i] > me : r![1] === "fewer" ? f[i] < me : f[i] === me)));
+    }
+    if (q.question === "How are these two shapes alike?") { const p = q.pic!; if (p.kind !== "shapes" || p.items.length !== 2) throw new Error("not two shapes"); return exactlyOne((o) => p.items.every((x) => says(o, x.s))); }
+    if (q.question === "Which sentence is true about this shape?") { const k = shapeOf(q.pic!); return exactlyOne((o) => says(o, k)); }
+    if (q.question === "Which shape can roll?") return pics((o) => ROLLS.includes(shapeOf(OP(o))));
+    if (q.question === "Which shape can you stack another one on?") return pics((o) => STACKS.includes(shapeOf(OP(o))));
+    if (q.question === "Which shape can roll and can also be stacked?") return pics((o) => ROLLS.includes(shapeOf(OP(o))) && STACKS.includes(shapeOf(OP(o))));
+    if (q.question === "Which shape has a curved side and a point at the top?") return pics((o) => shapeOf(OP(o)) === "cone");
+    if (q.question === "Which shape has 6 faces that are all squares?") return pics((o) => shapeOf(OP(o)) === "cube");
+    if (q.question === "Which solid shape has a face like this one?") { const f = F[shapeOf(q.pic!)][0]!; return pics((o) => FACES[shapeOf(OP(o))].includes(f) || (f === "rectangle" && FACES[shapeOf(OP(o))].includes("square") && false)); }
+    if (q.question === "You trace around the bottom of this shape. Which flat shape do you draw?") { const f = BOTTOM[shapeOf(q.pic!)]; return pics((o) => F[shapeOf(OP(o))][0] === f); }
+    if (q.question === "Which shape do these pieces make together?" || q.question === "These pieces fit together. Which shape do they make?") { const p = q.pic!; if (p.kind !== "compose") throw new Error("no pieces"); return exactlyOne((o) => o === PIECES[p.id][0]); }
+    if ((r = /^How many (.+) make this (\w+)\?$/.exec(q.question))) { const p = q.pic!; if (p.kind !== "compose") throw new Error("no pieces"); expect(PIECES[p.id][0]).toBe(r[2]); return exactlyOne((o) => Number(o) === PIECES[p.id][1]); }
+    if (q.question === "Which shape is built with these sticks?") { const p = q.pic!; if (p.kind !== "sticks") throw new Error("no sticks"); return exactlyOne((o) => F[p.s][0] === o); }
+    if ((r = /^Each stick is one side\. How many sticks do you need to build an? (\w+)\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === F[r![1]][1]);
+    if (q.question === "Each stick is one side. Which shape can you build with 6 sticks?") return exactlyOne((o) => o in F && F[o][1] === 6 && !F[o][3]);
+    if (q.question === "A ball of clay holds the sticks at each corner. How many balls of clay are there?") { const p = q.pic!; if (p.kind !== "sticks") throw new Error("no sticks"); return exactlyOne((o) => Number(o) === F[p.s][2]); }
+    if (q.question === "Which solid shape do these small cubes build?") { const p = q.pic!; if (p.kind !== "build") throw new Error("no cubes");
+      const span = [0, 1, 2].map((i) => Math.max(...p.cells.map((c) => c[i])) + 1), isCube = span[0] === span[1] && span[1] === span[2] && p.cells.length === span[0] ** 3;
+      return exactlyOne((o) => o === (isCube ? "a cube" : "a long box")); }
+    if (q.question === "How many small cubes build this shape?") { const p = q.pic!; if (p.kind !== "build") throw new Error("no cubes"); return exactlyOne((o) => Number(o) === p.cells.length); }
+    if (q.question === "You take apart a cylinder and lay its curved side flat. Which flat shape is it?") return exactlyOne((o) => o === "rectangle");
     if (q.question === "Which shape has no flat faces?") return pics((o) => OP(o).kind === "solid" && SOL[shapeOf(OP(o))][0] === 0);
     if ((r = /^How many flat faces does an? (\w+) have\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === SOL[r![1]][0]);
     if ((r = /^What flat shape (?:are the faces of a|is at the bottom of a|are the two ends of a) (\w+)\?$/.exec(q.question))) return exactlyOne((o) => o === SOL[r![1]][1]);

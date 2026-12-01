@@ -176,3 +176,56 @@ export function depth(pairs: [SceneItem, SceneItem][]): string {
   });
   return svg(W, H, `On a table: ${pairs.map(([f, b]) => `the ${f} in front of the ${b}`).join(", ")}.`, s);
 }
+
+// ---- Topic 13: shapes put together, shapes built with sticks, solids built with small cubes ----
+/** Shapes made of pieces: the pieces (polygons, or half circles) around (0, 0), about 2 units across. */
+export type CompId = "sq2tri" | "rect2sq" | "rect2tri" | "circ2half" | "hex2trap" | "hex6tri" | "sq4sq" | "tri2tri" | "sq2rect" | "rect3sq";
+type Piece = [number, number][] | "topHalf" | "bottomHalf";
+const COMPS: Record<CompId, Piece[]> = {
+  sq2tri: [[[-1, -1], [1, -1], [-1, 1]], [[1, -1], [1, 1], [-1, 1]]],
+  rect2sq: [[[-2, -1], [0, -1], [0, 1], [-2, 1]], [[0, -1], [2, -1], [2, 1], [0, 1]]],
+  rect2tri: [[[-1.7, -0.9], [1.7, -0.9], [-1.7, 0.9]], [[1.7, -0.9], [1.7, 0.9], [-1.7, 0.9]]],
+  circ2half: ["topHalf", "bottomHalf"],
+  hex2trap: [[[-1.2, 0], [1.2, 0], [0.6, -1.04], [-0.6, -1.04]], [[-1.2, 0], [1.2, 0], [0.6, 1.04], [-0.6, 1.04]]],
+  hex6tri: Array.from({ length: 6 }, (_, i) => [[0, 0], [1.15 * Math.cos((i * Math.PI) / 3), 1.15 * Math.sin((i * Math.PI) / 3)], [1.15 * Math.cos(((i + 1) * Math.PI) / 3), 1.15 * Math.sin(((i + 1) * Math.PI) / 3)]] as [number, number][]),
+  sq4sq: [[[-1, -1], [0, -1], [0, 0], [-1, 0]], [[0, -1], [1, -1], [1, 0], [0, 0]], [[-1, 0], [0, 0], [0, 1], [-1, 1]], [[0, 0], [1, 0], [1, 1], [0, 1]]],
+  tri2tri: [[[-1.2, 0.9], [0, 0.9], [0, -1.1]], [[0, 0.9], [1.2, 0.9], [0, -1.1]]],
+  sq2rect: [[[-1, -1], [0, -1], [0, 1], [-1, 1]], [[0, -1], [1, -1], [1, 1], [0, 1]]],
+  rect3sq: [[[-2.1, -0.7], [-0.7, -0.7], [-0.7, 0.7], [-2.1, 0.7]], [[-0.7, -0.7], [0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]], [[0.7, -0.7], [2.1, -0.7], [2.1, 0.7], [0.7, 0.7]]],
+};
+const centre = (p: Piece): [number, number] => (p === "topHalf" ? [0, -0.42] : p === "bottomHalf" ? [0, 0.42] : [p.reduce((a, [x]) => a + x, 0) / p.length, p.reduce((a, [, y]) => a + y, 0) / p.length]);
+/** Pieces put together into a shape (`apart`: the same pieces moved a little apart, to be fitted together in the mind). */
+export function compose(id: CompId, apart: boolean): string {
+  const W = 220, H = 170, k = id === "rect2sq" || id === "rect3sq" ? 44 : 52, cx = W / 2, cy = H / 2 + 2, gap = apart ? 0.45 : 0;
+  let s = card(W, H);
+  COMPS[id].forEach((p, i) => {
+    const [ox, oy] = centre(p), [base] = pal(i * 2 + 1), dx = ox * gap, dy = oy * gap, tf = `transform="translate(${f2(cx + dx * k)} ${f2(cy + dy * k)}) scale(${k})"`, w = f2(2.2 / k);
+    const d = p === "topHalf" ? "M-1 0A1 1 0 0 1 1 0Z" : p === "bottomHalf" ? "M-1 0A1 1 0 0 0 1 0Z" : poly(p);
+    s += `<g ${tf}><path d="${d}" fill="#2b124822" transform="translate(${f2(2 / k)} ${f2(3 / k)})"/><path d="${d}" fill="${base}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/></g>`;
+  });
+  return svg(W, H, `${COMPS[id].length} pieces${apart ? ", apart" : ", put together"}.`, s);
+}
+/** A flat shape built with wooden sticks (one stick for each side), a ball of clay at each corner. */
+export function sticks(s: FlatKind): string {
+  const W = 200, H = 170, pts = (flatPath(s).match(/-?\d+(\.\d+)?/g) ?? []).map(Number), k = 62, cx = W / 2, cy = H / 2 + 4;
+  const v: [number, number][] = [];
+  for (let i = 0; i + 1 < pts.length; i += 2) v.push([cx + pts[i] * k, cy + pts[i + 1] * k]);
+  let b = card(W, H);
+  v.forEach(([x1, y1], i) => { const [x2, y2] = v[(i + 1) % v.length];
+    b += `<path d="M${f2(x1)} ${f2(y1)}L${f2(x2)} ${f2(y2)}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${f2(x1)} ${f2(y1)}L${f2(x2)} ${f2(y2)}" stroke="#e0b878" stroke-width="6.6" stroke-linecap="round"/><path d="M${f2(x1)} ${f2(y1)}L${f2(x2)} ${f2(y2)}" stroke="#f3d6a0" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`; });
+  v.forEach(([x, y], i) => (b += `<circle cx="${f2(x)}" cy="${f2(y)}" r="6.5" fill="${pal(i)[0]}" ${S2}/>`));
+  return svg(W, H, `A shape built with ${v.length} sticks.`, b);
+}
+/** Small cubes built into a solid: the cells (x to the right, y back, z up), seen a little from above. */
+export function buildCubes(cells: [number, number, number][]): string {
+  const a = 38, dx = 18, dy = 12, W = 220, H = 170, [f, lo, hi] = PAL[0];
+  const sorted = [...cells].sort((p, q) => q[1] - p[1] || p[2] - q[2] || p[0] - q[0]);
+  const maxX = Math.max(...cells.map((c) => c[0])) + 1, maxY = Math.max(...cells.map((c) => c[1])) + 1, maxZ = Math.max(...cells.map((c) => c[2])) + 1;
+  const ox = W / 2 - (maxX * a + maxY * dx) / 2, oy = H / 2 + (maxZ * a - maxY * dy) / 2 + 6;
+  let s = card(W, H) + `<ellipse cx="${W / 2 + 6}" cy="${f2(oy + 6)}" rx="${f2((maxX * a + maxY * dx) / 2 + 8)}" ry="8" fill="#2b124820"/>`;
+  for (const [x, y, z] of sorted) {
+    const X = ox + x * a + y * dx, Y = oy - z * a - y * dy;
+    s += `<path d="M${f2(X)} ${f2(Y - a)}l${dx} ${-dy}h${a}l${-dx} ${dy}z" fill="${hi}" ${S2} stroke-width="1.6"/><path d="M${f2(X + a)} ${f2(Y - a)}l${dx} ${-dy}v${a}l${-dx} ${dy}z" fill="${lo}" ${S2} stroke-width="1.6"/><rect x="${f2(X)}" y="${f2(Y - a)}" width="${a}" height="${a}" fill="${f}" ${S2} stroke-width="1.6"/>`;
+  }
+  return svg(W, H, `${cells.length} small cubes built together.`, s);
+}

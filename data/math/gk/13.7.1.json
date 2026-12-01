@@ -1,0 +1,249 @@
+{
+  "id": "gk-13.7.1",
+  "number": "13.7.1",
+  "name": "Build and take apart three-dimensional shapes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Building with cubes",
+      "text": "Small cubes can be built into a bigger solid shape: as long as tall and wide, it is a cube; longer, it is a long box."
+    },
+    {
+      "heading": "Taking apart",
+      "text": "A cube has 6 square faces. A cylinder has two circle ends, and its curved side laid flat is a rectangle."
+    },
+    {
+      "heading": "Example",
+      "text": "Cut open a cereal box and lay it flat: you see **6 rectangles**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which solid shape do these small cubes build?",
+          "answer": "a cube",
+          "wrong": [
+            {
+              "option": "a long box",
+              "text": "This shape is as long as it is tall and wide, with square faces: it is a cube, not a long box."
+            },
+            {
+              "option": "a cone",
+              "text": "A cone is round in places: cubes build only flat faces."
+            },
+            {
+              "option": "a sphere",
+              "text": "A sphere is round in places: cubes build only flat faces."
+            }
+          ],
+          "right": "a cube. Two cubes long, two wide and two tall: all its faces are squares, so it is a cube.",
+          "say": "q-which-solid-shape-do-these-small-cubes-build",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many small cubes build this shape?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Point to each small cube once and count: one, two, three, four."
+            },
+            {
+              "option": "6",
+              "text": "Point to each small cube once and count: one, two, three, four."
+            },
+            {
+              "option": "7",
+              "text": "Point to each small cube once and count: one, two, three, four."
+            }
+          ],
+          "right": "4. Point to each small cube once and count: one, two, three, four.",
+          "say": "q-how-many-small-cubes-build-this-shape",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which solid shape do these small cubes build?",
+          "answer": "a long box",
+          "wrong": [
+            {
+              "option": "a cone",
+              "text": "A cone is round in places: cubes build only flat faces."
+            },
+            {
+              "option": "a sphere",
+              "text": "A sphere is round in places: cubes build only flat faces."
+            },
+            {
+              "option": "a cube",
+              "text": "A cube is as long as it is tall and wide: this shape is long."
+            }
+          ],
+          "right": "a long box. Three cubes in a row make a long box: some faces are long rectangles.",
+          "say": "q-which-solid-shape-do-these-small-cubes-build",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many flat faces does a cube have?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Not 5: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "7",
+              "text": "Not 7: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "8",
+              "text": "Not 8: a cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "6. A cube has 6 flat faces, and every face is a square.",
+          "say": "q-how-many-flat-faces-does-a-cube-have"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What flat shape are the two ends of a cylinder?",
+          "answer": "circle",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Not a hexagon: a cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "square",
+              "text": "Not a square: a cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "triangle",
+              "text": "Not a triangle: a cylinder has two flat faces, both circles, and a curved side between them."
+            }
+          ],
+          "right": "circle. A cylinder has two flat faces, both circles, and a curved side between them.",
+          "say": "q-what-flat-shape-are-the-two-ends-of-a-cylinder"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You take apart a cylinder and lay its curved side flat. Which flat shape is it?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "triangle",
+              "text": "Not a triangle: the curved side of a can's label, laid flat, has 4 straight sides and 4 square corners."
+            },
+            {
+              "option": "hexagon",
+              "text": "Not a hexagon: the curved side of a can's label, laid flat, has 4 straight sides and 4 square corners."
+            },
+            {
+              "option": "circle",
+              "text": "Not a circle: the curved side of a can's label, laid flat, has 4 straight sides and 4 square corners."
+            }
+          ],
+          "right": "rectangle. Lay the label of a can flat: 4 straight sides and 4 square corners, a rectangle. The two ends are circles.",
+          "say": "q-you-take-apart-a-cylinder-and-lay-its-curved-side-flat-which-flat-shape-is-it"
+        }
+      ]
+    }
+  ]
+}

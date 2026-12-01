@@ -740,6 +740,16 @@ rules for M9:
   front of / behind. Never two right answers: a square is never offered for a rectangle (a square is a rectangle too),
   the ice cream is never named in "What shape is the …?" (its name would give the cone), and only the four
   Kindergarten solids and the long box stand on the shelves.
+- **Topic 13 "Analyze, Compare, and Create Shapes"** (owner's list, 10 chapters, and 13.6.1 "Build shapes with sticks"
+  created for Lesson 13-6, which lists none; 11 chapters 13.1.1 to 13.7.1). Vertices (a vertex is a corner) and sides
+  of a shape, "Which shape has 5 vertices?", the same number / more / fewer sides or corners than a shape, "How are
+  these two shapes alike?" and "Which sentence is true about this shape?" (one true sentence of four, checked by the
+  test from its own facts), what solid shapes do (roll, stack, a curved side and a point), "Which solid shape has a
+  face like this one?", tracing the bottom of a solid, vertices / edges / faces of a cube, a long box and a pyramid
+  (the corrections say that some are at the back), pieces put together into a shape (joined, or apart: "These pieces
+  fit together. Which shape do they make?", "How many triangles make this hexagon?"), shapes built with sticks (one
+  stick for each side, a ball of clay at each corner), small cubes built into a cube or a long box, and taking a
+  cylinder apart (its curved side laid flat is a rectangle). New pictures: pieces of a shape, sticks, small cubes.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

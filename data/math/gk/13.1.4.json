@@ -1,0 +1,222 @@
+{
+  "id": "gk-13.1.4",
+  "number": "13.1.4",
+  "name": "Compare shapes using attributes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sides and vertices",
+      "text": "A side is a straight line of a shape. A vertex is a corner, where two sides meet; more than one are vertices. Point to each side, or each corner, once and count."
+    },
+    {
+      "heading": "Alike and different",
+      "text": "To compare shapes, look at the number of sides and corners, curved parts, square corners, and sides of the same length. Two shapes are alike in a way when it is true for both."
+    },
+    {
+      "heading": "Example",
+      "text": "A star and a stop sign both have **only straight sides**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sentence is true about this shape?",
+          "answer": "It has curved parts.",
+          "wrong": [
+            {
+              "option": "It has 4 sides.",
+              "text": "Not true: this shape has curved parts and no corners."
+            },
+            {
+              "option": "It has only straight sides.",
+              "text": "Not true: this shape has curved parts and no corners."
+            },
+            {
+              "option": "It has all sides the same length.",
+              "text": "Not true: this shape has curved parts and no corners."
+            }
+          ],
+          "right": "It has curved parts. Look at its sides and corners.",
+          "say": "q-which-sentence-is-true-about-this-shape",
+          "pic": {
+            "kind": "flat",
+            "s": "circle",
+            "c": 0,
+            "rot": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How are these two shapes alike?",
+          "answer": "Both have only straight sides.",
+          "wrong": [
+            {
+              "option": "Both have curved parts.",
+              "text": "Not true for the blue triangle and the pink square."
+            },
+            {
+              "option": "Both have all sides the same length.",
+              "text": "Not true for the blue triangle."
+            },
+            {
+              "option": "Both have 6 sides.",
+              "text": "Not true for the blue triangle and the pink square."
+            }
+          ],
+          "right": "Both have only straight sides. That is true for both shapes.",
+          "say": "q-how-are-these-two-shapes-alike",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "triangle3",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "square",
+                "c": 4,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence is true about this shape?",
+          "answer": "It has 6 sides.",
+          "wrong": [
+            {
+              "option": "It has 4 square corners.",
+              "text": "Not true: this shape has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "It has 4 sides.",
+              "text": "Not true: this shape has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "It has 3 sides.",
+              "text": "Not true: this shape has 6 straight sides and 6 corners."
+            }
+          ],
+          "right": "It has 6 sides. Look at its sides and corners.",
+          "say": "q-which-sentence-is-true-about-this-shape",
+          "pic": {
+            "kind": "flat",
+            "s": "hexagon",
+            "c": 2,
+            "rot": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How are these two shapes alike?",
+          "answer": "Both have all sides the same length.",
+          "wrong": [
+            {
+              "option": "Both have 4 square corners.",
+              "text": "Not true for the blue hexagon and the pink hexagon."
+            },
+            {
+              "option": "Both have 5 sides.",
+              "text": "Not true for the blue hexagon and the pink hexagon."
+            },
+            {
+              "option": "Both have 3 sides.",
+              "text": "Not true for the blue hexagon and the pink hexagon."
+            }
+          ],
+          "right": "Both have all sides the same length. That is true for both shapes.",
+          "say": "q-how-are-these-two-shapes-alike",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "hexagon",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "hexagon",
+                "c": 4,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How are these two shapes alike?",
+          "answer": "Both have 3 sides.",
+          "wrong": [
+            {
+              "option": "Both have all sides the same length.",
+              "text": "Not true for the pink triangle."
+            },
+            {
+              "option": "Both have 4 square corners.",
+              "text": "Not true for the blue triangle and the pink triangle."
+            },
+            {
+              "option": "Both have no corners.",
+              "text": "Not true for the blue triangle and the pink triangle."
+            }
+          ],
+          "right": "Both have 3 sides. That is true for both shapes.",
+          "say": "q-how-are-these-two-shapes-alike",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "triangle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "triangle2",
+                "c": 4,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence is true about this shape?",
+          "answer": "It has curved parts.",
+          "wrong": [
+            {
+              "option": "It has 5 sides.",
+              "text": "Not true: this shape has curved parts and 2 corners."
+            },
+            {
+              "option": "It has only straight sides.",
+              "text": "Not true: this shape has curved parts and 2 corners."
+            },
+            {
+              "option": "It has 3 sides.",
+              "text": "Not true: this shape has curved parts and 2 corners."
+            }
+          ],
+          "right": "It has curved parts. Look at its sides and corners.",
+          "say": "q-which-sentence-is-true-about-this-shape",
+          "pic": {
+            "kind": "flat",
+            "s": "semicircle",
+            "c": 5,
+            "rot": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,8 +4,8 @@
 // Owner, 30 Nov 2026: each lantern colour has its own shape too (red round, yellow tall, green wide), so colour is never
 // alone and children who cannot tell red from green can still count.
 import { A, C, INK, S, S2 } from "./art-kit";
-import { depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
-export type { FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
+import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
+export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
 
 export type LanternColour = "red" | "yellow" | "green";
 
@@ -30,6 +30,8 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - tenRows: n things in rows of ten, each row on its own strip (`rows`: room for that many rows) (Topic 11);
  * - flat, solid, object, shapes, shelf, depth: the shapes of Topic 12 (art-shapes.ts): one flat shape, one solid shape,
  *   one thing from the real world, flat and solid shapes mixed, a shelf (rows from the top), pairs on a table (front, back);
+ * - compose, sticks, build: Topic 13 (art-shapes.ts): pieces put together into a shape (or apart), a flat shape built
+ *   with sticks, small cubes built into a solid;
  * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
@@ -53,6 +55,9 @@ export type CountPic =
   | { kind: "shapes"; items: { s: FlatKind | SolidKind; c: number; rot: number }[] }
   | { kind: "shelf"; rows: (SceneItem | null)[][] }
   | { kind: "depth"; pairs: [SceneItem, SceneItem][] }
+  | { kind: "compose"; id: CompId; apart: boolean }
+  | { kind: "sticks"; s: FlatKind }
+  | { kind: "build"; cells: [number, number, number][] }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -504,6 +509,9 @@ export function countPic(p: CountPic): string {
     case "shapes": return shapesGroup(p.items);
     case "shelf": return shelf(p.rows);
     case "depth": return depth(p.pairs);
+    case "compose": return compose(p.id, p.apart);
+    case "sticks": return sticks(p.s);
+    case "build": return buildCubes(p.cells);
     case "line": return line(p.from, p.to, p.labels, p.box);
   }
 }
