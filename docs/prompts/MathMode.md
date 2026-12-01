@@ -686,6 +686,8 @@ rules for M9:
   way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
   (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
   on ten frames.
+- **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
+  `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).
