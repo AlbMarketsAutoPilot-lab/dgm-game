@@ -30,6 +30,8 @@ function countIn(p: CountPic, what: string): number {
     case "sum": return [...p.a, ...p.b].filter(is).length;
     case "away": return is(p.t) ? p.n - p.k : 0;
     case "trainAway": return p.n - p.k;
+    case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
+    case "tenRows": return is(p.t) ? p.n : 0;
     case "chart": case "line": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
@@ -58,6 +60,11 @@ function check(q: Question): void {
   // ---- Topic 9: the number chart (1 to 20) and the number line, worked out from the picture's own data ----
   if (q.pic?.kind === "chart") {
     const { hide, mark } = q.pic;
+    if (q.question === "What number is ten less than the shaded number?") { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] - 10); }
+    if (q.question === "The shaded numbers count by tens. Which number goes in the empty box?") {
+      expect([mark.every((x, i) => i === 0 || x === mark[i - 1] + 10), hide]).toEqual([true, [mark[mark.length - 1] + 10]]);
+      return exactlyOne((o) => Number(o) === hide[0]);
+    }
     if (q.question === "What number is ten more than the shaded number?") { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] + 10); }
     if (q.question === "Which number is missing from the chart?") { expect(hide).toHaveLength(1); return exactlyOne((o) => o === String(hide[0])); }
     if (q.question === "Which numbers are missing from the chart?") { expect(hide).toHaveLength(2); return exactlyOne((o) => o === hide.join(", ")); }
@@ -70,6 +77,16 @@ function check(q: Question): void {
     }
     throw new Error(`a chart question this test does not know: ${q.question}`);
   }
+  // ---- Topic 11: counting by tens, blocks ----
+  if ((m = /^Which blocks show (\d+)\?$/.exec(q.question))) return exactlyOne((o) => countIn((q.optionPics ?? {})[o] as CountPic, "cubes") === Number(m![1]));
+  if ((m = /^Count by tens: ([\d, ]+), ___$/.exec(q.question))) { const l = m[1].split(", ").map(Number); expect(l.every((x, i) => x % 10 === 0 && (i === 0 || x === l[i - 1] + 10))).toBe(true); return exactlyOne((o) => Number(o) === l[l.length - 1] + 10); }
+  if ((m = /^Count by tens\. Which number is missing\? (.+)$/.exec(q.question))) {
+    const parts = m[1].split(", "), i = parts.indexOf("___"), n = i === 0 ? Number(parts[1]) - 10 : Number(parts[i - 1]) + 10;
+    expect(parts.every((x, j) => x === "___" || Number(x) === n + 10 * (j - i))).toBe(true);
+    return exactlyOne((o) => Number(o) === n);
+  }
+  if ((m = /^Start at (\d+)\. Count forward by tens (\d+) times\. Where do you stop\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![1]) + 10 * Number(m![2]));
+  if (q.question === "Which numbers count by tens?") return exactlyOne((o) => o.split(", ").map(Number).every((x, i, a) => i === 0 || x === a[i - 1] + 10));
   if (q.pic?.kind === "line") {
     const { from, to, labels, box } = q.pic;
     expect([labels.length > 1, labels.includes(box), box >= from && box <= to, labels.every((x) => x >= from && x <= to)]).toEqual([true, false, true, true]);

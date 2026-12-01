@@ -22,7 +22,10 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  *   by a dotted line (compare by matching); otherwise spaced differently, so they must be counted;
  * - frame with 20 cells: two ten frames, one above the other (Topic 9);
  * - cubes `across` with several towers: one train per tower, one above the other (Topic 9);
- * - chart: the numbers 1 to 20 in two rows of 10, `hide` shown as empty boxes, `mark` shaded (Topic 9);
+ * - chart: the numbers 1 to 20 (or to `to`: 30, 50, 100) in rows of 10, `hide` shown as empty boxes, `mark` shaded (Topic 9, 11);
+ * - frame with 30 cells: three ten frames (Topic 11);
+ * - blocks: base-ten blocks, `tens` rods of 10 cubes and `ones` single cubes (`slots`: room for that many rods) (Topic 11);
+ * - tenRows: n things in rows of ten, each row on its own strip (`rows`: room for that many rows) (Topic 11);
  * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
@@ -37,7 +40,9 @@ export type CountPic =
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
-  | { kind: "chart"; hide: number[]; mark: number[] }
+  | { kind: "chart"; hide: number[]; mark: number[]; to?: number }
+  | { kind: "blocks"; tens: number; ones: number; slots?: number }
+  | { kind: "tenRows"; t: Thing; n: number; rows?: number }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -84,7 +89,7 @@ function litLantern(x: number, y: number, i: number, colour: LanternColour = "re
 function frame(cells: (Thing | null)[]): string {
   // a five frame, a ten frame (two rows of 5), or two ten frames one above the other (20 cells)
   const cols = Math.min(5, cells.length), cw = 44, ch = 54, b = 7, gap = 14;
-  const parts = cells.length === 20 ? [cells.slice(0, 10), cells.slice(10)] : [cells];
+  const parts = cells.length >= 20 && cells.length % 10 === 0 ? Array.from({ length: cells.length / 10 }, (_, f) => cells.slice(f * 10, f * 10 + 10)) : [cells];
   const lines = Math.ceil(parts[0].length / cols), W = cols * cw + 2 * b, FH = lines * ch + 2 * b, H = parts.length * FH + (parts.length - 1) * gap;
   let s = defs;
   parts.forEach((part, f) => {
@@ -101,7 +106,7 @@ function frame(cells: (Thing | null)[]): string {
     });
     for (const [x, y] of [[4.5, oy + 4.5], [W - 4.5, oy + 4.5], [4.5, oy + FH - 4.5], [W - 4.5, oy + FH - 4.5]]) s += `<circle cx="${x}" cy="${y}" r="2.2" fill="${C.gold}" stroke="${INK}" stroke-width="1"/>`;
   });
-  const n = cells.filter(Boolean).length, where = cells.length === 20 ? "two ten frames" : cells.length === 10 ? "a ten frame" : `a frame of ${cells.length} boxes`;
+  const n = cells.filter(Boolean).length, where = cells.length === 30 ? "three ten frames" : cells.length === 20 ? "two ten frames" : cells.length === 10 ? "a ten frame" : `a frame of ${cells.length} boxes`;
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(cells.filter((c): c is Thing => !!c))} on ${where}${n ? "" : ": all empty"}.">${s}</svg>`;
 }
 
@@ -386,16 +391,43 @@ function trainAway(n: number, k: number, c: CubeColour): string {
 }
 
 /** A number chart: 1 to 20 in two rows of 10 on a paper card; hidden numbers are empty boxes, marked ones shaded gold. */
-function chart(hide: number[], mark: number[]): string {
-  const cw = 30, ch = 34, W = 10 * cw + 20, H = 2 * ch + 20;
+function chart(hide: number[], mark: number[], to = 20): string {
+  const cw = 30, ch = to > 50 ? 30 : 34, W = 10 * cw + 20, H = (to / 10) * ch + 20, fs = to === 100 ? 12.5 : 14;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
-  for (let n = 1; n <= 20; n++) {
+  for (let n = 1; n <= to; n++) {
     const x = 10 + ((n - 1) % 10) * cw, y = 10 + Math.floor((n - 1) / 10) * ch, hidden = hide.includes(n), marked = mark.includes(n);
     s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${hidden ? "#ffffff" : marked ? "#f6d55c" : "#f6ecd6"}" stroke="${hidden ? INK : "#c9b48a"}" stroke-width="${hidden ? 1.6 : 1.1}"${hidden ? ' stroke-dasharray="3 2.5"' : ""}/>`;
-    if (!hidden) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${n}</text>`;
+    if (!hidden) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
   }
   const said = [hide.length ? `${hide.length === 1 ? "one box is" : `${hide.length} boxes are`} empty` : "", mark.length ? `${mark.length === 1 ? "one number is" : `${mark.length} numbers are`} shaded` : ""].filter(Boolean).join(", ");
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number chart from 1 to 20${said ? `: ${said}` : ""}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number chart from 1 to ${to}${said ? `: ${said}` : ""}.">${s}</svg>`;
+}
+
+/** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. */
+function blocks(tens: number, ones: number, slots?: number): string {
+  const c = 12, d = 4, rw = 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + (ones || slots !== undefined ? 70 : 24) + 16;
+  const [f, hi, lo] = CUBE.blue;
+  const small = (x: number, y: number, top: boolean) => (top ? `<path d="M${x} ${y}l${d} ${-d}h${c}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.2"/>` : "")
+    + `<path d="M${x + c} ${y}l${d} ${-d}v${c}l${-d} ${d}z" fill="${lo}" ${S2} stroke-width="1.2"/><rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${f}" ${S2} stroke-width="1.2"/>`;
+  let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let r = 0; r < tens; r++) for (let i = 9; i >= 0; i--) s += small(16 + r * rw, 22 + i * c, i === 0);
+  const ox = 16 + Math.max(room, tens) * rw + 16;
+  // the single cubes apart from each other (two columns, from the bottom), so they never look like a rod
+  for (let i = 0; i < ones; i++) s += small(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13), true);
+  s += `<path d="M10 ${H - 11}H${W - 10}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}.">${s}</svg>`;
+}
+
+/** Things in rows of ten, each row on a soft strip (counted by tens, then by ones). */
+function tenRows(t: Thing, n: number, rows = Math.max(1, Math.ceil(n / 10))): string {
+  const cell = 27, rh = 31, W = 10 * cell + 36, H = rows * rh + 22;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let r = 0; r < rows; r++) {
+    const y = 11 + r * rh, k = Math.max(0, Math.min(10, n - 10 * r));
+    s += `<rect x="12" y="${y}" width="${W - 24}" height="${rh - 4}" rx="6" fill="#f2e6c8" opacity=".55"/>`;
+    for (let i = 0; i < k; i++) s += thing(t, 18 + cell / 2 + i * cell, y + (rh - 4) / 2, 0.66, r * 10 + i);
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(Array(n).fill(t))} in rows of ten.">${s}</svg>`;
 }
 
 /** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
@@ -453,7 +485,9 @@ export function countPic(p: CountPic): string {
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
-    case "chart": return chart(p.hide, p.mark);
+    case "chart": return chart(p.hide, p.mark, p.to);
+    case "blocks": return blocks(p.tens, p.ones, p.slots);
+    case "tenRows": return tenRows(p.t, p.n, p.rows);
     case "line": return line(p.from, p.to, p.labels, p.box);
   }
 }

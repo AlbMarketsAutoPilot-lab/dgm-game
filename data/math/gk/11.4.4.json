@@ -1,0 +1,160 @@
+{
+  "id": "gk-11.4.4",
+  "number": "11.4.4",
+  "name": "Sequences - count by ones or tens",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting past twenty",
+      "text": "Each ten has its own name: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. After a ten, count on with its ones, one to nine; after the nine comes the next ten."
+    },
+    {
+      "heading": "Skip-counting by tens",
+      "text": "Counting by tens, each number is ten more than the one before: the tens come one after the other, and the ones stay the same."
+    },
+    {
+      "heading": "Missing numbers",
+      "text": "Look at how the line counts: by ones, each number is one more; by tens, each number is ten more. The missing number fits between its neighbours."
+    },
+    {
+      "heading": "Example",
+      "text": "After one hundred, counting goes on: one hundred one, one hundred two. By tens: one hundred, one hundred ten, **one hundred twenty**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 43, ___, 45, 46, 47",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "43 is already in the line. Look for the number between 43 and 45."
+            },
+            {
+              "option": "45",
+              "text": "45 is already in the line. Look for the number between 43 and 45."
+            },
+            {
+              "option": "46",
+              "text": "46 is already in the line. Look for the number between 43 and 45."
+            }
+          ],
+          "right": "44. When we count, forty-four comes between forty-three and forty-five."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by tens: 30, 40, 50, ___",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "You skipped a ten: right after 50 comes 60."
+            },
+            {
+              "option": "50",
+              "text": "50 is already in the line. The next number is ten more than 50."
+            },
+            {
+              "option": "51",
+              "text": "51 counts by ones. Counting by tens, each number is ten more: after 50 comes 60."
+            }
+          ],
+          "right": "60. Counting by tens: thirty, forty, fifty, sixty.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing? 77, 78, ___, 80, 81",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "80 is already in the line. Look for the number between 78 and 80."
+            },
+            {
+              "option": "81",
+              "text": "81 is already in the line. Look for the number between 78 and 80."
+            },
+            {
+              "option": "82",
+              "text": "82 does not come between 78 and 80. Count: seventy-eight, …, eighty."
+            }
+          ],
+          "right": "79. When we count, seventy-nine comes between seventy-eight and eighty."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count by tens. Which number is missing? 30, ___, 50, 60",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 does not come between 30 and 50. Count by tens: thirty, …, fifty."
+            },
+            {
+              "option": "20",
+              "text": "20 does not come between 30 and 50. Count by tens: thirty, …, fifty."
+            },
+            {
+              "option": "30",
+              "text": "30 is already in the line. Look for the ten between 30 and 50."
+            }
+          ],
+          "right": "40. Counting by tens, forty comes between thirty and fifty.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes next? 57, 58, 59, ___",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "57 is already in the line. The next number comes after 59."
+            },
+            {
+              "option": "58",
+              "text": "58 is already in the line. The next number comes after 59."
+            },
+            {
+              "option": "59",
+              "text": "59 is already in the line. The next number comes after 59."
+            }
+          ],
+          "right": "60. When we count, sixty comes right after fifty-nine."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count by tens. Which number is missing? 20, 30, ___, 50, 60",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 does not come between 30 and 50. Count by tens: thirty, …, fifty."
+            },
+            {
+              "option": "20",
+              "text": "20 is already in the line. Look for the ten between 30 and 50."
+            },
+            {
+              "option": "30",
+              "text": "30 is already in the line. Look for the ten between 30 and 50."
+            }
+          ],
+          "right": "40. Counting by tens, forty comes between thirty and fifty.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

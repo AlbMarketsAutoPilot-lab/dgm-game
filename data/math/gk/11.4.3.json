@@ -1,0 +1,189 @@
+{
+  "id": "gk-11.4.3",
+  "number": "11.4.3",
+  "name": "Count pictures - up to 100",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting past twenty",
+      "text": "Each ten has its own name: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. After a ten, count on with its ones, one to nine; after the nine comes the next ten."
+    },
+    {
+      "heading": "Counting by tens",
+      "text": "When things are in tens (a full ten frame, a full row of ten, a rod of 10 cubes), count the tens first: ten, twenty, thirty. Then count on the ones that are left: thirty-one, thirty-two."
+    },
+    {
+      "heading": "Example",
+      "text": "Beads in rows of ten: four full rows and 3 more. Ten, twenty, thirty, forty, then forty-one, forty-two, forty-three: **43** beads."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are there?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is one ten too many. Count the full rows by tens: ten, twenty, thirty."
+            },
+            {
+              "option": "20",
+              "text": "You left out a ten. Count the full rows by tens: ten, twenty, thirty."
+            },
+            {
+              "option": "31",
+              "text": "One of the ones was counted two times. Count the full rows by tens: ten, twenty, thirty."
+            }
+          ],
+          "right": "30. Count the full rows by tens: ten, twenty, thirty. There are 30 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "coin",
+            "n": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many stars are there?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "You left out one of the ones. Count the full rows by tens: ten, twenty, thirty."
+            },
+            {
+              "option": "20",
+              "text": "You left out a ten. Count the full rows by tens: ten, twenty, thirty."
+            },
+            {
+              "option": "40",
+              "text": "That is one ten too many. Count the full rows by tens: ten, twenty, thirty."
+            }
+          ],
+          "right": "30. Count the full rows by tens: ten, twenty, thirty. There are 30 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "star",
+            "n": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many hearts are there?",
+          "answer": "51",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "One of the ones was counted two times. Count the full rows by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one."
+            },
+            {
+              "option": "50",
+              "text": "You left out one of the ones. Count the full rows by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one."
+            },
+            {
+              "option": "15",
+              "text": "That swaps the tens and the ones: there are 5 tens and 1 more, 51."
+            }
+          ],
+          "right": "51. Count the full rows by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one. There are 51 hearts.",
+          "say": "q-how-many-hearts-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "heart",
+            "n": 51
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are there?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "One of the ones was counted two times. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five."
+            },
+            {
+              "option": "56",
+              "text": "That swaps the tens and the ones: there are 6 tens and 5 more, 65."
+            },
+            {
+              "option": "75",
+              "text": "That is one ten too many. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five."
+            }
+          ],
+          "right": "65. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five. There are 65 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "mooncake",
+            "n": 65
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are there?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "That swaps the tens and the ones: there are 8 tens and 5 more, 85."
+            },
+            {
+              "option": "84",
+              "text": "You left out one of the ones. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five."
+            },
+            {
+              "option": "86",
+              "text": "One of the ones was counted two times. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five."
+            }
+          ],
+          "right": "85. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five. There are 85 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "coin",
+            "n": 85
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many stars are there?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "95",
+              "text": "That is one ten too many. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five."
+            },
+            {
+              "option": "58",
+              "text": "That swaps the tens and the ones: there are 8 tens and 5 more, 85."
+            },
+            {
+              "option": "75",
+              "text": "You left out a ten. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five."
+            }
+          ],
+          "right": "85. Count the full rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one, eighty-two, eighty-three, eighty-four, eighty-five. There are 85 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "star",
+            "n": 85
+          }
+        }
+      ]
+    }
+  ]
+}

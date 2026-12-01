@@ -1,0 +1,208 @@
+{
+  "id": "gk-11.1.1",
+  "number": "11.1.1",
+  "name": "Count on a chart - up to 30",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The number chart",
+      "text": "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number."
+    },
+    {
+      "heading": "Counting forward",
+      "text": "To count forward, say one number for each step, one more each time. At the end of a row of the chart, go on at the start of the next row. To count back, say one less each time."
+    },
+    {
+      "heading": "Example",
+      "text": "On a chart past 100, the box after 109 holds **110**: it starts a new row."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing from the chart?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is on the chart already. The empty box comes right after 12 and right before 14."
+            },
+            {
+              "option": "11",
+              "text": "11 is on the chart already. The empty box comes right after 12 and right before 14."
+            },
+            {
+              "option": "12",
+              "text": "12 is on the chart already. The empty box comes right after 12 and right before 14."
+            }
+          ],
+          "right": "13. When we count, thirteen comes right after twelve.",
+          "say": "q-which-number-is-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              13
+            ],
+            "mark": [],
+            "to": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes right after the shaded number?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "17 is not right after 15. Count one step on from 15."
+            },
+            {
+              "option": "18",
+              "text": "18 is not right after 15. Count one step on from 15."
+            },
+            {
+              "option": "19",
+              "text": "19 is not right after 15. Count one step on from 15."
+            }
+          ],
+          "right": "16. The shaded number is 15, and when we count, sixteen comes right after fifteen.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              15
+            ],
+            "to": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing from the chart?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "26 is on the chart already. The empty box comes right after 28 and right before 30."
+            },
+            {
+              "option": "27",
+              "text": "27 is on the chart already. The empty box comes right after 28 and right before 30."
+            },
+            {
+              "option": "28",
+              "text": "28 is on the chart already. The empty box comes right after 28 and right before 30."
+            }
+          ],
+          "right": "29. When we count, twenty-nine comes right after twenty-eight.",
+          "say": "q-which-number-is-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              29
+            ],
+            "mark": [],
+            "to": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes right before the shaded number?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "25 is not right before 27. Count one step back from 27."
+            },
+            {
+              "option": "27",
+              "text": "27 is the shaded number itself. Look at the box right before it."
+            },
+            {
+              "option": "28",
+              "text": "28 is not right before 27. Count one step back from 27."
+            }
+          ],
+          "right": "26. The shaded number is 27, and when we count, twenty-six comes right before twenty-seven.",
+          "say": "q-what-number-comes-right-before-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              27
+            ],
+            "to": 30
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers are missing from the chart?",
+          "answer": "15, 29",
+          "wrong": [
+            {
+              "option": "16, 30",
+              "text": "16 is on the chart already. One empty box comes right after 14, the other right after 28."
+            },
+            {
+              "option": "15, 30",
+              "text": "30 is on the chart already. One empty box comes right after 14, the other right after 28."
+            },
+            {
+              "option": "16, 29",
+              "text": "16 is on the chart already. One empty box comes right after 14, the other right after 28."
+            }
+          ],
+          "right": "15, 29. Fifteen comes right after fourteen, and twenty-nine comes right after twenty-eight.",
+          "say": "q-which-numbers-are-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              15,
+              29
+            ],
+            "mark": [],
+            "to": 30
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes right after the shaded number?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is not right after 10. Count one step on from 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is the shaded number itself. Look at the box right after it."
+            },
+            {
+              "option": "12",
+              "text": "12 is not right after 10. Count one step on from 10."
+            }
+          ],
+          "right": "11. The shaded number is 10, and when we count, eleven comes right after ten: it starts the next row.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              10
+            ],
+            "to": 30
+          }
+        }
+      ]
+    }
+  ]
+}

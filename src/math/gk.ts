@@ -18,6 +18,9 @@ export const seeded = (seed: number): Rnd => () => {
 
 export const WORD = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
   "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const TENS_W = ["", "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "one hundred"];
+/** A number's name up to 100: "seven", "fourteen", "thirty", "forty-two", "one hundred". */
+export const W = (n: number): string => (n <= 20 ? WORD[n] : n % 10 === 0 ? TENS_W[n / 10] : `${TENS_W[Math.floor(n / 10)]}-${WORD[n % 10]}`);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 /** 3 → "one, two, three". */
 const counting = (n: number) => WORD.slice(1, n + 1).join(", ");
@@ -113,15 +116,15 @@ function whichPic(rnd: Rnd, level: Level, question: string, noun: Noun, n: numbe
 /** "Choose the number three." */
 function ident(rnd: Rnd, level: Level, n: number, lo: number, hi: number): Question {
   const opts = four(rnd, n, lo, hi);
-  return make(level, `Choose the number ${WORD[n]}.`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), `This is ${o}, ${WORD[o]}. Look for ${WORD[n]}: ${n}.`]),
-    `${n}. This is how we write ${WORD[n]}.`);
+  return make(level, `Choose the number ${W(n)}.`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), `This is ${o}, ${W(o)}. Look for ${W(n)}: ${n}.`]),
+    `${n}. This is how we write ${W(n)}.`);
 }
 
 /** "Listen, then choose the number that you hear." (the voice says the number) */
 function hear(rnd: Rnd, level: Level, n: number, lo: number, hi: number): Question {
   const opts = four(rnd, n, lo, hi);
-  return make(level, "Listen, then choose the number that you hear.", String(n), opts.filter((o) => o !== n).map((o) => [String(o), `This is ${o}, ${WORD[o]}. The voice said ${WORD[n]}.`]),
-    `${n}. The voice said ${WORD[n]}, and ${WORD[n]} is written ${n}.`, { say: `n-${n}`, speak: `${cap(WORD[n])}.` });
+  return make(level, "Listen, then choose the number that you hear.", String(n), opts.filter((o) => o !== n).map((o) => [String(o), `This is ${o}, ${W(o)}. The voice said ${W(n)}.`]),
+    `${n}. The voice said ${W(n)}, and ${W(n)} is written ${n}.`, { say: `n-${n}`, speak: `${cap(W(n))}.` });
 }
 
 /** "What number comes next? 1, 2, ___" */
@@ -130,15 +133,15 @@ function next(rnd: Rnd, level: Level, start: number, len: number, lo: number, hi
   const opts = four(rnd, n, lo, hi);
   return make(level, `What number comes next? ${seq.join(", ")}, ___`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     o >= start && o <= last ? `${o} is already in the line. The next number comes after ${last}.` : o < start ? `${o} comes before the line starts. The next number comes after ${last}.` : `You skipped a number. Count on by one: the next number comes right after ${last}.`]),
-  `${n}. When we count, ${WORD[n]} comes right after ${WORD[last]}.`);
+  `${n}. When we count, ${W(n)} comes right after ${W(last)}.`);
 }
 
 /** "What number comes right before 4? ___, 4" */
 function before(rnd: Rnd, level: Level, k: number, lo: number, hi: number): Question {
   const n = k - 1, opts = four(rnd, n, lo, hi);
   return make(level, `What number comes right before ${k}? ___, ${k}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    o === k ? `${k} is the number in the line. Look for the number just before it.` : o > k ? `${o} comes after ${k}, not before it.` : `${o} comes before ${k}, but not right before it. Count up to ${k}: which number do you say just before ${WORD[k]}?`]),
-  `${n}. When we count, ${WORD[n]} comes right before ${WORD[k]}.`);
+    o === k ? `${k} is the number in the line. Look for the number just before it.` : o > k ? `${o} comes after ${k}, not before it.` : `${o} comes before ${k}, but not right before it. Count up to ${k}: which number do you say just before ${W(k)}?`]),
+  `${n}. When we count, ${W(n)} comes right before ${W(k)}.`);
 }
 
 /** "Which number is missing? 1, 2, ___, 4, 5" */
@@ -147,8 +150,8 @@ function missing(rnd: Rnd, level: Level, start: number, len: number, gap: number
   const shown = seq.map((x, i) => (i === gap ? "___" : String(x))).join(", ");
   const opts = four(rnd, n, lo, hi);
   return make(level, `Which number is missing? ${shown}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    seq.includes(o) ? `${o} is already in the line. Look for the number between ${a} and ${b}.` : `${o} does not come between ${a} and ${b}. Count: ${WORD[a]}, …, ${WORD[b]}.`]),
-  `${n}. When we count, ${WORD[n]} comes between ${WORD[a]} and ${WORD[b]}.`);
+    seq.includes(o) ? `${o} is already in the line. Look for the number between ${a} and ${b}.` : `${o} does not come between ${a} and ${b}. Count: ${W(a)}, …, ${W(b)}.`]),
+  `${n}. When we count, ${W(n)} comes between ${W(a)} and ${W(b)}.`);
 }
 
 /** "Which numbers are in counting order?": the right line and 3 wrong ones (two numbers swapped, or counting down). */
@@ -330,9 +333,9 @@ function hearing(up: Up | 0): GkChapter["quiz"] {
   return (rnd) => {
     const [e1, e2] = up === 0 ? [0, int(rnd, 1, 2)] : two(rnd, 1, 3);
     const [m1, m2] = up === 3 ? two(rnd, 1, 3) : two(rnd, 3, 5), [h1, h2] = up === 0 ? [int(rnd, 0, 2), int(rnd, 3, 5)] : up === 3 ? two(rnd, 1, 3) : two(rnd, 4, 5);
-    const hearPic = (level: Level, n: number, t: Thing) => whichPic(rnd, level, `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row(t, k), lo, hi, "picture", { say: `n-${n}`, speak: `${cap(WORD[n])}.` });
+    const hearPic = (level: Level, n: number, t: Thing) => whichPic(rnd, level, `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row(t, k), lo, hi, "picture", { say: `n-${n}`, speak: `${cap(W(n))}.` });
     return [hear(rnd, "easy", e1, lo, hi), hear(rnd, "easy", e2, lo, hi), hear(rnd, "medium", m1, lo, hi), hear(rnd, "medium", m2, lo, hi), hearPic("hard", h1, "coin"), hearPic("hard", h2, "star")]
-      .map((q, i) => (i >= 4 ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d)(: count again)?|That is more than \d)\./, ` The voice said ${WORD[i === 4 ? h1 : h2]}.`) })) } : q));
+      .map((q, i) => (i >= 4 ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d)(: count again)?|That is more than \d)\./, ` The voice said ${W(i === 4 ? h1 : h2)}.`) })) } : q));
   };
 }
 
@@ -630,8 +633,8 @@ function comparePick(rnd: Rnd, level: Level, kind: "same" | "more" | "fewer", tA
 function numPick(_rnd: Rnd, level: Level, kind: "greater" | "less", n: number): Question {
   const opts = kind === "greater" ? [n - 2, n - 1, n, n + 1] : [n - 1, n, n + 1, n + 2], m = kind === "greater" ? n + 1 : n - 1;
   return make(level, `Which number is ${kind} than ${n}?`, String(m), opts.filter((o) => o !== m).map((o) => [String(o),
-    o === n ? `${o} is equal to ${n}, not ${kind}.` : o < n ? `${o} is less than ${n}: when we count, ${WORD[o]} comes before ${WORD[n]}.` : `${o} is greater than ${n}: when we count, ${WORD[o]} comes after ${WORD[n]}.`]),
-  `${m}. When we count, ${WORD[m]} comes ${kind === "greater" ? "after" : "before"} ${WORD[n]}, so ${m} is ${kind} than ${n}.`, { shuffle: true });
+    o === n ? `${o} is equal to ${n}, not ${kind}.` : o < n ? `${o} is less than ${n}: when we count, ${W(o)} comes before ${W(n)}.` : `${o} is greater than ${n}: when we count, ${W(o)} comes after ${W(n)}.`]),
+  `${m}. When we count, ${W(m)} comes ${kind === "greater" ? "after" : "before"} ${W(n)}, so ${m} is ${kind} than ${n}.`, { shuffle: true });
 }
 
 /** "Which sentence about 2 and 4 is true?" */
@@ -646,7 +649,7 @@ function numSentences(rnd: Rnd, level: Level, a: number, b: number): Question {
   ];
   const [right, wrong] = oneTrue(rnd, list);
   const [lo, hi] = a < b ? [a, b] : [b, a];
-  const why = a === b ? `${a} and ${b} are the same number, so they are equal.` : `When we count, ${WORD[lo]} comes before ${WORD[hi]}, so ${hi} is greater than ${lo} and ${lo} is less than ${hi}.`;
+  const why = a === b ? `${a} and ${b} are the same number, so they are equal.` : `When we count, ${W(lo)} comes before ${W(hi)}, so ${hi} is greater than ${lo} and ${lo} is less than ${hi}.`;
   return make(level, `Which sentence about ${a} and ${b} is true?`, right.text, wrong.map((w) => [w.text, `${w.not}. ${why}`]), `${right.text} ${why}`);
 }
 
@@ -656,7 +659,7 @@ function howManyMore(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b:
   const asked = kind === "more" ? A : B;
   const question = how === "match" ? `Match the ${A[1]} and the ${B[1]}. How many ${kind} ${asked[1]} are there?` : `Count the ${A[1]} and the ${B[1]}. How many ${kind} ${asked[1]} are there?`;
   const pic: CountPic = how === "mixed" ? card([shuffled(rnd, [...many(a, tA), ...many(b, tB)])], seedOf(rnd)) : { kind: "pair", top: many(a, tA), bottom: many(b, tB), match: how === "match" };
-  const on = Array.from({ length: d }, (_, i) => WORD[b + i + 1]).join(", ");
+  const on = Array.from({ length: d }, (_, i) => W(b + i + 1)).join(", ");
   const why = how === "match" ? `Match them in pairs: ${of(d, A)} ${has(d)} no ${B[0]}.` : `Count them: ${of(a, A)} and ${of(b, B)}. From ${b}, count on to ${a}: ${on}. That is ${d} ${d === 1 ? "number" : "numbers"}.`;
   const opts = four(rnd, d, 0, 4);
   return make(level, question, String(d), opts.filter((o) => o !== d).map((o) => [String(o), o === 0 ? `0 would mean the same number of each. ${why}` : `Not ${o}. ${why}`]),
@@ -860,8 +863,8 @@ function hearing10(up: Up10): GkChapter["quiz"] {
   return (rnd) => {
     const [e1, e2] = nums3(rnd, up, "easy"), [m1, m2] = nums3(rnd, up, "medium"), [h1, h2] = nums3(rnd, up, "hard");
     const hearPic = (n: number, t: Thing) => {
-      const q = whichPic(rnd, "hard", `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row10(t, k), 1, up, "picture", { say: `n-${n}`, speak: `${cap(WORD[n])}.` });
-      return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d+)(: count again)?|That is more than \d+)\./, ` The voice said ${WORD[n]}.`) })) };
+      const q = whichPic(rnd, "hard", `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row10(t, k), 1, up, "picture", { say: `n-${n}`, speak: `${cap(W(n))}.` });
+      return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d+)(: count again)?|That is more than \d+)\./, ` The voice said ${W(n)}.`) })) };
     };
     return [hear(rnd, "easy", e1, 1, up), hear(rnd, "easy", e2, 1, up), hear(rnd, "medium", m1, 1, up), hear(rnd, "medium", m2, 1, up), hearPic(h1, "coin"), hearPic(h2, "star")];
   };
@@ -931,7 +934,7 @@ function nextTwo(rnd: Rnd, level: Level, start: number, len: number): Question {
     [`${last}, ${a}`, `${last} is already in the line. The next numbers come after ${last}.`],
     [`${a}, ${a}`, `You said ${a} twice. After ${a} comes ${b}.`],
   ] as [string, string][]).slice(0, 3);
-  return make(level, `Count forward: ${seq.join(", ")}, ___, ___. Which numbers come next?`, `${a}, ${b}`, wrong, `${a}, ${b}. Counting forward from ${last}: ${WORD[a]}, ${WORD[b]}.`);
+  return make(level, `Count forward: ${seq.join(", ")}, ___, ___. Which numbers come next?`, `${a}, ${b}`, wrong, `${a}, ${b}. Counting forward from ${last}: ${W(a)}, ${W(b)}.`);
 }
 
 function order10(rnd: Rnd): Question[] {
@@ -969,7 +972,7 @@ function emptyBoxes(rnd: Rnd, level: Level, t: Thing, n: number): Question {
 }
 /** "10 is 6 and ___." / "8 is 5 and ___." */
 function partOf(rnd: Rnd, level: Level, whole: number, a: number): Question {
-  const b = whole - a, opts = four(rnd, b, 0, 10), on = Array.from({ length: b }, (_, i) => WORD[a + i + 1]).join(", ");
+  const b = whole - a, opts = four(rnd, b, 0, 10), on = Array.from({ length: b }, (_, i) => W(a + i + 1)).join(", ");
   return make(level, `${whole} is ${a} and ___.`, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
     o === whole ? `${whole} is the whole number. Find the part that goes with ${a}.` : `${a} and ${o} make ${a + o}, not ${whole}.`]),
   `${b}. ${a} and ${b} make ${whole}: count on from ${a}, ${on}.`, { shuffle: true });
@@ -980,7 +983,7 @@ function pairMakes(rnd: Rnd, level: Level, whole: number): Question {
   const bad = new Set<string>();
   while (bad.size < 3) { const x = int(rnd, 1, whole - 1), y = int(rnd, 1, 9); if (x + y !== whole && x + y <= 12) bad.add(`${x} and ${y}`); }
   return make(level, `Which pair makes ${whole}?`, right, [...bad].map((p) => { const [x, y] = p.split(" and ").map(Number); return [p, `${x} and ${y} make ${x + y}, not ${whole}.`]; }),
-    `${right}. ${a} and ${whole - a} make ${whole}: count on from ${a}, ${Array.from({ length: whole - a }, (_, i) => WORD[a + i + 1]).join(", ")}.`);
+    `${right}. ${a} and ${whole - a} make ${whole}: count on from ${a}, ${Array.from({ length: whole - a }, (_, i) => W(a + i + 1)).join(", ")}.`);
 }
 /** "There are 7 things on the ten frame: 4 coins and some mooncakes. How many mooncakes are there?" */
 function someOf(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number): Question {
@@ -1007,7 +1010,7 @@ const TRAIN: IntroPart = { heading: "Cube trains", text: "Count a train of cubes
 const RING: IntroPart = { heading: "Rings", text: "In a ring there is no first thing. Choose one to start, remember it, and count all the way round until you are back at it: count it only once." };
 const NAMES10: IntroPart = { heading: "Numbers have names", text: "6 is six, 7 is seven, 8 is eight, 9 is nine, 10 is ten. Ten is written with two digits: a 1 and a 0." };
 const LISTEN: IntroPart = { heading: "Listen", text: "Tap the speaker to hear the number, as many times as you like, then find how it is written." };
-const exBirds = (n: number) => ex(`${cap(WORD[n])} birds on a wire: point and count, ${counting(n)}. There are **${n}** birds.`);
+const exBirds = (n: number) => ex(`${cap(W(n))} birds on a wire: point and count, ${counting(n)}. There are **${n}** birds.`);
 const I3 = {
   tenFrames: (u: Up10) => [COUNT10, TENF, PICK, exBirds(u === 7 ? 8 : 6)],
   cubes: (u: Up10) => [COUNT10, TRAIN, PICK, exBirds(u === 7 ? 8 : 6)],
@@ -1040,7 +1043,7 @@ function countThen(rnd: Rnd, level: Level, kind: "greater" | "less" | "equal", t
   return make(level, `Count the ${N[1]}. Which number is ${rel} the number of ${N[1]}?`, String(m), opts.filter((o) => o !== m).map((o) => [String(o),
     o === n ? `There are ${n} ${N[1]}, and ${o} is equal to ${n}, not ${kind === "equal" ? "different" : kind}.`
       : o < n ? `There ${isAre(n)} ${of(n, N)}, and ${o} is less than ${n}${kind === "less" ? ", but it is not the one asked: count again" : ""}.` : `There ${isAre(n)} ${of(n, N)}, and ${o} is greater than ${n}${kind === "greater" ? ", but it is not the one asked: count again" : ""}.`]),
-  `${m}. There ${isAre(n)} ${of(n, N)}${kind === "equal" ? `, and ${m} is equal to ${n}` : `, and when we count, ${WORD[m]} comes ${kind === "greater" ? "after" : "before"} ${WORD[n]}`}.`, { pic, shuffle: true });
+  `${m}. There ${isAre(n)} ${of(n, N)}${kind === "equal" ? `, and ${m} is equal to ${n}` : `, and when we count, ${W(m)} comes ${kind === "greater" ? "after" : "before"} ${W(n)}`}.`, { pic, shuffle: true });
 }
 
 /** "Count back: 9, 8, 7, ___. What number comes next?" */
@@ -1048,7 +1051,7 @@ function down(rnd: Rnd, level: Level, start: number, len: number, hi = 10): Ques
   const seq = Array.from({ length: len }, (_, i) => start - i), last = seq[len - 1], n = last - 1, opts = four(rnd, n, 0, hi);
   return make(level, `Count back: ${seq.join(", ")}, ___. What number comes next?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     seq.includes(o) ? `${o} is already in the line. Counting back, each number is one less.` : o > last ? `${o} counts up. This line counts back, one less each time.` : `You skipped a number. One less than ${last} is the next one.`]),
-  `${n}. Counting back, ${WORD[n]} comes right after ${WORD[last]}: it is one less.`, { shuffle: true });
+  `${n}. Counting back, ${W(n)} comes right after ${W(last)}: it is one less.`, { shuffle: true });
 }
 
 /** One more / one less with a picture (things in rows of 5, or a ten frame): "There are 6 coins. One more coin comes. How many coins are there now?" */
@@ -1059,7 +1062,7 @@ function oneMorePic(rnd: Rnd, level: Level, kind: "more" | "less", t: Thing, n: 
   return make(level, question, String(m), opts.filter((o) => o !== m).map((o) => [String(o),
     o === n ? `${n} is how many there are now, before the change. ${kind === "more" ? "One more comes: count on one." : "One goes away: count back one."}`
       : kind === "more" && o === n - 1 ? `${o} is one less. One more is the next number after ${n}.` : kind === "less" && o === n + 1 ? `${o} is one more. One less is the number just before ${n}.` : `One ${kind} than ${n} is only one step away from ${n}, not ${Math.abs(o - n)}.`]),
-  `${m}. One ${kind} than ${n} is ${m}: ${kind === "more" ? `count on from ${WORD[n]}, ${WORD[m]}` : `count back from ${WORD[n]}, ${WORD[m]}`}.`, { pic: frame ? ten(rnd, t, n) : row10(t, n) });
+  `${m}. One ${kind} than ${n} is ${m}: ${kind === "more" ? `count on from ${W(n)}, ${W(m)}` : `count back from ${W(n)}, ${W(m)}`}.`, { pic: frame ? ten(rnd, t, n) : row10(t, n) });
 }
 
 /** "Which picture shows one more coin than this one?" (the question's picture: n; the answers: n−1 to n+2 or n−2 to n+1). */
@@ -1077,14 +1080,14 @@ function oneMoreNum(rnd: Rnd, level: Level, kind: "more" | "less", n: number): Q
   const m = kind === "more" ? n + 1 : n - 1, opts = four(rnd, m, 0, 10);
   return make(level, `What is one ${kind} than ${n}?`, String(m), opts.filter((o) => o !== m).map((o) => [String(o),
     o === n ? `${n} is the number itself. One ${kind} is one step ${kind === "more" ? "after" : "before"} it.` : `${o} is ${Math.abs(o - n)} ${o > n ? "more" : "less"} than ${n}, not one ${kind}.`]),
-  `${m}. When we count, ${WORD[m]} comes right ${kind === "more" ? "after" : "before"} ${WORD[n]}.`, { shuffle: true });
+  `${m}. When we count, ${W(m)} comes right ${kind === "more" ? "after" : "before"} ${W(n)}.`, { shuffle: true });
 }
 /** "One more than ___ is 7." */
 function oneMoreFind(rnd: Rnd, level: Level, kind: "more" | "less", m: number): Question {
   const n = kind === "more" ? m - 1 : m + 1, opts = four(rnd, n, 0, 10);
   return make(level, `One ${kind} than ___ is ${m}.`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     `One ${kind} than ${o} is ${kind === "more" ? o + 1 : o - 1}, not ${m}.`]),
-  `${n}. One ${kind} than ${n} is ${m}: ${WORD[m]} comes right ${kind === "more" ? "after" : "before"} ${WORD[n]}.`, { shuffle: true });
+  `${n}. One ${kind} than ${n} is ${m}: ${W(m)} comes right ${kind === "more" ? "after" : "before"} ${W(n)}.`, { shuffle: true });
 }
 
 const T4 = {
@@ -1409,7 +1412,7 @@ const I5 = {
 // ==== Topic 6: Understand Addition (owner, 30 Nov 2026: Kindergarten word problems have generators too) ====
 const NAMES = ["Mei", "Tao", "Ana", "Sam", "Lea", "Kai"];
 /** Count on from a: "four, five, six" (the numbers said after a, up to a + b). */
-const onFrom = (a: number, b: number) => Array.from({ length: b }, (_, i) => WORD[a + i + 1]).join(", ");
+const onFrom = (a: number, b: number) => Array.from({ length: b }, (_, i) => W(a + i + 1)).join(", ");
 /** Two parts for a sum up to `max` (each at least 1). */
 const parts = (rnd: Rnd, lo: number, max: number): [number, number] => { const s = int(rnd, Math.max(2, lo), max), a = int(rnd, 1, s - 1); return [a, s - a]; };
 /** A cube train of a cubes of one colour and b of another (joined). */
@@ -1458,17 +1461,17 @@ function wayPick(rnd: Rnd, level: Level, s: number): Question {
 }
 /** "Three plus four equals seven." → "3 + 4 = 7" */
 function wordsToSentence(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1): Question {
-  const s = a + b, words = form ? `${cap(WORD[a])} and ${WORD[b]} make ${WORD[s]}.` : `${cap(WORD[a])} plus ${WORD[b]} equals ${WORD[s]}.`;
+  const s = a + b, words = form ? `${cap(W(a))} and ${W(b)} make ${W(s)}.` : `${cap(W(a))} plus ${W(b)} equals ${W(s)}.`;
   const right = `${a} + ${b} = ${s}`;
   const cand: [string, string][] = shuffled(rnd, [
-    [`${a} + ${b} = ${s + 1 <= 10 ? s + 1 : s - 1}`, `The words end with ${WORD[s]}: ${s}.`],
-    [`${a} + ${b + 1} = ${s + 1}`, `The words say ${WORD[b]}, not ${WORD[b + 1]}.`],
-    [`${a + 1} + ${b} = ${s + 1}`, `The words start with ${WORD[a]}, not ${WORD[a + 1]}.`],
-    [`${a} + ${a} = ${2 * a}`, `The words say ${WORD[a]} and ${WORD[b]}, not ${WORD[a]} twice.`],
-    [`${b} + ${b} = ${2 * b}`, `The words say ${WORD[a]} and ${WORD[b]}, not ${WORD[b]} twice.`],
-    [`${a} + ${b - 1} = ${s - 1}`, `The words say ${WORD[b]}, not ${WORD[b - 1]}.`],
-    [`${a - 1} + ${b} = ${s - 1}`, `The words start with ${WORD[a]}, not ${WORD[a - 1]}.`],
-    [`${a} + ${b} = ${s - 2}`, `The words end with ${WORD[s]}: ${s}.`],
+    [`${a} + ${b} = ${s + 1 <= 10 ? s + 1 : s - 1}`, `The words end with ${W(s)}: ${s}.`],
+    [`${a} + ${b + 1} = ${s + 1}`, `The words say ${W(b)}, not ${W(b + 1)}.`],
+    [`${a + 1} + ${b} = ${s + 1}`, `The words start with ${W(a)}, not ${W(a + 1)}.`],
+    [`${a} + ${a} = ${2 * a}`, `The words say ${W(a)} and ${W(b)}, not ${W(a)} twice.`],
+    [`${b} + ${b} = ${2 * b}`, `The words say ${W(a)} and ${W(b)}, not ${W(b)} twice.`],
+    [`${a} + ${b - 1} = ${s - 1}`, `The words say ${W(b)}, not ${W(b - 1)}.`],
+    [`${a - 1} + ${b} = ${s - 1}`, `The words start with ${W(a)}, not ${W(a - 1)}.`],
+    [`${a} + ${b} = ${s - 2}`, `The words end with ${W(s)}: ${s}.`],
   ] as [string, string][]).filter(([t]) => t !== right && !t.split(/[^\d]+/).some((n) => Number(n) > 10));
   const uniq = cand.filter(([t], i) => cand.findIndex(([u]) => u === t) === i).slice(0, 3);
   return make(level, `Which addition sentence says this? ${words}`, right, uniq, `${right}. ${words.replace(/\.$/, "")}: ${a} + ${b} = ${s}.`);
@@ -1598,7 +1601,7 @@ const MINUS = "−";
 const awayPic = (t: Thing, n: number, k: number): CountPic => ({ kind: "away", t, n, k });
 const trainOff = (rnd: Rnd, n: number, k: number): CountPic => ({ kind: "trainAway", n, k, colour: pick(rnd, CUBES) });
 /** Count back from n, k steps: "six, five, four". */
-const countBack = (n: number, k: number) => Array.from({ length: k }, (_, i) => WORD[n - i - 1]).join(", ");
+const countBack = (n: number, k: number) => Array.from({ length: k }, (_, i) => W(n - i - 1)).join(", ");
 /** n take away k: the answer and a correction for each wrong one. `wholeIs` / `awayIs` name n and k in the question's words. */
 function subQ(rnd: Rnd, level: Level, question: string, n: number, k: number, wholeIs: string, awayIs: string, extra: Partial<Question> = {}): Question {
   const r = n - k, opts = four(rnd, r, 0, 10), back = `count back from ${n}, ${countBack(n, k)}`;
@@ -1645,12 +1648,12 @@ function waySub(rnd: Rnd, level: Level, r: number): Question {
 }
 /** "Seven minus three equals four." → "7 − 3 = 4" */
 function wordsToSub(rnd: Rnd, level: Level, n: number, k: number, form: 0 | 1): Question {
-  const r = n - k, words = form ? `${cap(WORD[n])} take away ${WORD[k]} is ${WORD[r]}.` : `${cap(WORD[n])} minus ${WORD[k]} equals ${WORD[r]}.`;
+  const r = n - k, words = form ? `${cap(W(n))} take away ${W(k)} is ${W(r)}.` : `${cap(W(n))} minus ${W(k)} equals ${W(r)}.`;
   const right = `${n} ${MINUS} ${k} = ${r}`, S = (x: number, y: number, z: number) => `${x} ${MINUS} ${y} = ${z}`;
   const cand: [string, string][] = shuffled(rnd, [
-    [S(n, k, r + 1), `The words end with ${WORD[r]}: ${r}.`], [S(n, k, r - 1), `The words end with ${WORD[r]}: ${r}.`],
-    [S(n, k + 1, r - 1), `The words take away ${WORD[k]}, not ${WORD[k + 1]}.`], [S(n, k - 1, r + 1), `The words take away ${WORD[k]}, not ${WORD[k - 1]}.`],
-    [S(n + 1, k, r + 1), `The words start with ${WORD[n]}, not ${WORD[n + 1]}.`], [S(n - 1, k, r - 1), `The words start with ${WORD[n]}, not ${WORD[n - 1]}.`],
+    [S(n, k, r + 1), `The words end with ${W(r)}: ${r}.`], [S(n, k, r - 1), `The words end with ${W(r)}: ${r}.`],
+    [S(n, k + 1, r - 1), `The words take away ${W(k)}, not ${W(k + 1)}.`], [S(n, k - 1, r + 1), `The words take away ${W(k)}, not ${W(k - 1)}.`],
+    [S(n + 1, k, r + 1), `The words start with ${W(n)}, not ${W(n + 1)}.`], [S(n - 1, k, r - 1), `The words start with ${W(n)}, not ${W(n - 1)}.`],
     [`${r} + ${k} = ${n}`, "That is an addition sentence. The words take away: use the minus sign."],
   ] as [string, string][]).filter(([t]) => t !== right && !(t.match(/\d+/g) ?? []).some((x) => Number(x) > 10) && !/(^|\s)-|−\s0\s/.test(t) && !/= -/.test(t));
   const valid = cand.filter(([t]) => { const [x, y, z] = (t.match(/\d+/g) ?? []).map(Number); return t.includes("+") || (y >= 1 && y <= x && z >= 0); });
@@ -1885,47 +1888,50 @@ function kindRows(rnd: Rnd, level: Level, t: Thing, u: Thing, n: number, [lo, hi
 /** "Choose the number sixteen." (13 to 19), with the digits the wrong way round among the answers (61). */
 function identTeen(rnd: Rnd, level: Level, n: number): Question {
   const rev = Number(`${n % 10}1`), near = shuffled(rnd, [n - 2, n - 1, n + 1, n + 2].filter((x) => x <= 20)).slice(0, 2);
-  return make(level, `Choose the number ${WORD[n]}.`, String(n), [rev, ...near].map((o) => [String(o), o === rev
-    ? `This is ${o}: its digits are the wrong way round. ${cap(WORD[n])} is written with the 1 first, then the ${n - 10}: ${n}.` : `This is ${o}, ${WORD[o]}. Look for ${WORD[n]}: ${n}.`]),
-  `${n}. This is how we write ${WORD[n]}: ten and ${n - 10} more, the 1 first, then the ${n - 10}.`, { shuffle: true });
+  return make(level, `Choose the number ${W(n)}.`, String(n), [rev, ...near].map((o) => [String(o), o === rev
+    ? `This is ${o}: its digits are the wrong way round. ${cap(W(n))} is written with the 1 first, then the ${n - 10}: ${n}.` : `This is ${o}, ${W(o)}. Look for ${W(n)}: ${n}.`]),
+  `${n}. This is how we write ${W(n)}: ten and ${n - 10} more, the 1 first, then the ${n - 10}.`, { shuffle: true });
 }
 
 /** The number chart (1 to 20). */
-const chartPic = (hide: number[], mark: number[] = []): CountPic => ({ kind: "chart", hide, mark });
-function chartMissing(rnd: Rnd, level: Level, n: number): Question {
-  const opts = four(rnd, n, 1, 20);
+const chartPic = (hide: number[], mark: number[] = [], to = 20): CountPic => (to === 20 ? { kind: "chart", hide, mark } : { kind: "chart", hide, mark, to });
+/** Where a number sits in its row of the chart (to 20: the words of Topic 9). */
+const rowNote = (n: number, to: number, after: boolean) => (to === 20 ? (n === 11 ? (after ? ": it starts the second row" : "") : "") : after && n % 10 === 1 && n > 1 ? ": it starts the next row" : "");
+function chartMissing(rnd: Rnd, level: Level, n: number, to = 20): Question {
+  const opts = four(rnd, n, 1, to);
   return make(level, "Which number is missing from the chart?", String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    `${o} is on the chart already. The empty box comes right after ${n - 1}${n < 20 ? ` and right before ${n + 1}` : ""}.`]),
-  `${n}. When we count, ${WORD[n]} comes right after ${WORD[n - 1]}${n === 11 ? ": it starts the second row" : ""}.`, { pic: chartPic([n]) });
+    `${o} is on the chart already. The empty box comes right after ${n - 1}${n < to ? ` and right before ${n + 1}` : ""}.`]),
+  `${n}. When we count, ${W(n)} comes right after ${W(n - 1)}${rowNote(n, to, true)}.`, { pic: chartPic([n], [], to) });
 }
-function chartMissing2(rnd: Rnd, level: Level, a: number, b: number): Question {
+function chartMissing2(rnd: Rnd, level: Level, a: number, b: number, to = 20): Question {
   const right = `${a}, ${b}`, seen = new Set([right]), wrong: [string, string][] = [];
   for (const [x, y] of shuffled(rnd, [[a - 1, b], [a + 1, b], [a, b - 1], [a, b + 1], [a + 1, b + 1], [a - 1, b - 1]] as [number, number][])) {
     const t = `${x}, ${y}`;
-    if (wrong.length === 3 || x < 1 || y > 20 || x >= y || seen.has(t)) continue;
+    if (wrong.length === 3 || x < 1 || y > to || x >= y || seen.has(t)) continue;
     seen.add(t);
     const shown = x !== a ? x : y;
     wrong.push([t, `${shown} is on the chart already. One empty box comes right after ${a - 1}, the other right after ${b - 1}.`]);
   }
-  return make(level, "Which numbers are missing from the chart?", right, wrong, `${right}. ${cap(WORD[a])} comes right after ${WORD[a - 1]}, and ${WORD[b]} comes right after ${WORD[b - 1]}.`, { pic: chartPic([a, b]) });
+  return make(level, "Which numbers are missing from the chart?", right, wrong, `${right}. ${cap(W(a))} comes right after ${W(a - 1)}, and ${W(b)} comes right after ${W(b - 1)}.`, { pic: chartPic([a, b], [], to) });
 }
-function chartNext(rnd: Rnd, level: Level, s: number, dir: "after" | "before"): Question {
-  const n = dir === "after" ? s + 1 : s - 1, opts = four(rnd, n, 1, 20);
+function chartNext(rnd: Rnd, level: Level, s: number, dir: "after" | "before", to = 20): Question {
+  const n = dir === "after" ? s + 1 : s - 1, opts = four(rnd, n, 1, to);
   return make(level, `What number comes right ${dir} the shaded number?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     o === s ? `${s} is the shaded number itself. Look at the box right ${dir} it.` : `${o} is not right ${dir} ${s}. Count one step ${dir === "after" ? "on" : "back"} from ${s}.`]),
-  `${n}. The shaded number is ${s}, and when we count, ${WORD[n]} comes right ${dir} ${WORD[s]}${s === 10 && dir === "after" ? ": it starts the second row" : s === 11 && dir === "before" ? ": it ends the first row" : ""}.`, { pic: chartPic([], [s]) });
+  `${n}. The shaded number is ${s}, and when we count, ${W(n)} comes right ${dir} ${W(s)}${to === 20 ? (s === 10 && dir === "after" ? ": it starts the second row" : s === 11 && dir === "before" ? ": it ends the first row" : "")
+    : s % 10 === 0 && dir === "after" ? ": it starts the next row" : s % 10 === 1 && dir === "before" ? ": it ends the row above" : ""}.`, { pic: chartPic([], [s], to) });
 }
-function chartForward(rnd: Rnd, level: Level, s: number, k: number): Question {
-  const n = s + k, opts = four(rnd, n, 1, 20);
+function chartForward(rnd: Rnd, level: Level, s: number, k: number, to = 20): Question {
+  const n = s + k, opts = four(rnd, n, 1, to);
   return make(level, `Start at the shaded number. Count forward ${k} more. Where do you stop?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     o === s ? `${s} is where you start. Count forward ${k} more: ${onFrom(s, k)}.` : o < n ? `You stopped too early. Say one number for each step: ${onFrom(s, k)}.` : `You went too far. Count forward only ${k}: ${onFrom(s, k)}.`]),
-  `${n}. Start at ${s} and count forward ${k}: ${onFrom(s, k)}.`, { pic: chartPic([], [s]) });
+  `${n}. Start at ${s} and count forward ${k}: ${onFrom(s, k)}.`, { pic: chartPic([], [s], to) });
 }
-function chartNextTwo(rnd: Rnd, level: Level, s: number): Question {
+function chartNextTwo(rnd: Rnd, level: Level, s: number, to = 20): Question {
   const a = s + 3, b = s + 4;
   const wrong = shuffled(rnd, [[`${b}, ${a}`, `These are swapped: counting forward, ${a} comes first, then ${b}.`], [`${a}, ${b + 1}`, `You skipped ${b}: right after ${a} comes ${b}.`],
     [`${s + 2}, ${a}`, `${s + 2} is shaded already. The empty boxes come after it.`], [`${a}, ${a}`, `You said ${a} twice. After ${a} comes ${b}.`]] as [string, string][]).slice(0, 3);
-  return make(level, "The shaded numbers count forward. Which numbers go in the two empty boxes?", `${a}, ${b}`, wrong, `${a}, ${b}. Counting forward from ${s + 2}: ${WORD[a]}, ${WORD[b]}.`, { pic: chartPic([a, b], [s, s + 1, s + 2]) });
+  return make(level, "The shaded numbers count forward. Which numbers go in the two empty boxes?", `${a}, ${b}`, wrong, `${a}, ${b}. Counting forward from ${s + 2}: ${W(a)}, ${W(b)}.`, { pic: chartPic([a, b], [s, s + 1, s + 2], to) });
 }
 /** The number line: an empty box between written numbers, right before them or right after them, or (sparse) with only
  * every fourth number written and the box two ticks from them, so the ticks must be counted. */
@@ -1938,7 +1944,7 @@ function lineQ(rnd: Rnd, level: Level, kind: "between" | "before" | "after" | "s
   const to = from + 8, all = Array.from({ length: 9 }, (_, i) => from + i);
   const labels = all.filter((x) => x !== box && (kind !== "sparse" || (x - from) % 4 === 0));
   const left = labels.filter((x) => x < box).pop(), opts = four(rnd, box, 0, 20);
-  const how = left !== undefined ? `count on from ${left}: ${onFrom(left, box - left)}` : `${WORD[box]} comes right before ${WORD[box + 1]}`;
+  const how = left !== undefined ? `count on from ${left}: ${onFrom(left, box - left)}` : `${W(box)} comes right before ${W(box + 1)}`;
   return make(level, "Which number goes in the empty box on the number line?", String(box), opts.filter((o) => o !== box).map((o) => [String(o),
     `${o} comes ${o < box ? "before" : "after"} the box. Each tick is one more than the tick on its left: ${how}.`]),
   `${box}. Each tick is one more than the tick on its left: ${how}.`, { pic: { kind: "line", from, to, labels, box } });
@@ -2102,11 +2108,11 @@ function tenModelPick(rnd: Rnd, level: Level, k: number): Question {
   return pickOne(rnd, level, `Which model shows 10 + ${k}?`, opts);
 }
 /** "What number is ten more than the shaded number?" (the box right below it on the chart). */
-function chartTenMore(_rnd: Rnd, level: Level, s: number): Question {
+function chartTenMore(_rnd: Rnd, level: Level, s: number, to = 20): Question {
   const n = s + 10;
-  return make(level, "What number is ten more than the shaded number?", String(n), [s + 1, s + 9, ...(s + 11 <= 20 ? [s + 11] : [s + 8])].map((o) => [String(o),
+  return make(level, "What number is ten more than the shaded number?", String(n), [s + 1, s + 9, ...(s + 11 <= to ? [s + 11] : [s + 8])].map((o) => [String(o),
     o === s + 1 ? `${o} is one more: the next box. Ten more is the box right below the shaded one.` : `${o} is not right below ${s}. Ten more is the box right below the shaded one, in the same column.`]),
-  `${n}. The shaded number is ${s}; the box right below it holds ${n}, ten more: ${s} + 10 = ${n}.`, { pic: chartPic([], [s]), shuffle: true });
+  `${n}. The shaded number is ${s}; the box right below it holds ${n}, ten more: ${s} + 10 = ${n}.`, { pic: chartPic([], [s], to), shuffle: true });
 }
 /** "What is ten more than 7?" / "Ten more than ___ is 17." */
 function tenMoreNum(_rnd: Rnd, level: Level, s: number, find: boolean): Question {
@@ -2161,6 +2167,168 @@ const I10 = {
   apartSentences: [TEENS10, { heading: "Taking apart a teen number", text: "A teen number comes apart into a ten and some more: count on from ten to the number to find the more." }, SENT10, exTwenty],
   both: [TEENS10, MODELS10, SENT10, exTwenty],
   tenMore: [{ heading: "Ten more", text: "Ten more than a number is that number and a whole ten: 3 and ten more make 13. On the chart, one more is the next box, and ten more is the box right below, in the same column." }, ex("On a longer chart, ten more than 20 is right below it: **30**.")],
+};
+
+// ==== Topic 11: Count Numbers to 100 ====
+/** "ten, twenty, thirty" (the first k tens). */
+const byTens = (k: number) => Array.from({ length: k }, (_, i) => W(10 * (i + 1))).join(", ");
+/** How to count n by tens and then by ones: "Count the rods by tens: ten, twenty. Then count on by ones: twenty-one, twenty-two." */
+const tensOnes = (n: number, what: string) => { const T = Math.floor(n / 10), O = n % 10;
+  return T === 0 ? `Count by ones: ${counting(n)}.` : `Count the ${what} by tens: ${byTens(T)}.${O ? ` Then count on by ones: ${Array.from({ length: O }, (_, i) => W(10 * T + i + 1)).join(", ")}.` : ""}`; };
+/** n things on full ten frames and the rest on the last frame (`anyBoxes`: the rest in any of its boxes). */
+const frames30 = (rnd: Rnd, t: Thing, n: number, anyBoxes = false): CountPic => {
+  const k = Math.max(1, Math.ceil(n / 10)), full = Math.floor(n / 10), rest = n - 10 * full;
+  const last: (Thing | null)[] = k > full ? [...many(rest, t), ...many(10 - rest, null)] : [];
+  return { kind: "frame", cells: [...many(10 * full, t), ...(anyBoxes ? shuffled(rnd, last) : last)] };
+};
+const blocksOf = (n: number, slots?: number): CountPic => (slots ? { kind: "blocks", tens: Math.floor(n / 10), ones: n % 10, slots } : { kind: "blocks", tens: Math.floor(n / 10), ones: n % 10 });
+const rowsOf = (t: Thing, n: number, rows?: number): CountPic => (rows ? { kind: "tenRows", t, n, rows } : { kind: "tenRows", t, n });
+/** "How many … ?" past ten, counted by tens and then by ones. The wrong answers are the real slips: one ten left out or
+ * one too many, one of the ones left out or counted two times, the tens and ones swapped. */
+function countTens(rnd: Rnd, level: Level, question: string, noun: Noun, n: number, pic: CountPic, what: string, [lo, hi]: [number, number]): Question {
+  const T = Math.floor(n / 10), O = n % 10, rev = O * 10 + T;
+  const cand: [number, string][] = [[n - 10, `You left out a ten. ${cap(tensOnes(n, what))}`], [n + 10, `That is one ten too many. ${cap(tensOnes(n, what))}`],
+    [n - 1, `You left out one of the ones. ${cap(tensOnes(n, what))}`], [n + 1, `One of the ones was counted two times. ${cap(tensOnes(n, what))}`],
+    [rev, `That swaps the tens and the ones: there ${T === 1 ? "is" : "are"} ${T} ${T === 1 ? "ten" : "tens"} and ${O} more, ${n}.`],
+    [n - 2, `You left out two of the ones. ${cap(tensOnes(n, what))}`], [n + 2, `Two of the ones were counted two times. ${cap(tensOnes(n, what))}`]];
+  const ok = cand.filter(([o], i) => o >= lo && o <= hi && o !== n && (i !== 4 || (O > 0 && T > 0 && O !== T)) && cand.findIndex(([x]) => x === o) === i);
+  const wrong = [...shuffled(rnd, ok.filter((x) => cand.indexOf(x) < 5)), ...ok.filter((x) => cand.indexOf(x) >= 5)].slice(0, 3); // two-off slips only when the others run short
+  return make(level, question, String(n), wrong.map(([o, t]) => [String(o), t]), `${n}. ${tensOnes(n, what)} ${there(n, noun)}`, { pic });
+}
+/** "How many … ?" of k whole tens (counted by tens): the answers are tens. */
+function countGroups(rnd: Rnd, level: Level, question: string, noun: Noun, k: number, pic: CountPic, what: string): Question {
+  const n = 10 * k, opts = four(rnd, k, 1, 10).map((x) => 10 * x);
+  return make(level, question, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o < n ? `There ${k === 1 ? "is" : "are"} more ${what} than that. Count every one of them by tens: ${byTens(k)}.` : `There are fewer ${what} than that. Count each of them once, by tens: ${byTens(k)}.`]),
+    `${n}. Count the ${what} by tens: ${byTens(k)}. ${there(n, noun)}`, { pic });
+}
+/** "Which blocks show 27?" */
+function whichBlocks(rnd: Rnd, level: Level, n: number, hi: number): Question {
+  const lab = (x: number) => `${Math.floor(x / 10)} rods and ${x % 10} cubes`, slots = Math.floor(hi / 10);
+  const opts: Opt[] = [{ label: lab(n), pic: blocksOf(n, slots), ok: true, why: `${tensOnes(n, "rods")}` }];
+  for (const x of [...shuffled(rnd, [n - 10, n + 10, n - 1, n + 1, (n % 10) * 10 + Math.floor(n / 10)]), n - 2, n + 2, n - 11]) {
+    if (opts.length === 4) break;
+    if (x < 1 || x > hi || x === n || opts.some((o) => o.label === lab(x))) continue;
+    opts.push({ label: lab(x), pic: blocksOf(x, slots), ok: false, why: `These blocks show ${x}: ${tensOnes(x, "rods").replace(/^Count/, "count")}` });
+  }
+  return pickOne(rnd, level, `Which blocks show ${n}?`, opts);
+}
+/** "Count by tens: 20, 30, 40, ___" */
+function tensNext(rnd: Rnd, level: Level, start: number, len: number): Question {
+  const seq = Array.from({ length: len }, (_, i) => start + 10 * i), last = seq[len - 1], n = last + 10;
+  const cand: [number, string][] = [[last + 1, `${last + 1} counts by ones. Counting by tens, each number is ten more: after ${last} comes ${n}.`], [last, `${last} is already in the line. The next number is ten more than ${last}.`],
+    [n + 10, `You skipped a ten: right after ${last} comes ${n}.`], [last - 10 > 0 ? last - 10 : n + 20, last - 10 > 0 ? `${last - 10} is already in the line. Counting by tens goes up.` : `You skipped tens: right after ${last} comes ${n}.`]];
+  const wrong = shuffled(rnd, cand.filter(([o]) => o >= 1 && o <= 100)).slice(0, 3);
+  return make(level, `Count by tens: ${seq.join(", ")}, ___`, String(n), wrong.map(([o, t]) => [String(o), t]), `${n}. Counting by tens: ${byTens(n / 10).split(", ").slice(start / 10 - 1).join(", ")}.`, { shuffle: true });
+}
+/** "Count by tens. Which number is missing? 10, 20, ___, 40" */
+function tensMissing(rnd: Rnd, level: Level, start: number, len: number, gap: number): Question {
+  const seq = Array.from({ length: len }, (_, i) => start + 10 * i), n = seq[gap], opts = four(rnd, n / 10, 1, 10).map((x) => 10 * x);
+  return make(level, `Count by tens. Which number is missing? ${seq.map((x, i) => (i === gap ? "___" : String(x))).join(", ")}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
+    seq.includes(o) ? `${o} is already in the line. Look for the ten between ${n - 10} and ${n + 10}.` : `${o} does not come between ${n - 10} and ${n + 10}. Count by tens: ${W(n - 10)}, …, ${W(n + 10)}.`]),
+  `${n}. Counting by tens, ${W(n)} comes between ${W(n - 10)} and ${W(n + 10)}.`, { shuffle: true });
+}
+/** "Start at 20. Count forward by tens 3 times. Where do you stop?" */
+function tensForward(rnd: Rnd, level: Level, s: number, k: number): Question {
+  const n = s + 10 * k, steps = Array.from({ length: k }, (_, i) => W(s + 10 * (i + 1))).join(", ");
+  const cand: [number, string][] = [[n - 10, `You stopped one ten too early. Say one ten for each step: ${steps}.`], [n + 10, `You went one ten too far. Count forward ${k} tens only: ${steps}.`],
+    [s + k, `${s + k} counts forward by ones. Count by tens: ${steps}.`], [s, `${s} is where you start. Count forward ${k} tens: ${steps}.`]];
+  const wrong = shuffled(rnd, cand.filter(([o], i) => o >= 1 && o <= 100 && o !== n && cand.findIndex(([x]) => x === o) === i)).slice(0, 3);
+  return make(level, `Start at ${s}. Count forward by tens ${k} times. Where do you stop?`, String(n), wrong.map(([o, t]) => [String(o), t]), `${n}. Start at ${s} and count forward by tens: ${steps}.`, { shuffle: true });
+}
+/** "Which numbers count by tens?" */
+function tensOrder(rnd: Rnd, level: Level, start: number): Question {
+  const seq = [0, 1, 2, 3].map((i) => start + 10 * i), show = (a: number[]) => a.join(", ");
+  const wrong: [string, string][] = shuffled(rnd, [
+    [show([seq[0], seq[2], seq[1], seq[3]]), `${seq[1]} and ${seq[2]} are swapped: ${seq[1]} comes first.`],
+    [show([0, 1, 2, 3].map((i) => start + i)), "These numbers count by ones, not by tens."],
+    [show([seq[0], seq[1], seq[3], seq[3] + 10]), `This skips ${seq[2]}: counting by tens, each number is ten more than the one before.`],
+    [show([...seq].reverse()), "These numbers count back. Counting by tens goes up, ten more each time."],
+  ] as [string, string][]).slice(0, 3);
+  return make(level, "Which numbers count by tens?", show(seq), wrong, `${show(seq)}. Each number is ten more than the number before it.`);
+}
+/** "What number is ten less than the shaded number?" (the box right above it). */
+function chartTenLess(_rnd: Rnd, level: Level, s: number, to: number): Question {
+  const n = s - 10;
+  return make(level, "What number is ten less than the shaded number?", String(n), [s - 1, s - 9, s - 11 >= 1 ? s - 11 : s + 10].map((o) => [String(o),
+    o === s - 1 ? `${o} is one less: the box on the left. Ten less is the box right above the shaded one.` : `${o} is not right above ${s}. Ten less is the box right above the shaded one, in the same column.`]),
+  `${n}. The shaded number is ${s}; the box right above it holds ${n}, ten less.`, { pic: chartPic([], [s], to), shuffle: true });
+}
+/** "The shaded numbers count by tens. Which number goes in the empty box?" (a column of the chart). */
+function chartByTens(_rnd: Rnd, level: Level, s: number, to: number): Question {
+  const n = s + 30;
+  return make(level, "The shaded numbers count by tens. Which number goes in the empty box?", String(n), [s + 21, s + 29, s + 31 <= to ? s + 31 : s + 40].filter((o) => o <= to).concat(s + 31 > to && s + 40 > to ? [s + 20] : []).map((o) => [String(o),
+    o === s + 21 ? `${o} is one more than ${s + 20}. Counting by tens, the next number is ten more: the box right below.` : o === s + 20 ? `${o} is shaded already. The empty box comes after it.` : `${o} is not ten more than ${s + 20}. Ten more is the box right below, in the same column.`]),
+  `${n}. Each shaded number is ten more than the one above it: ${W(s)}, ${W(s + 10)}, ${W(s + 20)}, then ${W(n)}.`, { pic: chartPic([n], [s, s + 10, s + 20], to), shuffle: true });
+}
+
+const T11 = {
+  chart: (to: 30 | 50) => (rnd: Rnd): Question[] => [chartMissing(rnd, "easy", int(rnd, 2, 19), to), chartNext(rnd, "easy", int(rnd, 11, 19), "after", to), chartMissing(rnd, "medium", int(rnd, 21, to - 1), to),
+    chartNext(rnd, "medium", int(rnd, 21, to), "before", to), chartMissing2(rnd, "hard", int(rnd, 12, 19), int(rnd, 22, to - 1), to), chartNext(rnd, "hard", 10 * int(rnd, 1, to / 10 - 1), "after", to)],
+  forward30: (rnd: Rnd): Question[] => [next(rnd, "easy", int(rnd, 16, 20), 3, 1, 30), next(rnd, "easy", int(rnd, 20, 24), 2, 1, 30), nextTwo(rnd, "medium", int(rnd, 20, 24), 3),
+    missing(rnd, "medium", int(rnd, 18, 22), 5, int(rnd, 1, 3), 1, 30), next(rnd, "hard", int(rnd, 25, 27), 3, 1, 30), missing(rnd, "hard", int(rnd, 24, 26), 5, int(rnd, 1, 3), 1, 30)],
+  frames30: (rnd: Rnd): Question[] => {
+    const [a, b, c, d, e, f] = [int(rnd, 11, 15), int(rnd, 14, 19), int(rnd, 18, 23), int(rnd, 20, 25), int(rnd, 23, 29), int(rnd, 25, 30)], o: [number, number] = [1, 30];
+    return [countTens(rnd, "easy", "How many lanterns are on the ten frames?", NOUN.lantern, a, frames30(rnd, "lantern", a), "full ten frames", o),
+      countTens(rnd, "easy", "How many coins are on the ten frames?", NOUN.coin, b, frames30(rnd, "coin", b), "full ten frames", o),
+      countTens(rnd, "medium", "How many mooncakes are on the ten frames?", NOUN.mooncake, c, frames30(rnd, "mooncake", c, true), "full ten frames", o),
+      countTens(rnd, "medium", "How many stars are on the ten frames?", NOUN.star, d, frames30(rnd, "star", d, true), "full ten frames", o),
+      countTens(rnd, "hard", "How many hearts are on the ten frames?", NOUN.heart, e, frames30(rnd, "heart", e, true), "full ten frames", o),
+      countTens(rnd, "hard", "How many coins are on the ten frames?", NOUN.coin, f, frames30(rnd, "coin", f, true), "full ten frames", o)];
+  },
+  blocks: (hi: 30 | 50) => (rnd: Rnd): Question[] => {
+    const T = hi / 10, o: [number, number] = [1, hi], q = "How many cubes are there?", n = (lo: number, top: number) => { for (;;) { const x = int(rnd, lo, top); if (x % 10) return x; } };
+    const [a, b, c, d, e] = [n(11, 19), n(12, 10 * T - 11), n(20, hi - 1), n(21, hi - 1), n(10 * T - 10, hi - 1)];
+    const k = int(rnd, 1, T);
+    return [countGroups(rnd, "easy", q, NOUN.cube, k, blocksOf(10 * k), "rods"),
+      countTens(rnd, "easy", q, NOUN.cube, a, blocksOf(a), "rods", o), countTens(rnd, "medium", q, NOUN.cube, b, blocksOf(b), "rods", o), countTens(rnd, "medium", q, NOUN.cube, c, blocksOf(c), "rods", o),
+      whichBlocks(rnd, "hard", d, hi), countTens(rnd, "hard", q, NOUN.cube, e, blocksOf(e), "rods", o)];
+  },
+  groups: (rnd: Rnd): Question[] => {
+    const [a, b, c, d, e, f] = [int(rnd, 1, 3), int(rnd, 2, 3), int(rnd, 3, 6), int(rnd, 4, 7), int(rnd, 6, 10), int(rnd, 7, 10)];
+    return [countGroups(rnd, "easy", "How many cubes are there?", NOUN.cube, a, blocksOf(10 * a), "rods"), countGroups(rnd, "easy", "How many coins are on the ten frames?", NOUN.coin, b, frames30(rnd, "coin", 10 * b), "full ten frames"),
+      countGroups(rnd, "medium", "How many stars are there?", NOUN.star, c, rowsOf("star", 10 * c), "rows"), countGroups(rnd, "medium", "How many cubes are there?", NOUN.cube, d, blocksOf(10 * d), "rods"),
+      countGroups(rnd, "hard", "How many hearts are there?", NOUN.heart, e, rowsOf("heart", 10 * e), "rows"), countGroups(rnd, "hard", "How many cubes are there?", NOUN.cube, f, blocksOf(10 * f), "rods")];
+  },
+  skip: (rnd: Rnd): Question[] => [tensNext(rnd, "easy", 10, 3), tensNext(rnd, "easy", 10 * int(rnd, 2, 4), 2), tensMissing(rnd, "medium", 10 * int(rnd, 1, 4), 4, int(rnd, 1, 2)),
+    tensNext(rnd, "medium", 10 * int(rnd, 4, 6), 3), tensMissing(rnd, "hard", 10 * int(rnd, 1, 6), 5, int(rnd, 1, 3)), tensNext(rnd, "hard", 10 * int(rnd, 6, 7), 3)],
+  forwardTens: (rnd: Rnd): Question[] => [tensForward(rnd, "easy", 10 * int(rnd, 1, 3), 2), tensForward(rnd, "easy", 10 * int(rnd, 2, 5), 2), tensForward(rnd, "medium", 10 * int(rnd, 1, 5), 3),
+    chartByTens(rnd, "medium", int(rnd, 1, 10), 100), tensForward(rnd, "hard", 10 * int(rnd, 1, 4), int(rnd, 4, 5)), chartByTens(rnd, "hard", int(rnd, 21, 60), 100)],
+  learnTens: (rnd: Rnd): Question[] => { const c = int(rnd, 2, 5), f = int(rnd, 5, 9);
+    return [tensOrder(rnd, "easy", 10), tensNext(rnd, "easy", 10, 3), countGroups(rnd, "medium", "How many coins are there?", NOUN.coin, c, rowsOf("coin", 10 * c), "rows"),
+      tensOrder(rnd, "medium", 10 * int(rnd, 2, 6)), tensMissing(rnd, "hard", 10 * int(rnd, 1, 6), 5, int(rnd, 1, 3)), countGroups(rnd, "hard", "How many cubes are there?", NOUN.cube, f, blocksOf(10 * f), "rods")]; },
+  hundredChart: (rnd: Rnd): Question[] => [chartMissing(rnd, "easy", int(rnd, 21, 49), 100), chartNext(rnd, "easy", int(rnd, 30, 59), "after", 100), chartForward(rnd, "medium", int(rnd, 40, 80), 3, 100),
+    chartMissing(rnd, "medium", int(rnd, 51, 99), 100), chartNextTwo(rnd, "hard", 10 * int(rnd, 3, 8) + int(rnd, 6, 7), 100), chartForward(rnd, "hard", int(rnd, 70, 96), 4, 100)],
+  forward100: (rnd: Rnd): Question[] => [next(rnd, "easy", int(rnd, 40, 60), 3, 1, 100), next(rnd, "easy", 10 * int(rnd, 2, 6) + 7, 3, 1, 100), nextTwo(rnd, "medium", int(rnd, 50, 80), 3),
+    missing(rnd, "medium", int(rnd, 60, 80), 5, int(rnd, 1, 3), 1, 100), next(rnd, "hard", int(rnd, 96, 97), 3, 1, 100), nextTwo(rnd, "hard", 10 * int(rnd, 3, 8) + 6, 3)],
+  pictures100: (rnd: Rnd): Question[] => {
+    const o: [number, number] = [1, 100], n = [int(rnd, 21, 35), int(rnd, 30, 45), int(rnd, 40, 60), int(rnd, 45, 65), int(rnd, 60, 85), int(rnd, 80, 100)], t: Thing[] = ["coin", "star", "heart", "mooncake", "coin", "star"];
+    return six((i, level) => countTens(rnd, level, `How many ${NOUN[t[i]][1]} are there?`, NOUN[t[i]], n[i], rowsOf(t[i], n[i]), "full rows", o));
+  },
+  sequences: (rnd: Rnd): Question[] => [missing(rnd, "easy", int(rnd, 30, 50), 5, int(rnd, 1, 3), 1, 100), tensNext(rnd, "easy", 10 * int(rnd, 1, 3), 3), missing(rnd, "medium", 10 * int(rnd, 2, 8) + 7, 5, int(rnd, 1, 3), 1, 100),
+    tensMissing(rnd, "medium", 10 * int(rnd, 1, 5), 4, int(rnd, 1, 2)), next(rnd, "hard", 10 * int(rnd, 3, 8) + 7, 3, 1, 100), tensMissing(rnd, "hard", 10 * int(rnd, 2, 6), 5, int(rnd, 1, 3))],
+  structure: (rnd: Rnd): Question[] => [chartTenMore(rnd, "easy", int(rnd, 11, 40), 100), chartNext(rnd, "easy", int(rnd, 21, 79), "after", 100), chartTenLess(rnd, "medium", int(rnd, 30, 90), 100),
+    chartTenMore(rnd, "medium", int(rnd, 41, 89), 100), chartByTens(rnd, "hard", int(rnd, 31, 60), 100), chartTenLess(rnd, "hard", int(rnd, 12, 100), 100)],
+};
+const COUNT100: IntroPart = { heading: "Counting past twenty", text: "Each ten has its own name: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. After a ten, count on with its ones, one to nine; after the nine comes the next ten." };
+const TENS11: IntroPart = { heading: "Counting by tens", text: "When things are in tens (a full ten frame, a full row of ten, a rod of 10 cubes), count the tens first: ten, twenty, thirty. Then count on the ones that are left: thirty-one, thirty-two." };
+const BLOCKS: IntroPart = { heading: "Blocks", text: "A rod is 10 cubes joined together; a single cube is one. Count the rods by tens, then count on the single cubes by ones." };
+const CHART100: IntroPart = { heading: "The number chart", text: "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number." };
+const SKIP: IntroPart = { heading: "Skip-counting by tens", text: "Counting by tens, each number is ten more than the one before: the tens come one after the other, and the ones stay the same." };
+const exHundred = ex("After one hundred, counting goes on: one hundred one, one hundred two. By tens: one hundred, one hundred ten, **one hundred twenty**.");
+const exEggs11 = ex("Egg boxes of 10: three full boxes and 2 eggs. Count the boxes by tens, ten, twenty, thirty, then thirty-one, thirty-two: **32** eggs.");
+const I11 = {
+  chart: [CHART100, FWD, ex("On a chart past 100, the box after 109 holds **110**: it starts a new row.")],
+  forward: [COUNT100, FWD, exHundred],
+  frames: [COUNT100, TENS11, exEggs11],
+  blocks: [COUNT100, BLOCKS, { heading: "Choosing blocks", text: "To choose the blocks that show a number, count each set of blocks: the rods by tens, then the cubes by ones." }, exEggs11],
+  groups: [TENS11, SKIP, exEggs11],
+  skip: [SKIP, { heading: "A missing ten", text: "Count by tens along the line; the missing number is ten more than the one before it." }, exHundred],
+  forwardTens: [SKIP, { heading: "Counting forward by tens", text: "Start at the number and say one ten for each step: from one hundred, two tens forward are one hundred ten, one hundred twenty." }, CHART100, exHundred],
+  learnTens: [SKIP, TENS11, exHundred],
+  hundredChart: [CHART100, FWD, ex("On a chart past 100, the box after 109 holds **110**: it starts a new row.")],
+  pictures: [COUNT100, TENS11, ex("Beads in rows of ten: four full rows and 3 more. Ten, twenty, thirty, forty, then forty-one, forty-two, forty-three: **43** beads.")],
+  sequences: [COUNT100, SKIP, { heading: "Missing numbers", text: "Look at how the line counts: by ones, each number is one more; by tens, each number is ten more. The missing number fits between its neighbours." }, exHundred],
+  structure: [CHART100, ex("On a chart past 100, ten more than 101 is the box right below it: **111**.")],
 };
 
 /** Every Kindergarten chapter with a generator here (1.1.1 has its own). */
@@ -2366,4 +2534,19 @@ export const GK: GkChapter[] = [
   { id: "gk-10.6.3", intro: I10.both, quiz: T10.bothModels },
   { id: "gk-10.6.4", intro: I10.both, quiz: T10.both },
   { id: "gk-10.7.1", intro: I10.tenMore, quiz: T10.tenMore },
+  { id: "gk-11.1.1", intro: I11.chart, quiz: T11.chart(30) },
+  { id: "gk-11.1.2", intro: I11.forward, quiz: T11.forward30 },
+  { id: "gk-11.1.3", intro: I11.frames, quiz: T11.frames30 },
+  { id: "gk-11.1.4", intro: I11.blocks, quiz: T11.blocks(30) },
+  { id: "gk-11.2.1", intro: I11.chart, quiz: T11.chart(50) },
+  { id: "gk-11.2.2", intro: I11.blocks, quiz: T11.blocks(50) },
+  { id: "gk-11.3.1", intro: I11.groups, quiz: T11.groups },
+  { id: "gk-11.3.2", intro: I11.skip, quiz: T11.skip },
+  { id: "gk-11.3.3", intro: I11.forwardTens, quiz: T11.forwardTens },
+  { id: "gk-11.3.4", intro: I11.learnTens, quiz: T11.learnTens },
+  { id: "gk-11.4.1", intro: I11.hundredChart, quiz: T11.hundredChart },
+  { id: "gk-11.4.2", intro: I11.forward, quiz: T11.forward100 },
+  { id: "gk-11.4.3", intro: I11.pictures, quiz: T11.pictures100 },
+  { id: "gk-11.4.4", intro: I11.sequences, quiz: T11.sequences },
+  { id: "gk-11.5.1", intro: I11.structure, quiz: T11.structure },
 ];

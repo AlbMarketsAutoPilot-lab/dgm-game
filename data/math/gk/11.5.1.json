@@ -1,0 +1,212 @@
+{
+  "id": "gk-11.5.1",
+  "number": "11.5.1",
+  "name": "Count on the hundred chart",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The number chart",
+      "text": "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number."
+    },
+    {
+      "heading": "Example",
+      "text": "On a chart past 100, ten more than 101 is the box right below it: **111**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is ten more than the shaded number?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is one more: the next box. Ten more is the box right below the shaded one."
+            },
+            {
+              "option": "38",
+              "text": "38 is not right below 29. Ten more is the box right below the shaded one, in the same column."
+            },
+            {
+              "option": "40",
+              "text": "40 is not right below 29. Ten more is the box right below the shaded one, in the same column."
+            }
+          ],
+          "right": "39. The shaded number is 29; the box right below it holds 39, ten more: 29 + 10 = 39.",
+          "say": "q-what-number-is-ten-more-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              29
+            ],
+            "to": 100
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes right after the shaded number?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "21 is the shaded number itself. Look at the box right after it."
+            },
+            {
+              "option": "23",
+              "text": "23 is not right after 21. Count one step on from 21."
+            },
+            {
+              "option": "24",
+              "text": "24 is not right after 21. Count one step on from 21."
+            }
+          ],
+          "right": "22. The shaded number is 21, and when we count, twenty-two comes right after twenty-one.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              21
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is ten less than the shaded number?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "88 is one less: the box on the left. Ten less is the box right above the shaded one."
+            },
+            {
+              "option": "80",
+              "text": "80 is not right above 89. Ten less is the box right above the shaded one, in the same column."
+            },
+            {
+              "option": "78",
+              "text": "78 is not right above 89. Ten less is the box right above the shaded one, in the same column."
+            }
+          ],
+          "right": "79. The shaded number is 89; the box right above it holds 79, ten less.",
+          "say": "q-what-number-is-ten-less-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              89
+            ],
+            "to": 100
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is ten more than the shaded number?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "89",
+              "text": "89 is one more: the next box. Ten more is the box right below the shaded one."
+            },
+            {
+              "option": "97",
+              "text": "97 is not right below 88. Ten more is the box right below the shaded one, in the same column."
+            },
+            {
+              "option": "99",
+              "text": "99 is not right below 88. Ten more is the box right below the shaded one, in the same column."
+            }
+          ],
+          "right": "98. The shaded number is 88; the box right below it holds 98, ten more: 88 + 10 = 98.",
+          "say": "q-what-number-is-ten-more-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              88
+            ],
+            "to": 100
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shaded numbers count by tens. Which number goes in the empty box?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 is one more than 59. Counting by tens, the next number is ten more: the box right below."
+            },
+            {
+              "option": "68",
+              "text": "68 is not ten more than 59. Ten more is the box right below, in the same column."
+            },
+            {
+              "option": "70",
+              "text": "70 is not ten more than 59. Ten more is the box right below, in the same column."
+            }
+          ],
+          "right": "69. Each shaded number is ten more than the one above it: thirty-nine, forty-nine, fifty-nine, then sixty-nine.",
+          "say": "q-the-shaded-numbers-count-by-tens-which-number-goes-in-the-empty-box",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              69
+            ],
+            "mark": [
+              39,
+              49,
+              59
+            ],
+            "to": 100
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is ten less than the shaded number?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "65 is one less: the box on the left. Ten less is the box right above the shaded one."
+            },
+            {
+              "option": "57",
+              "text": "57 is not right above 66. Ten less is the box right above the shaded one, in the same column."
+            },
+            {
+              "option": "55",
+              "text": "55 is not right above 66. Ten less is the box right above the shaded one, in the same column."
+            }
+          ],
+          "right": "56. The shaded number is 66; the box right above it holds 56, ten less.",
+          "say": "q-what-number-is-ten-less-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              66
+            ],
+            "to": 100
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

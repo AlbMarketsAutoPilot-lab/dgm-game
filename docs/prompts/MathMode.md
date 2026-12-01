@@ -711,6 +711,17 @@ rules for M9:
   which would also be a ten and 9), "Which addition sentence makes 16?", and ten more on the chart ("What number is ten
   more than the shaded number?": the box right below it), "What is ten more than 7?", "Ten more than ___ is 17.".
   Examples use 10 + 10 = 20 and the numbers past 20. Only 3 new voice clips (sentences with + have no voice).
+- **Topic 11 "Count Numbers to 100"** (owner's list, 15 chapters 11.1.1 to 11.5.1, none created). Number words to one
+  hundred ("forty-two"). Counting past ten: the tens first, then on by ones ("Count the rods by tens: ten, twenty. Then
+  count on by ones: twenty-one, twenty-two."); the wrong answers are the real slips (a ten left out or one too many,
+  one of the ones left out or counted two times, the tens and ones swapped: 72 for 27). Pictures added: up to three
+  ten frames, base-ten blocks (rods of 10 cubes and single cubes, set apart so they never look like a rod), things in
+  rows of ten (each row on its own strip), the number chart to 30, 50 and 100 (one box right is one more, one box down
+  ten more, one box up ten less). Questions: the chart (missing numbers, right after / before the shaded number, count
+  forward, ten more, ten less, a shaded column counting by tens), counting forward to 30 and to 100 across the tens,
+  counting ten frames, blocks and rows ("Which blocks show 27?"), groups of ten counted by tens, "Count by tens: 20,
+  30, 40, ___", "Count by tens. Which number is missing? …", "Start at 20. Count forward by tens 3 times. Where do you
+  stop?", "Which numbers count by tens?". Examples use eggs, beads and the numbers past 100.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

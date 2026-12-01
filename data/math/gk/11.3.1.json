@@ -1,0 +1,209 @@
+{
+  "id": "gk-11.3.1",
+  "number": "11.3.1",
+  "name": "Count groups of ten",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting by tens",
+      "text": "When things are in tens (a full ten frame, a full row of ten, a rod of 10 cubes), count the tens first: ten, twenty, thirty. Then count on the ones that are left: thirty-one, thirty-two."
+    },
+    {
+      "heading": "Skip-counting by tens",
+      "text": "Counting by tens, each number is ten more than the one before: the tens come one after the other, and the ones stay the same."
+    },
+    {
+      "heading": "Example",
+      "text": "Egg boxes of 10: three full boxes and 2 eggs. Count the boxes by tens, ten, twenty, thirty, then thirty-one, thirty-two: **32** eggs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "40",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "50",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            }
+          ],
+          "right": "20. Count the rods by tens: ten, twenty. There are 20 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the ten frames?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "There are fewer full ten frames than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "40",
+              "text": "There are fewer full ten frames than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "50",
+              "text": "There are fewer full ten frames than that. Count each of them once, by tens: ten, twenty."
+            }
+          ],
+          "right": "20. Count the full ten frames by tens: ten, twenty. There are 20 coins.",
+          "say": "q-how-many-coins-are-on-the-ten-frames",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty."
+            },
+            {
+              "option": "40",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty."
+            },
+            {
+              "option": "60",
+              "text": "There are fewer rows than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty."
+            }
+          ],
+          "right": "50. Count the rows by tens: ten, twenty, thirty, forty, fifty. There are 50 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "star",
+            "n": 50
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+            },
+            {
+              "option": "90",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+            },
+            {
+              "option": "100",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+            }
+          ],
+          "right": "70. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. There are 70 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 7,
+            "ones": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many hearts are there?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred."
+            },
+            {
+              "option": "80",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred."
+            },
+            {
+              "option": "90",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred."
+            }
+          ],
+          "right": "100. Count the rows by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. There are 100 hearts.",
+          "say": "q-how-many-hearts-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "heart",
+            "n": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "There are more rods than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty."
+            },
+            {
+              "option": "70",
+              "text": "There are more rods than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty."
+            },
+            {
+              "option": "90",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty."
+            }
+          ],
+          "right": "80. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. There are 80 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 8,
+            "ones": 0
+          }
+        }
+      ]
+    }
+  ]
+}
