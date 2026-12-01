@@ -1,0 +1,211 @@
+{
+  "id": "g1-1.2.4",
+  "number": "1.2.4",
+  "name": "Build cube trains to solve \"put together\" word problems - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 9 red cubes and Kai has 4 blue cubes. One train: count on from nine, ten, eleven, twelve, thirteen. **13** cubes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 1 red cube. Tao has 4 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only Tao's blue cubes. Add Ana's red cubes too: count on from 4, five."
+            },
+            {
+              "option": "6",
+              "text": "1 and 4 make 5, not 6: count on from 1, two, three, four, five."
+            },
+            {
+              "option": "7",
+              "text": "1 and 4 make 5, not 7: count on from 1, two, three, four, five."
+            }
+          ],
+          "right": "5. 1 and 4 make 5: count on from 1, two, three, four, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 3 red cubes. Sam has 1 blue cube. They join them into one train. How many cubes are in the train?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is only Sam's blue cubes. Add Lea's red cubes too: count on from 1, two, three, four."
+            },
+            {
+              "option": "2",
+              "text": "3 and 1 make 4, not 2: count on from 3, four."
+            },
+            {
+              "option": "3",
+              "text": "3 is only Lea's red cubes. Add Sam's blue cubes too: count on from 3, four."
+            }
+          ],
+          "right": "4. 3 and 1 make 4: count on from 3, four.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 1 red cube. Kai has 5 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "1 and 5 make 6, not 4: count on from 1, two, three, four, five, six."
+            },
+            {
+              "option": "5",
+              "text": "5 is only Kai's blue cubes. Add Lea's red cubes too: count on from 5, six."
+            },
+            {
+              "option": "7",
+              "text": "1 and 5 make 6, not 7: count on from 1, two, three, four, five, six."
+            }
+          ],
+          "right": "6. 1 and 5 make 6: count on from 1, two, three, four, five, six.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 5 red cubes. Sam has 2 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "5 and 2 make 7, not 4: count on from 5, six, seven."
+            },
+            {
+              "option": "5",
+              "text": "5 is only Mei's red cubes. Add Sam's blue cubes too: count on from 5, six, seven."
+            },
+            {
+              "option": "6",
+              "text": "5 and 2 make 7, not 6: count on from 5, six, seven."
+            }
+          ],
+          "right": "7. 5 and 2 make 7: count on from 5, six, seven.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 4 red cubes. Sam has 5 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "4 and 5 make 9, not 6: count on from 4, five, six, seven, eight, nine."
+            },
+            {
+              "option": "7",
+              "text": "4 and 5 make 9, not 7: count on from 4, five, six, seven, eight, nine."
+            },
+            {
+              "option": "8",
+              "text": "4 and 5 make 9, not 8: count on from 4, five, six, seven, eight, nine."
+            }
+          ],
+          "right": "9. 4 and 5 make 9: count on from 4, five, six, seven, eight, nine."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 2 red cubes. Lea has 6 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "2 and 6 make 8, not 5: count on from 2, three, four, five, six, seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "6 is only Lea's blue cubes. Add Tao's red cubes too: count on from 6, seven, eight."
+            },
+            {
+              "option": "7",
+              "text": "2 and 6 make 8, not 7: count on from 2, three, four, five, six, seven, eight."
+            }
+          ],
+          "right": "8. 2 and 6 make 8: count on from 2, three, four, five, six, seven, eight."
+        }
+      ]
+    }
+  ]
+}

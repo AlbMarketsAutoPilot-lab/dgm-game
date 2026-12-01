@@ -1,0 +1,214 @@
+{
+  "id": "g1-1.1.4",
+  "number": "1.1.4",
+  "name": "Build cube trains to solve \"add to\" word problems - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes."
+    },
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 10."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has a train of 2 cubes. Mei adds 1 more. How many cubes are in the train now?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "2 and 1 make 3, not 0: count on from 2, three."
+            },
+            {
+              "option": "1",
+              "text": "1 is only the 1 more. Add the first cubes too: count on from 1, two, three."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the first cubes. Add the 1 more too: count on from 2, three."
+            }
+          ],
+          "right": "3. 2 and 1 make 3: count on from 2, three.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has a train of 3 cubes. Mei adds 2 more. How many cubes are in the train now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "3 and 2 make 5, not 6: count on from 3, four, five."
+            },
+            {
+              "option": "7",
+              "text": "3 and 2 make 5, not 7: count on from 3, four, five."
+            },
+            {
+              "option": "8",
+              "text": "3 and 2 make 5, not 8: count on from 3, four, five."
+            }
+          ],
+          "right": "5. 3 and 2 make 5: count on from 3, four, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has a train of 4 cubes. Lea adds 1 more. How many cubes are in the train now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "4 and 1 make 5, not 6: count on from 4, five."
+            },
+            {
+              "option": "7",
+              "text": "4 and 1 make 5, not 7: count on from 4, five."
+            },
+            {
+              "option": "8",
+              "text": "4 and 1 make 5, not 8: count on from 4, five."
+            }
+          ],
+          "right": "5. 4 and 1 make 5: count on from 4, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has a train of 5 cubes. Kai adds 3 more. How many cubes are in the train now?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is only the first cubes. Add the 3 more too: count on from 5, six, seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "5 and 3 make 8, not 6: count on from 5, six, seven, eight."
+            },
+            {
+              "option": "7",
+              "text": "5 and 3 make 8, not 7: count on from 5, six, seven, eight."
+            }
+          ],
+          "right": "8. 5 and 3 make 8: count on from 5, six, seven, eight.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has a train of 3 cubes. Kai adds 7 more. How many cubes are in the train now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the 7 more. Add the first cubes too: count on from 7, eight, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "3 and 7 make 10, not 8: count on from 3, four, five, six, seven, eight, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "3 and 7 make 10, not 9: count on from 3, four, five, six, seven, eight, nine, ten."
+            }
+          ],
+          "right": "10. 3 and 7 make 10: count on from 3, four, five, six, seven, eight, nine, ten."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has a train of 7 cubes. Mei adds 3 more. How many cubes are in the train now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the first cubes. Add the 3 more too: count on from 7, eight, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "7 and 3 make 10, not 8: count on from 7, eight, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "7 and 3 make 10, not 9: count on from 7, eight, nine, ten."
+            }
+          ],
+          "right": "10. 7 and 3 make 10: count on from 7, eight, nine, ten."
+        }
+      ]
+    }
+  ]
+}

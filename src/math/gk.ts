@@ -654,14 +654,14 @@ function numSentences(rnd: Rnd, level: Level, a: number, b: number): Question {
 }
 
 /** "How many more coins are there?" / "How many fewer mooncakes are there?" after matching (or counting) two groups. */
-function howManyMore(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number, kind: "more" | "fewer", how: "match" | "count" | "mixed"): Question {
+function howManyMore(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number, kind: "more" | "fewer", how: "match" | "count" | "mixed", hi = 4): Question {
   const A = NOUN[tA], B = NOUN[tB], d = a - b; // a > b: more A, fewer B
   const asked = kind === "more" ? A : B;
   const question = how === "match" ? `Match the ${A[1]} and the ${B[1]}. How many ${kind} ${asked[1]} are there?` : `Count the ${A[1]} and the ${B[1]}. How many ${kind} ${asked[1]} are there?`;
   const pic: CountPic = how === "mixed" ? card([shuffled(rnd, [...many(a, tA), ...many(b, tB)])], seedOf(rnd)) : { kind: "pair", top: many(a, tA), bottom: many(b, tB), match: how === "match" };
   const on = Array.from({ length: d }, (_, i) => W(b + i + 1)).join(", ");
   const why = how === "match" ? `Match them in pairs: ${of(d, A)} ${has(d)} no ${B[0]}.` : `Count them: ${of(a, A)} and ${of(b, B)}. From ${b}, count on to ${a}: ${on}. That is ${d} ${d === 1 ? "number" : "numbers"}.`;
-  const opts = four(rnd, d, 0, 4);
+  const opts = four(rnd, d, 0, hi);
   return make(level, question, String(d), opts.filter((o) => o !== d).map((o) => [String(o), o === 0 ? `0 would mean the same number of each. ${why}` : `Not ${o}. ${why}`]),
     `${d}. ${why} So there ${isAre(d)} ${d} ${kind} ${d === 1 ? asked[0] : asked[1]}.`, { pic });
 }
@@ -3451,3 +3451,10 @@ export const GK: GkChapter[] = [
   { id: "gk-15.9.3", intro: I15.tensOnes, quiz: T15.pvModels },
   { id: "gk-15.10.1", intro: I15.oneTen, quiz: T15.oneTen },
 ];
+
+// Shared with the Grade 1 generators (src/math/g1.ts).
+export type { Rnd, Noun, Story, Opt };
+export { make, four, six, LV, lp, sk, pick, int, two, shuffled, many, of, cap, has, isAre, ex, card, seedOf, oneTrue, pickOne, CUBES, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
+  onFrom, countBack, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
+  subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, waySub, wordsToSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
+  partOf, pairMakes, related, howManyMore, numSentences, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, APART, FACTS, MATCH, HOWMANY, COUNT2, TRUE1, exAdd, exSub };

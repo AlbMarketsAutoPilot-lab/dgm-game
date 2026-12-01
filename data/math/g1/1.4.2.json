@@ -1,0 +1,197 @@
+{
+  "id": "g1-1.4.2",
+  "number": "1.4.2",
+  "name": "Write subtraction sentences for word problems with pictures - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The first number is how many there were, the number after − is how many were taken away, and the number after = is how many are left."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei makes 5 mooncakes. Ana eats 4. Which subtraction sentence matches the story?",
+          "answer": "5 − 4 = 1",
+          "wrong": [
+            {
+              "option": "5 − 5 = 0",
+              "text": "5 − 5 = 0 is true, but the story has 5 take away 4."
+            },
+            {
+              "option": "6 − 4 = 1",
+              "text": "6 take away 4 leaves 2, not 1."
+            },
+            {
+              "option": "5 − 1 = 4",
+              "text": "5 − 1 = 4 is true, but the story has 5 take away 4."
+            }
+          ],
+          "right": "5 − 4 = 1. The story has 5 take away 4, and that leaves 1.",
+          "pic": {
+            "kind": "away",
+            "t": "mooncake",
+            "n": 5,
+            "k": 4
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 6 coins. Lea gives 4 to Tao. Which subtraction sentence matches the story?",
+          "answer": "6 − 4 = 2",
+          "wrong": [
+            {
+              "option": "6 − 5 = 1",
+              "text": "6 − 5 = 1 is true, but the story has 6 take away 4."
+            },
+            {
+              "option": "7 − 4 = 3",
+              "text": "7 − 4 = 3 is true, but the story has 6 take away 4."
+            },
+            {
+              "option": "7 − 4 = 2",
+              "text": "7 take away 4 leaves 3, not 2."
+            }
+          ],
+          "right": "6 − 4 = 2. The story has 6 take away 4, and that leaves 2.",
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 6,
+            "k": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 7 coins. Kai loses 3. How many coins does Kai have left?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "7 take away 3 leaves 4, not 2: count back from 7, six, five, four."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many Kai lost. Find how many are left: count back from 7, six, five, four."
+            },
+            {
+              "option": "5",
+              "text": "7 take away 3 leaves 4, not 5: count back from 7, six, five, four."
+            }
+          ],
+          "right": "4. 7 take away 3 leaves 4: count back from 7, six, five, four.",
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 7,
+            "k": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 6 lanterns on a string. 2 blow away in the wind. Which subtraction sentence matches the story?",
+          "answer": "6 − 2 = 4",
+          "wrong": [
+            {
+              "option": "7 − 2 = 5",
+              "text": "7 − 2 = 5 is true, but the story has 6 take away 2."
+            },
+            {
+              "option": "6 − 3 = 3",
+              "text": "6 − 3 = 3 is true, but the story has 6 take away 2."
+            },
+            {
+              "option": "6 − 4 = 2",
+              "text": "6 − 4 = 2 is true, but the story has 6 take away 2."
+            }
+          ],
+          "right": "6 − 2 = 4. The story has 6 take away 2, and that leaves 4.",
+          "pic": {
+            "kind": "away",
+            "t": "lantern",
+            "n": 6,
+            "k": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 8 mooncakes. Kai loses 5. Which subtraction sentence matches the story?",
+          "answer": "8 − 5 = 3",
+          "wrong": [
+            {
+              "option": "8 − 4 = 4",
+              "text": "8 − 4 = 4 is true, but the story has 8 take away 5."
+            },
+            {
+              "option": "7 − 5 = 2",
+              "text": "7 − 5 = 2 is true, but the story has 8 take away 5."
+            },
+            {
+              "option": "8 − 5 = 4",
+              "text": "8 take away 5 leaves 3, not 4."
+            }
+          ],
+          "right": "8 − 5 = 3. The story has 8 take away 5, and that leaves 3.",
+          "pic": {
+            "kind": "away",
+            "t": "mooncake",
+            "n": 8,
+            "k": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 7 lanterns. Kai loses 5. How many lanterns does Kai have left?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "7 take away 5 leaves 2, not 3: count back from 7, six, five, four, three, two."
+            },
+            {
+              "option": "4",
+              "text": "7 take away 5 leaves 2, not 4: count back from 7, six, five, four, three, two."
+            },
+            {
+              "option": "5",
+              "text": "5 is how many Kai lost. Find how many are left: count back from 7, six, five, four, three, two."
+            }
+          ],
+          "right": "2. 7 take away 5 leaves 2: count back from 7, six, five, four, three, two.",
+          "pic": {
+            "kind": "away",
+            "t": "lantern",
+            "n": 7,
+            "k": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "id": "g1-1.6.3",
+  "number": "1.6.3",
+  "name": "Comparing: how many more or fewer?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Matching",
+      "text": "To compare two groups, match them in pairs, one with one. Things left over show which group has more; the other group has fewer. If nothing is left over, there are as many of one as of the other."
+    },
+    {
+      "heading": "How many more?",
+      "text": "After matching, count the things that are left over: that is how many more there are in one group, and how many fewer in the other."
+    },
+    {
+      "heading": "Counting to compare",
+      "text": "You can also count each group: the group with the greater number has more. The same count means the same number."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 15 apples and Kai has 11. Count on from eleven: twelve, thirteen, fourteen, fifteen. Ana has **4** more apples, and Kai has 4 fewer: 15 − 11 = 4."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Match the mooncakes and the coins. How many more mooncakes are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Not 5. Match them in pairs: 4 mooncakes have no coin."
+            },
+            {
+              "option": "6",
+              "text": "Not 6. Match them in pairs: 4 mooncakes have no coin."
+            },
+            {
+              "option": "7",
+              "text": "Not 7. Match them in pairs: 4 mooncakes have no coin."
+            }
+          ],
+          "right": "4. Match them in pairs: 4 mooncakes have no coin. So there are 4 more mooncakes.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "coin"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Match the mooncakes and the coins. How many fewer coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Not 3. Match them in pairs: 4 mooncakes have no coin."
+            },
+            {
+              "option": "5",
+              "text": "Not 5. Match them in pairs: 4 mooncakes have no coin."
+            },
+            {
+              "option": "6",
+              "text": "Not 6. Match them in pairs: 4 mooncakes have no coin."
+            }
+          ],
+          "right": "4. Match them in pairs: 4 mooncakes have no coin. So there are 4 fewer coins.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "coin",
+              "coin"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the stars and the hearts. How many more stars are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 would mean the same number of each. Count them: 6 stars and 5 hearts. From 5, count on to 6: six. That is 1 number."
+            },
+            {
+              "option": "2",
+              "text": "Not 2. Count them: 6 stars and 5 hearts. From 5, count on to 6: six. That is 1 number."
+            },
+            {
+              "option": "3",
+              "text": "Not 3. Count them: 6 stars and 5 hearts. From 5, count on to 6: six. That is 1 number."
+            }
+          ],
+          "right": "1. Count them: 6 stars and 5 hearts. From 5, count on to 6: six. That is 1 number. So there is 1 more star.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the coins and the mooncakes. How many fewer mooncakes are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 would mean the same number of each. Count them: 5 coins and 2 mooncakes. From 2, count on to 5: three, four, five. That is 3 numbers."
+            },
+            {
+              "option": "1",
+              "text": "Not 1. Count them: 5 coins and 2 mooncakes. From 2, count on to 5: three, four, five. That is 3 numbers."
+            },
+            {
+              "option": "2",
+              "text": "Not 2. Count them: 5 coins and 2 mooncakes. From 2, count on to 5: three, four, five. That is 3 numbers."
+            }
+          ],
+          "right": "3. Count them: 5 coins and 2 mooncakes. From 2, count on to 5: three, four, five. That is 3 numbers. So there are 3 fewer mooncakes.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ],
+            "bottom": [
+              "mooncake",
+              "mooncake"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the stars and the hearts. How many more stars are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Not 6. Count them: 8 stars and 3 hearts. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            },
+            {
+              "option": "7",
+              "text": "Not 7. Count them: 8 stars and 3 hearts. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            },
+            {
+              "option": "8",
+              "text": "Not 8. Count them: 8 stars and 3 hearts. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            }
+          ],
+          "right": "5. Count them: 8 stars and 3 hearts. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers. So there are 5 more stars.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the coins and the mooncakes. How many fewer mooncakes are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Not 3. Count them: 8 coins and 3 mooncakes. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            },
+            {
+              "option": "4",
+              "text": "Not 4. Count them: 8 coins and 3 mooncakes. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            },
+            {
+              "option": "6",
+              "text": "Not 6. Count them: 8 coins and 3 mooncakes. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers."
+            }
+          ],
+          "right": "5. Count them: 8 coins and 3 mooncakes. From 3, count on to 8: four, five, six, seven, eight. That is 5 numbers. So there are 5 fewer mooncakes.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ],
+            "bottom": [
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "match": false
+          }
+        }
+      ]
+    }
+  ]
+}

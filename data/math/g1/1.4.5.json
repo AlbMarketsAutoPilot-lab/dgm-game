@@ -1,0 +1,187 @@
+{
+  "id": "g1-1.4.5",
+  "number": "1.4.5",
+  "name": "Subtract with cubes - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are left in the train?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "5 take away 4 leaves 1, not 2: count back from 5, four, three, two, one."
+            },
+            {
+              "option": "3",
+              "text": "5 take away 4 leaves 1, not 3: count back from 5, four, three, two, one."
+            },
+            {
+              "option": "4",
+              "text": "4 is the cubes taken off. Find how many are left: count back from 5, four, three, two, one."
+            }
+          ],
+          "right": "1. 5 take away 4 leaves 1: count back from 5, four, three, two, one.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 5,
+            "k": 4,
+            "colour": "yellow"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 − 4 = ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 take away 4 leaves 2, not 3: count back from 6, five, four, three, two."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number you take away. Find how many are left: count back from 6, five, four, three, two."
+            },
+            {
+              "option": "5",
+              "text": "6 take away 4 leaves 2, not 5: count back from 6, five, four, three, two."
+            }
+          ],
+          "right": "2. 6 take away 4 leaves 2: count back from 6, five, four, three, two.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 6,
+            "k": 4,
+            "colour": "yellow"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are left in the train?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 take away 1 leaves 5, not 3: count back from 6, five."
+            },
+            {
+              "option": "4",
+              "text": "6 take away 1 leaves 5, not 4: count back from 6, five."
+            },
+            {
+              "option": "6",
+              "text": "6 is all the cubes. Take away 1: count back from 6, five."
+            }
+          ],
+          "right": "5. 6 take away 1 leaves 5: count back from 6, five.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 6,
+            "k": 1,
+            "colour": "blue"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 − 3 = ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "5 take away 3 leaves 2, not 0: count back from 5, four, three, two."
+            },
+            {
+              "option": "1",
+              "text": "5 take away 3 leaves 2, not 1: count back from 5, four, three, two."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number you take away. Find how many are left: count back from 5, four, three, two."
+            }
+          ],
+          "right": "2. 5 take away 3 leaves 2: count back from 5, four, three, two.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 5,
+            "k": 3,
+            "colour": "red"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 − 7 = ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "8 take away 7 leaves 1, not 2: count back from 8, seven, six, five, four, three, two, one."
+            },
+            {
+              "option": "3",
+              "text": "8 take away 7 leaves 1, not 3: count back from 8, seven, six, five, four, three, two, one."
+            },
+            {
+              "option": "4",
+              "text": "8 take away 7 leaves 1, not 4: count back from 8, seven, six, five, four, three, two, one."
+            }
+          ],
+          "right": "1. 8 take away 7 leaves 1: count back from 8, seven, six, five, four, three, two, one.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 8,
+            "k": 7,
+            "colour": "blue"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 − 6 = ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "8 take away 6 leaves 2, not 0: count back from 8, seven, six, five, four, three, two."
+            },
+            {
+              "option": "1",
+              "text": "8 take away 6 leaves 2, not 1: count back from 8, seven, six, five, four, three, two."
+            },
+            {
+              "option": "3",
+              "text": "8 take away 6 leaves 2, not 3: count back from 8, seven, six, five, four, three, two."
+            }
+          ],
+          "right": "2. 8 take away 6 leaves 2: count back from 8, seven, six, five, four, three, two."
+        }
+      ]
+    }
+  ]
+}

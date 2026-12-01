@@ -1,0 +1,313 @@
+{
+  "id": "g1-1.9.3",
+  "number": "1.9.3",
+  "name": "Subtraction sentences up to 10: which model matches?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "Which model matches?",
+      "text": "A picture that shows 7 − 3 has 7 things in all, and 3 of them are crossed out."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 5 − 4?",
+          "answer": "5 stars with 4 crossed out",
+          "wrong": [
+            {
+              "option": "6 stars with 5 crossed out",
+              "text": "It shows 6 with 5 crossed out: 6 − 5, not 5 − 4."
+            },
+            {
+              "option": "6 stars with 4 crossed out",
+              "text": "It shows 6 with 4 crossed out: 6 − 4, not 5 − 4."
+            },
+            {
+              "option": "5 stars with 1 crossed out",
+              "text": "It shows 5 with 1 crossed out: 5 − 1, not 5 − 4."
+            }
+          ],
+          "right": "5 stars with 4 crossed out. It shows 5 with 4 crossed out: 5 − 4.",
+          "optionPics": {
+            "5 stars with 4 crossed out": {
+              "kind": "away",
+              "t": "star",
+              "n": 5,
+              "k": 4
+            },
+            "6 stars with 5 crossed out": {
+              "kind": "away",
+              "t": "star",
+              "n": 6,
+              "k": 5
+            },
+            "6 stars with 4 crossed out": {
+              "kind": "away",
+              "t": "star",
+              "n": 6,
+              "k": 4
+            },
+            "5 stars with 1 crossed out": {
+              "kind": "away",
+              "t": "star",
+              "n": 5,
+              "k": 1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 3 − 2?",
+          "answer": "3 coins with 2 crossed out",
+          "wrong": [
+            {
+              "option": "4 coins with 3 crossed out",
+              "text": "It shows 4 with 3 crossed out: 4 − 3, not 3 − 2."
+            },
+            {
+              "option": "2 coins with 1 crossed out",
+              "text": "It shows 2 with 1 crossed out: 2 − 1, not 3 − 2."
+            },
+            {
+              "option": "3 coins with 1 crossed out",
+              "text": "It shows 3 with 1 crossed out: 3 − 1, not 3 − 2."
+            }
+          ],
+          "right": "3 coins with 2 crossed out. It shows 3 with 2 crossed out: 3 − 2.",
+          "optionPics": {
+            "3 coins with 2 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 3,
+              "k": 2
+            },
+            "4 coins with 3 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 4,
+              "k": 3
+            },
+            "2 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 2,
+              "k": 1
+            },
+            "3 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 3,
+              "k": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 7 − 2?",
+          "answer": "7 mooncakes with 2 crossed out",
+          "wrong": [
+            {
+              "option": "9 mooncakes with 2 crossed out",
+              "text": "It shows 9 with 2 crossed out: 9 − 2, not 7 − 2."
+            },
+            {
+              "option": "6 mooncakes with 1 crossed out",
+              "text": "It shows 6 with 1 crossed out: 6 − 1, not 7 − 2."
+            },
+            {
+              "option": "6 mooncakes with 2 crossed out",
+              "text": "It shows 6 with 2 crossed out: 6 − 2, not 7 − 2."
+            }
+          ],
+          "right": "7 mooncakes with 2 crossed out. It shows 7 with 2 crossed out: 7 − 2.",
+          "optionPics": {
+            "7 mooncakes with 2 crossed out": {
+              "kind": "away",
+              "t": "mooncake",
+              "n": 7,
+              "k": 2
+            },
+            "9 mooncakes with 2 crossed out": {
+              "kind": "away",
+              "t": "mooncake",
+              "n": 9,
+              "k": 2
+            },
+            "6 mooncakes with 1 crossed out": {
+              "kind": "away",
+              "t": "mooncake",
+              "n": 6,
+              "k": 1
+            },
+            "6 mooncakes with 2 crossed out": {
+              "kind": "away",
+              "t": "mooncake",
+              "n": 6,
+              "k": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 5 − 1?",
+          "answer": "5 coins with 1 crossed out",
+          "wrong": [
+            {
+              "option": "6 coins with 2 crossed out",
+              "text": "It shows 6 with 2 crossed out: 6 − 2, not 5 − 1."
+            },
+            {
+              "option": "6 coins with 1 crossed out",
+              "text": "It shows 6 with 1 crossed out: 6 − 1, not 5 − 1."
+            },
+            {
+              "option": "5 coins with 4 crossed out",
+              "text": "It shows 5 with 4 crossed out: 5 − 4, not 5 − 1."
+            }
+          ],
+          "right": "5 coins with 1 crossed out. It shows 5 with 1 crossed out: 5 − 1.",
+          "optionPics": {
+            "5 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 5,
+              "k": 1
+            },
+            "6 coins with 2 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 6,
+              "k": 2
+            },
+            "6 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 6,
+              "k": 1
+            },
+            "5 coins with 4 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 5,
+              "k": 4
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 9 − 2?",
+          "answer": "9 coins with 2 crossed out",
+          "wrong": [
+            {
+              "option": "10 coins with 2 crossed out",
+              "text": "It shows 10 with 2 crossed out: 10 − 2, not 9 − 2."
+            },
+            {
+              "option": "9 coins with 7 crossed out",
+              "text": "It shows 9 with 7 crossed out: 9 − 7, not 9 − 2."
+            },
+            {
+              "option": "9 coins with 1 crossed out",
+              "text": "It shows 9 with 1 crossed out: 9 − 1, not 9 − 2."
+            }
+          ],
+          "right": "9 coins with 2 crossed out. It shows 9 with 2 crossed out: 9 − 2.",
+          "optionPics": {
+            "9 coins with 2 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 9,
+              "k": 2
+            },
+            "10 coins with 2 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 10,
+              "k": 2
+            },
+            "9 coins with 7 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 9,
+              "k": 7
+            },
+            "9 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 9,
+              "k": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 10 − 1?",
+          "answer": "10 coins with 1 crossed out",
+          "wrong": [
+            {
+              "option": "10 coins with 2 crossed out",
+              "text": "It shows 10 with 2 crossed out: 10 − 2, not 10 − 1."
+            },
+            {
+              "option": "10 coins with 9 crossed out",
+              "text": "It shows 10 with 9 crossed out: 10 − 9, not 10 − 1."
+            },
+            {
+              "option": "9 coins with 1 crossed out",
+              "text": "It shows 9 with 1 crossed out: 9 − 1, not 10 − 1."
+            }
+          ],
+          "right": "10 coins with 1 crossed out. It shows 10 with 1 crossed out: 10 − 1.",
+          "optionPics": {
+            "10 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 10,
+              "k": 1
+            },
+            "10 coins with 2 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 10,
+              "k": 2
+            },
+            "10 coins with 9 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 10,
+              "k": 9
+            },
+            "9 coins with 1 crossed out": {
+              "kind": "away",
+              "t": "coin",
+              "n": 9,
+              "k": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

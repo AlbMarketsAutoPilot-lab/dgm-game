@@ -1,0 +1,153 @@
+{
+  "id": "g1-1.5.3",
+  "number": "1.5.3",
+  "name": "Compare numbers up to 100: word problems",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Comparing numbers to 100",
+      "text": "Look at the tens first: the number with more tens is greater. If the tens are the same, look at the ones. Two numbers can use the same digits and still be different: the digit on the left tells the tens."
+    },
+    {
+      "heading": "Who has more?",
+      "text": "The one with the greater number has more; the one with the smaller number has fewer. To find who has the most, find the greatest number; for the fewest, the smallest."
+    },
+    {
+      "heading": "Example",
+      "text": "31 and 13 use the same digits. 31 has 3 tens and 13 has 1 ten, so **31** is greater and 13 is less."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 64 coins. Tao has 48 coins. Which sentence is true?",
+          "answer": "Tao has fewer coins than Lea.",
+          "wrong": [
+            {
+              "option": "Lea and Tao have the same number of coins.",
+              "text": "Not true: Lea has 64 and Tao has 48. 64 has 6 tens and 48 has 4 tens, so 64 is greater."
+            },
+            {
+              "option": "Lea has fewer coins than Tao.",
+              "text": "Not true: Lea has 64 and Tao has 48. 64 has 6 tens and 48 has 4 tens, so 64 is greater."
+            },
+            {
+              "option": "Tao has more coins than Lea.",
+              "text": "Not true: Lea has 64 and Tao has 48. 64 has 6 tens and 48 has 4 tens, so 64 is greater."
+            }
+          ],
+          "right": "Tao has fewer coins than Lea. 64 has 6 tens and 48 has 4 tens, so 64 is greater."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 45 lanterns. Lea has 36 lanterns. Which sentence is true?",
+          "answer": "Tao has more lanterns than Lea.",
+          "wrong": [
+            {
+              "option": "Lea has more lanterns than Tao.",
+              "text": "Not true: Tao has 45 and Lea has 36. 45 has 4 tens and 36 has 3 tens, so 45 is greater."
+            },
+            {
+              "option": "Tao and Lea have the same number of lanterns.",
+              "text": "Not true: Tao has 45 and Lea has 36. 45 has 4 tens and 36 has 3 tens, so 45 is greater."
+            },
+            {
+              "option": "Tao has fewer lanterns than Lea.",
+              "text": "Not true: Tao has 45 and Lea has 36. 45 has 4 tens and 36 has 3 tens, so 45 is greater."
+            }
+          ],
+          "right": "Tao has more lanterns than Lea. 45 has 4 tens and 36 has 3 tens, so 45 is greater."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four friends count mooncakes. Ana has 82, Lea has 28, Mei has 74 and Tao has 50. Who has the most mooncakes?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Lea",
+              "text": "Lea has 28, and Ana has 82: 82 has 8 tens and 28 has 2 tens, so 82 is greater."
+            },
+            {
+              "option": "Mei",
+              "text": "Mei has 74, and Ana has 82: 82 has 8 tens and 74 has 7 tens, so 82 is greater."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao has 50, and Ana has 82: 82 has 8 tens and 50 has 5 tens, so 82 is greater."
+            }
+          ],
+          "right": "Ana. Ana has 82. Compare the tens first, then the ones: 82 is the greatest of the four numbers."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 74 lanterns. Kai has 75 lanterns. Which sentence is true?",
+          "answer": "Ana has fewer lanterns than Kai.",
+          "wrong": [
+            {
+              "option": "Kai has fewer lanterns than Ana.",
+              "text": "Not true: Ana has 74 and Kai has 75. 75 and 74 both have 7 tens, and 5 ones is more than 4, so 75 is greater."
+            },
+            {
+              "option": "Ana and Kai have the same number of lanterns.",
+              "text": "Not true: Ana has 74 and Kai has 75. 75 and 74 both have 7 tens, and 5 ones is more than 4, so 75 is greater."
+            },
+            {
+              "option": "Ana has more lanterns than Kai.",
+              "text": "Not true: Ana has 74 and Kai has 75. 75 and 74 both have 7 tens, and 5 ones is more than 4, so 75 is greater."
+            }
+          ],
+          "right": "Ana has fewer lanterns than Kai. 75 and 74 both have 7 tens, and 5 ones is more than 4, so 75 is greater."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Four friends count mooncakes. Kai has 56, Tao has 59, Ana has 46 and Mei has 37. Who has the most mooncakes?",
+          "answer": "Tao",
+          "wrong": [
+            {
+              "option": "Kai",
+              "text": "Kai has 56, and Tao has 59: 59 and 56 both have 5 tens, and 9 ones is more than 6, so 59 is greater."
+            },
+            {
+              "option": "Ana",
+              "text": "Ana has 46, and Tao has 59: 59 has 5 tens and 46 has 4 tens, so 59 is greater."
+            },
+            {
+              "option": "Mei",
+              "text": "Mei has 37, and Tao has 59: 59 has 5 tens and 37 has 3 tens, so 59 is greater."
+            }
+          ],
+          "right": "Tao. Tao has 59. Compare the tens first, then the ones: 59 is the greatest of the four numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Four friends count mooncakes. Ana has 71, Tao has 98, Lea has 93 and Sam has 77. Who has the fewest mooncakes?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Tao",
+              "text": "Tao has 98, and Ana has 71: 98 has 9 tens and 71 has 7 tens, so 98 is greater."
+            },
+            {
+              "option": "Lea",
+              "text": "Lea has 93, and Ana has 71: 93 has 9 tens and 71 has 7 tens, so 93 is greater."
+            },
+            {
+              "option": "Sam",
+              "text": "Sam has 77, and Ana has 71: 77 and 71 both have 7 tens, and 7 ones is more than 1, so 77 is greater."
+            }
+          ],
+          "right": "Ana. Ana has 71. Compare the tens first, then the ones: 71 is the least of the four numbers."
+        }
+      ]
+    }
+  ]
+}

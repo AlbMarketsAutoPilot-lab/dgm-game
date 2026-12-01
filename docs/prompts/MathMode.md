@@ -782,8 +782,30 @@ rules for M9:
   every technical note for it are in `docs/prompts/MathMode_M9_G1.md` (owner: "explaining exactly as we worked till
   now because was perfect"). From Grade 1 on the Content-safety rule applies as written: the new session asks the owner
   once, at the first Topic with word or idea chapters, whether the Kindergarten exception (generators) goes on.
+- **Grade 1: word problems use generators too** (owner, 1 Dec 2026, asked before Grade 1 Topic 1: "Generators, like K"):
+  Grade 1 word problems are built like Kindergarten's (fixed story sentences, written and checked once; only names,
+  things and numbers change; the test works every answer out again), not as 5 hand-written blocks. **No audio from Grade
+  1 on** (owner, 1 Dec 2026): no Grade 1 question has `say` or `speak` (dropped in one place in `src/math/g1.ts`, checked
+  by `test/math-g1.test.ts`).
+- **Grade 1, Topic 1 "Understand Addition and Subtraction"** (owner's list, 37 chapters 1.1.1 to 1.9.3, none created;
+  the "Also consider" items counted as chapters; the image of Lesson 1-3 ends at 1.3.3 and the image of Lesson 1-9 at
+  1.9.3, taken as their last chapters). Grade 1 code: `src/math/g1.ts` (reuses the Kindergarten question makers, which
+  `src/math/gk.ts` now exports; `G1` list; levels: sums easy 3–6, medium 5–8, hard 7–10), the files `data/math/g1/` by
+  `tools/math/make-gk.mjs`, the shared checks moved to `test/math-check.ts`, `quiz.html?pics=1.&grade=g1` for review. A
+  quiz never asks the same question twice (same words and answer). Question kinds: stories with pictures and their
+  addition or subtraction sentences; add-to, put-together and take-from stories (Grade 1 sentences added: "Tao gives Mei
+  3 more", "in a box", birds on a branch, big and small, on the table and on the shelf, loses, makes mooncakes and
+  someone eats some); cube trains (two children's red and blue cubes joined into one train); words into a sentence;
+  models; taking apart; both parts unknown ("Some are big and some are small. Which could be the number of big and small
+  shells?": only one offered pair makes the whole; the correction says other pairs could be right too); how many more /
+  fewer stories and pictures (to 10), "Tao has 3 more shells than Mei. How many shells does Tao have?" (and fewer);
+  comparing numbers to 100 in stories ("Which sentence is true?", "Four friends count shells … Who has the most / the
+  fewest?", the tens first, then the ones; 13 and 31 are the introduction's example and never used); change unknown
+  ("Mei gets some more. Now Mei has 9. How many did Mei get?"), one part unknown ("Mei and Tao have 9 shells in all"),
+  missing parts, related facts. No new kind of picture (sum pictures, things crossed out, cube trains, ten frames, two
+  rows to match or count, picture answers).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
-  6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
+  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licences
   pages (wording for approval).

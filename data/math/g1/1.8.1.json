@@ -1,0 +1,161 @@
+{
+  "id": "g1-1.8.1",
+  "number": "1.8.1",
+  "name": "Word problems with one addend unknown - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "How many were added?",
+      "text": "When a story tells how many there were at first and how many there are at the end, count on from the first number to the end: how many numbers you count on is how many were added."
+    },
+    {
+      "heading": "One part unknown",
+      "text": "When a story tells the whole and one part, find the other part: count on from the part to the whole, or take the part away from the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 11 shells and finds some more. Now Ana has 14. Count on from eleven: twelve, thirteen, fourteen. Ana found **3**: 11 + 3 = 14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There is 1 bird on a branch. Some more fly to the branch. Now there are 5 birds. How many birds flew to the branch?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "1 and 2 make 3, not 5. Count on from 1 to 5: two, three, four, five."
+            },
+            {
+              "option": "3",
+              "text": "1 and 3 make 4, not 5. Count on from 1 to 5: two, three, four, five."
+            },
+            {
+              "option": "5",
+              "text": "5 is how many there are at the end. To find how many were added, count on from 1 to 5: two, three, four, five."
+            }
+          ],
+          "right": "4. Count on from 1 to 5: two, three, four, five: that is 4 numbers. 1 + 4 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao and Lea have 4 lanterns in all. Tao has 2. How many lanterns does Lea have?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "2 and 1 make 3, not 4."
+            },
+            {
+              "option": "3",
+              "text": "2 and 3 make 5, not 4."
+            },
+            {
+              "option": "4",
+              "text": "4 is how many they have together. Take away Tao's 2 to find Lea's."
+            }
+          ],
+          "right": "2. 2 and 2 make 4: count on from 2, three, four. 4 − 2 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 8 lanterns. 3 are red and the rest are yellow. How many are yellow?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "8 take away 3 leaves 5, not 4: count back from 8, seven, six, five."
+            },
+            {
+              "option": "6",
+              "text": "8 take away 3 leaves 5, not 6: count back from 8, seven, six, five."
+            },
+            {
+              "option": "7",
+              "text": "8 take away 3 leaves 5, not 7: count back from 8, seven, six, five."
+            }
+          ],
+          "right": "5. 8 take away 3 leaves 5: count back from 8, seven, six, five."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 3 birds on a branch. Some more fly to the branch. Now there are 8 birds. How many birds flew to the branch?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how many there were at first. To find how many were added, count on from 3 to 8: four, five, six, seven, eight."
+            },
+            {
+              "option": "4",
+              "text": "3 and 4 make 7, not 8. Count on from 3 to 8: four, five, six, seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "3 and 6 make 9, not 8. Count on from 3 to 8: four, five, six, seven, eight."
+            }
+          ],
+          "right": "5. Count on from 3 to 8: four, five, six, seven, eight: that is 5 numbers. 3 + 5 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana and Kai have 10 lanterns in all. Ana has 3. How many lanterns does Kai have?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "3 and 6 make 9, not 10."
+            },
+            {
+              "option": "8",
+              "text": "3 and 8 make 11, not 10."
+            },
+            {
+              "option": "9",
+              "text": "3 and 9 make 12, not 10."
+            }
+          ],
+          "right": "7. 3 and 7 make 10: count on from 3, four, five, six, seven, eight, nine, ten. 10 − 3 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 9 lanterns. 2 are big and the rest are small. How many are small?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "9 take away 2 leaves 7, not 8: count back from 9, eight, seven."
+            },
+            {
+              "option": "9",
+              "text": "9 is all Tao's lanterns. Take away 2: count back from 9, eight, seven."
+            },
+            {
+              "option": "10",
+              "text": "9 take away 2 leaves 7, not 10: count back from 9, eight, seven."
+            }
+          ],
+          "right": "7. 9 take away 2 leaves 7: count back from 9, eight, seven."
+        }
+      ]
+    }
+  ]
+}

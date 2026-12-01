@@ -1,0 +1,157 @@
+{
+  "id": "g1-1.8.3",
+  "number": "1.8.3",
+  "name": "Model and write subtraction sentences for word problems - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Word problems",
+      "text": "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 5 birds on a branch. 4 fly away. Which subtraction sentence matches the story?",
+          "answer": "5 − 4 = 1",
+          "wrong": [
+            {
+              "option": "5 − 5 = 0",
+              "text": "5 − 5 = 0 is true, but the story has 5 take away 4."
+            },
+            {
+              "option": "6 − 4 = 1",
+              "text": "6 take away 4 leaves 2, not 1."
+            },
+            {
+              "option": "5 − 1 = 4",
+              "text": "5 − 1 = 4 is true, but the story has 5 take away 4."
+            }
+          ],
+          "right": "5 − 4 = 1. The story has 5 take away 4, and that leaves 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 6 lanterns on a string. 4 blow away in the wind. How many lanterns are on the string now?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 take away 4 leaves 2, not 3: count back from 6, five, four, three, two."
+            },
+            {
+              "option": "4",
+              "text": "4 is how many blew away. Find how many are left: count back from 6, five, four, three, two."
+            },
+            {
+              "option": "5",
+              "text": "6 take away 4 leaves 2, not 5: count back from 6, five, four, three, two."
+            }
+          ],
+          "right": "2. 6 take away 4 leaves 2: count back from 6, five, four, three, two."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 5 stickers. Sam loses 1. Which subtraction sentence matches the story?",
+          "answer": "5 − 1 = 4",
+          "wrong": [
+            {
+              "option": "5 − 2 = 3",
+              "text": "5 − 2 = 3 is true, but the story has 5 take away 1."
+            },
+            {
+              "option": "5 − 4 = 1",
+              "text": "5 − 4 = 1 is true, but the story has 5 take away 1."
+            },
+            {
+              "option": "5 − 2 = 4",
+              "text": "5 take away 2 leaves 3, not 4."
+            }
+          ],
+          "right": "5 − 1 = 4. The story has 5 take away 1, and that leaves 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 7 stickers. Mei gives 1 to Ana. How many stickers does Mei have now?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "7 take away 1 leaves 6, not 5: count back from 7, six."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many Mei had. Take away 1: count back from 7, six."
+            },
+            {
+              "option": "8",
+              "text": "You added. Taking away leaves fewer: count back from 7, six."
+            }
+          ],
+          "right": "6. 7 take away 1 leaves 6: count back from 7, six."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 10 lanterns. 8 are red and the rest are yellow. Which subtraction sentence matches the story?",
+          "answer": "10 − 8 = 2",
+          "wrong": [
+            {
+              "option": "10 − 7 = 3",
+              "text": "10 − 7 = 3 is true, but the story has 10 take away 8."
+            },
+            {
+              "option": "9 − 7 = 2",
+              "text": "9 − 7 = 2 is true, but the story has 10 take away 8."
+            },
+            {
+              "option": "10 − 8 = 3",
+              "text": "10 take away 8 leaves 2, not 3."
+            }
+          ],
+          "right": "10 − 8 = 2. The story has 10 take away 8, and that leaves 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 8 mooncakes. Ana loses 6. Which subtraction sentence matches the story?",
+          "answer": "8 − 6 = 2",
+          "wrong": [
+            {
+              "option": "8 − 5 = 3",
+              "text": "8 − 5 = 3 is true, but the story has 8 take away 6."
+            },
+            {
+              "option": "9 − 6 = 2",
+              "text": "9 take away 6 leaves 3, not 2."
+            },
+            {
+              "option": "7 − 5 = 2",
+              "text": "7 − 5 = 2 is true, but the story has 8 take away 6."
+            }
+          ],
+          "right": "8 − 6 = 2. The story has 8 take away 6, and that leaves 2."
+        }
+      ]
+    }
+  ]
+}

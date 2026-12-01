@@ -58,7 +58,9 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
   with word problems, geometry, measurement or other word / idea chapters, ask the owner once, before building it**
   (as was done before Kindergarten Topics 12 and 14, with AskUserQuestion: "generators, like Kindergarten
   (recommended)" or "5 blocks as Content safety says"), and record the answer in `MathMode.md`. Do not decide alone.
-  Pure number chapters use generators as always.
+  Pure number chapters use generators as always. **Settled (owner, 1 Dec 2026, before Grade 1 Topic 1): "Generators,
+  like K"** for Grade 1 word problems (recorded in `MathMode.md`); ask again only for geometry, measurement or other idea
+  chapters if a later Topic has them.
 - **The stand-in rule** (still open): ages 6–9 get the Grade 5 sample lesson in games until their grade has chapters.
   Once Grade 1 has chapters, age 6 is served Grade 1. Raise the rule with the owner when it fits; do not change it
   alone.

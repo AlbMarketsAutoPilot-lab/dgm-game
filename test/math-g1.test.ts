@@ -1,0 +1,127 @@
+// Math mode M9: every Grade 1 chapter of src/math/g1.ts. Set 1 in its file is the generator with seed 1; thousands of
+// quizzes per chapter are checked: 2 easy, 2 medium, 2 hard; 4 different answers, exactly one right, worked out here
+// again from the question's numbers and its pictures (the Grade 1 question kinds here, the rest with the Kindergarten
+// checks of test/math-check.ts); no voice at all (owner, 1 Dec 2026: from Grade 1 on, children read).
+import { describe, expect, it } from "vitest";
+import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
+import { seeded } from "../src/math/gk";
+import { G1 } from "../src/math/g1";
+import { check, LEVELS } from "./math-check";
+import type { CountPic } from "../src/render/art-count";
+
+const N = (x: string) => Number(x);
+const nums = (t: string) => (t.match(/\d+/g) ?? []).map(N);
+/** The two groups a picture shows (an addition picture, a train of two colours). */
+const partsOf = (p: CountPic): number[] => {
+  if (p.kind === "sum") return [p.a.length, p.b.length];
+  if (p.kind === "cubes") { const l = p.towers.flat(); return [...new Set(l)].map((c) => l.filter((x) => x === c).length); }
+  throw new Error(`no parts in ${p.kind}`);
+};
+const nk = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; throw new Error(`no taking away in ${p.kind}`); };
+
+/** Grade 1 question kinds: true when checked here (else the Kindergarten checks run). */
+function checkG1(q: Question): boolean {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), q.question).toEqual([q.answer]); return true; };
+  let m: RegExpExecArray | null;
+  // add to / put together stories: the answer is the two numbers added
+  const ADD = [/^(\w+) has (\d+) \w+\. \w+ gives \1 (\d+) more\. How many \w+ does \1 have now\?$/, /^There (?:is|are) (\d+) \w+ in a box\. \w+ puts in (\d+) more\. How many \w+ are in the box now\?$/,
+    /^There (?:is|are) (\d+) birds? on a branch\. (\d+) more (?:bird flies|birds fly) to the branch\. How many birds are on the branch now\?$/,
+    /^(\w+) has (\d+) big \w+ and (\d+) small \w+\. How many \w+ does \1 have in all\?$/, /^(\d+) \w+ (?:is|are) on the table and (\d+) (?:is|are) on the shelf\. How many \w+ are there in all\?$/];
+  if (ADD.some((r) => r.test(q.question))) {
+    const [a, b] = nums(q.question);
+    if (q.pic) expect(partsOf(q.pic)).toEqual([a, b]);
+    return exactlyOne((o) => N(o) === a + b);
+  }
+  if ((m = /^\w+ has (\d+) red cubes?\. \w+ has (\d+) blue cubes?\. They join them into one train\. How many cubes are in the train\?$/.exec(q.question))) {
+    if (q.pic) { const l = (q.pic as { towers: string[][] }).towers.flat(); expect([l.filter((c) => c === "red").length, l.filter((c) => c === "blue").length]).toEqual([N(m[1]), N(m[2])]); }
+    return exactlyOne((o) => N(o) === N(m![1]) + N(m![2]));
+  }
+  // take from stories: the first number take away the second
+  const SUB = [/^(\w+) has (\d+) \w+\. \1 loses (\d+)\. How many \w+ does \1 have left\?$/, /^(\w+) makes (\d+) mooncakes\. \w+ eats (\d+)\. How many mooncakes are left\?$/,
+    /^There are (\d+) birds on a branch\. (\d+) (?:flies|fly) away\. How many birds are on the branch now\?$/];
+  if (SUB.some((r) => r.test(q.question))) {
+    const [n, k] = nums(q.question);
+    if (q.pic) expect(nk(q.pic)).toEqual([n, k]);
+    return exactlyOne((o) => N(o) === n - k);
+  }
+  // change unknown: from the start to the end; one part unknown: the whole and one part
+  const CHANGE = [/^\w+ has (\d+) \w+\. \w+ gets some more\. Now \w+ has (\d+)\. How many \w+ did \w+ get\?$/, /^There (?:is|are) (\d+) \w+ in a box\. \w+ puts in some more\. Now there are (\d+)\. How many \w+ did \w+ put in\?$/,
+    /^There (?:is|are) (\d+) birds? on a branch\. Some more fly to the branch\. Now there are (\d+) birds\. How many birds flew to the branch\?$/];
+  if (CHANGE.some((r) => r.test(q.question))) { const [a, s] = nums(q.question); expect([q.shuffle, s > a]).toEqual([true, true]); return exactlyOne((o) => a + N(o) === s); }
+  if ((m = /^(\w+) and (\w+) have (\d+) \w+ in all\. \1 has (\d+)\. How many \w+ does \2 have\?$/.exec(q.question))) return exactlyOne((o) => N(o) + N(m![4]) === N(m![3]));
+  // both parts unknown: the one pair that makes the whole
+  if (/Which could be/.test(q.question)) {
+    const s = nums(q.question)[0];
+    for (const o of opts) expect(nums(o).length).toBe(2);
+    return exactlyOne((o) => nums(o)[0] + nums(o)[1] === s && nums(o).every((x) => x >= 1));
+  }
+  // compare stories
+  if ((m = /^(\w+) has (\d+) \w+\. (\w+) has (\d+) \w+\. How many (more|fewer) \w+ does \1 have than \3\?$/.exec(q.question))) {
+    const [x, y] = [N(m[2]), N(m[4])];
+    expect(m[5] === "more" ? x > y : x < y, q.question).toBe(true);
+    return exactlyOne((o) => N(o) === Math.abs(x - y));
+  }
+  if ((m = /^There (?:is|are) (\d+) red lanterns? and (\d+) yellow lanterns?\. How many (more|fewer) red lanterns are there than yellow lanterns\?$/.exec(q.question))) {
+    const [x, y] = [N(m[1]), N(m[2])];
+    expect(m[3] === "more" ? x > y : x < y, q.question).toBe(true);
+    return exactlyOne((o) => N(o) === Math.abs(x - y));
+  }
+  if ((m = /^(\w+) has (\d+) \w+\. (\w+) has (\d+) (more|fewer) \w+ than \1\. How many \w+ does \3 have\?$/.exec(q.question))) {
+    const r = N(m[2]) + (m[5] === "more" ? 1 : -1) * N(m[4]);
+    expect(r).toBeGreaterThan(0);
+    return exactlyOne((o) => N(o) === r);
+  }
+  // compare numbers to 100 (13 and 31 belong to the introduction's example)
+  if ((m = /^(\w+) has (\d+) (\w+)\. (\w+) has (\d+) \3\. Which sentence is true\?$/.exec(q.question))) {
+    const v: Record<string, number> = { [m[1]]: N(m[2]), [m[4]]: N(m[5])};
+    expect([13, 31].some((x) => Object.values(v).includes(x))).toBe(false);
+    return exactlyOne((o) => { let r: RegExpExecArray | null;
+      if ((r = /^(\w+) has (more|fewer) \w+ than (\w+)\.$/.exec(o))) return r[2] === "more" ? v[r[1]] > v[r[3]] : v[r[1]] < v[r[3]];
+      if ((r = /^(\w+) and (\w+) have the same number of \w+\.$/.exec(o))) return v[r[1]] === v[r[2]];
+      throw new Error(o); });
+  }
+  if ((m = /^Four friends count \w+\. (\w+) has (\d+), (\w+) has (\d+), (\w+) has (\d+) and (\w+) has (\d+)\. Who has the (most|fewest) \w+\?$/.exec(q.question))) {
+    const v = new Map([[m[1], N(m[2])], [m[3], N(m[4])], [m[5], N(m[6])], [m[7], N(m[8])]]), vals = [...v.values()];
+    expect([new Set(vals).size, vals.some((x) => x === 13 || x === 31)]).toEqual([4, false]);
+    const want = m[9] === "most" ? Math.max(...vals) : Math.min(...vals);
+    return exactlyOne((o) => v.get(o) === want);
+  }
+  if (q.question === "What does the cube train show? Choose the subtraction sentence.") {
+    const [n, k] = nk(q.pic!);
+    return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("−") && x === n && y === k && x - y === z; });
+  }
+  return false;
+}
+
+describe("Grade 1 chapters", () => {
+  it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
+    const g1 = COURSE.filter((e) => e.grade.id === "g1");
+    expect(g1.map((e) => e.id)).toEqual(G1.map((c) => c.id));
+    for (const c of G1) {
+      const e = g1.find((x) => x.id === c.id)!, ch = loadChapter(e)!;
+      expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
+      expect(ch.intro).toEqual(c.intro);
+      expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
+      expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
+    }
+  });
+
+  it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), no voice", () => {
+    for (const c of G1) {
+      const rnd = seeded(2026);
+      for (let k = 0; k < 2000; k++) {
+        const qs = c.quiz(rnd);
+        expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
+        expect(new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size, c.id).toBe(6);
+        for (const q of qs) {
+          expect([q.say, q.speak], q.question).toEqual([undefined, undefined]);
+          expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
+          expect(q.right.startsWith(q.answer), q.right).toBe(true);
+          for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
+          if (!checkG1(q)) check(q);
+        }
+      }
+    }
+  }, 1_200_000);
+});

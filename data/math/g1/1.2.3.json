@@ -1,0 +1,251 @@
+{
+  "id": "g1-1.2.3",
+  "number": "1.2.3",
+  "name": "Put together cubes - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 10."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put together 1 cube and 4 cubes. How many cubes is that?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 4 make 5, not 3: count on from 1, two, three, four, five."
+            },
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 1 too: count on from 4, five."
+            },
+            {
+              "option": "6",
+              "text": "1 and 4 make 5, not 6: count on from 1, two, three, four, five."
+            }
+          ],
+          "right": "5. 1 and 4 make 5: count on from 1, two, three, four, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "3 + 2 = ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is only the 3. Add the 2 too: count on from 3, four, five."
+            },
+            {
+              "option": "4",
+              "text": "3 and 2 make 5, not 4: count on from 3, four, five."
+            },
+            {
+              "option": "6",
+              "text": "3 and 2 make 5, not 6: count on from 3, four, five."
+            }
+          ],
+          "right": "5. 3 and 2 make 5: count on from 3, four, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there in all?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is only the first cubes. Add the other cubes too: count on from 2, three, four, five."
+            },
+            {
+              "option": "3",
+              "text": "3 is only the other cubes. Add the first cubes too: count on from 3, four, five."
+            },
+            {
+              "option": "4",
+              "text": "2 and 3 make 5, not 4: count on from 2, three, four, five."
+            }
+          ],
+          "right": "5. 2 and 3 make 5: count on from 2, three, four, five.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put together 4 cubes and 2 cubes. How many cubes is that?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 2 too: count on from 4, five, six."
+            },
+            {
+              "option": "5",
+              "text": "4 and 2 make 6, not 5: count on from 4, five, six."
+            },
+            {
+              "option": "7",
+              "text": "4 and 2 make 6, not 7: count on from 4, five, six."
+            }
+          ],
+          "right": "6. 4 and 2 make 6: count on from 4, five, six.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "green",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 2 = ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the 7. Add the 2 too: count on from 7, eight, nine."
+            },
+            {
+              "option": "8",
+              "text": "7 and 2 make 9, not 8: count on from 7, eight, nine."
+            },
+            {
+              "option": "10",
+              "text": "7 and 2 make 9, not 10: count on from 7, eight, nine."
+            }
+          ],
+          "right": "9. 7 and 2 make 9: count on from 7, eight, nine.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there in all?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "2 and 8 make 10, not 7: count on from 2, three, four, five, six, seven, eight, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "8 is only the other cubes. Add the first cubes too: count on from 8, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "2 and 8 make 10, not 9: count on from 2, three, four, five, six, seven, eight, nine, ten."
+            }
+          ],
+          "right": "10. 2 and 8 make 10: count on from 2, three, four, five, six, seven, eight, nine, ten.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

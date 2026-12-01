@@ -1,0 +1,336 @@
+// Math mode M9: Grade 1 (docs/prompts/MathMode.md, Step M9; prompt docs/prompts/MathMode_M9_G1.md). Same method as
+// Kindergarten (src/math/gk.ts, whose question makers are reused): every chapter has a generator, its pictures drawn from
+// its numbers, and the tests work every answer out again. Owner, 1 Dec 2026: no audio from Grade 1 on (children read), so
+// no question has `say` or `speak`; word problems use generators, like Kindergarten (fixed story sentences, only names,
+// things and numbers change). Set 1 of each chapter (data/math/g1/<number>.json, written by tools/math/make-gk.mjs) is its
+// generator with seed 1.
+import type { IntroPart, Level, Question } from "./course";
+import type { CountPic, CubeColour, Thing } from "../render/art-count";
+import {
+  type GkChapter, type Noun, type Rnd, type Story, NOUN,
+  make, four, six, pick, int, shuffled, many, of, cap, isAre, ex, oneTrue, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
+  onFrom, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
+  subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
+  partOf, pairMakes, related, howManyMore, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, FACTS, MATCH, HOWMANY, COUNT2, exAdd, exSub,
+} from "./gk";
+
+// ---- Grade 1 levels: sums easy 3 to 6, medium 5 to 8, hard 7 to 10 ----
+/** Two parts (each at least 1) whose sum grows with the level; `five`: each part at most 5 (pictures of two groups). */
+function lp1(rnd: Rnd, i: number, five = false): [number, number] {
+  const [lo, hi] = [[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)];
+  for (;;) { const s = int(rnd, lo, hi), a = int(rnd, 1, s - 1), b = s - a; if (!five || (a <= 5 && b <= 5)) return [a, b]; }
+}
+/** A start and the number taken away (start 3 to 10 by level). */
+const sk1 = (rnd: Rnd, i: number, five = false): [number, number] => { const [r, k] = lp1(rnd, i, five); return [r + k, k]; };
+/** A thing of a story: from the pictures' things when the story has a picture, else any. */
+const noun = (rnd: Rnd, t?: Thing): Noun => (t ? NOUN[t] : pick(rnd, STORY_THINGS));
+const it = (n: number, [s, p]: Noun) => (n === 1 ? s : p);
+const birds = (n: number) => `${n} ${n === 1 ? "bird" : "birds"}`;
+
+// ==== Topic 1: Understand Addition and Subtraction (owner, 1 Dec 2026: word problems with generators, like Kindergarten) ====
+/** "Add to" stories, result unknown (Grade 1 sentences; Kindergarten's too). `t`: the thing of the story's picture. */
+function addStory(rnd: Rnd, a: number, b: number, t?: Thing): Story {
+  const [N, M] = shuffled(rnd, NAMES), x = noun(rnd, t);
+  const forms: Story[] = [
+    { q: `${N} has ${of(a, x)}. ${M} gives ${N} ${b} more. How many ${x[1]} does ${N} have now?`, first: `what ${N} had`, second: `the ${b} ${M} gave` },
+    { q: `There ${isAre(a)} ${of(a, x)} in a box. ${N} puts in ${b} more. How many ${x[1]} are in the box now?`, first: "what was in the box", second: `the ${b} more` },
+  ];
+  if (!t) forms.push({ q: `There ${isAre(a)} ${birds(a)} on a branch. ${b} more ${b === 1 ? "bird flies" : "birds fly"} to the branch. How many birds are on the branch now?`, first: "the birds on the branch", second: `the ${b} more` });
+  return rnd() < 0.25 ? addToStory(rnd, a, b, t) : pick(rnd, forms);
+}
+/** "Put together" stories, total unknown. */
+function togetherStory(rnd: Rnd, a: number, b: number): Story {
+  const N = pick(rnd, NAMES), x = noun(rnd);
+  return pick(rnd, [
+    { q: `${N} has ${a} big ${it(a, x)} and ${b} small ${it(b, x)}. How many ${x[1]} does ${N} have in all?`, first: "the big ones", second: "the small ones" },
+    { q: `${of(a, x)} ${isAre(a)} on the table and ${b} ${isAre(b)} on the shelf. How many ${x[1]} are there in all?`, first: "the ones on the table", second: "the ones on the shelf" },
+    putTogetherStory(rnd, a, b),
+  ]);
+}
+/** "Take from" stories, result unknown. */
+function fromStory(rnd: Rnd, n: number, k: number, t?: Thing): Story {
+  const [N, M] = shuffled(rnd, NAMES), x = noun(rnd, t);
+  const forms: Story[] = [{ q: `${N} has ${of(n, x)}. ${N} loses ${k}. How many ${x[1]} does ${N} have left?`, first: `how many ${N} had`, second: `how many ${N} lost` }];
+  if (!t || t === "mooncake") forms.push({ q: `${N} makes ${n} mooncakes. ${M} eats ${k}. How many mooncakes are left?`, first: `the mooncakes ${N} made`, second: `the ones ${M} ate` });
+  if (!t) forms.push({ q: `There are ${birds(n)} on a branch. ${k} ${k === 1 ? "flies" : "fly"} away. How many birds are on the branch now?`, first: "how many birds there were", second: `how many flew away` });
+  return rnd() < 0.25 ? takeFromStory(rnd, n, k, t) : pick(rnd, forms);
+}
+/** A cube-train story of two children's cubes put together (red and blue, as the picture shows them). */
+function joinTrains(rnd: Rnd, level: Level, a: number, b: number, withPic: boolean): Question {
+  const [N, M] = shuffled(rnd, NAMES);
+  const pic: CountPic = { kind: "cubes", towers: [[...many(a, "red"), ...many(b, "blue")] as CubeColour[]], across: true, slots: 10 };
+  return addQ(rnd, level, `${N} has ${of(a, ["red cube", "red cubes"])}. ${M} has ${of(b, ["blue cube", "blue cubes"])}. They join them into one train. How many cubes are in the train?`, a, b,
+    `${N}'s red cubes`, `${M}'s blue cubes`, withPic ? { pic } : {});
+}
+
+/** "Add to" with the change unknown: how many were added? (the start a, the end s) */
+function changeQ(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const s = a + b, [N] = shuffled(rnd, NAMES), x = noun(rnd), opts = four(rnd, b, 0, 10);
+  const q = pick(rnd, [
+    `${N} has ${of(a, x)}. ${N} gets some more. Now ${N} has ${s}. How many ${x[1]} did ${N} get?`,
+    `There ${isAre(a)} ${of(a, x)} in a box. ${N} puts in some more. Now there are ${s}. How many ${x[1]} did ${N} put in?`,
+    `There ${isAre(a)} ${birds(a)} on a branch. Some more fly to the branch. Now there are ${s} birds. How many birds flew to the branch?`,
+  ]);
+  const on = `count on from ${a} to ${s}: ${onFrom(a, b)}`;
+  return make(level, q, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
+    o === s ? `${s} is how many there are at the end. To find how many were added, ${on}.` : o === a ? `${a} is how many there were at first. To find how many were added, ${on}.`
+      : `${a} and ${o} make ${a + o}, not ${s}. ${cap(on)}.`]),
+  `${b}. ${cap(on)}: that is ${b} ${b === 1 ? "number" : "numbers"}. ${a} + ${b} = ${s}.`, { shuffle: true });
+}
+/** "Put together" with one part unknown: "Mei and Tao have 9 shells in all. Mei has 4. How many shells does Tao have?" */
+function addendStory(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const s = a + b, [N, M] = shuffled(rnd, NAMES), x = noun(rnd), opts = four(rnd, b, 0, 10);
+  return make(level, `${N} and ${M} have ${s} ${x[1]} in all. ${N} has ${a}. How many ${x[1]} does ${M} have?`, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
+    o === s ? `${s} is how many they have together. Take away ${N}'s ${a} to find ${M}'s.` : o === a ? `${a} is how many ${N} has. Find ${M}'s part: ${a} and ___ make ${s}.`
+      : `${a} and ${o} make ${a + o}, not ${s}.`]),
+  `${b}. ${a} and ${b} make ${s}: count on from ${a}, ${onFrom(a, b)}. ${s} ${MINUS} ${a} = ${b}.`, { shuffle: true });
+}
+
+/** Both parts unknown: "Mei has 7 shells. Some are big and some are small. Which could be the number of big and small shells?" */
+function bothQ(rnd: Rnd, level: Level, s: number): Question {
+  const N = pick(rnd, NAMES), x = noun(rnd), form = int(rnd, 0, 2);
+  const q = [`${N} has ${s} ${x[1]}. Some are big and some are small. Which could be the number of big and small ${x[1]}?`,
+    `${N} puts ${s} ${x[1]} into two boxes. Each box gets at least 1. Which could be how many go in each box?`,
+    `There are ${s} lanterns on two strings. Each string has at least 1. Which could be how many are on each string?`][form];
+  const lab = (p: number, r: number) => (form === 0 ? `${p} big and ${r} small` : `${p} and ${r}`);
+  const a = int(rnd, 1, s - 1), right = lab(a, s - a), bad = new Map<string, number>();
+  while (bad.size < 3) { const p = int(rnd, 1, 9), r = int(rnd, 1, 9); if (p + r !== s && Math.abs(p + r - s) <= 3 && !bad.has(lab(p, r))) bad.set(lab(p, r), p + r); }
+  return make(level, q, right, [...bad].map(([l, v]) => [l, `${l.replace(/ big| small/g, "").replace(" and ", " + ")} = ${v}, not ${s}. The two parts must make ${s}.`]),
+    `${right}. ${a} + ${s - a} = ${s}. Other pairs that make ${s} could be right too, but this is the only one here.`);
+}
+
+/** Compare stories: how many more / fewer (d = big − small), or the bigger or smaller number unknown. */
+function cmpStory(rnd: Rnd, level: Level, big: number, small: number, kind: "more" | "fewer"): Question {
+  const d = big - small, [N, M] = shuffled(rnd, NAMES), x = noun(rnd), lanterns = rnd() < 0.3, opts = four(rnd, d, 0, 9);
+  const lan = (n: number, c: string) => `${n} ${c} ${n === 1 ? "lantern" : "lanterns"}`;
+  let q: string, bigIs: string, smallIs: string;
+  if (lanterns) {
+    const [p, r] = kind === "more" ? [big, small] : [small, big];
+    q = `There ${isAre(p)} ${lan(p, "red")} and ${lan(r, "yellow")}. How many ${kind} red lanterns are there than yellow lanterns?`;
+    [bigIs, smallIs] = kind === "more" ? ["how many red lanterns there are", "how many yellow lanterns there are"] : ["how many yellow lanterns there are", "how many red lanterns there are"];
+  } else if (kind === "more") {
+    q = `${N} has ${of(big, x)}. ${M} has ${of(small, x)}. How many more ${x[1]} does ${N} have than ${M}?`; [bigIs, smallIs] = [`how many ${N} has`, `how many ${M} has`];
+  } else {
+    q = `${N} has ${of(small, x)}. ${M} has ${of(big, x)}. How many fewer ${x[1]} does ${N} have than ${M}?`; [bigIs, smallIs] = [`how many ${M} has`, `how many ${N} has`];
+  }
+  const on = `count on from ${small} to ${big}: ${onFrom(small, d)}`;
+  return make(level, q, String(d), opts.filter((o) => o !== d).map((o) => [String(o),
+    o === big ? `${big} is ${bigIs}. To compare, ${on}.` : o === small ? `${small} is ${smallIs}. To compare, ${on}.` : o === big + small ? `You added. To compare, ${on}.` : `Not ${o}. ${cap(on)}: that is ${d} ${d === 1 ? "number" : "numbers"}.`]),
+  `${d}. Match them one to one: ${d} ${d === 1 ? "is" : "are"} left over. Or ${on}. ${big} ${MINUS} ${small} = ${d}.`, { shuffle: true });
+}
+/** "Mei has 4 shells. Tao has 3 more shells than Mei. How many shells does Tao have?" (or 3 fewer) */
+function cmpUnknown(rnd: Rnd, level: Level, a: number, d: number, kind: "more" | "fewer"): Question {
+  const [N, M] = shuffled(rnd, NAMES), x = noun(rnd), r = kind === "more" ? a + d : a - d, opts = four(rnd, r, 0, 10);
+  const how = kind === "more" ? `${M} has ${d} more than ${N}'s ${a}: ${a} + ${d} = ${r}` : `${M} has ${d} fewer than ${N}'s ${a}: ${a} ${MINUS} ${d} = ${r}`;
+  return make(level, `${N} has ${of(a, x)}. ${M} has ${d} ${kind} ${it(d, x)} than ${N}. How many ${x[1]} does ${M} have?`, String(r), opts.filter((o) => o !== r).map((o) => [String(o),
+    o === a ? `${a} is how many ${N} has. ${cap(how)}.` : o === d ? `${d} is how many ${kind}, not how many ${M} has. ${cap(how)}.`
+      : o === (kind === "more" ? a - d : a + d) ? `${M} has ${kind}, not ${kind === "more" ? "fewer" : "more"}. ${cap(how)}.` : `Not ${o}. ${cap(how)}.`]),
+  `${r}. ${cap(how)}.`, { shuffle: true });
+}
+
+/** Compare two-digit numbers: why `x` is greater than `y` (the tens first, then the ones). */
+const tensOf = (n: number) => `${Math.floor(n / 10)} ${Math.floor(n / 10) === 1 ? "ten" : "tens"}`;
+function whyGreater(x: number, y: number): string {
+  const [g, l] = x > y ? [x, y] : [y, x];
+  return Math.floor(g / 10) !== Math.floor(l / 10) ? `${g} has ${tensOf(g)} and ${l} has ${tensOf(l)}, so ${g} is greater`
+    : `${g} and ${l} both have ${tensOf(g)}, and ${g % 10} ones is more than ${l % 10}, so ${g} is greater`;
+}
+/** Two-digit numbers for comparing (13 and 31 are the introduction's example; never used here). */
+function num2(rnd: Rnd, lo: number, hi: number, not: number[]): number {
+  for (;;) { const n = int(rnd, lo, hi); if (n !== 13 && n !== 31 && !not.includes(n)) return n; }
+}
+/** "Mei has 46 stickers. Tao has 64 stickers. Which sentence is true?" */
+function cmp100(rnd: Rnd, level: Level, sameTens: boolean): Question {
+  const [N, M] = shuffled(rnd, NAMES), x = noun(rnd);
+  let a: number, b: number;
+  for (;;) {
+    a = num2(rnd, 11, 98, []);
+    b = sameTens ? 10 * Math.floor(a / 10) + int(rnd, 0, 9) : rnd() < 0.4 && a % 10 !== 0 ? 10 * (a % 10) + Math.floor(a / 10) : num2(rnd, 11, 98, [a]);
+    if (b !== a && b >= 10 && b <= 99 && b !== 13 && b !== 31) break;
+  }
+  const list = [
+    { text: `${N} has more ${x[1]} than ${M}.`, ok: a > b }, { text: `${N} has fewer ${x[1]} than ${M}.`, ok: a < b },
+    { text: `${M} has more ${x[1]} than ${N}.`, ok: b > a }, { text: `${M} has fewer ${x[1]} than ${N}.`, ok: b < a },
+    { text: `${N} and ${M} have the same number of ${x[1]}.`, ok: false },
+  ];
+  const [right, wrong] = oneTrue(rnd, list), why = `${whyGreater(a, b)}.`;
+  return make(level, `${N} has ${a} ${x[1]}. ${M} has ${b} ${x[1]}. Which sentence is true?`, right.text, wrong.map((w) => [w.text, `Not true: ${N} has ${a} and ${M} has ${b}. ${cap(why)}`]), `${right.text} ${cap(why)}`);
+}
+/** "Four friends count shells. … Who has the most shells?" (or the fewest) */
+function most100(rnd: Rnd, level: Level, kind: "most" | "fewest", close: boolean): Question {
+  const names = shuffled(rnd, NAMES).slice(0, 4), x = noun(rnd), ns: number[] = [];
+  const add = (n: number) => { if (n >= 10 && n <= 99 && n !== 13 && n !== 31 && !ns.includes(n)) ns.push(n); };
+  if (close) { // the two numbers that decide have the same tens; the other two are clearly below (most) or above (fewest)
+    const t = kind === "most" ? int(rnd, 3, 9) : int(rnd, 1, 7);
+    while (ns.length < 2) add(10 * t + int(rnd, 0, 9));
+    while (ns.length < 4) add(kind === "most" ? int(rnd, 10, 10 * t - 1) : int(rnd, 10 * t + 10, 99));
+  } else { // one number and its digits the other way round (46 and 64), and two more
+    let a: number;
+    do a = int(rnd, 12, 98); while (a % 10 === 0 || a % 10 === Math.floor(a / 10) || a === 13 || a === 31);
+    add(a); add(10 * (a % 10) + Math.floor(a / 10));
+    while (ns.length < 4) add(int(rnd, 10, 99));
+  }
+  const order = shuffled(rnd, [0, 1, 2, 3]), vs = order.map((j) => ns[j]);
+  const w = kind === "most" ? vs.indexOf(Math.max(...vs)) : vs.indexOf(Math.min(...vs)), W0 = names[w], wn = vs[w];
+  const list = `${names[0]} has ${vs[0]}, ${names[1]} has ${vs[1]}, ${names[2]} has ${vs[2]} and ${names[3]} has ${vs[3]}`;
+  return make(level, `Four friends count ${x[1]}. ${list}. Who has the ${kind} ${x[1]}?`, W0, names.filter((_, i) => i !== w).map((n) => { const v = vs[names.indexOf(n)];
+    return [n, `${n} has ${v}, and ${W0} has ${wn}: ${whyGreater(v, wn)}.`]; }),
+  `${W0}. ${W0} has ${wn}. Compare the tens first, then the ones: ${wn} is the ${kind === "most" ? "greatest" : "least"} of the four numbers.`);
+}
+/** "What does the cube train show? Choose the subtraction sentence." */
+const trainShows = (rnd: Rnd, level: Level, n: number, k: number) =>
+  sentencePickSub(rnd, level, "What does the cube train show? Choose the subtraction sentence.", n, k, { pic: trainOff(rnd, n, k) }, "the cube train shows");
+
+const STORY_ALL = (rnd: Rnd, i: number, level: Level): Question => {
+  if (i % 2 === 0) { const [a, b] = lp1(rnd, i); return storyQ(rnd, level, i % 4 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b); }
+  const [n, k] = sk1(rnd, i); return storySub(rnd, level, i === 3 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k), n, k);
+};
+const PAIRS4: [Thing, Thing][] = [["coin", "mooncake"], ["star", "heart"], ["mooncake", "coin"], ["heart", "star"]];
+/** Two groups to compare in pictures, up to 10: a > b. */
+function compareGroups(rnd: Rnd, i: number, level: Level, kind: "more" | "fewer"): Question {
+  const [lo, hi] = [[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)], a = int(rnd, lo, hi), b = int(rnd, Math.max(1, a - 5), a - 1), [tA, tB] = pick(rnd, PAIRS4);
+  return howManyMore(rnd, level, tA, tB, a, b, kind, i < 2 ? "match" : "count", 9);
+}
+
+const T1 = {
+  pictureStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i, true), t = pick(rnd, STORY_PICS), st = addStory(rnd, a, b, t);
+    return i % 3 === 2 ? storyQ(rnd, level, st, a, b, { pic: sumPic(t, a, b) }) : storySentence(rnd, level, st, a, b, { pic: sumPic(t, a, b) }); }),
+  addTo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return storyQ(rnd, level, addStory(rnd, a, b), a, b); }),
+  addCubes: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i);
+    return [() => addQ(rnd, level, "How many cubes are there in all?", a, b, "the first cubes", "the other cubes", { pic: train2(rnd, a, b) }), () => sumBlank(rnd, level, a, b, train2(rnd, a, b)),
+      () => sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }), () => sumBlank(rnd, level, a, b, train2(rnd, a, b)),
+      () => sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }), () => sumBlank(rnd, level, a, b)][i](); }),
+  addTrains: (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp1(rnd, i), i < 4)),
+  addToWrite: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), st = addStory(rnd, a, b); return i === 1 || i === 3 ? storyQ(rnd, level, st, a, b) : storySentence(rnd, level, st, a, b); }),
+  words: (rnd: Rnd): Question[] => six((i, level) => wordsToSentence(rnd, level, ...lp1(rnd, i), (i % 2) as 0 | 1)),
+  sentencePictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [a, b] = lp1(rnd, i, true), t = ts[i % 4];
+    return i === 1 || i === 3 ? sumBlank(rnd, level, a, b, sumPic(t, a, b)) : sentencePick(rnd, level, "Which addition sentence matches the picture?", a, b, { pic: sumPic(t, a, b) }); }); },
+  together: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return storyQ(rnd, level, togetherStory(rnd, a, b), a, b); }),
+  togetherCubes: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i);
+    return i % 3 === 0 ? addQ(rnd, level, `Put together ${of(a, NOUN.cube)} and ${of(b, NOUN.cube)}. How many cubes is that?`, a, b, `the ${a}`, `the ${b}`, { pic: train2(rnd, a, b) })
+      : i % 3 === 1 ? sumBlank(rnd, level, a, b, train2(rnd, a, b)) : addQ(rnd, level, "How many cubes are there in all?", a, b, "the first cubes", "the other cubes", { pic: train2(rnd, a, b) }); }),
+  togetherTrains: (rnd: Rnd): Question[] => six((i, level) => joinTrains(rnd, level, ...lp1(rnd, i), i < 4)),
+  togetherWrite: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), st = togetherStory(rnd, a, b); return i === 1 || i === 3 ? storyQ(rnd, level, st, a, b) : storySentence(rnd, level, st, a, b); }),
+  modelShows: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i, true), [c, d] = shuffled(rnd, THINGS4);
+    return sentencePick(rnd, level, "What does the model show? Choose the addition sentence.", a, b, { pic: i % 2 ? { kind: "frame", cells: [...many(a, c), ...many(b, d), ...many(10 - a - b, null)] } : sumPic(c, a, b) }); }),
+  decompose: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), n = a + b;
+    return [() => takeApart(rnd, level, a, b), () => partOf(rnd, level, n, a), () => sentencePick(rnd, level, "Which addition sentence shows how the train is taken apart?", a, b, { pic: train2(rnd, a, b) }),
+      () => addendBlank(rnd, level, a, n), () => pairMakes(rnd, level, Math.max(3, n)), () => partOf(rnd, level, n, a)][i](); }),
+  both: (rnd: Rnd): Question[] => six((i, level) => bothQ(rnd, level, int(rnd, ...([[4, 6], [6, 8], [8, 10]][Math.floor(i / 2)] as [number, number])))),
+  makeNumber: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i % 3 === 0 ? wayPick(rnd, level, Math.max(3, a + b)) : i % 3 === 1 ? sumBlank(rnd, level, a, b) : addendBlank(rnd, level, a, a + b); }),
+  subPictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [n, k] = sk1(rnd, i), t = ts[i % 4];
+    return i < 2 || i === 4 ? subQ(rnd, level, `How many ${NOUN[t][1]} are left?`, n, k, `all the ${NOUN[t][1]}`, `the ${NOUN[t][1]} crossed out`, { pic: awayPic(t, n, k) }) : diffBlank(rnd, level, n, k, i < 5 ? awayPic(t, n, k) : undefined); }); },
+  subPictureStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), t = pick(rnd, STORY_PICS), st = fromStory(rnd, n, k, t);
+    return i % 3 === 2 ? storySub(rnd, level, st, n, k, { pic: awayPic(t, n, k) }) : storySentenceSub(rnd, level, st, n, k, { pic: awayPic(t, n, k) }); }),
+  subTrains: (rnd: Rnd): Question[] => six((i, level) => trainStorySub(rnd, level, ...sk1(rnd, i), i < 4)),
+  takeFrom: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return storySub(rnd, level, fromStory(rnd, n, k), n, k); }),
+  subCubes: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
+    return i === 0 || i === 2 ? subQ(rnd, level, "How many cubes are left in the train?", n, k, "all the cubes", "the cubes taken off", { pic: trainOff(rnd, n, k) }) : diffBlank(rnd, level, n, k, i < 5 ? trainOff(rnd, n, k) : undefined); }),
+  subModel: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
+    return sentencePickSub(rnd, level, "What does the model show? Choose the subtraction sentence.", n, k, { pic: i % 2 ? trainOff(rnd, n, k) : awayPic(pick(rnd, THINGS4), n, k) }, "the model shows"); }),
+  moreStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? cmpUnknown(rnd, level, a, b, "more") : cmpStory(rnd, level, Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b), "more"); }),
+  morePictures: (rnd: Rnd): Question[] => six((i, level) => compareGroups(rnd, i, level, "more")),
+  compare100: (rnd: Rnd): Question[] => [cmp100(rnd, "easy", false), cmp100(rnd, "easy", false), most100(rnd, "medium", "most", false), cmp100(rnd, "medium", true), most100(rnd, "hard", "most", true), most100(rnd, "hard", "fewest", true)],
+  fewerStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? cmpUnknown(rnd, level, a + b, Math.min(a, b), "fewer") : cmpStory(rnd, level, Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b), "fewer"); }),
+  moreFewerStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i);
+    return i === 4 ? cmpUnknown(rnd, level, Math.min(a, b), Math.max(a, b) - Math.min(a, b) || 1, "more") : i === 5 ? cmpUnknown(rnd, level, a + b, Math.min(a, b), "fewer")
+      : cmpStory(rnd, level, Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b), i % 2 ? "fewer" : "more"); }),
+  moreFewerPictures: (rnd: Rnd): Question[] => six((i, level) => compareGroups(rnd, i, level, i % 2 ? "fewer" : "more")),
+  change: (rnd: Rnd): Question[] => six((i, level) => changeQ(rnd, level, ...lp1(rnd, i))),
+  changeSentence: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? related(rnd, level, b, a, 1, false) : addendBlank(rnd, level, a, a + b, i < 2 ? train2(rnd, a, b) : undefined); }),
+  oneUnknown: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i);
+    return i % 3 === 0 ? changeQ(rnd, level, a, b) : i % 3 === 1 ? addendStory(rnd, level, a, b) : storySub(rnd, level, takeApartStory(rnd, a + b, a), a + b, a); }),
+  addSentences: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return storySentence(rnd, level, i % 2 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b); }),
+  subSentences: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), st = i === 4 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k);
+    return i === 1 || i === 3 ? storySub(rnd, level, st, n, k) : storySentenceSub(rnd, level, st, n, k); }),
+  trainShows: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
+    return i === 1 || i === 3 ? subQ(rnd, level, "How many cubes are left in the train?", n, k, "all the cubes", "the cubes taken off", { pic: trainOff(rnd, n, k) }) : trainShows(rnd, level, n, k); }),
+  facts: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i);
+    return [() => sumBlank(rnd, level, a, b), () => diffBlank(rnd, level, a + b, b), () => related(rnd, level, a, b, 0, false), () => related(rnd, level, a, b, 1, false),
+      () => wholeBlank(rnd, level, a + b, b), () => partBlank(rnd, level, a + b, b)][i](); }),
+  addSubStories: (rnd: Rnd): Question[] => six((i, level) => STORY_ALL(rnd, i, level)),
+  addModel: (rnd: Rnd): Question[] => six((i, level) => { let a: number, b: number; do [a, b] = lp1(rnd, i, true); while (a === 5 && b === 5); return modelPick(rnd, level, a, b, pick(rnd, THINGS4)); }),
+  subModelPick: (rnd: Rnd): Question[] => six((i, level) => modelPickSub(rnd, level, ...sk1(rnd, i), pick(rnd, THINGS4))),
+};
+
+// ---- Introductions (examples use numbers past 10, or 13 and 31, which no question uses) ----
+const STORIES1: IntroPart = { heading: "Word problems", text: "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it." };
+const PICSTORY: IntroPart = { heading: "Stories with pictures", text: "The picture shows the story: the first group is what there was, the second group is what was added. Count on from the first group." };
+const TRAINS: IntroPart = { heading: "Cube trains", text: "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes." };
+const MODEL_SENT: IntroPart = { heading: "Matching a sentence", text: "The two numbers before = must be the two groups, and the number after = must be what they make together. A sentence can be true and still not match." };
+const CHANGE: IntroPart = { heading: "How many were added?", text: "When a story tells how many there were at first and how many there are at the end, count on from the first number to the end: how many numbers you count on is how many were added." };
+const exChange = ex("Ana has 11 shells and finds some more. Now Ana has 14. Count on from eleven: twelve, thirteen, fourteen. Ana found **3**: 11 + 3 = 14.");
+const BOTH: IntroPart = { heading: "Both parts unknown", text: "A number can be made of two parts in many ways. When a story tells only the whole, any two numbers that add up to it could be right: add each pair to check it." };
+const exBoth = ex("Twelve apples in two bags: 6 and 6, 10 and 2, or 7 and 5. Each pair makes **12**, so each could be right.");
+const COMPARE: IntroPart = { heading: "How many more? How many fewer?", text: "To compare, match the two groups one to one, or count on from the smaller number to the greater one. How many you count on is how many more one has, and how many fewer the other has. It is the greater number minus the smaller one." };
+const MOREFEWER: IntroPart = { heading: "More than, fewer than", text: "If one has 3 more than another, add 3. If one has 3 fewer than another, take 3 away." };
+const exCmp = ex("Ana has 15 apples and Kai has 11. Count on from eleven: twelve, thirteen, fourteen, fifteen. Ana has **4** more apples, and Kai has 4 fewer: 15 − 11 = 4.");
+const TENSFIRST: IntroPart = { heading: "Comparing numbers to 100", text: "Look at the tens first: the number with more tens is greater. If the tens are the same, look at the ones. Two numbers can use the same digits and still be different: the digit on the left tells the tens." };
+const exTens = ex("31 and 13 use the same digits. 31 has 3 tens and 13 has 1 ten, so **31** is greater and 13 is less.");
+const TRUE_OF: IntroPart = { heading: "Who has more?", text: "The one with the greater number has more; the one with the smaller number has fewer. To find who has the most, find the greatest number; for the fewest, the smallest." };
+const I1 = {
+  pictureStories: [STORIES1, PICSTORY, SENT, MODEL_SENT, exAdd],
+  addTo: [STORIES1, STORY, ADD(10), exAdd],
+  addCubes: [ADD(10), { heading: "Cube trains", text: "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour." }, SENT, exAdd],
+  addTrains: [STORY, TRAINS, ADD(10), exAdd],
+  addToWrite: [STORIES1, SENT, MODEL_SENT, exAdd],
+  words: [SENT, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Three and two make five\" is also 3 + 2 = 5." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
+  sentencePictures: [ADD(10), SENT, MODEL_SENT, exAdd],
+  together: [STORIES1, STORY, ADD(10), ex("Eight red apples and 5 green apples: count on from eight, nine, ten, eleven, twelve, thirteen. 8 + 5 = **13** apples in all.")],
+  togetherCubes: [ADD(10), TRAINS, SENT, exAdd],
+  togetherTrains: [STORY, TRAINS, ex("Ana has 9 red cubes and Kai has 4 blue cubes. One train: count on from nine, ten, eleven, twelve, thirteen. **13** cubes.")],
+  togetherWrite: [STORIES1, SENT, MODEL_SENT, ex("Nine apples on a plate and 3 in a bowl: **9 + 3 = 12**.")],
+  modelShows: [SENT, { heading: "Models", text: "A model shows two groups: two groups with a + between them, or two kinds of things on a ten frame. Count each group, then find the sentence with those two numbers and their sum." }, MODEL_SENT, exAdd],
+  decompose: [PARTS, SENT, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
+  both: [BOTH, PARTS, exBoth],
+  makeNumber: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, PARTS, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
+  subPictures: [SUB, CROSS, SUBSENT, exSub],
+  subPictureStories: [STORY7, CROSS, SUBSENT, { heading: "Matching a sentence", text: "The first number is how many there were, the number after − is how many were taken away, and the number after = is how many are left." }, exSub],
+  subTrains: [STORY7, { heading: "Cube trains", text: "A cube train can show a story: the cubes set apart after the arrow are the ones taken off. Count the cubes still in the train." }, SUB, exSub],
+  takeFrom: [STORIES1, STORY7, SUB, exSub],
+  subCubes: [SUB, CROSS, SUBSENT, exSub],
+  subModel: [SUB, CROSS, SUBSENT, { heading: "Which sentence?", text: "The first number is all the things, the number after − is how many are crossed out or taken off, and the number after = is how many are left." }, exSub],
+  moreStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
+  morePictures: [MATCH, HOWMANY, COUNT2, exCmp],
+  compare100: [TENSFIRST, TRUE_OF, exTens],
+  fewerStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
+  moreFewerStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
+  moreFewerPictures: [MATCH, HOWMANY, COUNT2, exCmp],
+  change: [STORIES1, CHANGE, exChange],
+  changeSentence: [CHANGE, { heading: "A missing part", text: "In 3 + ___ = 7, count on from 3 until you reach 7: how many numbers you count on is the missing part. A subtraction fact gives the same numbers: 7 − 3 = 4, so 3 + 4 = 7." }, ex("12 = 9 + ___: count on from nine, ten, eleven, twelve. That is **3** numbers.")],
+  oneUnknown: [STORIES1, CHANGE, { heading: "One part unknown", text: "When a story tells the whole and one part, find the other part: count on from the part to the whole, or take the part away from the whole." }, exChange],
+  addSentences: [STORIES1, SENT, MODEL_SENT, exAdd],
+  subSentences: [STORIES1, STORY7, SUBSENT, exSub],
+  trainShows: [SUB, { heading: "Cube trains", text: "The cubes set apart after the arrow have been taken off. The sentence starts with all the cubes, takes away the cubes set apart, and ends with the cubes left in the train." }, SUBSENT, exSub],
+  facts: [FACTS, SENT, SUBSENT, ex("8 + 4 = 12, so 12 − 4 = **8** and 12 − 8 = 4.")],
+  addSubStories: [STORIES1, { heading: "Add or subtract?", text: "If things are added or put together, add. If things are taken away, given away, lost, or are the other kind, subtract." }, exAdd],
+  addModel: [SENT, { heading: "Which model matches?", text: "A picture that shows 3 + 2 has 3 things in its first group and 2 in its second group. Count both groups of every picture." }, exAdd],
+  subModelPick: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 7 − 3 has 7 things in all, and 3 of them are crossed out." }, exSub],
+};
+
+/** Grade 1 has no voice (owner, 1 Dec 2026): `say` and `speak` are dropped from every question here, in one place. */
+/** A quiz never asks the same question twice (the same words and the same answer): a quiz that would is made again. */
+const silent = (quiz: GkChapter["quiz"]): GkChapter["quiz"] => (rnd) => {
+  for (;;) {
+    const qs = quiz(rnd).map((q) => { const c = { ...q }; delete c.say; delete c.speak; return c; });
+    if (new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size === qs.length) return qs;
+  }
+};
+const C = (id: string, intro: IntroPart[], quiz: GkChapter["quiz"]): GkChapter => ({ id: `g1-${id}`, intro, quiz: silent(quiz) });
+
+/** Every Grade 1 chapter. */
+export const G1: GkChapter[] = [
+  C("1.1.1", I1.pictureStories, T1.pictureStories), C("1.1.2", I1.addTo, T1.addTo), C("1.1.3", I1.addCubes, T1.addCubes), C("1.1.4", I1.addTrains, T1.addTrains),
+  C("1.1.5", I1.addToWrite, T1.addToWrite), C("1.1.6", I1.words, T1.words),
+  C("1.2.1", I1.sentencePictures, T1.sentencePictures), C("1.2.2", I1.together, T1.together), C("1.2.3", I1.togetherCubes, T1.togetherCubes), C("1.2.4", I1.togetherTrains, T1.togetherTrains),
+  C("1.2.5", I1.togetherWrite, T1.togetherWrite), C("1.2.6", I1.modelShows, T1.modelShows),
+  C("1.3.1", I1.decompose, T1.decompose), C("1.3.2", I1.both, T1.both), C("1.3.3", I1.makeNumber, T1.makeNumber),
+  C("1.4.1", I1.subPictures, T1.subPictures), C("1.4.2", I1.subPictureStories, T1.subPictureStories), C("1.4.3", I1.subTrains, T1.subTrains), C("1.4.4", I1.takeFrom, T1.takeFrom),
+  C("1.4.5", I1.subCubes, T1.subCubes), C("1.4.6", I1.subModel, T1.subModel),
+  C("1.5.1", I1.moreStories, T1.moreStories), C("1.5.2", I1.morePictures, T1.morePictures), C("1.5.3", I1.compare100, T1.compare100),
+  C("1.6.1", I1.fewerStories, T1.fewerStories), C("1.6.2", I1.moreFewerStories, T1.moreFewerStories), C("1.6.3", I1.moreFewerPictures, T1.moreFewerPictures),
+  C("1.7.1", I1.change, T1.change), C("1.7.2", I1.changeSentence, T1.changeSentence),
+  C("1.8.1", I1.oneUnknown, T1.oneUnknown), C("1.8.2", I1.addSentences, T1.addSentences), C("1.8.3", I1.subSentences, T1.subSentences), C("1.8.4", I1.trainShows, T1.trainShows),
+  C("1.8.5", I1.facts, T1.facts),
+  C("1.9.1", I1.addSubStories, T1.addSubStories), C("1.9.2", I1.addModel, T1.addModel), C("1.9.3", I1.subModelPick, T1.subModelPick),
+];

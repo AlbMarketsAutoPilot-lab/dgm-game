@@ -1,0 +1,157 @@
+{
+  "id": "g1-1.1.2",
+  "number": "1.1.2",
+  "name": "\"Add to\" word problems with result unknown - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Word problems",
+      "text": "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all."
+    },
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 10."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There is 1 bird on a branch. 4 more birds fly to the branch. How many birds are on the branch now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 4 make 5, not 3: count on from 1, two, three, four, five."
+            },
+            {
+              "option": "4",
+              "text": "4 is only the 4 more. Add the birds on the branch too: count on from 4, five."
+            },
+            {
+              "option": "6",
+              "text": "1 and 4 make 5, not 6: count on from 1, two, three, four, five."
+            }
+          ],
+          "right": "5. 1 and 4 make 5: count on from 1, two, three, four, five."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 1 coin. Sam gives Kai 3 more. How many coins does Kai have now?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is only what Kai had. Add the 3 Sam gave too: count on from 1, two, three, four."
+            },
+            {
+              "option": "2",
+              "text": "1 and 3 make 4, not 2: count on from 1, two, three, four."
+            },
+            {
+              "option": "3",
+              "text": "3 is only the 3 Sam gave. Add what Kai had too: count on from 3, four."
+            }
+          ],
+          "right": "4. 1 and 3 make 4: count on from 1, two, three, four."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 2 mooncakes. Lea gives Ana 3 more. How many mooncakes does Ana have now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 3 make 5, not 4: count on from 2, three, four, five."
+            },
+            {
+              "option": "6",
+              "text": "2 and 3 make 5, not 6: count on from 2, three, four, five."
+            },
+            {
+              "option": "7",
+              "text": "2 and 3 make 5, not 7: count on from 2, three, four, five."
+            }
+          ],
+          "right": "5. 2 and 3 make 5: count on from 2, three, four, five."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 4 stickers on the table. Mei puts 2 more on the table. How many stickers are on the table now?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "4 and 2 make 6, not 3: count on from 4, five, six."
+            },
+            {
+              "option": "4",
+              "text": "4 is only what was on the table. Add the 2 more too: count on from 4, five, six."
+            },
+            {
+              "option": "5",
+              "text": "4 and 2 make 6, not 5: count on from 4, five, six."
+            }
+          ],
+          "right": "6. 4 and 2 make 6: count on from 4, five, six."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There is 1 bird on a branch. 7 more birds fly to the branch. How many birds are on the branch now?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the 7 more. Add the birds on the branch too: count on from 7, eight."
+            },
+            {
+              "option": "9",
+              "text": "1 and 7 make 8, not 9: count on from 1, two, three, four, five, six, seven, eight."
+            },
+            {
+              "option": "10",
+              "text": "1 and 7 make 8, not 10: count on from 1, two, three, four, five, six, seven, eight."
+            }
+          ],
+          "right": "8. 1 and 7 make 8: count on from 1, two, three, four, five, six, seven, eight."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 7 birds on a branch. 3 more birds fly to the branch. How many birds are on the branch now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the birds on the branch. Add the 3 more too: count on from 7, eight, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "7 and 3 make 10, not 8: count on from 7, eight, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "7 and 3 make 10, not 9: count on from 7, eight, nine, ten."
+            }
+          ],
+          "right": "10. 7 and 3 make 10: count on from 7, eight, nine, ten."
+        }
+      ]
+    }
+  ]
+}
