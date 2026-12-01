@@ -1,0 +1,585 @@
+{
+  "id": "gk-9.4.8",
+  "number": "9.4.8",
+  "name": "Show numbers on ten frames - up to 20",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two ten frames",
+      "text": "Two ten frames hold 20. When the first frame is full, that is 10: count on from ten along the second frame. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Ten and some more",
+      "text": "The numbers from eleven to nineteen are ten and some more. They are written with a 1 first, for the ten; the second digit tells how many more. Twenty is two tens: 20."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "Count the things in each picture, starting from the full ten. Choose the picture where your count ends on the number asked."
+    },
+    {
+      "heading": "Ten and ___",
+      "text": "A full ten frame is 10. The things on the other frame are the more: count them to find what goes with 10."
+    },
+    {
+      "heading": "Example",
+      "text": "A box of 10 eggs is full, and 3 more eggs lie beside it. Count on from ten: eleven, twelve, thirteen. There are **13** eggs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 11 coins?",
+          "answer": "11 coins",
+          "wrong": [
+            {
+              "option": "10 coins",
+              "text": "This picture has only 10 coins. You need 11: count again."
+            },
+            {
+              "option": "12 coins",
+              "text": "This picture has 12 coins. That is more than 11."
+            },
+            {
+              "option": "13 coins",
+              "text": "This picture has 13 coins. That is more than 11."
+            }
+          ],
+          "right": "11 coins. The full ten frame has 10. Count on: eleven.",
+          "say": "q-which-picture-shows-11-coins",
+          "optionPics": {
+            "10 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "11 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "12 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "13 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 6 lanterns?",
+          "answer": "6 lanterns",
+          "wrong": [
+            {
+              "option": "7 lanterns",
+              "text": "This picture has 7 lanterns. That is more than 6."
+            },
+            {
+              "option": "8 lanterns",
+              "text": "This picture has 8 lanterns. That is more than 6."
+            },
+            {
+              "option": "9 lanterns",
+              "text": "This picture has 9 lanterns. That is more than 6."
+            }
+          ],
+          "right": "6 lanterns. Point to each lantern and count: one, two, three, four, five, six.",
+          "say": "q-which-picture-shows-6-lanterns",
+          "optionPics": {
+            "6 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "7 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null
+              ]
+            },
+            "8 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null
+              ]
+            },
+            "9 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 13 mooncakes?",
+          "answer": "13 mooncakes",
+          "wrong": [
+            {
+              "option": "11 mooncakes",
+              "text": "This picture has only 11 mooncakes. You need 13: count again."
+            },
+            {
+              "option": "12 mooncakes",
+              "text": "This picture has only 12 mooncakes. You need 13: count again."
+            },
+            {
+              "option": "14 mooncakes",
+              "text": "This picture has 14 mooncakes. That is more than 13."
+            }
+          ],
+          "right": "13 mooncakes. The full ten frame has 10. Count on: eleven, twelve, thirteen.",
+          "say": "q-which-picture-shows-13-mooncakes",
+          "optionPics": {
+            "11 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null
+              ]
+            },
+            "12 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null
+              ]
+            },
+            "13 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                "mooncake"
+              ]
+            },
+            "14 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                "mooncake"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "17 is 10 and ___.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "10 and 4 make 14, not 17."
+            },
+            {
+              "option": "5",
+              "text": "10 and 5 make 15, not 17."
+            },
+            {
+              "option": "6",
+              "text": "10 and 6 make 16, not 17."
+            }
+          ],
+          "right": "7. 10 and 7 make 17: count on from 10, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 20 stars?",
+          "answer": "20 stars",
+          "wrong": [
+            {
+              "option": "17 stars",
+              "text": "This picture has only 17 stars. You need 20: count again."
+            },
+            {
+              "option": "18 stars",
+              "text": "This picture has only 18 stars. You need 20: count again."
+            },
+            {
+              "option": "19 stars",
+              "text": "This picture has only 19 stars. You need 20: count again."
+            }
+          ],
+          "right": "20 stars. The full ten frame has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+          "say": "q-which-picture-shows-20-stars",
+          "optionPics": {
+            "17 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                "star",
+                null,
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "18 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null
+              ]
+            },
+            "19 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            },
+            "20 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "14 is 10 and ___.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 and 1 make 11, not 14."
+            },
+            {
+              "option": "2",
+              "text": "10 and 2 make 12, not 14."
+            },
+            {
+              "option": "3",
+              "text": "10 and 3 make 13, not 14."
+            }
+          ],
+          "right": "4. 10 and 4 make 14: count on from 10, eleven, twelve, thirteen, fourteen.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

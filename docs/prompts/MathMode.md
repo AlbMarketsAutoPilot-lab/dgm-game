@@ -686,6 +686,20 @@ rules for M9:
   way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
   (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
   on ten frames.
+- **Topic 9 "Count Numbers to 20"** (owner's list, 20 chapters, and 3 created for Lessons 9-1, 9-3 and 9-6, which list
+  none: 9.1.1 "Count and write numbers - 11 and 12", 9.3.1 "Count and write numbers - 16 and 17", 9.6.1 "Count to find
+  how many - up to 20"; 23 chapters 9.1.1 to 9.7.2). As in Topic 7, a card holding two Lessons (9-1 and 9-2, 9-3 and
+  9-4) gives its chapters to the last one. Counting past ten always starts from a full ten: two ten frames (one above
+  the other; up to 10, one ten frame), rows of 5 (two full rows make 10), two cube trains (a train of 10 and the rest);
+  the corrections count on from ten and name "10 is only the full ten frame". As the standards ask, numbers past 10
+  are counted in rows, frames and trains, never scattered. Also: "14 is 10 and ___." with the ten frames, "Choose
+  the number sixteen." (the digits the wrong way round, 61, among the answers), dot cards to 20, the number chart 1 to
+  20 ("Which number is missing from the chart?", "What number comes right after the shaded number?", "Start at the
+  shaded number. Count forward 3 more. Where do you stop?", the two empty boxes after shaded numbers), counting
+  forward and back to 20, and the number line ("Which number goes in the empty box on the number line?": between,
+  right before, right after, and with only every fourth number written). New pictures: two ten frames, two cube
+  trains, the number chart, the number line. Introductions use eggs, buttons and numbers past 20 (21 to 24) as
+  examples, so they never answer a question. Number words go up to twenty.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

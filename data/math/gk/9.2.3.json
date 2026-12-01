@@ -1,0 +1,288 @@
+{
+  "id": "gk-9.2.3",
+  "number": "9.2.3",
+  "name": "Count pictures - up to 15",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 20",
+      "text": "After ten, counting goes on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Rows and trains",
+      "text": "Things in rows of 5: two full rows make 10, so count on from ten along the next rows. A full train of cubes is 10: count on along the second train."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "Buttons in rows of 5: two full rows are 10, and 2 more: eleven, twelve. There are **12** buttons."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are there?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "9",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "10",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "8. Point to each coin once and count: one, two, three, four, five, six, seven, eight. There are 8 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "7",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            },
+            {
+              "option": "8",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "5. Point to each mooncake once and count: one, two, three, four, five. There are 5 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "9",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "11",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "10. Point to each cube once and count: one, two, three, four, five, six, seven, eight, nine, ten. There are 10 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "12",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "14",
+              "text": "You counted all the things. Count only the stars."
+            }
+          ],
+          "right": "13. Point to each star once and count: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen. There are 13 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "heart",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many hearts are there?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "13",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "14",
+              "text": "You missed a heart. Point to each heart as you count."
+            }
+          ],
+          "right": "15. The first two rows make 10. Count on: eleven, twelve, thirteen, fourteen, fifteen. There are 15 hearts.",
+          "say": "q-how-many-hearts-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "9",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "10",
+              "text": "10 is only the first train. Count on with the second train too."
+            }
+          ],
+          "right": "11. The first train has 10. Count on: eleven. There are 11 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ],
+              [
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

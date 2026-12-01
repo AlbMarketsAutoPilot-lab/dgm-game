@@ -1,0 +1,364 @@
+{
+  "id": "gk-9.1.1",
+  "number": "9.1.1",
+  "name": "Count and write numbers - 11 and 12",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 20",
+      "text": "After ten, counting goes on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Ten and some more",
+      "text": "The numbers from eleven to nineteen are ten and some more. They are written with a 1 first, for the ten; the second digit tells how many more. Twenty is two tens: 20."
+    },
+    {
+      "heading": "A full ten",
+      "text": "A full ten frame, two full rows of 5 or a full train of cubes is 10: count on from ten with the rest."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "Count the things in each picture, starting from the full ten. Choose the picture where your count ends on the number asked."
+    },
+    {
+      "heading": "Example",
+      "text": "A box of 10 eggs is full, and 3 more eggs lie beside it. Count on from ten: eleven, twelve, thirteen. There are **13** eggs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the ten frames?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "13",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            },
+            {
+              "option": "14",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "11. The full ten frame has 10. Count on: eleven. There are 11 coins.",
+          "say": "q-how-many-coins-are-on-the-ten-frames",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Choose the number twelve.",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "This is 9, nine. Look for twelve: 12."
+            },
+            {
+              "option": "10",
+              "text": "This is 10, ten. Look for twelve: 12."
+            },
+            {
+              "option": "11",
+              "text": "This is 11, eleven. Look for twelve: 12."
+            }
+          ],
+          "right": "12. This is how we write twelve.",
+          "say": "q-choose-the-number-twelve"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is only the first two rows. Count on with the other rows too."
+            },
+            {
+              "option": "12",
+              "text": "You counted a star twice. Point to each star only once."
+            },
+            {
+              "option": "13",
+              "text": "You counted more stars than there are. Point to each star only once."
+            }
+          ],
+          "right": "11. The first two rows make 10. Count on: eleven. There are 11 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 12 mooncakes?",
+          "answer": "12 mooncakes",
+          "wrong": [
+            {
+              "option": "11 mooncakes",
+              "text": "This picture has only 11 mooncakes. You need 12: count again."
+            },
+            {
+              "option": "13 mooncakes",
+              "text": "This picture has 13 mooncakes. That is more than 12."
+            },
+            {
+              "option": "14 mooncakes",
+              "text": "This picture has 14 mooncakes. That is more than 12."
+            }
+          ],
+          "right": "12 mooncakes. The full ten frame has 10. Count on: eleven, twelve.",
+          "say": "q-which-picture-shows-12-mooncakes",
+          "optionPics": {
+            "11 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "12 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                "mooncake"
+              ]
+            },
+            "13 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "14 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                "mooncake",
+                null,
+                "mooncake",
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "10",
+              "text": "10 is only the first train. Count on with the second train too."
+            },
+            {
+              "option": "12",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "11. The first train has 10. Count on: eleven. There are 11 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ],
+              [
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "12 is 10 and ___.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 and 1 make 11, not 12."
+            },
+            {
+              "option": "3",
+              "text": "10 and 3 make 13, not 12."
+            },
+            {
+              "option": "4",
+              "text": "10 and 4 make 14, not 12."
+            }
+          ],
+          "right": "2. 10 and 2 make 12: count on from 10, eleven, twelve.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              "lantern",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

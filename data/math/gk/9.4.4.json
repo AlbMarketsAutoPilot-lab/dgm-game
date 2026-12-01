@@ -1,0 +1,699 @@
+{
+  "id": "gk-9.4.4",
+  "number": "9.4.4",
+  "name": "Represent numbers - 16 to 20",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 20",
+      "text": "After ten, counting goes on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Two ten frames",
+      "text": "Two ten frames hold 20. When the first frame is full, that is 10: count on from ten along the second frame. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Rows and trains",
+      "text": "Things in rows of 5: two full rows make 10, so count on from ten along the next rows. A full train of cubes is 10: count on along the second train."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "Count the things in each picture, starting from the full ten. Choose the picture where your count ends on the number asked."
+    },
+    {
+      "heading": "Example",
+      "text": "A box of 10 eggs is full, and 3 more eggs lie beside it. Count on from ten: eleven, twelve, thirteen. There are **13** eggs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 17 coins?",
+          "answer": "17 coins",
+          "wrong": [
+            {
+              "option": "16 coins",
+              "text": "This picture has only 16 coins. You need 17: count again."
+            },
+            {
+              "option": "18 coins",
+              "text": "This picture has 18 coins. That is more than 17."
+            },
+            {
+              "option": "19 coins",
+              "text": "This picture has 19 coins. That is more than 17."
+            }
+          ],
+          "right": "17 coins. The first two rows make 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen.",
+          "say": "q-which-picture-shows-17-coins",
+          "optionPics": {
+            "16 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "17 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "18 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "19 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 16 cubes?",
+          "answer": "16 cubes",
+          "wrong": [
+            {
+              "option": "17 cubes",
+              "text": "This picture has 17 cubes. That is more than 16."
+            },
+            {
+              "option": "18 cubes",
+              "text": "This picture has 18 cubes. That is more than 16."
+            },
+            {
+              "option": "19 cubes",
+              "text": "This picture has 19 cubes. That is more than 16."
+            }
+          ],
+          "right": "16 cubes. The first train has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen.",
+          "say": "q-which-picture-shows-16-cubes",
+          "optionPics": {
+            "16 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green"
+                ],
+                [
+                  "red",
+                  "red",
+                  "red",
+                  "red",
+                  "red",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "17 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green"
+                ],
+                [
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "18 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue"
+                ],
+                [
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "19 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green"
+                ],
+                [
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow",
+                  "yellow"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 18 mooncakes?",
+          "answer": "18 mooncakes",
+          "wrong": [
+            {
+              "option": "15 mooncakes",
+              "text": "This picture has only 15 mooncakes. You need 18: count again."
+            },
+            {
+              "option": "16 mooncakes",
+              "text": "This picture has only 16 mooncakes. You need 18: count again."
+            },
+            {
+              "option": "17 mooncakes",
+              "text": "This picture has only 17 mooncakes. You need 18: count again."
+            }
+          ],
+          "right": "18 mooncakes. The full ten frame has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen.",
+          "say": "q-which-picture-shows-18-mooncakes",
+          "optionPics": {
+            "15 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                null,
+                null,
+                null,
+                null,
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            },
+            "16 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null
+              ]
+            },
+            "17 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                null,
+                "mooncake"
+              ]
+            },
+            "18 mooncakes": {
+              "kind": "frame",
+              "cells": [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                null,
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number tells how many coins there are?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "18",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "20",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "19. The full ten frame has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen. There are 19 coins.",
+          "say": "q-which-number-tells-how-many-coins-there-are",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 20 stars?",
+          "answer": "20 stars",
+          "wrong": [
+            {
+              "option": "17 stars",
+              "text": "This picture has only 17 stars. You need 20: count again."
+            },
+            {
+              "option": "18 stars",
+              "text": "This picture has only 18 stars. You need 20: count again."
+            },
+            {
+              "option": "19 stars",
+              "text": "This picture has only 19 stars. You need 20: count again."
+            }
+          ],
+          "right": "20 stars. The first two rows make 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+          "say": "q-which-picture-shows-20-stars",
+          "optionPics": {
+            "17 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "18 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "19 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "20 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ],
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number tells how many cubes there are?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "19",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "20",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "18. The first train has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen. There are 18 cubes.",
+          "say": "q-which-number-tells-how-many-cubes-there-are",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ],
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,11 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - cubes: connecting cubes, towers side by side (each tower from the bottom), or one train lying across (`across`);
  * - box: a wooden box holding `n` lanterns (0 to 5);
  * - pair: two rows to compare (Topic 2), the top row and the bottom row; `match`: lined up in columns, each pair joined
- *   by a dotted line (compare by matching); otherwise spaced differently, so they must be counted. */
+ *   by a dotted line (compare by matching); otherwise spaced differently, so they must be counted;
+ * - frame with 20 cells: two ten frames, one above the other (Topic 9);
+ * - cubes `across` with several towers: one train per tower, one above the other (Topic 9);
+ * - chart: the numbers 1 to 20 in two rows of 10, `hide` shown as empty boxes, `mark` shaded (Topic 9);
+ * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
   | { kind: "strings"; rows: LanternColour[][] }
@@ -32,7 +36,9 @@ export type CountPic =
   | { kind: "graph"; rows: [Thing, number][] }
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
-  | { kind: "trainAway"; n: number; k: number; colour: CubeColour };
+  | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
+  | { kind: "chart"; hide: number[]; mark: number[] }
+  | { kind: "line"; from: number; to: number; labels: number[]; box: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -76,23 +82,27 @@ function litLantern(x: number, y: number, i: number, colour: LanternColour = "re
 
 /** A frame of boxes (a five frame), lacquered wood with gold studs; each box empty or holding one thing. */
 function frame(cells: (Thing | null)[]): string {
-  // a five frame, or a ten frame (two rows of 5)
-  const cols = Math.min(5, cells.length), lines = Math.ceil(cells.length / cols);
-  const cw = 44, ch = 54, b = 7, W = cols * cw + 2 * b, H = lines * ch + 2 * b;
+  // a five frame, a ten frame (two rows of 5), or two ten frames one above the other (20 cells)
+  const cols = Math.min(5, cells.length), cw = 44, ch = 54, b = 7, gap = 14;
+  const parts = cells.length === 20 ? [cells.slice(0, 10), cells.slice(10)] : [cells];
+  const lines = Math.ceil(parts[0].length / cols), W = cols * cw + 2 * b, FH = lines * ch + 2 * b, H = parts.length * FH + (parts.length - 1) * gap;
   let s = defs;
-  s += `<rect x="2" y="5" width="${W}" height="${H}" rx="8" fill="#2b124826"/>`; // soft shadow
-  s += `<rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="${WOOD}" ${S}/>`;
-  s += `<path d="M6 3.2H${W - 6}" stroke="${WOOD_HI}" stroke-width="1.6" stroke-linecap="round"/><path d="M6 ${H - 3.2}H${W - 6}" stroke="${WOOD_LO}" stroke-width="1.6" stroke-linecap="round"/>`;
-  cells.forEach((t, i) => {
-    const x = b + (i % cols) * cw + 2, y = b + Math.floor(i / cols) * ch + 2, w = cw - 4, h = ch - 4;
-    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CELL}" stroke="${WOOD_LO}" stroke-width="1.4"/>`;
-    s += `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="5" rx="2" fill="#6e2f1f14"/>`; // the box's inner shade
-    if (t === "lantern") s += litLantern(x + w / 2, y + 3, i);
-    else if (t) s += thing(t, x + w / 2, y + h / 2 + 1, 0.95, i);
+  parts.forEach((part, f) => {
+    const oy = f * (FH + gap);
+    s += `<rect x="2" y="${oy + 5}" width="${W}" height="${FH}" rx="8" fill="#2b124826"/>`; // soft shadow
+    s += `<rect x="0" y="${oy}" width="${W}" height="${FH}" rx="8" fill="${WOOD}" ${S}/>`;
+    s += `<path d="M6 ${oy + 3.2}H${W - 6}" stroke="${WOOD_HI}" stroke-width="1.6" stroke-linecap="round"/><path d="M6 ${oy + FH - 3.2}H${W - 6}" stroke="${WOOD_LO}" stroke-width="1.6" stroke-linecap="round"/>`;
+    part.forEach((t, j) => {
+      const i = f * 10 + j, x = b + (j % cols) * cw + 2, y = oy + b + Math.floor(j / cols) * ch + 2, w = cw - 4, h = ch - 4;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CELL}" stroke="${WOOD_LO}" stroke-width="1.4"/>`;
+      s += `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="5" rx="2" fill="#6e2f1f14"/>`; // the box's inner shade
+      if (t === "lantern") s += litLantern(x + w / 2, y + 3, i);
+      else if (t) s += thing(t, x + w / 2, y + h / 2 + 1, 0.95, i);
+    });
+    for (const [x, y] of [[4.5, oy + 4.5], [W - 4.5, oy + 4.5], [4.5, oy + FH - 4.5], [W - 4.5, oy + FH - 4.5]]) s += `<circle cx="${x}" cy="${y}" r="2.2" fill="${C.gold}" stroke="${INK}" stroke-width="1"/>`;
   });
-  for (const [x, y] of [[4.5, 4.5], [W - 4.5, 4.5], [4.5, H - 4.5], [W - 4.5, H - 4.5]]) s += `<circle cx="${x}" cy="${y}" r="2.2" fill="${C.gold}" stroke="${INK}" stroke-width="1"/>`;
-  const n = cells.filter(Boolean).length;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(cells.filter((c): c is Thing => !!c))} on a ${cells.length === 10 ? "ten frame" : `frame of ${cells.length} boxes`}${n ? "" : ": all empty"}.">${s}</svg>`;
+  const n = cells.filter(Boolean).length, where = cells.length === 20 ? "two ten frames" : cells.length === 10 ? "a ten frame" : `a frame of ${cells.length} boxes`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(cells.filter((c): c is Thing => !!c))} on ${where}${n ? "" : ": all empty"}.">${s}</svg>`;
 }
 
 // ---- things to count (M9) ----
@@ -238,7 +248,10 @@ function cube(c: CubeColour, x: number, y: number, top: boolean, side: boolean):
 function cubes(towers: CubeColour[][], across = false, slots = 5): string {
   const w = 26;
   let W: number, H: number, s = "";
-  if (across) {
+  if (across && towers.length > 1) { // trains one above the other, each from the left
+    W = slots * w + 46; H = towers.length * 50 + 24;
+    towers.forEach((t, ti) => { for (let i = t.length - 1; i >= 0; i--) s += cube(t[i], 23 + i * w, 22 + ti * 50, true, i === t.length - 1); });
+  } else if (across) {
     const row = towers.flat();
     W = Math.max(slots, row.length) * w + 46; H = 74;
     const x0 = (W - row.length * w) / 2;
@@ -252,8 +265,8 @@ function cubes(towers: CubeColour[][], across = false, slots = 5): string {
       for (let i = 0; i < t.length; i++) s += cube(t[i], x, H - 12 - (i + 1) * w, i === t.length - 1, true);
     });
   }
-  const n = towers.flat().length, many = towers.length > 1 && !across;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${many ? `${towers.length} towers of cubes: ${towers.map((t) => t.length).join(" and ")}` : `${n} ${n === 1 ? "cube" : "cubes"}`}.">`
+  const n = towers.flat().length, many = towers.length > 1;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${many ? `${towers.length} ${across ? "trains" : "towers"} of cubes: ${towers.map((t) => t.length).join(" and ")}` : `${n} ${n === 1 ? "cube" : "cubes"}`}.">`
     + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`
     + `<path d="M12 ${H - 11}H${W - 12}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>${s}</svg>`;
 }
@@ -372,6 +385,33 @@ function trainAway(n: number, k: number, c: CubeColour): string {
     + `<path d="M12 ${H - 11}H${W - 12}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>${s}</svg>`;
 }
 
+/** A number chart: 1 to 20 in two rows of 10 on a paper card; hidden numbers are empty boxes, marked ones shaded gold. */
+function chart(hide: number[], mark: number[]): string {
+  const cw = 30, ch = 34, W = 10 * cw + 20, H = 2 * ch + 20;
+  let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let n = 1; n <= 20; n++) {
+    const x = 10 + ((n - 1) % 10) * cw, y = 10 + Math.floor((n - 1) / 10) * ch, hidden = hide.includes(n), marked = mark.includes(n);
+    s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${hidden ? "#ffffff" : marked ? "#f6d55c" : "#f6ecd6"}" stroke="${hidden ? INK : "#c9b48a"}" stroke-width="${hidden ? 1.6 : 1.1}"${hidden ? ' stroke-dasharray="3 2.5"' : ""}/>`;
+    if (!hidden) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${n}</text>`;
+  }
+  const said = [hide.length ? `${hide.length === 1 ? "one box is" : `${hide.length} boxes are`} empty` : "", mark.length ? `${mark.length === 1 ? "one number is" : `${mark.length} numbers are`} shaded` : ""].filter(Boolean).join(", ");
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number chart from 1 to 20${said ? `: ${said}` : ""}.">${s}</svg>`;
+}
+
+/** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
+ * empty box under the tick of `box`. */
+function line(from: number, to: number, labels: number[], box: number): string {
+  const step = 34, W = (to - from) * step + 76, H = 92, y = 34, x = (n: number) => 38 + (n - from) * step;
+  let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let n = from; n <= to; n++) {
+    s += `<path d="M${x(n)} ${y - 8}V${y + 8}" ${S2}/>`;
+    if (n === box) s += `<circle cx="${x(n)}" cy="${y}" r="5" fill="${C.gold}" ${S2} stroke-width="1.4"/><rect x="${x(n) - 14}" y="${y + 16}" width="28" height="26" rx="4" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
+    else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${n}</text>`;
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")} and an empty box.">${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -413,5 +453,7 @@ export function countPic(p: CountPic): string {
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
+    case "chart": return chart(p.hide, p.mark);
+    case "line": return line(p.from, p.to, p.labels, p.box);
   }
 }

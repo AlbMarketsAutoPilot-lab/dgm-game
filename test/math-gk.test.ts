@@ -30,6 +30,7 @@ function countIn(p: CountPic, what: string): number {
     case "sum": return [...p.a, ...p.b].filter(is).length;
     case "away": return is(p.t) ? p.n - p.k : 0;
     case "trainAway": return p.n - p.k;
+    case "chart": case "line": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -54,6 +55,26 @@ function check(q: Question): void {
     throw new Error(`a sentence this test does not know: ${t}`);
   };
   const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
+  // ---- Topic 9: the number chart (1 to 20) and the number line, worked out from the picture's own data ----
+  if (q.pic?.kind === "chart") {
+    const { hide, mark } = q.pic;
+    if (q.question === "Which number is missing from the chart?") { expect(hide).toHaveLength(1); return exactlyOne((o) => o === String(hide[0])); }
+    if (q.question === "Which numbers are missing from the chart?") { expect(hide).toHaveLength(2); return exactlyOne((o) => o === hide.join(", ")); }
+    if ((m = /^What number comes right (after|before) the shaded number\?$/.exec(q.question))) { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] + (m![1] === "after" ? 1 : -1)); }
+    if ((m = /^Start at the shaded number\. Count forward (\d+) more\. Where do you stop\?$/.exec(q.question))) { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] + Number(m![1])); }
+    if (q.question === "The shaded numbers count forward. Which numbers go in the two empty boxes?") {
+      const l = mark[mark.length - 1];
+      expect([mark.every((x, i) => i === 0 || x === mark[i - 1] + 1), hide]).toEqual([true, [l + 1, l + 2]]);
+      return exactlyOne((o) => o === hide.join(", "));
+    }
+    throw new Error(`a chart question this test does not know: ${q.question}`);
+  }
+  if (q.pic?.kind === "line") {
+    const { from, to, labels, box } = q.pic;
+    expect([labels.length > 1, labels.includes(box), box >= from && box <= to, labels.every((x) => x >= from && x <= to)]).toEqual([true, false, true, true]);
+    expect(q.question).toBe("Which number goes in the empty box on the number line?");
+    return exactlyOne((o) => Number(o) === box);
+  }
   // ---- Topic 8: related facts, missing parts on a ten frame ----
   if ((m = /^(\d+) \+ (\d+) = (\d+), so \3 − \2 = ___$/.exec(q.question))) { expect(Number(m[1]) + Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) === Number(m![3]) - Number(m![2])); }
   if ((m = /^(\d+) − (\d+) = (\d+), so \3 \+ ___ = \1$/.exec(q.question))) { expect(Number(m[1]) - Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) + Number(m![3]) === Number(m![1])); }
@@ -218,7 +239,10 @@ function check(q: Question): void {
     expect([countIn(q.pic!, m[3]) === Number(m[2]) || SING.get(m[3]) !== undefined, countIn(q.pic!, m[3]) + countIn(q.pic!, m[4])]).toEqual([true, Number(m[1])]);
     return exactlyOne((o) => Number(o) === countIn(q.pic!, m![5]));
   }
-  if ((m = /^(\d+) is (\d+) and ___\.$/.exec(q.question))) return exactlyOne((o) => Number(o) + Number(m![2]) === Number(m![1]));
+  if ((m = /^(\d+) is (\d+) and ___\.$/.exec(q.question))) {
+    if (q.pic) expect([q.pic.kind === "frame" && q.pic.cells.filter(Boolean).length, q.pic.kind === "frame" && q.pic.cells.slice(0, 10).every(Boolean)]).toEqual([Number(m[1]), Number(m[2]) === 10]);
+    return exactlyOne((o) => Number(o) + Number(m![2]) === Number(m![1]));
+  }
   if ((m = /^Which pair makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o.split(" and ").map(Number).reduce((x, y) => x + y) === Number(m![1]));
   if ((m = /^Count forward: ([\d, ]+), ___, ___\. Which numbers come next\?$/.exec(q.question))) { const l = Number(m[1].split(", ").pop()); return exactlyOne((o) => o === `${l + 1}, ${l + 2}`); }
   // ---- Topic 4: count then compare, counting back, one more / one less ----
