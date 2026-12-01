@@ -1,0 +1,460 @@
+{
+  "id": "gk-12.2.3",
+  "number": "12.2.3",
+  "name": "Sort circles",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sorting circles",
+      "text": "Put the circles together: every shape that is round all the way, big or small, of any colour. Ovals and half circles go in another group."
+    },
+    {
+      "heading": "Example",
+      "text": "A star has 5 points: it is not a circle, a triangle, a square, a rectangle or a hexagon. It is **a star**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape belongs with the circles?",
+          "answer": "a pink circle",
+          "wrong": [
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has 6 straight sides and 6 corners. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "a blue rectangle",
+              "text": "This shape has 4 straight sides and 4 corners. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "an orange triangle",
+              "text": "This shape has 3 straight sides and 3 corners. A circle is round all the way, with no straight sides and no corners."
+            }
+          ],
+          "right": "a pink circle. It is a circle: it is round all the way, with no straight sides and no corners.",
+          "say": "q-which-shape-belongs-with-the-circles",
+          "optionPics": {
+            "a pink circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "a blue rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 0,
+              "rot": 0
+            },
+            "an orange triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 2,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "circle",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 3,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 5,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many circles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Some circles were left out: they can be turned, big or small, of any colour."
+            },
+            {
+              "option": "3",
+              "text": "You counted shapes that are not circles. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "4",
+              "text": "You counted shapes that are not circles. A circle is round all the way, with no straight sides and no corners."
+            }
+          ],
+          "right": "2. A circle is round all the way, with no straight sides and no corners. There are 2 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "circle",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "oval",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 0,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which group has only circles?",
+          "answer": "three circles",
+          "wrong": [
+            {
+              "option": "two circles and a hexagon",
+              "text": "Not this group: it has a hexagon. This shape has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "two circles and a triangle",
+              "text": "Not this group: it has a triangle. This shape has 3 straight sides and 3 corners."
+            },
+            {
+              "option": "two circles and a square",
+              "text": "Not this group: it has a square. This shape has 4 straight sides and 4 corners."
+            }
+          ],
+          "right": "three circles. All three shapes are circles: round all the way, big or small.",
+          "say": "q-which-group-has-only-circles",
+          "optionPics": {
+            "three circles": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 0,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 1,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 2,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and a hexagon": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 2,
+                  "rot": 0
+                },
+                {
+                  "s": "hexagon",
+                  "c": 3,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 4,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and a triangle": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 0,
+                  "rot": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 1,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 2,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and a square": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 4,
+                  "rot": 0
+                },
+                {
+                  "s": "square",
+                  "c": 5,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 0,
+                  "rot": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many circles are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Some circles were left out: they can be turned, big or small, of any colour."
+            },
+            {
+              "option": "4",
+              "text": "You counted shapes that are not circles. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "5",
+              "text": "You counted shapes that are not circles. A circle is round all the way, with no straight sides and no corners."
+            }
+          ],
+          "right": "3. A circle is round all the way, with no straight sides and no corners. There are 3 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "semicircle",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "oval",
+                "c": 5,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 4,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sort the shapes. How many are not circles?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Some were left out: an oval or a half circle is not a circle either."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many circles there are. Count the other shapes."
+            },
+            {
+              "option": "4",
+              "text": "Some were left out: an oval or a half circle is not a circle either."
+            }
+          ],
+          "right": "5. There are 3 circles. The other shapes are not circles: 5 of them.",
+          "say": "q-sort-the-shapes-how-many-are-not-circles",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "circle",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "oval",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "triangle",
+                "c": 0,
+                "rot": 180
+              },
+              {
+                "s": "semicircle",
+                "c": 5,
+                "rot": 0
+              },
+              {
+                "s": "circle",
+                "c": 4,
+                "rot": 0
+              },
+              {
+                "s": "oval",
+                "c": 3,
+                "rot": 0
+              },
+              {
+                "s": "hexagon",
+                "c": 2,
+                "rot": 180
+              },
+              {
+                "s": "circle",
+                "c": 1,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which group has only circles?",
+          "answer": "three circles",
+          "wrong": [
+            {
+              "option": "two circles and a half circle",
+              "text": "Not this group: it has a half circle. This is half a circle: one curved side and one straight side."
+            },
+            {
+              "option": "two circles and an oval",
+              "text": "Not this group: it has an oval. This is an oval: it is round, but stretched long."
+            },
+            {
+              "option": "two circles and an octagon",
+              "text": "Not this group: it has an octagon. This shape has 8 straight sides and 8 corners."
+            }
+          ],
+          "right": "three circles. All three shapes are circles: round all the way, big or small.",
+          "say": "q-which-group-has-only-circles",
+          "optionPics": {
+            "three circles": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 0,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 1,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 2,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and a half circle": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "semicircle",
+                  "c": 2,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 3,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 4,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and an oval": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 4,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 5,
+                  "rot": 0
+                },
+                {
+                  "s": "oval",
+                  "c": 0,
+                  "rot": 0
+                }
+              ]
+            },
+            "two circles and an octagon": {
+              "kind": "shapes",
+              "items": [
+                {
+                  "s": "circle",
+                  "c": 0,
+                  "rot": 0
+                },
+                {
+                  "s": "circle",
+                  "c": 1,
+                  "rot": 0
+                },
+                {
+                  "s": "octagon",
+                  "c": 2,
+                  "rot": 0
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

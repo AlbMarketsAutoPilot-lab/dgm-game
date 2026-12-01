@@ -1,0 +1,257 @@
+{
+  "id": "gk-12.7.5",
+  "number": "12.7.5",
+  "name": "In front of and behind",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "In front of, behind",
+      "text": "A thing in front of another is nearer to you and hides part of it. A thing behind another is at its back, partly hidden."
+    },
+    {
+      "heading": "Example",
+      "text": "A cat sleeps **under** the table, a lamp hangs **over** it, and a chair stands **at its side**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which thing is behind the ice cream?",
+          "answer": "the gift",
+          "wrong": [
+            {
+              "option": "the candle",
+              "text": "The candle is not behind the ice cream. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the dice",
+              "text": "The dice is not behind the ice cream. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the can",
+              "text": "The can is not behind the ice cream. Behind means at its back, partly hidden by it."
+            }
+          ],
+          "right": "the gift. The gift stands at the back of the ice cream, partly hidden by it.",
+          "say": "q-which-thing-is-behind-the-ice-cream",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "die",
+                "orange"
+              ],
+              [
+                "can",
+                "candle"
+              ],
+              [
+                "icecream",
+                "gift"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which thing is in front of the can?",
+          "answer": "the ice cream",
+          "wrong": [
+            {
+              "option": "the candle",
+              "text": "The candle is not in front of the can. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the orange",
+              "text": "The orange is not in front of the can. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the party hat",
+              "text": "The party hat is not in front of the can. In front of means nearer to you, hiding part of it."
+            }
+          ],
+          "right": "the ice cream. The ice cream stands before the can and hides part of it.",
+          "say": "q-which-thing-is-in-front-of-the-can",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "partyhat",
+                "candle"
+              ],
+              [
+                "icecream",
+                "can"
+              ],
+              [
+                "orange",
+                "die"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which thing is behind the candle?",
+          "answer": "the orange",
+          "wrong": [
+            {
+              "option": "the party hat",
+              "text": "The party hat is not behind the candle. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the ice cream",
+              "text": "The ice cream is not behind the candle. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the can",
+              "text": "The can is not behind the candle. Behind means at its back, partly hidden by it."
+            }
+          ],
+          "right": "the orange. The orange stands at the back of the candle, partly hidden by it.",
+          "say": "q-which-thing-is-behind-the-candle",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "can",
+                "icecream"
+              ],
+              [
+                "candle",
+                "orange"
+              ],
+              [
+                "partyhat",
+                "gift"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which thing is in front of the candle?",
+          "answer": "the ball",
+          "wrong": [
+            {
+              "option": "the orange",
+              "text": "The orange is not in front of the candle. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the dice",
+              "text": "The dice is not in front of the candle. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the can",
+              "text": "The can is not in front of the candle. In front of means nearer to you, hiding part of it."
+            }
+          ],
+          "right": "the ball. The ball stands before the candle and hides part of it.",
+          "say": "q-which-thing-is-in-front-of-the-candle",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "icecream",
+                "die"
+              ],
+              [
+                "ball",
+                "candle"
+              ],
+              [
+                "orange",
+                "can"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which thing is behind the can?",
+          "answer": "the orange",
+          "wrong": [
+            {
+              "option": "the dice",
+              "text": "The dice is not behind the can. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the party hat",
+              "text": "The party hat is not behind the can. Behind means at its back, partly hidden by it."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is not behind the can. Behind means at its back, partly hidden by it."
+            }
+          ],
+          "right": "the orange. The orange stands at the back of the can, partly hidden by it.",
+          "say": "q-which-thing-is-behind-the-can",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "partyhat",
+                "candle"
+              ],
+              [
+                "gift",
+                "die"
+              ],
+              [
+                "can",
+                "orange"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which thing is in front of the orange?",
+          "answer": "the ball",
+          "wrong": [
+            {
+              "option": "the ice cream",
+              "text": "The ice cream is not in front of the orange. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is not in front of the orange. In front of means nearer to you, hiding part of it."
+            },
+            {
+              "option": "the gift",
+              "text": "The gift is not in front of the orange. In front of means nearer to you, hiding part of it."
+            }
+          ],
+          "right": "the ball. The ball stands before the orange and hides part of it.",
+          "say": "q-which-thing-is-in-front-of-the-orange",
+          "pic": {
+            "kind": "depth",
+            "pairs": [
+              [
+                "ball",
+                "orange"
+              ],
+              [
+                "die",
+                "icecream"
+              ],
+              [
+                "gift",
+                "candle"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

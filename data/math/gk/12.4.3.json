@@ -1,0 +1,315 @@
+{
+  "id": "gk-12.4.3",
+  "number": "12.4.3",
+  "name": "Select two-dimensional shapes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Flat shapes",
+      "text": "A circle is round all the way, with no corners. A triangle is closed, with 3 straight sides and 3 corners. A square has 4 equal sides and 4 square corners. A rectangle has 4 sides and 4 square corners. A hexagon has 6 sides and 6 corners."
+    },
+    {
+      "heading": "Turned or coloured",
+      "text": "A shape stays the same shape when it is turned, big or small, or of another colour. Look at its sides and corners, not its colour."
+    },
+    {
+      "heading": "Example",
+      "text": "A star has 5 points: it is not a circle, a triangle, a square, a rectangle or a hexagon. It is **a star**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a hexagon?",
+          "answer": "a purple hexagon",
+          "wrong": [
+            {
+              "option": "a green oval",
+              "text": "This shape is round, with no straight sides. A hexagon has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "a blue square",
+              "text": "This shape has 4 straight sides and 4 corners. A hexagon has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "a yellow rectangle",
+              "text": "This shape has 4 straight sides and 4 corners. A hexagon has 6 straight sides and 6 corners."
+            }
+          ],
+          "right": "a purple hexagon. It is a hexagon: it has 6 straight sides and 6 corners.",
+          "say": "q-which-shape-is-a-hexagon",
+          "optionPics": {
+            "a purple hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 5,
+              "rot": 0
+            },
+            "a green oval": {
+              "kind": "flat",
+              "s": "oval",
+              "c": 1,
+              "rot": 0
+            },
+            "a blue square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 0,
+              "rot": 0
+            },
+            "a yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a square?",
+          "answer": "a purple square",
+          "wrong": [
+            {
+              "option": "an orange pentagon",
+              "text": "This shape has 5 straight sides and 5 corners. A square has 4 equal sides and 4 square corners."
+            },
+            {
+              "option": "a blue circle",
+              "text": "This shape is round, with no straight sides. A square has 4 equal sides and 4 square corners."
+            },
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has 6 straight sides and 6 corners. A square has 4 equal sides and 4 square corners."
+            }
+          ],
+          "right": "a purple square. It is a square: it has 4 equal sides and 4 square corners.",
+          "say": "q-which-shape-is-a-square",
+          "optionPics": {
+            "a purple square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 5,
+              "rot": 0
+            },
+            "an orange pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 2,
+              "rot": 0
+            },
+            "a blue circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 0,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a triangle?",
+          "answer": "a purple triangle",
+          "wrong": [
+            {
+              "option": "a green trapezoid",
+              "text": "This shape has 4 straight sides and 4 corners. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "an orange shape with a curved side",
+              "text": "One of its sides is curved, not straight. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "a yellow half circle",
+              "text": "This is half a circle: one curved side and one straight side. A triangle is closed, with 3 straight sides and 3 corners."
+            }
+          ],
+          "right": "a purple triangle. It is a triangle: it is closed, with 3 straight sides and 3 corners.",
+          "say": "q-which-shape-is-a-triangle",
+          "optionPics": {
+            "a purple triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 5,
+              "rot": 200
+            },
+            "a green trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 1,
+              "rot": 180
+            },
+            "an orange shape with a curved side": {
+              "kind": "flat",
+              "s": "curvedTriangle",
+              "c": 2,
+              "rot": 0
+            },
+            "a yellow half circle": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 3,
+              "rot": 15
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a circle?",
+          "answer": "a yellow circle",
+          "wrong": [
+            {
+              "option": "a purple shape with a curved side",
+              "text": "One of its sides is curved, not straight. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "an orange octagon",
+              "text": "This shape has 8 straight sides and 8 corners. A circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "a pink half circle",
+              "text": "This is half a circle: one curved side and one straight side. A circle is round all the way, with no straight sides and no corners."
+            }
+          ],
+          "right": "a yellow circle. It is a circle: it is round all the way, with no straight sides and no corners.",
+          "say": "q-which-shape-is-a-circle",
+          "optionPics": {
+            "a yellow circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple shape with a curved side": {
+              "kind": "flat",
+              "s": "curvedTriangle",
+              "c": 5,
+              "rot": 180
+            },
+            "an orange octagon": {
+              "kind": "flat",
+              "s": "octagon",
+              "c": 2,
+              "rot": 15
+            },
+            "a pink half circle": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 4,
+              "rot": 200
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is a rectangle?",
+          "answer": "a green rectangle",
+          "wrong": [
+            {
+              "option": "an orange slanted shape",
+              "text": "Its corners are not square corners. A rectangle has 4 straight sides and 4 square corners."
+            },
+            {
+              "option": "a yellow diamond",
+              "text": "Its corners are not square corners. A rectangle has 4 straight sides and 4 square corners."
+            },
+            {
+              "option": "a blue trapezoid",
+              "text": "Its corners are not square corners. A rectangle has 4 straight sides and 4 square corners."
+            }
+          ],
+          "right": "a green rectangle. It is a rectangle: it has 4 straight sides and 4 square corners.",
+          "say": "q-which-shape-is-a-rectangle",
+          "optionPics": {
+            "a green rectangle": {
+              "kind": "flat",
+              "s": "rectangle2",
+              "c": 1,
+              "rot": 0
+            },
+            "an orange slanted shape": {
+              "kind": "flat",
+              "s": "parallelogram",
+              "c": 2,
+              "rot": 200
+            },
+            "a yellow diamond": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 3,
+              "rot": 200
+            },
+            "a blue trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 0,
+              "rot": 15
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is a hexagon?",
+          "answer": "an orange hexagon",
+          "wrong": [
+            {
+              "option": "a yellow trapezoid",
+              "text": "This shape has 4 straight sides and 4 corners. A hexagon has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "a purple circle",
+              "text": "This shape is round, with no straight sides. A hexagon has 6 straight sides and 6 corners."
+            },
+            {
+              "option": "a green octagon",
+              "text": "This shape has 8 straight sides and 8 corners. A hexagon has 6 straight sides and 6 corners."
+            }
+          ],
+          "right": "an orange hexagon. It is a hexagon: it has 6 straight sides and 6 corners.",
+          "say": "q-which-shape-is-a-hexagon",
+          "optionPics": {
+            "an orange hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 2,
+              "rot": 30
+            },
+            "a yellow trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 3,
+              "rot": 15
+            },
+            "a purple circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 5,
+              "rot": 0
+            },
+            "a green octagon": {
+              "kind": "flat",
+              "s": "octagon",
+              "c": 1,
+              "rot": 180
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

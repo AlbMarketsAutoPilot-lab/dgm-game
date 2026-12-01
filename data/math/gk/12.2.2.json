@@ -1,0 +1,292 @@
+{
+  "id": "gk-12.2.2",
+  "number": "12.2.2",
+  "name": "Triangles",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Triangles",
+      "text": "A triangle has 3 straight sides and 3 corners, and it is closed: its sides all meet. A shape with a curved side, or with a gap, is not a triangle."
+    },
+    {
+      "heading": "Turned or coloured",
+      "text": "A shape stays the same shape when it is turned, big or small, or of another colour. Look at its sides and corners, not its colour."
+    },
+    {
+      "heading": "Example",
+      "text": "A star has 5 points: it is not a circle, a triangle, a square, a rectangle or a hexagon. It is **a star**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a triangle?",
+          "answer": "a pink triangle",
+          "wrong": [
+            {
+              "option": "a yellow rectangle",
+              "text": "This shape has 4 straight sides and 4 corners. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "a blue hexagon",
+              "text": "This shape has 6 straight sides and 6 corners. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "an orange square",
+              "text": "This shape has 4 straight sides and 4 corners. A triangle is closed, with 3 straight sides and 3 corners."
+            }
+          ],
+          "right": "a pink triangle. It is a triangle: it is closed, with 3 straight sides and 3 corners.",
+          "say": "q-which-shape-is-a-triangle",
+          "optionPics": {
+            "a pink triangle": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "a blue hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 0,
+              "rot": 0
+            },
+            "an orange square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 2,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many sides does a triangle have?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Not 1: a triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "2",
+              "text": "Not 2: a triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "4",
+              "text": "Not 4: a triangle is closed, with 3 straight sides and 3 corners."
+            }
+          ],
+          "right": "3. A triangle is closed, with 3 straight sides and 3 corners.",
+          "say": "q-how-many-sides-does-a-triangle-have"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is not a triangle?",
+          "answer": "a purple open shape",
+          "wrong": [
+            {
+              "option": "a pink triangle",
+              "text": "This is a triangle: it is closed, with 3 straight sides and 3 corners. A turn or a colour does not change a shape."
+            },
+            {
+              "option": "a blue triangle",
+              "text": "This is a triangle: it is closed, with 3 straight sides and 3 corners. A turn or a colour does not change a shape."
+            },
+            {
+              "option": "a yellow triangle",
+              "text": "This is a triangle: it is closed, with 3 straight sides and 3 corners. A turn or a colour does not change a shape."
+            }
+          ],
+          "right": "a purple open shape. Its sides do not all meet: it is not closed. The others are triangles, even turned or in another colour.",
+          "say": "q-which-shape-is-not-a-triangle",
+          "optionPics": {
+            "a purple open shape": {
+              "kind": "flat",
+              "s": "openTriangle",
+              "c": 5,
+              "rot": 0
+            },
+            "a pink triangle": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 4,
+              "rot": 180
+            },
+            "a blue triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 0,
+              "rot": 30
+            },
+            "a yellow triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many triangles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Some triangles were left out: they can be turned, big or small, of any colour."
+            },
+            {
+              "option": "3",
+              "text": "You counted shapes that are not triangles. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "4",
+              "text": "You counted shapes that are not triangles. A triangle is closed, with 3 straight sides and 3 corners."
+            }
+          ],
+          "right": "2. A triangle is closed, with 3 straight sides and 3 corners. There are 2 triangles.",
+          "say": "q-how-many-triangles-are-there",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "triangle2",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "triangle",
+                "c": 1,
+                "rot": 20
+              },
+              {
+                "s": "openTriangle",
+                "c": 0,
+                "rot": 20
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is a triangle?",
+          "answer": "a green triangle",
+          "wrong": [
+            {
+              "option": "a yellow shape with a curved side",
+              "text": "One of its sides is curved, not straight. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "an orange half circle",
+              "text": "This is half a circle: one curved side and one straight side. A triangle is closed, with 3 straight sides and 3 corners."
+            },
+            {
+              "option": "a blue trapezoid",
+              "text": "This shape has 4 straight sides and 4 corners. A triangle is closed, with 3 straight sides and 3 corners."
+            }
+          ],
+          "right": "a green triangle. It is a triangle: it is closed, with 3 straight sides and 3 corners.",
+          "say": "q-which-shape-is-a-triangle",
+          "optionPics": {
+            "a green triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 1,
+              "rot": 15
+            },
+            "a yellow shape with a curved side": {
+              "kind": "flat",
+              "s": "curvedTriangle",
+              "c": 3,
+              "rot": 30
+            },
+            "an orange half circle": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 2,
+              "rot": 15
+            },
+            "a blue trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 0,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many triangles are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "Some triangles were left out: they can be turned, big or small, of any colour."
+            },
+            {
+              "option": "1",
+              "text": "Some triangles were left out: they can be turned, big or small, of any colour."
+            },
+            {
+              "option": "2",
+              "text": "Some triangles were left out: they can be turned, big or small, of any colour."
+            }
+          ],
+          "right": "3. A triangle is closed, with 3 straight sides and 3 corners. There are 3 triangles.",
+          "say": "q-how-many-triangles-are-there",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "trapezoid",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "triangle2",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "triangle3",
+                "c": 0,
+                "rot": 20
+              },
+              {
+                "s": "triangle",
+                "c": 5,
+                "rot": 180
+              },
+              {
+                "s": "curvedTriangle",
+                "c": 4,
+                "rot": 180
+              },
+              {
+                "s": "openTriangle",
+                "c": 3,
+                "rot": 20
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

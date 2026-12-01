@@ -9,6 +9,24 @@ import { GK, NOUN, seeded, voiced, WORD } from "../src/math/gk";
 import { countLanternsQuiz } from "../src/math/gen-count-lanterns";
 import { vennWhere, type CountPic } from "../src/render/art-count";
 
+// ---- Topic 12: the facts of each shape, written here again (not taken from the generators) ----
+/** Flat shapes: family, straight sides, corners, curved parts, all sides equal, square corners. */
+const F: Record<string, [string | null, number, number, boolean, boolean, number]> = {
+  circle: ["circle", 0, 0, true, false, 0], oval: [null, 0, 0, true, false, 0], semicircle: [null, 1, 2, true, false, 0], triangle: ["triangle", 3, 3, false, true, 0],
+  triangle2: ["triangle", 3, 3, false, false, 1], triangle3: ["triangle", 3, 3, false, false, 0], square: ["square", 4, 4, false, true, 4], rectangle: ["rectangle", 4, 4, false, false, 4],
+  rectangle2: ["rectangle", 4, 4, false, false, 4], rhombus: [null, 4, 4, false, true, 0], trapezoid: [null, 4, 4, false, false, 0], parallelogram: [null, 4, 4, false, false, 0],
+  pentagon: [null, 5, 5, false, true, 0], hexagon: ["hexagon", 6, 6, false, true, 0], octagon: [null, 8, 8, false, true, 0], curvedTriangle: [null, 2, 3, true, false, 0], openTriangle: [null, 3, 2, false, false, 0],
+};
+/** Solid shapes: flat faces and the shape of those faces. */
+const SOL: Record<string, [number, string]> = { sphere: [0, "none"], cube: [6, "square"], cone: [1, "circle"], cylinder: [2, "circle"], box: [6, "rectangle"], pyramid: [5, "triangle"] };
+/** Things: their names and the shape they are like. */
+const THINGS: Record<string, [string, string]> = { clock: ["clock", "circle"], cookie: ["cookie", "circle"], pennant: ["flag", "triangle"], sandwich: ["sandwich", "triangle"], window: ["window", "square"],
+  frame: ["picture frame", "square"], door: ["door", "rectangle"], envelope: ["envelope", "rectangle"], honeycomb: ["honeycomb", "hexagon"], nut: ["nut", "hexagon"], ball: ["ball", "sphere"], orange: ["orange", "sphere"],
+  die: ["dice", "cube"], gift: ["gift", "cube"], icecream: ["ice cream", "cone"], partyhat: ["party hat", "cone"], can: ["can", "cylinder"], candle: ["candle", "cylinder"] };
+const nameOf = (t: string) => THINGS[t]?.[0] ?? t;
+/** The family a shape belongs to ("rectangle" also for a square: a square is a rectangle too). */
+const famIs = (k: string, fam: string) => (k in F ? F[k][0] === fam || (fam === "rectangle" && F[k][0] === "square") : k in SOL ? k === fam : false);
+
 const clip = (name: string) => existsSync(new URL(`../src/assets/voice/${name}.mp3`, import.meta.url));
 const PLURAL = new Map(Object.entries(NOUN).map(([k, [, p]]) => [p, k]));
 const SING = new Map<string, string>([...Object.values(NOUN).map(([s, p]) => [s, p] as [string, string]), ["sticker", "stickers"]]);
@@ -32,7 +50,8 @@ function countIn(p: CountPic, what: string): number {
     case "trainAway": return p.n - p.k;
     case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
     case "tenRows": return is(p.t) ? p.n : 0;
-    case "chart": case "line": throw new Error(`nothing to count in a ${p.kind}`);
+    case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
+    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -57,6 +76,54 @@ function check(q: Question): void {
     throw new Error(`a sentence this test does not know: ${t}`);
   };
   const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
+  // ---- Topic 12: shapes (every answer worked out from the pictures' data and the facts above) ----
+  {
+    const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+    /** The shape (or thing) an answer picture shows. */
+    const shapeOf = (p: CountPic) => (p.kind === "flat" || p.kind === "solid" ? p.s : p.kind === "object" ? p.o : "");
+    const flatOk = (o: string, test: (f: [string | null, number, number, boolean, boolean, number]) => boolean) => { const k = shapeOf(OP(o)); return k in F && test(F[k]); };
+    const pics = (ok: (o: string) => boolean) => { for (const o of opts) expect(OP(o), o).toBeTruthy(); return exactlyOne(ok); };
+    let r: RegExpExecArray | null;
+    if ((r = /^Which shape is (?:an? )?(circle|triangle|square|rectangle|hexagon|sphere|cube|cone|cylinder)\?$/.exec(q.question))) return pics((o) => famIs(shapeOf(OP(o)), r![1]));
+    if ((r = /^Which shape is not an? (circle|triangle|square|rectangle|hexagon)\?$/.exec(q.question))) return pics((o) => !famIs(shapeOf(OP(o)), r![1]));
+    if (q.question === "Which shape belongs with the circles?") { expect(q.pic?.kind === "shapes" && q.pic.items.every((x) => x.s === "circle")).toBe(true); return pics((o) => shapeOf(OP(o)) === "circle"); }
+    if (q.question === "Which group has only circles?") return pics((o) => { const p = OP(o); return p.kind === "shapes" && p.items.every((x) => x.s === "circle"); });
+    if (q.question === "Sort the shapes. How many are not circles?") { const p = q.pic!; if (p.kind !== "shapes") throw new Error("not shapes"); return exactlyOne((o) => Number(o) === p.items.filter((x) => x.s !== "circle").length); }
+    if (q.question === "How many shapes have curved parts?") { const p = q.pic!; if (p.kind !== "shapes") throw new Error("not shapes"); return exactlyOne((o) => Number(o) === p.items.filter((x) => F[x.s][3]).length); }
+    if ((r = /^How many (sides|corners|square corners) does an? (circle|triangle|square|rectangle|hexagon) have\?$/.exec(q.question))) {
+      const k = r[2], i = r[1] === "sides" ? 1 : r[1] === "corners" ? 2 : 5;
+      return exactlyOne((o) => Number(o) === F[k][i]);
+    }
+    if ((r = /^How many (sides|corners|square corners) does this shape have\?$/.exec(q.question))) { const k = shapeOf(q.pic!), i = r[1] === "sides" ? 1 : r[1] === "corners" ? 2 : 5; return exactlyOne((o) => Number(o) === F[k][i]); }
+    if (q.question === "Which shape has a curved side?") return pics((o) => flatOk(o, (f) => f[3]));
+    if (q.question === "Which shape has only straight sides?") return pics((o) => flatOk(o, (f) => !f[3]));
+    if (q.question === "Which shape has curved and straight sides?") return pics((o) => flatOk(o, (f) => f[3] && f[1] > 0));
+    if ((r = /^Which shape has (\d) equal sides\?$/.exec(q.question))) return pics((o) => flatOk(o, (f) => f[4] && f[1] === Number(r![1])));
+    if (q.question === "Which shape has sides that are not all equal?") return pics((o) => flatOk(o, (f) => !f[4]));
+    if ((r = /^Which shape has (\d|no) square corners?\?$/.exec(q.question))) return pics((o) => flatOk(o, (f) => f[5] === (r![1] === "no" ? 0 : Number(r![1]))));
+    if (q.question === "What is the name of this shape?") { const k = shapeOf(q.pic!); return exactlyOne((o) => F[k][0] === o); }
+    if (q.question === "What is the name of this solid shape?") return exactlyOne((o) => o === shapeOf(q.pic!));
+    if ((r = /^Which shape is (solid|flat)\?$/.exec(q.question))) return pics((o) => (r![1] === "solid" ? OP(o).kind === "solid" : OP(o).kind === "flat"));
+    if (q.question === "Which shape has no flat faces?") return pics((o) => OP(o).kind === "solid" && SOL[shapeOf(OP(o))][0] === 0);
+    if ((r = /^How many flat faces does an? (\w+) have\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === SOL[r![1]][0]);
+    if ((r = /^What flat shape (?:are the faces of a|is at the bottom of a|are the two ends of a) (\w+)\?$/.exec(q.question))) return exactlyOne((o) => o === SOL[r![1]][1]);
+    if ((r = /^What shape is the (.+)\?$/.exec(q.question))) { const p = q.pic!; if (p.kind !== "object") throw new Error("not a thing"); expect(nameOf(p.o)).toBe(r[1]); return exactlyOne((o) => famIs(p.o in THINGS ? THINGS[p.o][1] : "", o) && (THINGS[p.o][1] === o)); }
+    if ((r = /^Which thing is shaped like an? (\w+)\?$/.exec(q.question))) return pics((o) => { const p = OP(o); return p.kind === "object" && (THINGS[p.o][1] === r![1] || (r![1] === "rectangle" && THINGS[p.o][1] === "square")); });
+    if (q.question === "Which thing has the same shape as this one?") { const p = q.pic!; if (p.kind !== "object") throw new Error("not a thing"); const sh = THINGS[p.o][1];
+      return pics((o) => { const x = OP(o); return x.kind === "object" && x.o !== p.o && (THINGS[x.o][1] === sh || (sh === "rectangle" && THINGS[x.o][1] === "square") || (sh === "square" && THINGS[x.o][1] === "rectangle")); }); }
+    if ((r = /^Which (?:shape|thing) is (above|below|beside|next to|in front of|behind) the (.+)\?$/.exec(q.question))) {
+      const p = q.pic!, rel = r[1], target = r[2], find = (o: string) => o.replace(/^the /, "");
+      if (p.kind === "shelf") {
+        const at = (name: string) => { for (let y = 0; y < p.rows.length; y++) for (let x = 0; x < p.rows[y].length; x++) if (p.rows[y][x] && nameOf(p.rows[y][x]!) === name) return [y, x]; return null; };
+        const t = at(target)!;
+        expect(t).not.toBeNull();
+        return exactlyOne((o) => { const a = at(find(o)); if (!a) return false;
+          return rel === "above" ? a[1] === t[1] && a[0] === t[0] - 1 : rel === "below" ? a[1] === t[1] && a[0] === t[0] + 1 : a[0] === t[0] && Math.abs(a[1] - t[1]) === 1; });
+      }
+      if (p.kind === "depth") return exactlyOne((o) => p.pairs.some(([front, back]) => (rel === "behind" ? nameOf(front) === target && nameOf(back) === find(o) : nameOf(back) === target && nameOf(front) === find(o))));
+      throw new Error(`no scene for: ${q.question}`);
+    }
+  }
   // ---- Topic 9: the number chart (1 to 20) and the number line, worked out from the picture's own data ----
   if (q.pic?.kind === "chart") {
     const { hide, mark } = q.pic;

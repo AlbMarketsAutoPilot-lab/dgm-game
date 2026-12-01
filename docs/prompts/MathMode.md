@@ -722,6 +722,24 @@ rules for M9:
   counting ten frames, blocks and rows ("Which blocks show 27?"), groups of ten counted by tens, "Count by tens: 20,
   30, 40, ___", "Count by tens. Which number is missing? …", "Start at 20. Count forward by tens 3 times. Where do you
   stop?", "Which numbers count by tens?". Examples use eggs, beads and the numbers past 100.
+- **Geometry in Kindergarten: generators too** (owner, 1 Dec 2026, asked before Topic 12: "Yes, generators"): the
+  Kindergarten shape chapters are number-style chapters with generators like every other Kindergarten Topic, not word
+  chapters with 5 hand-written blocks; every picture is drawn from its data and the test checks every answer from it
+  against its own table of shape facts. From Grade 1 on, the Content-safety rule applies as written.
+- **Topic 12 "Identify and Describe Shapes"** (owner's list, 26 chapters 12.1.1 to 12.7.5, none created). New pictures
+  (`src/render/art-shapes.ts`): flat shapes cut out of coloured paper (circle, triangles of three kinds, square,
+  rectangles, hexagon, and the look-alikes: oval, half circle, diamond, trapezoid, slanted shape, pentagon, octagon, a
+  shape with a curved side, an open shape), shaded solid shapes (sphere, cube, cone, cylinder, and as wrong answers a
+  long box and a pyramid), things shaped like them (clock, cookie, flag, sandwich, window, picture frame, door,
+  envelope, honeycomb, nut; ball, orange, dice, gift, ice cream, party hat, can, candle), mixed groups, a wooden shelf
+  of two rows, and pairs on a table (front and back). Questions: flat or solid, "Which shape is a circle?" (turned,
+  coloured, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
+  sides, corners, curved parts, equal sides, square corners, the names of flat and solid shapes, faces ("What flat
+  shape is at the bottom of a cone?"), "What shape is the clock?", "Which thing is shaped like a cube?", "Which thing
+  has the same shape as this one?", above / below and beside / next to on the shelf (the one above is not beside), in
+  front of / behind. Never two right answers: a square is never offered for a rectangle (a square is a rectangle too),
+  the ice cream is never named in "What shape is the …?" (its name would give the cone), and only the four
+  Kindergarten solids and the long box stand on the shelves.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

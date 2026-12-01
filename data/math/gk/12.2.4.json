@@ -1,0 +1,308 @@
+{
+  "id": "gk-12.2.4",
+  "number": "12.2.4",
+  "name": "Curved parts",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Curved and straight",
+      "text": "A straight side is a line. A curved part bends, like the edge of a circle. Some shapes have only straight sides, some are curved all the way round, and some have both. A circle has no corners."
+    },
+    {
+      "heading": "Example",
+      "text": "A star has 5 points: it is not a circle, a triangle, a square, a rectangle or a hexagon. It is **a star**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has a curved side?",
+          "answer": "a pink oval",
+          "wrong": [
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has only straight sides, 6 of them."
+            },
+            {
+              "option": "a blue rectangle",
+              "text": "This shape has only straight sides, 4 of them."
+            },
+            {
+              "option": "an orange triangle",
+              "text": "This shape has only straight sides, 3 of them."
+            }
+          ],
+          "right": "a pink oval. Its edge bends: it is curved, not straight.",
+          "say": "q-which-shape-has-a-curved-side",
+          "optionPics": {
+            "a pink oval": {
+              "kind": "flat",
+              "s": "oval",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "a blue rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 0,
+              "rot": 0
+            },
+            "an orange triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 2,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many corners does a circle have?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Not 1: a circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "2",
+              "text": "Not 2: a circle is round all the way, with no straight sides and no corners."
+            },
+            {
+              "option": "3",
+              "text": "Not 3: a circle is round all the way, with no straight sides and no corners."
+            }
+          ],
+          "right": "0. A circle is round all the way, with no straight sides and no corners.",
+          "say": "q-how-many-corners-does-a-circle-have"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape has only straight sides?",
+          "answer": "a yellow square",
+          "wrong": [
+            {
+              "option": "a purple half circle",
+              "text": "This is half a circle: one curved side and one straight side."
+            },
+            {
+              "option": "a green circle",
+              "text": "Its edge bends: it is curved."
+            },
+            {
+              "option": "a pink shape with a curved side",
+              "text": "One of its sides is curved, not straight."
+            }
+          ],
+          "right": "a yellow square. Every side is a straight line.",
+          "say": "q-which-shape-has-only-straight-sides",
+          "optionPics": {
+            "a yellow square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple half circle": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 5,
+              "rot": 0
+            },
+            "a green circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 1,
+              "rot": 0
+            },
+            "a pink shape with a curved side": {
+              "kind": "flat",
+              "s": "curvedTriangle",
+              "c": 4,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many shapes have curved parts?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            },
+            {
+              "option": "4",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            },
+            {
+              "option": "5",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            }
+          ],
+          "right": "2. Look for edges that bend: circles, ovals, half circles and a shape with one curved side all have curved parts.",
+          "say": "q-how-many-shapes-have-curved-parts",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "triangle",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "triangle3",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "curvedTriangle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "rectangle",
+                "c": 5,
+                "rot": 0
+              },
+              {
+                "s": "semicircle",
+                "c": 4,
+                "rot": 20
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape has curved and straight sides?",
+          "answer": "a pink shape with a curved side",
+          "wrong": [
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has only straight sides."
+            },
+            {
+              "option": "an orange triangle",
+              "text": "This shape has only straight sides."
+            },
+            {
+              "option": "a blue square",
+              "text": "This shape has only straight sides."
+            }
+          ],
+          "right": "a pink shape with a curved side. Part of its edge is curved and part is straight.",
+          "say": "q-which-shape-has-curved-and-straight-sides",
+          "optionPics": {
+            "a pink shape with a curved side": {
+              "kind": "flat",
+              "s": "curvedTriangle",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "an orange triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 2,
+              "rot": 0
+            },
+            "a blue square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 0,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many shapes have curved parts?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            },
+            {
+              "option": "6",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            },
+            {
+              "option": "7",
+              "text": "You counted shapes with only straight sides. A curved part bends, like the edge of a circle."
+            }
+          ],
+          "right": "4. Look for edges that bend: circles, ovals, half circles and a shape with one curved side all have curved parts.",
+          "say": "q-how-many-shapes-have-curved-parts",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "hexagon",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "curvedTriangle",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "oval",
+                "c": 5,
+                "rot": 0
+              },
+              {
+                "s": "triangle",
+                "c": 4,
+                "rot": 0
+              },
+              {
+                "s": "triangle3",
+                "c": 3,
+                "rot": 20
+              },
+              {
+                "s": "circle",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "rectangle",
+                "c": 1,
+                "rot": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

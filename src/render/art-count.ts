@@ -4,6 +4,8 @@
 // Owner, 30 Nov 2026: each lantern colour has its own shape too (red round, yellow tall, green wide), so colour is never
 // alone and children who cannot tell red from green can still count.
 import { A, C, INK, S, S2 } from "./art-kit";
+import { depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
+export type { FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
 
 export type LanternColour = "red" | "yellow" | "green";
 
@@ -26,6 +28,8 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - frame with 30 cells: three ten frames (Topic 11);
  * - blocks: base-ten blocks, `tens` rods of 10 cubes and `ones` single cubes (`slots`: room for that many rods) (Topic 11);
  * - tenRows: n things in rows of ten, each row on its own strip (`rows`: room for that many rows) (Topic 11);
+ * - flat, solid, object, shapes, shelf, depth: the shapes of Topic 12 (art-shapes.ts): one flat shape, one solid shape,
+ *   one thing from the real world, flat and solid shapes mixed, a shelf (rows from the top), pairs on a table (front, back);
  * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
@@ -43,6 +47,12 @@ export type CountPic =
   | { kind: "chart"; hide: number[]; mark: number[]; to?: number }
   | { kind: "blocks"; tens: number; ones: number; slots?: number }
   | { kind: "tenRows"; t: Thing; n: number; rows?: number }
+  | { kind: "flat"; s: FlatKind; c: number; rot: number }
+  | { kind: "solid"; s: SolidKind; c: number }
+  | { kind: "object"; o: ObjectKind }
+  | { kind: "shapes"; items: { s: FlatKind | SolidKind; c: number; rot: number }[] }
+  | { kind: "shelf"; rows: (SceneItem | null)[][] }
+  | { kind: "depth"; pairs: [SceneItem, SceneItem][] }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -488,6 +498,12 @@ export function countPic(p: CountPic): string {
     case "chart": return chart(p.hide, p.mark, p.to);
     case "blocks": return blocks(p.tens, p.ones, p.slots);
     case "tenRows": return tenRows(p.t, p.n, p.rows);
+    case "flat": return oneFlat(p.s, p.c, p.rot);
+    case "solid": return oneSolid(p.s, p.c);
+    case "object": return oneObject(p.o);
+    case "shapes": return shapesGroup(p.items);
+    case "shelf": return shelf(p.rows);
+    case "depth": return depth(p.pairs);
     case "line": return line(p.from, p.to, p.labels, p.box);
   }
 }
