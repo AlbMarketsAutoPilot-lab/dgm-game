@@ -5,7 +5,7 @@
 import { existsSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
-import { GK, NOUN, seeded, WORD } from "../src/math/gk";
+import { GK, NOUN, seeded, voiced, WORD } from "../src/math/gk";
 import { countLanternsQuiz } from "../src/math/gen-count-lanterns";
 import { vennWhere, type CountPic } from "../src/render/art-count";
 
@@ -40,6 +40,8 @@ function check(q: Question): void {
   expect(q.right.startsWith(q.answer), q.right).toBe(true);
   for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
   let m: RegExpExecArray | null;
+  // voice only for picture questions and the numbers to hear (owner, 1 Dec 2026)
+  if (q.say) expect(voiced(q), q.question).toBe(true);
   // ---- Topic 2: comparing ----
   const cmp = (x: number, rel: string, y: number) => rel === "more" || rel === "greater" ? x > y : rel === "fewer" || rel === "less" ? x < y : x === y;
   /** Whether a sentence about the groups (or two numbers) is true, with `c` counting a noun. */
@@ -52,6 +54,10 @@ function check(q: Question): void {
     throw new Error(`a sentence this test does not know: ${t}`);
   };
   const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
+  // ---- Topic 8: related facts, missing parts on a ten frame ----
+  if ((m = /^(\d+) \+ (\d+) = (\d+), so \3 − \2 = ___$/.exec(q.question))) { expect(Number(m[1]) + Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) === Number(m![3]) - Number(m![2])); }
+  if ((m = /^(\d+) − (\d+) = (\d+), so \3 \+ ___ = \1$/.exec(q.question))) { expect(Number(m[1]) - Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) + Number(m![3]) === Number(m![1])); }
+  if ((m = /^(\d+) \+ ___ = (\d+)$/.exec(q.question)) && q.pic?.kind === "frame") expect(q.pic.cells.filter(Boolean).length).toBe(Number(m[1]));
   if ((m = /^Which picture has (as many|more|fewer) (.+?) (?:as|than) there are (.+)\?$/.exec(q.question))) {
     const n = countIn(q.pic!, m[3]), rel = m[1] === "as many" ? "same" : m[1];
     for (const o of opts) expect(countIn(q.optionPics![o], m[2]), o).toBe(Number(o.split(" ")[0]));

@@ -676,6 +676,16 @@ rules for M9:
   voice reads − as "minus".
 - **Topic 6 fixed:** a word problem with a picture now always tells of the things in its picture (before, a story about
   shells could show stars).
+- **The voice, changed again (owner, 1 Dec 2026):** at 12 MB for seven Topics, the owner chose to cut the voice of
+  questions written as number sentences. Voice stays for picture questions (a picture in the question or pictures as
+  the answers) and for the numbers to hear; questions with +, −, =, a blank, or numbers and no picture have no voice
+  (`voiced` in `src/math/gk.ts`, checked by the test). Clips no question uses any more are removed.
+- **Topic 8 "More Addition and Subtraction"** (owner's list, 25 chapters, and 8.9.1 "Find the missing part of 10 - ten
+  frames" created for Lesson 8-9, which lists none; 26 chapters 8.1.1 to 8.10.3): taking apart 5, 6, 7, 8, 9 and 10
+  (a cube train in two colours, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
+  way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
+  (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
+  on ten frames.
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
   pages (wording for approval).

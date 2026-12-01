@@ -1,0 +1,221 @@
+{
+  "id": "gk-8.9.1",
+  "number": "8.9.1",
+  "name": "Find the missing part of 10 - ten frames",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making 10",
+      "text": "Two parts that make 10 fill a ten frame: the full boxes are one part and the empty boxes are the other. To find the missing part, count on from the part you know until you reach ten."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Example",
+      "text": "A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more lanterns fill the ten frame?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "8 and 1 make 9, not 10."
+            },
+            {
+              "option": "3",
+              "text": "8 and 3 make 11, not 10."
+            },
+            {
+              "option": "4",
+              "text": "8 and 4 make 12, not 10."
+            }
+          ],
+          "right": "2. 8 and 2 make 10: 2 empty boxes are left to fill.",
+          "say": "q-how-many-more-lanterns-fill-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many boxes of the ten frame are empty?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "You missed some: count every empty box, in both rows."
+            },
+            {
+              "option": "2",
+              "text": "You counted too many: count only the empty boxes, once each."
+            },
+            {
+              "option": "3",
+              "text": "You counted too many: count only the empty boxes, once each."
+            }
+          ],
+          "right": "1. 9 boxes are full, and 9 and 1 make 10.",
+          "say": "q-how-many-boxes-of-the-ten-frame-are-empty",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more coins fill the ten frame?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "3 and 4 make 7, not 10."
+            },
+            {
+              "option": "5",
+              "text": "3 and 5 make 8, not 10."
+            },
+            {
+              "option": "6",
+              "text": "3 and 6 make 9, not 10."
+            }
+          ],
+          "right": "7. 3 and 7 make 10: 7 empty boxes are left to fill.",
+          "say": "q-how-many-more-coins-fill-the-ten-frame",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many boxes of the ten frame are empty?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You missed some: count every empty box, in both rows."
+            },
+            {
+              "option": "7",
+              "text": "You counted too many: count only the empty boxes, once each."
+            },
+            {
+              "option": "8",
+              "text": "You counted too many: count only the empty boxes, once each."
+            }
+          ],
+          "right": "6. 4 boxes are full, and 4 and 6 make 10.",
+          "say": "q-how-many-boxes-of-the-ten-frame-are-empty",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              null,
+              "star",
+              "star",
+              null,
+              null,
+              "star",
+              null,
+              "star",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ten frame has 10 boxes, and 3 coins are on it. How many more coins fill it?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "3 and 4 make 7, not 10."
+            },
+            {
+              "option": "5",
+              "text": "3 and 5 make 8, not 10."
+            },
+            {
+              "option": "6",
+              "text": "3 and 6 make 9, not 10."
+            }
+          ],
+          "right": "7. 3 and 7 make 10: 7 empty boxes are left to fill."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ten frame has 10 boxes, and 2 mooncakes are on it. How many more mooncakes fill it?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 10."
+            },
+            {
+              "option": "7",
+              "text": "2 and 7 make 9, not 10."
+            },
+            {
+              "option": "9",
+              "text": "2 and 9 make 11, not 10."
+            }
+          ],
+          "right": "8. 2 and 8 make 10: 8 empty boxes are left to fill."
+        }
+      ]
+    }
+  ]
+}
