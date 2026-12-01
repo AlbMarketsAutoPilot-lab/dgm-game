@@ -1,0 +1,223 @@
+{
+  "id": "gk-9.4.5",
+  "number": "9.4.5",
+  "name": "Identify numbers - up to 20",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers have names",
+      "text": "11 is eleven, 12 twelve, 13 thirteen, 14 fourteen, 15 fifteen, 16 sixteen, 17 seventeen, 18 eighteen, 19 nineteen, 20 twenty."
+    },
+    {
+      "heading": "Ten and some more",
+      "text": "The numbers from eleven to nineteen are ten and some more. They are written with a 1 first, for the ten; the second digit tells how many more. Twenty is two tens: 20."
+    },
+    {
+      "heading": "Which number tells how many",
+      "text": "Count the things, starting from the full ten. The last number you say tells how many: choose the written number with that name."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-three is two tens and 3 more: it is written **23**, the 2 first, then the 3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Choose the number thirteen.",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "This is 11, eleven. Look for thirteen: 13."
+            },
+            {
+              "option": "12",
+              "text": "This is 12, twelve. Look for thirteen: 13."
+            },
+            {
+              "option": "14",
+              "text": "This is 14, fourteen. Look for thirteen: 13."
+            }
+          ],
+          "right": "13. This is how we write thirteen.",
+          "say": "q-choose-the-number-thirteen"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Choose the number eleven.",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "This is 10, ten. Look for eleven: 11."
+            },
+            {
+              "option": "12",
+              "text": "This is 12, twelve. Look for eleven: 11."
+            },
+            {
+              "option": "13",
+              "text": "This is 13, thirteen. Look for eleven: 11."
+            }
+          ],
+          "right": "11. This is how we write eleven.",
+          "say": "q-choose-the-number-eleven"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Choose the number sixteen.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "This is 15, fifteen. Look for sixteen: 16."
+            },
+            {
+              "option": "17",
+              "text": "This is 17, seventeen. Look for sixteen: 16."
+            },
+            {
+              "option": "18",
+              "text": "This is 18, eighteen. Look for sixteen: 16."
+            }
+          ],
+          "right": "16. This is how we write sixteen.",
+          "say": "q-choose-the-number-sixteen"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number tells how many coins there are?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "16",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "18",
+              "text": "You counted a coin twice. Point to each coin only once."
+            }
+          ],
+          "right": "17. The full ten frame has 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen. There are 17 coins.",
+          "say": "q-which-number-tells-how-many-coins-there-are",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Choose the number nineteen.",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "91",
+              "text": "This is 91: its digits are the wrong way round. Nineteen is written with the 1 first, then the 9: 19."
+            },
+            {
+              "option": "20",
+              "text": "This is 20, twenty. Look for nineteen: 19."
+            },
+            {
+              "option": "17",
+              "text": "This is 17, seventeen. Look for nineteen: 19."
+            }
+          ],
+          "right": "19. This is how we write nineteen: ten and 9 more, the 1 first, then the 9.",
+          "say": "q-choose-the-number-nineteen",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number tells how many stars there are?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "18",
+              "text": "You missed some stars. Point to each star as you count."
+            },
+            {
+              "option": "19",
+              "text": "You missed a star. Point to each star as you count."
+            }
+          ],
+          "right": "20. The first two rows make 10. Count on: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty. There are 20 stars.",
+          "say": "q-which-number-tells-how-many-stars-there-are",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        }
+      ]
+    }
+  ]
+}

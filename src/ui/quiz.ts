@@ -12,8 +12,34 @@ import { artCss, artFor } from "../render/art";
 import { PUNISH, REWARD } from "../render/palette";
 import { A, C, INK } from "../render/art-kit";
 import face from "../assets/guide/mr-lin.webp";
-import { loadChapter, questionsFor, type ChapterEntry, type Level } from "../math/course";
+import { loadChapter, questionsFor, type ChapterEntry, type Level, type Question } from "../math/course";
 import { Quiz } from "../math/quiz";
+import { countPic } from "../render/art-count";
+import { switchIcon } from "./sound-switch";
+
+/** The voice clips that read questions aloud (M9, Kindergarten): part of the game's package, offline. */
+const VOICE: Record<string, string> = Object.fromEntries(
+  Object.entries(import.meta.glob<string>("../assets/voice/*.mp3", { eager: true, query: "?url", import: "default" }))
+    .map(([path, url]) => [path.slice(path.lastIndexOf("/") + 1, -4), url]),
+);
+let voice: HTMLAudioElement | null = null;
+/** The speaker button (owner-approved, 30 Nov 2026). */
+const speaker = (label: string = QT.listen) => `<button class="qz-say" aria-label="${esc(label)}">${switchIcon("fx", true)}</button>`;
+/** The correction's picture (M9): the question's picture again, or the picture answer that was picked. */
+const cpic = (q: Question, picked?: string) => {
+  const p = q.pic ?? (picked !== undefined ? q.optionPics?.[picked] : undefined);
+  return p ? `<div class="qz-cpic">${countPic(p)}</div>` : "";
+};
+/** Stops the voice (a new screen, or the quiz closed). */
+const hush = () => { voice?.pause(); voice = null; };
+/** Reads a question aloud (a tap on the speaker: it plays even with the sound effects off, as the player asked for it). */
+function say(name: string): void {
+  voice?.pause();
+  const url = VOICE[name];
+  if (!url) return;
+  voice = new Audio(url);
+  void voice.play().catch(() => undefined);
+}
 
 const pts = (n: number) => `${n} ${n === 1 ? "point" : "points"}`;
 
@@ -26,6 +52,7 @@ const QT = {
   level: { easy: "Easy", medium: "Medium", hard: "Hard" } as Record<Level, string>,
   pointsLine: (p: number, t: number) => `Points: ${p} of ${t}`,
   seeIntro: "See the introduction",
+  listen: "Listen to the question", // M9 (owner-approved, 30 Nov 2026)
   tooFast: "You are going too fast. Think a bit more.",
   right: (p: number) => `Right! You get ${pts(p)}.`,
   next: "Choose the next question",
@@ -125,10 +152,11 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     let refit: (() => void) | null = null;
     const onResize = () => refit?.();
     addEventListener("resize", onResize);
-    const close = (r: QuizResult | null) => { removeEventListener("resize", onResize); root.remove(); resolve(r); };
+    const close = (r: QuizResult | null) => { hush(); removeEventListener("resize", onResize); root.remove(); resolve(r); };
 
     function frame(body: string, buttons = "", cls = "", withLin = false): void {
       refit = null;
+      hush();
       const head = quiz && entry
         ? `<div class="qz-where"><small>${esc(entry.number)}</small> ${esc(entry.short)}</div><div class="qz-points">${esc(QT.pointsLine(quiz.points, quiz.total))}</div>`
         : `<h2 class="qz-where qz-htitle">${esc(QT.chooseTitle)}</h2>`;
@@ -206,12 +234,14 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     // the note shows only after a tap that came too fast, and "See the introduction" is here too
     function question(i: number): void {
       const q = quiz!, s = q.slots[i];
-      const opts = s.options.map((o, k) => `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
+      const pics = s.q.optionPics; // picture answers (M9): the button shows the picture, its text names it
+      const opts = s.options.map((o, k) => pics?.[o] ? `<button class="qz-opt qz-optpic" data-k="${k}" aria-label="${esc(o)}">${countPic(pics[o])}</button>` : `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
-        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${m(s.q.question)}</h2></div><p class="qz-note" role="status" hidden></p></div>
-        <div class="qz-opts${s.options.some((o) => o.length > 14) ? " one-col" : ""}">${opts}</div>`,
-        `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
+        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div><p class="qz-note" role="status" hidden></p></div>
+        <div class="qz-opts${!pics && s.options.some((o) => o.length > 14) ? " one-col" : ""}">${opts}</div>`,
+        `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
+      on(".qz-say", () => say(s.q.say!));
       on(".qz-opt", (b) => {
         const r = q.answer(s.options[Number(b.dataset.k)]);
         if (r === "early") return note(QT.tooFast);
@@ -232,6 +262,8 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     function fitQuestion(): void {
       const body = root.querySelector<HTMLElement>(".qz-ask"), text = root.querySelector<HTMLElement>(".qz-qtext");
       if (!body || !text) return;
+      // a question with a picture (M9): the picture scales into the room left; side by side on screens wider than tall
+      if (body.classList.contains("pic")) return fitPicture(body);
       body.classList.remove("long", "cols");
       body.style.removeProperty("--qf");
       if (body.scrollHeight <= body.clientHeight + 1) return;
@@ -244,6 +276,30 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       const fade = () => text.classList.toggle("more", text.scrollTop + text.clientHeight < text.scrollHeight - 2);
       text.onscroll = fade;
       fade();
+    }
+
+    /** A question with a picture (M9): side by side on screens wider than tall; the picture as large as the room left by
+     * the question (and, upright, the answers) allows, the whole group centred: no empty band, nothing cut. */
+    function fitPicture(body: HTMLElement): void {
+      const cols = body.clientWidth > body.clientHeight * 1.2;
+      body.classList.toggle("cols", cols);
+      const wrap = body.querySelector<HTMLElement>(".qz-qwrap"), opts = body.querySelector<HTMLElement>(".qz-opts");
+      if (!wrap || !opts) return;
+      if (body.classList.contains("pics")) { // picture answers: the answers' grid takes the room the question leaves
+        const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const rows = cols ? 1 : 2, gap = parseFloat(getComputedStyle(opts).rowGap || "0");
+        const room = body.clientHeight - pad - wrap.offsetHeight - parseFloat(cs.rowGap || "0");
+        body.style.setProperty("--opth", `${Math.max(56, (room - gap * (rows - 1)) / rows)}px`);
+        return;
+      }
+      body.style.setProperty("--pich", "0px");
+      const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const room = body.clientHeight - pad - (cols ? 0 : opts.offsetHeight + parseFloat(cs.rowGap || "0"));
+      // the question's own room: its text, the space kept for the too-fast note, the picture's margin
+      const h2 = wrap.querySelector<HTMLElement>(".qz-q"), pic = wrap.querySelector<HTMLElement>(".qz-qpic"), text = wrap.querySelector<HTMLElement>(".qz-qtext");
+      const px = (el: Element | null, prop: "paddingTop" | "paddingBottom" | "marginTop") => (el ? parseFloat(getComputedStyle(el)[prop]) || 0 : 0);
+      const fixed = (h2?.offsetHeight ?? 0) + px(pic, "marginTop") + px(wrap, "paddingBottom") + px(text, "paddingTop");
+      body.style.setProperty("--pich", `${Math.max(60, room - fixed - 4)}px`);
     }
 
     /** "Right!": as on the board, the question's lantern turns into the game's green ▲, floating gently (owner, 29 Nov 2026). */
@@ -264,7 +320,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     function correction(i: number): void {
       const s = quiz!.slots[i], why = s.q.wrong.find((w) => w.option === s.picked)!;
       frame(`${turned(s.q.level, false)}<h2 class="qz-title qz-bad">${esc(QT.notQuite)}</h2>
-        <article class="qz-card qz-fix"><p class="qz-qsmall">${m(s.q.question)}</p>
+        <article class="qz-card qz-fix"><p class="qz-qsmall">${m(s.q.question)}</p>${cpic(s.q, s.picked)}
           <p class="qz-why"><b class="qz-picked">${m(s.picked ?? "")}</b> ${m(why.text)}</p>
           <p class="qz-right"><b>${esc(QT.rightAnswer)}</b> ${m(s.q.right)}</p></article><p class="qz-note" role="status" hidden></p>`,
         `<button class="primary qz-go">${esc(QT.understand)}</button>`, "qz-mid qz-wrong", true);

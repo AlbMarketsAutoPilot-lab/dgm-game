@@ -1,0 +1,234 @@
+{
+  "id": "gk-1.10.1",
+  "number": "1.10.1",
+  "name": "Count cubes - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Counting cubes",
+      "text": "Count a tower from the bottom to the top, and a row from left to right. Two towers together: count the cubes of both towers."
+    },
+    {
+      "heading": "Check a count",
+      "text": "When someone says how many there are, count for yourself. If your number is different, they counted a thing twice or missed one."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana says a pile has 3 buttons. Count yourself: one, two, three, four. There are **4** buttons: Ana missed one."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the tower?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "4. Point to each cube once and count: one, two, three, four. There are 4 cubes.",
+          "say": "q-how-many-cubes-are-in-the-tower",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "3. Point to each cube once and count: one, two, three. There are 3 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "red"
+              ]
+            ],
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there in all?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "2",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            }
+          ],
+          "right": "4. Count the cubes of both towers together: one, two, three, four. There are 4 cubes in all.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red"
+              ],
+              [
+                "red"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are in the tower?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "4. Point to each cube once and count: one, two, three, four. There are 4 cubes.",
+          "say": "q-how-many-cubes-are-in-the-tower",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "blue",
+                "green",
+                "green"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says there are 4 cubes. Count them yourself: how many cubes are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "That is what Mei says, but Mei missed a cube. Count them yourself."
+            }
+          ],
+          "right": "5. Point to each cube once and count: one, two, three, four, five. There are 5 cubes. Mei was wrong: Mei counted too few.",
+          "say": "q-mei-says-there-are-4-cubes-count-them-yourself-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "red",
+                "red",
+                "blue",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says there are 5 cubes. Count them yourself: how many cubes are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "That is what Tao says, but Tao counted a cube twice. Count them yourself."
+            }
+          ],
+          "right": "4. Count the cubes of both towers together: one, two, three, four. There are 4 cubes in all. Tao was wrong: Tao counted too many.",
+          "say": "q-tao-says-there-are-5-cubes-count-them-yourself-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red"
+              ],
+              [
+                "yellow",
+                "yellow"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

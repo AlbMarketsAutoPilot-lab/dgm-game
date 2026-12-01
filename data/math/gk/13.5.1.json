@@ -1,0 +1,189 @@
+{
+  "id": "gk-13.5.1",
+  "number": "13.5.1",
+  "name": "Compose simple two-dimensional shapes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Putting shapes together",
+      "text": "Small shapes can be put together to make a bigger shape. Look at the outside edge of all the pieces together to name the big shape."
+    },
+    {
+      "heading": "Flat shapes",
+      "text": "A circle is round all the way, with no corners. A triangle is closed, with 3 straight sides and 3 corners. A square has 4 equal sides and 4 square corners. A rectangle has 4 sides and 4 square corners. A hexagon has 6 sides and 6 corners."
+    },
+    {
+      "heading": "Example",
+      "text": "Two half moons of a cookie put together make **a whole round cookie**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape do these pieces make together?",
+          "answer": "square",
+          "wrong": [
+            {
+              "option": "circle",
+              "text": "Look at the outside edge of all the pieces together: it is not a circle. It has 4 equal sides and 4 square corners: it is a square."
+            },
+            {
+              "option": "hexagon",
+              "text": "Look at the outside edge of all the pieces together: it is not a hexagon. It has 4 equal sides and 4 square corners: it is a square."
+            },
+            {
+              "option": "triangle",
+              "text": "Look at the outside edge of all the pieces together: it is not a triangle. It has 4 equal sides and 4 square corners: it is a square."
+            }
+          ],
+          "right": "square. The two rectangles together make a square: it has 4 equal sides and 4 square corners.",
+          "say": "q-which-shape-do-these-pieces-make-together",
+          "pic": {
+            "kind": "compose",
+            "id": "sq2rect",
+            "apart": false
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape do these pieces make together?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Look at the outside edge of all the pieces together: it is not a hexagon. It has 4 straight sides and 4 square corners: it is a rectangle."
+            },
+            {
+              "option": "circle",
+              "text": "Look at the outside edge of all the pieces together: it is not a circle. It has 4 straight sides and 4 square corners: it is a rectangle."
+            },
+            {
+              "option": "square",
+              "text": "Look at the outside edge of all the pieces together: it is not a square. It has 4 straight sides and 4 square corners: it is a rectangle."
+            }
+          ],
+          "right": "rectangle. The two squares together make a rectangle: it has 4 straight sides and 4 square corners.",
+          "say": "q-which-shape-do-these-pieces-make-together",
+          "pic": {
+            "kind": "compose",
+            "id": "rect2sq",
+            "apart": false
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many triangles make this hexagon?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Point to each piece once and count: one, two, three, four, five, six."
+            },
+            {
+              "option": "4",
+              "text": "Point to each piece once and count: one, two, three, four, five, six."
+            },
+            {
+              "option": "5",
+              "text": "Point to each piece once and count: one, two, three, four, five, six."
+            }
+          ],
+          "right": "6. Point to each piece once and count: one, two, three, four, five, six.",
+          "say": "q-how-many-triangles-make-this-hexagon",
+          "pic": {
+            "kind": "compose",
+            "id": "hex6tri",
+            "apart": false
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These pieces fit together. Which shape do they make?",
+          "answer": "square",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Look at the outside edge of all the pieces together: it is not a hexagon. It has 4 equal sides and 4 square corners: it is a square."
+            },
+            {
+              "option": "circle",
+              "text": "Look at the outside edge of all the pieces together: it is not a circle. It has 4 equal sides and 4 square corners: it is a square."
+            },
+            {
+              "option": "triangle",
+              "text": "Look at the outside edge of all the pieces together: it is not a triangle. It has 4 equal sides and 4 square corners: it is a square."
+            }
+          ],
+          "right": "square. The two triangles together make a square: it has 4 equal sides and 4 square corners.",
+          "say": "q-these-pieces-fit-together-which-shape-do-they-make",
+          "pic": {
+            "kind": "compose",
+            "id": "sq2tri",
+            "apart": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These pieces fit together. Which shape do they make?",
+          "answer": "triangle",
+          "wrong": [
+            {
+              "option": "rectangle",
+              "text": "Look at the outside edge of all the pieces together: it is not a rectangle. It is closed, with 3 straight sides and 3 corners: it is a triangle."
+            },
+            {
+              "option": "hexagon",
+              "text": "Look at the outside edge of all the pieces together: it is not a hexagon. It is closed, with 3 straight sides and 3 corners: it is a triangle."
+            },
+            {
+              "option": "square",
+              "text": "Look at the outside edge of all the pieces together: it is not a square. It is closed, with 3 straight sides and 3 corners: it is a triangle."
+            }
+          ],
+          "right": "triangle. The two triangles together make a triangle: it is closed, with 3 straight sides and 3 corners.",
+          "say": "q-these-pieces-fit-together-which-shape-do-they-make",
+          "pic": {
+            "kind": "compose",
+            "id": "tri2tri",
+            "apart": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many small squares make this square?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Point to each piece once and count: one, two, three, four."
+            },
+            {
+              "option": "6",
+              "text": "Point to each piece once and count: one, two, three, four."
+            },
+            {
+              "option": "7",
+              "text": "Point to each piece once and count: one, two, three, four."
+            }
+          ],
+          "right": "4. Point to each piece once and count: one, two, three, four.",
+          "say": "q-how-many-small-squares-make-this-square",
+          "pic": {
+            "kind": "compose",
+            "id": "sq4sq",
+            "apart": false
+          }
+        }
+      ]
+    }
+  ]
+}

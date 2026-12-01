@@ -1,0 +1,236 @@
+{
+  "id": "gk-1.6.3",
+  "number": "1.6.3",
+  "name": "Count pictures - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "Four apples and a bird. Count the apples only: one, two, three, four. There are **4** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            },
+            {
+              "option": "5",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "2. Point to each mooncake once and count: one, two. There are 2 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted only the bottom row. Look at both rows."
+            },
+            {
+              "option": "3",
+              "text": "You counted only the top row. Look at both rows."
+            },
+            {
+              "option": "4",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "5. Point to each mooncake on both rows once and count: one, two, three, four, five. There are 5 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many coins are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the mooncake. Count only the coins."
+            },
+            {
+              "option": "2",
+              "text": "You missed some coins. Point to each coin as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a coin. Point to each coin as you count."
+            }
+          ],
+          "right": "4. Point to each coin once and count: one, two, three, four. There are 4 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "mooncake",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many mooncakes are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "2",
+              "text": "You counted the coins. Count only the mooncakes."
+            },
+            {
+              "option": "4",
+              "text": "You counted something that is not a mooncake. Count only the mooncakes."
+            }
+          ],
+          "right": "3. Point to each mooncake once and count: one, two, three. There are 3 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "mooncake",
+                "mooncake",
+                "coin",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 42730
+          }
+        }
+      ]
+    }
+  ]
+}

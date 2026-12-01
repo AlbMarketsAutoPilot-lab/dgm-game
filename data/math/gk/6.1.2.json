@@ -1,0 +1,223 @@
+{
+  "id": "gk-6.1.2",
+  "number": "6.1.2",
+  "name": "Put together numbers using cubes - sums up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 5."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there in all?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is only the first cubes. Add the other cubes too: count on from 1, two, three."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the other cubes. Add the first cubes too: count on from 2, three."
+            },
+            {
+              "option": "4",
+              "text": "1 and 2 make 3, not 4: count on from 1, two, three."
+            }
+          ],
+          "right": "3. 1 and 2 make 3: count on from 1, two, three.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there in all?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is only the other cubes. Add the first cubes too: count on from 1, two, three."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the first cubes. Add the other cubes too: count on from 2, three."
+            },
+            {
+              "option": "4",
+              "text": "2 and 1 make 3, not 4: count on from 2, three."
+            }
+          ],
+          "right": "3. 2 and 1 make 3: count on from 2, three.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put together 1 cube and 2 cubes. How many cubes is that?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "1 and 2 make 3, not 0: count on from 1, two, three."
+            },
+            {
+              "option": "1",
+              "text": "1 is only the 1. Add the 2 too: count on from 1, two, three."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the 2. Add the 1 too: count on from 2, three."
+            }
+          ],
+          "right": "3. 1 and 2 make 3: count on from 1, two, three.",
+          "say": "q-put-together-1-cube-and-2-cubes-how-many-cubes-is-that",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 + 1 = ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is only the 1. Add the 2 too: count on from 1, two, three."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the 2. Add the 1 too: count on from 2, three."
+            },
+            {
+              "option": "4",
+              "text": "2 and 1 make 3, not 4: count on from 2, three."
+            }
+          ],
+          "right": "3. 2 and 1 make 3: count on from 2, three.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition sentence matches the cubes?",
+          "answer": "4 + 1 = 5",
+          "wrong": [
+            {
+              "option": "4 + 2 = 5",
+              "text": "4 + 2 makes 6, not 5."
+            },
+            {
+              "option": "4 + 1 = 6",
+              "text": "4 + 1 makes 5, not 6."
+            },
+            {
+              "option": "4 + 0 = 4",
+              "text": "4 + 0 = 4 is true, but the picture shows 4 and 1, not 4 and 0."
+            }
+          ],
+          "right": "4 + 1 = 5. The picture shows 4 and 1, and 4 and 1 make 5.",
+          "say": "q-which-addition-sentence-matches-the-cubes",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1 + 4 = ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 4 make 5, not 3: count on from 1, two, three, four, five."
+            },
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 1 too: count on from 4, five."
+            },
+            {
+              "option": "6",
+              "text": "1 and 4 make 5, not 6: count on from 1, two, three, four, five."
+            }
+          ],
+          "right": "5. 1 and 4 make 5: count on from 1, two, three, four, five."
+        }
+      ]
+    }
+  ]
+}

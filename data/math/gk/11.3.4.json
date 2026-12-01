@@ -1,0 +1,169 @@
+{
+  "id": "gk-11.3.4",
+  "number": "11.3.4",
+  "name": "Learn to skip-count by tens",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Skip-counting by tens",
+      "text": "Counting by tens, each number is ten more than the one before: the tens come one after the other, and the ones stay the same."
+    },
+    {
+      "heading": "Counting by tens",
+      "text": "When things are in tens (a full ten frame, a full row of ten, a rod of 10 cubes), count the tens first: ten, twenty, thirty. Then count on the ones that are left: thirty-one, thirty-two."
+    },
+    {
+      "heading": "Example",
+      "text": "After one hundred, counting goes on: one hundred one, one hundred two. By tens: one hundred, one hundred ten, **one hundred twenty**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers count by tens?",
+          "answer": "10, 20, 30, 40",
+          "wrong": [
+            {
+              "option": "10, 30, 20, 40",
+              "text": "20 and 30 are swapped: 20 comes first."
+            },
+            {
+              "option": "10, 11, 12, 13",
+              "text": "These numbers count by ones, not by tens."
+            },
+            {
+              "option": "40, 30, 20, 10",
+              "text": "These numbers count back. Counting by tens goes up, ten more each time."
+            }
+          ],
+          "right": "10, 20, 30, 40. Each number is ten more than the number before it.",
+          "say": "q-which-numbers-count-by-tens"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by tens: 10, 20, 30, ___",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "31 counts by ones. Counting by tens, each number is ten more: after 30 comes 40."
+            },
+            {
+              "option": "50",
+              "text": "You skipped a ten: right after 30 comes 40."
+            },
+            {
+              "option": "20",
+              "text": "20 is already in the line. Counting by tens goes up."
+            }
+          ],
+          "right": "40. Counting by tens: ten, twenty, thirty, forty.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many coins are there?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty."
+            },
+            {
+              "option": "30",
+              "text": "There are more rows than that. Count every one of them by tens: ten, twenty, thirty, forty."
+            },
+            {
+              "option": "50",
+              "text": "There are fewer rows than that. Count each of them once, by tens: ten, twenty, thirty, forty."
+            }
+          ],
+          "right": "40. Count the rows by tens: ten, twenty, thirty, forty. There are 40 coins.",
+          "say": "q-how-many-coins-are-there",
+          "pic": {
+            "kind": "tenRows",
+            "t": "coin",
+            "n": 40
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers count by tens?",
+          "answer": "60, 70, 80, 90",
+          "wrong": [
+            {
+              "option": "60, 70, 90, 100",
+              "text": "This skips 80: counting by tens, each number is ten more than the one before."
+            },
+            {
+              "option": "60, 80, 70, 90",
+              "text": "70 and 80 are swapped: 70 comes first."
+            },
+            {
+              "option": "90, 80, 70, 60",
+              "text": "These numbers count back. Counting by tens goes up, ten more each time."
+            }
+          ],
+          "right": "60, 70, 80, 90. Each number is ten more than the number before it.",
+          "say": "q-which-numbers-count-by-tens"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count by tens. Which number is missing? 30, ___, 50, 60, 70",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 does not come between 30 and 50. Count by tens: thirty, …, fifty."
+            },
+            {
+              "option": "20",
+              "text": "20 does not come between 30 and 50. Count by tens: thirty, …, fifty."
+            },
+            {
+              "option": "30",
+              "text": "30 is already in the line. Look for the ten between 30 and 50."
+            }
+          ],
+          "right": "40. Counting by tens, forty comes between thirty and fifty.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "There are more rods than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty."
+            },
+            {
+              "option": "40",
+              "text": "There are more rods than that. Count every one of them by tens: ten, twenty, thirty, forty, fifty."
+            },
+            {
+              "option": "60",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty, thirty, forty, fifty."
+            }
+          ],
+          "right": "50. Count the rods by tens: ten, twenty, thirty, forty, fifty. There are 50 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 0
+          }
+        }
+      ]
+    }
+  ]
+}

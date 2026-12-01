@@ -1,0 +1,344 @@
+{
+  "id": "gk-3.1.2",
+  "number": "3.1.2",
+  "name": "Show numbers with cubes - up to 7",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "Count a train of cubes from left to right, one cube at a time. When there are two towers, count the cubes of both together."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Example",
+      "text": "Eight birds on a wire: point and count, one, two, three, four, five, six, seven, eight. There are **8** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which train has 4 cubes?",
+          "answer": "4 cubes",
+          "wrong": [
+            {
+              "option": "5 cubes",
+              "text": "This train has 5 cubes. That is more than 4."
+            },
+            {
+              "option": "6 cubes",
+              "text": "This train has 6 cubes. That is more than 4."
+            },
+            {
+              "option": "7 cubes",
+              "text": "This train has 7 cubes. That is more than 4."
+            }
+          ],
+          "right": "4 cubes. Point to each cube and count: one, two, three, four.",
+          "say": "q-which-train-has-4-cubes",
+          "optionPics": {
+            "4 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "5 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "6 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "red",
+                  "red",
+                  "red",
+                  "red",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "7 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "red",
+                "blue",
+                "green",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which train has 7 cubes?",
+          "answer": "7 cubes",
+          "wrong": [
+            {
+              "option": "4 cubes",
+              "text": "This train has only 4 cubes. You need 7: count again."
+            },
+            {
+              "option": "5 cubes",
+              "text": "This train has only 5 cubes. You need 7: count again."
+            },
+            {
+              "option": "6 cubes",
+              "text": "This train has only 6 cubes. You need 7: count again."
+            }
+          ],
+          "right": "7 cubes. Point to each cube and count: one, two, three, four, five, six, seven.",
+          "say": "q-which-train-has-7-cubes",
+          "optionPics": {
+            "4 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "yellow",
+                  "green",
+                  "blue",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "5 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "yellow",
+                  "green",
+                  "red",
+                  "yellow",
+                  "blue"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "6 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "green",
+                  "red",
+                  "green",
+                  "red",
+                  "blue",
+                  "blue"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "7 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "yellow",
+                  "yellow",
+                  "red",
+                  "blue",
+                  "red",
+                  "yellow"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there in all?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "5",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "7. Count the cubes of both towers together: one, two, three, four, five, six, seven. There are 7 cubes in all.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "green"
+              ],
+              [
+                "red",
+                "red",
+                "red"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "7",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "yellow",
+                "green",
+                "green",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

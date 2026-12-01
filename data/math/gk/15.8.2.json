@@ -1,0 +1,180 @@
+{
+  "id": "gk-15.8.2",
+  "number": "15.8.2",
+  "name": "Count up to find the next number - up to 120",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting past 100",
+      "text": "After one hundred, counting goes on the same way: one hundred one, one hundred two, … one hundred nine, one hundred ten."
+    },
+    {
+      "heading": "Counting forward",
+      "text": "To count forward, say one number for each step, one more each time. At the end of a row of the chart, go on at the start of the next row. To count back, say one less each time."
+    },
+    {
+      "heading": "Example",
+      "text": "After 120 comes **121**, then 122."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes next? 86, 87, ___",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "85 comes before the line starts. The next number comes after 87."
+            },
+            {
+              "option": "86",
+              "text": "86 is already in the line. The next number comes after 87."
+            },
+            {
+              "option": "87",
+              "text": "87 is already in the line. The next number comes after 87."
+            }
+          ],
+          "right": "88. When we count, eighty-eight comes right after eighty-seven."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes right after the shaded number?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "64 is not right after 62. Count one step on from 62."
+            },
+            {
+              "option": "65",
+              "text": "65 is not right after 62. Count one step on from 62."
+            },
+            {
+              "option": "66",
+              "text": "66 is not right after 62. Count one step on from 62."
+            }
+          ],
+          "right": "63. The shaded number is 62, and when we count, sixty-three comes right after sixty-two.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              62
+            ],
+            "to": 120
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 98, 99, ___",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "98 is already in the line. The next number comes after 99."
+            },
+            {
+              "option": "99",
+              "text": "99 is already in the line. The next number comes after 99."
+            },
+            {
+              "option": "101",
+              "text": "You skipped a number. Count on by one: the next number comes right after 99."
+            }
+          ],
+          "right": "100. When we count, one hundred comes right after ninety-nine."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing from the chart?",
+          "answer": "108",
+          "wrong": [
+            {
+              "option": "107",
+              "text": "107 is on the chart already. The empty box comes right after 107 and right before 109."
+            },
+            {
+              "option": "109",
+              "text": "109 is on the chart already. The empty box comes right after 107 and right before 109."
+            },
+            {
+              "option": "110",
+              "text": "110 is on the chart already. The empty box comes right after 107 and right before 109."
+            }
+          ],
+          "right": "108. When we count, one hundred eight comes right after one hundred seven.",
+          "say": "q-which-number-is-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              108
+            ],
+            "mark": [],
+            "to": 120
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes next? 106, 107, 108, ___",
+          "answer": "109",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "You skipped a number. Count on by one: the next number comes right after 108."
+            },
+            {
+              "option": "111",
+              "text": "You skipped a number. Count on by one: the next number comes right after 108."
+            },
+            {
+              "option": "112",
+              "text": "You skipped a number. Count on by one: the next number comes right after 108."
+            }
+          ],
+          "right": "109. When we count, one hundred nine comes right after one hundred eight."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes right after the shaded number?",
+          "answer": "101",
+          "wrong": [
+            {
+              "option": "99",
+              "text": "99 is not right after 100. Count one step on from 100."
+            },
+            {
+              "option": "100",
+              "text": "100 is the shaded number itself. Look at the box right after it."
+            },
+            {
+              "option": "102",
+              "text": "102 is not right after 100. Count one step on from 100."
+            }
+          ],
+          "right": "101. The shaded number is 100, and when we count, one hundred one comes right after one hundred: it starts the next row.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              100
+            ],
+            "to": 120
+          }
+        }
+      ]
+    }
+  ]
+}

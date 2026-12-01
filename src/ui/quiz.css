@@ -253,3 +253,36 @@
 .quiz .qz-gifts { display: inline-flex; gap: .25rem; }
 .quiz .qz-gifts svg { width: 3rem; height: 3rem; display: block; }
 @media (max-height: 420px) { .quiz .qz-gifts svg { width: 2.25rem; height: 2.25rem; } }
+
+/* M9, Kindergarten: the speaker that reads the question aloud, and the counting picture between the question and its
+   answers. A question with a picture fills the screen: the picture takes the room the question and the answers leave
+   (it scales, never cut); on screens wider than tall, question and picture on the left, the answers stacked on the right */
+.qz-say { display: inline-grid; place-items: center; vertical-align: middle; width: 1.6em; height: 1.6em; min-height: 0; min-width: 0; padding: 0; margin: -.15em .4em 0 0;
+  border-radius: 50%; background: #fffaf0; font-size: 1em; color: var(--ink); }
+.qz-say svg { width: 62%; height: 62%; display: block; }
+.qz-ask.pic { display: grid; grid-template-rows: auto auto; align-content: center; gap: .75em; overflow: hidden; align-items: stretch; }
+.qz-ask.pic::before, .qz-ask.pic::after { display: none; }
+.qz-ask.pic > * { margin: 0 auto; }
+.qz-ask.pic .qz-qwrap { min-height: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2.25em; }
+.qz-ask.pic .qz-qtext { min-height: 0; display: flex; flex-direction: column; padding-top: .25em; }
+.qz-ask.pic .qz-q { flex: 0 0 auto; }
+.qz-qpic { flex: 0 0 auto; display: flex; justify-content: center; margin-top: .75em; }
+/* the picture as large as the room left allows (--pich, set by the screen), never cut */
+.qz-qpic .qz-count { width: 100%; height: auto; max-width: 36em; max-height: var(--pich, 40vh); display: block; }
+.qz-ask.pic.cols { grid-template-rows: minmax(0, 1fr); align-content: stretch; grid-template-columns: minmax(0, 1.5fr) minmax(12em, 1fr); gap: 1.25em; }
+.qz-ask.pic.cols > * { max-width: none; }
+.qz-ask.pic.cols .qz-opts { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .5em; }
+.qz-ask.pic.cols .qz-opt { min-height: 2.4em; }
+/* the correction of a picture question shows its picture again, so the child can count once more (M9) */
+.qz-cpic .qz-count { width: min(100%, 22em); height: auto; max-height: min(26vh, 7em); display: block; margin: .5em auto 0; }
+.qz-mid.tight .qz-cpic .qz-count { max-height: min(24vh, 6em); margin-top: 0; }
+@media (min-width: 1100px) and (min-height: 760px) { .qz-cpic .qz-count { max-height: min(22vh, 3.3em); } }
+/* picture answers (M9): 4 pictures as the answers, 2 × 2 upright, in a row on wider screens, each as large as the room allows */
+.qz-ask.pics .qz-qwrap { padding-bottom: 2em; }
+.qz-ask.pics .qz-opts { grid-auto-rows: var(--opth, 8em); max-width: 44em; }
+.qz-ask.pics.cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: center; }
+.qz-ask.pics.cols .qz-qwrap { padding-bottom: 1.75em; }
+.qz-ask.pics.cols .qz-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 64em; align-content: start; }
+.qz-optpic { min-height: 0 !important; padding: .375em; display: grid; place-items: center; background: #fffaf0; overflow: hidden; }
+.qz-optpic .qz-count { width: 100%; height: 100%; display: block; }
+.qz-optpic .bgc { display: none; }

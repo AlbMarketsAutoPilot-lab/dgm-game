@@ -1,0 +1,265 @@
+{
+  "id": "gk-1.8.2",
+  "number": "1.8.2",
+  "name": "Choose the number that you hear - 0 to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Listen",
+      "text": "Tap the speaker to hear the number, as many times as you like. Then find how that number is written."
+    },
+    {
+      "heading": "Numbers have names",
+      "text": "0 is zero, 1 is one, 2 is two, 3 is three, 4 is four, 5 is five."
+    },
+    {
+      "heading": "Pictures",
+      "text": "When you choose a picture, count the things in each picture: choose the one whose count ends on the number you heard."
+    },
+    {
+      "heading": "Example",
+      "text": "The voice says “six”. Six is written **6**. A picture with six birds shows that many."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Listen, then choose the number that you hear.",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "This is 1, one. The voice said zero."
+            },
+            {
+              "option": "2",
+              "text": "This is 2, two. The voice said zero."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. The voice said zero."
+            }
+          ],
+          "right": "0. The voice said zero, and zero is written 0.",
+          "say": "n-0",
+          "speak": "Zero."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Listen, then choose the number that you hear.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "This is 1, one. The voice said two."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. The voice said two."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. The voice said two."
+            }
+          ],
+          "right": "2. The voice said two, and two is written 2.",
+          "say": "n-2",
+          "speak": "Two."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Listen, then choose the number that you hear.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "This is 2, two. The voice said three."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. The voice said three."
+            },
+            {
+              "option": "5",
+              "text": "This is 5, five. The voice said three."
+            }
+          ],
+          "right": "3. The voice said three, and three is written 3.",
+          "say": "n-3",
+          "speak": "Three."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Listen, then choose the number that you hear.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "This is 2, two. The voice said five."
+            },
+            {
+              "option": "3",
+              "text": "This is 3, three. The voice said five."
+            },
+            {
+              "option": "4",
+              "text": "This is 4, four. The voice said five."
+            }
+          ],
+          "right": "5. The voice said five, and five is written 5.",
+          "say": "n-5",
+          "speak": "Five."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Listen, then choose the picture with that many coins.",
+          "answer": "2 coins",
+          "wrong": [
+            {
+              "option": "3 coins",
+              "text": "This picture has 3 coins. The voice said two."
+            },
+            {
+              "option": "4 coins",
+              "text": "This picture has 4 coins. The voice said two."
+            },
+            {
+              "option": "5 coins",
+              "text": "This picture has 5 coins. The voice said two."
+            }
+          ],
+          "right": "2 coins. Point to each coin and count: one, two.",
+          "say": "n-2",
+          "optionPics": {
+            "2 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "5 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          },
+          "speak": "Two."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Listen, then choose the picture with that many stars.",
+          "answer": "5 stars",
+          "wrong": [
+            {
+              "option": "2 stars",
+              "text": "This picture has only 2 stars. The voice said five."
+            },
+            {
+              "option": "3 stars",
+              "text": "This picture has only 3 stars. The voice said five."
+            },
+            {
+              "option": "4 stars",
+              "text": "This picture has only 4 stars. The voice said five."
+            }
+          ],
+          "right": "5 stars. Point to each star and count: one, two, three, four, five.",
+          "say": "n-5",
+          "optionPics": {
+            "2 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "5 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            }
+          },
+          "speak": "Five."
+        }
+      ]
+    }
+  ]
+}

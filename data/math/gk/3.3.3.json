@@ -1,0 +1,518 @@
+{
+  "id": "gk-3.3.3",
+  "number": "3.3.3",
+  "name": "Represent numbers - up to 9",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Choosing a picture",
+      "text": "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "Six birds on a wire: point and count, one, two, three, four, five, six. There are **6** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 8 coins?",
+          "answer": "8 coins",
+          "wrong": [
+            {
+              "option": "6 coins",
+              "text": "This picture has only 6 coins. You need 8: count again."
+            },
+            {
+              "option": "7 coins",
+              "text": "This picture has only 7 coins. You need 8: count again."
+            },
+            {
+              "option": "9 coins",
+              "text": "This picture has 9 coins. That is more than 8."
+            }
+          ],
+          "right": "8 coins. Point to each coin and count: one, two, three, four, five, six, seven, eight.",
+          "say": "q-which-picture-shows-8-coins",
+          "optionPics": {
+            "6 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "7 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "8 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "9 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ],
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ten frame shows 6 lanterns?",
+          "answer": "6 lanterns",
+          "wrong": [
+            {
+              "option": "5 lanterns",
+              "text": "This ten frame has only 5 lanterns. You need 6: count again."
+            },
+            {
+              "option": "7 lanterns",
+              "text": "This ten frame has 7 lanterns. That is more than 6."
+            },
+            {
+              "option": "8 lanterns",
+              "text": "This ten frame has 8 lanterns. That is more than 6."
+            }
+          ],
+          "right": "6 lanterns. Point to each lantern and count: one, two, three, four, five, six.",
+          "say": "q-which-ten-frame-shows-6-lanterns",
+          "optionPics": {
+            "5 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "6 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "7 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null,
+                null
+              ]
+            },
+            "8 lanterns": {
+              "kind": "frame",
+              "cells": [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which train has 8 cubes?",
+          "answer": "8 cubes",
+          "wrong": [
+            {
+              "option": "5 cubes",
+              "text": "This train has only 5 cubes. You need 8: count again."
+            },
+            {
+              "option": "6 cubes",
+              "text": "This train has only 6 cubes. You need 8: count again."
+            },
+            {
+              "option": "7 cubes",
+              "text": "This train has only 7 cubes. You need 8: count again."
+            }
+          ],
+          "right": "8 cubes. Point to each cube and count: one, two, three, four, five, six, seven, eight.",
+          "say": "q-which-train-has-8-cubes",
+          "optionPics": {
+            "5 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "red",
+                  "blue",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "6 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "red",
+                  "blue",
+                  "green",
+                  "blue",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "7 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "yellow",
+                  "green",
+                  "blue",
+                  "red",
+                  "yellow",
+                  "yellow"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            },
+            "8 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "yellow",
+                  "blue",
+                  "green",
+                  "green",
+                  "red",
+                  "green",
+                  "red"
+                ]
+              ],
+              "across": true,
+              "slots": 10
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 9 stars?",
+          "answer": "9 stars",
+          "wrong": [
+            {
+              "option": "6 stars",
+              "text": "This picture has only 6 stars. You need 9: count again."
+            },
+            {
+              "option": "7 stars",
+              "text": "This picture has only 7 stars. You need 9: count again."
+            },
+            {
+              "option": "8 stars",
+              "text": "This picture has only 8 stars. You need 9: count again."
+            }
+          ],
+          "right": "9 stars. Point to each star and count: one, two, three, four, five, six, seven, eight, nine.",
+          "say": "q-which-picture-shows-9-stars",
+          "optionPics": {
+            "6 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 413197
+            },
+            "7 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 249213
+            },
+            "8 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 152089
+            },
+            "9 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 726105
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows 9 mooncakes?",
+          "answer": "9 mooncakes",
+          "wrong": [
+            {
+              "option": "6 mooncakes",
+              "text": "This picture has only 6 mooncakes. You need 9: count again."
+            },
+            {
+              "option": "7 mooncakes",
+              "text": "This picture has only 7 mooncakes. You need 9: count again."
+            },
+            {
+              "option": "8 mooncakes",
+              "text": "This picture has only 8 mooncakes. You need 9: count again."
+            }
+          ],
+          "right": "9 mooncakes. Point to each mooncake and count: one, two, three, four, five, six, seven, eight, nine.",
+          "say": "q-which-picture-shows-9-mooncakes",
+          "optionPics": {
+            "6 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 989377
+            },
+            "7 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 918883
+            },
+            "8 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "coin",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 935894
+            },
+            "9 mooncakes": {
+              "kind": "group",
+              "rows": [
+                [
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "coin",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card",
+              "scatter": 401243
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number tells how many hearts there are?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "7",
+              "text": "You missed a heart. Point to each heart as you count."
+            },
+            {
+              "option": "9",
+              "text": "You counted a heart twice. Point to each heart only once."
+            }
+          ],
+          "right": "8. Point to each heart once and count: one, two, three, four, five, six, seven, eight. There are 8 hearts.",
+          "say": "q-which-number-tells-how-many-hearts-there-are",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 324325
+          }
+        }
+      ]
+    }
+  ]
+}

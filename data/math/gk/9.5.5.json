@@ -1,0 +1,155 @@
+{
+  "id": "gk-9.5.5",
+  "number": "9.5.5",
+  "name": "Complete a sequence - up to 20",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sequences",
+      "text": "In a counting line each number is one more than the one before. Counting back, each number is one less. Find a missing number by counting along the line."
+    },
+    {
+      "heading": "Counting forward",
+      "text": "To count forward, say one number for each step, one more each time. At the end of a row of the chart, go on at the start of the next row. To count back, say one less each time."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-four, twenty-three, twenty-two, ___: counting back, the next number is **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 11, ___, 13, 14, 15",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is already in the line. Look for the number between 11 and 13."
+            },
+            {
+              "option": "13",
+              "text": "13 is already in the line. Look for the number between 11 and 13."
+            },
+            {
+              "option": "14",
+              "text": "14 is already in the line. Look for the number between 11 and 13."
+            }
+          ],
+          "right": "12. When we count, twelve comes between eleven and thirteen."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 14, 15, ___, 17",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "14 is already in the line. Look for the number between 15 and 17."
+            },
+            {
+              "option": "15",
+              "text": "15 is already in the line. Look for the number between 15 and 17."
+            },
+            {
+              "option": "17",
+              "text": "17 is already in the line. Look for the number between 15 and 17."
+            }
+          ],
+          "right": "16. When we count, sixteen comes between fifteen and seventeen."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count forward: 14, 15, 16, ___, ___. Which numbers come next?",
+          "answer": "17, 18",
+          "wrong": [
+            {
+              "option": "18, 17",
+              "text": "These are swapped: counting forward, 17 comes before 18."
+            },
+            {
+              "option": "17, 17",
+              "text": "You said 17 twice. After 17 comes 18."
+            },
+            {
+              "option": "17, 19",
+              "text": "You skipped 18: right after 17 comes 18."
+            }
+          ],
+          "right": "17, 18. Counting forward from 16: seventeen, eighteen."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back: 14, 13, 12, ___. What number comes next?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "You skipped a number. One less than 12 is the next one."
+            },
+            {
+              "option": "10",
+              "text": "You skipped a number. One less than 12 is the next one."
+            },
+            {
+              "option": "12",
+              "text": "12 is already in the line. Counting back, each number is one less."
+            }
+          ],
+          "right": "11. Counting back, eleven comes right after twelve: it is one less.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is missing? 14, 15, ___, 17, 18",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "13 does not come between 15 and 17. Count: fifteen, …, seventeen."
+            },
+            {
+              "option": "14",
+              "text": "14 is already in the line. Look for the number between 15 and 17."
+            },
+            {
+              "option": "15",
+              "text": "15 is already in the line. Look for the number between 15 and 17."
+            }
+          ],
+          "right": "16. When we count, sixteen comes between fifteen and seventeen."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count back: 17, 16, 15, 14, ___. What number comes next?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "You skipped a number. One less than 14 is the next one."
+            },
+            {
+              "option": "12",
+              "text": "You skipped a number. One less than 14 is the next one."
+            },
+            {
+              "option": "14",
+              "text": "14 is already in the line. Counting back, each number is one less."
+            }
+          ],
+          "right": "13. Counting back, thirteen comes right after fourteen: it is one less.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "id": "gk-3.2.4",
+  "number": "3.2.4",
+  "name": "Count cubes - up to 7",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting to 10",
+      "text": "Count on past five: six, seven, eight, nine, ten. Point to each thing once; the last number you say tells how many."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "Count a train of cubes from left to right, one cube at a time. When there are two towers, count the cubes of both together."
+    },
+    {
+      "heading": "Check a count",
+      "text": "When someone says how many there are, count for yourself. If your number is different, they counted a cube twice or missed one."
+    },
+    {
+      "heading": "Example",
+      "text": "Eight birds on a wire: point and count, one, two, three, four, five, six, seven, eight. There are **8** birds."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the train?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "4. Point to each cube once and count: one, two, three, four. There are 4 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "red",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "red",
+                "blue",
+                "green",
+                "blue",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are in the train?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "7. Point to each cube once and count: one, two, three, four, five, six, seven. There are 7 cubes.",
+          "say": "q-how-many-cubes-are-in-the-train",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "green",
+                "blue",
+                "red",
+                "yellow",
+                "yellow",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there in all?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "5",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "7. Count the cubes of both towers together: one, two, three, four, five, six, seven. There are 7 cubes in all.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ],
+              [
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says there are 7 cubes. Count them yourself: how many cubes are there?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            }
+          ],
+          "right": "6. Point to each cube once and count: one, two, three, four, five, six. There are 6 cubes. Mei was wrong: Mei counted too many.",
+          "say": "q-mei-says-there-are-7-cubes-count-them-yourself-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "green",
+                "red",
+                "blue",
+                "blue",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

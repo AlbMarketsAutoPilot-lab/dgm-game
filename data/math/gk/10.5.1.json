@@ -1,0 +1,396 @@
+{
+  "id": "gk-10.5.1",
+  "number": "10.5.1",
+  "name": "Find parts of 14, 15, and 16 with models",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Teen numbers",
+      "text": "The numbers from 11 to 19 are a ten and some more. In 14, the 1 stands for one ten and the 4 for 4 more."
+    },
+    {
+      "heading": "Models",
+      "text": "On two ten frames, the full top frame is 10 and the other frame shows the more. In two cube trains, the train of 10 is the ten and the other train the more."
+    },
+    {
+      "heading": "Taking apart a teen number",
+      "text": "A teen number comes apart into a ten and some more. Count the more after the full ten."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "10 + 4 = 14 says that a ten and 4 more make 14. The same numbers taken apart: 14 = 10 + 4. To find a missing part, count on from ten."
+    },
+    {
+      "heading": "Example",
+      "text": "A full ten frame and another full ten frame: 10 + 10 = **20**, and taken apart, 20 = 10 + 10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "15 = 10 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, not 15."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, not 15."
+            },
+            {
+              "option": "6",
+              "text": "10 + 6 = 16, not 15."
+            }
+          ],
+          "right": "5. 15 is ten and 5 more: count on from ten to 15, eleven, twelve, thirteen, fourteen, fifteen. That is 5 numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "14 = 10 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, not 14."
+            },
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, not 14."
+            },
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, not 14."
+            }
+          ],
+          "right": "4. 14 is ten and 4 more: count on from ten to 14, eleven, twelve, thirteen, fourteen. That is 4 numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ],
+              [
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence shows how the model is taken apart?",
+          "answer": "15 = 10 + 5",
+          "wrong": [
+            {
+              "option": "14 = 10 + 4",
+              "text": "14 = 10 + 4 is true, but the model shows 10 and 5."
+            },
+            {
+              "option": "15 = 1 + 5",
+              "text": "The full ten frame is 10, not 1: 15 = 10 + 5."
+            },
+            {
+              "option": "14 = 10 + 5",
+              "text": "10 + 5 makes 15, not 14."
+            }
+          ],
+          "right": "15 = 10 + 5. The full ten frame is 10, and 5 more make 15.",
+          "say": "q-which-addition-sentence-shows-how-the-model-is-taken-apart",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              "coin",
+              null,
+              "coin",
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "16 = ___ + 6",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 + 6 = 7, not 16. The 1 in 16 stands for a ten: 10."
+            },
+            {
+              "option": "9",
+              "text": "9 + 6 = 15, not 16."
+            },
+            {
+              "option": "11",
+              "text": "11 + 6 = 17, not 16."
+            }
+          ],
+          "right": "10. 16 is a ten and 6 more: 16 = 10 + 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ],
+              [
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 10 + 6?",
+          "answer": "10 and 6",
+          "wrong": [
+            {
+              "option": "10 and 7",
+              "text": "This model shows 10 and 7: 10 + 7, not 10 + 6."
+            },
+            {
+              "option": "10 and 5",
+              "text": "This model shows 10 and 5: 10 + 5, not 10 + 6."
+            },
+            {
+              "option": "9 and 6",
+              "text": "The top ten frame has only 9: this model shows 9 + 6, not 10 + 6."
+            }
+          ],
+          "right": "10 and 6. The top ten frame is full: 10, and the other one has 6: 10 + 6.",
+          "optionPics": {
+            "10 and 6": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "10 and 7": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            },
+            "10 and 5": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "9 and 6": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition sentence shows how the model is taken apart?",
+          "answer": "15 = 10 + 5",
+          "wrong": [
+            {
+              "option": "14 = 10 + 5",
+              "text": "10 + 5 makes 15, not 14."
+            },
+            {
+              "option": "16 = 10 + 5",
+              "text": "10 + 5 makes 15, not 16."
+            },
+            {
+              "option": "16 = 10 + 6",
+              "text": "16 = 10 + 6 is true, but the model shows 10 and 5."
+            }
+          ],
+          "right": "15 = 10 + 5. The train of 10 is 10, and 5 more make 15.",
+          "say": "q-which-addition-sentence-shows-how-the-model-is-taken-apart",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ],
+              [
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "gk-15.6.4",
+  "number": "15.6.4",
+  "name": "Add three numbers - use doubles",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding three numbers",
+      "text": "Add two of the numbers first, then add the third to what they make. You can choose any two first: the sum stays the same."
+    },
+    {
+      "heading": "Smart pairs",
+      "text": "Look for two numbers that make 10, or for a double like 4 + 4: add those first."
+    },
+    {
+      "heading": "Example",
+      "text": "11 + 2 + 3: 2 and 3 make 5, and 11 and 5 make **16**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers are a double? 6 + 1 + 6",
+          "answer": "6 and 6",
+          "wrong": [
+            {
+              "option": "6 and 1",
+              "text": "6 and 1 are not the same number: a double is a number added to itself."
+            },
+            {
+              "option": "1 and 1",
+              "text": "1 and 1 are not two of the numbers in 6 + 1 + 6."
+            },
+            {
+              "option": "2 and 6",
+              "text": "2 and 6 are not two of the numbers in 6 + 1 + 6."
+            }
+          ],
+          "right": "6 and 6. 6 + 6 is a double. Add them first, then add 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 + 4 + 1 = ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Add all three numbers: 4 and 4 is a double: 8, then 8 and 1 make 9. That is 9, not 7."
+            },
+            {
+              "option": "8",
+              "text": "8 is only the first two numbers. Add the third one too: 4 and 4 is a double: 8, then 8 and 1 make 9."
+            },
+            {
+              "option": "10",
+              "text": "Add all three numbers: 4 and 4 is a double: 8, then 8 and 1 make 9. That is 9, not 10."
+            }
+          ],
+          "right": "9. 4 and 4 is a double: 8, then 8 and 1 make 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers are a double? 5 + 9 + 9",
+          "answer": "9 and 9",
+          "wrong": [
+            {
+              "option": "9 and 5",
+              "text": "9 and 5 are not the same number: a double is a number added to itself."
+            },
+            {
+              "option": "5 and 5",
+              "text": "5 and 5 are not two of the numbers in 5 + 9 + 9."
+            },
+            {
+              "option": "6 and 9",
+              "text": "6 and 9 are not two of the numbers in 5 + 9 + 9."
+            }
+          ],
+          "right": "9 and 9. 9 + 9 is a double. Add them first, then add 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 + 2 + 3 = ___",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is only the first two numbers. Add the third one too: 3 and 3 is a double: 6, then 6 and 2 make 8."
+            },
+            {
+              "option": "6",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 2 make 8. That is 8, not 6."
+            },
+            {
+              "option": "7",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 2 make 8. That is 8, not 7."
+            }
+          ],
+          "right": "8. 3 and 3 is a double: 6, then 6 and 2 make 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 + 7 + 3 = ___",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is only the first two numbers. Add the third one too: 3 and 3 is a double: 6, then 6 and 7 make 13."
+            },
+            {
+              "option": "11",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 7 make 13. That is 13, not 11."
+            },
+            {
+              "option": "12",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 7 make 13. That is 13, not 12."
+            }
+          ],
+          "right": "13. 3 and 3 is a double: 6, then 6 and 7 make 13.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 + 6 + 3 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is only the first two numbers. Add the third one too: 3 and 3 is a double: 6, then 6 and 6 make 12."
+            },
+            {
+              "option": "10",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 6 make 12. That is 12, not 10."
+            },
+            {
+              "option": "11",
+              "text": "Add all three numbers: 3 and 3 is a double: 6, then 6 and 6 make 12. That is 12, not 11."
+            }
+          ],
+          "right": "12. 3 and 3 is a double: 6, then 6 and 6 make 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

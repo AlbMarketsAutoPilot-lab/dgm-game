@@ -1,0 +1,229 @@
+{
+  "id": "gk-1.3.4",
+  "number": "1.3.4",
+  "name": "Count shapes - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Shapes",
+      "text": "A circle is round, a square has 4 equal sides, a triangle has 3 sides; there are stars and hearts too. Count only the shape the question names."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Example",
+      "text": "A round button, a square button, a round button. Count the round ones: one, two. There are **2** round buttons."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many circles are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a circle. Point to each circle as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a circle twice. Point to each circle only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more circles than there are. Point to each circle only once."
+            }
+          ],
+          "right": "2. Point to each circle once and count: one, two. There are 2 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many triangles are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a triangle twice. Point to each triangle only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more triangles than there are. Point to each triangle only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more triangles than there are. Point to each triangle only once."
+            }
+          ],
+          "right": "1. Point to each triangle once and count: one. There is 1 triangle.",
+          "say": "q-how-many-triangles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many stars are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a star. Point to each star as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a star twice. Point to each star only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more stars than there are. Point to each star only once."
+            }
+          ],
+          "right": "2. Point to each star once and count: one, two. There are 2 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many squares are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some squares. Point to each square as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a square. Point to each square as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a square twice. Point to each square only once."
+            }
+          ],
+          "right": "3. Point to each square once and count: one, two, three. There are 3 squares.",
+          "say": "q-how-many-squares-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "square",
+                "square",
+                "square"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 138934
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many circles are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted something that is not a circle. Count only the circles."
+            },
+            {
+              "option": "3",
+              "text": "You counted all the shapes. Count only the circles."
+            },
+            {
+              "option": "4",
+              "text": "You counted more shapes than there are. Point to each circle only once."
+            }
+          ],
+          "right": "1. Point to each circle once and count: one. There is 1 circle.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "circle",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 190874
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many stars are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the square. Count only the stars."
+            },
+            {
+              "option": "3",
+              "text": "You counted all the shapes. Count only the stars."
+            },
+            {
+              "option": "4",
+              "text": "You counted more shapes than there are. Point to each star only once."
+            }
+          ],
+          "right": "2. Point to each star once and count: one, two. There are 2 stars.",
+          "say": "q-how-many-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "square",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 758443
+          }
+        }
+      ]
+    }
+  ]
+}

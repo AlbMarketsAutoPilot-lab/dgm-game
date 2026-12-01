@@ -2,6 +2,9 @@
 // Independent of the game engine: nothing here knows the board or the rules.
 import courseJson from "../../data/math/course.json";
 import { powerOfTenQuiz } from "./gen-power-of-ten";
+import { countLanternsQuiz } from "./gen-count-lanterns";
+import type { CountPic } from "../render/art-count";
+import { GK } from "./gk";
 
 export type Level = "easy" | "medium" | "hard";
 
@@ -19,6 +22,17 @@ export interface Question {
   wrong: WrongOption[];
   /** Shown after the label "Right answer:". */
   right: string;
+  /** A counting picture shown with the question (Kindergarten, M9): drawn from its numbers. */
+  pic?: CountPic;
+  /** The voice clip that reads the question aloud (src/assets/voice/<say>.mp3), with the speaker button. */
+  say?: string;
+  /** What the clip says when it is not the question itself (a number to hear: "Three."). */
+  speak?: string;
+  /** Picture answers (M9): each option's picture, by the option's text (the button shows the picture; the text names it
+   * for screen readers and in the correction). */
+  optionPics?: Record<string, CountPic>;
+  /** Show the answers shuffled even when they are small numbers (where counting order would give the answer away). */
+  shuffle?: boolean;
 }
 
 export interface IntroPart {
@@ -76,6 +90,8 @@ export function loadChapter(e: ChapterEntry): Chapter | null {
 /** Number chapters with a question generator (new numbers every time, answers worked out by the code; M2/M3b). */
 const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
   "g5-1.1.3": powerOfTenQuiz,
+  "gk-1.1.1": countLanternsQuiz,
+  ...Object.fromEntries(GK.map((c) => [c.id, c.quiz])),
 };
 
 /** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter

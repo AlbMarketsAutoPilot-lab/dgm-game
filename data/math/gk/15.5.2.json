@@ -1,0 +1,250 @@
+{
+  "id": "gk-15.5.2",
+  "number": "15.5.2",
+  "name": "Related facts with models - numbers up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Related facts",
+      "text": "Addition and subtraction use the same three numbers: two parts and the whole. If the parts make the whole, then the whole take away one part leaves the other part."
+    },
+    {
+      "heading": "Models",
+      "text": "A cube train of two colours shows the whole and its two parts. Take one colour away and the other colour is left."
+    },
+    {
+      "heading": "Example",
+      "text": "11 red and 3 blue make 14: 14 − 3 = 11 and **14 − 11 = 3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 + 4 = 5, so 5 − 4 = ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is not one of the parts: 1 and 4 make 5."
+            },
+            {
+              "option": "3",
+              "text": "3 is not one of the parts: 1 and 4 make 5."
+            },
+            {
+              "option": "4",
+              "text": "4 is the other part. The two parts are 1 and 4, and together they make 5."
+            }
+          ],
+          "right": "1. 1 and 4 make 5, so 5 − 4 = 1: the same three numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence goes with the cubes?",
+          "answer": "5 − 3 = 2",
+          "wrong": [
+            {
+              "option": "4 − 3 = 1",
+              "text": "That is true, but the cubes show 3 and 2, 5 in all."
+            },
+            {
+              "option": "5 − 4 = 1",
+              "text": "That is true, but the cubes show 3 and 2, 5 in all."
+            },
+            {
+              "option": "5 − 3 = 3",
+              "text": "5 take away 3 leaves 2, not 3."
+            }
+          ],
+          "right": "5 − 3 = 2. The train has 5 cubes: 3 and 2. Take one colour away and the other is left.",
+          "say": "q-which-subtraction-sentence-goes-with-the-cubes",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "blue",
+                "blue",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 − 2 = 5, so 5 + ___ = 7",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 is not one of the parts: 2 and 5 make 7."
+            },
+            {
+              "option": "1",
+              "text": "1 is not one of the parts: 2 and 5 make 7."
+            },
+            {
+              "option": "3",
+              "text": "3 is not one of the parts: 2 and 5 make 7."
+            }
+          ],
+          "right": "2. 2 and 5 make 7, so 5 + 2 = 7: the same three numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence goes with the cubes?",
+          "answer": "7 − 2 = 5",
+          "wrong": [
+            {
+              "option": "7 − 3 = 4",
+              "text": "That is true, but the cubes show 2 and 5, 7 in all."
+            },
+            {
+              "option": "8 − 2 = 6",
+              "text": "That is true, but the cubes show 2 and 5, 7 in all."
+            },
+            {
+              "option": "7 − 2 = 6",
+              "text": "7 take away 2 leaves 5, not 6."
+            }
+          ],
+          "right": "7 − 2 = 5. The train has 7 cubes: 2 and 5. Take one colour away and the other is left.",
+          "say": "q-which-subtraction-sentence-goes-with-the-cubes",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5 + 2 = 7, so 7 − 2 = ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the other part. The two parts are 5 and 2, and together they make 7."
+            },
+            {
+              "option": "3",
+              "text": "3 is not one of the parts: 5 and 2 make 7."
+            },
+            {
+              "option": "4",
+              "text": "4 is not one of the parts: 5 and 2 make 7."
+            }
+          ],
+          "right": "5. 5 and 2 make 7, so 7 − 2 = 5: the same three numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction sentence goes with the cubes?",
+          "answer": "6 − 2 = 4",
+          "wrong": [
+            {
+              "option": "5 − 4 = 1",
+              "text": "That is true, but the cubes show 4 and 2, 6 in all."
+            },
+            {
+              "option": "6 − 2 = 3",
+              "text": "6 take away 2 leaves 4, not 3."
+            },
+            {
+              "option": "6 − 5 = 1",
+              "text": "That is true, but the cubes show 4 and 2, 6 in all."
+            }
+          ],
+          "right": "6 − 2 = 4. The train has 6 cubes: 4 and 2. Take one colour away and the other is left.",
+          "say": "q-which-subtraction-sentence-goes-with-the-cubes",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "green",
+                "green",
+                "green",
+                "green",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        }
+      ]
+    }
+  ]
+}

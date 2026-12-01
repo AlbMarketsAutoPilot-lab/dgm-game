@@ -1,0 +1,247 @@
+{
+  "id": "gk-12.5.4",
+  "number": "12.5.4",
+  "name": "Cubes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A sphere is round all over, like a ball. A cube has 6 flat faces, all squares. A cone has one flat face, a circle, and a point. A cylinder has two flat faces, both circles, and a curved side."
+    },
+    {
+      "heading": "Cubes",
+      "text": "A cube has 6 flat faces, and every face is a square of the same size. A long box is not a cube. A flat square is not a cube either."
+    },
+    {
+      "heading": "Example",
+      "text": "An egg is round, but not round all over like a ball: it is **not a sphere**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a cube?",
+          "answer": "a pink cube",
+          "wrong": [
+            {
+              "option": "a purple cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a green cylinder",
+              "text": "This is a cylinder: it has two flat faces, both circles, and a curved side between them. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "an orange sphere",
+              "text": "This is a sphere: it is round all over, like a ball, with no flat faces. A cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "a pink cube. It is a cube: it has 6 flat faces, and every face is a square.",
+          "say": "q-which-shape-is-a-cube",
+          "optionPics": {
+            "a pink cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 4
+            },
+            "a purple cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 5
+            },
+            "a green cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 1
+            },
+            "an orange sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which thing is shaped like a cube?",
+          "answer": "the gift",
+          "wrong": [
+            {
+              "option": "the party hat",
+              "text": "The party hat is shaped like a cone, not a cube."
+            },
+            {
+              "option": "the orange",
+              "text": "The orange is shaped like a sphere, not a cube."
+            },
+            {
+              "option": "the can",
+              "text": "The can is shaped like a cylinder, not a cube."
+            }
+          ],
+          "right": "the gift. The gift is shaped like a cube: it has 6 flat faces, and every face is a square.",
+          "say": "q-which-thing-is-shaped-like-a-cube",
+          "optionPics": {
+            "the gift": {
+              "kind": "object",
+              "o": "gift"
+            },
+            "the party hat": {
+              "kind": "object",
+              "o": "partyhat"
+            },
+            "the orange": {
+              "kind": "object",
+              "o": "orange"
+            },
+            "the can": {
+              "kind": "object",
+              "o": "can"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted shapes that are not cubes. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "4",
+              "text": "You counted shapes that are not cubes. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "5",
+              "text": "You counted shapes that are not cubes. A cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "2. A cube has 6 flat faces, and every face is a square. There are 2 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "shapes",
+            "items": [
+              {
+                "s": "cone",
+                "c": 2,
+                "rot": 0
+              },
+              {
+                "s": "sphere",
+                "c": 1,
+                "rot": 0
+              },
+              {
+                "s": "cube",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "cube",
+                "c": 5,
+                "rot": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a cube?",
+          "answer": "a pink cube",
+          "wrong": [
+            {
+              "option": "a blue box",
+              "text": "This is a box: it has flat faces, but some are long rectangles, not squares. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a purple square",
+              "text": "This is a flat square, not a solid shape. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a green cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "a pink cube. It is a cube: it has 6 flat faces, and every face is a square.",
+          "say": "q-which-shape-is-a-cube",
+          "optionPics": {
+            "a pink cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 4
+            },
+            "a blue box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 0
+            },
+            "a purple square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 5,
+              "rot": 0
+            },
+            "a green cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What flat shape are the faces of a cube?",
+          "answer": "square",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Not a hexagon: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "circle",
+              "text": "Not a circle: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "triangle",
+              "text": "Not a triangle: a cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "square. A cube has 6 flat faces, and every face is a square.",
+          "say": "q-what-flat-shape-are-the-faces-of-a-cube"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many flat faces does a cube have?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Not 3: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "4",
+              "text": "Not 4: a cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "5",
+              "text": "Not 5: a cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "6. A cube has 6 flat faces, and every face is a square.",
+          "say": "q-how-many-flat-faces-does-a-cube-have"
+        }
+      ]
+    }
+  ]
+}

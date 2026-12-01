@@ -569,3 +569,221 @@ rules for M9:
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
 - **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
 
+
+### Done in M9 (owner, 30 Nov 2026)
+
+- **Kindergarten, Topic 1 "Numbers 0 to 5"** (the owner's images, transcribed and approved with their short titles):
+  Lessons 1.1–1.10, **33 chapters** in `data/math/course.json` (30 from the owner's lists, the "Also consider" items
+  counted as chapters after the numbered ones; 3 created for the lessons the list gives none: 1.1.1 "Count lanterns - up
+  to 3", 1.4.1 "Count lanterns - up to 5", 1.7.1 "Find zero - 0 to 5"). One Topic at a time (owner).
+- **Picture questions** (owner: "be creative", like an online counting exercise): a question can carry a picture drawn
+  by the code from its numbers (`pic` in the chapter file, `src/render/art-count.ts`): a frame of boxes, or strings of
+  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each colour has its own shape** (red round, yellow tall,
+  green wide), so colour is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
+  everything else shuffled. Layout (approved): the question, its picture and the answers grouped in the middle on phones
+  held upright; question and picture left, answers right on wider screens; the picture as large as the room allows,
+  never cut. The correction shows the picture again under the question.
+- **The voice** (owner chose the female voice; changed later the same day, see below): Kokoro-82M (Apache 2.0), voice "af_heart", speed 0.9, made once by
+  `tools/voice/make-voice.py` from the chapter files' own approved texts; MP3 clips in `src/assets/voice/` (offline,
+  credits in its `CREDITS.txt`). A speaker button reads the question (`say` of a question) and the introduction (`say` of
+  a chapter); it plays even with the sound effects off (the child asked for it). Corrections are not read (a parent reads
+  them). Screen-reader names (approved): "Listen to the question", "Listen to the introduction"; picture descriptions:
+  "A string of lanterns: yellow, red, yellow, yellow." / "Top string: red, green. Bottom string: yellow, red." About
+  140 KB per introduction, 7 KB per question clip (about 5 MB for all of Kindergarten).
+- **Chapter gk-1.1.1** (texts and pictures approved word for word): number chapter, generator
+  `src/math/gen-count-lanterns.ts` (set 1 = the approved questions). Answers always 1–4 (4 = "you counted all the
+  lanterns"). Easy: one string, 1–3 lanterns of one colour, the two easy numbers differ. Medium: one string of 4 lanterns
+  in two colours, count one colour (1–3). Hard: two strings, 4 lanterns, the asked colour on both (2–3). Only numbers,
+  colours, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
+  right answer, counted again from the picture; every correction true of its picture); `test/math-chapters.test.ts`
+  checks every chapter file and its voice clips.
+- **The whole Topic without a round per chapter** (owner, 30 Nov 2026: "we are going way too slow … work independently for
+  the whole topic. I know now your methods and approve. If you have any questions, stop and ask … commit is final only at
+  the end of the topic"): from chapter 1.2.1 on, Claude writes and builds every chapter of the Topic with the same checks
+  (the math, one right answer among 4, introductions that never answer a question, nothing cut on screen) and asks only
+  when unsure; one commit at the end of the Topic.
+- **The other 32 chapters** (`src/math/gk.ts`; the files `data/math/gk/<number>.json` are written by
+  `tools/math/make-gk.mjs`: set 1 = each generator with seed 1): every chapter is a number chapter (pictures drawn from
+  numbers). Question kinds: count the things (coins, mooncakes, shapes, stickers, dots, cubes, lanterns on frames, strings
+  and in a box), count one kind among others (on two rows or strings: "you counted only the top row" is named), choose
+  the picture that shows a number (**picture answers**: 4 pictures as the answers), choose the number by its name, hear a
+  number and choose it (the voice says it), next / before / missing number, counting order, and (1.10) check someone's
+  count ("Mei says there are 4 cubes. Count them yourself"). Answers: 4 numbers in a row from the chapter's range ("up to
+  3": 1–4, "up to 5": 1–5, "0 to 5": 0–5). Introductions: counting, the chapter's own idea, and an example with things the
+  questions never use (apples, shells, birds, buttons; numbers by name with six).
+- **Pictures added:** gold coins with a square hole, mooncakes, flat shapes (circle, square, triangle, star, heart), die-cut
+  stickers on a sheet, dot cards (as on a die, or spread out), connecting cubes (towers, or a row), a wooden box of
+  lanterns; cards of the same size for 1 to 5 things, towers of the same height, so the pictures of one question never
+  differ in size. Picture answers: 2 × 2 on phones held upright, 4 in a row on wider screens; the correction shows the
+  picture that was picked.
+- **Tests:** `test/math-gk.test.ts` checks 2,000 quizzes of every chapter (the right answer worked out again from each
+  picture's own data, every correction fitting its option, set 1 = the file, a voice clip for every question and
+  introduction). The voice list for `tools/voice/make-voice.py` comes from the same test (`VOICE_LIST=<file>`).
+- **Topic 2 "Compare Numbers 0 to 5"** (owner, 30 Nov 2026: "work on your own as we did till now"): the owner's list
+  written out in `data/math/course.json` as it is, 14 chapters (2.1.1 to 2.5.4, the "Also consider" items after the
+  numbered ones), short titles by Claude (e.g. "More, matching up to 5", "Greater, less, equal: counting", "Are there
+  enough?, up to 5"). Question kinds added in `src/math/gk.ts`: choose the picture with as many / more / fewer things
+  than the question's picture; which sentence is true about two groups (matched in pairs with dotted lines, in two rows
+  to count, or mixed on one card; "more / fewer / as many" or "the number of … is greater than / less than / equal to
+  …"; one true sentence and three false ones, each correction saying which is not true and why); which sentence about
+  two numbers is true; which number is greater / less than a number (answers shuffled, not in counting order, so the
+  answer is not always at one end); how many more / fewer (after matching, or counting on); are there enough ("Is there
+  a plate for every mooncake?"). New pictures: two rows to compare (matched or not), plates.
+- **The voice, changed (owner, 30 Nov 2026):** at 11 MB for two Topics the voice would reach about 50 MB for Kindergarten
+  ("this is no good"). The owner chose: **voice only in Kindergarten, only for the questions** (and the numbers to hear);
+  **no voice for introductions** (a parent reads them; their clips and speaker were removed); **smaller clips** (16 kHz
+  mono, 20 kbit/s: about half the size, the owner heard both and chose the smaller one). From Grade 1 on, children read:
+  no voice.
+- **Topic 3 "Numbers 6 to 10"** (owner's list, 31 chapters 3.1.1 to 3.8.2, written on Claude's own as for Topic 2): ten
+  frames (two rows of 5), cube trains (room for 10) and towers, shapes in a ring ("choose one to start and go round"),
+  things in rows of 5, numbers by name to ten, counting order and counting forward ("Which numbers come next?" with
+  two answers), before / after / between, filling a ten frame ("How many more fill the ten frame?", "How many boxes are
+  empty?"), parts of a number ("8 is 5 and ___", "Which pair makes 9?", "7 things: 4 coins and some mooncakes").
+- **Topic 4 "Compare Numbers 0 to 10"** (owner's list, 13 chapters 4.1.1 to 4.5.5): the comparing questions of Topic 2
+  up to 10 (two rows of up to 10 to match or count, mixed groups, sentences about two numbers, greater / less than a
+  number), complete a sequence (missing numbers, counting forward, counting back "10, 9, 8, ___"), count the pictures
+  then choose a number greater / less than / equal to it, one more and one less (with pictures in rows of 5, on ten
+  frames, "Which picture shows one more coin than this one?", "What is one more than 6?", "One more than ___ is 7.").
+  The owner's first image ends at "Greater than or less than": taken as the last "Also consider" of Lesson 4-4.
+- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by colour (the festival
+  lanterns, whose colours also have their own shapes, so colour is never alone; "Which string is sorted by colour?",
+  "How many groups?"), same and different (one thing, its shape and size; groups all the same or with one different),
+  sorting into two groups, sewing buttons with 2 or 4 holes (their colour only for variety), sort and count three kinds
+  (the most, the fewest), a Venn diagram (left ring stars, right ring big shapes; the ring names are in the question,
+  not on the picture), picture graphs (one row per kind, its picture at the start: count a row, compare, how many more)
+  and "Which picture graph shows these things?". New pictures: buttons, one thing big or small, the Venn diagram, the
+  picture graph.
+- **Word problems in Kindergarten: an exception to Content safety** (owner, 30 Nov 2026, Topic 6): Kindergarten word
+  problems ("Mei has 3 lanterns. Mei gets 2 more lanterns. How many lanterns does Mei have now?") are number chapters with
+  a generator, not word chapters with 5 hand-written blocks: a few fixed story sentences per chapter, written and checked
+  once; only the names, the things and the numbers change; the test checks the sum of every question the generator can
+  make. From Grade 1 on, word problems follow the Content-safety rule as written. **Word problems have no voice**
+  (owner, 30 Nov 2026: their names, things and numbers would make about 12,000 clips, some 70 MB; a parent reads them).
+- **Topic 6 "Understand Addition"** (owner's list, 23 chapters 6.1.1 to 6.8.4): putting together (cube trains of two
+  colours, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
+  red. How many are blue?", "10 is 3 and ___", "3 + ___ = 7"), addition sentences ("Which addition sentence matches the
+  picture?": one true sentence with the picture's own numbers; the others false, or true with other numbers), words into
+  a sentence ("Three plus four equals seven."), ways to make a number, "Which picture shows 3 + 4?", and word problems
+  (add to, put together, cube trains; names Mei, Tao, Ana, Sam, Lea, Kai, without he or she). Levels: easy sums up to 6,
+  medium 4 to 8, hard 6 to 10. The voice reads a blank as "what number" and + and = as words (all clips with a blank were
+  made again); the voice list is checked once with 20,000 quizzes per chapter, and clips no question uses are removed.
+- **Topic 7 "Understand Subtraction"** (owner's list, 20 chapters, and 2 created for Lessons 7-1 and 7-2, which list
+  none, as in Topic 1: 7.1.1 "Take away lanterns - up to 5", 7.2.1 "Take apart lanterns - up to 10"; 22 chapters 7.1.1
+  to 7.7.3): taking away (things crossed out with an X; cubes taken off a train, set apart after an arrow), taking apart
+  ("There are 8 lanterns. 3 are red. How many are yellow?"), subtraction sentences with − ("7 − 3 = ___", "7 − ___ = 4",
+  "___ − 3 = 4", "Which subtraction sentence matches the picture?", "Which subtraction makes 4?", "Seven minus three
+  equals four."), "Which picture shows 7 − 3?", and word problems (take from, take apart, cube trains; no voice). The
+  voice reads − as "minus".
+- **Topic 6 fixed:** a word problem with a picture now always tells of the things in its picture (before, a story about
+  shells could show stars).
+- **The voice, changed again (owner, 1 Dec 2026):** at 12 MB for seven Topics, the owner chose to cut the voice of
+  questions written as number sentences. Voice stays for picture questions (a picture in the question or pictures as
+  the answers) and for the numbers to hear; questions with +, −, =, a blank, or numbers and no picture have no voice
+  (`voiced` in `src/math/gk.ts`, checked by the test). Clips no question uses any more are removed.
+- **Topic 8 "More Addition and Subtraction"** (owner's list, 25 chapters, and 8.9.1 "Find the missing part of 10 - ten
+  frames" created for Lesson 8-9, which lists none; 26 chapters 8.1.1 to 8.10.3): taking apart 5, 6, 7, 8, 9 and 10
+  (a cube train in two colours, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
+  way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
+  (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
+  on ten frames.
+- **Topic 9 "Count Numbers to 20"** (owner's list, 20 chapters, and 3 created for Lessons 9-1, 9-3 and 9-6, which list
+  none: 9.1.1 "Count and write numbers - 11 and 12", 9.3.1 "Count and write numbers - 16 and 17", 9.6.1 "Count to find
+  how many - up to 20"; 23 chapters 9.1.1 to 9.7.2). As in Topic 7, a card holding two Lessons (9-1 and 9-2, 9-3 and
+  9-4) gives its chapters to the last one. Counting past ten always starts from a full ten: two ten frames (one above
+  the other; up to 10, one ten frame), rows of 5 (two full rows make 10), two cube trains (a train of 10 and the rest);
+  the corrections count on from ten and name "10 is only the full ten frame". As the standards ask, numbers past 10
+  are counted in rows, frames and trains, never scattered. Also: "14 is 10 and ___." with the ten frames, "Choose
+  the number sixteen." (the digits the wrong way round, 61, among the answers), dot cards to 20, the number chart 1 to
+  20 ("Which number is missing from the chart?", "What number comes right after the shaded number?", "Start at the
+  shaded number. Count forward 3 more. Where do you stop?", the two empty boxes after shaded numbers), counting
+  forward and back to 20, and the number line ("Which number goes in the empty box on the number line?": between,
+  right before, right after, and with only every fourth number written). New pictures: two ten frames, two cube
+  trains, the number chart, the number line. Introductions use eggs, buttons and numbers past 20 (21 to 24) as
+  examples, so they never answer a question. Number words go up to twenty.
+- **Topic 10 "Compose and Decompose Numbers 11 to 19"** (owner's list, 7 chapters, and 4 created for Lessons 10-1,
+  10-2, 10-4 and 10-5, which list none: 10.1.1 "Make 11, 12, and 13 with ten frames", 10.2.1 "Make 14, 15, and 16
+  with ten frames", 10.4.1 "Find parts of 11, 12, and 13 with models", 10.5.1 "Find parts of 14, 15, and 16 with
+  models"; 11 chapters 10.1.1 to 10.7.1). A teen number is a ten and some more, written as an addition sentence in two
+  forms: made, "10 + 4 = 14", and taken apart, "14 = 10 + 4". Models: two ten frames (the top one full) and two cube
+  trains (10 and the rest). Questions: "10 + 4 = ___", "10 + ___ = 14", "14 = 10 + ___", "___ + 4 = 14" (1 among the
+  answers: "The 1 in 14 stands for a ten"), "Which addition sentence matches the model?" / "… shows how the model is
+  taken apart?", "Which model shows 10 + 4?" (a top frame of only 9 among the answers, but never 9 and a full frame,
+  which would also be a ten and 9), "Which addition sentence makes 16?", and ten more on the chart ("What number is ten
+  more than the shaded number?": the box right below it), "What is ten more than 7?", "Ten more than ___ is 17.".
+  Examples use 10 + 10 = 20 and the numbers past 20. Only 3 new voice clips (sentences with + have no voice).
+- **Topic 11 "Count Numbers to 100"** (owner's list, 15 chapters 11.1.1 to 11.5.1, none created). Number words to one
+  hundred ("forty-two"). Counting past ten: the tens first, then on by ones ("Count the rods by tens: ten, twenty. Then
+  count on by ones: twenty-one, twenty-two."); the wrong answers are the real slips (a ten left out or one too many,
+  one of the ones left out or counted two times, the tens and ones swapped: 72 for 27). Pictures added: up to three
+  ten frames, base-ten blocks (rods of 10 cubes and single cubes, set apart so they never look like a rod), things in
+  rows of ten (each row on its own strip), the number chart to 30, 50 and 100 (one box right is one more, one box down
+  ten more, one box up ten less). Questions: the chart (missing numbers, right after / before the shaded number, count
+  forward, ten more, ten less, a shaded column counting by tens), counting forward to 30 and to 100 across the tens,
+  counting ten frames, blocks and rows ("Which blocks show 27?"), groups of ten counted by tens, "Count by tens: 20,
+  30, 40, ___", "Count by tens. Which number is missing? …", "Start at 20. Count forward by tens 3 times. Where do you
+  stop?", "Which numbers count by tens?". Examples use eggs, beads and the numbers past 100.
+- **Geometry in Kindergarten: generators too** (owner, 1 Dec 2026, asked before Topic 12: "Yes, generators"): the
+  Kindergarten shape chapters are number-style chapters with generators like every other Kindergarten Topic, not word
+  chapters with 5 hand-written blocks; every picture is drawn from its data and the test checks every answer from it
+  against its own table of shape facts. From Grade 1 on, the Content-safety rule applies as written.
+- **Topic 12 "Identify and Describe Shapes"** (owner's list, 26 chapters 12.1.1 to 12.7.5, none created). New pictures
+  (`src/render/art-shapes.ts`): flat shapes cut out of coloured paper (circle, triangles of three kinds, square,
+  rectangles, hexagon, and the look-alikes: oval, half circle, diamond, trapezoid, slanted shape, pentagon, octagon, a
+  shape with a curved side, an open shape), shaded solid shapes (sphere, cube, cone, cylinder, and as wrong answers a
+  long box and a pyramid), things shaped like them (clock, cookie, flag, sandwich, window, picture frame, door,
+  envelope, honeycomb, nut; ball, orange, dice, gift, ice cream, party hat, can, candle), mixed groups, a wooden shelf
+  of two rows, and pairs on a table (front and back). Questions: flat or solid, "Which shape is a circle?" (turned,
+  coloured, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
+  sides, corners, curved parts, equal sides, square corners, the names of flat and solid shapes, faces ("What flat
+  shape is at the bottom of a cone?"), "What shape is the clock?", "Which thing is shaped like a cube?", "Which thing
+  has the same shape as this one?", above / below and beside / next to on the shelf (the one above is not beside), in
+  front of / behind. Never two right answers: a square is never offered for a rectangle (a square is a rectangle too),
+  the ice cream is never named in "What shape is the …?" (its name would give the cone), and only the four
+  Kindergarten solids and the long box stand on the shelves.
+- **Topic 13 "Analyze, Compare, and Create Shapes"** (owner's list, 10 chapters, and 13.6.1 "Build shapes with sticks"
+  created for Lesson 13-6, which lists none; 11 chapters 13.1.1 to 13.7.1). Vertices (a vertex is a corner) and sides
+  of a shape, "Which shape has 5 vertices?", the same number / more / fewer sides or corners than a shape, "How are
+  these two shapes alike?" and "Which sentence is true about this shape?" (one true sentence of four, checked by the
+  test from its own facts), what solid shapes do (roll, stack, a curved side and a point), "Which solid shape has a
+  face like this one?", tracing the bottom of a solid, vertices / edges / faces of a cube, a long box and a pyramid
+  (the corrections say that some are at the back), pieces put together into a shape (joined, or apart: "These pieces
+  fit together. Which shape do they make?", "How many triangles make this hexagon?"), shapes built with sticks (one
+  stick for each side, a ball of clay at each corner), small cubes built into a cube or a long box, and taking a
+  cylinder apart (its curved side laid flat is a rectangle). New pictures: pieces of a shape, sticks, small cubes.
+- **Measurement in Kindergarten: generators too** (owner, 1 Dec 2026, asked before Topic 14: "Yes, generators"):
+  lengths, heights, balance scales and cups are drawn from data and checked by the test; the questions about things
+  from life (heavier, holds more, what to measure) use fixed sentences about clearly different things.
+- **Topic 14 "Describe and Compare Measurable Attributes"** (owner's list, 11 chapters 14.1.1 to 14.6.5, none created;
+  the image ends at 14.5.1, taken as the only chapter of Lesson 14-5). New pictures (`src/render/art-measure.ts`):
+  things lying in rows from a start line (pencil, crayon, ribbon, chopstick, paintbrush), things standing on the
+  ground (candle, bottle, tree, lamp, vase), containers with the cups of water that fill them under them (bowl, vase,
+  jug, pot, bucket; the cups always follow their size in life, and a cup is never a container, since it is the unit),
+  a balance scale (the heavier side goes down; the things on it agree with life: feather, party hat, ball, orange, can,
+  book, watermelon), and things measured with paper clips or cubes (end to end, with gaps, overlapping, or not from the
+  start). Questions: the longest / shortest / tallest, longer / shorter / taller than a thing (hard: the starts not
+  lined up, or one thing standing on a box), holds the most / least, how many cups fill it, how many more cups,
+  "Which of these holds the most water?" / "is the heaviest?" (a spoon … a swimming pool; a feather … an elephant),
+  "Look at the scale. Which sentence is true?", "To find out how tall a tree is, what do you measure?" (its length,
+  its height, its weight, how much it holds), "How many cubes long is the pencil?", "How many paper clips long …?",
+  "How many cubes tall …?", "Which picture shows the right way to measure …?", and how many cubes longer or taller.
+- **Topic 15 "Step Up To Grade 1"** (owner's list, 21 chapters, and 15.3.1 "Facts with 5 - ten frames" created for
+  Lesson 15-3, which lists none; 22 chapters 15.1.1 to 15.10.1). Number words go up to one hundred twenty. Addition
+  and subtraction sentences for stories (no voice), facts with 5 on a ten frame (5 coins on the top row and the more
+  below), adding in any order ("3 + 5 = 5 + ___", "Which has the same sum as 3 + 5?"; never two equal parts, which
+  would make the turned sentence the same), "Which two addition sentences match the cubes?", "Which subtraction
+  sentence goes with the cubes?", related facts and "think addition" ("To find 9 − 4, think 4 + ___ = 9"), ways to
+  make a number, three numbers ("2 + 3 + 4 = ___", with two that make ten or a double first, and three-group
+  stories), counting by tens and by ones to 120 (the chart to 120), tens and ones ("There are 4 tens and 7 ones. What
+  number is it?", 74 among the answers), tens in words ("Which number is forty?": 14 among the answers), blocks to
+  99, and one or ten more or less to 120.
+- **Kindergarten is finished** (owner, 1 Dec 2026): 15 Topics, 290 chapters, 1,248 voice clips (10 MB). **Grade 1
+  starts in a new session, with no audio** (owner: "the only difference now will be that we will not include anymore
+  audio files"): no voice clips, no speaker, no listening questions from Grade 1 on. The prompt, the working rules and
+  every technical note for it are in `docs/prompts/MathMode_M9_G1.md` (owner: "explaining exactly as we worked till
+  now because was perfect"). From Grade 1 on the Content-safety rule applies as written: the new session asks the owner
+  once, at the first Topic with word or idea chapters, whether the Kindergarten exception (generators) goes on.
+- **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
+  `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
+- **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
+  6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
+  pages (wording for approval).

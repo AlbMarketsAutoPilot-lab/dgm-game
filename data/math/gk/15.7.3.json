@@ -1,0 +1,185 @@
+{
+  "id": "gk-15.7.3",
+  "number": "15.7.3",
+  "name": "Count by tens - up to 120",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting by tens to 120",
+      "text": "Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred, one hundred ten, one hundred twenty: each is ten more than the one before."
+    },
+    {
+      "heading": "The number chart",
+      "text": "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number."
+    },
+    {
+      "heading": "Example",
+      "text": "By tens after one hundred twenty: one hundred thirty, **one hundred forty**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 50. Count forward by tens 2 times. Where do you stop?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is where you start. Count forward 2 tens: sixty, seventy."
+            },
+            {
+              "option": "52",
+              "text": "52 counts forward by ones. Count by tens: sixty, seventy."
+            },
+            {
+              "option": "80",
+              "text": "You went one ten too far. Count forward 2 tens only: sixty, seventy."
+            }
+          ],
+          "right": "70. Start at 50 and count forward by tens: sixty, seventy.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 80. Count forward by tens 2 times. Where do you stop?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "You stopped one ten too early. Say one ten for each step: ninety, one hundred."
+            },
+            {
+              "option": "82",
+              "text": "82 counts forward by ones. Count by tens: ninety, one hundred."
+            },
+            {
+              "option": "80",
+              "text": "80 is where you start. Count forward 2 tens: ninety, one hundred."
+            }
+          ],
+          "right": "100. Start at 80 and count forward by tens: ninety, one hundred.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 60. Count forward by tens 3 times. Where do you stop?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "63 counts forward by ones. Count by tens: seventy, eighty, ninety."
+            },
+            {
+              "option": "80",
+              "text": "You stopped one ten too early. Say one ten for each step: seventy, eighty, ninety."
+            },
+            {
+              "option": "100",
+              "text": "You went one ten too far. Count forward 3 tens only: seventy, eighty, ninety."
+            }
+          ],
+          "right": "90. Start at 60 and count forward by tens: seventy, eighty, ninety.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The shaded numbers count by tens. Which number goes in the empty box?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "23 is one more than 22. Counting by tens, the next number is ten more: the box right below."
+            },
+            {
+              "option": "31",
+              "text": "31 is not ten more than 22. Ten more is the box right below, in the same column."
+            },
+            {
+              "option": "33",
+              "text": "33 is not ten more than 22. Ten more is the box right below, in the same column."
+            }
+          ],
+          "right": "32. Each shaded number is ten more than the one above it: two, twelve, twenty-two, then thirty-two.",
+          "say": "q-the-shaded-numbers-count-by-tens-which-number-goes-in-the-empty-box",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              32
+            ],
+            "mark": [
+              2,
+              12,
+              22
+            ],
+            "to": 120
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 60. Count forward by tens 4 times. Where do you stop?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "You went one ten too far. Count forward 4 tens only: seventy, eighty, ninety, one hundred."
+            },
+            {
+              "option": "64",
+              "text": "64 counts forward by ones. Count by tens: seventy, eighty, ninety, one hundred."
+            },
+            {
+              "option": "60",
+              "text": "60 is where you start. Count forward 4 tens: seventy, eighty, ninety, one hundred."
+            }
+          ],
+          "right": "100. Start at 60 and count forward by tens: seventy, eighty, ninety, one hundred.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shaded numbers count by tens. Which number goes in the empty box?",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "64 is one more than 63. Counting by tens, the next number is ten more: the box right below."
+            },
+            {
+              "option": "72",
+              "text": "72 is not ten more than 63. Ten more is the box right below, in the same column."
+            },
+            {
+              "option": "74",
+              "text": "74 is not ten more than 63. Ten more is the box right below, in the same column."
+            }
+          ],
+          "right": "73. Each shaded number is ten more than the one above it: forty-three, fifty-three, sixty-three, then seventy-three.",
+          "say": "q-the-shaded-numbers-count-by-tens-which-number-goes-in-the-empty-box",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              73
+            ],
+            "mark": [
+              43,
+              53,
+              63
+            ],
+            "to": 120
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

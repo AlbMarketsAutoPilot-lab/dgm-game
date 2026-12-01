@@ -1,0 +1,151 @@
+{
+  "id": "gk-4.4.2",
+  "number": "4.4.2",
+  "name": "Complete a sequence - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sequences",
+      "text": "In a counting line each number is one more than the one before. Counting back, each number is one less. Find the missing number by counting along the line."
+    },
+    {
+      "heading": "Example",
+      "text": "Fourteen, thirteen, twelve, ___: counting back, the next number is **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 4, ___, 6, 7, 8",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is already in the line. Look for the number between 4 and 6."
+            },
+            {
+              "option": "6",
+              "text": "6 is already in the line. Look for the number between 4 and 6."
+            },
+            {
+              "option": "7",
+              "text": "7 is already in the line. Look for the number between 4 and 6."
+            }
+          ],
+          "right": "5. When we count, five comes between four and six."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 7, 8, ___, 10",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 does not come between 8 and 10. Count: eight, …, ten."
+            },
+            {
+              "option": "7",
+              "text": "7 is already in the line. Look for the number between 8 and 10."
+            },
+            {
+              "option": "8",
+              "text": "8 is already in the line. Look for the number between 8 and 10."
+            }
+          ],
+          "right": "9. When we count, nine comes between eight and ten."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count forward: 4, 5, 6, ___, ___. Which numbers come next?",
+          "answer": "7, 8",
+          "wrong": [
+            {
+              "option": "8, 7",
+              "text": "These are swapped: counting forward, 7 comes before 8."
+            },
+            {
+              "option": "7, 7",
+              "text": "You said 7 twice. After 7 comes 8."
+            },
+            {
+              "option": "7, 9",
+              "text": "You skipped 8: right after 7 comes 8."
+            }
+          ],
+          "right": "7, 8. Counting forward from 6: seven, eight."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back: 8, 7, 6, ___. What number comes next?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You skipped a number. One less than 6 is the next one."
+            },
+            {
+              "option": "4",
+              "text": "You skipped a number. One less than 6 is the next one."
+            },
+            {
+              "option": "6",
+              "text": "6 is already in the line. Counting back, each number is one less."
+            }
+          ],
+          "right": "5. Counting back, five comes right after six: it is one less.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is missing? 5, 6, ___, 8, 9",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 does not come between 6 and 8. Count: six, …, eight."
+            },
+            {
+              "option": "5",
+              "text": "5 is already in the line. Look for the number between 6 and 8."
+            },
+            {
+              "option": "6",
+              "text": "6 is already in the line. Look for the number between 6 and 8."
+            }
+          ],
+          "right": "7. When we count, seven comes between six and eight."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count back: 7, 6, 5, 4, ___. What number comes next?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You skipped a number. One less than 4 is the next one."
+            },
+            {
+              "option": "2",
+              "text": "You skipped a number. One less than 4 is the next one."
+            },
+            {
+              "option": "4",
+              "text": "4 is already in the line. Counting back, each number is one less."
+            }
+          ],
+          "right": "3. Counting back, three comes right after four: it is one less.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "gk-1.2.2",
+  "number": "1.2.2",
+  "name": "Show numbers with cubes - up to 3",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Counting cubes",
+      "text": "Cubes can stand in a tower, one on top of the other: count them from the bottom to the top. Cubes can also lie in a row: count them from left to right. When there are two towers, count the cubes of both towers together to know how many there are in all."
+    },
+    {
+      "heading": "Example",
+      "text": "A tower of buttons: one at the bottom, one on top. Count from the bottom: one, two. There are **2** buttons."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the tower?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "2. Point to each cube once and count: one, two. There are 2 cubes.",
+          "say": "q-how-many-cubes-are-in-the-tower",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are in the tower?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "1. Point to each cube once and count: one. There is 1 cube.",
+          "say": "q-how-many-cubes-are-in-the-tower",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which tower has 2 cubes?",
+          "answer": "2 cubes",
+          "wrong": [
+            {
+              "option": "1 cube",
+              "text": "This tower has only 1 cube. You need 2: count again."
+            },
+            {
+              "option": "3 cubes",
+              "text": "This tower has 3 cubes. That is more than 2."
+            },
+            {
+              "option": "4 cubes",
+              "text": "This tower has 4 cubes. That is more than 2."
+            }
+          ],
+          "right": "2 cubes. Point to each cube and count: one, two.",
+          "say": "q-which-tower-has-2-cubes",
+          "optionPics": {
+            "1 cube": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue"
+                ]
+              ]
+            },
+            "2 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "red"
+                ]
+              ]
+            },
+            "3 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "red",
+                  "red"
+                ]
+              ]
+            },
+            "4 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "blue",
+                  "blue",
+                  "blue",
+                  "blue"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "3. Point to each cube once and count: one, two, three. There are 3 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "green",
+                "blue"
+              ]
+            ],
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there in all?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "2",
+              "text": "You counted only one tower. Count the cubes of both towers together."
+            },
+            {
+              "option": "4",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "3. Count the cubes of both towers together: one, two, three. There are 3 cubes in all.",
+          "say": "q-how-many-cubes-are-there-in-all",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red"
+              ],
+              [
+                "blue"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which tower has 1 cube?",
+          "answer": "1 cube",
+          "wrong": [
+            {
+              "option": "2 cubes",
+              "text": "This tower has 2 cubes. That is more than 1."
+            },
+            {
+              "option": "3 cubes",
+              "text": "This tower has 3 cubes. That is more than 1."
+            },
+            {
+              "option": "4 cubes",
+              "text": "This tower has 4 cubes. That is more than 1."
+            }
+          ],
+          "right": "1 cube. Point to each cube and count: one.",
+          "say": "q-which-tower-has-1-cube",
+          "optionPics": {
+            "1 cube": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red"
+                ]
+              ]
+            },
+            "2 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "yellow",
+                  "green"
+                ]
+              ]
+            },
+            "3 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "yellow",
+                  "blue",
+                  "green"
+                ]
+              ]
+            },
+            "4 cubes": {
+              "kind": "cubes",
+              "towers": [
+                [
+                  "red",
+                  "green",
+                  "red",
+                  "blue"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

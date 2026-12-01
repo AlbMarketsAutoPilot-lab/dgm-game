@@ -1,0 +1,330 @@
+{
+  "id": "gk-5.1.1",
+  "number": "5.1.1",
+  "name": "Classify and sort by color",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sorting",
+      "text": "To sort, put things that are alike in the same group: the same colour, the same kind, the same size, or the same number of holes. Each group holds only one kind."
+    },
+    {
+      "heading": "Sorted by colour",
+      "text": "A line is sorted by colour when each colour is together. Each colour makes one group. Lanterns of each colour also have their own shape."
+    },
+    {
+      "heading": "Example",
+      "text": "Shells in a line: white, white, pink, pink. The white shells are together and the pink shells are together, so they are **sorted**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which lantern belongs with these lanterns?",
+          "answer": "a yellow lantern",
+          "wrong": [
+            {
+              "option": "a green lantern",
+              "text": "It is green, and the lanterns on the string are yellow. Look at the colour."
+            },
+            {
+              "option": "a coin",
+              "text": "A coin is not a lantern, and it is not yellow."
+            },
+            {
+              "option": "a red lantern",
+              "text": "It is red, and the lanterns on the string are yellow. Look at the colour."
+            }
+          ],
+          "right": "a yellow lantern. Like all the lanterns on the string, it is yellow.",
+          "say": "q-which-lantern-belongs-with-these-lanterns",
+          "optionPics": {
+            "a yellow lantern": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "yellow"
+                ]
+              ]
+            },
+            "a green lantern": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "green"
+                ]
+              ]
+            },
+            "a coin": {
+              "kind": "one",
+              "t": "coin"
+            },
+            "a red lantern": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "red"
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many green lanterns are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You counted something that is not a green lantern. Count only the green lanterns."
+            },
+            {
+              "option": "5",
+              "text": "You counted things that are not green lanterns. Count only the green lanterns."
+            },
+            {
+              "option": "6",
+              "text": "You counted all the lanterns. Count only the green lanterns."
+            }
+          ],
+          "right": "3. Point to each green lantern once and count: one, two, three. There are 3 green lanterns.",
+          "say": "q-how-many-green-lanterns-are-there",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "green",
+                "yellow",
+                "green",
+                "green",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which string is sorted by colour?",
+          "answer": "green, green, yellow, yellow, yellow",
+          "wrong": [
+            {
+              "option": "green, yellow, green, yellow, yellow",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            },
+            {
+              "option": "yellow, yellow, green, yellow, green",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            },
+            {
+              "option": "green, yellow, yellow, green, yellow",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            }
+          ],
+          "right": "green, green, yellow, yellow, yellow. Each colour is together: the green lanterns and the yellow lanterns.",
+          "say": "q-which-string-is-sorted-by-colour",
+          "optionPics": {
+            "green, green, yellow, yellow, yellow": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "green",
+                  "green",
+                  "yellow",
+                  "yellow",
+                  "yellow"
+                ]
+              ]
+            },
+            "green, yellow, green, yellow, yellow": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "green",
+                  "yellow",
+                  "green",
+                  "yellow",
+                  "yellow"
+                ]
+              ]
+            },
+            "yellow, yellow, green, yellow, green": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "yellow",
+                  "yellow",
+                  "green",
+                  "yellow",
+                  "green"
+                ]
+              ]
+            },
+            "green, yellow, yellow, green, yellow": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "green",
+                  "yellow",
+                  "yellow",
+                  "green",
+                  "yellow"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sort the lanterns by colour. How many groups are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "There are 3 colours here: red, yellow and green. Each makes one group, so not 2."
+            },
+            {
+              "option": "4",
+              "text": "There are 3 colours here: red, yellow and green. Each makes one group, so not 4."
+            },
+            {
+              "option": "5",
+              "text": "There are 3 colours here: red, yellow and green. Each makes one group, so not 5."
+            }
+          ],
+          "right": "3. Red, yellow and green: one group for each colour.",
+          "say": "q-sort-the-lanterns-by-colour-how-many-groups-are-there",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "red",
+                "yellow",
+                "green",
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many yellow lanterns are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the red lantern. Count only the yellow lanterns."
+            },
+            {
+              "option": "3",
+              "text": "You counted all the lanterns. Count only the yellow lanterns."
+            },
+            {
+              "option": "4",
+              "text": "You counted more lanterns than there are. Point to each yellow lantern only once."
+            }
+          ],
+          "right": "2. Point to each yellow lantern on both strings once and count: one, two. There are 2 yellow lanterns.",
+          "say": "q-how-many-yellow-lanterns-are-there",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "red"
+              ],
+              [
+                "yellow"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which string is sorted by colour?",
+          "answer": "red, yellow, green, green",
+          "wrong": [
+            {
+              "option": "red, green, yellow, green",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            },
+            {
+              "option": "yellow, green, red, green",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            },
+            {
+              "option": "green, yellow, green, red",
+              "text": "The colours are mixed on this string. Sorted by colour means each colour is together."
+            }
+          ],
+          "right": "red, yellow, green, green. Each colour is together: the red lanterns, the yellow lanterns and the green lanterns.",
+          "say": "q-which-string-is-sorted-by-colour",
+          "optionPics": {
+            "red, yellow, green, green": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "red",
+                  "yellow",
+                  "green",
+                  "green"
+                ]
+              ]
+            },
+            "red, green, yellow, green": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "red",
+                  "green",
+                  "yellow",
+                  "green"
+                ]
+              ]
+            },
+            "yellow, green, red, green": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "yellow",
+                  "green",
+                  "red",
+                  "green"
+                ]
+              ]
+            },
+            "green, yellow, green, red": {
+              "kind": "strings",
+              "rows": [
+                [
+                  "green",
+                  "yellow",
+                  "green",
+                  "red"
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

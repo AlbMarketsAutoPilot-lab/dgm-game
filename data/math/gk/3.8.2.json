@@ -1,0 +1,187 @@
+{
+  "id": "gk-3.8.2",
+  "number": "3.8.2",
+  "name": "Decompose a number up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Parts of a number",
+      "text": "A number can be split into two parts, and the two parts together make it again. To find the missing part, count on from the part you know until you reach the whole number."
+    },
+    {
+      "heading": "Which pair makes it?",
+      "text": "Add each pair by counting on: the pair that ends on the number makes it."
+    },
+    {
+      "heading": "Example",
+      "text": "12 is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so 12 is 10 and **2**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 8 things on the ten frame: 2 coins and some mooncakes. How many mooncakes are there?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "8",
+              "text": "8 is all the things. Count only the mooncakes."
+            },
+            {
+              "option": "9",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "6. 2 coins and 6 mooncakes make 8 things.",
+          "say": "q-there-are-8-things-on-the-ten-frame-2-coins-and-some-mooncakes-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 8 things on the ten frame: 7 stars and some hearts. How many hearts are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 means no hearts at all, but there are hearts here. Point to each heart and count."
+            },
+            {
+              "option": "2",
+              "text": "You counted a heart twice. Point to each heart only once."
+            },
+            {
+              "option": "3",
+              "text": "You counted more hearts than there are. Point to each heart only once."
+            }
+          ],
+          "right": "1. 7 stars and 1 heart make 8 things.",
+          "say": "q-there-are-8-things-on-the-ten-frame-7-stars-and-some-hearts-how-many-hearts-are-there",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "heart",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 is 4 and ___.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "4 and 1 make 5, not 7."
+            },
+            {
+              "option": "2",
+              "text": "4 and 2 make 6, not 7."
+            },
+            {
+              "option": "4",
+              "text": "4 and 4 make 8, not 7."
+            }
+          ],
+          "right": "3. 4 and 3 make 7: count on from 4, five, six, seven.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10 is 8 and ___.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "8 and 1 make 9, not 10."
+            },
+            {
+              "option": "3",
+              "text": "8 and 3 make 11, not 10."
+            },
+            {
+              "option": "4",
+              "text": "8 and 4 make 12, not 10."
+            }
+          ],
+          "right": "2. 8 and 2 make 10: count on from 8, nine, ten.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair makes 7?",
+          "answer": "1 and 6",
+          "wrong": [
+            {
+              "option": "3 and 3",
+              "text": "3 and 3 make 6, not 7."
+            },
+            {
+              "option": "1 and 5",
+              "text": "1 and 5 make 6, not 7."
+            },
+            {
+              "option": "1 and 4",
+              "text": "1 and 4 make 5, not 7."
+            }
+          ],
+          "right": "1 and 6. 1 and 6 make 7: count on from 1, two, three, four, five, six, seven."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair makes 10?",
+          "answer": "7 and 3",
+          "wrong": [
+            {
+              "option": "3 and 2",
+              "text": "3 and 2 make 5, not 10."
+            },
+            {
+              "option": "1 and 4",
+              "text": "1 and 4 make 5, not 10."
+            },
+            {
+              "option": "6 and 5",
+              "text": "6 and 5 make 11, not 10."
+            }
+          ],
+          "right": "7 and 3. 7 and 3 make 10: count on from 7, eight, nine, ten."
+        }
+      ]
+    }
+  ]
+}

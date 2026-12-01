@@ -1,0 +1,153 @@
+{
+  "id": "gk-1.9.1",
+  "number": "1.9.1",
+  "name": "What number comes next? - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting on",
+      "text": "When we count, each number comes right after the one before it, one more each time. To find the next number, say the line of numbers and go on one more."
+    },
+    {
+      "heading": "Before and between",
+      "text": "The number right before another is the one we say just before it. A missing number in a line is the one that fits between its neighbours."
+    },
+    {
+      "heading": "Example",
+      "text": "Four, ___: count on one more, and the next number is five. Written: **5**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes next? 1, 2, ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is already in the line. The next number comes after 2."
+            },
+            {
+              "option": "4",
+              "text": "You skipped a number. Count on by one: the next number comes right after 2."
+            },
+            {
+              "option": "5",
+              "text": "You skipped a number. Count on by one: the next number comes right after 2."
+            }
+          ],
+          "right": "3. When we count, three comes right after two."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes next? 2, 3, ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 comes before the line starts. The next number comes after 3."
+            },
+            {
+              "option": "2",
+              "text": "2 is already in the line. The next number comes after 3."
+            },
+            {
+              "option": "3",
+              "text": "3 is already in the line. The next number comes after 3."
+            }
+          ],
+          "right": "4. When we count, four comes right after three."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 1, 2, 3, ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is already in the line. The next number comes after 3."
+            },
+            {
+              "option": "3",
+              "text": "3 is already in the line. The next number comes after 3."
+            },
+            {
+              "option": "5",
+              "text": "You skipped a number. Count on by one: the next number comes right after 3."
+            }
+          ],
+          "right": "4. When we count, four comes right after three."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number comes next? 3, ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 comes before the line starts. The next number comes after 3."
+            },
+            {
+              "option": "3",
+              "text": "3 is already in the line. The next number comes after 3."
+            },
+            {
+              "option": "5",
+              "text": "You skipped a number. Count on by one: the next number comes right after 3."
+            }
+          ],
+          "right": "4. When we count, four comes right after three."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number comes right before 5? ___, 5",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 comes before 5, but not right before it. Count up to 5: which number do you say just before five?"
+            },
+            {
+              "option": "2",
+              "text": "2 comes before 5, but not right before it. Count up to 5: which number do you say just before five?"
+            },
+            {
+              "option": "3",
+              "text": "3 comes before 5, but not right before it. Count up to 5: which number do you say just before five?"
+            }
+          ],
+          "right": "4. When we count, four comes right before five."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is missing? 1, 2, ___, 4, 5",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is already in the line. Look for the number between 2 and 4."
+            },
+            {
+              "option": "4",
+              "text": "4 is already in the line. Look for the number between 2 and 4."
+            },
+            {
+              "option": "5",
+              "text": "5 is already in the line. Look for the number between 2 and 4."
+            }
+          ],
+          "right": "3. When we count, three comes between two and four."
+        }
+      ]
+    }
+  ]
+}

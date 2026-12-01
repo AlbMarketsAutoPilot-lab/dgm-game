@@ -1,0 +1,214 @@
+{
+  "id": "gk-11.2.2",
+  "number": "11.2.2",
+  "name": "Count blocks - up to 50",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting past twenty",
+      "text": "Each ten has its own name: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred. After a ten, count on with its ones, one to nine; after the nine comes the next ten."
+    },
+    {
+      "heading": "Blocks",
+      "text": "A rod is 10 cubes joined together; a single cube is one. Count the rods by tens, then count on the single cubes by ones."
+    },
+    {
+      "heading": "Choosing blocks",
+      "text": "To choose the blocks that show a number, count each set of blocks: the rods by tens, then the cubes by ones."
+    },
+    {
+      "heading": "Example",
+      "text": "Egg boxes of 10: three full boxes and 2 eggs. Count the boxes by tens, ten, twenty, thirty, then thirty-one, thirty-two: **32** eggs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "40",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            },
+            {
+              "option": "50",
+              "text": "There are fewer rods than that. Count each of them once, by tens: ten, twenty."
+            }
+          ],
+          "right": "20. Count the rods by tens: ten, twenty. There are 20 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You left out a ten. Count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "17",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "26",
+              "text": "That is one ten too many. Count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            }
+          ],
+          "right": "16. Count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen. There are 16 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 6
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten. Then count on by ones: eleven, twelve."
+            },
+            {
+              "option": "21",
+              "text": "That swaps the tens and the ones: there is 1 ten and 2 more, 12."
+            },
+            {
+              "option": "2",
+              "text": "You left out a ten. Count the rods by tens: ten. Then count on by ones: eleven, twelve."
+            }
+          ],
+          "right": "12. Count the rods by tens: ten. Then count on by ones: eleven, twelve. There are 12 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 1,
+            "ones": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "That is one ten too many. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five."
+            },
+            {
+              "option": "34",
+              "text": "You left out one of the ones. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five."
+            },
+            {
+              "option": "36",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five."
+            }
+          ],
+          "right": "35. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five. There are 35 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 3,
+            "ones": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which blocks show 49?",
+          "answer": "4 rods and 9 cubes",
+          "wrong": [
+            {
+              "option": "4 rods and 8 cubes",
+              "text": "These blocks show 48: count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight."
+            },
+            {
+              "option": "3 rods and 9 cubes",
+              "text": "These blocks show 39: count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine."
+            },
+            {
+              "option": "5 rods and 0 cubes",
+              "text": "These blocks show 50: count the rods by tens: ten, twenty, thirty, forty, fifty."
+            }
+          ],
+          "right": "4 rods and 9 cubes. Count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine.",
+          "say": "q-which-blocks-show-49",
+          "optionPics": {
+            "4 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 4,
+              "ones": 9,
+              "slots": 5
+            },
+            "4 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 4,
+              "ones": 8,
+              "slots": 5
+            },
+            "3 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 3,
+              "ones": 9,
+              "slots": 5
+            },
+            "5 rods and 0 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 0,
+              "slots": 5
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "You left out a ten. Count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine."
+            },
+            {
+              "option": "50",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine."
+            },
+            {
+              "option": "48",
+              "text": "You left out one of the ones. Count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine."
+            }
+          ],
+          "right": "49. Count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six, forty-seven, forty-eight, forty-nine. There are 49 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 9
+          }
+        }
+      ]
+    }
+  ]
+}

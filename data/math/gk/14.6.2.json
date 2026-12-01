@@ -1,0 +1,216 @@
+{
+  "id": "gk-14.6.2",
+  "number": "14.6.2",
+  "name": "Build cube trains to measure height",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring with units",
+      "text": "Lay the units (cubes or paper clips) end to end, with no gaps and no overlaps, from one end of the thing to the other. Count them: that is how long, or how tall, it is."
+    },
+    {
+      "heading": "Comparing",
+      "text": "The thing with more units is longer, or taller. To find how much longer, count on from the smaller number to the greater one."
+    },
+    {
+      "heading": "Example",
+      "text": "A spoon is 4 cubes long and a fork is 3 cubes long: the spoon is **1** cube longer."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes tall is the candle?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "6",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "4. The cubes go end to end from one end of the candle to the other: one, two, three, four. The candle is 4 cubes tall.",
+          "say": "q-how-many-cubes-tall-is-the-candle",
+          "pic": {
+            "kind": "measure",
+            "t": "candle",
+            "n": 4,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes tall is the vase?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "7",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "6. The cubes go end to end from one end of the vase to the other: one, two, three, four, five, six. The vase is 6 cubes tall.",
+          "say": "q-how-many-cubes-tall-is-the-vase",
+          "pic": {
+            "kind": "measure",
+            "t": "vase",
+            "n": 6,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes tall is the lamp?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "8",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "7. The cubes go end to end from one end of the lamp to the other: one, two, three, four, five, six, seven. The lamp is 7 cubes tall.",
+          "say": "q-how-many-cubes-tall-is-the-lamp",
+          "pic": {
+            "kind": "measure",
+            "t": "lamp",
+            "n": 7,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tree is 7 cubes tall. The candle is 3 cubes tall. How many cubes taller is the tree?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Count on from 3 to 7: four, five, six, seven. That is 4, not 1."
+            },
+            {
+              "option": "2",
+              "text": "Count on from 3 to 7: four, five, six, seven. That is 4, not 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is how tall the candle is."
+            }
+          ],
+          "right": "4. Count on from 3 to 7: four, five, six, seven. The tree is 4 cubes taller."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes tall is the candle?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You missed some cubes. Point to each cube as you count."
+            },
+            {
+              "option": "8",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "10",
+              "text": "You counted a cube twice. Point to each cube only once."
+            }
+          ],
+          "right": "9. The cubes go end to end from one end of the candle to the other: one, two, three, four, five, six, seven, eight, nine. The candle is 9 cubes tall.",
+          "say": "q-how-many-cubes-tall-is-the-candle",
+          "pic": {
+            "kind": "measure",
+            "t": "candle",
+            "n": 9,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows the right way to measure the lamp?",
+          "answer": "cubes end to end",
+          "wrong": [
+            {
+              "option": "cubes overlapping",
+              "text": "The units lie on top of each other: some of the length is counted two times."
+            },
+            {
+              "option": "cubes not from the start",
+              "text": "The units do not start where the thing starts."
+            },
+            {
+              "option": "cubes with gaps",
+              "text": "There are gaps between the units: some of the length is not counted."
+            }
+          ],
+          "right": "cubes end to end. The units go end to end, with no gaps and no overlaps, from one end to the other.",
+          "say": "q-which-picture-shows-the-right-way-to-measure-the-lamp",
+          "optionPics": {
+            "cubes end to end": {
+              "kind": "measure",
+              "t": "lamp",
+              "n": 5,
+              "unit": "cube",
+              "layout": "ok"
+            },
+            "cubes overlapping": {
+              "kind": "measure",
+              "t": "lamp",
+              "n": 5,
+              "unit": "cube",
+              "layout": "overlap"
+            },
+            "cubes not from the start": {
+              "kind": "measure",
+              "t": "lamp",
+              "n": 5,
+              "unit": "cube",
+              "layout": "offset"
+            },
+            "cubes with gaps": {
+              "kind": "measure",
+              "t": "lamp",
+              "n": 5,
+              "unit": "cube",
+              "layout": "gap"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,11 @@ export class Quiz {
 
   /** `questions`: the quiz's 6 questions (`questionsFor` in course.ts: generated, or a fixed set). */
   constructor(readonly chapter: Chapter, questions: Question[], private readonly now: () => number = () => Date.now(), rnd: () => number = Math.random) {
-    this.slots = questions.map((q) => ({ q, options: shuffle([q.answer, ...q.wrong.map((w) => w.option)], rnd), right: null }));
+    // small whole numbers (Kindergarten, M9) are shown in counting order, like a number line; everything else shuffled
+    this.slots = questions.map((q) => {
+      const opts = [q.answer, ...q.wrong.map((w) => w.option)];
+      return { q, options: !q.shuffle && opts.every((o) => /^\d{1,2}$/.test(o)) ? opts.sort((a, b) => Number(a) - Number(b)) : shuffle(opts, rnd), right: null };
+    });
   }
 
   get total(): number { return this.slots.reduce((a, s) => a + s.q.points, 0); }

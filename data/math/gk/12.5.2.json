@@ -1,0 +1,289 @@
+{
+  "id": "gk-12.5.2",
+  "number": "12.5.2",
+  "name": "Select three-dimensional shapes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A sphere is round all over, like a ball. A cube has 6 flat faces, all squares. A cone has one flat face, a circle, and a point. A cylinder has two flat faces, both circles, and a curved side."
+    },
+    {
+      "heading": "Example",
+      "text": "An egg is round, but not round all over like a ball: it is **not a sphere**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a cylinder?",
+          "answer": "a blue cylinder",
+          "wrong": [
+            {
+              "option": "a green cube",
+              "text": "This is a cube: it has 6 flat faces, and every face is a square. A cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "an orange sphere",
+              "text": "This is a sphere: it is round all over, like a ball, with no flat faces. A cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "a yellow cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cylinder has two flat faces, both circles, and a curved side between them."
+            }
+          ],
+          "right": "a blue cylinder. It is a cylinder: it has two flat faces, both circles, and a curved side between them.",
+          "say": "q-which-shape-is-a-cylinder",
+          "optionPics": {
+            "a blue cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 0
+            },
+            "a green cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 1
+            },
+            "an orange sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 2
+            },
+            "a yellow cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a cube?",
+          "answer": "a green cube",
+          "wrong": [
+            {
+              "option": "a yellow cylinder",
+              "text": "This is a cylinder: it has two flat faces, both circles, and a curved side between them. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a pink cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a purple sphere",
+              "text": "This is a sphere: it is round all over, like a ball, with no flat faces. A cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "a green cube. It is a cube: it has 6 flat faces, and every face is a square.",
+          "say": "q-which-shape-is-a-cube",
+          "optionPics": {
+            "a green cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 1
+            },
+            "a yellow cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 3
+            },
+            "a pink cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 4
+            },
+            "a purple sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a sphere?",
+          "answer": "a pink sphere",
+          "wrong": [
+            {
+              "option": "a yellow cylinder",
+              "text": "This is a cylinder: it has two flat faces, both circles, and a curved side between them. A sphere is round all over, like a ball, with no flat faces."
+            },
+            {
+              "option": "an orange box",
+              "text": "This is a box: it has flat faces, but some are long rectangles, not squares. A sphere is round all over, like a ball, with no flat faces."
+            },
+            {
+              "option": "a purple pyramid",
+              "text": "This is a pyramid: it has flat faces that are triangles, meeting at a point. A sphere is round all over, like a ball, with no flat faces."
+            }
+          ],
+          "right": "a pink sphere. It is a sphere: it is round all over, like a ball, with no flat faces.",
+          "say": "q-which-shape-is-a-sphere",
+          "optionPics": {
+            "a pink sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 4
+            },
+            "a yellow cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 3
+            },
+            "an orange box": {
+              "kind": "solid",
+              "s": "box",
+              "c": 2
+            },
+            "a purple pyramid": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a cone?",
+          "answer": "a green cone",
+          "wrong": [
+            {
+              "option": "a purple cylinder",
+              "text": "This is a cylinder: it has two flat faces, both circles, and a curved side between them. A cone has one flat face, a circle, and a point at the top."
+            },
+            {
+              "option": "a yellow pyramid",
+              "text": "This is a pyramid: it has flat faces that are triangles, meeting at a point. A cone has one flat face, a circle, and a point at the top."
+            },
+            {
+              "option": "a blue cube",
+              "text": "This is a cube: it has 6 flat faces, and every face is a square. A cone has one flat face, a circle, and a point at the top."
+            }
+          ],
+          "right": "a green cone. It is a cone: it has one flat face, a circle, and a point at the top.",
+          "say": "q-which-shape-is-a-cone",
+          "optionPics": {
+            "a green cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 1
+            },
+            "a purple cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 5
+            },
+            "a yellow pyramid": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 3
+            },
+            "a blue cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is a cylinder?",
+          "answer": "a green cylinder",
+          "wrong": [
+            {
+              "option": "a purple sphere",
+              "text": "This is a sphere: it is round all over, like a ball, with no flat faces. A cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "a yellow rectangle",
+              "text": "This is a flat rectangle, not a solid shape. A cylinder has two flat faces, both circles, and a curved side between them."
+            },
+            {
+              "option": "a blue cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cylinder has two flat faces, both circles, and a curved side between them."
+            }
+          ],
+          "right": "a green cylinder. It is a cylinder: it has two flat faces, both circles, and a curved side between them.",
+          "say": "q-which-shape-is-a-cylinder",
+          "optionPics": {
+            "a green cylinder": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 1
+            },
+            "a purple sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 5
+            },
+            "a yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "a blue cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is a cube?",
+          "answer": "a blue cube",
+          "wrong": [
+            {
+              "option": "a pink square",
+              "text": "This is a flat square, not a solid shape. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a yellow sphere",
+              "text": "This is a sphere: it is round all over, like a ball, with no flat faces. A cube has 6 flat faces, and every face is a square."
+            },
+            {
+              "option": "a purple cone",
+              "text": "This is a cone: it has one flat face, a circle, and a point at the top. A cube has 6 flat faces, and every face is a square."
+            }
+          ],
+          "right": "a blue cube. It is a cube: it has 6 flat faces, and every face is a square.",
+          "say": "q-which-shape-is-a-cube",
+          "optionPics": {
+            "a blue cube": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 0
+            },
+            "a pink square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow sphere": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 3
+            },
+            "a purple cone": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

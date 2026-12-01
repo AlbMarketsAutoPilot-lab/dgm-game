@@ -1,0 +1,370 @@
+{
+  "id": "gk-5.1.2",
+  "number": "5.1.2",
+  "name": "Same and different",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same and different",
+      "text": "Things are the same when they have the same kind, shape and size. A group is all the same when no thing in it is different. Look at the kind, then at the size."
+    },
+    {
+      "heading": "Example",
+      "text": "Two apples and a bird: the bird is **different**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which one is the same as this one?",
+          "answer": "a mooncake",
+          "wrong": [
+            {
+              "option": "a triangle",
+              "text": "It is a triangle, and this one is a mooncake."
+            },
+            {
+              "option": "a square",
+              "text": "It is a square, and this one is a mooncake."
+            },
+            {
+              "option": "a heart",
+              "text": "It is a heart, and this one is a mooncake."
+            }
+          ],
+          "right": "a mooncake. It is a mooncake, like this one.",
+          "say": "q-which-one-is-the-same-as-this-one",
+          "optionPics": {
+            "a mooncake": {
+              "kind": "one",
+              "t": "mooncake"
+            },
+            "a triangle": {
+              "kind": "one",
+              "t": "triangle"
+            },
+            "a square": {
+              "kind": "one",
+              "t": "square"
+            },
+            "a heart": {
+              "kind": "one",
+              "t": "heart"
+            }
+          },
+          "pic": {
+            "kind": "one",
+            "t": "mooncake",
+            "big": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which one is the same as this one?",
+          "answer": "a circle",
+          "wrong": [
+            {
+              "option": "a coin",
+              "text": "It is a coin, and this one is a circle."
+            },
+            {
+              "option": "a heart",
+              "text": "It is a heart, and this one is a circle."
+            },
+            {
+              "option": "a mooncake",
+              "text": "It is a mooncake, and this one is a circle."
+            }
+          ],
+          "right": "a circle. It is a circle, like this one.",
+          "say": "q-which-one-is-the-same-as-this-one",
+          "optionPics": {
+            "a circle": {
+              "kind": "one",
+              "t": "circle"
+            },
+            "a coin": {
+              "kind": "one",
+              "t": "coin"
+            },
+            "a heart": {
+              "kind": "one",
+              "t": "heart"
+            },
+            "a mooncake": {
+              "kind": "one",
+              "t": "mooncake"
+            }
+          },
+          "pic": {
+            "kind": "one",
+            "t": "circle",
+            "big": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which group has things that are all the same?",
+          "answer": "3 circles",
+          "wrong": [
+            {
+              "option": "2 squares and 1 star",
+              "text": "One thing here is different from the others."
+            },
+            {
+              "option": "2 mooncakes and 1 square",
+              "text": "One thing here is different from the others."
+            },
+            {
+              "option": "2 coins and 1 circle",
+              "text": "One thing here is different from the others."
+            }
+          ],
+          "right": "3 circles. All the things are circles: they are all the same.",
+          "say": "q-which-group-has-things-that-are-all-the-same",
+          "optionPics": {
+            "3 circles": {
+              "kind": "group",
+              "rows": [
+                [
+                  "circle",
+                  "circle",
+                  "circle"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 squares and 1 star": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "star",
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 mooncakes and 1 square": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "mooncake",
+                  "mooncake"
+                ]
+              ],
+              "bg": "card"
+            },
+            "2 coins and 1 circle": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "circle"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which group has one thing that is different?",
+          "answer": "2 coins and 1 heart",
+          "wrong": [
+            {
+              "option": "3 stars",
+              "text": "All the things here are the same: none is different."
+            },
+            {
+              "option": "3 squares",
+              "text": "All the things here are the same: none is different."
+            },
+            {
+              "option": "3 circles",
+              "text": "All the things here are the same: none is different."
+            }
+          ],
+          "right": "2 coins and 1 heart. One thing is different: a heart among the coins.",
+          "say": "q-which-group-has-one-thing-that-is-different",
+          "optionPics": {
+            "2 coins and 1 heart": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 squares": {
+              "kind": "group",
+              "rows": [
+                [
+                  "square",
+                  "square",
+                  "square"
+                ]
+              ],
+              "bg": "card"
+            },
+            "3 circles": {
+              "kind": "group",
+              "rows": [
+                [
+                  "circle",
+                  "circle",
+                  "circle"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which one is the same shape and size as this one?",
+          "answer": "a big heart",
+          "wrong": [
+            {
+              "option": "a small square",
+              "text": "It is a square: a different shape."
+            },
+            {
+              "option": "a big circle",
+              "text": "It is a circle: a different shape."
+            },
+            {
+              "option": "a small heart",
+              "text": "It is the same shape, but small: this one is big."
+            }
+          ],
+          "right": "a big heart. It is big heart, like this one: the same shape and the same size.",
+          "say": "q-which-one-is-the-same-shape-and-size-as-this-one",
+          "optionPics": {
+            "a big heart": {
+              "kind": "one",
+              "t": "heart",
+              "big": true
+            },
+            "a small square": {
+              "kind": "one",
+              "t": "square",
+              "big": false
+            },
+            "a big circle": {
+              "kind": "one",
+              "t": "circle",
+              "big": true
+            },
+            "a small heart": {
+              "kind": "one",
+              "t": "heart",
+              "big": false
+            }
+          },
+          "pic": {
+            "kind": "one",
+            "t": "heart",
+            "big": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which group has one thing that is different?",
+          "answer": "3 circles and 1 mooncake",
+          "wrong": [
+            {
+              "option": "4 coins",
+              "text": "All the things here are the same: none is different."
+            },
+            {
+              "option": "4 stars",
+              "text": "All the things here are the same: none is different."
+            },
+            {
+              "option": "4 hearts",
+              "text": "All the things here are the same: none is different."
+            }
+          ],
+          "right": "3 circles and 1 mooncake. One thing is different: a mooncake among the circles.",
+          "say": "q-which-group-has-one-thing-that-is-different",
+          "optionPics": {
+            "3 circles and 1 mooncake": {
+              "kind": "group",
+              "rows": [
+                [
+                  "circle",
+                  "mooncake",
+                  "circle",
+                  "circle"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 coins": {
+              "kind": "group",
+              "rows": [
+                [
+                  "coin",
+                  "coin",
+                  "coin",
+                  "coin"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 stars": {
+              "kind": "group",
+              "rows": [
+                [
+                  "star",
+                  "star",
+                  "star",
+                  "star"
+                ]
+              ],
+              "bg": "card"
+            },
+            "4 hearts": {
+              "kind": "group",
+              "rows": [
+                [
+                  "heart",
+                  "heart",
+                  "heart",
+                  "heart"
+                ]
+              ],
+              "bg": "card"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

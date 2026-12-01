@@ -1,0 +1,226 @@
+{
+  "id": "gk-1.1.1",
+  "number": "1.1.1",
+  "name": "Count lanterns - up to 3",
+  "description": "Kindergarten, Topic 1, Lesson 1.1 (a chapter created for the lesson, owner-approved 30 Nov 2026). Texts and pictures approved word for word by the owner on 30 Nov 2026 (docs/prompts/MathMode.md, Step M9). Never change a text without the owner's approval. This is a number chapter: these 6 questions are set 1 and the approved question types of its generator (src/math/gen-count-lanterns.ts). 'pic': the lanterns on their strings (each colour has its own shape); 'say': the voice clip that reads the question (src/assets/voice/).. Answers are shown in counting order.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three. The last number you say tells how many there are."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "If the question asks for one colour, count only the lanterns of that colour and skip the others. Each colour has its own shape. Lanterns may hang on two strings: look at both strings."
+    },
+    {
+      "heading": "Example",
+      "text": "Three coins lie on a table: gold, silver, gold. How many gold coins? Point to the gold ones only: one, two. There are **2** gold coins. All the coins together are 3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "3",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more lanterns than there are. Point to each lantern only once."
+            }
+          ],
+          "right": "2. Point to each lantern once and count: one, two. There are 2 lanterns.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "red",
+                "red"
+              ]
+            ]
+          },
+          "say": "q-lanterns"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lanterns are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some lanterns. Point to each lantern as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a lantern. Point to each lantern as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a lantern twice. Point to each lantern only once."
+            }
+          ],
+          "right": "3. Point to each lantern once and count: one, two, three. There are 3 lanterns.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ]
+          },
+          "say": "q-lanterns"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many red lanterns are there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You counted a lantern that is not red. Count only the red ones."
+            },
+            {
+              "option": "3",
+              "text": "You counted the yellow lanterns. Count only the red ones."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the lanterns. Count only the red ones."
+            }
+          ],
+          "right": "1. Point to each red lantern once and count: one. There is 1 red lantern.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "red",
+                "yellow",
+                "yellow"
+              ]
+            ]
+          },
+          "say": "q-red-lanterns"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many green lanterns are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the red lantern. Count only the green ones."
+            },
+            {
+              "option": "2",
+              "text": "You missed a green lantern. Point to each green lantern as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the lanterns. Count only the green ones."
+            }
+          ],
+          "right": "3. Point to each green lantern once and count: one, two, three. There are 3 green lanterns.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "green",
+                "green",
+                "red",
+                "green"
+              ]
+            ]
+          },
+          "say": "q-green-lanterns"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many red lanterns are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted only the top string. Look at both strings."
+            },
+            {
+              "option": "3",
+              "text": "You counted a lantern that is not red. Count only the red ones."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the lanterns. Count only the red ones."
+            }
+          ],
+          "right": "2. Point to each red lantern on both strings and count: one, two. There are 2 red lanterns.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "red",
+                "green"
+              ],
+              [
+                "yellow",
+                "red"
+              ]
+            ]
+          },
+          "say": "q-red-lanterns"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many yellow lanterns are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the green lantern. Count only the yellow ones."
+            },
+            {
+              "option": "2",
+              "text": "You counted only the top string. Look at both strings."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the lanterns. Count only the yellow ones."
+            }
+          ],
+          "right": "3. Point to each yellow lantern on both strings and count: one, two, three. There are 3 yellow lanterns.",
+          "pic": {
+            "kind": "strings",
+            "rows": [
+              [
+                "yellow",
+                "yellow"
+              ],
+              [
+                "green",
+                "yellow"
+              ]
+            ]
+          },
+          "say": "q-yellow-lanterns"
+        }
+      ]
+    }
+  ]
+}

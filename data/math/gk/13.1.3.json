@@ -1,0 +1,351 @@
+{
+  "id": "gk-13.1.3",
+  "number": "13.1.3",
+  "name": "Compare sides and corners",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sides and vertices",
+      "text": "A side is a straight line of a shape. A vertex is a corner, where two sides meet; more than one are vertices. Point to each side, or each corner, once and count."
+    },
+    {
+      "heading": "Comparing",
+      "text": "Count the sides or the corners of both shapes, then compare the numbers: the same, more or fewer."
+    },
+    {
+      "heading": "Example",
+      "text": "A star has 10 sides and **10 vertices**: 5 points out and 5 corners in."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has the same number of sides as this one?",
+          "answer": "a purple diamond",
+          "wrong": [
+            {
+              "option": "a green octagon",
+              "text": "This shape has 8 sides, and the shape in the question has 4: not the same number of."
+            },
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has 6 sides, and the shape in the question has 4: not the same number of."
+            },
+            {
+              "option": "a blue triangle",
+              "text": "This shape has 3 sides, and the shape in the question has 4: not the same number of."
+            }
+          ],
+          "right": "a purple diamond. It has 4 sides, and the shape in the question has 4: the same number of.",
+          "say": "q-which-shape-has-the-same-number-of-sides-as-this-one",
+          "optionPics": {
+            "a purple diamond": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 5,
+              "rot": 0
+            },
+            "a green octagon": {
+              "kind": "flat",
+              "s": "octagon",
+              "c": 1,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "a blue triangle": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 0,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "parallelogram",
+            "c": 5,
+            "rot": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has the same number of corners as this one?",
+          "answer": "a pink rectangle",
+          "wrong": [
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has 6 corners, and the shape in the question has 4: not the same number of."
+            },
+            {
+              "option": "a purple triangle",
+              "text": "This shape has 3 corners, and the shape in the question has 4: not the same number of."
+            },
+            {
+              "option": "an orange pentagon",
+              "text": "This shape has 5 corners, and the shape in the question has 4: not the same number of."
+            }
+          ],
+          "right": "a pink rectangle. It has 4 corners, and the shape in the question has 4: the same number of.",
+          "say": "q-which-shape-has-the-same-number-of-corners-as-this-one",
+          "optionPics": {
+            "a pink rectangle": {
+              "kind": "flat",
+              "s": "rectangle2",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple triangle": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 5,
+              "rot": 0
+            },
+            "an orange pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 2,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "rectangle",
+            "c": 5,
+            "rot": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape has more sides than this one?",
+          "answer": "an orange pentagon",
+          "wrong": [
+            {
+              "option": "a green triangle",
+              "text": "This shape has 3 sides, and the shape in the question has 4: not more."
+            },
+            {
+              "option": "a yellow trapezoid",
+              "text": "This shape has 4 sides, and the shape in the question has 4: not more."
+            },
+            {
+              "option": "a purple triangle",
+              "text": "This shape has 3 sides, and the shape in the question has 4: not more."
+            }
+          ],
+          "right": "an orange pentagon. It has 5 sides, and the shape in the question has 4: more.",
+          "say": "q-which-shape-has-more-sides-than-this-one",
+          "optionPics": {
+            "an orange pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 2,
+              "rot": 0
+            },
+            "a green triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 1,
+              "rot": 0
+            },
+            "a yellow trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 5,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "parallelogram",
+            "c": 5,
+            "rot": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape has fewer corners than this one?",
+          "answer": "a blue triangle",
+          "wrong": [
+            {
+              "option": "a pink rectangle",
+              "text": "This shape has 4 corners, and the shape in the question has 4: not fewer."
+            },
+            {
+              "option": "a yellow hexagon",
+              "text": "This shape has 6 corners, and the shape in the question has 4: not fewer."
+            },
+            {
+              "option": "a purple pentagon",
+              "text": "This shape has 5 corners, and the shape in the question has 4: not fewer."
+            }
+          ],
+          "right": "a blue triangle. It has 3 corners, and the shape in the question has 4: fewer.",
+          "say": "q-which-shape-has-fewer-corners-than-this-one",
+          "optionPics": {
+            "a blue triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 0,
+              "rot": 0
+            },
+            "a pink rectangle": {
+              "kind": "flat",
+              "s": "rectangle2",
+              "c": 4,
+              "rot": 0
+            },
+            "a yellow hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 5,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "trapezoid",
+            "c": 5,
+            "rot": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape has more corners than this one?",
+          "answer": "an orange octagon",
+          "wrong": [
+            {
+              "option": "a purple triangle",
+              "text": "This shape has 3 corners, and the shape in the question has 5: not more."
+            },
+            {
+              "option": "a pink rectangle",
+              "text": "This shape has 4 corners, and the shape in the question has 5: not more."
+            },
+            {
+              "option": "a green diamond",
+              "text": "This shape has 4 corners, and the shape in the question has 5: not more."
+            }
+          ],
+          "right": "an orange octagon. It has 8 corners, and the shape in the question has 5: more.",
+          "say": "q-which-shape-has-more-corners-than-this-one",
+          "optionPics": {
+            "an orange octagon": {
+              "kind": "flat",
+              "s": "octagon",
+              "c": 2,
+              "rot": 0
+            },
+            "a purple triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 5,
+              "rot": 0
+            },
+            "a pink rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 4,
+              "rot": 0
+            },
+            "a green diamond": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 1,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "pentagon",
+            "c": 5,
+            "rot": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape has fewer sides than this one?",
+          "answer": "a yellow triangle",
+          "wrong": [
+            {
+              "option": "a purple rectangle",
+              "text": "This shape has 4 sides, and the shape in the question has 4: not fewer."
+            },
+            {
+              "option": "an orange rectangle",
+              "text": "This shape has 4 sides, and the shape in the question has 4: not fewer."
+            },
+            {
+              "option": "a pink pentagon",
+              "text": "This shape has 5 sides, and the shape in the question has 4: not fewer."
+            }
+          ],
+          "right": "a yellow triangle. It has 3 sides, and the shape in the question has 4: fewer.",
+          "say": "q-which-shape-has-fewer-sides-than-this-one",
+          "optionPics": {
+            "a yellow triangle": {
+              "kind": "flat",
+              "s": "triangle3",
+              "c": 3,
+              "rot": 0
+            },
+            "a purple rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 5,
+              "rot": 0
+            },
+            "an orange rectangle": {
+              "kind": "flat",
+              "s": "rectangle2",
+              "c": 2,
+              "rot": 0
+            },
+            "a pink pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 4,
+              "rot": 0
+            }
+          },
+          "pic": {
+            "kind": "flat",
+            "s": "square",
+            "c": 5,
+            "rot": 0
+          }
+        }
+      ]
+    }
+  ]
+}

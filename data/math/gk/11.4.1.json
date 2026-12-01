@@ -1,0 +1,212 @@
+{
+  "id": "gk-11.4.1",
+  "number": "11.4.1",
+  "name": "Count forward on the hundred chart",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The number chart",
+      "text": "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number."
+    },
+    {
+      "heading": "Counting forward",
+      "text": "To count forward, say one number for each step, one more each time. At the end of a row of the chart, go on at the start of the next row. To count back, say one less each time."
+    },
+    {
+      "heading": "Example",
+      "text": "On a chart past 100, the box after 109 holds **110**: it starts a new row."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing from the chart?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "36 is on the chart already. The empty box comes right after 38 and right before 40."
+            },
+            {
+              "option": "37",
+              "text": "37 is on the chart already. The empty box comes right after 38 and right before 40."
+            },
+            {
+              "option": "38",
+              "text": "38 is on the chart already. The empty box comes right after 38 and right before 40."
+            }
+          ],
+          "right": "39. When we count, thirty-nine comes right after thirty-eight.",
+          "say": "q-which-number-is-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              39
+            ],
+            "mark": [],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number comes right after the shaded number?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "47 is not right after 45. Count one step on from 45."
+            },
+            {
+              "option": "48",
+              "text": "48 is not right after 45. Count one step on from 45."
+            },
+            {
+              "option": "49",
+              "text": "49 is not right after 45. Count one step on from 45."
+            }
+          ],
+          "right": "46. The shaded number is 45, and when we count, forty-six comes right after forty-five.",
+          "say": "q-what-number-comes-right-after-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              45
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at the shaded number. Count forward 3 more. Where do you stop?",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "You stopped too early. Say one number for each step: eighty, eighty-one, eighty-two."
+            },
+            {
+              "option": "81",
+              "text": "You stopped too early. Say one number for each step: eighty, eighty-one, eighty-two."
+            },
+            {
+              "option": "83",
+              "text": "You went too far. Count forward only 3: eighty, eighty-one, eighty-two."
+            }
+          ],
+          "right": "82. Start at 79 and count forward 3: eighty, eighty-one, eighty-two.",
+          "say": "q-start-at-the-shaded-number-count-forward-3-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              79
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing from the chart?",
+          "answer": "81",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "80 is on the chart already. The empty box comes right after 80 and right before 82."
+            },
+            {
+              "option": "82",
+              "text": "82 is on the chart already. The empty box comes right after 80 and right before 82."
+            },
+            {
+              "option": "83",
+              "text": "83 is on the chart already. The empty box comes right after 80 and right before 82."
+            }
+          ],
+          "right": "81. When we count, eighty-one comes right after eighty: it starts the next row.",
+          "say": "q-which-number-is-missing-from-the-chart",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              81
+            ],
+            "mark": [],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shaded numbers count forward. Which numbers go in the two empty boxes?",
+          "answer": "60, 61",
+          "wrong": [
+            {
+              "option": "59, 60",
+              "text": "59 is shaded already. The empty boxes come after it."
+            },
+            {
+              "option": "61, 60",
+              "text": "These are swapped: counting forward, 60 comes first, then 61."
+            },
+            {
+              "option": "60, 60",
+              "text": "You said 60 twice. After 60 comes 61."
+            }
+          ],
+          "right": "60, 61. Counting forward from 59: sixty, sixty-one.",
+          "say": "q-the-shaded-numbers-count-forward-which-numbers-go-in-the-two-empty-boxes",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              60,
+              61
+            ],
+            "mark": [
+              57,
+              58,
+              59
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at the shaded number. Count forward 4 more. Where do you stop?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "You stopped too early. Say one number for each step: eighty-one, eighty-two, eighty-three, eighty-four."
+            },
+            {
+              "option": "82",
+              "text": "You stopped too early. Say one number for each step: eighty-one, eighty-two, eighty-three, eighty-four."
+            },
+            {
+              "option": "83",
+              "text": "You stopped too early. Say one number for each step: eighty-one, eighty-two, eighty-three, eighty-four."
+            }
+          ],
+          "right": "84. Start at 80 and count forward 4: eighty-one, eighty-two, eighty-three, eighty-four.",
+          "say": "q-start-at-the-shaded-number-count-forward-4-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              80
+            ],
+            "to": 100
+          }
+        }
+      ]
+    }
+  ]
+}

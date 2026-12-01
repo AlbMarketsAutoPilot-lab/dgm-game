@@ -1,0 +1,211 @@
+{
+  "id": "gk-9.5.2",
+  "number": "9.5.2",
+  "name": "Count forward on a chart - up to 20",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The number chart",
+      "text": "The chart shows 1 to 20 in two rows: the first row ends at 10, and the second row goes on from 11 to 20. Each number is one more than the number on its left. An empty box hides a number: count along the chart to find it."
+    },
+    {
+      "heading": "Counting forward",
+      "text": "To count forward, say one number for each step, one more each time. At the end of a row of the chart, go on at the start of the next row. To count back, say one less each time."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 21 and count forward 3: twenty-two, twenty-three, twenty-four. You stop at **24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Count forward 2 more. Where do you stop?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You stopped too early. Say one number for each step: seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "6 is where you start. Count forward 2 more: seven, eight."
+            },
+            {
+              "option": "7",
+              "text": "You stopped too early. Say one number for each step: seven, eight."
+            }
+          ],
+          "right": "8. Start at 6 and count forward 2: seven, eight.",
+          "say": "q-start-at-the-shaded-number-count-forward-2-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Count forward 2 more. Where do you stop?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "You went too far. Count forward only 2: ten, eleven."
+            },
+            {
+              "option": "13",
+              "text": "You went too far. Count forward only 2: ten, eleven."
+            },
+            {
+              "option": "14",
+              "text": "You went too far. Count forward only 2: ten, eleven."
+            }
+          ],
+          "right": "11. Start at 9 and count forward 2: ten, eleven.",
+          "say": "q-start-at-the-shaded-number-count-forward-2-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at the shaded number. Count forward 3 more. Where do you stop?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is where you start. Count forward 3 more: sixteen, seventeen, eighteen."
+            },
+            {
+              "option": "16",
+              "text": "You stopped too early. Say one number for each step: sixteen, seventeen, eighteen."
+            },
+            {
+              "option": "17",
+              "text": "You stopped too early. Say one number for each step: sixteen, seventeen, eighteen."
+            }
+          ],
+          "right": "18. Start at 15 and count forward 3: sixteen, seventeen, eighteen.",
+          "say": "q-start-at-the-shaded-number-count-forward-3-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              15
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The shaded numbers count forward. Which numbers go in the two empty boxes?",
+          "answer": "9, 10",
+          "wrong": [
+            {
+              "option": "10, 9",
+              "text": "These are swapped: counting forward, 9 comes first, then 10."
+            },
+            {
+              "option": "9, 9",
+              "text": "You said 9 twice. After 9 comes 10."
+            },
+            {
+              "option": "9, 11",
+              "text": "You skipped 10: right after 9 comes 10."
+            }
+          ],
+          "right": "9, 10. Counting forward from 8: nine, ten.",
+          "say": "q-the-shaded-numbers-count-forward-which-numbers-go-in-the-two-empty-boxes",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              9,
+              10
+            ],
+            "mark": [
+              6,
+              7,
+              8
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at the shaded number. Count forward 4 more. Where do you stop?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "You stopped too early. Say one number for each step: fourteen, fifteen, sixteen, seventeen."
+            },
+            {
+              "option": "16",
+              "text": "You stopped too early. Say one number for each step: fourteen, fifteen, sixteen, seventeen."
+            },
+            {
+              "option": "18",
+              "text": "You went too far. Count forward only 4: fourteen, fifteen, sixteen, seventeen."
+            }
+          ],
+          "right": "17. Start at 13 and count forward 4: fourteen, fifteen, sixteen, seventeen.",
+          "say": "q-start-at-the-shaded-number-count-forward-4-more-where-do-you-stop",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              13
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shaded numbers count forward. Which numbers go in the two empty boxes?",
+          "answer": "12, 13",
+          "wrong": [
+            {
+              "option": "12, 12",
+              "text": "You said 12 twice. After 12 comes 13."
+            },
+            {
+              "option": "11, 12",
+              "text": "11 is shaded already. The empty boxes come after it."
+            },
+            {
+              "option": "13, 12",
+              "text": "These are swapped: counting forward, 12 comes first, then 13."
+            }
+          ],
+          "right": "12, 13. Counting forward from 11: twelve, thirteen.",
+          "say": "q-the-shaded-numbers-count-forward-which-numbers-go-in-the-two-empty-boxes",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              12,
+              13
+            ],
+            "mark": [
+              9,
+              10,
+              11
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

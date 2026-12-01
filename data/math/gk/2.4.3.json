@@ -1,0 +1,256 @@
+{
+  "id": "gk-2.4.3",
+  "number": "2.4.3",
+  "name": "Fewer and more - compare in a mixed group up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A mixed group",
+      "text": "When two kinds are mixed together, count one kind first, then the other. Each kind has its own shape. Then compare the two numbers."
+    },
+    {
+      "heading": "Count only what is asked",
+      "text": "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows."
+    },
+    {
+      "heading": "Greater, less, equal",
+      "text": "When we count, a number that comes later is greater, and a number that comes earlier is less. Two numbers that are the same are equal."
+    },
+    {
+      "heading": "Which sentence is true?",
+      "text": "Check each sentence with the picture or the numbers: only one is true."
+    },
+    {
+      "heading": "How many more?",
+      "text": "From the smaller number, count on to the greater one: how many numbers you count on is how many more."
+    },
+    {
+      "heading": "Example",
+      "text": "Four apples and one bird mixed on a table: count the apples (4), then the bird (1). 4 is greater than 1, so there are **more** apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many mooncakes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted all the things. Count only the mooncakes."
+            },
+            {
+              "option": "4",
+              "text": "You counted more things than there are. Point to each mooncake only once."
+            },
+            {
+              "option": "5",
+              "text": "You counted more things than there are. Point to each mooncake only once."
+            }
+          ],
+          "right": "2. Point to each mooncake once and count: one, two. There are 2 mooncakes.",
+          "say": "q-how-many-mooncakes-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 394619
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sentence is true about the stars and the hearts?",
+          "answer": "There are more hearts than stars.",
+          "wrong": [
+            {
+              "option": "There are as many stars as hearts.",
+              "text": "There are not as many stars as hearts. Count them: 1 star and 3 hearts. 1 is less than 3, so there are more hearts than stars."
+            },
+            {
+              "option": "There are fewer hearts than stars.",
+              "text": "There are not fewer hearts than stars. Count them: 1 star and 3 hearts. 1 is less than 3, so there are more hearts than stars."
+            },
+            {
+              "option": "There are more stars than hearts.",
+              "text": "There are not more stars than hearts. Count them: 1 star and 3 hearts. 1 is less than 3, so there are more hearts than stars."
+            }
+          ],
+          "right": "There are more hearts than stars. Count them: 1 star and 3 hearts. 1 is less than 3, so there are more hearts than stars.",
+          "say": "q-which-sentence-is-true-about-the-stars-and-the-hearts",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 294870
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence is true about the hearts and the stars?",
+          "answer": "There are more stars than hearts.",
+          "wrong": [
+            {
+              "option": "There are more hearts than stars.",
+              "text": "There are not more hearts than stars. Count them: 3 hearts and 4 stars. 3 is less than 4, so there are more stars than hearts."
+            },
+            {
+              "option": "There are fewer stars than hearts.",
+              "text": "There are not fewer stars than hearts. Count them: 3 hearts and 4 stars. 3 is less than 4, so there are more stars than hearts."
+            },
+            {
+              "option": "There are as many hearts as stars.",
+              "text": "There are not as many hearts as stars. Count them: 3 hearts and 4 stars. 3 is less than 4, so there are more stars than hearts."
+            }
+          ],
+          "right": "There are more stars than hearts. Count them: 3 hearts and 4 stars. 3 is less than 4, so there are more stars than hearts.",
+          "say": "q-which-sentence-is-true-about-the-hearts-and-the-stars",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "star",
+                "heart",
+                "star",
+                "star",
+                "heart",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 239334
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence is true about the mooncakes and the coins?",
+          "answer": "There are more mooncakes than coins.",
+          "wrong": [
+            {
+              "option": "There are fewer mooncakes than coins.",
+              "text": "There are not fewer mooncakes than coins. Count them: 4 mooncakes and 1 coin. 4 is greater than 1, so there are more mooncakes than coins."
+            },
+            {
+              "option": "There are more coins than mooncakes.",
+              "text": "There are not more coins than mooncakes. Count them: 4 mooncakes and 1 coin. 4 is greater than 1, so there are more mooncakes than coins."
+            },
+            {
+              "option": "There are as many mooncakes as coins.",
+              "text": "There are not as many mooncakes as coins. Count them: 4 mooncakes and 1 coin. 4 is greater than 1, so there are more mooncakes than coins."
+            }
+          ],
+          "right": "There are more mooncakes than coins. Count them: 4 mooncakes and 1 coin. 4 is greater than 1, so there are more mooncakes than coins.",
+          "say": "q-which-sentence-is-true-about-the-mooncakes-and-the-coins",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 264658
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the stars and the hearts. How many more stars are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 would mean the same number of each. Count them: 4 stars and 2 hearts. From 2, count on to 4: three, four. That is 2 numbers."
+            },
+            {
+              "option": "1",
+              "text": "Not 1. Count them: 4 stars and 2 hearts. From 2, count on to 4: three, four. That is 2 numbers."
+            },
+            {
+              "option": "3",
+              "text": "Not 3. Count them: 4 stars and 2 hearts. From 2, count on to 4: three, four. That is 2 numbers."
+            }
+          ],
+          "right": "2. Count them: 4 stars and 2 hearts. From 2, count on to 4: three, four. That is 2 numbers. So there are 2 more stars.",
+          "say": "q-count-the-stars-and-the-hearts-how-many-more-stars-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "heart",
+                "heart",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 718305
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence is true about the hearts and the stars?",
+          "answer": "The number of hearts is equal to the number of stars.",
+          "wrong": [
+            {
+              "option": "The number of hearts is greater than the number of stars.",
+              "text": "The number of hearts is not greater than the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            },
+            {
+              "option": "The number of hearts is less than the number of stars.",
+              "text": "The number of hearts is not less than the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            },
+            {
+              "option": "The number of stars is less than the number of hearts.",
+              "text": "The number of stars is not less than the number of hearts. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars."
+            }
+          ],
+          "right": "The number of hearts is equal to the number of stars. Count them: 3 hearts and 3 stars. 3 is equal to 3, so the number of hearts is equal to the number of stars.",
+          "say": "q-which-sentence-is-true-about-the-hearts-and-the-stars",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 39448
+          }
+        }
+      ]
+    }
+  ]
+}

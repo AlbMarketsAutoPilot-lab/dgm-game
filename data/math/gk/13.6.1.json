@@ -1,0 +1,170 @@
+{
+  "id": "gk-13.6.1",
+  "number": "13.6.1",
+  "name": "Build shapes with sticks",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Building with sticks",
+      "text": "Each stick is one side of the shape, and a ball of clay holds the sticks together at each corner. Count the sticks to know the sides."
+    },
+    {
+      "heading": "Flat shapes",
+      "text": "A circle is round all the way, with no corners. A triangle is closed, with 3 straight sides and 3 corners. A square has 4 equal sides and 4 square corners. A rectangle has 4 sides and 4 square corners. A hexagon has 6 sides and 6 corners."
+    },
+    {
+      "heading": "Example",
+      "text": "A star built with sticks needs **10 sticks**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is built with these sticks?",
+          "answer": "square",
+          "wrong": [
+            {
+              "option": "hexagon",
+              "text": "Count the sticks: each stick is one side. 4 sides of the same length: it is not a hexagon."
+            },
+            {
+              "option": "triangle",
+              "text": "Count the sticks: each stick is one side. 4 sides of the same length: it is not a triangle."
+            },
+            {
+              "option": "circle",
+              "text": "Count the sticks: each stick is one side. 4 sides of the same length: it is not a circle."
+            }
+          ],
+          "right": "square. Each stick is one side: it has 4 equal sides and 4 square corners.",
+          "say": "q-which-shape-is-built-with-these-sticks",
+          "pic": {
+            "kind": "sticks",
+            "s": "square"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each stick is one side. How many sticks do you need to build a triangle?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "A triangle has 3 sides, so it needs 3 sticks, not 4."
+            },
+            {
+              "option": "5",
+              "text": "A triangle has 3 sides, so it needs 3 sticks, not 5."
+            },
+            {
+              "option": "6",
+              "text": "A triangle has 3 sides, so it needs 3 sticks, not 6."
+            }
+          ],
+          "right": "3. A triangle is closed, with 3 straight sides and 3 corners: one stick for each side.",
+          "say": "q-each-stick-is-one-side-how-many-sticks-do-you-need-to-build-a-triangle"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is built with these sticks?",
+          "answer": "triangle",
+          "wrong": [
+            {
+              "option": "circle",
+              "text": "Count the sticks: each stick is one side. 3 sides: it is not a circle."
+            },
+            {
+              "option": "rectangle",
+              "text": "Count the sticks: each stick is one side. 3 sides: it is not a rectangle."
+            },
+            {
+              "option": "hexagon",
+              "text": "Count the sticks: each stick is one side. 3 sides: it is not a hexagon."
+            }
+          ],
+          "right": "triangle. Each stick is one side: it is closed, with 3 straight sides and 3 corners.",
+          "say": "q-which-shape-is-built-with-these-sticks",
+          "pic": {
+            "kind": "sticks",
+            "s": "triangle3"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ball of clay holds the sticks at each corner. How many balls of clay are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Point to each ball once and count: one at each corner, one, two, three, four, five."
+            },
+            {
+              "option": "7",
+              "text": "Point to each ball once and count: one at each corner, one, two, three, four, five."
+            },
+            {
+              "option": "8",
+              "text": "Point to each ball once and count: one at each corner, one, two, three, four, five."
+            }
+          ],
+          "right": "5. One ball at each corner: one, two, three, four, five.",
+          "say": "q-a-ball-of-clay-holds-the-sticks-at-each-corner-how-many-balls-of-clay-are-there",
+          "pic": {
+            "kind": "sticks",
+            "s": "pentagon"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each stick is one side. How many sticks do you need to build a hexagon?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "A hexagon has 6 sides, so it needs 6 sticks, not 4."
+            },
+            {
+              "option": "5",
+              "text": "A hexagon has 6 sides, so it needs 6 sticks, not 5."
+            },
+            {
+              "option": "7",
+              "text": "A hexagon has 6 sides, so it needs 6 sticks, not 7."
+            }
+          ],
+          "right": "6. A hexagon has 6 straight sides and 6 corners: one stick for each side.",
+          "say": "q-each-stick-is-one-side-how-many-sticks-do-you-need-to-build-a-hexagon"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each stick is one side. Which shape can you build with 6 sticks?",
+          "answer": "hexagon",
+          "wrong": [
+            {
+              "option": "square",
+              "text": "A square has 4 sides, so it needs 4 sticks, not 6."
+            },
+            {
+              "option": "circle",
+              "text": "A circle has no straight sides: sticks cannot make it."
+            },
+            {
+              "option": "triangle",
+              "text": "A triangle has 3 sides, so it needs 3 sticks, not 6."
+            }
+          ],
+          "right": "hexagon. A hexagon has 6 sides: one stick for each."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "gk-3.7.1",
+  "number": "3.7.1",
+  "name": "Put numbers in counting order - up to 10",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting order",
+      "text": "Counting order goes up, one more each time, all the way to ten. If two numbers are swapped, or the line counts down, it is not in counting order."
+    },
+    {
+      "heading": "Missing numbers",
+      "text": "Count along the line and find the number that fits between its neighbours."
+    },
+    {
+      "heading": "Example",
+      "text": "Is 12, 11 in counting order? No: counting goes up, so it is **11, 12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers are in counting order?",
+          "answer": "7, 8, 9",
+          "wrong": [
+            {
+              "option": "9, 8, 7",
+              "text": "These numbers count down. Counting order goes up, one more each time."
+            },
+            {
+              "option": "7, 9, 8",
+              "text": "9 and 8 are swapped: 8 comes before 9."
+            },
+            {
+              "option": "8, 7, 9",
+              "text": "8 and 7 are swapped: 7 comes before 8."
+            }
+          ],
+          "right": "7, 8, 9. Each number is one more than the number before it.",
+          "say": "q-which-numbers-are-in-counting-order"
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers are in counting order?",
+          "answer": "8, 9, 10",
+          "wrong": [
+            {
+              "option": "8, 10, 9",
+              "text": "10 and 9 are swapped: 9 comes before 10."
+            },
+            {
+              "option": "9, 8, 10",
+              "text": "9 and 8 are swapped: 8 comes before 9."
+            },
+            {
+              "option": "10, 9, 8",
+              "text": "These numbers count down. Counting order goes up, one more each time."
+            }
+          ],
+          "right": "8, 9, 10. Each number is one more than the number before it.",
+          "say": "q-which-numbers-are-in-counting-order"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers are in counting order?",
+          "answer": "6, 7, 8, 9",
+          "wrong": [
+            {
+              "option": "7, 6, 8, 9",
+              "text": "7 and 6 are swapped: 6 comes before 7."
+            },
+            {
+              "option": "9, 8, 7, 6",
+              "text": "These numbers count down. Counting order goes up, one more each time."
+            },
+            {
+              "option": "6, 8, 7, 9",
+              "text": "8 and 7 are swapped: 7 comes before 8."
+            }
+          ],
+          "right": "6, 7, 8, 9. Each number is one more than the number before it.",
+          "say": "q-which-numbers-are-in-counting-order"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing? 5, ___, 7, 8",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 does not come between 5 and 7. Count: five, …, seven."
+            },
+            {
+              "option": "4",
+              "text": "4 does not come between 5 and 7. Count: five, …, seven."
+            },
+            {
+              "option": "5",
+              "text": "5 is already in the line. Look for the number between 5 and 7."
+            }
+          ],
+          "right": "6. When we count, six comes between five and seven."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers are in counting order?",
+          "answer": "5, 6, 7, 8, 9",
+          "wrong": [
+            {
+              "option": "5, 6, 8, 7, 9",
+              "text": "8 and 7 are swapped: 7 comes before 8."
+            },
+            {
+              "option": "5, 6, 7, 9, 8",
+              "text": "9 and 8 are swapped: 8 comes before 9."
+            },
+            {
+              "option": "9, 8, 7, 6, 5",
+              "text": "These numbers count down. Counting order goes up, one more each time."
+            }
+          ],
+          "right": "5, 6, 7, 8, 9. Each number is one more than the number before it.",
+          "say": "q-which-numbers-are-in-counting-order"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is missing? 5, 6, 7, ___, 9",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is already in the line. Look for the number between 7 and 9."
+            },
+            {
+              "option": "6",
+              "text": "6 is already in the line. Look for the number between 7 and 9."
+            },
+            {
+              "option": "7",
+              "text": "7 is already in the line. Look for the number between 7 and 9."
+            }
+          ],
+          "right": "8. When we count, eight comes between seven and nine."
+        }
+      ]
+    }
+  ]
+}

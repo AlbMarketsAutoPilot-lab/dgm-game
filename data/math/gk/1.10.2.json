@@ -1,0 +1,243 @@
+{
+  "id": "gk-1.10.2",
+  "number": "1.10.2",
+  "name": "Count scattered shapes - up to 5",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting",
+      "text": "To count, point to each thing once and say one number for it: one, two, three, four, five. The last number you say tells how many there are. Do not skip a thing, and do not count a thing twice."
+    },
+    {
+      "heading": "Scattered shapes",
+      "text": "When shapes are spread out, count them in a path: go from left to right, top to bottom, so you never miss one and never count one twice. Count only the shape the question names."
+    },
+    {
+      "heading": "Check a count",
+      "text": "When someone says how many there are, count for yourself. If your number is different, they counted a shape twice or missed one."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana says there are 3 apples on the table. Count yourself: one, two. There are **2** apples: Ana counted one twice."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many hearts are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed a heart. Point to each heart as you count."
+            }
+          ],
+          "right": "5. Point to each heart once and count: one, two, three, four, five. There are 5 hearts.",
+          "say": "q-how-many-hearts-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 455271
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many triangles are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some triangles. Point to each triangle as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed a triangle. Point to each triangle as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a triangle twice. Point to each triangle only once."
+            }
+          ],
+          "right": "3. Point to each triangle once and count: one, two, three. There are 3 triangles.",
+          "say": "q-how-many-triangles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 138934
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many squares are there?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the triangle. Count only the squares."
+            },
+            {
+              "option": "2",
+              "text": "You missed a square. Point to each square as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted all the shapes. Count only the squares."
+            }
+          ],
+          "right": "3. Point to each square once and count: one, two, three. There are 3 squares.",
+          "say": "q-how-many-squares-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "square",
+                "square",
+                "square"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 190874
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many circles are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some circles. Point to each circle as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a circle. Point to each circle as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted all the shapes. Count only the circles."
+            }
+          ],
+          "right": "4. Point to each circle once and count: one, two, three, four. There are 4 circles.",
+          "say": "q-how-many-circles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle",
+                "square",
+                "circle",
+                "circle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 192814
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says there are 5 hearts. Count them yourself: how many hearts are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed some hearts. Point to each heart as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a heart. Point to each heart as you count."
+            },
+            {
+              "option": "5",
+              "text": "That is what Mei says, but Mei counted a heart twice. Count them yourself."
+            }
+          ],
+          "right": "4. Point to each heart once and count: one, two, three, four. There are 4 hearts. Mei was wrong: Mei counted too many.",
+          "say": "q-mei-says-there-are-5-hearts-count-them-yourself-how-many-hearts-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 454136
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says there are 3 triangles. Count them yourself: how many triangles are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You counted the square. Count only the triangles."
+            },
+            {
+              "option": "2",
+              "text": "You missed some triangles. Point to each triangle as you count."
+            },
+            {
+              "option": "3",
+              "text": "That is what Tao says, but Tao missed a triangle. Count them yourself."
+            }
+          ],
+          "right": "4. Point to each triangle once and count: one, two, three, four. There are 4 triangles. Tao was wrong: Tao counted too few.",
+          "say": "q-tao-says-there-are-3-triangles-count-them-yourself-how-many-triangles-are-there",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "square",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 576341
+          }
+        }
+      ]
+    }
+  ]
+}

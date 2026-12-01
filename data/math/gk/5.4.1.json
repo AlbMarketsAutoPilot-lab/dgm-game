@@ -1,0 +1,589 @@
+{
+  "id": "gk-5.4.1",
+  "number": "5.4.1",
+  "name": "Which picture graph is correct? - 2 categories",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Checking a graph",
+      "text": "Count each kind of thing on the card. A picture graph is right when each of its rows shows the same number as you counted for that kind."
+    },
+    {
+      "heading": "Example",
+      "text": "3 apples and 2 birds: the right graph has **3** in the apple row and 2 in the bird row."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture graph shows these things?",
+          "answer": "2 mooncakes and 3 coins",
+          "wrong": [
+            {
+              "option": "4 mooncakes and 3 coins",
+              "text": "This graph shows 4 mooncakes and 3 coins, but the card has 2 mooncakes and 3 coins."
+            },
+            {
+              "option": "3 mooncakes and 2 coins",
+              "text": "This graph shows 3 mooncakes and 2 coins, but the card has 2 mooncakes and 3 coins."
+            },
+            {
+              "option": "2 mooncakes and 1 coin",
+              "text": "This graph shows 2 mooncakes and 1 coin, but the card has 2 mooncakes and 3 coins."
+            }
+          ],
+          "right": "2 mooncakes and 3 coins. Count each kind on the card: 2 mooncakes and 3 coins. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "2 mooncakes and 3 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  2
+                ],
+                [
+                  "coin",
+                  3
+                ]
+              ]
+            },
+            "4 mooncakes and 3 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "coin",
+                  3
+                ]
+              ]
+            },
+            "3 mooncakes and 2 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  2
+                ]
+              ]
+            },
+            "2 mooncakes and 1 coin": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  2
+                ],
+                [
+                  "coin",
+                  1
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "coin"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 154493
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture graph shows these things?",
+          "answer": "3 stars and 5 hearts",
+          "wrong": [
+            {
+              "option": "3 stars and 3 hearts",
+              "text": "This graph shows 3 stars and 3 hearts, but the card has 3 stars and 5 hearts."
+            },
+            {
+              "option": "4 stars and 4 hearts",
+              "text": "This graph shows 4 stars and 4 hearts, but the card has 3 stars and 5 hearts."
+            },
+            {
+              "option": "2 stars and 6 hearts",
+              "text": "This graph shows 2 stars and 6 hearts, but the card has 3 stars and 5 hearts."
+            }
+          ],
+          "right": "3 stars and 5 hearts. Count each kind on the card: 3 stars and 5 hearts. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "3 stars and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "3 stars and 3 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "heart",
+                  3
+                ]
+              ]
+            },
+            "4 stars and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            },
+            "2 stars and 6 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  2
+                ],
+                [
+                  "heart",
+                  6
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "heart",
+                "heart",
+                "star",
+                "heart",
+                "star",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 192814
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture graph shows these things?",
+          "answer": "5 hearts and 6 stars",
+          "wrong": [
+            {
+              "option": "6 hearts and 5 stars",
+              "text": "This graph shows 6 hearts and 5 stars, but the card has 5 hearts and 6 stars."
+            },
+            {
+              "option": "4 hearts and 6 stars",
+              "text": "This graph shows 4 hearts and 6 stars, but the card has 5 hearts and 6 stars."
+            },
+            {
+              "option": "6 hearts and 6 stars",
+              "text": "This graph shows 6 hearts and 6 stars, but the card has 5 hearts and 6 stars."
+            }
+          ],
+          "right": "5 hearts and 6 stars. Count each kind on the card: 5 hearts and 6 stars. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "5 hearts and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  5
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "6 hearts and 5 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  5
+                ]
+              ]
+            },
+            "4 hearts and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "6 hearts and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "star",
+                "star",
+                "star",
+                "star",
+                "heart",
+                "star",
+                "star",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 238494
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture graph shows these things?",
+          "answer": "4 circles and 3 triangles",
+          "wrong": [
+            {
+              "option": "5 circles and 3 triangles",
+              "text": "This graph shows 5 circles and 3 triangles, but the card has 4 circles and 3 triangles."
+            },
+            {
+              "option": "4 circles and 2 triangles",
+              "text": "This graph shows 4 circles and 2 triangles, but the card has 4 circles and 3 triangles."
+            },
+            {
+              "option": "3 circles and 3 triangles",
+              "text": "This graph shows 3 circles and 3 triangles, but the card has 4 circles and 3 triangles."
+            }
+          ],
+          "right": "4 circles and 3 triangles. Count each kind on the card: 4 circles and 3 triangles. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "4 circles and 3 triangles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "circle",
+                  4
+                ],
+                [
+                  "triangle",
+                  3
+                ]
+              ]
+            },
+            "5 circles and 3 triangles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "circle",
+                  5
+                ],
+                [
+                  "triangle",
+                  3
+                ]
+              ]
+            },
+            "4 circles and 2 triangles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "circle",
+                  4
+                ],
+                [
+                  "triangle",
+                  2
+                ]
+              ]
+            },
+            "3 circles and 3 triangles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "circle",
+                  3
+                ],
+                [
+                  "triangle",
+                  3
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 294476
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture graph shows these things?",
+          "answer": "7 coins and 6 mooncakes",
+          "wrong": [
+            {
+              "option": "6 coins and 7 mooncakes",
+              "text": "This graph shows 6 coins and 7 mooncakes, but the card has 7 coins and 6 mooncakes."
+            },
+            {
+              "option": "7 coins and 7 mooncakes",
+              "text": "This graph shows 7 coins and 7 mooncakes, but the card has 7 coins and 6 mooncakes."
+            },
+            {
+              "option": "7 coins and 5 mooncakes",
+              "text": "This graph shows 7 coins and 5 mooncakes, but the card has 7 coins and 6 mooncakes."
+            }
+          ],
+          "right": "7 coins and 6 mooncakes. Count each kind on the card: 7 coins and 6 mooncakes. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "7 coins and 6 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  6
+                ]
+              ]
+            },
+            "6 coins and 7 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "mooncake",
+                  7
+                ]
+              ]
+            },
+            "7 coins and 7 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  7
+                ]
+              ]
+            },
+            "7 coins and 5 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  5
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "mooncake",
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "coin",
+                "coin",
+                "mooncake",
+                "coin",
+                "coin",
+                "mooncake"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 272787
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture graph shows these things?",
+          "answer": "7 squares and 5 circles",
+          "wrong": [
+            {
+              "option": "7 squares and 6 circles",
+              "text": "This graph shows 7 squares and 6 circles, but the card has 7 squares and 5 circles."
+            },
+            {
+              "option": "5 squares and 7 circles",
+              "text": "This graph shows 5 squares and 7 circles, but the card has 7 squares and 5 circles."
+            },
+            {
+              "option": "7 squares and 4 circles",
+              "text": "This graph shows 7 squares and 4 circles, but the card has 7 squares and 5 circles."
+            }
+          ],
+          "right": "7 squares and 5 circles. Count each kind on the card: 7 squares and 5 circles. Each row of this graph shows the same number.",
+          "say": "q-which-picture-graph-shows-these-things",
+          "optionPics": {
+            "7 squares and 5 circles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "square",
+                  7
+                ],
+                [
+                  "circle",
+                  5
+                ]
+              ]
+            },
+            "7 squares and 6 circles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "square",
+                  7
+                ],
+                [
+                  "circle",
+                  6
+                ]
+              ]
+            },
+            "5 squares and 7 circles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "square",
+                  5
+                ],
+                [
+                  "circle",
+                  7
+                ]
+              ]
+            },
+            "7 squares and 4 circles": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "square",
+                  7
+                ],
+                [
+                  "circle",
+                  4
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "square",
+                "circle",
+                "circle",
+                "square",
+                "circle",
+                "circle",
+                "square",
+                "square",
+                "square",
+                "square",
+                "circle",
+                "square"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 252342
+          }
+        }
+      ]
+    }
+  ]
+}
