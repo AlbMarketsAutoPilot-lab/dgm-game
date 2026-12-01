@@ -776,7 +776,13 @@ rules for M9:
   stories), counting by tens and by ones to 120 (the chart to 120), tens and ones ("There are 4 tens and 7 ones. What
   number is it?", 74 among the answers), tens in words ("Which number is forty?": 14 among the answers), blocks to
   99, and one or ten more or less to 120.
-- **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
+- **Kindergarten is finished** (owner, 1 Dec 2026): 15 Topics, 290 chapters, 1,248 voice clips (10 MB). **Grade 1
+  starts in a new session, with no audio** (owner: "the only difference now will be that we will not include anymore
+  audio files"): no voice clips, no speaker, no listening questions from Grade 1 on. The prompt, the working rules and
+  every technical note for it are in `docs/prompts/MathMode_M9_G1.md` (owner: "explaining exactly as we worked till
+  now because was perfect"). From Grade 1 on the Content-safety rule applies as written: the new session asks the owner
+  once, at the first Topic with word or idea chapters, whether the Kindergarten exception (generators) goes on.
+- **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
