@@ -766,6 +766,16 @@ rules for M9:
   "Look at the scale. Which sentence is true?", "To find out how tall a tree is, what do you measure?" (its length,
   its height, its weight, how much it holds), "How many cubes long is the pencil?", "How many paper clips long …?",
   "How many cubes tall …?", "Which picture shows the right way to measure …?", and how many cubes longer or taller.
+- **Topic 15 "Step Up To Grade 1"** (owner's list, 21 chapters, and 15.3.1 "Facts with 5 - ten frames" created for
+  Lesson 15-3, which lists none; 22 chapters 15.1.1 to 15.10.1). Number words go up to one hundred twenty. Addition
+  and subtraction sentences for stories (no voice), facts with 5 on a ten frame (5 coins on the top row and the more
+  below), adding in any order ("3 + 5 = 5 + ___", "Which has the same sum as 3 + 5?"; never two equal parts, which
+  would make the turned sentence the same), "Which two addition sentences match the cubes?", "Which subtraction
+  sentence goes with the cubes?", related facts and "think addition" ("To find 9 − 4, think 4 + ___ = 9"), ways to
+  make a number, three numbers ("2 + 3 + 4 = ___", with two that make ten or a double first, and three-group
+  stories), counting by tens and by ones to 120 (the chart to 120), tens and ones ("There are 4 tens and 7 ones. What
+  number is it?", 74 among the answers), tens in words ("Which number is forty?": 14 among the answers), blocks to
+  99, and one or ten more or less to 120.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

@@ -1,0 +1,157 @@
+{
+  "id": "gk-15.6.3",
+  "number": "15.6.3",
+  "name": "Add three numbers - make ten",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding three numbers",
+      "text": "Add two of the numbers first, then add the third to what they make. You can choose any two first: the sum stays the same."
+    },
+    {
+      "heading": "Smart pairs",
+      "text": "Look for two numbers that make 10, or for a double like 4 + 4: add those first."
+    },
+    {
+      "heading": "Example",
+      "text": "11 + 2 + 3: 2 and 3 make 5, and 11 and 5 make **16**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers make 10? 6 + 1 + 4",
+          "answer": "6 and 4",
+          "wrong": [
+            {
+              "option": "6 and 1",
+              "text": "6 and 1 make 7, not 10."
+            },
+            {
+              "option": "4 and 1",
+              "text": "4 and 1 make 5, not 10."
+            },
+            {
+              "option": "1 and 1",
+              "text": "1 and 1 are not two of the numbers in 6 + 1 + 4."
+            }
+          ],
+          "right": "6 and 4. 6 + 4 = 10. Add them first, then add 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "9 + 1 + 1 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Add all three numbers: 9 and 1 make 10, then 10 and 1 make 11. That is 11, not 9."
+            },
+            {
+              "option": "10",
+              "text": "10 is only the first two numbers. Add the third one too: 9 and 1 make 10, then 10 and 1 make 11."
+            },
+            {
+              "option": "12",
+              "text": "Add all three numbers: 9 and 1 make 10, then 10 and 1 make 11. That is 11, not 12."
+            }
+          ],
+          "right": "11. 9 and 1 make 10, then 10 and 1 make 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers make 10? 5 + 9 + 1",
+          "answer": "9 and 1",
+          "wrong": [
+            {
+              "option": "9 and 5",
+              "text": "9 and 5 make 14, not 10."
+            },
+            {
+              "option": "1 and 5",
+              "text": "1 and 5 make 6, not 10."
+            },
+            {
+              "option": "5 and 5",
+              "text": "5 and 5 are not two of the numbers in 5 + 9 + 1."
+            }
+          ],
+          "right": "9 and 1. 9 + 1 = 10. Add them first, then add 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 + 2 + 6 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 2 make 12. That is 12, not 9."
+            },
+            {
+              "option": "10",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 2 make 12. That is 12, not 10."
+            },
+            {
+              "option": "11",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 2 make 12. That is 12, not 11."
+            }
+          ],
+          "right": "12. 4 and 6 make 10, then 10 and 2 make 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 + 7 + 6 = ___",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 7 make 17. That is 17, not 14."
+            },
+            {
+              "option": "15",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 7 make 17. That is 17, not 15."
+            },
+            {
+              "option": "16",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 7 make 17. That is 17, not 16."
+            }
+          ],
+          "right": "17. 4 and 6 make 10, then 10 and 7 make 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 + 6 + 6 = ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 6 make 16. That is 16, not 13."
+            },
+            {
+              "option": "14",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 6 make 16. That is 16, not 14."
+            },
+            {
+              "option": "15",
+              "text": "Add all three numbers: 4 and 6 make 10, then 10 and 6 make 16. That is 16, not 15."
+            }
+          ],
+          "right": "16. 4 and 6 make 10, then 10 and 6 make 16.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

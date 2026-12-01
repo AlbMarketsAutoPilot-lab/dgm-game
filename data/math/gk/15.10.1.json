@@ -1,0 +1,177 @@
+{
+  "id": "gk-15.10.1",
+  "number": "15.10.1",
+  "name": "One or ten more or less",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One more, ten more",
+      "text": "One more is the next number; one less the number before. Ten more: the tens go up by one and the ones stay the same; ten less: the tens go down by one."
+    },
+    {
+      "heading": "The number chart",
+      "text": "The chart shows the numbers in rows of 10: each row starts right after a ten. Moving one box right is one more; moving one box down is ten more, and one box up is ten less. An empty box hides a number."
+    },
+    {
+      "heading": "Example",
+      "text": "Ten more than 101 is **111**; one more is 102."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is one more than 69?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "That is ten more, not one."
+            },
+            {
+              "option": "68",
+              "text": "That is one less."
+            },
+            {
+              "option": "69",
+              "text": "69 is the number itself. One more is one step up."
+            }
+          ],
+          "right": "70. When we count, seventy comes right after sixty-nine.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is ten more than 11?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is one more, not ten."
+            },
+            {
+              "option": "1",
+              "text": "That is ten less."
+            },
+            {
+              "option": "11",
+              "text": "11 is the number itself. Ten more is a whole ten up."
+            }
+          ],
+          "right": "21. Ten more: the tens go up by one and the ones stay the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is one less than 63?",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "53",
+              "text": "That is ten less, not one."
+            },
+            {
+              "option": "64",
+              "text": "That is one more."
+            },
+            {
+              "option": "63",
+              "text": "63 is the number itself. One less is one step down."
+            }
+          ],
+          "right": "62. When we count, sixty-two comes right before sixty-three.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is ten less than 98?",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "That is one less, not ten."
+            },
+            {
+              "option": "108",
+              "text": "That is ten more."
+            },
+            {
+              "option": "98",
+              "text": "98 is the number itself. Ten less is a whole ten down."
+            }
+          ],
+          "right": "88. Ten less: the tens go down by one and the ones stay the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is ten more than the shaded number?",
+          "answer": "107",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "98 is one more: the next box. Ten more is the box right below the shaded one."
+            },
+            {
+              "option": "106",
+              "text": "106 is not right below 97. Ten more is the box right below the shaded one, in the same column."
+            },
+            {
+              "option": "108",
+              "text": "108 is not right below 97. Ten more is the box right below the shaded one, in the same column."
+            }
+          ],
+          "right": "107. The shaded number is 97; the box right below it holds 107, ten more: 97 + 10 = 107.",
+          "say": "q-what-number-is-ten-more-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              97
+            ],
+            "to": 120
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is ten less than the shaded number?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "55 is one less: the box on the left. Ten less is the box right above the shaded one."
+            },
+            {
+              "option": "47",
+              "text": "47 is not right above 56. Ten less is the box right above the shaded one, in the same column."
+            },
+            {
+              "option": "45",
+              "text": "45 is not right above 56. Ten less is the box right above the shaded one, in the same column."
+            }
+          ],
+          "right": "46. The shaded number is 56; the box right above it holds 46, ten less.",
+          "say": "q-what-number-is-ten-less-than-the-shaded-number",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              56
+            ],
+            "to": 120
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

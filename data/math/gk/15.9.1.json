@@ -1,0 +1,174 @@
+{
+  "id": "gk-15.9.1",
+  "number": "15.9.1",
+  "name": "Count tens and ones - up to 99",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones",
+      "text": "A two-digit number is tens and ones: in 47, the 4 tells the tens (40) and the 7 tells the ones. Count the rods by tens, then the cubes by ones."
+    },
+    {
+      "heading": "Blocks",
+      "text": "A rod is 10 cubes joined together; a single cube is one. Count the rods by tens, then count on the single cubes by ones."
+    },
+    {
+      "heading": "Example",
+      "text": "A number with 12 tens and 3 ones is **123**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes are there?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "You left out a ten. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five."
+            },
+            {
+              "option": "53",
+              "text": "That swaps the tens and the ones: there are 3 tens and 5 more, 35."
+            },
+            {
+              "option": "45",
+              "text": "That is one ten too many. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five."
+            }
+          ],
+          "right": "35. Count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five. There are 35 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 3,
+            "ones": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 9 tens and 8 ones. What number is it?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "99",
+              "text": "99 has 9 tens and 9 ones."
+            },
+            {
+              "option": "97",
+              "text": "97 has 9 tens and 7 ones."
+            },
+            {
+              "option": "89",
+              "text": "The tens and the ones are swapped: the tens are written first."
+            }
+          ],
+          "right": "98. 9 tens is 90, and 8 more make 98: the 9 is written first, then the 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are there?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "You left out one of the ones. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five, sixty-six, sixty-seven, sixty-eight."
+            },
+            {
+              "option": "69",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five, sixty-six, sixty-seven, sixty-eight."
+            },
+            {
+              "option": "86",
+              "text": "That swaps the tens and the ones: there are 6 tens and 8 more, 68."
+            }
+          ],
+          "right": "68. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five, sixty-six, sixty-seven, sixty-eight. There are 68 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 6,
+            "ones": 8
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 6 tens and 4 ones. What number is it?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "65 has 6 tens and 5 ones."
+            },
+            {
+              "option": "63",
+              "text": "63 has 6 tens and 3 ones."
+            },
+            {
+              "option": "46",
+              "text": "The tens and the ones are swapped: the tens are written first."
+            }
+          ],
+          "right": "64. 6 tens is 60, and 4 more make 64: the 6 is written first, then the 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes are there?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "That is one ten too many. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four."
+            },
+            {
+              "option": "54",
+              "text": "You left out a ten. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four."
+            },
+            {
+              "option": "65",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four."
+            }
+          ],
+          "right": "64. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four. There are 64 cubes.",
+          "say": "q-how-many-cubes-are-there",
+          "pic": {
+            "kind": "blocks",
+            "tens": 6,
+            "ones": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 6 tens and 8 ones. What number is it?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "67 has 6 tens and 7 ones."
+            },
+            {
+              "option": "86",
+              "text": "The tens and the ones are swapped: the tens are written first."
+            },
+            {
+              "option": "69",
+              "text": "69 has 6 tens and 9 ones."
+            }
+          ],
+          "right": "68. 6 tens is 60, and 8 more make 68: the 6 is written first, then the 8.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

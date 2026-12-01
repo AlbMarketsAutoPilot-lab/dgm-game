@@ -1,0 +1,252 @@
+{
+  "id": "gk-15.9.3",
+  "number": "15.9.3",
+  "name": "Place value models up to 99",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones",
+      "text": "A two-digit number is tens and ones: in 47, the 4 tells the tens (40) and the 7 tells the ones. Count the rods by tens, then the cubes by ones."
+    },
+    {
+      "heading": "Blocks",
+      "text": "A rod is 10 cubes joined together; a single cube is one. Count the rods by tens, then count on the single cubes by ones."
+    },
+    {
+      "heading": "Example",
+      "text": "A number with 12 tens and 3 ones is **123**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number do these blocks show?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "92",
+              "text": "That swaps the tens and the ones: there are 2 tens and 9 more, 29."
+            },
+            {
+              "option": "39",
+              "text": "That is one ten too many. Count the rods by tens: ten, twenty. Then count on by ones: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine."
+            },
+            {
+              "option": "30",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty. Then count on by ones: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine."
+            }
+          ],
+          "right": "29. Count the rods by tens: ten, twenty. Then count on by ones: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine. There are 29 cubes.",
+          "say": "q-what-number-do-these-blocks-show",
+          "pic": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 9
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which blocks show 29?",
+          "answer": "2 rods and 9 cubes",
+          "wrong": [
+            {
+              "option": "3 rods and 9 cubes",
+              "text": "These blocks show 39: count the rods by tens: ten, twenty, thirty. Then count on by ones: thirty-one, thirty-two, thirty-three, thirty-four, thirty-five, thirty-six, thirty-seven, thirty-eight, thirty-nine."
+            },
+            {
+              "option": "1 rods and 9 cubes",
+              "text": "These blocks show 19: count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen."
+            },
+            {
+              "option": "9 rods and 2 cubes",
+              "text": "These blocks show 92: count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Then count on by ones: ninety-one, ninety-two."
+            }
+          ],
+          "right": "2 rods and 9 cubes. Count the rods by tens: ten, twenty. Then count on by ones: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven, twenty-eight, twenty-nine.",
+          "say": "q-which-blocks-show-29",
+          "optionPics": {
+            "2 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 2,
+              "ones": 9,
+              "slots": 9
+            },
+            "3 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 3,
+              "ones": 9,
+              "slots": 9
+            },
+            "1 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 9,
+              "slots": 9
+            },
+            "9 rods and 2 cubes": {
+              "kind": "blocks",
+              "tens": 9,
+              "ones": 2,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number do these blocks show?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "You left out one of the ones. Count the rods by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one, fifty-two."
+            },
+            {
+              "option": "53",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one, fifty-two."
+            },
+            {
+              "option": "25",
+              "text": "That swaps the tens and the ones: there are 5 tens and 2 more, 52."
+            }
+          ],
+          "right": "52. Count the rods by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one, fifty-two. There are 52 cubes.",
+          "say": "q-what-number-do-these-blocks-show",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show 56?",
+          "answer": "5 rods and 6 cubes",
+          "wrong": [
+            {
+              "option": "6 rods and 5 cubes",
+              "text": "These blocks show 65: count the rods by tens: ten, twenty, thirty, forty, fifty, sixty. Then count on by ones: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five."
+            },
+            {
+              "option": "4 rods and 6 cubes",
+              "text": "These blocks show 46: count the rods by tens: ten, twenty, thirty, forty. Then count on by ones: forty-one, forty-two, forty-three, forty-four, forty-five, forty-six."
+            },
+            {
+              "option": "5 rods and 5 cubes",
+              "text": "These blocks show 55: count the rods by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one, fifty-two, fifty-three, fifty-four, fifty-five."
+            }
+          ],
+          "right": "5 rods and 6 cubes. Count the rods by tens: ten, twenty, thirty, forty, fifty. Then count on by ones: fifty-one, fifty-two, fifty-three, fifty-four, fifty-five, fifty-six.",
+          "say": "q-which-blocks-show-56",
+          "optionPics": {
+            "5 rods and 6 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 6,
+              "slots": 9
+            },
+            "6 rods and 5 cubes": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 5,
+              "slots": 9
+            },
+            "4 rods and 6 cubes": {
+              "kind": "blocks",
+              "tens": 4,
+              "ones": 6,
+              "slots": 9
+            },
+            "5 rods and 5 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 5,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number do these blocks show?",
+          "answer": "93",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "One of the ones was counted two times. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Then count on by ones: ninety-one, ninety-two, ninety-three."
+            },
+            {
+              "option": "39",
+              "text": "That swaps the tens and the ones: there are 9 tens and 3 more, 93."
+            },
+            {
+              "option": "83",
+              "text": "You left out a ten. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Then count on by ones: ninety-one, ninety-two, ninety-three."
+            }
+          ],
+          "right": "93. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Then count on by ones: ninety-one, ninety-two, ninety-three. There are 93 cubes.",
+          "say": "q-what-number-do-these-blocks-show",
+          "pic": {
+            "kind": "blocks",
+            "tens": 9,
+            "ones": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which blocks show 81?",
+          "answer": "8 rods and 1 cubes",
+          "wrong": [
+            {
+              "option": "9 rods and 1 cubes",
+              "text": "These blocks show 91: count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. Then count on by ones: ninety-one."
+            },
+            {
+              "option": "1 rods and 8 cubes",
+              "text": "These blocks show 18: count the rods by tens: ten. Then count on by ones: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen."
+            },
+            {
+              "option": "8 rods and 0 cubes",
+              "text": "These blocks show 80: count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty."
+            }
+          ],
+          "right": "8 rods and 1 cubes. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty. Then count on by ones: eighty-one.",
+          "say": "q-which-blocks-show-81",
+          "optionPics": {
+            "8 rods and 1 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 1,
+              "slots": 9
+            },
+            "9 rods and 1 cubes": {
+              "kind": "blocks",
+              "tens": 9,
+              "ones": 1,
+              "slots": 9
+            },
+            "1 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 8,
+              "slots": 9
+            },
+            "8 rods and 0 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 0,
+              "slots": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -47,6 +47,10 @@ function says(t: string, k: string): boolean {
 const HOLDS = ["a spoon", "a cup", "a bowl", "a jug", "a bucket", "a bathtub", "a swimming pool"], HEAVY = ["a feather", "an apple", "a book", "a cat", "a bike", "a car", "an elephant"];
 const WEIGHT: Record<string, number> = { feather: 0, "party hat": 1, ball: 2, orange: 3, can: 4, book: 5, watermelon: 6 };
 const MEASURE: [RegExp, string][] = [[/how long|longer|fits in a pencil case/, "its length"], [/how tall|taller|fits under a shelf/, "its height"], [/heavy|heavier/, "its weight"], [/holds/, "how much it holds"]];
+/** Topic 15: the name of a number up to 99, written here again. */
+const ONES_W = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], TEENS_W = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const DECADES_W = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const WORDS_TO = (n: number): string => (n < 10 ? ONES_W[n] : n < 20 ? TEENS_W[n - 10] : DECADES_W[Math.floor(n / 10)] + (n % 10 ? `-${ONES_W[n % 10]}` : ""));
 const famIs = (k: string, fam: string) => (k in F ? F[k][0] === fam || (fam === "rectangle" && F[k][0] === "square") : k in SOL ? k === fam : false);
 
 const clip = (name: string) => existsSync(new URL(`../src/assets/voice/${name}.mp3`, import.meta.url));
@@ -98,6 +102,32 @@ function check(q: Question): void {
     throw new Error(`a sentence this test does not know: ${t}`);
   };
   const exactlyOne = (ok: (o: string) => boolean) => expect(opts.filter(ok), q.question).toEqual([q.answer]);
+  // ---- Topic 15: adding in any order, related facts, three numbers, tens and ones, one or ten more or less ----
+  {
+    let r: RegExpExecArray | null;
+    const N = (x: string) => Number(x);
+    const TENSW: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+    if ((r = /^(\d+) \+ (\d+) = \2 \+ ___$/.exec(q.question))) return exactlyOne((o) => N(o) + N(r![2]) === N(r![1]) + N(r![2]));
+    if ((r = /^If (\d+) \+ (\d+) = (\d+), then \2 \+ \1 = ___$/.exec(q.question))) { expect(N(r[1]) + N(r[2])).toBe(N(r[3])); return exactlyOne((o) => N(o) === N(r![3])); }
+    if ((r = /^Which has the same sum as (\d+) \+ (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = o.split(" + ").map(N); return x + y === N(r![1]) + N(r![2]); });
+    const trainParts = () => { const p = q.pic!; if (p.kind !== "cubes") throw new Error("no train"); const l = p.towers.flat(); return [...new Set(l)].map((c) => l.filter((x) => x === c).length); };
+    if (q.question === "Which two addition sentences match the cubes?") { const ps = trainParts().sort((a, b) => a - b);
+      return exactlyOne((o) => o.split(" and ").every((t) => { const [x, y, z] = (t.match(/\d+/g) ?? []).map(N); return x + y === z && [x, y].sort((a, b) => a - b).join() === ps.join(); }) && o.split(" and ")[0] !== o.split(" and ")[1]); }
+    if (q.question === "Which subtraction sentence goes with the cubes?") { const ps = trainParts(), n = ps[0] + ps[1];
+      return exactlyOne((o) => { const [x, y, z] = (o.match(/\d+/g) ?? []).map(N); return o.includes("−") && x === n && x - y === z && [y, z].sort((a, b) => a - b).join() === [...ps].sort((a, b) => a - b).join(); }); }
+    if ((r = /^To find (\d+) − (\d+), think \2 \+ ___ = \1\. What is \1 − \2\?$/.exec(q.question))) return exactlyOne((o) => N(o) + N(r![2]) === N(r![1]));
+    if ((r = /^(\d+) \+ (\d+) \+ (\d+) = ___$/.exec(q.question))) return exactlyOne((o) => N(o) === N(r![1]) + N(r![2]) + N(r![3]));
+    if ((r = /^Which two numbers (make 10|are a double)\? (\d+) \+ (\d+) \+ (\d+)$/.exec(q.question))) { const nums = [N(r[2]), N(r[3]), N(r[4])];
+      return exactlyOne((o) => { const [x, y] = o.split(" and ").map(N), rest = [...nums], i = rest.indexOf(x); if (i < 0) return false; rest.splice(i, 1); if (!rest.includes(y)) return false; return r![1] === "make 10" ? x + y === 10 : x === y; }); }
+    const THREE = [/^\w+ has (\d+) \w+\. \w+ has (\d+) \w+\. \w+ has (\d+) \w+\. How many \w+ do they have in all\?$/, /^There (?:is|are) (\d+) red, (\d+) yellow and (\d+) green lanterns\. How many lanterns are there in all\?$/];
+    for (const re of THREE) if ((r = re.exec(q.question))) { expect(q.say).toBeUndefined(); return exactlyOne((o) => N(o) === N(r![1]) + N(r![2]) + N(r![3])); }
+    if ((r = /^There (?:is|are) (\d+) tens? and (\d+) ones?\. What number is it\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(r![1]) + N(r![2]));
+    if ((r = /^Which word names (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o === WORDS_TO(N(r![1])));
+    if ((r = /^What is (\d) tens\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(r![1]));
+    if ((r = /^Which number is ([a-z]+)\?$/.exec(q.question)) && r[1] in TENSW) return exactlyOne((o) => N(o) === TENSW[r![1]]);
+    if (q.question === "What number do these blocks show?") return exactlyOne((o) => N(o) === countIn(q.pic!, "cubes"));
+    if ((r = /^What is (one|ten) (more|less) than (\d+)\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(r![3]) + (r![1] === "one" ? 1 : 10) * (r![2] === "more" ? 1 : -1));
+  }
   // ---- Topic 12: shapes (every answer worked out from the pictures' data and the facts above) ----
   {
     const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
