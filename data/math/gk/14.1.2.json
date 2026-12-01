@@ -1,0 +1,305 @@
+{
+  "id": "gk-14.1.2",
+  "number": "14.1.2",
+  "name": "Tall and short",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taller and shorter",
+      "text": "To compare heights, stand things on the same ground. The one whose top is higher is taller. If one stands on a box, do not count the box: look at the thing itself."
+    },
+    {
+      "heading": "Example",
+      "text": "A giraffe and a horse stand on the same ground: the giraffe's head is higher, so the giraffe is **taller**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the tallest?",
+          "answer": "the candle",
+          "wrong": [
+            {
+              "option": "the vase",
+              "text": "The vase is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the tree",
+              "text": "The tree is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the bottle",
+              "text": "The bottle is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            }
+          ],
+          "right": "the candle. It is taller than all the others. They all stand on the ground: look where each one ends at the top.",
+          "say": "q-which-is-the-tallest",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "vase",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "tree",
+                "h": 3,
+                "lift": 0
+              },
+              {
+                "t": "bottle",
+                "h": 5,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 9,
+                "lift": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the shortest?",
+          "answer": "the lamp",
+          "wrong": [
+            {
+              "option": "the vase",
+              "text": "The vase is taller than the lamp. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the bottle",
+              "text": "The bottle is taller than the lamp. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is taller than the lamp. They all stand on the ground: look where each one ends at the top."
+            }
+          ],
+          "right": "the lamp. It is shorter than all the others. They all stand on the ground: look where each one ends at the top.",
+          "say": "q-which-is-the-shortest",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "vase",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 5,
+                "lift": 0
+              },
+              {
+                "t": "bottle",
+                "h": 8,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 9,
+                "lift": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is taller than the bottle?",
+          "answer": "the tree",
+          "wrong": [
+            {
+              "option": "the vase",
+              "text": "The vase is shorter than the tree. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the lamp",
+              "text": "The lamp is shorter than the tree. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the bottle",
+              "text": "That is the bottle itself. Find one that is taller than it."
+            }
+          ],
+          "right": "the tree. It is the only one taller than the bottle. They all stand on the ground: look where each one ends at the top.",
+          "say": "q-which-is-taller-than-the-bottle",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "vase",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "tree",
+                "h": 9,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 3,
+                "lift": 0
+              },
+              {
+                "t": "bottle",
+                "h": 8,
+                "lift": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is shorter than the vase?",
+          "answer": "the lamp",
+          "wrong": [
+            {
+              "option": "the bottle",
+              "text": "The bottle is taller than the lamp. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is taller than the lamp. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the vase",
+              "text": "That is the vase itself. Find one that is shorter than it."
+            }
+          ],
+          "right": "the lamp. It is the only one shorter than the vase. They all stand on the ground: look where each one ends at the top.",
+          "say": "q-which-is-shorter-than-the-vase",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "bottle",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 8,
+                "lift": 0
+              },
+              {
+                "t": "vase",
+                "h": 6,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 3,
+                "lift": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the tallest?",
+          "answer": "the vase",
+          "wrong": [
+            {
+              "option": "the bottle",
+              "text": "The bottle is shorter than the vase. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the lamp",
+              "text": "The lamp is shorter than the vase. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is shorter than the vase. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            }
+          ],
+          "right": "the vase. It is taller than all the others. One of them stands on a box: measure each thing from its own bottom to its own top, not the box.",
+          "say": "q-which-is-the-tallest",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "bottle",
+                "h": 6,
+                "lift": 0
+              },
+              {
+                "t": "vase",
+                "h": 10,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 3,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 8,
+                "lift": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the shortest?",
+          "answer": "the candle",
+          "wrong": [
+            {
+              "option": "the bottle",
+              "text": "The bottle is taller than the candle. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the lamp",
+              "text": "The lamp is taller than the candle. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the vase",
+              "text": "The vase is taller than the candle. One of them stands on a box: measure each thing from its own bottom to its own top, not the box."
+            }
+          ],
+          "right": "the candle. It is shorter than all the others. One of them stands on a box: measure each thing from its own bottom to its own top, not the box.",
+          "say": "q-which-is-the-shortest",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "bottle",
+                "h": 9,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 3,
+                "lift": 3
+              },
+              {
+                "t": "vase",
+                "h": 5,
+                "lift": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 import { A, C, INK, S, S2 } from "./art-kit";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
+import { fill, heights, lengths, measure, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
+export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
 export type LanternColour = "red" | "yellow" | "green";
 
@@ -32,6 +34,8 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  *   one thing from the real world, flat and solid shapes mixed, a shelf (rows from the top), pairs on a table (front, back);
  * - compose, sticks, build: Topic 13 (art-shapes.ts): pieces put together into a shape (or apart), a flat shape built
  *   with sticks, small cubes built into a solid;
+ * - lengths, heights, fill, scale, measure: Topic 14 (art-measure.ts): things in rows from a start line, things standing
+ *   (one may stand on a box), containers with their cups, a balance scale, a thing measured with clips or cubes;
  * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
@@ -58,6 +62,11 @@ export type CountPic =
   | { kind: "compose"; id: CompId; apart: boolean }
   | { kind: "sticks"; s: FlatKind }
   | { kind: "build"; cells: [number, number, number][] }
+  | { kind: "lengths"; items: { t: LenThing; len: number; off: number }[] }
+  | { kind: "heights"; items: { t: HThing; h: number; lift: number }[] }
+  | { kind: "fill"; items: { c: Container; cups: number }[] }
+  | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
+  | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -512,6 +521,11 @@ export function countPic(p: CountPic): string {
     case "compose": return compose(p.id, p.apart);
     case "sticks": return sticks(p.s);
     case "build": return buildCubes(p.cells);
+    case "lengths": return lengths(p.items);
+    case "heights": return heights(p.items);
+    case "fill": return fill(p.items);
+    case "scale": return scale(p.left, p.right, p.heavier);
+    case "measure": return measure(p.t, p.n, p.unit, p.layout);
     case "line": return line(p.from, p.to, p.labels, p.box);
   }
 }

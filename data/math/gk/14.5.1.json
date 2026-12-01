@@ -1,0 +1,244 @@
+{
+  "id": "gk-14.5.1",
+  "number": "14.5.1",
+  "name": "Compare size, weight, and capacity",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Longer and shorter",
+      "text": "To compare lengths, line up the starts. The one whose end goes further is longer; the other is shorter. If the starts are not lined up, compare each thing from its own start to its own end."
+    },
+    {
+      "heading": "Taller and shorter",
+      "text": "To compare heights, stand things on the same ground. The one whose top is higher is taller. If one stands on a box, do not count the box: look at the thing itself."
+    },
+    {
+      "heading": "Heavier and lighter",
+      "text": "On a balance scale, the heavier side goes down and the lighter side goes up. When both sides weigh the same, the scale is level."
+    },
+    {
+      "heading": "Holds more, holds less",
+      "text": "A container that holds more water needs more cups to fill it. Count the cups that fill each one: the greater number holds more."
+    },
+    {
+      "heading": "What to measure",
+      "text": "Length tells how long a thing is; height tells how tall; weight tells how heavy; and how much it holds tells how much water, juice or rice fits inside."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the longest?",
+          "answer": "the pencil",
+          "wrong": [
+            {
+              "option": "the paintbrush",
+              "text": "The paintbrush is shorter than the pencil. Each one starts at the line: look where each one ends."
+            },
+            {
+              "option": "the ribbon",
+              "text": "The ribbon is shorter than the pencil. Each one starts at the line: look where each one ends."
+            },
+            {
+              "option": "the crayon",
+              "text": "The crayon is shorter than the pencil. Each one starts at the line: look where each one ends."
+            }
+          ],
+          "right": "the pencil. It is longer than all the others. Each one starts at the line: look where each one ends.",
+          "say": "q-which-is-the-longest",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "paintbrush",
+                "len": 7,
+                "off": 0
+              },
+              {
+                "t": "ribbon",
+                "len": 3,
+                "off": 0
+              },
+              {
+                "t": "crayon",
+                "len": 5,
+                "off": 0
+              },
+              {
+                "t": "pencil",
+                "len": 9,
+                "off": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the tallest?",
+          "answer": "the candle",
+          "wrong": [
+            {
+              "option": "the vase",
+              "text": "The vase is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the lamp",
+              "text": "The lamp is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "the bottle",
+              "text": "The bottle is shorter than the candle. They all stand on the ground: look where each one ends at the top."
+            }
+          ],
+          "right": "the candle. It is taller than all the others. They all stand on the ground: look where each one ends at the top.",
+          "say": "q-which-is-the-tallest",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "vase",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 5,
+                "lift": 0
+              },
+              {
+                "t": "bottle",
+                "h": 8,
+                "lift": 0
+              },
+              {
+                "t": "candle",
+                "h": 9,
+                "lift": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the scale. Which sentence is true?",
+          "answer": "The orange is heavier than the feather.",
+          "wrong": [
+            {
+              "option": "The feather is heavier than the orange.",
+              "text": "The feather is up: the lighter side goes up."
+            },
+            {
+              "option": "The orange and the feather weigh the same.",
+              "text": "The scale is not level: one side is lower, so they do not weigh the same."
+            },
+            {
+              "option": "The orange is lighter than the feather.",
+              "text": "The orange is down: the heavier side goes down."
+            }
+          ],
+          "right": "The orange is heavier than the feather. The orange is on the lower side: the heavier side goes down.",
+          "say": "q-look-at-the-scale-which-sentence-is-true",
+          "pic": {
+            "kind": "scale",
+            "left": "orange",
+            "right": "feather",
+            "heavier": "left"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which holds the most water?",
+          "answer": "the bucket",
+          "wrong": [
+            {
+              "option": "the vase",
+              "text": "The vase holds 4 cups of water, and the bucket holds 8: more."
+            },
+            {
+              "option": "the jug",
+              "text": "The jug holds 6 cups of water, and the bucket holds 8: more."
+            },
+            {
+              "option": "the bowl",
+              "text": "The bowl holds 1 cup of water, and the bucket holds 8: more."
+            }
+          ],
+          "right": "the bucket. Count the cups under each one: the bucket holds 8 cups, the most of all.",
+          "say": "q-which-holds-the-most-water",
+          "pic": {
+            "kind": "fill",
+            "items": [
+              {
+                "c": "vase",
+                "cups": 4
+              },
+              {
+                "c": "jug",
+                "cups": 6
+              },
+              {
+                "c": "bowl",
+                "cups": 1
+              },
+              {
+                "c": "bucket",
+                "cups": 8
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is the heaviest?",
+          "answer": "an elephant",
+          "wrong": [
+            {
+              "option": "a cat",
+              "text": "An elephant is heavier than a cat."
+            },
+            {
+              "option": "a bike",
+              "text": "An elephant is heavier than a bike."
+            },
+            {
+              "option": "a car",
+              "text": "An elephant is heavier than a car."
+            }
+          ],
+          "right": "an elephant. An elephant is heavier than all the others.",
+          "say": "q-which-of-these-is-the-heaviest"
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To find out how tall a tree is, what do you measure?",
+          "answer": "its height",
+          "wrong": [
+            {
+              "option": "its length",
+              "text": "Its length does not tell how tall a tree is: you need its height."
+            },
+            {
+              "option": "its weight",
+              "text": "Its weight does not tell how tall a tree is: you need its height."
+            },
+            {
+              "option": "how much it holds",
+              "text": "How much it holds does not tell how tall a tree is: you need its height."
+            }
+          ],
+          "right": "its height. To find out how tall a tree is, you measure its height.",
+          "say": "q-to-find-out-how-tall-a-tree-is-what-do-you-measure"
+        }
+      ]
+    }
+  ]
+}

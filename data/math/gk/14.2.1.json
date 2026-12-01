@@ -1,0 +1,223 @@
+{
+  "id": "gk-14.2.1",
+  "number": "14.2.1",
+  "name": "Holds more or less",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Holds more, holds less",
+      "text": "A container that holds more water needs more cups to fill it. Count the cups that fill each one: the greater number holds more."
+    },
+    {
+      "heading": "Things from life",
+      "text": "Think of how much water each thing can hold when full: a big thing like a pond holds much more than a small one."
+    },
+    {
+      "heading": "Example",
+      "text": "A watering can holds more water than a glass: it needs **more** glasses to fill it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which holds the most water?",
+          "answer": "the bucket",
+          "wrong": [
+            {
+              "option": "the jug",
+              "text": "The jug holds 4 cups of water, and the bucket holds 6: more."
+            },
+            {
+              "option": "the vase",
+              "text": "The vase holds 2 cups of water, and the bucket holds 6: more."
+            },
+            {
+              "option": "the bowl",
+              "text": "The bowl holds 1 cup of water, and the bucket holds 6: more."
+            }
+          ],
+          "right": "the bucket. Count the cups under each one: the bucket holds 6 cups, the most of all.",
+          "say": "q-which-holds-the-most-water",
+          "pic": {
+            "kind": "fill",
+            "items": [
+              {
+                "c": "jug",
+                "cups": 4
+              },
+              {
+                "c": "bucket",
+                "cups": 6
+              },
+              {
+                "c": "vase",
+                "cups": 2
+              },
+              {
+                "c": "bowl",
+                "cups": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these holds the most water?",
+          "answer": "a swimming pool",
+          "wrong": [
+            {
+              "option": "a jug",
+              "text": "A swimming pool holds more water than a jug."
+            },
+            {
+              "option": "a bucket",
+              "text": "A swimming pool holds more water than a bucket."
+            },
+            {
+              "option": "a bathtub",
+              "text": "A swimming pool holds more water than a bathtub."
+            }
+          ],
+          "right": "a swimming pool. A swimming pool holds more water than all the others.",
+          "say": "q-which-of-these-holds-the-most-water"
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cups of water fill the vase?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "You missed some cups. Point to each cup as you count."
+            },
+            {
+              "option": "2",
+              "text": "You missed some cups. Point to each cup as you count."
+            },
+            {
+              "option": "3",
+              "text": "You missed a cup. Point to each cup as you count."
+            }
+          ],
+          "right": "4. Point to each cup once and count: one, two, three, four.",
+          "say": "q-how-many-cups-of-water-fill-the-vase",
+          "pic": {
+            "kind": "fill",
+            "items": [
+              {
+                "c": "vase",
+                "cups": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which holds the least water?",
+          "answer": "the bowl",
+          "wrong": [
+            {
+              "option": "the pot",
+              "text": "The pot holds 8 cups of water, and the bowl holds 3: less."
+            },
+            {
+              "option": "the vase",
+              "text": "The vase holds 7 cups of water, and the bowl holds 3: less."
+            },
+            {
+              "option": "the bucket",
+              "text": "The bucket holds 9 cups of water, and the bowl holds 3: less."
+            }
+          ],
+          "right": "the bowl. Count the cups under each one: the bowl holds 3 cups, the least of all.",
+          "say": "q-which-holds-the-least-water",
+          "pic": {
+            "kind": "fill",
+            "items": [
+              {
+                "c": "pot",
+                "cups": 8
+              },
+              {
+                "c": "vase",
+                "cups": 7
+              },
+              {
+                "c": "bowl",
+                "cups": 3
+              },
+              {
+                "c": "bucket",
+                "cups": 9
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more cups does the bucket hold than the jug?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The bucket holds 4 cups and the jug holds 3: 4 − 3 = 1, not 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is the cups of the jug. Find how many more the bucket holds."
+            },
+            {
+              "option": "4",
+              "text": "4 is all the cups of the bucket. Take away the 3 of the jug."
+            }
+          ],
+          "right": "1. The bucket holds 4 cups and the jug holds 3: count on from 3 to 4, four. That is 1.",
+          "say": "q-how-many-more-cups-does-the-bucket-hold-than-the-jug",
+          "pic": {
+            "kind": "fill",
+            "items": [
+              {
+                "c": "bucket",
+                "cups": 4
+              },
+              {
+                "c": "jug",
+                "cups": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these holds the least water?",
+          "answer": "a spoon",
+          "wrong": [
+            {
+              "option": "a bucket",
+              "text": "A spoon holds less water than a bucket."
+            },
+            {
+              "option": "a jug",
+              "text": "A spoon holds less water than a jug."
+            },
+            {
+              "option": "a swimming pool",
+              "text": "A spoon holds less water than a swimming pool."
+            }
+          ],
+          "right": "a spoon. A spoon holds less water than all the others.",
+          "say": "q-which-of-these-holds-the-least-water"
+        }
+      ]
+    }
+  ]
+}

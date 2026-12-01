@@ -750,6 +750,22 @@ rules for M9:
   fit together. Which shape do they make?", "How many triangles make this hexagon?"), shapes built with sticks (one
   stick for each side, a ball of clay at each corner), small cubes built into a cube or a long box, and taking a
   cylinder apart (its curved side laid flat is a rectangle). New pictures: pieces of a shape, sticks, small cubes.
+- **Measurement in Kindergarten: generators too** (owner, 1 Dec 2026, asked before Topic 14: "Yes, generators"):
+  lengths, heights, balance scales and cups are drawn from data and checked by the test; the questions about things
+  from life (heavier, holds more, what to measure) use fixed sentences about clearly different things.
+- **Topic 14 "Describe and Compare Measurable Attributes"** (owner's list, 11 chapters 14.1.1 to 14.6.5, none created;
+  the image ends at 14.5.1, taken as the only chapter of Lesson 14-5). New pictures (`src/render/art-measure.ts`):
+  things lying in rows from a start line (pencil, crayon, ribbon, chopstick, paintbrush), things standing on the
+  ground (candle, bottle, tree, lamp, vase), containers with the cups of water that fill them under them (bowl, vase,
+  jug, pot, bucket; the cups always follow their size in life, and a cup is never a container, since it is the unit),
+  a balance scale (the heavier side goes down; the things on it agree with life: feather, party hat, ball, orange, can,
+  book, watermelon), and things measured with paper clips or cubes (end to end, with gaps, overlapping, or not from the
+  start). Questions: the longest / shortest / tallest, longer / shorter / taller than a thing (hard: the starts not
+  lined up, or one thing standing on a box), holds the most / least, how many cups fill it, how many more cups,
+  "Which of these holds the most water?" / "is the heaviest?" (a spoon … a swimming pool; a feather … an elephant),
+  "Look at the scale. Which sentence is true?", "To find out how tall a tree is, what do you measure?" (its length,
+  its height, its weight, how much it holds), "How many cubes long is the pencil?", "How many paper clips long …?",
+  "How many cubes tall …?", "Which picture shows the right way to measure …?", and how many cubes longer or taller.
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

@@ -43,6 +43,10 @@ function says(t: string, k: string): boolean {
   if (b === "all sides the same length") return !curved && equal;
   throw new Error(`a sentence this test does not know: ${t}`);
 }
+/** Topic 14: things from life in order, the weights of the things on the scale, and what to measure (written here again). */
+const HOLDS = ["a spoon", "a cup", "a bowl", "a jug", "a bucket", "a bathtub", "a swimming pool"], HEAVY = ["a feather", "an apple", "a book", "a cat", "a bike", "a car", "an elephant"];
+const WEIGHT: Record<string, number> = { feather: 0, "party hat": 1, ball: 2, orange: 3, can: 4, book: 5, watermelon: 6 };
+const MEASURE: [RegExp, string][] = [[/how long|longer|fits in a pencil case/, "its length"], [/how tall|taller|fits under a shelf/, "its height"], [/heavy|heavier/, "its weight"], [/holds/, "how much it holds"]];
 const famIs = (k: string, fam: string) => (k in F ? F[k][0] === fam || (fam === "rectangle" && F[k][0] === "square") : k in SOL ? k === fam : false);
 
 const clip = (name: string) => existsSync(new URL(`../src/assets/voice/${name}.mp3`, import.meta.url));
@@ -69,7 +73,7 @@ function countIn(p: CountPic, what: string): number {
     case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
     case "tenRows": return is(p.t) ? p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -169,6 +173,51 @@ function check(q: Question): void {
       if (p.kind === "depth") return exactlyOne((o) => p.pairs.some(([front, back]) => (rel === "behind" ? nameOf(front) === target && nameOf(back) === find(o) : nameOf(back) === target && nameOf(front) === find(o))));
       throw new Error(`no scene for: ${q.question}`);
     }
+  }
+  // ---- Topic 14: length, height, capacity, weight, measuring with units ----
+  {
+    let r: RegExpExecArray | null;
+    const p = q.pic;
+    if (p?.kind === "lengths" || p?.kind === "heights") {
+      const items = p.kind === "lengths" ? p.items.map((x) => [x.t, x.len] as [string, number]) : p.items.map((x) => [x.t, x.h] as [string, number]);
+      const size = (o: string) => items.find(([t]) => `the ${t}` === o)?.[1] ?? NaN, all = items.map(([, n]) => n);
+      expect(new Set(all).size).toBe(all.length);
+      if ((r = /^Which is the (longest|tallest|shortest)\?$/.exec(q.question))) { if (r[1] !== "shortest") expect(p.kind).toBe(r[1] === "longest" ? "lengths" : "heights"); return exactlyOne((o) => size(o) === (r![1] === "shortest" ? Math.min(...all) : Math.max(...all))); }
+      if ((r = /^Which is (longer|taller|shorter) than the (.+)\?$/.exec(q.question))) { const t = size(`the ${r[2]}`); return exactlyOne((o) => o !== `the ${r![2]}` && (r![1] === "shorter" ? size(o) < t : size(o) > t)); }
+      throw new Error(`a length question this test does not know: ${q.question}`);
+    }
+    if (p?.kind === "fill") {
+      const cups = (o: string) => p.items.find((x) => `the ${x.c}` === o)?.cups ?? NaN, SIZE = ["bowl", "vase", "jug", "pot", "bucket"];
+      for (const x of p.items) for (const y of p.items) if (SIZE.indexOf(x.c) < SIZE.indexOf(y.c)) expect(x.cups).toBeLessThan(y.cups); // a bigger container in life holds more here too
+      if ((r = /^Which holds the (most|least) water\?$/.exec(q.question))) { const all = p.items.map((x) => x.cups); return exactlyOne((o) => cups(o) === (r![1] === "most" ? Math.max(...all) : Math.min(...all))); }
+      if ((r = /^How many cups of water fill the (\w+)\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === cups(`the ${r![1]}`));
+      if ((r = /^How many more cups does the (\w+) hold than the (\w+)\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === cups(`the ${r![1]}`) - cups(`the ${r![2]}`));
+      throw new Error(`a capacity question this test does not know: ${q.question}`);
+    }
+    if ((r = /^Which of these (holds the (most|least) water|is the (heaviest|lightest))\?$/.exec(q.question))) {
+      const list = r[2] ? HOLDS : HEAVY, most = r[2] === "most" || r[3] === "heaviest", idx = opts.map((o) => list.indexOf(o));
+      expect(idx.every((i) => i >= 0)).toBe(true);
+      return exactlyOne((o) => list.indexOf(o) === (most ? Math.max(...idx) : Math.min(...idx)));
+    }
+    if (q.question === "Look at the scale. Which sentence is true?") {
+      if (p?.kind !== "scale") throw new Error("no scale");
+      const nm = (t: string) => (t === "partyhat" ? "party hat" : t), L = nm(p.left), R = nm(p.right);
+      expect(p.heavier === "left" ? WEIGHT[L] > WEIGHT[R] : p.heavier === "right" ? WEIGHT[R] > WEIGHT[L] : WEIGHT[L] === WEIGHT[R]).toBe(true); // the scale agrees with life
+      const heavy = p.heavier === "left" ? L : R, light = p.heavier === "left" ? R : L;
+      return exactlyOne((o) => { let m: RegExpExecArray | null;
+        if ((m = /^The (.+) is (heavier|lighter) than the (.+)\.$/.exec(o))) return m[2] === "heavier" ? m[1] === heavy && m[3] === light : m[1] === light && m[3] === heavy;
+        if (/weigh the same\.$/.test(o)) return p.heavier === "same";
+        throw new Error(o); });
+    }
+    if ((r = /^To find out (.+), what do you measure\?$/.exec(q.question))) { const want = MEASURE.find(([re]) => re.test(r![1]))![1]; return exactlyOne((o) => o === want); }
+    if ((r = /^How many (cubes|paper clips) (long|tall) is the (.+)\?$/.exec(q.question))) {
+      if (p?.kind !== "measure") throw new Error("no measure");
+      expect([p.layout, p.unit === "clip" ? "paper clips" : "cubes"]).toEqual(["ok", r[1]]);
+      return exactlyOne((o) => Number(o) === p.n);
+    }
+    if (/^Which picture shows the right way to measure the (.+)\?$/.test(q.question)) return exactlyOne((o) => { const x = (q.optionPics ?? {})[o] as CountPic; return x.kind === "measure" && x.layout === "ok"; });
+    if ((r = /^The (.+) is (\d+) (cubes|paper clips) (long|tall)\. The (.+) is (\d+) \3 \4\. How many \3 (longer|taller) is the \1\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(r![2]) - Number(r![6]));
+    if ((r = /^The (.+) is (\d+) cubes (long|tall)\. The (.+) is (\d+) cubes \3\. Which is (longer|taller)\?$/.exec(q.question))) return exactlyOne((o) => o === `the ${Number(r![2]) > Number(r![5]) ? r![1] : r![4]}`);
   }
   // ---- Topic 9: the number chart (1 to 20) and the number line, worked out from the picture's own data ----
   if (q.pic?.kind === "chart") {

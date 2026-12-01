@@ -1,0 +1,239 @@
+{
+  "id": "gk-14.6.3",
+  "number": "14.6.3",
+  "name": "Measure length with objects",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring with units",
+      "text": "Lay the units (cubes or paper clips) end to end, with no gaps and no overlaps, from one end of the thing to the other. Count them: that is how long, or how tall, it is."
+    },
+    {
+      "heading": "The right way",
+      "text": "Start at one end. No gaps between the units, and no units on top of each other. Stop at the other end."
+    },
+    {
+      "heading": "Example",
+      "text": "A shoe measured with 9 paper clips end to end is **9** paper clips long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many paper clips long is the pencil?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "You missed a paper clip. Point to each paper clip as you count."
+            },
+            {
+              "option": "4",
+              "text": "You counted a paper clip twice. Point to each paper clip only once."
+            },
+            {
+              "option": "5",
+              "text": "You counted more paper clips than there are. Point to each paper clip only once."
+            }
+          ],
+          "right": "3. The paper clips go end to end from one end of the pencil to the other: one, two, three. The pencil is 3 paper clips long.",
+          "say": "q-how-many-paper-clips-long-is-the-pencil",
+          "pic": {
+            "kind": "measure",
+            "t": "pencil",
+            "n": 3,
+            "unit": "clip",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many paper clips long is the paintbrush?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You missed some paper clips. Point to each paper clip as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a paper clip. Point to each paper clip as you count."
+            },
+            {
+              "option": "7",
+              "text": "You counted a paper clip twice. Point to each paper clip only once."
+            }
+          ],
+          "right": "6. The paper clips go end to end from one end of the paintbrush to the other: one, two, three, four, five, six. The paintbrush is 6 paper clips long.",
+          "say": "q-how-many-paper-clips-long-is-the-paintbrush",
+          "pic": {
+            "kind": "measure",
+            "t": "paintbrush",
+            "n": 6,
+            "unit": "clip",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows the right way to measure the chopstick?",
+          "answer": "paper clips end to end",
+          "wrong": [
+            {
+              "option": "paper clips with gaps",
+              "text": "There are gaps between the units: some of the length is not counted."
+            },
+            {
+              "option": "paper clips not from the start",
+              "text": "The units do not start where the thing starts."
+            },
+            {
+              "option": "paper clips overlapping",
+              "text": "The units lie on top of each other: some of the length is counted two times."
+            }
+          ],
+          "right": "paper clips end to end. The units go end to end, with no gaps and no overlaps, from one end to the other.",
+          "say": "q-which-picture-shows-the-right-way-to-measure-the-chopstick",
+          "optionPics": {
+            "paper clips end to end": {
+              "kind": "measure",
+              "t": "chopstick",
+              "n": 6,
+              "unit": "clip",
+              "layout": "ok"
+            },
+            "paper clips with gaps": {
+              "kind": "measure",
+              "t": "chopstick",
+              "n": 6,
+              "unit": "clip",
+              "layout": "gap"
+            },
+            "paper clips not from the start": {
+              "kind": "measure",
+              "t": "chopstick",
+              "n": 6,
+              "unit": "clip",
+              "layout": "offset"
+            },
+            "paper clips overlapping": {
+              "kind": "measure",
+              "t": "chopstick",
+              "n": 6,
+              "unit": "clip",
+              "layout": "overlap"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many paper clips long is the ribbon?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed some paper clips. Point to each paper clip as you count."
+            },
+            {
+              "option": "4",
+              "text": "You missed some paper clips. Point to each paper clip as you count."
+            },
+            {
+              "option": "5",
+              "text": "You missed a paper clip. Point to each paper clip as you count."
+            }
+          ],
+          "right": "6. The paper clips go end to end from one end of the ribbon to the other: one, two, three, four, five, six. The ribbon is 6 paper clips long.",
+          "say": "q-how-many-paper-clips-long-is-the-ribbon",
+          "pic": {
+            "kind": "measure",
+            "t": "ribbon",
+            "n": 6,
+            "unit": "clip",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The crayon is 5 paper clips long. The paintbrush is 3 paper clips long. How many paper clips longer is the crayon?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how long the paintbrush is."
+            },
+            {
+              "option": "4",
+              "text": "Count on from 3 to 5: four, five. That is 2, not 4."
+            },
+            {
+              "option": "5",
+              "text": "5 is how long the crayon is. Find how much longer it is than the paintbrush."
+            }
+          ],
+          "right": "2. Count on from 3 to 5: four, five. The crayon is 2 paper clips longer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows the right way to measure the crayon?",
+          "answer": "paper clips end to end",
+          "wrong": [
+            {
+              "option": "paper clips overlapping",
+              "text": "The units lie on top of each other: some of the length is counted two times."
+            },
+            {
+              "option": "paper clips not from the start",
+              "text": "The units do not start where the thing starts."
+            },
+            {
+              "option": "paper clips with gaps",
+              "text": "There are gaps between the units: some of the length is not counted."
+            }
+          ],
+          "right": "paper clips end to end. The units go end to end, with no gaps and no overlaps, from one end to the other.",
+          "say": "q-which-picture-shows-the-right-way-to-measure-the-crayon",
+          "optionPics": {
+            "paper clips end to end": {
+              "kind": "measure",
+              "t": "crayon",
+              "n": 4,
+              "unit": "clip",
+              "layout": "ok"
+            },
+            "paper clips overlapping": {
+              "kind": "measure",
+              "t": "crayon",
+              "n": 4,
+              "unit": "clip",
+              "layout": "overlap"
+            },
+            "paper clips not from the start": {
+              "kind": "measure",
+              "t": "crayon",
+              "n": 4,
+              "unit": "clip",
+              "layout": "offset"
+            },
+            "paper clips with gaps": {
+              "kind": "measure",
+              "t": "crayon",
+              "n": 4,
+              "unit": "clip",
+              "layout": "gap"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

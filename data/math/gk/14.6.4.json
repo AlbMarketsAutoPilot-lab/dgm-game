@@ -1,0 +1,208 @@
+{
+  "id": "gk-14.6.4",
+  "number": "14.6.4",
+  "name": "Measure length with cubes",
+  "description": "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring with units",
+      "text": "Lay the units (cubes or paper clips) end to end, with no gaps and no overlaps, from one end of the thing to the other. Count them: that is how long, or how tall, it is."
+    },
+    {
+      "heading": "The right way",
+      "text": "Start at one end. No gaps between the units, and no units on top of each other. Stop at the other end."
+    },
+    {
+      "heading": "Example",
+      "text": "A shoe measured with 9 paper clips end to end is **9** paper clips long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubes long is the pencil?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "5",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "6",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "4. The cubes go end to end from one end of the pencil to the other: one, two, three, four. The pencil is 4 cubes long.",
+          "say": "q-how-many-cubes-long-is-the-pencil",
+          "pic": {
+            "kind": "measure",
+            "t": "pencil",
+            "n": 4,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows the right way to measure the paintbrush?",
+          "answer": "cubes end to end",
+          "wrong": [
+            {
+              "option": "cubes not from the start",
+              "text": "The units do not start where the thing starts."
+            },
+            {
+              "option": "cubes overlapping",
+              "text": "The units lie on top of each other: some of the length is counted two times."
+            },
+            {
+              "option": "cubes with gaps",
+              "text": "There are gaps between the units: some of the length is not counted."
+            }
+          ],
+          "right": "cubes end to end. The units go end to end, with no gaps and no overlaps, from one end to the other.",
+          "say": "q-which-picture-shows-the-right-way-to-measure-the-paintbrush",
+          "optionPics": {
+            "cubes end to end": {
+              "kind": "measure",
+              "t": "paintbrush",
+              "n": 7,
+              "unit": "cube",
+              "layout": "ok"
+            },
+            "cubes not from the start": {
+              "kind": "measure",
+              "t": "paintbrush",
+              "n": 7,
+              "unit": "cube",
+              "layout": "offset"
+            },
+            "cubes overlapping": {
+              "kind": "measure",
+              "t": "paintbrush",
+              "n": 7,
+              "unit": "cube",
+              "layout": "overlap"
+            },
+            "cubes with gaps": {
+              "kind": "measure",
+              "t": "paintbrush",
+              "n": 7,
+              "unit": "cube",
+              "layout": "gap"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes long is the ribbon?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "9",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            },
+            {
+              "option": "10",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "7. The cubes go end to end from one end of the ribbon to the other: one, two, three, four, five, six, seven. The ribbon is 7 cubes long.",
+          "say": "q-how-many-cubes-long-is-the-ribbon",
+          "pic": {
+            "kind": "measure",
+            "t": "ribbon",
+            "n": 7,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The chopstick is 4 cubes long. The paintbrush is 3 cubes long. Which is longer?",
+          "answer": "the chopstick",
+          "wrong": [
+            {
+              "option": "the paintbrush",
+              "text": "3 cubes is less than 4 cubes."
+            },
+            {
+              "option": "they are the same",
+              "text": "4 and 3 are not the same number."
+            },
+            {
+              "option": "you cannot tell",
+              "text": "You can tell: compare the numbers of cubes."
+            }
+          ],
+          "right": "the chopstick. 4 cubes is more than 3 cubes, so the chopstick is longer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The chopstick is 6 cubes long. The paintbrush is 2 cubes long. How many cubes longer is the chopstick?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Count on from 2 to 6: three, four, five, six. That is 4, not 1."
+            },
+            {
+              "option": "2",
+              "text": "2 is how long the paintbrush is."
+            },
+            {
+              "option": "3",
+              "text": "Count on from 2 to 6: three, four, five, six. That is 4, not 3."
+            }
+          ],
+          "right": "4. Count on from 2 to 6: three, four, five, six. The chopstick is 4 cubes longer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many cubes long is the ribbon?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "You missed a cube. Point to each cube as you count."
+            },
+            {
+              "option": "10",
+              "text": "You counted a cube twice. Point to each cube only once."
+            },
+            {
+              "option": "11",
+              "text": "You counted more cubes than there are. Point to each cube only once."
+            }
+          ],
+          "right": "9. The cubes go end to end from one end of the ribbon to the other: one, two, three, four, five, six, seven, eight, nine. The ribbon is 9 cubes long.",
+          "say": "q-how-many-cubes-long-is-the-ribbon",
+          "pic": {
+            "kind": "measure",
+            "t": "ribbon",
+            "n": 9,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        }
+      ]
+    }
+  ]
+}
