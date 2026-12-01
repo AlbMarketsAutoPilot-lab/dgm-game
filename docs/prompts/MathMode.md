@@ -700,6 +700,17 @@ rules for M9:
   right before, right after, and with only every fourth number written). New pictures: two ten frames, two cube
   trains, the number chart, the number line. Introductions use eggs, buttons and numbers past 20 (21 to 24) as
   examples, so they never answer a question. Number words go up to twenty.
+- **Topic 10 "Compose and Decompose Numbers 11 to 19"** (owner's list, 7 chapters, and 4 created for Lessons 10-1,
+  10-2, 10-4 and 10-5, which list none: 10.1.1 "Make 11, 12, and 13 with ten frames", 10.2.1 "Make 14, 15, and 16
+  with ten frames", 10.4.1 "Find parts of 11, 12, and 13 with models", 10.5.1 "Find parts of 14, 15, and 16 with
+  models"; 11 chapters 10.1.1 to 10.7.1). A teen number is a ten and some more, written as an addition sentence in two
+  forms: made, "10 + 4 = 14", and taken apart, "14 = 10 + 4". Models: two ten frames (the top one full) and two cube
+  trains (10 and the rest). Questions: "10 + 4 = ___", "10 + ___ = 14", "14 = 10 + ___", "___ + 4 = 14" (1 among the
+  answers: "The 1 in 14 stands for a ten"), "Which addition sentence matches the model?" / "… shows how the model is
+  taken apart?", "Which model shows 10 + 4?" (a top frame of only 9 among the answers, but never 9 and a full frame,
+  which would also be a ten and 9), "Which addition sentence makes 16?", and ten more on the chart ("What number is ten
+  more than the shaded number?": the box right below it), "What is ten more than 7?", "Ten more than ___ is 17.".
+  Examples use 10 + 10 = 20 and the numbers past 20. Only 3 new voice clips (sentences with + have no voice).
 - **The next session** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

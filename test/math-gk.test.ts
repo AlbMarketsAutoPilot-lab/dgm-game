@@ -58,6 +58,7 @@ function check(q: Question): void {
   // ---- Topic 9: the number chart (1 to 20) and the number line, worked out from the picture's own data ----
   if (q.pic?.kind === "chart") {
     const { hide, mark } = q.pic;
+    if (q.question === "What number is ten more than the shaded number?") { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] + 10); }
     if (q.question === "Which number is missing from the chart?") { expect(hide).toHaveLength(1); return exactlyOne((o) => o === String(hide[0])); }
     if (q.question === "Which numbers are missing from the chart?") { expect(hide).toHaveLength(2); return exactlyOne((o) => o === hide.join(", ")); }
     if ((m = /^What number comes right (after|before) the shaded number\?$/.exec(q.question))) { expect(mark).toHaveLength(1); return exactlyOne((o) => Number(o) === mark[0] + (m![1] === "after" ? 1 : -1)); }
@@ -78,7 +79,40 @@ function check(q: Question): void {
   // ---- Topic 8: related facts, missing parts on a ten frame ----
   if ((m = /^(\d+) \+ (\d+) = (\d+), so \3 − \2 = ___$/.exec(q.question))) { expect(Number(m[1]) + Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) === Number(m![3]) - Number(m![2])); }
   if ((m = /^(\d+) − (\d+) = (\d+), so \3 \+ ___ = \1$/.exec(q.question))) { expect(Number(m[1]) - Number(m[2])).toBe(Number(m[3])); return exactlyOne((o) => Number(o) + Number(m![3]) === Number(m![1])); }
-  if ((m = /^(\d+) \+ ___ = (\d+)$/.exec(q.question)) && q.pic?.kind === "frame") expect(q.pic.cells.filter(Boolean).length).toBe(Number(m[1]));
+  // (a ten frame with the first part, or Topic 10: two ten frames showing the whole, the top one full)
+  if ((m = /^(\d+) \+ ___ = (\d+)$/.exec(q.question)) && q.pic?.kind === "frame") expect(q.pic.cells.filter(Boolean).length).toBe(Number(q.pic.cells.length === 20 ? m[2] : m[1]));
+  if (m && q.pic?.kind === "frame" && q.pic.cells.length === 20) expect([m[1], q.pic.cells.slice(0, 10).every(Boolean)]).toEqual(["10", true]);
+  // ---- Topic 10: teen numbers made and taken apart (10 + 4 = 14, 14 = 10 + 4) ----
+  {
+    /** The two parts and the whole of a sentence in either form, or null. */
+    const parse = (t: string): [number, number, number] | null => { let r: RegExpExecArray | null;
+      if ((r = /^(\d+) \+ (\d+) = (\d+)$/.exec(t))) return [Number(r[1]), Number(r[2]), Number(r[3])];
+      if ((r = /^(\d+) = (\d+) \+ (\d+)$/.exec(t))) return [Number(r[2]), Number(r[3]), Number(r[1])];
+      return null; };
+    /** The ten and the more a model shows: the two ten frames (top, bottom) or the two trains. */
+    const teenParts = (p: CountPic): number[] => (p.kind === "frame" && p.cells.length === 20 ? [p.cells.slice(0, 10).filter(Boolean).length, p.cells.slice(10).filter(Boolean).length]
+      : p.kind === "cubes" ? p.towers.map((t) => t.length) : []);
+    const same = (x: number[], y: number[]) => [...x].sort((a, b) => a - b).join() === [...y].sort((a, b) => a - b).join();
+    if (q.question === "Which addition sentence matches the model?" || q.question === "Which addition sentence shows how the model is taken apart?") {
+      const ps = teenParts(q.pic!), form = q.question.includes("apart") ? /^\d+ = / : /^\d+ \+ /;
+      expect([ps[0], ps.length]).toEqual([10, 2]);
+      for (const o of opts) expect(o, o).toMatch(form);
+      return exactlyOne((o) => { const x = parse(o)!; return x[0] + x[1] === x[2] && same([x[0], x[1]], ps); });
+    }
+    if ((m = /^Which addition sentence (?:makes|shows how to take apart) (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const x = parse(o)!; return x[0] + x[1] === x[2] && x[2] === Number(m![1]); });
+    if ((m = /^Which model shows 10 \+ (\d+)\?$/.exec(q.question))) {
+      for (const o of opts) expect(o === q.answer || !same(teenParts((q.optionPics ?? {})[o] as CountPic), [10, Number(m[1])]), o).toBe(true); // no other model holds a full ten and the same more
+      return exactlyOne((o) => same(teenParts((q.optionPics ?? {})[o] as CountPic), [10, Number(m![1])]) && teenParts((q.optionPics ?? {})[o] as CountPic)[0] === 10);
+    }
+    if ((m = /^(\d+) = 10 \+ ___$/.exec(q.question))) { if (q.pic) expect(teenParts(q.pic)).toEqual([10, Number(m[1]) - 10]); return exactlyOne((o) => 10 + Number(o) === Number(m![1])); }
+    if ((m = /^___ \+ (\d+) = (\d+)$|^(\d+) = ___ \+ (\d+)$/.exec(q.question))) {
+      const [k, n] = m[1] ? [Number(m[1]), Number(m[2])] : [Number(m[4]), Number(m[3])];
+      if (q.pic) expect(teenParts(q.pic)).toEqual([10, k]);
+      return exactlyOne((o) => Number(o) + k === n);
+    }
+    if ((m = /^What is ten more than (\d+)\?$/.exec(q.question))) return exactlyOne((o) => Number(o) === Number(m![1]) + 10);
+    if ((m = /^Ten more than ___ is (\d+)\.$/.exec(q.question))) return exactlyOne((o) => Number(o) + 10 === Number(m![1]));
+  }
   if ((m = /^Which picture has (as many|more|fewer) (.+?) (?:as|than) there are (.+)\?$/.exec(q.question))) {
     const n = countIn(q.pic!, m[3]), rel = m[1] === "as many" ? "same" : m[1];
     for (const o of opts) expect(countIn(q.optionPics![o], m[2]), o).toBe(Number(o.split(" ")[0]));
@@ -148,6 +182,7 @@ function check(q: Question): void {
   const partsOf = (p: CountPic): number[] => {
     if (p.kind === "sum") return [p.a.length, p.b.length];
     if (p.kind === "cubes") { const l = p.towers.flat(), k = [...new Set(l)]; return k.map((c) => l.filter((x) => x === c).length); }
+    if (p.kind === "frame" && p.cells.length === 20) return [p.cells.slice(0, 10).filter(Boolean).length, p.cells.slice(10).filter(Boolean).length];
     if (p.kind === "frame") { const l = p.cells.filter(Boolean), k = [...new Set(l)]; return k.map((c) => l.filter((x) => x === c).length); }
     throw new Error(`no parts in ${p.kind}`);
   };
