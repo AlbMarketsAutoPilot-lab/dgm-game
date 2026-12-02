@@ -1,0 +1,161 @@
+{
+  "id": "g1-5.4.2",
+  "number": "5.4.2",
+  "name": "Add three numbers - make ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding three numbers",
+      "text": "Add two of the numbers first, then add the third to what they make. You can choose any two first: look for a double or for two numbers that make 10."
+    },
+    {
+      "heading": "Make 10",
+      "text": "When two of the numbers make 10, add them first, then the number left: adding to 10 is easy."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Example",
+      "text": "16 + 7 + 4: 16 + 4 = 20, and 20 + 7 = **27**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 + 1 + 4 = 10 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, but 6 + 1 + 4 = 11."
+            },
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, but 6 + 1 + 4 = 11."
+            },
+            {
+              "option": "4",
+              "text": "6 and 4 are already in the 10. The number left is 1."
+            }
+          ],
+          "right": "1. 6 and 4 make 10 (a ten); the number left is 1: 10 + 1 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the same as 7 + 4 + 3?",
+          "answer": "10 + 4",
+          "wrong": [
+            {
+              "option": "10 + 7",
+              "text": "10 + 7 = 17, but 7 + 4 + 3 = 14."
+            },
+            {
+              "option": "10 + 3",
+              "text": "10 + 3 = 13, but 7 + 4 + 3 = 14."
+            },
+            {
+              "option": "10 + 5",
+              "text": "10 + 5 = 15, but 7 + 4 + 3 = 14."
+            }
+          ],
+          "right": "10 + 4. 7 + 3 = 10, and the number left is 4: both make 14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 + ___ + 1 = 15",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "9 + 3 + 1 = 13, not 15."
+            },
+            {
+              "option": "4",
+              "text": "9 + 4 + 1 = 14, not 15."
+            },
+            {
+              "option": "6",
+              "text": "9 + 6 + 1 = 16, not 15."
+            }
+          ],
+          "right": "5. 9 and 1 make 10, and 10 + 5 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 + 4 + 8 = 10 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 2 + 4 + 8 = 14."
+            },
+            {
+              "option": "2",
+              "text": "2 and 8 are already in the 10. The number left is 4."
+            },
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, but 2 + 4 + 8 = 14."
+            }
+          ],
+          "right": "4. 2 and 8 make 10 (a ten); the number left is 4: 10 + 4 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the same as 2 + 5 + 8?",
+          "answer": "10 + 5",
+          "wrong": [
+            {
+              "option": "10 + 2",
+              "text": "10 + 2 = 12, but 2 + 5 + 8 = 15."
+            },
+            {
+              "option": "10 + 8",
+              "text": "10 + 8 = 18, but 2 + 5 + 8 = 15."
+            },
+            {
+              "option": "10 + 6",
+              "text": "10 + 6 = 16, but 2 + 5 + 8 = 15."
+            }
+          ],
+          "right": "10 + 5. 2 + 8 = 10, and the number left is 5: both make 15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2 + ___ + 8 = 16",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "2 + 5 + 8 = 15, not 16."
+            },
+            {
+              "option": "7",
+              "text": "2 + 7 + 8 = 17, not 16."
+            },
+            {
+              "option": "8",
+              "text": "2 + 8 + 8 = 18, not 16."
+            }
+          ],
+          "right": "6. 2 and 8 make 10, and 10 + 6 = 16.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

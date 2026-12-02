@@ -103,6 +103,15 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
   lengths, heights, fill, scale, measure. Add new kinds in the same style when a chapter needs them.
 - **Screens are approved**: no screenshots to the owner unless a chapter needs a new kind of screen.
 
+## Pedagogical rules (owner, 2 Dec 2026)
+
+Every chapter follows "Pedagogical rules for every exercise" in `docs/prompts/MathMode.md` (with its sources): fit the
+grade's standards and the chapter's title, never an exercise of the grade below, climb inside the chapter, models of a
+strategy, worked-example introductions that never answer, Grade 1 story sentences only, real-error distractors, mixed
+kinds in every quiz. `test/math-g1.test.ts` checks them (including no question Kindergarten can produce); a Topic is
+finished only when they pass. Up-to-10 chapters use the Grade 1 forms of `src/math/g1.ts` (equations with the unknown
+anywhere, change and start unknown, models, true or false), never Kindergarten's makers.
+
 ## Building a Topic (the order that worked)
 
 1. **course.json**: add the Topic with its Lessons and chapters (a short Python script as before keeps each chapter on

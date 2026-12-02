@@ -549,3 +549,46 @@ export function check(q: Question): void {
 }
 
 export const LEVELS = ["easy:1", "easy:1", "medium:3", "medium:3", "hard:6", "hard:6"];
+
+// ---- Pedagogical rules (docs/prompts/MathMode.md, "Pedagogical rules for every exercise") ----
+/** The kind of a question: its words with names, things and numbers taken out. */
+export const kindOf = (t: string) => t.replace(/\b(Mei|Tao|Ana|Sam|Lea|Kai)\b/g, "N").replace(/\b(lanterns?|coins?|mooncakes?|stickers?|shells?|cubes?|stars?|hearts?|birds?|red|yellow|green|blue)\b/g, "T").replace(/\d+/g, "#");
+/** The kind of a question for mixing and climbing: its words and the kind of model it shows (a row, a ten frame, a number line, picture answers). */
+export const questionKind = (q: Question) => `${kindOf(q.question)}|${q.pic ? modelOf(q.pic as CountPic) : ""}${q.optionPics ? `|${modelOf(Object.values(q.optionPics)[0] as CountPic)}` : ""}|${/\d/.test(q.answer) && !/[a-z]/i.test(q.answer.replace(/___/g, "")) ? "#" : kindOf(q.answer)}`;
+/** The kind of model a picture is, with its arrangement (in a row or scattered, in towers or a train, one or two frames). */
+function modelOf(p: CountPic): string {
+  if (p.kind === "group") return `group:${p.bg}:${p.scatter === undefined ? "rows" : "scattered"}:${p.rows.length}:${new Set(p.rows.flat()).size > 1 ? "mixed" : "one kind"}`;
+  if (p.kind === "cubes") return `cubes:${p.across ? "train" : "towers"}:${p.towers.length}`;
+  if (p.kind === "frame") return `frame:${p.cells.length}:${new Set(p.cells.filter(Boolean)).size}`;
+  if (p.kind === "strings") return `strings:${p.rows.length}`;
+  if (p.kind === "pair") return `pair:${p.match ? "matched" : "to count"}`;
+  if (p.kind === "line") return `line:${p.labels.length >= p.to - p.from ? "all numbers" : "some numbers"}`;
+  if (p.kind === "flat") return `flat:${p.s}:${p.rot ? "turned" : "upright"}`;
+  if (p.kind === "solid") return `solid:${p.s}`;
+  if (p.kind === "shelf") return `shelf:${p.rows.length}x${Math.max(...p.rows.map((r) => r.length))}`;
+  if (p.kind === "depth") return `depth:${p.pairs.length}`;
+  if (p.kind === "lengths") return `lengths:${p.items.every((x) => x.off === 0) ? "from one start" : "different starts"}`;
+  if (p.kind === "heights") return `heights:${p.items.every((x) => x.lift === 0) ? "on the ground" : "one lifted"}`;
+  return p.kind;
+}
+export const numbersOf = (q: Question) => (`${q.question} | ${q.answer}`.match(/\d+/g) ?? []).join(",");
+/** Every kind of question a grade can produce, with the numbers it uses (sampled from its generators). */
+export function kindsOfGrade(chapters: { quiz: (rnd: () => number) => Question[] }[], seed: (n: number) => () => number, n = 400): Map<string, Set<string>> {
+  const kinds = new Map<string, Set<string>>();
+  for (const c of chapters) { const rnd = seed(77); for (let k = 0; k < n; k++) for (const q of c.quiz(rnd)) { const t = kindOf(q.question); if (!kinds.has(t)) kinds.set(t, new Set()); kinds.get(t)!.add(numbersOf(q)); } }
+  return kinds;
+}
+/** Rule 2: a question of a grade that the grade below can produce (the same kind with the same numbers). */
+export function repeatsBelow(q: Question, below: Map<string, Set<string>>, within: number): boolean {
+  const t = kindOf(q.question), nums = numbersOf(q);
+  if (!below.has(t)) return false;
+  void within;
+  return below.get(t)!.has(nums);
+}
+/** Rule 3: the hard questions climb above the easy ones (larger numbers on average, or a kind the easy ones never use). */
+export function climbs(qs: Question[][]): boolean {
+  const big = (q: Question) => Math.max(0, ...(`${q.question} ${q.answer}`.match(/\d+/g) ?? []).map(Number));
+  const easy = qs.flatMap((s) => s.filter((q) => q.level === "easy")), hard = qs.flatMap((s) => s.filter((q) => q.level === "hard"));
+  const avg = (l: Question[]) => l.reduce((a, q) => a + big(q), 0) / l.length, easyKinds = new Set(easy.map(questionKind));
+  return avg(hard) > avg(easy) || hard.some((q) => !easyKinds.has(questionKind(q)));
+}

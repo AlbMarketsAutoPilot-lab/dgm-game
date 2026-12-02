@@ -548,6 +548,66 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
 The owner skips M8 completely: no transfer of math progress (no QR code, no short code) is built. Section 7 stays as the
 M1 design only, not part of version 2.0 unless the owner asks for it again.
 
+## Pedagogical rules for every exercise (owner, 2 Dec 2026, very important)
+
+> Owner, 2 Dec 2026: "we can't have same exercises for kindergarten, grade 1 or others … if there is same exercise in
+> kindergarten and grade 1 it means that you are creating wrong exercises: not appropriate for grade 1 (too easy) or
+> too hard for kindergarten … math exercises are not just text and numbers but also pedagogic logic … pedagogy is a
+> science … investigate best practices to create exercises for all grades … then continue setting rules, checking if
+> what we did till now complies … no need anymore for my approval since pedagogic rules are not something I can discuss
+> or judge." These rules hold for every grade, for every chapter already built (repaired to meet them) and for every
+> chapter to come. A chapter that breaks one is not finished. Sources (read 2 Dec 2026):
+> [S1] Common Core State Standards for Mathematics, Kindergarten and Grade 1 (thecorestandards.org: K.OA, 1.OA, 1.NBT,
+> Glossary Table 1). [S2] IES What Works Clearinghouse, *Teaching Math to Young Children* (2013): teach number and
+> operations through a developmental progression. [S3] IES WWC, *Assisting Students Struggling with Mathematics:
+> Intervention in the Elementary Grades* (2021): systematic instruction (worked examples, then fewer steps given), a
+> well-chosen set of concrete and semi-concrete representations (number lines, strip diagrams, arrays), word-problem
+> instruction. [S4] Concrete–representational–abstract (CRA) sequence (practice syntheses, e.g. Bouck, Satsangi & Park
+> 2018). [S5] Haladyna, Downing & Rodriguez (2002), multiple-choice item-writing guidelines: plausible distractors drawn
+> from common errors, homogeneous options, no clues to the answer, no absurd options. [S6] Rohrer & colleagues,
+> interleaved mathematics practice: mixing problem kinds so that consecutive problems need different steps improves
+> later performance.
+
+1. **Fit the grade's standards and the chapter's title [S1].** Numbers and thinking match the grade: Kindergarten adds
+   and subtracts within 10 with objects and drawings, fluent within 5, decomposes numbers to 10, finds the partner of a
+   number to make 10 (K.OA.1–5); Grade 1 works within 20 with unknowns in all positions (1.OA.1), adds three numbers to
+   20 (1.OA.2), uses strategies (counting on, making ten, decomposing to a ten, the relation of addition and subtraction,
+   easier known sums: 1.OA.6), is fluent within 10, knows the meaning of = and judges equations true or false (1.OA.7),
+   finds the unknown in any place of an equation (1.OA.8). The chapter's title gives the range ("up to 10", "to 20").
+2. **A developmental progression: never the same exercise in two grades [S2; owner].** A question of a grade never
+   repeats a question the grade below can produce (the same kind with the same numbers), and a kind of question of the
+   grade below comes back only with numbers past that grade's range. Where a chapter keeps the lower grade's range (a
+   Grade 1 chapter "up to 10"), it uses the higher grade's forms: the unknown in other places (change and start
+   unknown; "9 = 4 + ___", "___ + 4 = 9"), = as "the same as", true or false, strategies, models of a strategy.
+3. **Climb inside the chapter [S3].** Easy, medium and hard really differ: larger numbers, the unknown in a harder place
+   (result, then change, then start), fewer supports (model, then numbers only), or one more step. A hard question is
+   never only an easy one again.
+4. **Representations [S3, S4].** Kindergarten counts things in pictures (concrete); from Grade 1 on, pictures are
+   semi-concrete models of a strategy (number lines, ten frames, cube trains, two groups) and number sentences take
+   over; a picture appears where the chapter asks for one, never as decoration.
+5. **The introduction is a worked example [S3].** It shows the strategy step by step with an example past every
+   question's numbers, and never answers a question (a test checks every sum and difference in it).
+6. **Word problems by structure [S1 Table 1, S3].** Stories cover the situations of the chapter (add to, take from, put
+   together, take apart, compare) with the unknown where the chapter and grade put it; one story sentence set per grade:
+   Grade 1 never reuses Kindergarten's story sentences.
+7. **Distractors are real errors [S5].** The three wrong answers are mistakes children make (counting the start again,
+   adding instead of subtracting, a part for the whole, off by one, tens and ones swapped); options are alike in form
+   and length; none is absurd; nothing in the wording points to the answer; exactly one answer is defensible. Each
+   correction names the mistake and shows the strategy.
+8. **Mixed practice [S6].** Each quiz mixes at least two kinds of question of the chapter's idea, so neighbouring
+   questions need different steps; a quiz never asks the same question twice.
+9. **One idea per question, the chapter's idea.** Every question practises what the chapter's title says, and asks one
+   thing.
+10. **Plain words for the reader.** Kindergarten is read aloud by a parent; from Grade 1 on children read: short
+    sentences, one idea each, the same words in questions and corrections.
+
+**Checked by tests for every chapter** (`test/math-gk.test.ts`, `test/math-g1.test.ts`, `test/math-check.ts`): exactly
+one right answer, worked out again; no question repeated in a quiz; at least two kinds of question per quiz; no sum or
+difference of the introduction in a question or answer; the hard questions climb above the easy ones (larger numbers or
+a different form); **no Grade 1 question that Kindergarten can produce** (same kind and same numbers), and no
+Kindergarten kind in Grade 1 with numbers all within 10. Each new grade is checked against the grade before it in the
+same way.
+
 ## Step M9: the content, starting with Kindergarten (owner, 30 Nov 2026)
 
 The prompt for the session is `docs/prompts/MathMode_M9.md`. Everything above still counts; these are the owner's
@@ -846,6 +906,42 @@ rules for M9:
   introductions only (no question changed). `test/math-g1.test.ts` now fails if a sum or difference written in an
   introduction is in a question or its right answer. The Kindergarten chapters have the same "3 + 2 = 5" example in
   their shared part (not changed: Kindergarten is finished and merged; for the owner to decide).
+- **Grade 1, Topic 5 "Work with Addition and Subtraction Equations"** (owner's list, 15 chapters 5.1.1 to 5.7.1, none
+  created; **Lesson 5-3 is not in the owner's images** (the first image ends at 5-2, the next starts at 5-4): asked on 2 Dec
+  2026, no answer yet, built without it; the image of Lesson 5-6 ends at 5.6.4, taken as its last chapter). Equations
+  with the unknown in any place ("___ + 6 = 14", "14 = 6 + ___", "8 = 14 − ___", "6 = ___ − 3"), true or false ("Which
+  number sentence is false?", "… is true? Look at both sides of =": "7 + 2 = 4 + 5"), three numbers in Grade 1 forms
+  ("4 + ___ + 6 = 15", "7 + 5 + 3 = 10 + ___", "Which is the same as 7 + 6 + 3?": Kindergarten's Step Up Topic already
+  asks "2 + 3 + 4 = ___"), three-addend stories to 20 (and "the rest are tiny": a whole and two parts), stories with
+  models, comparison stories to 20 (how many more or fewer; more than / fewer than), which signs make a sentence true
+  ("8 ___ 5 ___ 13", "Which number sentence uses the right signs for 8, 5 and 13?").
+- **The pedagogical rules applied to everything built so far** (owner, 2 Dec 2026: "checking if what we did till now
+  complies with rules you will set"; section "Pedagogical rules for every exercise" above). A measurement found 72 of
+  the Grade 1 chapters asking questions Kindergarten can produce. Repaired:
+  - **Grade 1, Topics 1–2 (up to 10):** Grade 1 forms only: the total first ("Which number sentence matches the picture?
+    9 = 4 + 5"), the unknown in any place, change and start unknown ("Mei had some shells …: how many at first?", "Mei's
+    train has 4 cubes. Mei adds some cubes. Now the train has 9 cubes."), "How many jumps from 4 to 9 on the number
+    line?", related facts ("4 + 5 = 9. Which addition fact is related?", "___ + 4 = 4 + 6"), "What number makes both
+    true? 9 − 4 = ___ and 4 + ___ = 9", compare in pictures with a sentence ("Which number sentence tells how many more
+    stars there are than hearts?", "How many more hearts are needed to have as many …?"), "Which ten frame needs 3 more
+    to be full?", "Which ten frame shows 5 + 3?", "Which model shows 4 + 5 = 9?" (number lines, ten frames, cube trains
+    or two groups as the answers), "Nine is the same as four plus five"; sums a little higher than Kindergarten's (easy
+    4–7, medium 6–9, hard 8–10). Grade 1 story sentences only (Kindergarten's were mixed in before); a take-apart story
+    names both parts ("Mei has 9 shells: 4 are big and the others are small").
+  - **Grade 1, Topics 3–5:** sums always past 10 and never "10 + a number" (Kindergarten's teen-number Topic asks those):
+    parts 2 to 9, sums 11 to 18; doubles from 6 + 6.
+  - **Mixed practice and climbing levels** wherever a chapter asked one kind six times or its hard questions repeated
+    the easy kind (Grade 1: both parts unknown, models, make 10, which is true, three-addend stories, signs).
+  - **Kindergarten:** its introductions no longer name a sum a question asks ("12 + 3 = 15" replaces "3 + 2 = 5" in the
+    shared part, and the same for "3 + 2", "7 − 3", "10 + 4", "2 + 6", "4 + 4"); the arithmetic and story chapters that
+    asked one kind six times mix in a second kind without voice (a number sentence, the story's sentence); hard levels
+    that only repeated the easy ones now climb: three shelves with something above and below the thing asked about,
+    four pairs to compare front and back, solid shapes named among look-alikes, tracing from the cube and the cylinder
+    to the pyramid, the faces of a pyramid and a long box, "what do you measure" from "how long" to "does it fit", naming
+    a thing's solid shape. No new voice clip was needed (every new voiced question uses a text that already had one).
+  - **The tests** check every rule for every chapter of both grades (`test/math-check.ts`: `kindOf`, `questionKind`,
+    `repeatsBelow`, `climbs`). One chapter's climb is read in its generator, because it lies only in its answers:
+    Kindergarten 12.5.2 (`CLIMB_BY_ANSWERS` in `test/math-gk.test.ts`).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

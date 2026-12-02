@@ -756,7 +756,7 @@ const T2 = {
       sentences(rnd, "hard", ...p2, e, f, "count", "more"), sentences(rnd, "hard", ...p3, g, h, "mixed", "more")];
   },
   twoNumbers: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...two(rnd, 1, 3)), numSentences(rnd, "easy", ...two(rnd, 1, 4)), numSentences(rnd, "medium", ...two(rnd, 2, 5)),
-    numSentences(rnd, "medium", ...twoNums(rnd, 1, 5, true)), numSentences(rnd, "hard", ...two(rnd, 3, 5)), numSentences(rnd, "hard", ...twoNums(rnd, 0, 5, true))],
+    numSentences(rnd, "medium", ...twoNums(rnd, 1, 5, true)), numSentences(rnd, "hard", ...two(rnd, 3, 5)), numPick(rnd, "hard", pick(rnd, ["greater", "less"] as ("greater" | "less")[]), int(rnd, 2, 3))],
   greaterLess: (rnd: Rnd): Question[] => [numPick(rnd, "easy", "greater", int(rnd, 2, 3)), numPick(rnd, "easy", "less", int(rnd, 1, 2)), numSentences(rnd, "medium", ...two(rnd, 1, 5)),
     numPick(rnd, "medium", "greater", int(rnd, 3, 4)), numPick(rnd, "hard", "less", int(rnd, 2, 3)), numSentences(rnd, "hard", ...twoNums(rnd, 0, 5, true))],
 };
@@ -1117,7 +1117,7 @@ const T4 = {
       sentences(rnd, "hard", ...p3, ...twoNums(rnd, 3, 7, true), "mixed", "greater")];
   },
   twoNumbers: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...two(rnd, 1, 6)), numSentences(rnd, "easy", ...two(rnd, 3, 8)), numSentences(rnd, "medium", ...two(rnd, 5, 10)),
-    numSentences(rnd, "medium", ...two(rnd, 2, 10)), numSentences(rnd, "hard", ...close(rnd, 6, 10, 2)), numSentences(rnd, "hard", ...close(rnd, 0, 10, 2))],
+    numSentences(rnd, "medium", ...two(rnd, 2, 10)), numSentences(rnd, "hard", ...close(rnd, 6, 10, 2)), numPick(rnd, "hard", pick(rnd, ["greater", "less"] as ("greater" | "less")[]), int(rnd, 6, 8))],
   sequence: (rnd: Rnd): Question[] => [missing(rnd, "easy", int(rnd, 1, 6), 5, int(rnd, 1, 3), 0, 10), missing(rnd, "easy", int(rnd, 3, 7), 4, int(rnd, 1, 2), 0, 10),
     nextTwo(rnd, "medium", int(rnd, 3, 5), 3), down(rnd, "medium", int(rnd, 6, 10), 3), missing(rnd, "hard", int(rnd, 5, 6), 5, int(rnd, 1, 3), 0, 10), down(rnd, "hard", int(rnd, 7, 10), 4)],
   countThen: (rnd: Rnd): Question[] => {
@@ -1528,7 +1528,7 @@ function takeApart(rnd: Rnd, level: Level, a: number, b: number): Question {
 }
 
 const ADD = (to: number): IntroPart => ({ heading: "Adding", text: `To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to ${to}.` });
-const SENT: IntroPart = { heading: "Addition sentences", text: "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes." };
+const SENT: IntroPart = { heading: "Addition sentences", text: "An addition sentence shows adding with numbers: 12 + 3 = 15 says that 12 and 3 make 15. The + means put together; the = means makes." };
 const STORY: IntroPart = { heading: "Word problems", text: "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all." };
 const PARTS: IntroPart = { heading: "Taking apart", text: "A number can be taken apart into two parts. The two parts added together make the number again. To find a missing part, count on from the part you know." };
 const exAdd = ex("Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**.");
@@ -1561,7 +1561,7 @@ const T6 = {
   cubesAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
     return i === 3 ? addQ(rnd, level, "How many cubes are there in all?", a, b, "the first cubes", "the other cubes", { pic: train2(rnd, a, b) }) : sumBlank(rnd, level, a, b, i < 4 ? train2(rnd, a, b) : undefined); }),
   sentencePictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [a, b] = lp(rnd, i, 10, true);
-    return sentencePick(rnd, level, "Which addition sentence matches the picture?", a, b, { pic: sumPic(ts[i % 4], a, b) }); }); },
+    return i % 3 === 1 ? sumBlank(rnd, level, a, b, sumPic(ts[i % 4], a, b)) : sentencePick(rnd, level, "Which addition sentence matches the picture?", a, b, { pic: sumPic(ts[i % 4], a, b) }); }); },
   trainSentences: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
     return i === 3 || i === 5 ? sumBlank(rnd, level, a, b, train2(rnd, a, b)) : sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }); }),
   modelShows: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), [c, d] = shuffled(rnd, THINGS4);
@@ -1570,17 +1570,17 @@ const T6 = {
   takeApartSentences: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
     return i === 0 || i === 3 ? sentencePick(rnd, level, "Which addition sentence shows how the train is taken apart?", a, b, { pic: train2(rnd, a, b) })
       : i === 1 ? takeApart(rnd, level, a, b) : i === 5 ? wayPick(rnd, level, a + b) : addendBlank(rnd, level, a, a + b); }),
-  storyPictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), t = pick(rnd, STORY_PICS); return storyQ(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }); }),
-  storySentencePictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), t = pick(rnd, STORY_PICS); return storySentence(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }); }),
-  addTo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, addToStory(rnd, a, b), a, b); }),
-  putTogether: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b); }),
+  storyPictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), t = pick(rnd, STORY_PICS); return i % 3 === 1 ? storySentence(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }) : storyQ(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }); }),
+  storySentencePictures: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 10, true), t = pick(rnd, STORY_PICS); return i % 3 === 1 ? storyQ(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }) : storySentence(rnd, level, addToStory(rnd, a, b, t), a, b, { pic: sumPic(t, a, b) }); }),
+  addTo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 1 ? storySentence(rnd, level, addToStory(rnd, a, b), a, b) : storyQ(rnd, level, addToStory(rnd, a, b), a, b); }),
+  putTogether: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 1 ? storySentence(rnd, level, putTogetherStory(rnd, a, b), a, b) : storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b); }),
   ways: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 2 ? addendBlank(rnd, level, a, a + b) : wayPick(rnd, level, Math.max(3, a + b)); }),
   differentWays: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 0 ? pairMakes(rnd, level, Math.max(3, a + b)) : i % 3 === 1 ? wayPick(rnd, level, Math.max(3, a + b)) : addendBlank(rnd, level, a, a + b); }),
-  addTwo: (rnd: Rnd): Question[] => six((i, level) => sumBlank(rnd, level, ...lp(rnd, i))),
+  addTwo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 2 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b); }),
   trainProblems: (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp(rnd, i), i < 4)),
   modelWrite: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
     return i % 2 ? storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b) : storySentence(rnd, level, i === 4 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
-  whichModel: (rnd: Rnd): Question[] => six((i, level) => { const [lo, hi] = [[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)]; return modelPick(rnd, level, int(rnd, lo, hi), int(rnd, lo, hi), pick(rnd, THINGS4)); }),
+  whichModel: (rnd: Rnd): Question[] => six((i, level) => { const [lo, hi] = [[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)]; const [a, b, t] = [int(rnd, lo, hi), int(rnd, lo, hi), pick(rnd, THINGS4)]; return i % 3 === 1 ? sumBlank(rnd, level, a, b, sumPic(t, a, b)) : modelPick(rnd, level, a, b, t); }),
   wordProblems: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, i % 2 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
 };
 const I6 = {
@@ -1589,11 +1589,11 @@ const I6 = {
   takeApart: [PARTS, SENT, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
   pictures: [ADD(10), SENT, exAdd],
   sentences: [ADD(10), SENT, { heading: "Matching a sentence", text: "The numbers in the sentence must be the two groups of the picture, and the number after = must be what they make together." }, exAdd],
-  words: [SENT, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Three and two make five\" is also 3 + 2 = 5." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
+  words: [SENT, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Twelve and three make fifteen\" is also 12 + 3 = 15." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
   stories: [ADD(10), STORY, SENT, exAdd],
   ways: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, PARTS, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
   addTwo: [ADD(10), SENT, exAdd],
-  model: [ADD(10), STORY, SENT, { heading: "Which model matches?", text: "A picture that shows 3 + 2 has 3 things in its first group and 2 in its second group." }, exAdd],
+  model: [ADD(10), STORY, SENT, { heading: "Which model matches?", text: "A picture that shows 12 + 3 has 12 things in its first group and 3 in its second group." }, exAdd],
 };
 
 // ==== Topic 7: Understand Subtraction ====
@@ -1718,22 +1718,22 @@ const T7 = {
   pictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [n, k] = sk(rnd, i), t = ts[i % 4];
     return i < 2 ? subQ(rnd, level, `How many ${NOUN[t][1]} are left?`, n, k, `all the ${NOUN[t][1]}`, `the ${NOUN[t][1]} crossed out`, { pic: awayPic(t, n, k) }) : diffBlank(rnd, level, n, k, i < 5 ? awayPic(t, n, k) : undefined); }); },
   cubes: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i === 2 ? subQ(rnd, level, "How many cubes are left in the train?", n, k, "all the cubes", "the cubes taken off", { pic: trainOff(rnd, n, k) }) : diffBlank(rnd, level, n, k, i < 5 ? trainOff(rnd, n, k) : undefined); }),
-  sentencePictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [n, k] = sk(rnd, i); return sentencePickSub(rnd, level, "Which subtraction sentence matches the picture?", n, k, { pic: awayPic(ts[i % 4], n, k) }); }); },
+  sentencePictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 1 ? diffBlank(rnd, level, n, k, awayPic(ts[i % 4], n, k)) : sentencePickSub(rnd, level, "Which subtraction sentence matches the picture?", n, k, { pic: awayPic(ts[i % 4], n, k) }); }); },
   modelShows: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i);
     return sentencePickSub(rnd, level, "What does the model show? Choose the subtraction sentence.", n, k, { pic: i % 2 ? trainOff(rnd, n, k) : awayPic(pick(rnd, THINGS4), n, k) }, "the model shows"); }),
   words: (rnd: Rnd): Question[] => six((i, level) => wordsToSub(rnd, level, ...sk(rnd, i), (i % 2) as 0 | 1)),
-  storyPictures: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), t = pick(rnd, STORY_PICS); return storySub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }); }),
+  storyPictures: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), t = pick(rnd, STORY_PICS); return i % 3 === 1 ? storySentenceSub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }) : storySub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }); }),
   trainProblems: (rnd: Rnd): Question[] => six((i, level) => trainStorySub(rnd, level, ...sk(rnd, i), i < 4)),
-  takeFrom: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return storySub(rnd, level, takeFromStory(rnd, n, k), n, k); }),
-  storySentencePictures: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), t = pick(rnd, STORY_PICS); return storySentenceSub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }); }),
-  takeApart: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return storySub(rnd, level, takeApartStory(rnd, n, k), n, k); }),
+  takeFrom: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 1 ? storySentenceSub(rnd, level, takeFromStory(rnd, n, k), n, k) : storySub(rnd, level, takeFromStory(rnd, n, k), n, k); }),
+  storySentencePictures: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), t = pick(rnd, STORY_PICS); return i % 3 === 1 ? storySub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }) : storySentenceSub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) }); }),
+  takeApart: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 1 ? storySentenceSub(rnd, level, takeApartStory(rnd, n, k), n, k) : storySub(rnd, level, takeApartStory(rnd, n, k), n, k); }),
   complete: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 0 ? diffBlank(rnd, level, n, k) : i % 3 === 1 ? partBlank(rnd, level, n, k) : wholeBlank(rnd, level, n, k); }),
   ways: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 2 ? partBlank(rnd, level, n, k) : waySub(rnd, level, n - k); }),
   make: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 0 ? wholeBlank(rnd, level, n, k) : i % 3 === 1 ? waySub(rnd, level, n - k) : partBlank(rnd, level, n, k); }),
-  subtract: (rnd: Rnd): Question[] => six((i, level) => diffBlank(rnd, level, ...sk(rnd, i))),
+  subtract: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 2 ? partBlank(rnd, level, n, k) : diffBlank(rnd, level, n, k); }),
   modelWrite: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), st = i < 3 ? takeFromStory(rnd, n, k) : takeApartStory(rnd, n, k); return i % 2 ? storySub(rnd, level, st, n, k) : storySentenceSub(rnd, level, st, n, k); }),
   fromApart: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return storySub(rnd, level, i % 2 ? takeApartStory(rnd, n, k) : takeFromStory(rnd, n, k), n, k); }),
-  whichModel: (rnd: Rnd): Question[] => six((i, level) => modelPickSub(rnd, level, ...sk(rnd, i), pick(rnd, THINGS4))),
+  whichModel: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i), t = pick(rnd, THINGS4); return i % 3 === 1 ? diffBlank(rnd, level, n, k, awayPic(t, n, k)) : modelPickSub(rnd, level, n, k, t); }),
 };
 const SUB: IntroPart = { heading: "Taking away", text: "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left." };
 const SUBSENT: IntroPart = { heading: "Subtraction sentences", text: "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead." };
@@ -1748,7 +1748,7 @@ const I7 = {
   words: [SUBSENT, { heading: "Words and numbers", text: "Minus and take away are written −, equals is written =, and each number word has its number: seven is 7." }, ex("Twelve minus three equals nine: **12 − 3 = 9**.")],
   stories: [STORY7, SUB, SUBSENT, exSub],
   complete: [SUB, SUBSENT, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, ex("12 − ___ = 9: count back from twelve to nine, eleven, ten, nine. That is **3** numbers.")],
-  model: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 7 − 3 has 7 things, and 3 of them are crossed out." }, exSub],
+  model: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 12 − 3 has 12 things, and 3 of them are crossed out." }, exSub],
 };
 
 // ==== Topic 8: More Addition and Subtraction ====
@@ -1791,9 +1791,9 @@ const T8 = {
   stories: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 10, "story")),
   addSub10: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 10, "sentence")),
   addSub5: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 5, "sentence")),
-  add5: (rnd: Rnd): Question[] => six((i, level) => sumBlank(rnd, level, ...lp(rnd, i, 5))),
-  sub5: (rnd: Rnd): Question[] => six((i, level) => diffBlank(rnd, level, ...sk(rnd, i, 5))),
-  completeAdd: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, max); return addendBlank(rnd, level, i % 2 ? b : a, a + b); }),
+  add5: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 5); return i % 3 === 2 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b); }),
+  sub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); return i % 3 === 2 ? partBlank(rnd, level, n, k) : diffBlank(rnd, level, n, k); }),
+  completeAdd: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, max); return i === 5 ? partOf(rnd, level, a + b, a) : addendBlank(rnd, level, i % 2 ? b : a, a + b); }),
   completeSub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); return i % 2 ? wholeBlank(rnd, level, n, k) : partBlank(rnd, level, n, k); }),
   apart67: takeApartN([6, 7]),
   apart6: takeApartN([6]),
@@ -1809,15 +1809,15 @@ const T8 = {
   frames10: (rnd: Rnd): Question[] => six((i, level) => { const n = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9);
     return i === 1 || i === 3 ? emptyBoxes(rnd, level, pick(rnd, ["coin", "star", "mooncake"] as Thing[]), n) : fillTen(rnd, level, pick(rnd, ["lantern", "coin", "mooncake"] as Thing[]), n, i < 4, i >= 2); }),
   models10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9);
-    return addendBlank(rnd, level, a, 10, ten(rnd, pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, i >= 2)); }),
-  complete10: (rnd: Rnd): Question[] => six((i, level) => addendBlank(rnd, level, i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9), 10)),
+    return addendBlank(rnd, level, a, 10, i >= 4 ? undefined : ten(rnd, pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, i >= 2)); }),
+  complete10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9); return i >= 4 ? partOf(rnd, level, 10, a) : addendBlank(rnd, level, a, 10); }),
 };
 const FACTS: IntroPart = { heading: "Related facts", text: "Addition and subtraction use the same three numbers: two parts and the whole. If the parts make the whole, then the whole take away one part leaves the other part." };
 const TEN: IntroPart = { heading: "Making 10", text: "Two parts that make 10 fill a ten frame: the full boxes are one part and the empty boxes are the other. To find the missing part, count on from the part you know until you reach ten." };
 const exApart = ex("Twelve is 10 and 2, 9 and 3, or 6 and 6: these are **ways to take apart** twelve.");
 const I8 = {
   apart: [PARTS, SENT, { heading: "Ways to make a number", text: "A number can be taken apart in many ways, and every pair of parts adds up to it again. Count on from one part to see what a pair makes." }, exApart],
-  make: [ADD(10), SENT, { heading: "A missing part", text: "In 3 + ___ = 7, count on from 3 until you reach 7: how many numbers you count on is the missing part." }, ex("12 = 9 + ___: count on from nine, ten, eleven, twelve. That is **3** numbers.")],
+  make: [ADD(10), SENT, { heading: "A missing part", text: "In 12 + ___ = 15, count on from 12 until you reach 15: how many numbers you count on is the missing part." }, ex("12 = 9 + ___: count on from nine, ten, eleven, twelve. That is **3** numbers.")],
   related: [FACTS, SENT, SUBSENT, ex("8 + 4 = 12, so 12 − 4 = **8** and 12 − 8 = 4.")],
   stories: [STORY, STORY7, { heading: "Add or subtract?", text: "If things are added or put together, add. If things are taken away, given away or are the other kind, subtract." }, exAdd],
   addSub: [ADD(10), SUB, { heading: "+ or −", text: "Look at the sign: + means put together, − means take away." }, exSub],
@@ -2158,7 +2158,7 @@ const T10 = {
 };
 const TEENS10: IntroPart = { heading: "Teen numbers", text: "The numbers from 11 to 19 are a ten and some more. In 14, the 1 stands for one ten and the 4 for 4 more." };
 const MODELS10: IntroPart = { heading: "Models", text: "On two ten frames, the full top frame is 10 and the other frame shows the more. In two cube trains, the train of 10 is the ten and the other train the more." };
-const SENT10: IntroPart = { heading: "Addition sentences", text: "10 + 4 = 14 says that a ten and 4 more make 14. The same numbers taken apart: 14 = 10 + 4. To find a missing part, count on from ten." };
+const SENT10: IntroPart = { heading: "Addition sentences", text: "10 + 10 = 20 says that a ten and 10 more make 20. The same numbers taken apart: 20 = 10 + 10. To find a missing part, count on from ten." };
 const exTwenty = ex("A full ten frame and another full ten frame: 10 + 10 = **20**, and taken apart, 20 = 10 + 10.");
 const I10 = {
   make: [TEENS10, MODELS10, { heading: "Making a teen number", text: "Put a ten and some more together: count on from ten, one number for each thing of the more." }, SENT10, exTwenty],
@@ -2302,7 +2302,7 @@ const T11 = {
     missing(rnd, "medium", int(rnd, 60, 80), 5, int(rnd, 1, 3), 1, 100), next(rnd, "hard", int(rnd, 96, 97), 3, 1, 100), nextTwo(rnd, "hard", 10 * int(rnd, 3, 8) + 6, 3)],
   pictures100: (rnd: Rnd): Question[] => {
     const o: [number, number] = [1, 100], n = [int(rnd, 21, 35), int(rnd, 30, 45), int(rnd, 40, 60), int(rnd, 45, 65), int(rnd, 60, 85), int(rnd, 80, 100)], t: Thing[] = ["coin", "star", "heart", "mooncake", "coin", "star"];
-    return six((i, level) => countTens(rnd, level, `How many ${NOUN[t[i]][1]} are there?`, NOUN[t[i]], n[i], rowsOf(t[i], n[i]), "full rows", o));
+    return six((i, level) => i % 3 === 1 ? countTens(rnd, level, "How many cubes are there?", NOUN.cube, n[i], blocksOf(n[i]), "rods", o) : countTens(rnd, level, `How many ${NOUN[t[i]][1]} are there?`, NOUN[t[i]], n[i], rowsOf(t[i], n[i]), "full rows", o));
   },
   sequences: (rnd: Rnd): Question[] => [missing(rnd, "easy", int(rnd, 30, 50), 5, int(rnd, 1, 3), 1, 100), tensNext(rnd, "easy", 10 * int(rnd, 1, 3), 3), missing(rnd, "medium", 10 * int(rnd, 2, 8) + 7, 5, int(rnd, 1, 3), 1, 100),
     tensMissing(rnd, "medium", 10 * int(rnd, 1, 5), 4, int(rnd, 1, 2)), next(rnd, "hard", 10 * int(rnd, 3, 8) + 7, 3, 1, 100), tensMissing(rnd, "hard", 10 * int(rnd, 2, 6), 5, int(rnd, 1, 3))],
@@ -2547,8 +2547,17 @@ function sameShape(rnd: Rnd, level: Level, o: ObjectKind): Question {
 const SCENE_SOLIDS: SceneItem[] = ["sphere", "cube", "cone", "cylinder", "box"];
 const sceneName = (t: SceneItem) => (t in OBJ ? OBJ[t as ObjectKind].name : t);
 /** "Which shape is above the cone?" on a shelf of 2 rows and 3 columns (5 things, one empty cell). */
-function aboveBelow(rnd: Rnd, level: Level, dir: "above" | "below", items: SceneItem[], word: "shape" | "thing"): Question {
+function aboveBelow(rnd: Rnd, level: Level, dir: "above" | "below", items: SceneItem[], word: "shape" | "thing", tall = false): Question {
   for (;;) {
+    // tall (the hard questions; pedagogical rule 3): three shelves, the target in the middle with a thing above it and a thing below it
+    if (tall) {
+      const n = Math.min(items.length, 8), list = shuffled(rnd, items).slice(0, n), cells = shuffled(rnd, [...list, ...Array(9 - n).fill(null)] as (SceneItem | null)[]), rows = [cells.slice(0, 3), cells.slice(3, 6), cells.slice(6)];
+      const col = int(rnd, 0, 2), target = rows[1][col], up = rows[0][col], down = rows[2][col];
+      if (!target || !up || !down) continue;
+      const answer = dir === "above" ? up : down, opposite = dir === "above" ? down : up, rest = shuffled(rnd, list.filter((t) => t !== target && t !== answer && t !== opposite)).slice(0, 2), say = (t: SceneItem) => `the ${sceneName(t)}`;
+      return make(level, `Which ${word} is ${dir} the ${sceneName(target)}?`, say(answer), [opposite, ...rest].map((t) => [say(t), t === opposite ? `The ${sceneName(t)} is ${dir === "above" ? "below" : "above"} the ${sceneName(target)}, not ${dir} it.` : `The ${sceneName(t)} is not right ${dir} the ${sceneName(target)}. Look at the shelf ${dir} the ${sceneName(target)}, in the same place.`]),
+        `${say(answer)}. It is on the shelf right ${dir} the ${sceneName(target)}.`, { pic: { kind: "shelf", rows } });
+    }
     const five = shuffled(rnd, items).slice(0, 5), cells = shuffled(rnd, [...five, null] as (SceneItem | null)[]), rows = [cells.slice(0, 3), cells.slice(3)];
     const col = int(rnd, 0, 2), [from, to] = dir === "above" ? [1, 0] : [0, 1], target = rows[from][col], answer = rows[to][col];
     if (!target || !answer) continue;
@@ -2573,7 +2582,7 @@ function besideQ(rnd: Rnd, level: Level, word: "beside" | "next to", items: Scen
   }
 }
 /** "What is behind the can?" / "What is in front of the ball?": pairs on a table. */
-function frontBehind(rnd: Rnd, level: Level, dir: "behind" | "in front of", nPairs: 3): Question {
+function frontBehind(rnd: Rnd, level: Level, dir: "behind" | "in front of", nPairs: 3 | 4): Question {
   const list = shuffled(rnd, SOLID_OBJ).slice(0, 2 * nPairs), pairs = Array.from({ length: nPairs }, (_, i) => [list[2 * i], list[2 * i + 1]] as [SceneItem, SceneItem]);
   const p = pick(rnd, pairs), [target, answer] = dir === "behind" ? [p[0], p[1]] : [p[1], p[0]], say = (t: SceneItem) => `the ${sceneName(t)}`;
   const wrong = shuffled(rnd, list.filter((t) => t !== target && t !== answer)).slice(0, 3);
@@ -2614,7 +2623,7 @@ const T12 = {
     notA(rnd, "hard", "hexagon"), countFam(rnd, "hard", "hexagon", int(rnd, 3, 5), int(rnd, 3, 4))],
   name2: (rnd: Rnd): Question[] => { const f = shuffled(rnd, FAMS); return six((i, level) => { const k = pick(rnd, MEMBERS[f[i % 5]]); return nameFlat(rnd, level, k, i < 2 || k === "rectangle" || k === "rectangle2" || k === "circle" ? 0 : pick(rnd, [0, 30, 45, 180])); }); },
   select2: (rnd: Rnd): Question[] => { const f = shuffled(rnd, FAMS); return six((i, level) => isA(rnd, level, f[i % 5], i >= 2)); },
-  name3: (rnd: Rnd): Question[] => { const s = shuffled(rnd, SOLIDS4); return six((i, level) => nameSolid(rnd, level, s[i % 4])); },
+  name3: (rnd: Rnd): Question[] => { const s = shuffled(rnd, SOLIDS4); return six((i, level) => i >= 4 ? isSolidQ(rnd, level, s[i % 4], ([LOOK3[s[i % 4]], ...SOLIDS4, "box", "pyramid"] as (FlatKind | SolidKind)[]).slice(0, 4)) : nameSolid(rnd, level, s[i % 4])); },
   select3: (rnd: Rnd): Question[] => { const s = shuffled(rnd, SOLIDS4); return six((i, level) => isSolidQ(rnd, level, s[i % 4], i < 2 ? SOLIDS4 : i < 4 ? ["sphere", "cube", "cone", "cylinder", "box", "pyramid"] as SolidKind[] : ([LOOK3[s[i % 4]], ...SOLIDS4, "box", "pyramid"] as (FlatKind | SolidKind)[]).slice(0, 4))); },
   solid: (want: Solid4) => (rnd: Rnd): Question[] => [isSolidQ(rnd, "easy", want, SOLIDS4), shapedLike(rnd, "easy", want), countSolids(rnd, "medium", want, int(rnd, 2, 3), int(rnd, 2, 3)),
     isSolidQ(rnd, "medium", want, [LOOK3[want], ...shuffled(rnd, ["sphere", "cube", "cone", "cylinder", "box", "pyramid"] as SolidKind[])]),
@@ -2624,12 +2633,13 @@ const T12 = {
   world3a: (rnd: Rnd): Question[] => { const o = shuffled(rnd, SOLID_OBJ.filter((x) => x !== "icecream")), s = shuffled(rnd, SOLIDS4);
     return [whatShape(rnd, "easy", o[0]), whatShape(rnd, "easy", o[1]), shapedLike(rnd, "medium", s[0]), whatShape(rnd, "medium", o[2]), shapedLike(rnd, "hard", s[1]), shapedLike(rnd, "hard", s[2])]; },
   world3b: (rnd: Rnd): Question[] => { const o = shuffled(rnd, SOLID_OBJ), s = shuffled(rnd, SOLIDS4);
-    return [shapedLike(rnd, "easy", s[0]), sameShape(rnd, "easy", o[0]), sameShape(rnd, "medium", o[1]), whatShape(rnd, "medium", o.find((x) => x !== "icecream" && x !== o[0] && x !== o[1])!), sameShape(rnd, "hard", o[2]), sameShape(rnd, "hard", o[3])]; },
-  solidsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SCENE_SOLIDS, "shape")),
+    const rest = o.filter((x) => x !== "icecream" && x !== o[0] && x !== o[1]);
+    return [shapedLike(rnd, "easy", s[0]), sameShape(rnd, "easy", o[0]), sameShape(rnd, "medium", o[1]), whatShape(rnd, "medium", rest[0]), whatShape(rnd, "hard", rest[1]), sameShape(rnd, "hard", o[3])]; },
+  solidsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SCENE_SOLIDS, "shape", i >= 4)),
   solidsBeside: (rnd: Rnd): Question[] => six((i, level) => besideQ(rnd, level, i % 2 ? "beside" : "next to", SCENE_SOLIDS, "shape", i >= 2)),
-  thingsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SOLID_OBJ, "thing")),
+  thingsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SOLID_OBJ, "thing", i >= 4)),
   thingsBeside: (rnd: Rnd): Question[] => six((i, level) => besideQ(rnd, level, i % 2 ? "beside" : "next to", SOLID_OBJ, "thing", i >= 2)),
-  frontBehind: (rnd: Rnd): Question[] => six((i, level) => frontBehind(rnd, level, i % 2 ? "in front of" : "behind", 3)),
+  frontBehind: (rnd: Rnd): Question[] => six((i, level) => frontBehind(rnd, level, i % 2 ? "in front of" : "behind", i >= 4 ? 4 : 3)),
 };
 const FLAT2D: IntroPart = { heading: "Flat shapes", text: "A circle is round all the way, with no corners. A triangle is closed, with 3 straight sides and 3 corners. A square has 4 equal sides and 4 square corners. A rectangle has 4 sides and 4 square corners. A hexagon has 6 sides and 6 corners." };
 const SAME_SHAPE: IntroPart = { heading: "Turned or coloured", text: "A shape stays the same shape when it is turned, big or small, or of another colour. Look at its sides and corners, not its colour." };
@@ -2822,8 +2832,9 @@ const T13 = {
   attributes: (rnd: Rnd): Question[] => { const p = shuffled(rnd, ALIKE); return [trueAboutQ(rnd, "easy", pick(rnd, ["triangle", "square", "circle"] as FlatKind[])), alikeQ(rnd, "easy", p[0]), trueAboutQ(rnd, "medium", pick(rnd, ["rectangle", "hexagon", "oval", "pentagon"] as FlatKind[])),
     alikeQ(rnd, "medium", p[1]), alikeQ(rnd, "hard", p[2]), trueAboutQ(rnd, "hard", pick(rnd, ["semicircle", "rhombus", "trapezoid", "triangle2"] as FlatKind[]))]; },
   describe: (rnd: Rnd): Question[] => [rollQ(rnd, "easy"), stackQ(rnd, "easy"), pointQ(rnd, "medium"), noFlatFaces(rnd, "medium"), rollStackQ(rnd, "hard"), squareFacesQ(rnd, "hard")],
-  faces: (rnd: Rnd): Question[] => { const f = shuffled(rnd, ["circle", "square", "triangle", "rectangle"] as Fam[]); return [faceLike(rnd, "easy", f[0]), faceShape(rnd, "easy", "cube"), faceLike(rnd, "medium", f[1]), faceShape(rnd, "medium", "cylinder"), faceLike(rnd, "hard", f[2]), faceLike(rnd, "hard", f[3])]; },
-  traced: (rnd: Rnd): Question[] => { const k = shuffled(rnd, ["cube", "cylinder", "cone", "box", "pyramid"] as SolidKind[]); return six((i, level) => traceQ(rnd, level, k[i % 5])); },
+  faces: (rnd: Rnd): Question[] => { const e = shuffled(rnd, ["circle", "square"] as Fam[]), h = shuffled(rnd, ["triangle", "rectangle"] as Fam[]); // hard: the faces of a pyramid and a long box
+    return [faceLike(rnd, "easy", e[0]), faceShape(rnd, "easy", "cube"), faceLike(rnd, "medium", e[1]), faceShape(rnd, "medium", "cylinder"), faceLike(rnd, "hard", h[0]), faceLike(rnd, "hard", h[1])]; },
+  traced: (rnd: Rnd): Question[] => { const k: SolidKind[] = [...shuffled(rnd, ["cube", "cylinder"] as SolidKind[]), ...shuffled(rnd, ["cone", "box"] as SolidKind[]), "pyramid", pick(rnd, ["box", "cone"] as SolidKind[])]; return six((i, level) => traceQ(rnd, level, k[i])); },
   vef: (rnd: Rnd): Question[] => [vefQ(rnd, "easy", "cube", "faces"), vefQ(rnd, "easy", "pyramid", "faces"), vefQ(rnd, "medium", "cube", "vertices"), vefQ(rnd, "medium", "pyramid", "vertices"), vefQ(rnd, "hard", pick(rnd, ["cube", "box"] as const), "edges"), vefQ(rnd, "hard", "pyramid", "edges")],
   compose: (rnd: Rnd): Question[] => { const easy = shuffled(rnd, ["sq2tri", "rect2sq", "circ2half", "sq2rect"] as CompId[]), hard = shuffled(rnd, ["hex2trap", "tri2tri", "rect2tri", "sq2tri"] as CompId[]);
     return [composeQ(rnd, "easy", easy[0], false), composeQ(rnd, "easy", easy[1], false), piecesQ(rnd, "medium", pick(rnd, ["hex6tri", "rect3sq"] as CompId[])), composeQ(rnd, "medium", easy[2], true), composeQ(rnd, "hard", hard[0], true), piecesQ(rnd, "hard", pick(rnd, ["sq4sq", "hex6tri"] as CompId[]))]; },
@@ -2970,7 +2981,7 @@ const T14 = {
   tall: (rnd: Rnd): Question[] => [hPick(rnd, "easy", "tallest", true), hPick(rnd, "easy", "shortest", true), hPick(rnd, "medium", "taller", true), hPick(rnd, "medium", "shorter", true), hPick(rnd, "hard", "tallest", false), hPick(rnd, "hard", "shortest", false)],
   holds: (rnd: Rnd): Question[] => [fillPick(rnd, "easy", true), lifeQ(rnd, "easy", "holds", true), fillCount(rnd, "medium", int(rnd, 3, 8)), fillPick(rnd, "medium", false), fillDiff(rnd, "hard"), lifeQ(rnd, "hard", "holds", false)],
   weight: (rnd: Rnd): Question[] => [scaleQ(rnd, "easy", false), lifeQ(rnd, "easy", "heavy", true), scaleQ(rnd, "medium", false), lifeQ(rnd, "medium", "heavy", false), scaleQ(rnd, "hard", true), scaleQ(rnd, "hard", true)],
-  what: (rnd: Rnd): Question[] => { const k = shuffled(rnd, [0, 1, 2]), g = shuffled(rnd, [0, 1, 2, 3]); return six((i, level) => measureWhat(rnd, level, g[i % 4] * 3 + k[Math.floor(i / 4)])); },
+  what: (rnd: Rnd): Question[] => { const g = shuffled(rnd, [0, 1, 2, 3, 0, 1]); return six((i, level) => measureWhat(rnd, level, g[i] * 3 + Math.floor(i / 2))); }, // easy: how long or tall; medium: which is longer; hard: does it fit
   compare: (rnd: Rnd): Question[] => [lenPick(rnd, "easy", "longest", true), hPick(rnd, "easy", "tallest", true), scaleQ(rnd, "medium", false), fillPick(rnd, "medium", true), lifeQ(rnd, "hard", "heavy", true), measureWhat(rnd, "hard", int(rnd, 0, 11))],
   trainsLong: (rnd: Rnd): Question[] => [unitsQ(rnd, "easy", "cube", true, int(rnd, 3, 5)), unitsQ(rnd, "easy", "cube", true, int(rnd, 4, 6)), unitsQ(rnd, "medium", "cube", true, int(rnd, 6, 8)), unitsDiff(rnd, "medium", "cube", true), unitsQ(rnd, "hard", "cube", true, int(rnd, 8, 10)), rightWay(rnd, "hard", "cube", true)],
   trainsTall: (rnd: Rnd): Question[] => [unitsQ(rnd, "easy", "cube", false, int(rnd, 3, 5)), unitsQ(rnd, "easy", "cube", false, int(rnd, 4, 6)), unitsQ(rnd, "medium", "cube", false, int(rnd, 6, 8)), unitsDiff(rnd, "medium", "cube", false), unitsQ(rnd, "hard", "cube", false, int(rnd, 8, 10)), rightWay(rnd, "hard", "cube", false)],
@@ -3118,8 +3129,8 @@ const T15 = {
   thinkAdd: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i); return i % 3 === 2 ? thinkAdd(rnd, level, n, k) : related(rnd, level, n - k, k, (i % 2) as 0 | 1, false); }),
   relatedModels: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff(rnd, i); return i % 2 ? subWithCubes(rnd, level, a, b) : related(rnd, level, a, b, (Math.floor(i / 2) % 2) as 0 | 1, true); }),
   waysAddSub: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 0 ? wayPick(rnd, level, Math.max(3, a + b)) : i % 3 === 1 ? waySub(rnd, level, Math.max(1, a)) : pairMakes(rnd, level, Math.max(3, a + b)); }),
-  three: (rnd: Rnd): Question[] => [three(rnd, "easy", "plain", 8), three(rnd, "easy", "plain", 10), three(rnd, "medium", "plain", 12), three(rnd, "medium", "ten", 15), three(rnd, "hard", "plain", 15), three(rnd, "hard", "double", 18)],
-  threeStories: (rnd: Rnd): Question[] => six((_, level) => threeStory(rnd, level)),
+  three: (rnd: Rnd): Question[] => [three(rnd, "easy", "plain", 8), three(rnd, "easy", "plain", 10), three(rnd, "medium", "plain", 12), whichTwo(rnd, "medium", "ten"), three(rnd, "hard", "plain", 15), three(rnd, "hard", "double", 18)],
+  threeStories: (rnd: Rnd): Question[] => six((i, level) => i === 1 || i === 4 ? three(rnd, level, "plain", i < 2 ? 10 : 15) : threeStory(rnd, level)),
   makeTen: (rnd: Rnd): Question[] => [whichTwo(rnd, "easy", "ten"), three(rnd, "easy", "ten", 13), whichTwo(rnd, "medium", "ten"), three(rnd, "medium", "ten", 16), three(rnd, "hard", "ten", 19), three(rnd, "hard", "ten", 19)],
   doubles: (rnd: Rnd): Question[] => [whichTwo(rnd, "easy", "double"), three(rnd, "easy", "double", 9), whichTwo(rnd, "medium", "double"), three(rnd, "medium", "double", 13), three(rnd, "hard", "double", 17), three(rnd, "hard", "double", 19)],
   learnTens: (rnd: Rnd): Question[] => { const k = [int(rnd, 3, 6), int(rnd, 8, 12)];
@@ -3148,12 +3159,12 @@ const I15 = {
   addStories: [STORY, SENT, { heading: "Model the story", text: "Find the two groups of the story, put them together and write them with + and =: the first group, plus the second group, equals how many in all." }, ex("Twelve apples in a bowl and 3 more: **12 + 3 = 15**.")],
   subStories: [STORY7, SUBSENT, { heading: "Model the story", text: "Find how many there were at first and how many were taken away: the first number, minus the number taken away, equals how many are left." }, ex("Twelve birds and 4 fly away: **12 − 4 = 8**.")],
   fives: [{ heading: "Facts with 5", text: "A full top row of a ten frame is 5. The things on the bottom row are the more: 5 and the more make the number. Count on from five along the bottom row." }, SENT, SUBSENT, ex("A full top row and a full bottom row: 5 and 5 make **10**.")],
-  anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: 2 + 6 and 6 + 2 both make 8. Turn a sentence around and the sum stays." }, SENT, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
+  anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: 11 + 4 and 4 + 11 both make 15. Turn a sentence around and the sum stays." }, SENT, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
   relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colours shows two addition facts: one colour first, or the other colour first. Both make the same number." }, SENT, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
-  thinkAdd: [FACTS, { heading: "Think addition", text: "To subtract, think of the addition: 7 − 3 is the number that goes with 3 to make 7. Count on from 3 to 7." }, ex("12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**.")],
+  thinkAdd: [FACTS, { heading: "Think addition", text: "To subtract, think of the addition: 12 − 3 is the number that goes with 3 to make 12. Count on from 3 to 12." }, ex("12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**.")],
   relatedModels: [FACTS, { heading: "Models", text: "A cube train of two colours shows the whole and its two parts. Take one colour away and the other colour is left." }, ex("11 red and 3 blue make 14: 14 − 3 = 11 and **14 − 11 = 3**.")],
   waysAddSub: [{ heading: "Ways to make a number", text: "A number can be made by adding two parts, or by taking away from a bigger number. Count on or count back to check." }, ex("Twelve: 6 + 6 and 15 − 3 both make **12**.")],
-  three: [{ heading: "Adding three numbers", text: "Add two of the numbers first, then add the third to what they make. You can choose any two first: the sum stays the same." }, { heading: "Smart pairs", text: "Look for two numbers that make 10, or for a double like 4 + 4: add those first." }, ex("11 + 2 + 3: 2 and 3 make 5, and 11 and 5 make **16**.")],
+  three: [{ heading: "Adding three numbers", text: "Add two of the numbers first, then add the third to what they make. You can choose any two first: the sum stays the same." }, { heading: "Smart pairs", text: "Look for two numbers that make 10, or for a double like 11 + 11: add those first." }, ex("11 + 2 + 3: 2 and 3 make 5, and 11 and 5 make **16**.")],
   threeStories: [{ heading: "Three groups", text: "A story with three groups: add two groups first, then the third, to find how many in all." }, ex("Ten apples, 5 pears and 2 plums: 10 + 5 = 15, and 15 + 2 = **17** pieces of fruit.")],
   tens: [{ heading: "Counting by tens to 120", text: "Ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred, one hundred ten, one hundred twenty: each is ten more than the one before." }, CHART100, ex("By tens after one hundred twenty: one hundred thirty, **one hundred forty**.")],
   ones: [{ heading: "Counting past 100", text: "After one hundred, counting goes on the same way: one hundred one, one hundred two, … one hundred nine, one hundred ten." }, FWD, ex("After 120 comes **121**, then 122.")],
@@ -3457,4 +3468,4 @@ export type { Rnd, Noun, Story, Opt };
 export { make, four, six, LV, lp, sk, pick, int, two, shuffled, many, of, cap, has, isAre, ex, card, seedOf, oneTrue, pickOne, CUBES, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
   onFrom, countBack, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
   subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, waySub, wordsToSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
-  partOf, pairMakes, related, howManyMore, numSentences, count, whichPic, ten, fillTen, emptyBoxes, someOf, five, anyOrder, sameSum, twoFacts, thinkAdd, W as numberWord, TENF, TEN, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, APART, FACTS, MATCH, HOWMANY, COUNT2, TRUE1, exAdd, exSub };
+  partOf, pairMakes, related, howManyMore, numSentences, three, whichTwo, threeStory, count, whichPic, ten, fillTen, emptyBoxes, someOf, five, anyOrder, sameSum, twoFacts, thinkAdd, W as numberWord, TENF, TEN, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, APART, FACTS, MATCH, HOWMANY, COUNT2, TRUE1, exAdd, exSub };

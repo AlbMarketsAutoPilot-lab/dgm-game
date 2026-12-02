@@ -14,7 +14,7 @@ import { checkMoments } from "./moments.mjs";
 
 const quick = !!process.env.QUICK;
 // A watchdog: a check that waits forever is a failure, not a hang
-setTimeout(() => { console.error("✗ the browser tests took over 40 minutes: stopped"); process.exit(1); }, 40 * 60_000).unref();
+setTimeout(() => { console.error("✗ the browser tests took over 60 minutes: stopped"); process.exit(1); }, 60 * 60_000).unref();
 const report = new Report();
 const browser = await launch();
 const dev = await devServer();

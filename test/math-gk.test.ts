@@ -7,8 +7,13 @@ import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor } from "../src/math/course";
 import { GK, seeded } from "../src/math/gk";
 import { countLanternsQuiz } from "../src/math/gen-count-lanterns";
-import { check, clip, LEVELS } from "./math-check";
+import { check, climbs, clip, kindOf, LEVELS, questionKind } from "./math-check";
 
+
+/** Chapters whose levels climb only in their answers, which the check above cannot see (read in their generators, 2 Dec 2026). */
+const CLIMB_BY_ANSWERS: Record<string, string> = {
+  "gk-12.5.2": "easy: the four solid shapes only; medium: a long box and a pyramid among them; hard: a flat look-alike (a circle for a sphere)",
+};
 
 describe("Kindergarten chapters", () => {
   it("every chapter of Topic 1 has its file, and set 1 is its generator with seed 1", () => {
@@ -24,17 +29,26 @@ describe("Kindergarten chapters", () => {
 
   it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), clips for every question", () => {
     const says = new Map<string, string>();
-    for (const c of [...GK, { id: "gk-1.1.1", quiz: countLanternsQuiz }]) {
-      const rnd = seeded(2026);
+    const rules = new Set<string>();
+    for (const c of [...GK, { id: "gk-1.1.1", quiz: countLanternsQuiz, intro: [] as { text: string }[] }]) {
+      const rnd = seeded(2026), all: ReturnType<typeof c.quiz>[] = [];
+      // pedagogical rules (docs/prompts/MathMode.md): the introduction never answers; mixed kinds; the levels climb
+      const exprs = [...(c.intro ?? []).map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
       for (let k = 0; k < (process.env.VOICE_LIST ? 20000 : 2000); k++) { // the voice list: a wider sample, so no rare question goes without its clip
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
+        if (all.length < 300) all.push(qs);
+        if (new Set(qs.map(questionKind)).size < 2) rules.add(`${c.id}: one kind of question only`);
+        for (const q of qs) for (const e of exprs) if (q.question.includes(e) || q.answer.startsWith(e)) rules.add(`${c.id}: the introduction's ${e} answers ${kindOf(q.question)}`);
         for (const q of qs) {
           check(q);
           if (q.say) says.set(q.say, q.speak ?? q.question);
         }
       }
+      if (!climbs(all) && !(c.id in CLIMB_BY_ANSWERS)) rules.add(`${c.id}: the hard questions do not climb above the easy ones`);
     }
+    if (process.env.RULES_LOG) writeFileSync(process.env.RULES_LOG, [...rules].join("\n"));
+    expect([...rules].slice(0, 80), "pedagogical rules broken").toEqual([]);
     if (process.env.VOICE_LIST) writeFileSync(process.env.VOICE_LIST, JSON.stringify(Object.fromEntries(says), null, 1));
     const missingClips = [...says.keys()].filter((s) => !clip(s));
     expect(missingClips).toEqual([]);
