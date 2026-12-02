@@ -804,6 +804,20 @@ rules for M9:
   ("Mei gets some more. Now Mei has 9. How many did Mei get?"), one part unknown ("Mei and Tao have 9 shells in all"),
   missing parts, related facts. No new kind of picture (sum pictures, things crossed out, cube trains, ten frames, two
   rows to match or count, picture answers).
+- **Grade 1, Topic 2 "Fluently Add and Subtract Within 10"** (owner's list, 23 chapters 2.1.1 to 2.9.3, none created;
+  the image of Lesson 2-6 ends at 2.6.3, taken as its last chapter). New picture (`src/render/art-count.ts`, kind
+  `hops`): a number line from 0 to 10, every number written, a gold dot on the start and jumps forward or back as arcs
+  with arrows ("Which addition / subtraction sentence does the number line show?", "4 + 3 = ___" with its jumps, "Start
+  at 4 on the number line. Jump forward 3. Where do you land?" with only the start marked). Question kinds added:
+  counting on from the first number ("Count on to add 6 + 3. Start at 6. Which numbers do you say?": the slips are
+  saying the start again, one count too many or too few, a skipped number), counting on from the greater number ("To
+  add 2 + 7, start at 7 and count on 2"), counting back 1 or 2, doubles (models: equal groups, a ten frame with equal
+  rows, a train of two colours; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
+  doubles plus one ("3 + 3 = 6, so 3 + 4 = ___", "Which is a doubles-plus-one fact?"), ten frames (fill, empty boxes,
+  "Which ten frame shows 7 stars?", facts with 5), any order and related facts, think addition, take-from stories with
+  the change unknown ("Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?", "Some fly away", "loses
+  some"), ways to make a number with "Which is not a way to make 8?" and "Which subtraction does not make 4?". The
+  introductions never list the doubles facts the questions ask (their example is 6 + 6 = 12).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

@@ -1,0 +1,175 @@
+{
+  "id": "g1-2.9.1",
+  "number": "2.9.1",
+  "name": "Make 10 using addition",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making 10",
+      "text": "Two parts that make 10 fill a ten frame: the full boxes are one part and the empty boxes are the other. To find the missing part, count on from the part you know until you reach ten."
+    },
+    {
+      "heading": "Pairs that make 10",
+      "text": "Ten can be made in many ways: start with one part and count on to ten to find the other part."
+    },
+    {
+      "heading": "Which is not a way?",
+      "text": "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not."
+    },
+    {
+      "heading": "Example",
+      "text": "A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 + ___ = 10",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "5 + 3 = 8, not 10."
+            },
+            {
+              "option": "4",
+              "text": "5 + 4 = 9, not 10."
+            },
+            {
+              "option": "6",
+              "text": "5 + 6 = 11, not 10."
+            }
+          ],
+          "right": "5. 5 + 5 = 10: count on from 5 to 10, six, seven, eight, nine, ten: that is 5 numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair makes 10?",
+          "answer": "2 and 8",
+          "wrong": [
+            {
+              "option": "2 and 3",
+              "text": "2 and 3 make 5, not 10."
+            },
+            {
+              "option": "1 and 6",
+              "text": "1 and 6 make 7, not 10."
+            },
+            {
+              "option": "8 and 3",
+              "text": "8 and 3 make 11, not 10."
+            }
+          ],
+          "right": "2 and 8. 2 and 8 make 10: count on from 2, three, four, five, six, seven, eight, nine, ten."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is a way to make 10?",
+          "answer": "7 + 3",
+          "wrong": [
+            {
+              "option": "4 + 3",
+              "text": "4 + 3 makes 7, not 10."
+            },
+            {
+              "option": "1 + 8",
+              "text": "1 + 8 makes 9, not 10."
+            },
+            {
+              "option": "6 + 2",
+              "text": "6 + 2 makes 8, not 10."
+            }
+          ],
+          "right": "7 + 3. 7 + 3 = 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10 is 7 and ___.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "7 and 4 make 11, not 10."
+            },
+            {
+              "option": "5",
+              "text": "7 and 5 make 12, not 10."
+            },
+            {
+              "option": "6",
+              "text": "7 and 6 make 13, not 10."
+            }
+          ],
+          "right": "3. 7 and 3 make 10: count on from 7, eight, nine, ten.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2 + ___ = 10",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "2 + 7 = 9, not 10."
+            },
+            {
+              "option": "9",
+              "text": "2 + 9 = 11, not 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is the whole. Find the part that goes with 2 to make 10."
+            }
+          ],
+          "right": "8. 2 + 8 = 10: count on from 2 to 10, three, four, five, six, seven, eight, nine, ten: that is 8 numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is not a way to make 10?",
+          "answer": "6 + 2",
+          "wrong": [
+            {
+              "option": "5 + 5",
+              "text": "5 + 5 makes 10: it is a way to make 10."
+            },
+            {
+              "option": "8 + 2",
+              "text": "8 + 2 makes 10: it is a way to make 10."
+            },
+            {
+              "option": "6 + 4",
+              "text": "6 + 4 makes 10: it is a way to make 10."
+            }
+          ],
+          "right": "6 + 2. 6 + 2 makes 8, not 10. The others all make 10."
+        }
+      ]
+    }
+  ]
+}

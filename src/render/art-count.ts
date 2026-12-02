@@ -67,7 +67,8 @@ export type CountPic =
   | { kind: "fill"; items: { c: Container; cups: number }[] }
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout }
-  | { kind: "line"; from: number; to: number; labels: number[]; box: number };
+  | { kind: "line"; from: number; to: number; labels: number[]; box: number }
+  | { kind: "hops"; start: number; n: number; back?: boolean };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -468,6 +469,23 @@ function line(from: number, to: number, labels: number[], box: number): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")} and an empty box.">${s}</svg>`;
 }
 
+/** A number line from 0 to 10, every number written, a gold dot on `start` and `n` jumps from it (arcs with arrows),
+ * forward or back (Grade 1: counting on and counting back on a number line). */
+function hops(start: number, n: number, back: boolean): string {
+  const step = 34, W = 10 * step + 76, H = 112, y = 72, x = (k: number) => 38 + k * step, d = back ? -1 : 1;
+  let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let k = 0; k <= 10; k++) s += `<path d="M${x(k)} ${y - 8}V${y + 8}" ${S2}/><text x="${x(k)}" y="${y + 30}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${k}</text>`;
+  for (let i = 0; i < n; i++) {
+    const a = x(start + d * i), b = x(start + d * (i + 1)), m = (a + b) / 2;
+    s += `<path d="M${a} ${y - 6}Q${m} ${y - 44} ${b} ${y - 7}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<path d="M${b - d * 7} ${y - 15}L${b} ${y - 7}L${b - d * 1} ${y - 17}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  s += `<circle cx="${x(start)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
+  const label = n ? `A number line from 0 to 10: a dot on ${start} and ${n} ${n === 1 ? "jump" : "jumps"} ${back ? "back" : "forward"}.` : `A number line from 0 to 10 with a dot on ${start}.`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+}
+
 /** A wooden pole with a gold top. */
 const pole = (x: number, top: number, bottom: number) => `<rect x="${x - 3.5}" y="${top}" width="7" height="${bottom - top}" rx="2" fill="${WOOD}" ${S2}/>`
   + `<path d="M${x - 1.5} ${top + 4}V${bottom - 3}" stroke="${WOOD_HI}" stroke-width="1.2" stroke-linecap="round"/>`
@@ -527,5 +545,6 @@ export function countPic(p: CountPic): string {
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout);
     case "line": return line(p.from, p.to, p.labels, p.box);
+    case "hops": return hops(p.start, p.n, !!p.back);
   }
 }

@@ -77,7 +77,7 @@ export function countIn(p: CountPic, what: string): number {
     case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
     case "tenRows": return is(p.t) ? p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "hops": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 

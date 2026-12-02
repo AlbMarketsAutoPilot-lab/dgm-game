@@ -1,0 +1,153 @@
+{
+  "id": "g1-2.5.3",
+  "number": "2.5.3",
+  "name": "Add by counting on - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting on",
+      "text": "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum."
+    },
+    {
+      "heading": "Start with the greater number",
+      "text": "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count."
+    },
+    {
+      "heading": "Example",
+      "text": "2 + 11: start at eleven and count on two, twelve, thirteen. 2 + 11 = **13**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count on from 2 to add 2 + 2. What is 2 + 2?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "2 and 2 make 4, not 5: count on from 2, three, four."
+            },
+            {
+              "option": "6",
+              "text": "2 and 2 make 4, not 6: count on from 2, three, four."
+            },
+            {
+              "option": "7",
+              "text": "2 and 2 make 4, not 7: count on from 2, three, four."
+            }
+          ],
+          "right": "4. 2 and 2 make 4: count on from 2, three, four."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 + 3 = ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is only the 3. Add the 1 too: count on from 3, four."
+            },
+            {
+              "option": "5",
+              "text": "1 and 3 make 4, not 5: count on from 1, two, three, four."
+            },
+            {
+              "option": "6",
+              "text": "1 and 3 make 4, not 6: count on from 1, two, three, four."
+            }
+          ],
+          "right": "4. 1 and 3 make 4: count on from 1, two, three, four."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 3 + 4, start at 4 and count on 3. What is 3 + 4?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 3 too: count on from 4, five, six, seven."
+            },
+            {
+              "option": "5",
+              "text": "4 and 3 make 7, not 5: count on from 4, five, six, seven."
+            },
+            {
+              "option": "6",
+              "text": "4 and 3 make 7, not 6: count on from 4, five, six, seven."
+            }
+          ],
+          "right": "7. 4 and 3 make 7: count on from 4, five, six, seven."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 + 5 = ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "2 and 5 make 7, not 8: count on from 2, three, four, five, six, seven."
+            },
+            {
+              "option": "9",
+              "text": "2 and 5 make 7, not 9: count on from 2, three, four, five, six, seven."
+            },
+            {
+              "option": "10",
+              "text": "2 and 5 make 7, not 10: count on from 2, three, four, five, six, seven."
+            }
+          ],
+          "right": "7. 2 and 5 make 7: count on from 2, three, four, five, six, seven."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 2 + 8, start at 8 and count on 2. What is 2 + 8?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "8 and 2 make 10, not 7: count on from 8, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "8 is only the 8. Add the 2 too: count on from 8, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "8 and 2 make 10, not 9: count on from 8, nine, ten."
+            }
+          ],
+          "right": "10. 8 and 2 make 10: count on from 8, nine, ten."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the same sum as 2 + 5?",
+          "answer": "5 + 2",
+          "wrong": [
+            {
+              "option": "2 + 7",
+              "text": "2 + 7 makes 9, and 2 + 5 makes 7."
+            },
+            {
+              "option": "6 + 2",
+              "text": "6 + 2 makes 8, and 2 + 5 makes 7."
+            },
+            {
+              "option": "3 + 1",
+              "text": "3 + 1 makes 4, and 2 + 5 makes 7."
+            }
+          ],
+          "right": "5 + 2. The same numbers in the other order: 2 + 5 = 5 + 2 = 7."
+        }
+      ]
+    }
+  ]
+}

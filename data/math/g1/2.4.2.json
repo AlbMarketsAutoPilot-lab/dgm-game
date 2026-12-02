@@ -1,0 +1,337 @@
+{
+  "id": "g1-2.4.2",
+  "number": "2.4.2",
+  "name": "Show numbers on ten frames - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Facts with 5",
+      "text": "A full top row of a ten frame is 5. The things on the bottom row are the more: 5 and the more make the number. Count on from five along the bottom row."
+    },
+    {
+      "heading": "Example",
+      "text": "A full top row, a full bottom row and 2 more on another frame: 5 + 5 + 2 = **12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are on the ten frame?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You missed a coin. Point to each coin as you count."
+            },
+            {
+              "option": "8",
+              "text": "You counted a coin twice. Point to each coin only once."
+            },
+            {
+              "option": "9",
+              "text": "You counted more coins than there are. Point to each coin only once."
+            }
+          ],
+          "right": "7. Point to each coin once and count: one, two, three, four, five, six, seven. There are 7 coins.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ten frame shows 4 stars?",
+          "answer": "4 stars",
+          "wrong": [
+            {
+              "option": "3 stars",
+              "text": "This ten frame has only 3 stars. You need 4: count again."
+            },
+            {
+              "option": "5 stars",
+              "text": "This ten frame has 5 stars. That is more than 4."
+            },
+            {
+              "option": "6 stars",
+              "text": "This ten frame has 6 stars. That is more than 4."
+            }
+          ],
+          "right": "4 stars. Point to each star and count: one, two, three, four.",
+          "optionPics": {
+            "3 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "4 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "5 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "6 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are on the ten frame?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "6",
+              "text": "You missed some mooncakes. Point to each mooncake as you count."
+            },
+            {
+              "option": "7",
+              "text": "You missed a mooncake. Point to each mooncake as you count."
+            }
+          ],
+          "right": "8. Point to each mooncake once and count: one, two, three, four, five, six, seven, eight. There are 8 mooncakes.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 + 4 = ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "5 and 4 make 9, not 6: count on from 5, six, seven, eight, nine."
+            },
+            {
+              "option": "7",
+              "text": "5 and 4 make 9, not 7: count on from 5, six, seven, eight, nine."
+            },
+            {
+              "option": "8",
+              "text": "5 and 4 make 9, not 8: count on from 5, six, seven, eight, nine."
+            }
+          ],
+          "right": "9. 5 and 4 make 9: count on from 5, six, seven, eight, nine.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which ten frame shows 9 coins?",
+          "answer": "9 coins",
+          "wrong": [
+            {
+              "option": "7 coins",
+              "text": "This ten frame has only 7 coins. You need 9: count again."
+            },
+            {
+              "option": "8 coins",
+              "text": "This ten frame has only 8 coins. You need 9: count again."
+            },
+            {
+              "option": "10 coins",
+              "text": "This ten frame has 10 coins. That is more than 9."
+            }
+          ],
+          "right": "9 coins. Point to each coin and count: one, two, three, four, five, six, seven, eight, nine.",
+          "optionPics": {
+            "7 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                null,
+                "coin",
+                "coin",
+                "coin"
+              ]
+            },
+            "8 coins": {
+              "kind": "frame",
+              "cells": [
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                "coin",
+                "coin",
+                "coin"
+              ]
+            },
+            "9 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                "coin",
+                "coin",
+                "coin"
+              ]
+            },
+            "10 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 7 things on the ten frame: 5 coins and some mooncakes. How many mooncakes are there?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "You counted a mooncake twice. Point to each mooncake only once."
+            },
+            {
+              "option": "4",
+              "text": "You counted more mooncakes than there are. Point to each mooncake only once."
+            },
+            {
+              "option": "5",
+              "text": "5 is the coins. Count only the mooncakes."
+            }
+          ],
+          "right": "2. 5 coins and 2 mooncakes make 7 things.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

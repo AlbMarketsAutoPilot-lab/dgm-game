@@ -7,7 +7,7 @@
 import type { IntroPart, Level, Question } from "./course";
 import type { CountPic, CubeColour, Thing } from "../render/art-count";
 import {
-  type GkChapter, type Noun, type Rnd, type Story, NOUN,
+  type GkChapter, type Noun, type Opt, type Rnd, type Story, NOUN, pickOne, waySub, count, whichPic, ten, fillTen, emptyBoxes, someOf, five, anyOrder, sameSum, twoFacts, thinkAdd, numberWord, TENF, TEN,
   make, four, six, pick, int, shuffled, many, of, cap, isAre, ex, oneTrue, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
   onFrom, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
   subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
@@ -308,6 +308,187 @@ const I1 = {
   subModelPick: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 7 − 3 has 7 things in all, and 3 of them are crossed out." }, exSub],
 };
 
+// ==== Topic 2: Fluently Add and Subtract Within 10 ====
+/** A number line 0 to 10 with a dot on `start` and `n` jumps (forward, or back). */
+const hopsPic = (start: number, n: number, back = false): CountPic => (back ? { kind: "hops", start, n, back } : { kind: "hops", start, n });
+/** "Which addition (subtraction) sentence does the number line show?" */
+const lineSentence = (rnd: Rnd, level: Level, a: number, b: number, back: boolean) => back
+  ? sentencePickSub(rnd, level, "Which subtraction sentence does the number line show?", a, b, { pic: hopsPic(a, b, true) }, "the number line shows")
+  : sentencePick(rnd, level, "Which addition sentence does the number line show?", a, b, { pic: hopsPic(a, b) });
+/** "Start at 4 on the number line. Jump forward 3. Where do you land?" (only the start is marked) */
+const lineLand = (rnd: Rnd, level: Level, a: number, b: number, back: boolean) => back
+  ? subQ(rnd, level, `Start at ${a} on the number line. Jump back ${b}. Where do you land?`, a, b, "where you start", "how many jumps back", { pic: hopsPic(a, 0), shuffle: true })
+  : addQ(rnd, level, `Start at ${a} on the number line. Jump forward ${b}. Where do you land?`, a, b, "where you start", "how many jumps", { pic: hopsPic(a, 0), shuffle: true });
+/** A sum s with a small second part b (1 to `bMax`), for counting on. */
+const countOnParts = (rnd: Rnd, i: number): [number, number] => { const [bLo, bHi] = [[1, 2], [2, 3], [2, 4]][Math.floor(i / 2)]; const s = int(rnd, ...([[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)] as [number, number])), b = int(rnd, bLo, Math.min(bHi, s - 1)); return [s - b, b]; };
+const said = (a: number, k: number) => Array.from({ length: k }, (_, i) => a + i + 1);
+/** "Count on to add 6 + 3. Start at 6. Which numbers do you say?" */
+function countOnSay(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const right = said(a, b).join(", "), cand: [string, string][] = [
+    [[a, ...said(a, b - 1)].join(", "), `You said ${a} again. Start at ${a} and say only the next numbers.`],
+    [said(a, b + 1).join(", "), `You counted on ${b + 1} times. Count on only ${b}.`],
+    [[...said(a + 1, b)].join(", "), `You skipped ${a + 1}. Say every number after ${a}.`],
+  ];
+  if (b >= 2) cand.push([said(a, b - 1).join(", "), `You counted on only ${b - 1} ${b - 1 === 1 ? "time" : "times"}. Count on ${b}.`]);
+  const wrong = shuffled(rnd, cand.filter(([o], i, l) => o !== right && l.findIndex(([x]) => x === o) === i)).slice(0, 3);
+  return make(level, `Count on to add ${a} + ${b}. Start at ${a}. Which numbers do you say?`, right, wrong, `${right}. Start at ${a} and count on ${b}: ${said(a, b).map(numberWord).join(", ")}. ${a} + ${b} = ${a + b}.`);
+}
+const countOnFirst = (rnd: Rnd, level: Level, a: number, b: number) => addQ(rnd, level, `Count on from ${a} to add ${a} + ${b}. What is ${a} + ${b}?`, a, b, `the ${a}`, `the ${b}`);
+/** "To add 2 + 7, start at 7 and count on 2. What is 2 + 7?" (a < b) */
+const countOnBig = (rnd: Rnd, level: Level, a: number, b: number) => addQ(rnd, level, `To add ${a} + ${b}, start at ${b} and count on ${a}. What is ${a} + ${b}?`, b, a, `the ${b}`, `the ${a}`);
+/** "Start at 8. Count back 2. Where do you stop?" */
+const countBack1 = (rnd: Rnd, level: Level, n: number, k: number) => subQ(rnd, level, `Start at ${n}. Count back ${k}. Where do you stop?`, n, k, "where you start", "how many you count back", { shuffle: true });
+
+/** Doubles: a from 1 to 5, by level. */
+const dbl = (rnd: Rnd, i: number) => int(rnd, ...([[1, 3], [2, 4], [4, 5]][Math.floor(i / 2)] as [number, number]));
+/** A ten frame with a things on the top row and a on the bottom row (two kinds: a double). */
+const doubleFrame = (rnd: Rnd, a: number): CountPic => { const [c, d] = shuffled(rnd, THINGS4); return { kind: "frame", cells: [...many(a, c), ...many(5 - a, null), ...many(a, d), ...many(5 - a, null)] }; };
+/** "Which picture shows a double?" */
+function doublePick(rnd: Rnd, level: Level, a: number): Question {
+  const t = pick(rnd, THINGS4), N = NOUN[t], lab = (x: number, y: number) => `${of(x, N)} and ${of(y, N)}`;
+  const opts: Opt[] = [{ label: lab(a, a), pic: sumPic(t, a, a), ok: true, why: `It shows ${a} and ${a}: the same number twice, ${a} + ${a}.` }];
+  for (const [x, y] of shuffled(rnd, [[a, a + 1], [a + 1, a], [a - 1, a], [a, a - 1], [a + 1, a - 1], [a - 1, a + 1], [a + 2, a], [a, a - 2], [a - 2, a], [a, a + 2]] as [number, number][])) {
+    if (opts.length === 4) break;
+    if (x < 1 || y < 1 || x > 5 || y > 5 || opts.some((o) => o.label === lab(x, y))) continue;
+    opts.push({ label: lab(x, y), pic: sumPic(t, x, y), ok: false, why: `It shows ${x} and ${y}: not the same number, so it is not a double.` });
+  }
+  return pickOne(rnd, level, "Which picture shows a double?", opts);
+}
+/** "Which is a doubles fact?" (true sentences; only one double) */
+function doublesFact(rnd: Rnd, level: Level, a: number): Question {
+  const right = `${a} + ${a} = ${2 * a}`, bad = new Set<string>();
+  while (bad.size < 3) { const x = int(rnd, 1, 8), y = int(rnd, 1, 9); if (x !== y && x + y <= 10 && Math.abs(x + y - 2 * a) <= 3) bad.add(`${x} + ${y} = ${x + y}`); }
+  return make(level, "Which is a doubles fact?", right, [...bad].map((t) => { const [x, y] = t.match(/\d+/g)!.map(Number); return [t, `${t} is true, but ${x} and ${y} are not the same number: it is not a double.`]; }),
+    `${right}. ${a} is added to itself: that is a double.`);
+}
+/** "Which double makes 8?" */
+function doubleMakes(rnd: Rnd, level: Level, a: number): Question {
+  const n = 2 * a, right = `${a} + ${a}`, cand: [string, string][] = [1, 2, 3, 4, 5].filter((k) => k !== a).map((k) => [`${k} + ${k}`, `${k} + ${k} makes ${2 * k}, not ${n}.`]);
+  if (a > 1) { const x = a - 1; cand.push([`${x} + ${n - x}`, `${x} + ${n - x} makes ${n}, but ${x} and ${n - x} are not the same: it is not a double.`]); }
+  return make(level, `Which double makes ${n}?`, right, shuffled(rnd, cand).slice(0, 3), `${right}. ${a} and ${a} make ${n}, and ${a} added to itself is a double.`);
+}
+/** Doubles plus one: a and a + 1 (in either order), the sum 2a + 1. */
+function nearDouble(rnd: Rnd, level: Level, a: number, form: 0 | 1): Question {
+  const [c, d] = rnd() < 0.5 ? [a, a + 1] : [a + 1, a], s = 2 * a + 1, opts = four(rnd, s, 0, 10);
+  const q = form ? `${c} + ${d} = ___. Think of the double ${a} + ${a}.` : `${a} + ${a} = ${2 * a}, so ${c} + ${d} = ___`;
+  return make(level, q, String(s), opts.filter((o) => o !== s).map((o) => [String(o),
+    o === 2 * a ? `${2 * a} is the double ${a} + ${a}. ${c} + ${d} is 1 more.` : o === 2 * a + 2 ? `${o} is ${a + 1} + ${a + 1}. ${c} + ${d} is 1 less than that.` : `${a} + ${a} = ${2 * a}, and 1 more is ${s}, not ${o}.`]),
+  `${s}. ${a} + ${a} = ${2 * a}, and ${c} + ${d} is 1 more: ${s}.`, { shuffle: true });
+}
+/** "Which is a doubles-plus-one fact?" */
+function nearFact(rnd: Rnd, level: Level, a: number): Question {
+  const right = `${a} + ${a + 1} = ${2 * a + 1}`, cand: [string, string][] = [[`${a} + ${a} = ${2 * a}`, "That is a double, not a double plus one."], [`${a + 1} + ${a + 1} = ${2 * a + 2}`, "That is a double, not a double plus one."]];
+  for (let x = 1; x <= 8; x++) for (const g of [2, 3]) if (x + x + g <= 10) cand.push([`${x} + ${x + g} = ${2 * x + g}`, `${x} and ${x + g} are ${g} apart, not next to each other: it is not a double plus one.`]);
+  return make(level, "Which is a doubles-plus-one fact?", right, shuffled(rnd, cand.filter(([o]) => !o.startsWith("0") && Number(o.split(" = ")[1]) <= 10)).slice(0, 3), `${right}. ${a} + ${a} = ${2 * a}, and ${a} + ${a + 1} is 1 more.`);
+}
+/** "Mei has 9 shells. Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?" (take from, change unknown) */
+function takeChange(rnd: Rnd, level: Level, n: number, k: number): Question {
+  const r = n - k, [N, M] = shuffled(rnd, NAMES), x = noun(rnd), opts = four(rnd, k, 0, 10);
+  const q = pick(rnd, [`${N} has ${of(n, x)}. ${N} gives some to ${M}. Now ${N} has ${r}. How many ${x[1]} did ${N} give away?`,
+    `There are ${birds(n)} on a branch. Some fly away. Now there ${isAre(r)} ${birds(r)}. How many birds flew away?`,
+    `${N} has ${of(n, x)}. ${N} loses some. Now ${N} has ${r}. How many ${x[1]} did ${N} lose?`]);
+  const how = `${r} and ${k} make ${n}, so ${n} ${MINUS} ${r} = ${k}`;
+  return make(level, q, String(k), opts.filter((o) => o !== k).map((o) => [String(o),
+    o === r ? `${r} is how many are left. Find how many were taken: ${how}.` : o === n ? `${n} is how many there were at first. ${cap(how)}.` : `${r} and ${o} make ${r + o}, not ${n}.`]),
+  `${k}. ${cap(how)}: count back from ${n} to ${r}.`, { shuffle: true });
+}
+/** "Which is not a way to make 8?" (three ways that make it, one that does not) */
+function wayNot(rnd: Rnd, level: Level, s: number): Question {
+  const good = shuffled(rnd, Array.from({ length: s - 1 }, (_, i) => `${i + 1} + ${s - i - 1}`)).slice(0, 3);
+  let right = "";
+  while (!right) { const x = int(rnd, 1, 8), y = int(rnd, 1, 9); if (x + y !== s && x + y <= 10 && Math.abs(x + y - s) <= 2) right = `${x} + ${y}`; }
+  const [x, y] = right.split(" + ").map(Number);
+  return make(level, `Which is not a way to make ${s}?`, right, good.map((p) => [p, `${p} makes ${s}: it is a way to make ${s}.`]), `${right}. ${right} makes ${x + y}, not ${s}. The others all make ${s}.`);
+}
+/** "Which subtraction does not make 4?" */
+function wayNotSub(rnd: Rnd, level: Level, r: number): Question {
+  const good = shuffled(rnd, Array.from({ length: 10 - r }, (_, i) => `${r + i + 1} ${MINUS} ${i + 1}`)).slice(0, 3);
+  let right = "";
+  while (!right) { const x = int(rnd, 2, 10), y = int(rnd, 1, x - 1); if (x - y !== r && Math.abs(x - y - r) <= 2) right = `${x} ${MINUS} ${y}`; }
+  const [x, y] = right.split(` ${MINUS} `).map(Number);
+  return make(level, `Which subtraction does not make ${r}?`, right, good.map((p) => [p, `${p} leaves ${r}: it makes ${r}.`]), `${right}. ${right} leaves ${x - y}, not ${r}. The others all leave ${r}.`);
+}
+const lpDiff1 = (rnd: Rnd, i: number): [number, number] => { for (;;) { const [a, b] = lp1(rnd, i); if (a !== b) return [a, b]; } };
+
+const T2 = {
+  lineAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i % 3 === 0 ? lineSentence(rnd, level, a, b, false) : i % 3 === 1 ? sumBlank(rnd, level, a, b, hopsPic(a, b)) : lineLand(rnd, level, a, b, false); }),
+  countOn: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = countOnParts(rnd, i); return i % 2 ? countOnFirst(rnd, level, a, b) : countOnSay(rnd, level, a, b); }),
+  facts: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 2 || i === 5 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b); }),
+  doublesModels: (rnd: Rnd): Question[] => six((i, level) => { const a = dbl(rnd, i), t = pick(rnd, THINGS4);
+    return [() => sumBlank(rnd, level, a, a, sumPic(t, a, a)), () => sentencePick(rnd, level, "What does the model show? Choose the addition sentence.", a, a, { pic: doubleFrame(rnd, a) }), () => doublePick(rnd, level, a),
+      () => sumBlank(rnd, level, a, a, train2(rnd, a, a)), () => sentencePick(rnd, level, "Which addition sentence matches the picture?", a, a, { pic: sumPic(t, a, a) }), () => doublePick(rnd, level, a)][i](); }),
+  doubles: (rnd: Rnd): Question[] => six((i, level) => { const a = dbl(rnd, i); return [() => sumBlank(rnd, level, a, a), () => doublesFact(rnd, level, a), () => sumBlank(rnd, level, a, a), () => doubleMakes(rnd, level, a), () => doublesFact(rnd, level, a), () => doubleMakes(rnd, level, a)][i](); }),
+  nearDoubles: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)] as [number, number])); return i % 3 === 2 ? nearFact(rnd, level, a) : nearDouble(rnd, level, a, (i % 3) as 0 | 1); }),
+  fillTen: (rnd: Rnd): Question[] => [fillTen(rnd, "easy", "lantern", int(rnd, 6, 9), true), emptyBoxes(rnd, "easy", "coin", int(rnd, 6, 9)), fillTen(rnd, "medium", "mooncake", int(rnd, 3, 8), true, true),
+    emptyBoxes(rnd, "medium", "star", int(rnd, 2, 7)), fillTen(rnd, "hard", "coin", int(rnd, 1, 9), false), addendBlank(rnd, "hard", int(rnd, 1, 9), 10)],
+  showTen: (rnd: Rnd): Question[] => { const [e1, e2] = [int(rnd, 5, 8), int(rnd, 4, 8)], [m1, k] = [int(rnd, 6, 9), int(rnd, 1, 4)], h = int(rnd, 6, 9), five5 = int(rnd, 6, 9);
+    return [count(rnd, "easy", "How many coins are on the ten frame?", NOUN.coin, e1, ten(rnd, "coin", e1), 1, 10),
+      whichPic(rnd, "easy", `Which ten frame shows ${e2} stars?`, NOUN.star, e2, (n) => ten(rnd, "star", n), 1, 10, "ten frame"),
+      count(rnd, "medium", "How many mooncakes are on the ten frame?", NOUN.mooncake, m1, ten(rnd, "mooncake", m1, true), 1, 10),
+      sumBlank(rnd, "medium", 5, k, five(k)),
+      whichPic(rnd, "hard", `Which ten frame shows ${h} coins?`, NOUN.coin, h, (n) => ten(rnd, "coin", n, true), 1, 10, "ten frame"),
+      someOf(rnd, "hard", "coin", "mooncake", 5, five5 - 5)]; },
+  anyOrder: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff1(rnd, i); return i % 3 === 0 ? anyOrder(rnd, level, a, b, 0) : i % 3 === 1 ? anyOrder(rnd, level, a, b, 1) : sameSum(rnd, level, a, b); }),
+  relatedAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff1(rnd, i); return i < 2 ? sumBlank(rnd, level, a, b, train2(rnd, a, b)) : i === 4 ? anyOrder(rnd, level, a, b, 1) : twoFacts(rnd, level, a, b); }),
+  countOnBig: (rnd: Rnd): Question[] => six((i, level) => { const [x, y] = countOnParts(rnd, i), [a, b] = [y, x]; // the small part first
+    return i === 5 ? sameSum(rnd, level, a, b) : i % 2 && a !== b ? sumBlank(rnd, level, a, b) : a < b ? countOnBig(rnd, level, a, b) : countOnFirst(rnd, level, a, b); }),
+  lineSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 3 === 0 ? lineSentence(rnd, level, n, k, true) : i % 3 === 1 ? diffBlank(rnd, level, n, k, hopsPic(n, k, true)) : lineLand(rnd, level, n, k, true); }),
+  back12: (rnd: Rnd): Question[] => six((i, level) => { const k = i % 2 ? 2 : 1, n = int(rnd, ...([[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)] as [number, number]));
+    return i < 2 ? diffBlank(rnd, level, n, k) : i < 4 ? countBack1(rnd, level, n, k) : i === 4 ? lineSentence(rnd, level, n, k, true) : diffBlank(rnd, level, n, k, hopsPic(n, k, true)); }),
+  subFacts: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i === 3 ? partBlank(rnd, level, n, k) : i === 5 ? wholeBlank(rnd, level, n, k) : diffBlank(rnd, level, n, k); }),
+  thinkAdd: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 3 === 2 ? thinkAdd(rnd, level, n, k) : related(rnd, level, n - k, k, (i % 2) as 0 | 1, i < 2); }),
+  makeSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 3 === 0 ? wholeBlank(rnd, level, n, k) : i % 3 === 1 ? partBlank(rnd, level, n, k) : waySub(rnd, level, n - k); }),
+  addStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return storyQ(rnd, level, i % 2 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b); }),
+  subStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return storySub(rnd, level, i === 3 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k), n, k); }),
+  changeStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i % 2 ? takeChange(rnd, level, a + b, b) : i === 4 ? addendStory(rnd, level, a, b) : changeQ(rnd, level, a, b); }),
+  takeChange: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return takeChange(rnd, level, n, k); }),
+  make10: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[5, 9], [3, 8], [1, 9]][Math.floor(i / 2)] as [number, number]));
+    return [() => addendBlank(rnd, level, a, 10, ten(rnd, pick(rnd, ["coin", "mooncake", "lantern"] as Thing[]), a)), () => pairMakes(rnd, level, 10), () => wayPick(rnd, level, 10),
+      () => partOf(rnd, level, 10, a), () => addendBlank(rnd, level, a, 10), () => wayNot(rnd, level, 10)][i](); }),
+  waysAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), s = Math.max(4, a + b); return i % 3 === 0 ? wayPick(rnd, level, s) : i % 3 === 1 ? wayNot(rnd, level, s) : addendBlank(rnd, level, a, a + b); }),
+  waysSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), r = Math.min(7, n - k); return i % 3 === 0 ? waySub(rnd, level, r) : i % 3 === 1 ? wayNotSub(rnd, level, r) : partBlank(rnd, level, n, k); }),
+};
+
+const LINE_ADD: IntroPart = { heading: "Number lines", text: "On a number line, each jump forward is one more. Put your finger on the first number and make one jump for each number you add: where you land is the sum." };
+const LINE_SUB: IntroPart = { heading: "Jumping back", text: "Each jump back on a number line is one less. Start at the first number and jump back once for each number you take away: where you land is what is left." };
+const LINE_SENT: IntroPart = { heading: "Matching a sentence", text: "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order." };
+const COUNTON: IntroPart = { heading: "Counting on", text: "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum." };
+const BIGFIRST: IntroPart = { heading: "Start with the greater number", text: "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count." };
+const DOUBLES: IntroPart = { heading: "Doubles", text: "A double adds a number to itself, like 2 + 2. Both groups have the same number of things. A doubles fact is easy to remember once you know it." };
+const NEAR: IntroPart = { heading: "Doubles plus one", text: "When two numbers are next to each other, like 6 and 7, use the double of the smaller number, then add 1 more." };
+const COUNTBACK: IntroPart = { heading: "Counting back", text: "To take away 1 or 2, start at the first number and count back: say the number just before it, then the one before that. The last number you say is what is left." };
+const TAKECHANGE: IntroPart = { heading: "How many were taken?", text: "When a story tells how many there were at first and how many are left, find how many were taken: count back from the first number to what is left, or think addition." };
+const NOTWAY: IntroPart = { heading: "Which is not a way?", text: "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not." };
+const THINK: IntroPart = { heading: "Think addition", text: "To subtract, think of the addition: 7 − 3 is the number that goes with 3 to make 7. Count on from 3 to 7." };
+const exLine = ex("Start at 12 and jump forward 3: thirteen, fourteen, fifteen. 12 + 3 = **15**.");
+const exLineSub = ex("Start at 15 and jump back 2: fourteen, thirteen. 15 − 2 = **13**.");
+const exDouble = ex("6 + 6 is a double: 6 and 6 make **12**.");
+const I2 = {
+  lineAdd: [LINE_ADD, LINE_SENT, SENT, exLine],
+  countOn: [COUNTON, SENT, ex("Count on to add 12 + 3. Start at 12 and say thirteen, fourteen, fifteen: 12 + 3 = **15**.")],
+  facts: [ADD(10), COUNTON, { heading: "A missing part", text: "In 3 + ___ = 7, count on from 3 until you reach 7: how many numbers you count on is the missing part." }, exAdd],
+  doublesModels: [DOUBLES, { heading: "Models", text: "A model of a double shows two groups with the same number of things: two equal rows on a ten frame, two equal groups, or a cube train of two colours with the same number of each." }, SENT, exDouble],
+  doubles: [DOUBLES, SENT, exDouble],
+  nearDoubles: [DOUBLES, NEAR, ex("6 + 7: think 6 + 6 = 12, and 1 more is **13**.")],
+  fillTen: [TENF, TEN, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
+  showTen: [TENF, { heading: "Facts with 5", text: "A full top row of a ten frame is 5. The things on the bottom row are the more: 5 and the more make the number. Count on from five along the bottom row." }, ex("A full top row, a full bottom row and 2 more on another frame: 5 + 5 + 2 = **12**.")],
+  anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: turn a sentence around and the sum stays." }, SENT, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
+  relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colours shows two addition facts: one colour first, or the other colour first. Both make the same number." }, SENT, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
+  countOnBig: [COUNTON, BIGFIRST, ex("2 + 11: start at eleven and count on two, twelve, thirteen. 2 + 11 = **13**.")],
+  lineSub: [LINE_SUB, LINE_SENT, SUBSENT, exLineSub],
+  back12: [COUNTBACK, LINE_SUB, SUBSENT, ex("12 − 2: start at twelve and count back eleven, ten. 12 − 2 = **10**.")],
+  subFacts: [SUB, SUBSENT, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, exSub],
+  thinkAdd: [FACTS, THINK, ex("12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**.")],
+  makeSub: [SUB, { heading: "Ways to make a number", text: "A number can be made by taking away from a greater number in many ways: 6 − 1, 7 − 2 and 8 − 3 all leave 5. Count back to check each one." }, ex("12 − 2 = 10, 13 − 3 = 10 and 15 − 5 = 10: all make **10**.")],
+  addStories: [STORIES1, STORY, ADD(10), exAdd],
+  subStories: [STORIES1, STORY7, SUB, exSub],
+  changeStories: [STORIES1, CHANGE, TAKECHANGE, exChange],
+  takeChange: [STORIES1, TAKECHANGE, FACTS, ex("Kai has 15 apples, gives some away and has 11 left. 11 + 4 = 15, so Kai gave away **4**.")],
+  make10: [TEN, { heading: "Pairs that make 10", text: "Ten can be made in many ways: start with one part and count on to ten to find the other part." }, NOTWAY, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
+  waysAdd: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, NOTWAY, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
+  waysSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number: 6 − 1, 7 − 2 and 8 − 3 all leave 5. Count back to check each one." }, NOTWAY, ex("12 − 2 = 10, 13 − 3 = 10 and 15 − 5 = 10: all make **10**.")],
+};
+
 /** Grade 1 has no voice (owner, 1 Dec 2026): `say` and `speak` are dropped from every question here, in one place. */
 /** A quiz never asks the same question twice (the same words and the same answer): a quiz that would is made again. */
 const silent = (quiz: GkChapter["quiz"]): GkChapter["quiz"] => (rnd) => {
@@ -333,4 +514,12 @@ export const G1: GkChapter[] = [
   C("1.8.1", I1.oneUnknown, T1.oneUnknown), C("1.8.2", I1.addSentences, T1.addSentences), C("1.8.3", I1.subSentences, T1.subSentences), C("1.8.4", I1.trainShows, T1.trainShows),
   C("1.8.5", I1.facts, T1.facts),
   C("1.9.1", I1.addSubStories, T1.addSubStories), C("1.9.2", I1.addModel, T1.addModel), C("1.9.3", I1.subModelPick, T1.subModelPick),
+  C("2.1.1", I2.lineAdd, T2.lineAdd), C("2.1.2", I2.countOn, T2.countOn), C("2.1.3", I2.facts, T2.facts),
+  C("2.2.1", I2.doublesModels, T2.doublesModels), C("2.2.2", I2.doubles, T2.doubles), C("2.3.1", I2.nearDoubles, T2.nearDoubles),
+  C("2.4.1", I2.fillTen, T2.fillTen), C("2.4.2", I2.showTen, T2.showTen),
+  C("2.5.1", I2.anyOrder, T2.anyOrder), C("2.5.2", I2.relatedAdd, T2.relatedAdd), C("2.5.3", I2.countOnBig, T2.countOnBig),
+  C("2.6.1", I2.lineSub, T2.lineSub), C("2.6.2", I2.back12, T2.back12), C("2.6.3", I2.subFacts, T2.subFacts),
+  C("2.7.1", I2.thinkAdd, T2.thinkAdd), C("2.7.2", I2.makeSub, T2.makeSub),
+  C("2.8.1", I2.addStories, T2.addStories), C("2.8.2", I2.subStories, T2.subStories), C("2.8.3", I2.changeStories, T2.changeStories), C("2.8.4", I2.takeChange, T2.takeChange),
+  C("2.9.1", I2.make10, T2.make10), C("2.9.2", I2.waysAdd, T2.waysAdd), C("2.9.3", I2.waysSub, T2.waysSub),
 ];

@@ -91,6 +91,40 @@ function checkG1(q: Question): boolean {
     const [n, k] = nk(q.pic!);
     return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("−") && x === n && y === k && x - y === z; });
   }
+  // ---- Topic 2: number lines, counting on and back, doubles, ways to make a number ----
+  const hop = (p: CountPic | undefined) => { if (!p || p.kind !== "hops") throw new Error("no number line"); return p; };
+  if (q.question === "Which addition sentence does the number line show?") { const h = hop(q.pic); expect(h.back).toBeUndefined();
+    return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("+") && x === h.start && y === h.n && x + y === z; }); }
+  if (q.question === "Which subtraction sentence does the number line show?") { const h = hop(q.pic); expect(h.back).toBe(true);
+    return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("−") && x === h.start && y === h.n && x - y === z; }); }
+  if ((m = /^Start at (\d+) on the number line\. Jump (forward|back) (\d+)\. Where do you land\?$/.exec(q.question))) {
+    expect([hop(q.pic).start, hop(q.pic).n]).toEqual([N(m[1]), 0]);
+    return exactlyOne((o) => N(o) === N(m![1]) + (m![2] === "forward" ? 1 : -1) * N(m![3]));
+  }
+  if ((m = /^(\d+) ([+−]) (\d+) = ___$/.exec(q.question)) && q.pic?.kind === "hops") {
+    const h = hop(q.pic); expect([h.start, h.n, !!h.back]).toEqual([N(m[1]), N(m[3]), m[2] === "−"]);
+    return exactlyOne((o) => N(o) === N(m![1]) + (m![2] === "+" ? 1 : -1) * N(m![3]));
+  }
+  if ((m = /^Count on to add (\d+) \+ (\d+)\. Start at \1\. Which numbers do you say\?$/.exec(q.question))) {
+    const a = N(m[1]), b = N(m[2]); return exactlyOne((o) => o === Array.from({ length: b }, (_, i) => a + i + 1).join(", "));
+  }
+  if ((m = /^Count on from (\d+) to add \1 \+ (\d+)\. What is \1 \+ \2\?$/.exec(q.question)) || (m = /^To add (\d+) \+ (\d+), start at \2 and count on \1\. What is \1 \+ \2\?$/.exec(q.question)))
+    return exactlyOne((o) => N(o) === N(m![1]) + N(m![2]));
+  if ((m = /^Start at (\d+)\. Count back (\d+)\. Where do you stop\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) - N(m![2]));
+  if (q.question === "Which picture shows a double?") return exactlyOne((o) => { const p = q.optionPics![o] as CountPic; if (p.kind !== "sum") throw new Error("not a sum"); return p.a.length === p.b.length; });
+  if (q.question === "Which is a doubles fact?") return exactlyOne((o) => { const [x, y, z] = nums(o); return x === y && x + y === z; });
+  if (q.question === "Which is a doubles-plus-one fact?") return exactlyOne((o) => { const [x, y, z] = nums(o); return Math.abs(x - y) === 1 && x + y === z; });
+  if ((m = /^Which double makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x === y && x + y === N(m![1]); });
+  if ((m = /^(\d+) \+ \1 = (\d+), so (\d+) \+ (\d+) = ___$/.exec(q.question))) {
+    expect([2 * N(m[1]), Math.abs(N(m[3]) - N(m[4]))]).toEqual([N(m[2]), 1]);
+    return exactlyOne((o) => N(o) === N(m![3]) + N(m![4]));
+  }
+  if ((m = /^(\d+) \+ (\d+) = ___\. Think of the double (\d+) \+ \3\.$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) + N(m![2]));
+  const TAKEN = [/^(\w+) has (\d+) \w+\. \1 gives some to \w+\. Now \1 has (\d+)\. How many \w+ did \1 give away\?$/, /^There are (\d+) birds on a branch\. Some fly away\. Now there (?:is|are) (\d+) birds?\. How many birds flew away\?$/,
+    /^(\w+) has (\d+) \w+\. \1 loses some\. Now \1 has (\d+)\. How many \w+ did \1 lose\?$/];
+  if (TAKEN.some((r) => r.test(q.question))) { const [n, r] = nums(q.question); expect([q.shuffle, r < n]).toEqual([true, true]); return exactlyOne((o) => r + N(o) === n); }
+  if ((m = /^Which is not a way to make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x + y !== N(m![1]); });
+  if ((m = /^Which subtraction does not make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x - y !== N(m![1]); });
   return false;
 }
 

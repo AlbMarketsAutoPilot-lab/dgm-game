@@ -1,0 +1,193 @@
+{
+  "id": "g1-2.6.1",
+  "number": "2.6.1",
+  "name": "Subtraction sentences using number lines - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Jumping back",
+      "text": "Each jump back on a number line is one less. Start at the first number and jump back once for each number you take away: where you land is what is left."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 15 and jump back 2: fourteen, thirteen. 15 − 2 = **13**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "5 − 4 = 1",
+          "wrong": [
+            {
+              "option": "4 − 4 = 0",
+              "text": "4 − 4 = 0 is true, but the number line shows 5 take away 4."
+            },
+            {
+              "option": "5 − 4 = 2",
+              "text": "5 take away 4 leaves 1, not 2."
+            },
+            {
+              "option": "6 − 4 = 2",
+              "text": "6 − 4 = 2 is true, but the number line shows 5 take away 4."
+            }
+          ],
+          "right": "5 − 4 = 1. The number line shows 5 take away 4, and that leaves 1.",
+          "pic": {
+            "kind": "hops",
+            "start": 5,
+            "n": 4,
+            "back": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 − 3 = ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "4 take away 3 leaves 1, not 0: count back from 4, three, two, one."
+            },
+            {
+              "option": "2",
+              "text": "4 take away 3 leaves 1, not 2: count back from 4, three, two, one."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number you take away. Find how many are left: count back from 4, three, two, one."
+            }
+          ],
+          "right": "1. 4 take away 3 leaves 1: count back from 4, three, two, one.",
+          "pic": {
+            "kind": "hops",
+            "start": 4,
+            "n": 3,
+            "back": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 5 on the number line. Jump back 4. Where do you land?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "5 take away 4 leaves 1, not 0: count back from 5, four, three, two, one."
+            },
+            {
+              "option": "2",
+              "text": "5 take away 4 leaves 1, not 2: count back from 5, four, three, two, one."
+            },
+            {
+              "option": "3",
+              "text": "5 take away 4 leaves 1, not 3: count back from 5, four, three, two, one."
+            }
+          ],
+          "right": "1. 5 take away 4 leaves 1: count back from 5, four, three, two, one.",
+          "pic": {
+            "kind": "hops",
+            "start": 5,
+            "n": 0
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "5 − 3 = 2",
+          "wrong": [
+            {
+              "option": "4 − 2 = 2",
+              "text": "4 − 2 = 2 is true, but the number line shows 5 take away 3."
+            },
+            {
+              "option": "4 − 3 = 1",
+              "text": "4 − 3 = 1 is true, but the number line shows 5 take away 3."
+            },
+            {
+              "option": "6 − 3 = 2",
+              "text": "6 take away 3 leaves 3, not 2."
+            }
+          ],
+          "right": "5 − 3 = 2. The number line shows 5 take away 3, and that leaves 2.",
+          "pic": {
+            "kind": "hops",
+            "start": 5,
+            "n": 3,
+            "back": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9 − 4 = ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "9 take away 4 leaves 5, not 6: count back from 9, eight, seven, six, five."
+            },
+            {
+              "option": "7",
+              "text": "9 take away 4 leaves 5, not 7: count back from 9, eight, seven, six, five."
+            },
+            {
+              "option": "8",
+              "text": "9 take away 4 leaves 5, not 8: count back from 9, eight, seven, six, five."
+            }
+          ],
+          "right": "5. 9 take away 4 leaves 5: count back from 9, eight, seven, six, five.",
+          "pic": {
+            "kind": "hops",
+            "start": 9,
+            "n": 4,
+            "back": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 7 on the number line. Jump back 2. Where do you land?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "7 take away 2 leaves 5, not 3: count back from 7, six, five."
+            },
+            {
+              "option": "4",
+              "text": "7 take away 2 leaves 5, not 4: count back from 7, six, five."
+            },
+            {
+              "option": "6",
+              "text": "7 take away 2 leaves 5, not 6: count back from 7, six, five."
+            }
+          ],
+          "right": "5. 7 take away 2 leaves 5: count back from 7, six, five.",
+          "pic": {
+            "kind": "hops",
+            "start": 7,
+            "n": 0
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

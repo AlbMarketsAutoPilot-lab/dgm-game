@@ -3457,4 +3457,4 @@ export type { Rnd, Noun, Story, Opt };
 export { make, four, six, LV, lp, sk, pick, int, two, shuffled, many, of, cap, has, isAre, ex, card, seedOf, oneTrue, pickOne, CUBES, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
   onFrom, countBack, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
   subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, waySub, wordsToSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
-  partOf, pairMakes, related, howManyMore, numSentences, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, APART, FACTS, MATCH, HOWMANY, COUNT2, TRUE1, exAdd, exSub };
+  partOf, pairMakes, related, howManyMore, numSentences, count, whichPic, ten, fillTen, emptyBoxes, someOf, five, anyOrder, sameSum, twoFacts, thinkAdd, W as numberWord, TENF, TEN, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, APART, FACTS, MATCH, HOWMANY, COUNT2, TRUE1, exAdd, exSub };

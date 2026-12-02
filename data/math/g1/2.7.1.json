@@ -1,0 +1,187 @@
+{
+  "id": "g1-2.7.1",
+  "number": "2.7.1",
+  "name": "Use addition to subtract - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Related facts",
+      "text": "Addition and subtraction use the same three numbers: two parts and the whole. If the parts make the whole, then the whole take away one part leaves the other part."
+    },
+    {
+      "heading": "Think addition",
+      "text": "To subtract, think of the addition: 7 − 3 is the number that goes with 3 to make 7. Count on from 3 to 7."
+    },
+    {
+      "heading": "Example",
+      "text": "12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 + 4 = 5, so 5 − 4 = ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is not one of the parts: 1 and 4 make 5."
+            },
+            {
+              "option": "3",
+              "text": "3 is not one of the parts: 1 and 4 make 5."
+            },
+            {
+              "option": "4",
+              "text": "4 is the other part. The two parts are 1 and 4, and together they make 5."
+            }
+          ],
+          "right": "1. 1 and 4 make 5, so 5 − 4 = 1: the same three numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 − 3 = 2, so 2 + ___ = 5",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is not one of the parts: 3 and 2 make 5."
+            },
+            {
+              "option": "2",
+              "text": "2 is the other part. The two parts are 3 and 2, and together they make 5."
+            },
+            {
+              "option": "4",
+              "text": "4 is not one of the parts: 3 and 2 make 5."
+            }
+          ],
+          "right": "3. 3 and 2 make 5, so 2 + 3 = 5: the same three numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To find 5 − 3, think 3 + ___ = 5. What is 5 − 3?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "3 + 0 = 3, not 5."
+            },
+            {
+              "option": "1",
+              "text": "3 + 1 = 4, not 5."
+            },
+            {
+              "option": "3",
+              "text": "3 + 3 = 6, not 5."
+            }
+          ],
+          "right": "2. 3 + 2 = 5, so 5 − 3 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 − 2 = 3, so 3 + ___ = 5",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 is not one of the parts: 2 and 3 make 5."
+            },
+            {
+              "option": "1",
+              "text": "1 is not one of the parts: 2 and 3 make 5."
+            },
+            {
+              "option": "3",
+              "text": "3 is the other part. The two parts are 2 and 3, and together they make 5."
+            }
+          ],
+          "right": "2. 2 and 3 make 5, so 3 + 2 = 5: the same three numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 2 = 8, so 8 − 2 = ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is not one of the parts: 6 and 2 make 8."
+            },
+            {
+              "option": "5",
+              "text": "5 is not one of the parts: 6 and 2 make 8."
+            },
+            {
+              "option": "7",
+              "text": "7 is not one of the parts: 6 and 2 make 8."
+            }
+          ],
+          "right": "6. 6 and 2 make 8, so 8 − 2 = 6: the same three numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To find 7 − 6, think 6 + ___ = 7. What is 7 − 6?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "6 + 0 = 6, not 7."
+            },
+            {
+              "option": "2",
+              "text": "6 + 2 = 8, not 7."
+            },
+            {
+              "option": "3",
+              "text": "6 + 3 = 9, not 7."
+            }
+          ],
+          "right": "1. 6 + 1 = 7, so 7 − 6 = 1.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
