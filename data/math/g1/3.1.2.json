@@ -1,0 +1,153 @@
+{
+  "id": "g1-3.1.2",
+  "number": "3.1.2",
+  "name": "Add by counting on - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting on",
+      "text": "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum."
+    },
+    {
+      "heading": "Start with the greater number",
+      "text": "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count on to add 10 + 1. Start at 10. Which numbers do you say?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "You said 10 again. Start at 10 and say only the next numbers."
+            },
+            {
+              "option": "12",
+              "text": "You skipped 11. Say every number after 10."
+            },
+            {
+              "option": "11, 12",
+              "text": "You counted on 2 times. Count on only 1."
+            }
+          ],
+          "right": "11. Start at 10 and count on 1: eleven. 10 + 1 = 11."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count on from 11 to add 11 + 1. What is 11 + 1?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is only the 11. Add the 1 too: count on from 11, twelve."
+            },
+            {
+              "option": "13",
+              "text": "11 and 1 make 12, not 13: count on from 11, twelve."
+            },
+            {
+              "option": "14",
+              "text": "11 and 1 make 12, not 14: count on from 11, twelve."
+            }
+          ],
+          "right": "12. 11 and 1 make 12: count on from 11, twelve."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 2 + 12, start at 12 and count on 2. What is 2 + 12?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "12 and 2 make 14, not 15: count on from 12, thirteen, fourteen."
+            },
+            {
+              "option": "16",
+              "text": "12 and 2 make 14, not 16: count on from 12, thirteen, fourteen."
+            },
+            {
+              "option": "17",
+              "text": "12 and 2 make 14, not 17: count on from 12, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 12 and 2 make 14: count on from 12, thirteen, fourteen."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count on to add 11 + 2. Start at 11. Which numbers do you say?",
+          "answer": "12, 13",
+          "wrong": [
+            {
+              "option": "13, 14",
+              "text": "You skipped 12. Say every number after 11."
+            },
+            {
+              "option": "12",
+              "text": "You counted on only 1 time. Count on 2."
+            },
+            {
+              "option": "12, 13, 14",
+              "text": "You counted on 3 times. Count on only 2."
+            }
+          ],
+          "right": "12, 13. Start at 11 and count on 2: twelve, thirteen. 11 + 2 = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count on from 11 to add 11 + 3. What is 11 + 3?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is only the 11. Add the 3 too: count on from 11, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "12",
+              "text": "11 and 3 make 14, not 12: count on from 11, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "13",
+              "text": "11 and 3 make 14, not 13: count on from 11, twelve, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 11 and 3 make 14: count on from 11, twelve, thirteen, fourteen."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 4 + 12, start at 12 and count on 4. What is 4 + 12?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "12 and 4 make 16, not 14: count on from 12, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "15",
+              "text": "12 and 4 make 16, not 15: count on from 12, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "17",
+              "text": "12 and 4 make 16, not 17: count on from 12, thirteen, fourteen, fifteen, sixteen."
+            }
+          ],
+          "right": "16. 12 and 4 make 16: count on from 12, thirteen, fourteen, fifteen, sixteen."
+        }
+      ]
+    }
+  ]
+}

@@ -818,6 +818,15 @@ rules for M9:
   the change unknown ("Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?", "Some fly away", "loses
   some"), ways to make a number with "Which is not a way to make 8?" and "Which subtraction does not make 4?". The
   introductions never list the doubles facts the questions ask (their example is 6 + 6 = 12).
+- **Grade 1, Topic 3 "Addition Facts to 20: Use Strategies"** (owner's list, 18 chapters 3.1.1 to 3.9.2, none created;
+  the images of Lessons 3-3 and 3-7 end at 3.3.3 and 3.7.2, taken as their last chapters). Sums to 20: the shared
+  question makers of `src/math/gk.ts` and `src/math/g1.ts` got a range setting (`hi`, 10 by default, so no earlier
+  chapter changed); levels: sums easy 8–12, medium 11–15, hard 14–19, each part 2 to 10. Pictures: the number line with
+  jumps now also goes to 20; two ten frames one above the other show sums, doubles to 10 + 10 and stories. Question
+  kinds added: make 10 to add ("Move 2 coins to fill the top ten frame. 8 + 5 = 10 + ___", "To add 8 + 5, first make 10.
+  8 + ___ = 10", "Which shows how to make 10 to add 8 + 5?": only 10 + 3 has the same sum), doubles and doubles plus
+  one to 20, "Which number sentence is true?" (one true addition or subtraction to 20, three false by 1 or 2). The
+  introductions use examples past 20 (21 + 3, 9 + 12 = 21, 11 + 11) so they never answer a question.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

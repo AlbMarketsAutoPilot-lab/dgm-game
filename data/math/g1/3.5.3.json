@@ -1,0 +1,155 @@
+{
+  "id": "g1-3.5.3",
+  "number": "3.5.3",
+  "name": "Complete the addition sentence to make ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make 10 to add",
+      "text": "Fill a ten first: find how many the first number needs to make 10, and take them from the second number. Add what is left to 10: adding to 10 is easy."
+    },
+    {
+      "heading": "Example",
+      "text": "9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "8 + 3 = 10 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the part that makes 10. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            },
+            {
+              "option": "3",
+              "text": "3 is all of the second number, but 2 of it went to make 10. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, but 8 + 3 = 11. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            }
+          ],
+          "right": "1. 8 + 2 = 10, and 3 − 2 = 1 is left: 8 + 3 = 10 + 1 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 9 + 2, first make 10. 9 + ___ = 10",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the whole second number. Take only what fills the ten: 9 + 1 = 10."
+            },
+            {
+              "option": "3",
+              "text": "9 + 3 = 12, not 10."
+            },
+            {
+              "option": "4",
+              "text": "9 + 4 = 13, not 10."
+            }
+          ],
+          "right": "1. 9 + 1 = 10: count on from 9 to ten. Then add the 1 that is left.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 5 = 10 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 8 + 5 = 13. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            },
+            {
+              "option": "2",
+              "text": "2 is the part that makes 10. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, but 8 + 5 = 13. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            }
+          ],
+          "right": "3. 8 + 2 = 10, and 5 − 2 = 3 are left: 8 + 5 = 10 + 3 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 7 + 5, first make 10. 7 + ___ = 10",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "7 + 1 = 8, not 10."
+            },
+            {
+              "option": "2",
+              "text": "7 + 2 = 9, not 10."
+            },
+            {
+              "option": "4",
+              "text": "7 + 4 = 11, not 10."
+            }
+          ],
+          "right": "3. 7 + 3 = 10: count on from 7 to ten. Then add the 2 that are left.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 8 = 10 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 6 + 8 = 14. 6 + 4 = 10, and 8 − 4 = 4 are left."
+            },
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, but 6 + 8 = 14. 6 + 4 = 10, and 8 − 4 = 4 are left."
+            },
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, but 6 + 8 = 14. 6 + 4 = 10, and 8 − 4 = 4 are left."
+            }
+          ],
+          "right": "4. 6 + 4 = 10, and 8 − 4 = 4 are left: 6 + 8 = 10 + 4 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 7 + 7, first make 10. 7 + ___ = 10",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "7 + 0 = 7, not 10."
+            },
+            {
+              "option": "1",
+              "text": "7 + 1 = 8, not 10."
+            },
+            {
+              "option": "2",
+              "text": "7 + 2 = 9, not 10."
+            }
+          ],
+          "right": "3. 7 + 3 = 10: count on from 7 to ten. Then add the 4 that are left.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "id": "g1-3.3.1",
+  "number": "3.3.1",
+  "name": "Add doubles - with models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Doubles to 20",
+      "text": "A double adds a number to itself. On two ten frames, a double fills both frames the same way. Learn the doubles: they help with other facts."
+    },
+    {
+      "heading": "Models",
+      "text": "Two ten frames, one above the other: a double has the same number on each frame. Count one frame, then count on with the other."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 3 + 2 = 5 says that 3 and 2 make 5. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Example",
+      "text": "11 + 11 is a double: **22**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 + 4 = ___",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "4 and 4 make 8, not 7: count on from 4, five, six, seven, eight."
+            },
+            {
+              "option": "9",
+              "text": "4 and 4 make 8, not 9: count on from 4, five, six, seven, eight."
+            },
+            {
+              "option": "10",
+              "text": "4 and 4 make 8, not 10: count on from 4, five, six, seven, eight."
+            }
+          ],
+          "right": "8. 4 and 4 make 8: count on from 4, five, six, seven, eight.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the model show? Choose the addition sentence.",
+          "answer": "5 + 5 = 10",
+          "wrong": [
+            {
+              "option": "6 + 5 = 10",
+              "text": "6 + 5 makes 11, not 10."
+            },
+            {
+              "option": "5 + 5 = 11",
+              "text": "5 + 5 makes 10, not 11."
+            },
+            {
+              "option": "5 + 6 = 11",
+              "text": "5 + 6 = 11 is true, but the picture shows 5 and 5, not 5 and 6."
+            }
+          ],
+          "right": "5 + 5 = 10. The picture shows 5 and 5, and 5 and 5 make 10.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows a double?",
+          "answer": "6 coins and 6 coins",
+          "wrong": [
+            {
+              "option": "5 coins and 6 coins",
+              "text": "It shows 5 and 6: not the same number, so it is not a double."
+            },
+            {
+              "option": "6 coins and 4 coins",
+              "text": "It shows 6 and 4: not the same number, so it is not a double."
+            },
+            {
+              "option": "8 coins and 6 coins",
+              "text": "It shows 8 and 6: not the same number, so it is not a double."
+            }
+          ],
+          "right": "6 coins and 6 coins. It shows 6 and 6: the same number twice, 6 + 6.",
+          "optionPics": {
+            "6 coins and 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "5 coins and 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "6 coins and 4 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "8 coins and 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 + 5 = ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "5 and 5 make 10, not 9: count on from 5, six, seven, eight, nine, ten."
+            },
+            {
+              "option": "11",
+              "text": "5 and 5 make 10, not 11: count on from 5, six, seven, eight, nine, ten."
+            },
+            {
+              "option": "12",
+              "text": "5 and 5 make 10, not 12: count on from 5, six, seven, eight, nine, ten."
+            }
+          ],
+          "right": "10. 5 and 5 make 10: count on from 5, six, seven, eight, nine, ten.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the model show? Choose the addition sentence.",
+          "answer": "10 + 10 = 20",
+          "wrong": [
+            {
+              "option": "9 + 10 = 19",
+              "text": "9 + 10 = 19 is true, but the picture shows 10 and 10, not 9 and 10."
+            },
+            {
+              "option": "10 + 11 = 20",
+              "text": "10 + 11 makes 21, not 20."
+            },
+            {
+              "option": "10 + 10 = 19",
+              "text": "10 + 10 makes 20, not 19."
+            }
+          ],
+          "right": "10 + 10 = 20. The picture shows 10 and 10, and 10 and 10 make 20.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows a double?",
+          "answer": "8 coins and 8 coins",
+          "wrong": [
+            {
+              "option": "10 coins and 8 coins",
+              "text": "It shows 10 and 8: not the same number, so it is not a double."
+            },
+            {
+              "option": "7 coins and 8 coins",
+              "text": "It shows 7 and 8: not the same number, so it is not a double."
+            },
+            {
+              "option": "6 coins and 8 coins",
+              "text": "It shows 6 and 8: not the same number, so it is not a double."
+            }
+          ],
+          "right": "8 coins and 8 coins. It shows 8 and 8: the same number twice, 8 + 8.",
+          "optionPics": {
+            "8 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "10 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "7 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "6 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

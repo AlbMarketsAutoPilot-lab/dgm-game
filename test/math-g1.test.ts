@@ -15,6 +15,7 @@ const nums = (t: string) => (t.match(/\d+/g) ?? []).map(N);
 const partsOf = (p: CountPic): number[] => {
   if (p.kind === "sum") return [p.a.length, p.b.length];
   if (p.kind === "cubes") { const l = p.towers.flat(); return [...new Set(l)].map((c) => l.filter((x) => x === c).length); }
+  if (p.kind === "frame" && p.cells.length === 20) return [p.cells.slice(0, 10).filter(Boolean).length, p.cells.slice(10).filter(Boolean).length];
   throw new Error(`no parts in ${p.kind}`);
 };
 const nk = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; throw new Error(`no taking away in ${p.kind}`); };
@@ -111,7 +112,7 @@ function checkG1(q: Question): boolean {
   if ((m = /^Count on from (\d+) to add \1 \+ (\d+)\. What is \1 \+ \2\?$/.exec(q.question)) || (m = /^To add (\d+) \+ (\d+), start at \2 and count on \1\. What is \1 \+ \2\?$/.exec(q.question)))
     return exactlyOne((o) => N(o) === N(m![1]) + N(m![2]));
   if ((m = /^Start at (\d+)\. Count back (\d+)\. Where do you stop\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) - N(m![2]));
-  if (q.question === "Which picture shows a double?") return exactlyOne((o) => { const p = q.optionPics![o] as CountPic; if (p.kind !== "sum") throw new Error("not a sum"); return p.a.length === p.b.length; });
+  if (q.question === "Which picture shows a double?") return exactlyOne((o) => { const p = q.optionPics![o] as CountPic; const [x, y] = partsOf(p); return x === y; });
   if (q.question === "Which is a doubles fact?") return exactlyOne((o) => { const [x, y, z] = nums(o); return x === y && x + y === z; });
   if (q.question === "Which is a doubles-plus-one fact?") return exactlyOne((o) => { const [x, y, z] = nums(o); return Math.abs(x - y) === 1 && x + y === z; });
   if ((m = /^Which double makes (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x === y && x + y === N(m![1]); });
@@ -125,6 +126,16 @@ function checkG1(q: Question): boolean {
   if (TAKEN.some((r) => r.test(q.question))) { const [n, r] = nums(q.question); expect([q.shuffle, r < n]).toEqual([true, true]); return exactlyOne((o) => r + N(o) === n); }
   if ((m = /^Which is not a way to make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x + y !== N(m![1]); });
   if ((m = /^Which subtraction does not make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x - y !== N(m![1]); });
+  // ---- Topic 3: make 10 to add, which sentence is true ----
+  if ((m = /^(?:Move (\d+) \w+ to fill the top ten frame\. )?(\d+) \+ (\d+) = 10 \+ ___$/.exec(q.question))) {
+    const [a, b] = [N(m[2]), N(m[3])];
+    expect([a + b > 10, a < 10]).toEqual([true, true]);
+    if (m[1]) expect([N(m[1]), ...partsOf(q.pic!)]).toEqual([10 - a, a, b]);
+    return exactlyOne((o) => 10 + N(o) === a + b);
+  }
+  if ((m = /^To add (\d+) \+ (\d+), first make 10\. \1 \+ ___ = 10$/.exec(q.question))) { if (q.pic) expect(partsOf(q.pic)).toEqual([N(m[1]), N(m[2])]); return exactlyOne((o) => N(o) + N(m![1]) === 10); }
+  if ((m = /^Which shows how to make 10 to add (\d+) \+ (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [t, x] = nums(o); return t === 10 && 10 + x === N(m![1]) + N(m![2]); });
+  if (q.question === "Which number sentence is true?") return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("+") ? x + y === z : x - y === z; });
   return false;
 }
 

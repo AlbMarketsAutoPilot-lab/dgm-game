@@ -1,0 +1,159 @@
+{
+  "id": "g1-3.1.3",
+  "number": "3.1.3",
+  "name": "Addition facts - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 20."
+    },
+    {
+      "heading": "Counting on",
+      "text": "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum."
+    },
+    {
+      "heading": "A missing part",
+      "text": "In 12 + ___ = 21, count on from 12 until you reach 21: how many numbers you count on is the missing part."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 + 9 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "2 and 9 make 11, not 10: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+            },
+            {
+              "option": "12",
+              "text": "2 and 9 make 11, not 12: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+            },
+            {
+              "option": "13",
+              "text": "2 and 9 make 11, not 13: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+            }
+          ],
+          "right": "11. 2 and 9 make 11: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10 + 2 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is only the 10. Add the 2 too: count on from 10, eleven, twelve."
+            },
+            {
+              "option": "11",
+              "text": "10 and 2 make 12, not 11: count on from 10, eleven, twelve."
+            },
+            {
+              "option": "13",
+              "text": "10 and 2 make 12, not 13: count on from 10, eleven, twelve."
+            }
+          ],
+          "right": "12. 10 and 2 make 12: count on from 10, eleven, twelve."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 + ___ = 14",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "9 + 3 = 12, not 14."
+            },
+            {
+              "option": "4",
+              "text": "9 + 4 = 13, not 14."
+            },
+            {
+              "option": "6",
+              "text": "9 + 6 = 15, not 14."
+            }
+          ],
+          "right": "5. 9 + 5 = 14: count on from 9 to 14, ten, eleven, twelve, thirteen, fourteen: that is 5 numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 + 8 = ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "7 and 8 make 15, not 13: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "14",
+              "text": "7 and 8 make 15, not 14: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "16",
+              "text": "7 and 8 make 15, not 16: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            }
+          ],
+          "right": "15. 7 and 8 make 15: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 8 = ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "6 and 8 make 14, not 11: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "12",
+              "text": "6 and 8 make 14, not 12: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "13",
+              "text": "6 and 8 make 14, not 13: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 6 and 8 make 14: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + ___ = 14",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "7 + 4 = 11, not 14."
+            },
+            {
+              "option": "5",
+              "text": "7 + 5 = 12, not 14."
+            },
+            {
+              "option": "6",
+              "text": "7 + 6 = 13, not 14."
+            }
+          ],
+          "right": "7. 7 + 7 = 14: count on from 7 to 14, eight, nine, ten, eleven, twelve, thirteen, fourteen: that is 7 numbers.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

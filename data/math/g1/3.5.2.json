@@ -1,0 +1,309 @@
+{
+  "id": "g1-3.5.2",
+  "number": "3.5.2",
+  "name": "Complete the addition sentence to make ten - with models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make 10 to add",
+      "text": "Fill a ten first: find how many the first number needs to make 10, and take them from the second number. Add what is left to 10: adding to 10 is easy."
+    },
+    {
+      "heading": "With ten frames",
+      "text": "Move things from the bottom frame to fill the top frame. The full top frame is 10; count what is left on the bottom."
+    },
+    {
+      "heading": "Example",
+      "text": "9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Move 2 mooncakes to fill the top ten frame. 8 + 3 = 10 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the part that makes 10. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            },
+            {
+              "option": "3",
+              "text": "3 is all of the second number, but 2 of it went to make 10. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, but 8 + 3 = 11. 8 + 2 = 10, and 3 − 2 = 1 is left."
+            }
+          ],
+          "right": "1. 8 + 2 = 10, and 3 − 2 = 1 is left: 8 + 3 = 10 + 1 = 11.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 9 + 2, first make 10. 9 + ___ = 10",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the whole second number. Take only what fills the ten: 9 + 1 = 10."
+            },
+            {
+              "option": "3",
+              "text": "9 + 3 = 12, not 10."
+            },
+            {
+              "option": "4",
+              "text": "9 + 4 = 13, not 10."
+            }
+          ],
+          "right": "1. 9 + 1 = 10: count on from 9 to ten. Then add the 1 that is left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Move 3 mooncakes to fill the top ten frame. 7 + 8 = 10 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the part that makes 10. 7 + 3 = 10, and 8 − 3 = 5 are left."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, but 7 + 8 = 15. 7 + 3 = 10, and 8 − 3 = 5 are left."
+            },
+            {
+              "option": "6",
+              "text": "10 + 6 = 16, but 7 + 8 = 15. 7 + 3 = 10, and 8 − 3 = 5 are left."
+            }
+          ],
+          "right": "5. 7 + 3 = 10, and 8 − 3 = 5 are left: 7 + 8 = 10 + 5 = 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Move 4 coins to fill the top ten frame. 6 + 7 = 10 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "10 + 0 = 10, but 6 + 7 = 13. 6 + 4 = 10, and 7 − 4 = 3 are left."
+            },
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 6 + 7 = 13. 6 + 4 = 10, and 7 − 4 = 3 are left."
+            },
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, but 6 + 7 = 13. 6 + 4 = 10, and 7 − 4 = 3 are left."
+            }
+          ],
+          "right": "3. 6 + 4 = 10, and 7 − 4 = 3 are left: 6 + 7 = 10 + 3 = 13.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 7 + 7, first make 10. 7 + ___ = 10",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "7 + 1 = 8, not 10."
+            },
+            {
+              "option": "2",
+              "text": "7 + 2 = 9, not 10."
+            },
+            {
+              "option": "4",
+              "text": "7 + 4 = 11, not 10."
+            }
+          ],
+          "right": "3. 7 + 3 = 10: count on from 7 to ten. Then add the 4 that are left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Move 3 coins to fill the top ten frame. 7 + 7 = 10 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, but 7 + 7 = 14. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            },
+            {
+              "option": "3",
+              "text": "3 is the part that makes 10. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            },
+            {
+              "option": "5",
+              "text": "10 + 5 = 15, but 7 + 7 = 14. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            }
+          ],
+          "right": "4. 7 + 3 = 10, and 7 − 3 = 4 are left: 7 + 7 = 10 + 4 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

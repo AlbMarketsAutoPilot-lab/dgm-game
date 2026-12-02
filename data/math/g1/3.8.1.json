@@ -1,0 +1,307 @@
+{
+  "id": "g1-3.8.1",
+  "number": "3.8.1",
+  "name": "Addition word problems with models - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Models",
+      "text": "Two ten frames show a story: the first group on the top frame, the second on the bottom one. Count the full frame as 10, then count on."
+    },
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 20."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 2 mooncakes in a box. Mei puts in 9 more. How many mooncakes are in the box now?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is only the 9 more. Add what was in the box too: count on from 9, ten, eleven."
+            },
+            {
+              "option": "10",
+              "text": "2 and 9 make 11, not 10: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+            },
+            {
+              "option": "12",
+              "text": "2 and 9 make 11, not 12: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven."
+            }
+          ],
+          "right": "11. 2 and 9 make 11: count on from 2, three, four, five, six, seven, eight, nine, ten, eleven.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 2 mooncakes. Ana gives Sam 8 more. How many mooncakes does Sam have now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "2 and 8 make 10, not 7: count on from 2, three, four, five, six, seven, eight, nine, ten."
+            },
+            {
+              "option": "8",
+              "text": "8 is only the 8 Ana gave. Add what Sam had too: count on from 8, nine, ten."
+            },
+            {
+              "option": "9",
+              "text": "2 and 8 make 10, not 9: count on from 2, three, four, five, six, seven, eight, nine, ten."
+            }
+          ],
+          "right": "10. 2 and 8 make 10: count on from 2, three, four, five, six, seven, eight, nine, ten.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 5 mooncakes. Ana gives Sam 6 more. Which addition sentence matches the story?",
+          "answer": "5 + 6 = 11",
+          "wrong": [
+            {
+              "option": "4 + 6 = 10",
+              "text": "4 + 6 = 10 is true, but the story has 5 and 6, not 4 and 6."
+            },
+            {
+              "option": "6 + 6 = 12",
+              "text": "6 + 6 = 12 is true, but the story has 5 and 6, not 6 and 6."
+            },
+            {
+              "option": "5 + 6 = 12",
+              "text": "5 + 6 makes 11, not 12."
+            }
+          ],
+          "right": "5 + 6 = 11. The story has 5 and 6, and 5 and 6 make 11.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 4 coins in a box. Tao puts in 9 more. How many coins are in the box now?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "4 and 9 make 13, not 10: count on from 4, five, six, seven, eight, nine, ten, eleven, twelve, thirteen."
+            },
+            {
+              "option": "11",
+              "text": "4 and 9 make 13, not 11: count on from 4, five, six, seven, eight, nine, ten, eleven, twelve, thirteen."
+            },
+            {
+              "option": "12",
+              "text": "4 and 9 make 13, not 12: count on from 4, five, six, seven, eight, nine, ten, eleven, twelve, thirteen."
+            }
+          ],
+          "right": "13. 4 and 9 make 13: count on from 4, five, six, seven, eight, nine, ten, eleven, twelve, thirteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 10 mooncakes in a box. Mei puts in 9 more. How many mooncakes are in the box now?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "10 and 9 make 19, not 17: count on from 10, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen."
+            },
+            {
+              "option": "18",
+              "text": "10 and 9 make 19, not 18: count on from 10, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen."
+            },
+            {
+              "option": "20",
+              "text": "10 and 9 make 19, not 20: count on from 10, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen."
+            }
+          ],
+          "right": "19. 10 and 9 make 19: count on from 10, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 4 lanterns on the table. Lea puts 10 more on the table. Which addition sentence matches the story?",
+          "answer": "4 + 10 = 14",
+          "wrong": [
+            {
+              "option": "4 + 9 = 13",
+              "text": "4 + 9 = 13 is true, but the story has 4 and 10, not 4 and 9."
+            },
+            {
+              "option": "4 + 11 = 15",
+              "text": "4 + 11 = 15 is true, but the story has 4 and 10, not 4 and 11."
+            },
+            {
+              "option": "3 + 10 = 13",
+              "text": "3 + 10 = 13 is true, but the story has 4 and 10, not 3 and 10."
+            }
+          ],
+          "right": "4 + 10 = 14. The story has 4 and 10, and 4 and 10 make 14.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

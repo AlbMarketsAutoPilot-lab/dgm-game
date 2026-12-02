@@ -1,0 +1,155 @@
+{
+  "id": "g1-3.6.1",
+  "number": "3.6.1",
+  "name": "Make ten to add",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make 10 to add",
+      "text": "Fill a ten first: find how many the first number needs to make 10, and take them from the second number. Add what is left to 10: adding to 10 is easy."
+    },
+    {
+      "heading": "Which way?",
+      "text": "Only one way of making 10 has the same sum as the sentence: 10 and what is left after the ten is full."
+    },
+    {
+      "heading": "Example",
+      "text": "9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows how to make 10 to add 8 + 3?",
+          "answer": "10 + 1",
+          "wrong": [
+            {
+              "option": "10 + 2",
+              "text": "10 + 2 = 12, but 8 + 3 = 11."
+            },
+            {
+              "option": "10 + 0",
+              "text": "10 + 0 = 10, but 8 + 3 = 11."
+            },
+            {
+              "option": "10 + 3",
+              "text": "10 + 3 = 13, but 8 + 3 = 11."
+            }
+          ],
+          "right": "10 + 1. 8 + 2 = 10, and 3 − 2 = 1 more: 10 + 1 = 11."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "8 + 5 = 10 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 8 + 5 = 13. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            },
+            {
+              "option": "2",
+              "text": "2 is the part that makes 10. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            },
+            {
+              "option": "4",
+              "text": "10 + 4 = 14, but 8 + 5 = 13. 8 + 2 = 10, and 5 − 2 = 3 are left."
+            }
+          ],
+          "right": "3. 8 + 2 = 10, and 5 − 2 = 3 are left: 8 + 5 = 10 + 3 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 6 = ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "8 and 6 make 14, not 12: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "13",
+              "text": "8 and 6 make 14, not 13: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "15",
+              "text": "8 and 6 make 14, not 15: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 8 and 6 make 14: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows how to make 10 to add 9 + 4?",
+          "answer": "10 + 3",
+          "wrong": [
+            {
+              "option": "10 + 4",
+              "text": "10 + 4 = 14, but 9 + 4 = 13."
+            },
+            {
+              "option": "10 + 2",
+              "text": "10 + 2 = 12, but 9 + 4 = 13."
+            },
+            {
+              "option": "10 + 5",
+              "text": "10 + 5 = 15, but 9 + 4 = 13."
+            }
+          ],
+          "right": "10 + 3. 9 + 1 = 10, and 4 − 1 = 3 more: 10 + 3 = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 7 = 10 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 7 + 7 = 14. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            },
+            {
+              "option": "2",
+              "text": "10 + 2 = 12, but 7 + 7 = 14. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            },
+            {
+              "option": "3",
+              "text": "3 is the part that makes 10. 7 + 3 = 10, and 7 − 3 = 4 are left."
+            }
+          ],
+          "right": "4. 7 + 3 = 10, and 7 − 3 = 4 are left: 7 + 7 = 10 + 4 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 9 = ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "6 and 9 make 15, not 16: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "17",
+              "text": "6 and 9 make 15, not 17: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "18",
+              "text": "6 and 9 make 15, not 18: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            }
+          ],
+          "right": "15. 6 and 9 make 15: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+        }
+      ]
+    }
+  ]
+}

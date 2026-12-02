@@ -1426,36 +1426,36 @@ function addWrong(a: number, b: number, o: number, first: string, second: string
   return `${a} and ${b} make ${a + b}, not ${o}: count on from ${a}, ${onFrom(a, b)}.`;
 }
 /** "How many … in all?" (or another question) whose answer is a + b. */
-function addQ(rnd: Rnd, level: Level, question: string, a: number, b: number, first: string, second: string, extra: Partial<Question> = {}): Question {
-  const s = a + b, opts = four(rnd, s, 0, 10);
+function addQ(rnd: Rnd, level: Level, question: string, a: number, b: number, first: string, second: string, extra: Partial<Question> = {}, hi = 10): Question {
+  const s = a + b, opts = four(rnd, s, 0, hi);
   return make(level, question, String(s), opts.filter((o) => o !== s).map((o) => [String(o), addWrong(a, b, o, first, second)]),
     `${s}. ${a} and ${b} make ${s}: count on from ${a}, ${onFrom(a, b)}.`, extra);
 }
 /** "3 + 2 = ___" */
-const sumBlank = (rnd: Rnd, level: Level, a: number, b: number, pic?: CountPic) => addQ(rnd, level, `${a} + ${b} = ___`, a, b, `the ${a}`, `the ${b}`, pic ? { pic } : {});
+const sumBlank = (rnd: Rnd, level: Level, a: number, b: number, pic?: CountPic, hi = 10) => addQ(rnd, level, `${a} + ${b} = ___`, a, b, `the ${a}`, `the ${b}`, pic ? { pic } : {}, hi);
 /** "3 + ___ = 7" */
-function addendBlank(rnd: Rnd, level: Level, a: number, s: number, pic?: CountPic): Question {
-  const b = s - a, opts = four(rnd, b, 0, 10);
+function addendBlank(rnd: Rnd, level: Level, a: number, s: number, pic?: CountPic, hi = 10): Question {
+  const b = s - a, opts = four(rnd, b, 0, hi);
   return make(level, `${a} + ___ = ${s}`, String(b), opts.filter((o) => o !== b).map((o) => [String(o), o === s ? `${s} is the whole. Find the part that goes with ${a} to make ${s}.` : `${a} + ${o} = ${a + o}, not ${s}.`]),
     `${b}. ${a} + ${b} = ${s}: count on from ${a} to ${s}, ${onFrom(a, b)}: that is ${b} ${b === 1 ? "number" : "numbers"}.`, { shuffle: true, ...(pic ? { pic } : {}) });
 }
 /** "Which addition sentence matches the picture?": one true sentence with the picture's parts; the others false, or true
  * but with other parts. */
-function sentencePick(rnd: Rnd, level: Level, question: string, a: number, b: number, extra: Partial<Question> = {}): Question {
+function sentencePick(rnd: Rnd, level: Level, question: string, a: number, b: number, extra: Partial<Question> = {}, hi = 10): Question {
   const s = a + b, right = `${a} + ${b} = ${s}`, seen = new Set([right, `${b} + ${a} = ${s}`]), wrong: [string, string][] = [];
   const tries: [number, number, number][] = shuffled(rnd, [[a, b, s + 1], [a, b, s - 1], [a + 1, b, s + 1], [a, b + 1, s + 1], [a - 1, b, s - 1], [a, b - 1, s - 1], [a + 1, b, s], [a, b + 1, s], [a - 1, b + 1, s]]);
   for (const [x, y, z] of tries) {
     const t = `${x} + ${y} = ${z}`;
-    if (wrong.length === 3 || x < 0 || y < 0 || z < 0 || z > 10 || seen.has(t)) continue;
+    if (wrong.length === 3 || x < 0 || y < 0 || z < 0 || z > hi || seen.has(t)) continue;
     seen.add(t);
     wrong.push([t, x + y !== z ? `${x} + ${y} makes ${x + y}, not ${z}.` : `${t} is true, but the picture shows ${a} and ${b}, not ${x} and ${y}.`]);
   }
   return make(level, question, right, wrong, `${right}. The picture shows ${a} and ${b}, and ${a} and ${b} make ${s}.`, extra);
 }
 /** "Which is a way to make 7?" ("3 + 4"; the others make other numbers). */
-function wayPick(rnd: Rnd, level: Level, s: number): Question {
-  const a = int(rnd, 1, s - 1), right = `${a} + ${s - a}`, bad = new Set<string>();
-  while (bad.size < 3) { const x = int(rnd, 1, 8), y = int(rnd, 1, 9); if (x + y !== s && x + y <= 10) bad.add(`${x} + ${y}`); }
+function wayPick(rnd: Rnd, level: Level, s: number, hi = 10): Question {
+  const a = hi === 10 ? int(rnd, 1, s - 1) : int(rnd, Math.max(1, s - 10), Math.min(10, s - 1)), right = `${a} + ${s - a}`, bad = new Set<string>();
+  while (bad.size < 3) { const x = int(rnd, 1, hi === 10 ? 8 : 10), y = int(rnd, 1, hi === 10 ? 9 : 10); if (x + y !== s && x + y <= hi && (hi === 10 || Math.abs(x + y - s) <= 3)) bad.add(`${x} + ${y}`); }
   return make(level, `Which is a way to make ${s}?`, right, [...bad].map((p) => { const [x, y] = p.split(" + ").map(Number); return [p, `${p} makes ${x + y}, not ${s}.`]; }),
     `${right}. ${a} + ${s - a} = ${s}.`);
 }
@@ -1497,10 +1497,10 @@ function putTogetherStory(rnd: Rnd, a: number, b: number): Story {
 }
 /** Word problems have no voice (owner, 30 Nov 2026: their names, things and numbers would make thousands of clips; a parent reads them). */
 const NO_VOICE = { say: undefined };
-const storyQ = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}) => addQ(rnd, level, st.q, a, b, st.first, st.second, { ...extra, ...NO_VOICE });
+const storyQ = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}, hi = 10) => addQ(rnd, level, st.q, a, b, st.first, st.second, { ...extra, ...NO_VOICE }, hi);
 /** A story and its addition sentence: "Which addition sentence matches the story?" */
-const storySentence = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}) => {
-  const q = sentencePick(rnd, level, `${st.q.replace(/ How many .*$/, "")} Which addition sentence matches the story?`, a, b, { ...extra, ...NO_VOICE });
+const storySentence = (rnd: Rnd, level: Level, st: Story, a: number, b: number, extra: Partial<Question> = {}, hi = 10) => {
+  const q = sentencePick(rnd, level, `${st.q.replace(/ How many .*$/, "")} Which addition sentence matches the story?`, a, b, { ...extra, ...NO_VOICE }, hi);
   return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace("the picture shows", "the story has") })), right: q.right.replace("The picture shows", "The story has") };
 };
 /** A cube-train story: "Tao has a train of 4 cubes. Tao adds 3 more cubes. How many cubes are in the train now?" */
