@@ -11,7 +11,7 @@ import {
   make, four, six, pick, int, shuffled, many, of, cap, isAre, ex, oneTrue, THINGS4, NAMES, STORY_THINGS, STORY_PICS, MINUS,
   onFrom, addQ, sumBlank, addendBlank, sentencePick, wayPick, wordsToSentence, addToStory, putTogetherStory, storyQ, storySentence, trainStory, modelPick, takeApart, train2, sumPic,
   subQ, diffBlank, partBlank, wholeBlank, sentencePickSub, takeFromStory, takeApartStory, storySub, storySentenceSub, trainStorySub, modelPickSub, awayPic, trainOff,
-  partOf, pairMakes, related, howManyMore, ADD, SENT, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, FACTS, MATCH, HOWMANY, COUNT2, exAdd, exSub,
+  partOf, pairMakes, related, howManyMore, ADD, STORY, PARTS, SUB, SUBSENT, CROSS, STORY7, FACTS, MATCH, HOWMANY, COUNT2, exAdd, exSub,
 } from "./gk";
 
 // ---- Grade 1 levels: sums easy 3 to 6, medium 5 to 8, hard 7 to 10 ----
@@ -254,6 +254,8 @@ const T1 = {
 };
 
 // ---- Introductions (examples use numbers past 10, or 13 and 31, which no question uses) ----
+/** Grade 1's addition sentences part: its example (20 + 3 = 23) is past every Grade 1 question. */
+const SENT1: IntroPart = { heading: "Addition sentences", text: "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes." };
 const STORIES1: IntroPart = { heading: "Word problems", text: "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it." };
 const PICSTORY: IntroPart = { heading: "Stories with pictures", text: "The picture shows the story: the first group is what there was, the second group is what was added. Count on from the first group." };
 const TRAINS: IntroPart = { heading: "Cube trains", text: "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes." };
@@ -269,19 +271,19 @@ const TENSFIRST: IntroPart = { heading: "Comparing numbers to 100", text: "Look 
 const exTens = ex("31 and 13 use the same digits. 31 has 3 tens and 13 has 1 ten, so **31** is greater and 13 is less.");
 const TRUE_OF: IntroPart = { heading: "Who has more?", text: "The one with the greater number has more; the one with the smaller number has fewer. To find who has the most, find the greatest number; for the fewest, the smallest." };
 const I1 = {
-  pictureStories: [STORIES1, PICSTORY, SENT, MODEL_SENT, exAdd],
+  pictureStories: [STORIES1, PICSTORY, SENT1, MODEL_SENT, exAdd],
   addTo: [STORIES1, STORY, ADD(10), exAdd],
-  addCubes: [ADD(10), { heading: "Cube trains", text: "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour." }, SENT, exAdd],
+  addCubes: [ADD(10), { heading: "Cube trains", text: "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour." }, SENT1, exAdd],
   addTrains: [STORY, TRAINS, ADD(10), exAdd],
-  addToWrite: [STORIES1, SENT, MODEL_SENT, exAdd],
-  words: [SENT, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Three and two make five\" is also 3 + 2 = 5." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
-  sentencePictures: [ADD(10), SENT, MODEL_SENT, exAdd],
+  addToWrite: [STORIES1, SENT1, MODEL_SENT, exAdd],
+  words: [SENT1, { heading: "Words and numbers", text: "Plus is written +, equals is written =, and each number word has its number: three is 3. \"Twenty and three make twenty-three\" is also 20 + 3 = 23." }, ex("Six plus five equals eleven: **6 + 5 = 11**.")],
+  sentencePictures: [ADD(10), SENT1, MODEL_SENT, exAdd],
   together: [STORIES1, STORY, ADD(10), ex("Eight red apples and 5 green apples: count on from eight, nine, ten, eleven, twelve, thirteen. 8 + 5 = **13** apples in all.")],
-  togetherCubes: [ADD(10), TRAINS, SENT, exAdd],
+  togetherCubes: [ADD(10), TRAINS, SENT1, exAdd],
   togetherTrains: [STORY, TRAINS, ex("Ana has 9 red cubes and Kai has 4 blue cubes. One train: count on from nine, ten, eleven, twelve, thirteen. **13** cubes.")],
-  togetherWrite: [STORIES1, SENT, MODEL_SENT, ex("Nine apples on a plate and 3 in a bowl: **9 + 3 = 12**.")],
-  modelShows: [SENT, { heading: "Models", text: "A model shows two groups: two groups with a + between them, or two kinds of things on a ten frame. Count each group, then find the sentence with those two numbers and their sum." }, MODEL_SENT, exAdd],
-  decompose: [PARTS, SENT, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
+  togetherWrite: [STORIES1, SENT1, MODEL_SENT, ex("Nine apples on a plate and 3 in a bowl: **9 + 3 = 12**.")],
+  modelShows: [SENT1, { heading: "Models", text: "A model shows two groups: two groups with a + between them, or two kinds of things on a ten frame. Count each group, then find the sentence with those two numbers and their sum." }, MODEL_SENT, exAdd],
+  decompose: [PARTS, SENT1, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
   both: [BOTH, PARTS, exBoth],
   makeNumber: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, PARTS, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
   subPictures: [SUB, CROSS, SUBSENT, exSub],
@@ -297,15 +299,15 @@ const I1 = {
   moreFewerStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
   moreFewerPictures: [MATCH, HOWMANY, COUNT2, exCmp],
   change: [STORIES1, CHANGE, exChange],
-  changeSentence: [CHANGE, { heading: "A missing part", text: "In 3 + ___ = 7, count on from 3 until you reach 7: how many numbers you count on is the missing part. A subtraction fact gives the same numbers: 7 − 3 = 4, so 3 + 4 = 7." }, ex("12 = 9 + ___: count on from nine, ten, eleven, twelve. That is **3** numbers.")],
+  changeSentence: [CHANGE, { heading: "A missing part", text: "In 20 + ___ = 24, count on from 20 until you reach 24: how many numbers you count on is the missing part. A subtraction fact gives the same numbers: 24 − 20 = 4, so 20 + 4 = 24." }, ex("12 = 9 + ___: count on from nine, ten, eleven, twelve. That is **3** numbers.")],
   oneUnknown: [STORIES1, CHANGE, { heading: "One part unknown", text: "When a story tells the whole and one part, find the other part: count on from the part to the whole, or take the part away from the whole." }, exChange],
-  addSentences: [STORIES1, SENT, MODEL_SENT, exAdd],
+  addSentences: [STORIES1, SENT1, MODEL_SENT, exAdd],
   subSentences: [STORIES1, STORY7, SUBSENT, exSub],
   trainShows: [SUB, { heading: "Cube trains", text: "The cubes set apart after the arrow have been taken off. The sentence starts with all the cubes, takes away the cubes set apart, and ends with the cubes left in the train." }, SUBSENT, exSub],
-  facts: [FACTS, SENT, SUBSENT, ex("8 + 4 = 12, so 12 − 4 = **8** and 12 − 8 = 4.")],
+  facts: [FACTS, SENT1, SUBSENT, ex("8 + 4 = 12, so 12 − 4 = **8** and 12 − 8 = 4.")],
   addSubStories: [STORIES1, { heading: "Add or subtract?", text: "If things are added or put together, add. If things are taken away, given away, lost, or are the other kind, subtract." }, exAdd],
-  addModel: [SENT, { heading: "Which model matches?", text: "A picture that shows 3 + 2 has 3 things in its first group and 2 in its second group. Count both groups of every picture." }, exAdd],
-  subModelPick: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 7 − 3 has 7 things in all, and 3 of them are crossed out." }, exSub],
+  addModel: [SENT1, { heading: "Which model matches?", text: "A picture that shows 12 + 3 has 12 things in its first group and 3 in its second group. Count both groups of every picture." }, exAdd],
+  subModelPick: [SUB, CROSS, { heading: "Which model matches?", text: "A picture that shows 12 − 3 has 12 things in all, and 3 of them are crossed out." }, exSub],
 };
 
 // ==== Topic 2: Fluently Add and Subtract Within 10 ====
@@ -313,11 +315,11 @@ const I1 = {
 const hopsPic = (start: number, n: number, back = false, to = 10): CountPic => ({ kind: "hops", start, n, ...(back ? { back } : {}), ...(to !== 10 ? { to } : {}) });
 /** "Which addition (subtraction) sentence does the number line show?" */
 const lineSentence = (rnd: Rnd, level: Level, a: number, b: number, back: boolean, hi = 10) => back
-  ? sentencePickSub(rnd, level, "Which subtraction sentence does the number line show?", a, b, { pic: hopsPic(a, b, true, hi) }, "the number line shows")
+  ? sentencePickSub(rnd, level, "Which subtraction sentence does the number line show?", a, b, { pic: hopsPic(a, b, true, hi) }, "the number line shows", hi)
   : sentencePick(rnd, level, "Which addition sentence does the number line show?", a, b, { pic: hopsPic(a, b, false, hi) }, hi);
 /** "Start at 4 on the number line. Jump forward 3. Where do you land?" (only the start is marked) */
 const lineLand = (rnd: Rnd, level: Level, a: number, b: number, back: boolean, hi = 10) => back
-  ? subQ(rnd, level, `Start at ${a} on the number line. Jump back ${b}. Where do you land?`, a, b, "where you start", "how many jumps back", { pic: hopsPic(a, 0, false, hi), shuffle: true })
+  ? subQ(rnd, level, `Start at ${a} on the number line. Jump back ${b}. Where do you land?`, a, b, "where you start", "how many jumps back", { pic: hopsPic(a, 0, false, hi), shuffle: true }, hi)
   : addQ(rnd, level, `Start at ${a} on the number line. Jump forward ${b}. Where do you land?`, a, b, "where you start", "how many jumps", { pic: hopsPic(a, 0, false, hi), shuffle: true }, hi);
 /** A sum s with a small second part b (1 to `bMax`), for counting on. */
 const countOnParts = (rnd: Rnd, i: number): [number, number] => { const [bLo, bHi] = [[1, 2], [2, 3], [2, 4]][Math.floor(i / 2)]; const s = int(rnd, ...([[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)] as [number, number])), b = int(rnd, bLo, Math.min(bHi, s - 1)); return [s - b, b]; };
@@ -401,10 +403,10 @@ function wayNot(rnd: Rnd, level: Level, s: number, hi = 10): Question {
   return make(level, `Which is not a way to make ${s}?`, right, good.map((p) => [p, `${p} makes ${s}: it is a way to make ${s}.`]), `${right}. ${right} makes ${x + y}, not ${s}. The others all make ${s}.`);
 }
 /** "Which subtraction does not make 4?" */
-function wayNotSub(rnd: Rnd, level: Level, r: number): Question {
-  const good = shuffled(rnd, Array.from({ length: 10 - r }, (_, i) => `${r + i + 1} ${MINUS} ${i + 1}`)).slice(0, 3);
+function wayNotSub(rnd: Rnd, level: Level, r: number, hi = 10): Question {
+  const good = shuffled(rnd, Array.from({ length: hi - r }, (_, i) => `${r + i + 1} ${MINUS} ${i + 1}`).filter((_, i) => hi === 10 || i + 1 <= 10)).slice(0, 3);
   let right = "";
-  while (!right) { const x = int(rnd, 2, 10), y = int(rnd, 1, x - 1); if (x - y !== r && Math.abs(x - y - r) <= 2) right = `${x} ${MINUS} ${y}`; }
+  while (!right) { const x = int(rnd, 2, hi), y = int(rnd, 1, x - 1); if (x - y !== r && Math.abs(x - y - r) <= 2 && (hi === 10 || y <= 10)) right = `${x} ${MINUS} ${y}`; }
   const [x, y] = right.split(` ${MINUS} `).map(Number);
   return make(level, `Which subtraction does not make ${r}?`, right, good.map((p) => [p, `${p} leaves ${r}: it makes ${r}.`]), `${right}. ${right} leaves ${x - y}, not ${r}. The others all leave ${r}.`);
 }
@@ -454,39 +456,39 @@ const LINE_SUB: IntroPart = { heading: "Jumping back", text: "Each jump back on 
 const LINE_SENT: IntroPart = { heading: "Matching a sentence", text: "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order." };
 const COUNTON: IntroPart = { heading: "Counting on", text: "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum." };
 const BIGFIRST: IntroPart = { heading: "Start with the greater number", text: "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count." };
-const DOUBLES: IntroPart = { heading: "Doubles", text: "A double adds a number to itself, like 2 + 2. Both groups have the same number of things. A doubles fact is easy to remember once you know it." };
-const NEAR: IntroPart = { heading: "Doubles plus one", text: "When two numbers are next to each other, like 6 and 7, use the double of the smaller number, then add 1 more." };
+const DOUBLES: IntroPart = { heading: "Doubles", text: "A double adds a number to itself, like 12 + 12. Both groups have the same number of things. A doubles fact is easy to remember once you know it." };
+const NEAR: IntroPart = { heading: "Doubles plus one", text: "When two numbers are next to each other, like 11 and 12, use the double of the smaller number, then add 1 more." };
 const COUNTBACK: IntroPart = { heading: "Counting back", text: "To take away 1 or 2, start at the first number and count back: say the number just before it, then the one before that. The last number you say is what is left." };
 const TAKECHANGE: IntroPart = { heading: "How many were taken?", text: "When a story tells how many there were at first and how many are left, find how many were taken: count back from the first number to what is left, or think addition." };
 const NOTWAY: IntroPart = { heading: "Which is not a way?", text: "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not." };
-const THINK: IntroPart = { heading: "Think addition", text: "To subtract, think of the addition: 7 − 3 is the number that goes with 3 to make 7. Count on from 3 to 7." };
+const THINK: IntroPart = { heading: "Think addition", text: "To subtract, think of the addition: 24 − 20 is the number that goes with 20 to make 24. Count on from 20 to 24." };
 const exLine = ex("Start at 12 and jump forward 3: thirteen, fourteen, fifteen. 12 + 3 = **15**.");
 const exLineSub = ex("Start at 15 and jump back 2: fourteen, thirteen. 15 − 2 = **13**.");
 const exDouble = ex("6 + 6 is a double: 6 and 6 make **12**.");
 const I2 = {
-  lineAdd: [LINE_ADD, LINE_SENT, SENT, exLine],
-  countOn: [COUNTON, SENT, ex("Count on to add 12 + 3. Start at 12 and say thirteen, fourteen, fifteen: 12 + 3 = **15**.")],
-  facts: [ADD(10), COUNTON, { heading: "A missing part", text: "In 3 + ___ = 7, count on from 3 until you reach 7: how many numbers you count on is the missing part." }, exAdd],
-  doublesModels: [DOUBLES, { heading: "Models", text: "A model of a double shows two groups with the same number of things: two equal rows on a ten frame, two equal groups, or a cube train of two colours with the same number of each." }, SENT, exDouble],
-  doubles: [DOUBLES, SENT, exDouble],
+  lineAdd: [LINE_ADD, LINE_SENT, SENT1, exLine],
+  countOn: [COUNTON, SENT1, ex("Count on to add 12 + 3. Start at 12 and say thirteen, fourteen, fifteen: 12 + 3 = **15**.")],
+  facts: [ADD(10), COUNTON, { heading: "A missing part", text: "In 20 + ___ = 24, count on from 20 until you reach 24: how many numbers you count on is the missing part." }, exAdd],
+  doublesModels: [DOUBLES, { heading: "Models", text: "A model of a double shows two groups with the same number of things: two equal rows on a ten frame, two equal groups, or a cube train of two colours with the same number of each." }, SENT1, exDouble],
+  doubles: [DOUBLES, SENT1, exDouble],
   nearDoubles: [DOUBLES, NEAR, ex("6 + 7: think 6 + 6 = 12, and 1 more is **13**.")],
   fillTen: [TENF, TEN, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
   showTen: [TENF, { heading: "Facts with 5", text: "A full top row of a ten frame is 5. The things on the bottom row are the more: 5 and the more make the number. Count on from five along the bottom row." }, ex("A full top row, a full bottom row and 2 more on another frame: 5 + 5 + 2 = **12**.")],
-  anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: turn a sentence around and the sum stays." }, SENT, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
-  relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colours shows two addition facts: one colour first, or the other colour first. Both make the same number." }, SENT, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
+  anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: turn a sentence around and the sum stays." }, SENT1, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
+  relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colours shows two addition facts: one colour first, or the other colour first. Both make the same number." }, SENT1, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
   countOnBig: [COUNTON, BIGFIRST, ex("2 + 11: start at eleven and count on two, twelve, thirteen. 2 + 11 = **13**.")],
   lineSub: [LINE_SUB, LINE_SENT, SUBSENT, exLineSub],
   back12: [COUNTBACK, LINE_SUB, SUBSENT, ex("12 − 2: start at twelve and count back eleven, ten. 12 − 2 = **10**.")],
   subFacts: [SUB, SUBSENT, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, exSub],
   thinkAdd: [FACTS, THINK, ex("12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**.")],
-  makeSub: [SUB, { heading: "Ways to make a number", text: "A number can be made by taking away from a greater number in many ways: 6 − 1, 7 − 2 and 8 − 3 all leave 5. Count back to check each one." }, ex("12 − 2 = 10, 13 − 3 = 10 and 15 − 5 = 10: all make **10**.")],
+  makeSub: [SUB, { heading: "Ways to make a number", text: "A number can be made by taking away from a greater number in many ways. Count back to check each one." }, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
   addStories: [STORIES1, STORY, ADD(10), exAdd],
   subStories: [STORIES1, STORY7, SUB, exSub],
   changeStories: [STORIES1, CHANGE, TAKECHANGE, exChange],
   takeChange: [STORIES1, TAKECHANGE, FACTS, ex("Kai has 15 apples, gives some away and has 11 left. 11 + 4 = 15, so Kai gave away **4**.")],
   make10: [TEN, { heading: "Pairs that make 10", text: "Ten can be made in many ways: start with one part and count on to ten to find the other part." }, NOTWAY, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
   waysAdd: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Count on from the first number of a pair to see what it makes." }, NOTWAY, ex("Twelve: 6 + 6, 10 + 2 and 7 + 5 all make **12**.")],
-  waysSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number: 6 − 1, 7 − 2 and 8 − 3 all leave 5. Count back to check each one." }, NOTWAY, ex("12 − 2 = 10, 13 − 3 = 10 and 15 − 5 = 10: all make **10**.")],
+  waysSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, NOTWAY, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
 };
 
 // ==== Topic 3: Addition Facts to 20: Use Strategies ====
@@ -582,12 +584,12 @@ const STRATEGIES: IntroPart = { heading: "Kinds of facts", text: "A doubles fact
 const ex20 = ex("Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**.");
 const exMake10 = ex("9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**.");
 const I3 = {
-  line20: [LINE20, LINE_SENT, SENT, ex20],
+  line20: [LINE20, LINE_SENT, SENT1, ex20],
   countOn20: [COUNTON, BIGFIRST, ex20],
   facts20: [ADD(20), COUNTON, { heading: "A missing part", text: "In 12 + ___ = 21, count on from 12 until you reach 21: how many numbers you count on is the missing part." }, ex20],
-  storySentences20: [STORIES1, SENT, MODEL_SENT, ex("Eleven apples in a bowl and 9 more on the table: **11 + 9 = 20**.")],
-  doublesModels20: [DOUBLES20, { heading: "Models", text: "Two ten frames, one above the other: a double has the same number on each frame. Count one frame, then count on with the other." }, SENT, ex("11 + 11 is a double: **22**.")],
-  doubles20: [DOUBLES20, SENT, ex("11 + 11 is a double: **22**.")],
+  storySentences20: [STORIES1, SENT1, MODEL_SENT, ex("Eleven apples in a bowl and 9 more on the table: **11 + 9 = 20**.")],
+  doublesModels20: [DOUBLES20, { heading: "Models", text: "Two ten frames, one above the other: a double has the same number on each frame. Count one frame, then count on with the other." }, SENT1, ex("11 + 11 is a double: **22**.")],
+  doubles20: [DOUBLES20, SENT1, ex("11 + 11 is a double: **22**.")],
   doublesComplete: [DOUBLES20, { heading: "Complete the sentence", text: "In a doubles sentence like ___ + ___ = 22, both missing numbers are the same: find the number that, added to itself, makes the sum." }, ex("11 + ___ = 22: 11 + 11 = 22, so the missing number is **11**.")],
   nearDoubles20: [DOUBLES20, { heading: "Doubles plus one", text: "When two numbers are next to each other, like 11 and 12, use the double of the smaller number, then add 1 more." }, ex("11 + 12: think 11 + 11 = 22, and 1 more is **23**.")],
   frames: [TENF, MAKE10, exMake10],
@@ -599,7 +601,161 @@ const I3 = {
   storyModels20: [STORIES1, { heading: "Models", text: "Two ten frames show a story: the first group on the top frame, the second on the bottom one. Count the full frame as 10, then count on." }, ADD(20), ex20],
   stories20: [STORIES1, STORY, ADD(20), ex20],
   change20: [STORIES1, CHANGE, TAKECHANGE, ex("Ana has 14 shells and finds some more. Now Ana has 21. Count on from fourteen to twenty-one: Ana found **7**.")],
-  trueSentences: [TRUE20, SENT, SUBSENT, ex("Is 25 − 8 = 16 true? 25 − 8 leaves 17, so it is **not** true: 25 − 8 = 17 is the true one.")],
+  trueSentences: [TRUE20, SENT1, SUBSENT, ex("Is 25 − 8 = 16 true? 25 − 8 leaves 17, so it is **not** true: 25 − 8 = 17 is the true one.")],
+};
+
+// ==== Topic 4: Subtraction Facts to 20: Use Strategies ====
+/** A start (11 to 19 by level) and a number taken away (2 to 10), what is left at least 1. */
+const sk20 = (rnd: Rnd, i: number): [number, number] => { const [a, b] = lp20(rnd, i); return [a + b, b]; };
+/** For counting back on a number line: a start to 20 and a small number taken away (1 to 4). */
+const back20 = (rnd: Rnd, i: number): [number, number] => { const [a, b] = countOnParts20(rnd, i); return [a + b, b]; };
+/** Make 10 to subtract: a teen number n and k that takes it past 10 (n − k below 10). */
+function m10s(rnd: Rnd, i: number): [number, number] {
+  const [lo, hi] = [[11, 13], [12, 15], [14, 18]][Math.floor(i / 2)];
+  for (;;) { const n = int(rnd, lo, hi), k = int(rnd, n - 9, 9); if (k > n - 10 && k <= 9 && n - k >= 1) return [n, k]; }
+}
+/** The ten frames of a teen number: a full top frame and the rest on the bottom one. */
+const teen = (rnd: Rnd, n: number): CountPic => frames20(pick(rnd, ["coin", "mooncake", "star"] as Thing[]), 10, n - 10);
+/** "To find 14 − 6, first take away ___ to get to 10." */
+function sub10First(rnd: Rnd, level: Level, n: number, k: number, withPic: boolean): Question {
+  const f = n - 10, opts = four(rnd, f, 0, 10);
+  return make(level, `To find ${n} ${MINUS} ${k}, first take away ___ to get to 10.`, String(f), opts.filter((o) => o !== f).map((o) => [String(o),
+    o === k ? `${k} is all you take away. First take away only what gets you to 10: ${n} ${MINUS} ${f} = 10.` : `${n} ${MINUS} ${o} = ${n - o}, not 10.`]),
+  `${f}. ${n} ${MINUS} ${f} = 10: the ones of ${n} go, and the full ten is left. Then take away the other ${k - f}.`, { shuffle: true, ...(withPic ? { pic: teen(rnd, n) } : {}) });
+}
+/** "14 − 4 = 10, so 14 − 6 = 10 − ___" */
+function sub10Then(rnd: Rnd, level: Level, n: number, k: number, withPic: boolean): Question {
+  const f = n - 10, rest = k - f, opts = four(rnd, rest, 0, 10);
+  return make(level, `${n} ${MINUS} ${f} = 10, so ${n} ${MINUS} ${k} = 10 ${MINUS} ___`, String(rest), opts.filter((o) => o !== rest).map((o) => [String(o),
+    o === k ? `${k} is all you take away, but ${f} of it is already gone: ${k} ${MINUS} ${f} = ${rest} are still to take away.` : o === f ? `${f} is already taken away to get to 10. Take away the rest: ${k} ${MINUS} ${f} = ${rest}.`
+      : `10 ${MINUS} ${o} = ${10 - o}, but ${n} ${MINUS} ${k} = ${n - k}.`]),
+  `${rest}. Take away ${f} to get to 10, then the other ${rest}: ${n} ${MINUS} ${k} = 10 ${MINUS} ${rest} = ${n - k}.`, { shuffle: true, ...(withPic ? { pic: teen(rnd, n) } : {}) });
+}
+/** "14 − 6 = ___. Take away 4 to get to 10, then take away the rest." */
+const sub10Steps = (rnd: Rnd, level: Level, n: number, k: number) => subQ(rnd, level, `${n} ${MINUS} ${k} = ___. Take away ${n - 10} to get to 10, then take away the rest.`, n, k, "the number you start with", "the number you take away", { shuffle: true }, 20);
+/** Count on to subtract: "To find 13 − 8, count on from 8 to 13." (form 1: through 10, in two steps) */
+function countOnSub(rnd: Rnd, level: Level, n: number, k: number, form: 0 | 1): Question {
+  const r = n - k, opts = four(rnd, r, 0, 10);
+  const q = form ? `From ${k} to 10 is ${10 - k}, and from 10 to ${n} is ${n - 10}. So ${n} ${MINUS} ${k} = ___` : `To find ${n} ${MINUS} ${k}, count on from ${k} to ${n}. What is ${n} ${MINUS} ${k}?`;
+  return make(level, q, String(r), opts.filter((o) => o !== r).map((o) => [String(o),
+    form && (o === 10 - k || o === n - 10) ? `${o} is only one part of the counting on. Add both parts: ${10 - k} + ${n - 10} = ${r}.` : o === n ? `${n} is where you stop counting. Count how many numbers you count on.` : o === k ? `${k} is where you start counting. Count how many numbers you count on to ${n}.`
+      : `${k} + ${o} = ${k + o}, not ${n}.`]),
+  `${r}. ${form ? `${10 - k} + ${n - 10} = ${r}` : `From ${k}, count on to ${n}: ${onFrom(k, r)}. That is ${r} ${r === 1 ? "number" : "numbers"}`}, so ${n} ${MINUS} ${k} = ${r}.`, { shuffle: true });
+}
+/** A true fact that does not use the numbers {a, b, s} (for fact families): an addition or a subtraction near them. */
+function otherFact(rnd: Rnd, a: number, b: number, s: number, seen: Set<string>): string {
+  for (;;) {
+    const x = int(rnd, 2, 10), y = int(rnd, 2, 10), z = x + y, f = rnd() < 0.5 ? `${x} + ${y} = ${z}` : `${z} ${MINUS} ${y} = ${x}`;
+    if (z > 20 || Math.abs(z - s) > 3 || x === y || [x, y, z].sort((p, q) => p - q).join() === [a, b, s].sort((p, q) => p - q).join() || seen.has(f)) continue;
+    seen.add(f); return f;
+  }
+}
+const familyOf = (a: number, b: number) => { const s = a + b; return [`${a} + ${b} = ${s}`, `${b} + ${a} = ${s}`, `${s} ${MINUS} ${a} = ${b}`, `${s} ${MINUS} ${b} = ${a}`]; };
+/** "Which fact is in the fact family of 6, 8 and 14?" (a ≠ b) */
+function familyIn(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const s = a + b, right = pick(rnd, familyOf(a, b)), seen = new Set(familyOf(a, b)), wrong = [0, 1, 2].map(() => otherFact(rnd, a, b, s, seen));
+  return make(level, `Which fact is in the fact family of ${a}, ${b} and ${s}?`, right, wrong.map((f) => [f, `${f} is true, but it does not use ${a}, ${b} and ${s}.`]),
+    `${right}. It uses ${a}, ${b} and ${s}. The family: ${familyOf(a, b).join(", ")}.`);
+}
+/** "Which fact is not in the fact family of 6, 8 and 14?" */
+function familyNot(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const s = a + b, wrong = shuffled(rnd, familyOf(a, b)).slice(0, 3), right = otherFact(rnd, a, b, s, new Set(familyOf(a, b)));
+  return make(level, `Which fact is not in the fact family of ${a}, ${b} and ${s}?`, right, wrong.map((f) => [f, `${f} is in the fact family: it uses ${a}, ${b} and ${s}.`]),
+    `${right}. It is true, but it does not use ${a}, ${b} and ${s}.`);
+}
+/** "Which addition fact helps you find 14 − 6?" (only k + r = n among the answers) */
+function helpAdd(rnd: Rnd, level: Level, n: number, k: number): Question {
+  const r = n - k, right = rnd() < 0.5 ? `${k} + ${r} = ${n}` : `${r} + ${k} = ${n}`, cand: [string, string][] = [];
+  for (let y = 1; y <= 10; y++) {
+    if (y !== r && k + y <= 20) cand.push([`${k} + ${y} = ${k + y}`, `${k} + ${y} = ${k + y} uses ${k}, but it does not make ${n}.`]);
+    if (y !== k && y !== r && n - y >= 1 && n - y <= 10 && n - y !== k) cand.push([`${y} + ${n - y} = ${n}`, `${y} + ${n - y} = ${n} makes ${n}, but it does not use ${k}.`]);
+  }
+  const near = cand.filter(([t]) => Math.abs(nums(t)[2] - n) <= 3);
+  return make(level, `Which addition fact helps you find ${n} ${MINUS} ${k}?`, right, shuffled(rnd, near.length >= 3 ? near : cand).slice(0, 3),
+    `${right}. ${k} and ${r} make ${n}, so ${n} ${MINUS} ${k} = ${r}.`);
+}
+const nums = (t: string) => (t.match(/\d+/g) ?? []).map(Number);
+/** "6 + 8 = 14. Which subtraction fact is related?" */
+function relSubPick(rnd: Rnd, level: Level, a: number, b: number): Question {
+  const s = a + b, [p, q] = rnd() < 0.5 ? [a, b] : [b, a], right = `${s} ${MINUS} ${q} = ${p}`, big = Math.max(a, b), small = Math.min(a, b);
+  const cand: [string, string][] = shuffled(rnd, [
+    [`${s} ${MINUS} ${q} = ${p + 1}`, `${s} ${MINUS} ${q} leaves ${p}, not ${p + 1}.`],
+    [`${big} ${MINUS} ${small} = ${big - small}`, `That is true, but it does not use ${s}: a related fact uses ${a}, ${b} and ${s}.`],
+    [`${s + 1} ${MINUS} ${q} = ${p + 1}`, `That is true, but it uses ${s + 1}, not ${s}.`],
+    [`${s} ${MINUS} ${q + 1} = ${p - 1}`, `That is true, but it uses ${q + 1}, not ${q}.`],
+  ] as [string, string][]).filter(([t]) => !t.includes(`${MINUS} 0 `) && !/= -/.test(t) && t !== right && t !== `${s} ${MINUS} ${p} = ${q}`);
+  return make(level, `${a} + ${b} = ${s}. Which subtraction fact is related?`, right, cand.slice(0, 3), `${right}. It uses the same three numbers: ${a}, ${b} and ${s}.`);
+}
+/** "… Which number sentence matches the story?" (an addition or a take-away story to 20) */
+function storyMatch(rnd: Rnd, level: Level, i: number): Question {
+  const add = i % 2 === 0, [a, b] = lp20(rnd, i);
+  if (add) {
+    const st = i % 4 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), s = a + b, right = `${a} + ${b} = ${s}`, [g, l] = a >= b ? [a, b] : [b, a];
+    const wrong: [string, string][] = shuffled(rnd, [[`${g} ${MINUS} ${l} = ${g - l}`, "The story puts things together: add, do not take away."], [`${a} + ${b} = ${s + 1}`, `${a} + ${b} makes ${s}, not ${s + 1}.`],
+      [`${a} + ${b} = ${s - 1}`, `${a} + ${b} makes ${s}, not ${s - 1}.`], [`${a + 1} + ${b} = ${s + 1}`, `The story has ${a} and ${b}, not ${a + 1} and ${b}.`]] as [string, string][]).filter(([t]) => !t.includes(`${MINUS} 0 `)).slice(0, 3);
+    return make(level, `${st.q.replace(/ How many .*$/, "")} Which number sentence matches the story?`, right, wrong, `${right}. The story puts ${a} and ${b} together.`);
+  }
+  const n = a + b, k = b, st = i === 3 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k), right = `${n} ${MINUS} ${k} = ${n - k}`;
+  const wrong: [string, string][] = shuffled(rnd, [[`${n} + ${k} = ${n + k}`, "The story takes things away: subtract, do not add."], [`${n} ${MINUS} ${k} = ${n - k + 1}`, `${n} ${MINUS} ${k} leaves ${n - k}, not ${n - k + 1}.`],
+    [`${n} ${MINUS} ${k} = ${n - k - 1}`, `${n} ${MINUS} ${k} leaves ${n - k}, not ${n - k - 1}.`], [`${n} ${MINUS} ${k + 1} = ${n - k - 1}`, `The story takes away ${k}, not ${k + 1}.`]] as [string, string][]).filter(([t]) => !/= 0$|= -/.test(t)).slice(0, 3);
+  return make(level, `${st.q.replace(/ How many .*$/, "")} Which number sentence matches the story?`, right, wrong, `${right}. The story starts with ${n} and takes away ${k}.`);
+}
+
+const T4 = {
+  lineSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = back20(rnd, i); return i % 3 === 0 ? lineSentence(rnd, level, n, k, true, 20) : i % 3 === 1 ? diffBlank(rnd, level, n, k, hopsPic(n, k, true, 20), 20) : lineLand(rnd, level, n, k, true, 20); }),
+  framesSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return i % 3 === 0 ? diffBlank(rnd, level, n, k, teen(rnd, n), 20) : i % 3 === 1 ? sub10First(rnd, level, n, k, true) : sub10Then(rnd, level, n, k, true); }),
+  useTen: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return [() => sub10First(rnd, level, n, k, false), () => sub10Then(rnd, level, n, k, false), () => sub10Steps(rnd, level, n, k),
+    () => sub10Then(rnd, level, n, k, false), () => sub10Steps(rnd, level, n, k), () => diffBlank(rnd, level, n, k, undefined, 20)][i](); }),
+  countOnTen: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return i % 3 === 2 ? thinkAdd(rnd, level, n, k, 20) : countOnSub(rnd, level, n, k, (1 - (i % 3)) as 0 | 1); }),
+  countOnTeen: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return i % 2 ? diffBlank(rnd, level, n, k, undefined, 20) : countOnSub(rnd, level, n, k, 0); }),
+  framesSub2: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return i % 2 ? sub10Then(rnd, level, n, k, true) : diffBlank(rnd, level, n, k, teen(rnd, n), 20); }),
+  family: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 3 === 0 ? familyIn(rnd, level, a, b) : i % 3 === 1 ? familyNot(rnd, level, a, b) : related(rnd, level, a, b, (i % 2) as 0 | 1, false, 20); }),
+  relatedAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 2 ? helpAdd(rnd, level, a + b, b) : related(rnd, level, a, b, 1, false, 20); }),
+  relatedSub20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 2 ? relSubPick(rnd, level, a, b) : related(rnd, level, a, b, 0, false, 20); }),
+  thinkAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 1 ? helpAdd(rnd, level, n, k) : thinkAdd(rnd, level, n, k, 20); }),
+  useAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 0 ? thinkAdd(rnd, level, n, k, 20) : i % 3 === 1 ? helpAdd(rnd, level, n, k) : related(rnd, level, n - k, k, 0, false, 20); }),
+  relate20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 3 === 2 ? familyIn(rnd, level, a, b) : related(rnd, level, a, b, (i % 3) as 0 | 1, false, 20); }),
+  subFacts20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i === 3 ? partBlank(rnd, level, n, k) : i === 5 ? wholeBlank(rnd, level, n, k, 20) : diffBlank(rnd, level, n, k, undefined, 20); }),
+  makeSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i), r = n - k; return i % 3 === 0 ? waySub(rnd, level, r, 20) : i % 3 === 1 ? wayNotSub(rnd, level, Math.min(r, 10), 20) : partBlank(rnd, level, n, k); }),
+  addSubStories20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i);
+    return i % 2 === 0 ? storyQ(rnd, level, i % 4 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b, {}, 20) : storySub(rnd, level, i === 3 ? takeApartStory(rnd, a + b, b) : fromStory(rnd, a + b, b), a + b, b, {}, 20); }),
+  matchStories: (rnd: Rnd): Question[] => six((i, level) => storyMatch(rnd, level, i)),
+  subSentences20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i === 1 || i === 4 ? storySub(rnd, level, fromStory(rnd, n, k), n, k, {}, 20) : storySentenceSub(rnd, level, i === 3 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k), n, k, {}, 20); }),
+  subModels20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i), t = pick(rnd, STORY_PICS), st = fromStory(rnd, n, k, t);
+    return i === 2 || i === 5 ? storySentenceSub(rnd, level, st, n, k, { pic: awayPic(t, n, k) }, 20) : storySub(rnd, level, st, n, k, { pic: awayPic(t, n, k) }, 20); }),
+  subStories20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return storySub(rnd, level, i === 3 ? takeApartStory(rnd, n, k) : fromStory(rnd, n, k), n, k, {}, 20); }),
+};
+/** Two different parts to 20 (fact families with four different facts). */
+const lpDiff20 = (rnd: Rnd, i: number): [number, number] => { for (;;) { const [a, b] = lp20(rnd, i); if (a !== b) return [a, b]; } };
+
+const LINESUB20: IntroPart = { heading: "Counting back on a number line", text: "Each jump back is one less. Start at the first number and jump back once for each number you take away: where you land is what is left." };
+const SUB10: IntroPart = { heading: "Make 10 to subtract", text: "To take away past ten, first take away the ones that get you down to 10. Then take the rest away from 10: taking away from 10 is easy." };
+const COUNTONSUB: IntroPart = { heading: "Count on to subtract", text: "To subtract, you can count on from the number you take away up to the first number: how many you count on is the answer. Counting on to 10 first, then past 10, helps." };
+const FAMILY: IntroPart = { heading: "Fact families", text: "A fact family is the facts made with the same three numbers: two parts and the whole. Two numbers added in either order make the whole; the whole minus one part leaves the other part." };
+const TEENF: IntroPart = { heading: "Ten frames", text: "A full ten frame is 10. A teen number fills one ten frame and some of the next. Take away the ones on the second frame first, then take the rest from the full frame." };
+const exSub10 = ex("23 − 5: take away 3 to get to 20, then 2 more: 20 − 2 = **18**.");
+const exFamily = ex("The fact family of 11, 12 and 23: 11 + 12 = 23, 12 + 11 = 23, 23 − 11 = 12 and **23 − 12 = 11**.");
+const exSub20 = ex("Twenty-four take away three: count back twenty-three, twenty-two, twenty-one. 24 − 3 = **21**.");
+const I4 = {
+  lineSub20: [LINESUB20, LINE_SENT, SUBSENT, exSub20],
+  framesSub: [TEENF, SUB10, exSub10],
+  useTen: [SUB10, SUBSENT, exSub10],
+  countOnTen: [COUNTONSUB, THINK, ex("21 − 7: from 7 to 10 is 3, and from 10 to 21 is 11. 3 + 11 = **14**.")],
+  countOnTeen: [COUNTONSUB, ex("21 − 18: count on from eighteen: nineteen, twenty, twenty-one. That is **3**.")],
+  framesSub2: [TEENF, SUB10, exSub10],
+  family: [FAMILY, exFamily],
+  relatedAdd20: [FAMILY, { heading: "Related addition facts", text: "To subtract, find the addition fact with the same numbers: the number you take away, plus the missing number, makes the first number." }, exFamily],
+  relatedSub20: [FAMILY, { heading: "Related subtraction facts", text: "An addition fact gives two subtraction facts: the whole minus one part leaves the other part." }, exFamily],
+  thinkAdd20: [THINK, FAMILY, ex("23 − 11: think 11 + ___ = 23. 11 + 12 = 23, so 23 − 11 = **12**.")],
+  useAdd20: [THINK, FAMILY, ex("23 − 11: think 11 + ___ = 23. 11 + 12 = 23, so 23 − 11 = **12**.")],
+  relate20: [FAMILY, SENT1, SUBSENT, exFamily],
+  subFacts20: [SUB, SUB10, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, exSub20],
+  makeSub20: [{ heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back or think addition to check each one." }, NOTWAY, ex("21 − 1, 22 − 2 and 25 − 5 all leave **20**.")],
+  addSubStories20: [STORIES1, { heading: "Add or subtract?", text: "If things are added or put together, add. If things are taken away, given away, lost, or are the other kind, subtract." }, exSub20],
+  matchStories: [STORIES1, { heading: "Matching a sentence", text: "A story that puts things together matches an addition sentence; a story that takes things away matches a subtraction sentence. The numbers must be the story's numbers, and the sentence must be true." }, exSub20],
+  subSentences20: [STORIES1, STORY7, SUBSENT, exSub20],
+  subModels20: [STORIES1, STORY7, CROSS, exSub20],
+  subStories20: [STORIES1, STORY7, SUB, exSub20],
 };
 
 /** Grade 1 has no voice (owner, 1 Dec 2026): `say` and `speak` are dropped from every question here, in one place. */
@@ -644,4 +800,11 @@ export const G1: GkChapter[] = [
   C("3.7.1", I3.sortFacts, T3.sortFacts), C("3.7.2", I3.makeNumber20, T3.makeNumber20),
   C("3.8.1", I3.storyModels20, T3.storyModels20), C("3.8.2", I3.stories20, T3.stories20),
   C("3.9.1", I3.change20, T3.change20), C("3.9.2", I3.trueSentences, T3.trueSentences),
+  C("4.1.1", I4.lineSub20, T4.lineSub20), C("4.2.1", I4.framesSub, T4.framesSub), C("4.2.2", I4.useTen, T4.useTen),
+  C("4.3.1", I4.countOnTen, T4.countOnTen), C("4.3.2", I4.countOnTeen, T4.countOnTeen), C("4.3.3", I4.framesSub2, T4.framesSub2),
+  C("4.4.1", I4.family, T4.family), C("4.4.2", I4.relatedAdd20, T4.relatedAdd20), C("4.4.3", I4.relatedSub20, T4.relatedSub20),
+  C("4.5.1", I4.thinkAdd20, T4.thinkAdd20), C("4.6.1", I4.useAdd20, T4.useAdd20), C("4.6.2", I4.relate20, T4.relate20),
+  C("4.7.1", I4.subFacts20, T4.subFacts20), C("4.7.2", I4.makeSub20, T4.makeSub20),
+  C("4.8.1", I4.addSubStories20, T4.addSubStories20),
+  C("4.9.1", I4.matchStories, T4.matchStories), C("4.9.2", I4.subSentences20, T4.subSentences20), C("4.9.3", I4.subModels20, T4.subModels20), C("4.9.4", I4.subStories20, T4.subStories20),
 ];

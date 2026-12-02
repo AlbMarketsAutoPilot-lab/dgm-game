@@ -136,6 +136,34 @@ function checkG1(q: Question): boolean {
   if ((m = /^To add (\d+) \+ (\d+), first make 10\. \1 \+ ___ = 10$/.exec(q.question))) { if (q.pic) expect(partsOf(q.pic)).toEqual([N(m[1]), N(m[2])]); return exactlyOne((o) => N(o) + N(m![1]) === 10); }
   if ((m = /^Which shows how to make 10 to add (\d+) \+ (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [t, x] = nums(o); return t === 10 && 10 + x === N(m![1]) + N(m![2]); });
   if (q.question === "Which number sentence is true?") return exactlyOne((o) => { const [x, y, z] = nums(o); return o.includes("+") ? x + y === z : x - y === z; });
+  // ---- Topic 4: subtraction to 20 ----
+  const sorted = (l: number[]) => [...l].sort((x, y) => x - y).join();
+  const isTrue = (o: string) => { const [x, y, z] = nums(o); return o.includes("+") ? x + y === z : x - y === z; };
+  if ((m = /^(\d+) − (\d+) = ___$/.exec(q.question)) && q.pic?.kind === "frame") { expect(partsOf(q.pic).reduce((x, y) => x + y)).toBe(N(m[1])); return exactlyOne((o) => N(o) === N(m![1]) - N(m![2])); }
+  if ((m = /^To find (\d+) − (\d+), first take away ___ to get to 10\.$/.exec(q.question))) { if (q.pic) expect(partsOf(q.pic)).toEqual([10, N(m[1]) - 10]); return exactlyOne((o) => N(m![1]) - N(o) === 10); }
+  if ((m = /^(\d+) − (\d+) = 10, so \1 − (\d+) = 10 − ___$/.exec(q.question))) { expect(N(m[1]) - N(m[2])).toBe(10); return exactlyOne((o) => 10 - N(o) === N(m![1]) - N(m![3])); }
+  if ((m = /^(\d+) − (\d+) = ___\. Take away (\d+) to get to 10, then take away the rest\.$/.exec(q.question))) { expect(N(m[1]) - N(m[3])).toBe(10); return exactlyOne((o) => N(o) === N(m![1]) - N(m![2])); }
+  if ((m = /^To find (\d+) − (\d+), count on from \2 to \1\. What is \1 − \2\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) - N(m![2]));
+  if ((m = /^From (\d+) to 10 is (\d+), and from 10 to (\d+) is (\d+)\. So \3 − \1 = ___$/.exec(q.question))) {
+    expect([10 - N(m[1]), N(m[3]) - 10]).toEqual([N(m[2]), N(m[4])]);
+    return exactlyOne((o) => N(o) === N(m![3]) - N(m![1]));
+  }
+  if ((m = /^Which fact is (in|not in) the fact family of (\d+), (\d+) and (\d+)\?$/.exec(q.question))) {
+    const fam = sorted([N(m[2]), N(m[3]), N(m[4])]); expect(N(m[2]) + N(m[3])).toBe(N(m[4]));
+    for (const o of opts) expect(isTrue(o), o).toBe(true);
+    return exactlyOne((o) => (sorted(nums(o)) === fam) === (m![1] === "in"));
+  }
+  if ((m = /^Which addition fact helps you find (\d+) − (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y, z] = nums(o); return isTrue(o) && o.includes("+") && z === N(m![1]) && (x === N(m![2]) || y === N(m![2])); });
+  if ((m = /^(\d+) \+ (\d+) = (\d+)\. Which subtraction fact is related\?$/.exec(q.question))) {
+    expect(N(m[1]) + N(m[2])).toBe(N(m[3]));
+    return exactlyOne((o) => o.includes("−") && isTrue(o) && sorted(nums(o)) === sorted([N(m![1]), N(m![2]), N(m![3])]));
+  }
+  if (q.question.endsWith(" Which number sentence matches the story?")) {
+    const story = q.question.replace(" Which number sentence matches the story?", ""), [a, b] = nums(story);
+    const take = /loses|eats|fly away|blows? away|gives \d+ to|takes|the rest/.test(story), add = /more|in all|big \w+ and|on the shelf|has \d+ \w+\. \w+ has \d+|^There (?:is|are) \d+ \w+ lanterns? and \d+ \w+ lanterns?\.$/.test(story) && !take;
+    expect(take !== add, story).toBe(true);
+    return exactlyOne((o) => { const [x, y] = nums(o); return isTrue(o) && x === a && y === b && o.includes(take ? "−" : "+"); });
+  }
   return false;
 }
 
@@ -155,6 +183,8 @@ describe("Grade 1 chapters", () => {
   it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), no voice", () => {
     for (const c of G1) {
       const rnd = seeded(2026);
+      // the introduction never answers a question: no sum or difference written in it is in a question or an answer
+      const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
       for (let k = 0; k < 2000; k++) {
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
@@ -165,6 +195,7 @@ describe("Grade 1 chapters", () => {
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
           if (!checkG1(q)) check(q);
+          for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }
     }

@@ -388,10 +388,10 @@ function sum(a: Thing[], b: Thing[]): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(a)}, plus ${label(b)}.">${s}</svg>`;
 }
 
-/** Taking away (Topic 7): n things in rows of 5 (always room for two rows, so the pictures of one question match), the
- * last k crossed out. */
+/** Taking away (Topic 7): n things in rows of 5 (always room for two rows, so the pictures of one question match; four
+ * rows from 11 to 20, Grade 1), the last k crossed out. */
 function away(t: Thing, n: number, k: number): string {
-  const cell = 46, W = 5 * cell + 20, H = 2 * 52 + 18;
+  const cell = 46, W = 5 * cell + 20, H = (n > 10 ? 4 : 2) * 52 + 18; // room for two rows (up to 10) or four (up to 20)
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   for (let i = 0; i < n; i++) {
     // one row sits in the middle of the card; two rows fill it

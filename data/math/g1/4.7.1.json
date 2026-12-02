@@ -1,0 +1,159 @@
+{
+  "id": "g1-4.7.1",
+  "number": "4.7.1",
+  "name": "Subtraction facts - up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "Make 10 to subtract",
+      "text": "To take away past ten, first take away the ones that get you down to 10. Then take the rest away from 10: taking away from 10 is easy."
+    },
+    {
+      "heading": "A missing number",
+      "text": "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-four take away three: count back twenty-three, twenty-two, twenty-one. 24 − 3 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "11 − 9 = ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "11 take away 9 leaves 2, not 1: count back from 11, ten, nine, eight, seven, six, five, four, three, two."
+            },
+            {
+              "option": "3",
+              "text": "11 take away 9 leaves 2, not 3: count back from 11, ten, nine, eight, seven, six, five, four, three, two."
+            },
+            {
+              "option": "4",
+              "text": "11 take away 9 leaves 2, not 4: count back from 11, ten, nine, eight, seven, six, five, four, three, two."
+            }
+          ],
+          "right": "2. 11 take away 9 leaves 2: count back from 11, ten, nine, eight, seven, six, five, four, three, two."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "12 − 2 = ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "12 take away 2 leaves 10, not 8: count back from 12, eleven, ten."
+            },
+            {
+              "option": "9",
+              "text": "12 take away 2 leaves 10, not 9: count back from 12, eleven, ten."
+            },
+            {
+              "option": "11",
+              "text": "12 take away 2 leaves 10, not 11: count back from 12, eleven, ten."
+            }
+          ],
+          "right": "10. 12 take away 2 leaves 10: count back from 12, eleven, ten."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "14 − 5 = ___",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "14 take away 5 leaves 9, not 7: count back from 14, thirteen, twelve, eleven, ten, nine."
+            },
+            {
+              "option": "8",
+              "text": "14 take away 5 leaves 9, not 8: count back from 14, thirteen, twelve, eleven, ten, nine."
+            },
+            {
+              "option": "10",
+              "text": "14 take away 5 leaves 9, not 10: count back from 14, thirteen, twelve, eleven, ten, nine."
+            }
+          ],
+          "right": "9. 14 take away 5 leaves 9: count back from 14, thirteen, twelve, eleven, ten, nine."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "15 − ___ = 7",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "15 − 6 = 9, not 7."
+            },
+            {
+              "option": "7",
+              "text": "15 − 7 = 8, not 7."
+            },
+            {
+              "option": "9",
+              "text": "15 − 9 = 6, not 7."
+            }
+          ],
+          "right": "8. 15 − 8 = 7: count back from 15 to 7, fourteen, thirteen, twelve, eleven, ten, nine, eight, seven: that is 8 numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "14 − 8 = ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "14 take away 8 leaves 6, not 3: count back from 14, thirteen, twelve, eleven, ten, nine, eight, seven, six."
+            },
+            {
+              "option": "4",
+              "text": "14 take away 8 leaves 6, not 4: count back from 14, thirteen, twelve, eleven, ten, nine, eight, seven, six."
+            },
+            {
+              "option": "5",
+              "text": "14 take away 8 leaves 6, not 5: count back from 14, thirteen, twelve, eleven, ten, nine, eight, seven, six."
+            }
+          ],
+          "right": "6. 14 take away 8 leaves 6: count back from 14, thirteen, twelve, eleven, ten, nine, eight, seven, six."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 7 = 7",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 − 7 = 4, not 7."
+            },
+            {
+              "option": "12",
+              "text": "12 − 7 = 5, not 7."
+            },
+            {
+              "option": "13",
+              "text": "13 − 7 = 6, not 7."
+            }
+          ],
+          "right": "14. 14 − 7 = 7, because 7 and 7 make 14.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -827,6 +827,25 @@ rules for M9:
   8 + ___ = 10", "Which shows how to make 10 to add 8 + 5?": only 10 + 3 has the same sum), doubles and doubles plus
   one to 20, "Which number sentence is true?" (one true addition or subtraction to 20, three false by 1 or 2). The
   introductions use examples past 20 (21 + 3, 9 + 12 = 21, 11 + 11) so they never answer a question.
+- **Grade 1, Topic 4 "Subtraction Facts to 20: Use Strategies"** (owner's list, 18 chapters, and 4.5.1 "Think addition
+  to subtract - up to 20" created for Lesson 4-5, which shares a card with 4-6 (its chapters go to 4-6, as in
+  Kindergarten); 19 chapters 4.1.1 to 4.9.4; the image of Lesson 4-7 ends at 4.7.2, taken as its last chapter).
+  Subtraction to 20: the subtraction makers got the range setting too (10 by default). Pictures: the number line to 20
+  with jumps back; two ten frames for a teen number (a full top frame); the crossed-out picture holds up to 20 (four
+  rows of 5 from 11 on; up to 10 it stays as it was). Question kinds added: make 10 to subtract ("To find 14 − 6, first
+  take away ___ to get to 10.", "14 − 4 = 10, so 14 − 6 = 10 − ___", "14 − 6 = ___. Take away 4 to get to 10, then take
+  away the rest."), counting on to subtract ("count on from 8 to 13", "From 8 to 10 is 2, and from 10 to 13 is 3. So 13 −
+  8 = ___"), fact families ("Which fact is in / not in the fact family of 6, 8 and 14?": the others are true facts with
+  other numbers), "Which addition fact helps you find 14 − 6?" and "6 + 8 = 14. Which subtraction fact is related?"
+  (only one of the two related facts is ever offered), "… Which number sentence matches the story?" (the wrong answers:
+  the other operation, a false sum, other numbers; never a related fact, which could also be defended).
+- **Introductions checked by the test** (2 Dec 2026, while building Grade 1 Topic 4): a check found that some
+  introductions named a sum that is also a question ("3 + 2 = 5" in the shared "Addition sentences" part, "like 2 + 2",
+  "a picture that shows 7 − 3", "6 − 1, 7 − 2 and 8 − 3 all leave 5"). Grade 1 now has its own parts with examples
+  past every question (20 + 3 = 23, 12 + 12, 12 − 3, 24 − 20); 30 Grade 1 chapter files of Topics 1–3 changed in their
+  introductions only (no question changed). `test/math-g1.test.ts` now fails if a sum or difference written in an
+  introduction is in a question or its right answer. The Kindergarten chapters have the same "3 + 2 = 5" example in
+  their shared part (not changed: Kindergarten is finished and merged; for the owner to decide).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

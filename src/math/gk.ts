@@ -1603,16 +1603,16 @@ const trainOff = (rnd: Rnd, n: number, k: number): CountPic => ({ kind: "trainAw
 /** Count back from n, k steps: "six, five, four". */
 const countBack = (n: number, k: number) => Array.from({ length: k }, (_, i) => W(n - i - 1)).join(", ");
 /** n take away k: the answer and a correction for each wrong one. `wholeIs` / `awayIs` name n and k in the question's words. */
-function subQ(rnd: Rnd, level: Level, question: string, n: number, k: number, wholeIs: string, awayIs: string, extra: Partial<Question> = {}): Question {
-  const r = n - k, opts = four(rnd, r, 0, 10), back = `count back from ${n}, ${countBack(n, k)}`;
+function subQ(rnd: Rnd, level: Level, question: string, n: number, k: number, wholeIs: string, awayIs: string, extra: Partial<Question> = {}, hi = 10): Question {
+  const r = n - k, opts = four(rnd, r, 0, hi), back = `count back from ${n}, ${countBack(n, k)}`;
   return make(level, question, String(r), opts.filter((o) => o !== r).map((o) => [String(o),
     o === n ? `${n} is ${wholeIs}. Take away ${k}: ${back}.` : o === k ? `${k} is ${awayIs}. Find how many are left: ${back}.`
       : o === n + k ? `You added. Taking away leaves fewer: ${back}.` : `${n} take away ${k} leaves ${r}, not ${o}: ${back}.`]),
   `${r}. ${n} take away ${k} leaves ${r}: ${back}.`, extra);
 }
 /** "7 − 3 = ___" */
-const diffBlank = (rnd: Rnd, level: Level, n: number, k: number, pic?: CountPic) =>
-  subQ(rnd, level, `${n} ${MINUS} ${k} = ___`, n, k, "the number you start with", "the number you take away", pic ? { pic } : {});
+const diffBlank = (rnd: Rnd, level: Level, n: number, k: number, pic?: CountPic, hi = 10) =>
+  subQ(rnd, level, `${n} ${MINUS} ${k} = ___`, n, k, "the number you start with", "the number you take away", pic ? { pic } : {}, hi);
 /** "7 − ___ = 4" */
 function partBlank(rnd: Rnd, level: Level, n: number, k: number): Question {
   const r = n - k, opts = four(rnd, k, 0, Math.max(n, 3));
@@ -1621,28 +1621,28 @@ function partBlank(rnd: Rnd, level: Level, n: number, k: number): Question {
   `${k}. ${n} ${MINUS} ${k} = ${r}: count back from ${n} to ${r}, ${countBack(n, k)}: that is ${k} ${k === 1 ? "number" : "numbers"}.`, { shuffle: true });
 }
 /** "___ − 3 = 4" */
-function wholeBlank(rnd: Rnd, level: Level, n: number, k: number): Question {
-  const r = n - k, opts = four(rnd, n, 0, 10);
+function wholeBlank(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
+  const r = n - k, opts = four(rnd, n, 0, hi);
   return make(level, `___ ${MINUS} ${k} = ${r}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     o < k ? `You cannot take away ${k} from ${o}.` : `${o} ${MINUS} ${k} = ${o - k}, not ${r}.`]),
   `${n}. ${n} ${MINUS} ${k} = ${r}, because ${r} and ${k} make ${n}.`, { shuffle: true });
 }
 /** "Which subtraction sentence matches …?": one true sentence with the picture's (or story's) n and k. */
-function sentencePickSub(rnd: Rnd, level: Level, question: string, n: number, k: number, extra: Partial<Question> = {}, shows = "the picture shows"): Question {
+function sentencePickSub(rnd: Rnd, level: Level, question: string, n: number, k: number, extra: Partial<Question> = {}, shows = "the picture shows", hi = 10): Question {
   const r = n - k, right = `${n} ${MINUS} ${k} = ${r}`, seen = new Set([right]), wrong: [string, string][] = [];
   const tries: [number, number, number][] = shuffled(rnd, [[n, k, r + 1], [n, k, r - 1], [n + 1, k, r + 1], [n, k + 1, r - 1], [n - 1, k, r - 1], [n, k - 1, r + 1], [n + 1, k, r], [n, k + 1, r], [n, r, k], [n - 1, k - 1, r]]);
   for (const [x, y, z] of tries) {
     const t = `${x} ${MINUS} ${y} = ${z}`;
-    if (wrong.length === 3 || y < 1 || z < 0 || y > x || x > 10 || seen.has(t)) continue;
+    if (wrong.length === 3 || y < 1 || z < 0 || y > x || x > hi || seen.has(t)) continue;
     seen.add(t);
     wrong.push([t, x - y !== z ? `${x} take away ${y} leaves ${x - y}, not ${z}.` : `${t} is true, but ${shows} ${n} take away ${k}.`]);
   }
   return make(level, question, right, wrong, `${right}. ${cap(shows)} ${n} take away ${k}, and that leaves ${r}.`, extra);
 }
 /** "Which subtraction makes 4?" */
-function waySub(rnd: Rnd, level: Level, r: number): Question {
-  const n = int(rnd, r + 1, 10), right = `${n} ${MINUS} ${n - r}`, bad = new Set<string>();
-  while (bad.size < 3) { const x = int(rnd, 2, 10), y = int(rnd, 1, x - 1); if (x - y !== r) bad.add(`${x} ${MINUS} ${y}`); }
+function waySub(rnd: Rnd, level: Level, r: number, hi = 10): Question {
+  const n = int(rnd, r + 1, hi), right = `${n} ${MINUS} ${n - r}`, bad = new Set<string>();
+  while (bad.size < 3) { const x = int(rnd, 2, hi), y = int(rnd, 1, x - 1); if (x - y !== r && (hi === 10 || Math.abs(x - y - r) <= 3)) bad.add(`${x} ${MINUS} ${y}`); }
   return make(level, `Which subtraction makes ${r}?`, right, [...bad].map((p) => { const [x, y] = p.split(` ${MINUS} `).map(Number); return [p, `${p} leaves ${x - y}, not ${r}.`]; }),
     `${right}. ${n} take away ${n - r} leaves ${r}.`);
 }
@@ -1684,9 +1684,9 @@ function takeApartStory(rnd: Rnd, n: number, k: number): Story {
     { q: `${N} has ${n} ${th}. ${k} ${isAre(k)} big and the rest are small. How many are small?`, first: `all ${N}'s ${th}`, second: "the big ones" },
   ]);
 }
-const storySub = (rnd: Rnd, level: Level, st: Story, n: number, k: number, extra: Partial<Question> = {}) => subQ(rnd, level, st.q, n, k, st.first, st.second, { ...extra, ...NO_VOICE });
-const storySentenceSub = (rnd: Rnd, level: Level, st: Story, n: number, k: number, extra: Partial<Question> = {}) =>
-  sentencePickSub(rnd, level, `${st.q.replace(/ How many .*$/, "")} Which subtraction sentence matches the story?`, n, k, { ...extra, ...NO_VOICE }, "the story has");
+const storySub = (rnd: Rnd, level: Level, st: Story, n: number, k: number, extra: Partial<Question> = {}, hi = 10) => subQ(rnd, level, st.q, n, k, st.first, st.second, { ...extra, ...NO_VOICE }, hi);
+const storySentenceSub = (rnd: Rnd, level: Level, st: Story, n: number, k: number, extra: Partial<Question> = {}, hi = 10) =>
+  sentencePickSub(rnd, level, `${st.q.replace(/ How many .*$/, "")} Which subtraction sentence matches the story?`, n, k, { ...extra, ...NO_VOICE }, "the story has", hi);
 function trainStorySub(rnd: Rnd, level: Level, n: number, k: number, withPic: boolean): Question {
   const N = pick(rnd, NAMES);
   return subQ(rnd, level, `${N} has a train of ${n} cubes. ${N} takes off ${k}. How many cubes are in the train now?`, n, k, "the cubes the train had", "the cubes taken off", withPic ? { pic: trainOff(rnd, n, k), ...NO_VOICE } : NO_VOICE);
@@ -1763,8 +1763,8 @@ const takeApartN = (wholes: number[]) => (rnd: Rnd): Question[] => six((i, level
     () => wayPick(rnd, level, N), () => pairMakes(rnd, level, N)][i]();
 });
 /** "3 + 4 = 7, so 7 − 4 = ___" / "7 − 3 = 4, so 4 + ___ = 7" (with the cube train of the two parts). */
-function related(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1, withPic: boolean): Question {
-  const s = a + b, opts = four(rnd, a, 0, 10);
+function related(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1, withPic: boolean, hi = 10): Question {
+  const s = a + b, opts = four(rnd, a, 0, hi);
   const question = form ? `${s} ${MINUS} ${a} = ${b}, so ${b} + ___ = ${s}` : `${a} + ${b} = ${s}, so ${s} ${MINUS} ${b} = ___`;
   return make(level, question, String(a), opts.filter((o) => o !== a).map((o) => [String(o),
     o === s ? `${s} is the whole. The parts are ${a} and ${b}.` : o === b ? `${b} is the other part. The two parts are ${a} and ${b}, and together they make ${s}.` : `${o} is not one of the parts: ${a} and ${b} make ${s}.`]),
@@ -3037,8 +3037,8 @@ function subWithCubes(rnd: Rnd, level: Level, a: number, b: number): Question {
   return make(level, "Which subtraction sentence goes with the cubes?", right, wrong, `${right}. The train has ${n} cubes: ${a} and ${b}. Take one colour away and the other is left.`, { pic: train2(rnd, a, b) });
 }
 /** "To find 9 − 4, think 4 + ___ = 9. What is 9 − 4?" */
-function thinkAdd(rnd: Rnd, level: Level, n: number, k: number): Question {
-  const r = n - k, opts = four(rnd, r, 0, 10);
+function thinkAdd(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
+  const r = n - k, opts = four(rnd, r, 0, hi);
   return make(level, `To find ${n} − ${k}, think ${k} + ___ = ${n}. What is ${n} − ${k}?`, String(r), opts.filter((o) => o !== r).map((o) => [String(o), o === n ? `${n} is the whole. Find the part that goes with ${k}.` : `${k} + ${o} = ${k + o}, not ${n}.`]),
     `${r}. ${k} + ${r} = ${n}, so ${n} − ${k} = ${r}.`, { shuffle: true });
 }
