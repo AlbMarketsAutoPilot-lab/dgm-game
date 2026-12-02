@@ -1,0 +1,442 @@
+{
+  "id": "g1-6.2.1",
+  "number": "6.2.1",
+  "name": "Create picture graphs",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start tells the kind, and each picture in the row is one. The rows line up, so the longest row is the most and the shortest is the fewest."
+    },
+    {
+      "heading": "Making a chart",
+      "text": "Sort the things by kind and count each kind. Then make one mark or one picture for each, in that kind's row. Check every row: it must show the number you counted."
+    },
+    {
+      "heading": "Example",
+      "text": "Shells, birds and apples on a card: count 13 shells, 11 birds and 6 apples. The shell row gets **13** pictures, the bird row 11 and the apple row 6."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Make a picture graph of the things on the card. How many pictures go in the coin row?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the hearts. Count the coins on the card: 5. The coin row gets one picture for each."
+            },
+            {
+              "option": "3",
+              "text": "3 is the mooncakes. Count the coins on the card: 5. The coin row gets one picture for each."
+            },
+            {
+              "option": "14",
+              "text": "14 is every thing on the card. Count the coins on the card: 5. The coin row gets one picture for each."
+            }
+          ],
+          "right": "5. Count the coins on the card: 5. The coin row gets one picture for each.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "coin",
+                "mooncake",
+                "coin",
+                "mooncake",
+                "coin",
+                "coin",
+                "heart",
+                "heart",
+                "heart",
+                "coin",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 798684
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana asked the class which thing each child likes best: 5 chose coins, 2 chose lanterns and 3 chose hearts. Which picture graph is correct?",
+          "answer": "5 coins, 2 lanterns and 3 hearts",
+          "wrong": [
+            {
+              "option": "3 coins, 2 lanterns and 5 hearts",
+              "text": "This picture graph shows 3 coins, but there should be 5 coins. Read the numbers in the question again."
+            },
+            {
+              "option": "5 coins, 2 lanterns and 4 hearts",
+              "text": "This picture graph shows 4 hearts, but there should be 3 hearts. Read the numbers in the question again."
+            },
+            {
+              "option": "5 coins, 1 lantern and 3 hearts",
+              "text": "This picture graph shows 1 lantern, but there should be 2 lanterns. Read the numbers in the question again."
+            }
+          ],
+          "right": "5 coins, 2 lanterns and 3 hearts. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "5 coins, 2 lanterns and 3 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  5
+                ],
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "heart",
+                  3
+                ]
+              ]
+            },
+            "3 coins, 2 lanterns and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "5 coins, 2 lanterns and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  5
+                ],
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            },
+            "5 coins, 1 lantern and 3 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  5
+                ],
+                [
+                  "lantern",
+                  1
+                ],
+                [
+                  "heart",
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Make a picture graph of the things on the card. How many pictures go in the mooncake row?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the lanterns. Count the mooncakes on the card: 3. The mooncake row gets one picture for each."
+            },
+            {
+              "option": "7",
+              "text": "7 is the stars. Count the mooncakes on the card: 3. The mooncake row gets one picture for each."
+            },
+            {
+              "option": "18",
+              "text": "18 is every thing on the card. Count the mooncakes on the card: 3. The mooncake row gets one picture for each."
+            }
+          ],
+          "right": "3. Count the mooncakes on the card: 3. The mooncake row gets one picture for each.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "lantern",
+                "star",
+                "lantern",
+                "star",
+                "star",
+                "mooncake",
+                "lantern",
+                "lantern",
+                "star",
+                "lantern",
+                "star",
+                "mooncake",
+                "star",
+                "lantern",
+                "mooncake",
+                "lantern",
+                "lantern"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 549061
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei asked the class which thing each child likes best: 4 chose hearts, 7 chose mooncakes and 6 chose stars. Which picture graph is correct?",
+          "answer": "4 hearts, 7 mooncakes and 6 stars",
+          "wrong": [
+            {
+              "option": "4 hearts, 6 mooncakes and 6 stars",
+              "text": "This picture graph shows 6 mooncakes, but there should be 7 mooncakes. Read the numbers in the question again."
+            },
+            {
+              "option": "4 hearts, 7 mooncakes and 8 stars",
+              "text": "This picture graph shows 8 stars, but there should be 6 stars. Read the numbers in the question again."
+            },
+            {
+              "option": "4 hearts, 8 mooncakes and 6 stars",
+              "text": "This picture graph shows 8 mooncakes, but there should be 7 mooncakes. Read the numbers in the question again."
+            }
+          ],
+          "right": "4 hearts, 7 mooncakes and 6 stars. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "4 hearts, 7 mooncakes and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "4 hearts, 6 mooncakes and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  6
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "4 hearts, 7 mooncakes and 8 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "star",
+                  8
+                ]
+              ]
+            },
+            "4 hearts, 8 mooncakes and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Make a picture graph of the things on the card. How many pictures go in the coin row?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the stars. Count the coins on the card: 7. The coin row gets one picture for each."
+            },
+            {
+              "option": "6",
+              "text": "6 is the mooncakes. Count the coins on the card: 7. The coin row gets one picture for each."
+            },
+            {
+              "option": "17",
+              "text": "17 is every thing on the card. Count the coins on the card: 7. The coin row gets one picture for each."
+            }
+          ],
+          "right": "7. Count the coins on the card: 7. The coin row gets one picture for each.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "coin",
+                "coin",
+                "star",
+                "mooncake",
+                "star",
+                "mooncake",
+                "mooncake",
+                "coin",
+                "coin",
+                "coin",
+                "star",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "coin",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 110151
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei asked the class which thing each child likes best: 6 chose stars, 9 chose coins and 5 chose hearts. Which picture graph is correct?",
+          "answer": "6 stars, 9 coins and 5 hearts",
+          "wrong": [
+            {
+              "option": "6 stars, 11 coins and 5 hearts",
+              "text": "This picture graph shows 11 coins, but there should be 9 coins. Read the numbers in the question again."
+            },
+            {
+              "option": "6 stars, 9 coins and 6 hearts",
+              "text": "This picture graph shows 6 hearts, but there should be 5 hearts. Read the numbers in the question again."
+            },
+            {
+              "option": "6 stars, 9 coins and 4 hearts",
+              "text": "This picture graph shows 4 hearts, but there should be 5 hearts. Read the numbers in the question again."
+            }
+          ],
+          "right": "6 stars, 9 coins and 5 hearts. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "6 stars, 9 coins and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "6 stars, 11 coins and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  11
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "6 stars, 9 coins and 6 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  6
+                ]
+              ]
+            },
+            "6 stars, 9 coins and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

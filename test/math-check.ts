@@ -71,6 +71,7 @@ export function countIn(p: CountPic, what: string): number {
     case "one": return is(p.t) ? 1 : 0;
     case "venn": return p.items.filter((x) => what === "shapes" || is(x.t)).length;
     case "graph": return p.rows.filter(([t]) => is(t)).reduce((a, [, n]) => a + n, 0);
+    case "tally": expect(p.hide).toBeUndefined(); return p.rows.filter(([t]) => is(t)).reduce((a, [, n]) => a + n, 0);
     case "sum": return [...p.a, ...p.b].filter(is).length;
     case "away": return is(p.t) ? p.n - p.k : 0;
     case "trainAway": return p.n - p.k;
@@ -568,6 +569,8 @@ function modelOf(p: CountPic): string {
   if (p.kind === "shelf") return `shelf:${p.rows.length}x${Math.max(...p.rows.map((r) => r.length))}`;
   if (p.kind === "depth") return `depth:${p.pairs.length}`;
   if (p.kind === "lengths") return `lengths:${p.items.every((x) => x.off === 0) ? "from one start" : "different starts"}`;
+  if (p.kind === "graph") return `graph:${p.rows.length} rows`;
+  if (p.kind === "tally") return `tally:${p.numbers ? "numbers" : "marks"}:${p.rows.length} rows${p.hide === undefined ? "" : ":one hidden"}`;
   if (p.kind === "heights") return `heights:${p.items.every((x) => x.lift === 0) ? "on the ground" : "one lifted"}`;
   return p.kind;
 }

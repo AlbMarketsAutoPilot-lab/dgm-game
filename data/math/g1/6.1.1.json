@@ -1,0 +1,553 @@
+{
+  "id": "g1-6.1.1",
+  "number": "6.1.1",
+  "name": "Which tally chart is correct?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tally marks",
+      "text": "A tally chart has one row for each kind, with its picture at the start. Each mark is one. Four marks stand up and the fifth goes across them: that bundle is 5. Count 5 for each bundle, then on by ones."
+    },
+    {
+      "heading": "Making a chart",
+      "text": "Sort the things by kind and count each kind. Then make one mark or one picture for each, in that kind's row. Check every row: it must show the number you counted."
+    },
+    {
+      "heading": "Example",
+      "text": "Shells: two bundles and 3 marks. Count 5, 10, then 11, 12, **13** shells."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which tally marks show 7?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "These marks show 8. For 7: one bundle is 5, and 2 more marks make 7."
+            },
+            {
+              "option": "12",
+              "text": "These marks show 12. For 7: one bundle is 5, and 2 more marks make 7."
+            },
+            {
+              "option": "6",
+              "text": "These marks show 6. For 7: one bundle is 5, and 2 more marks make 7."
+            }
+          ],
+          "right": "7. One bundle is 5, and 2 more marks make 7.",
+          "optionPics": {
+            "6": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  6
+                ]
+              ]
+            },
+            "7": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  7
+                ]
+              ]
+            },
+            "8": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ]
+              ]
+            },
+            "12": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  12
+                ]
+              ]
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which tally chart shows the things on the card?",
+          "answer": "4 mooncakes, 3 lanterns and 2 stars",
+          "wrong": [
+            {
+              "option": "4 mooncakes, 3 lanterns and 4 stars",
+              "text": "This tally chart shows 4 stars, but there should be 2 stars. Count each kind on the card."
+            },
+            {
+              "option": "3 mooncakes, 4 lanterns and 2 stars",
+              "text": "This tally chart shows 3 mooncakes, but there should be 4 mooncakes. Count each kind on the card."
+            },
+            {
+              "option": "4 mooncakes, 3 lanterns and 3 stars",
+              "text": "This tally chart shows 3 stars, but there should be 2 stars. Count each kind on the card."
+            }
+          ],
+          "right": "4 mooncakes, 3 lanterns and 2 stars. Every row matches. Count each kind on the card.",
+          "optionPics": {
+            "4 mooncakes, 3 lanterns and 2 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "lantern",
+                  3
+                ],
+                [
+                  "star",
+                  2
+                ]
+              ]
+            },
+            "4 mooncakes, 3 lanterns and 4 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "lantern",
+                  3
+                ],
+                [
+                  "star",
+                  4
+                ]
+              ]
+            },
+            "3 mooncakes, 4 lanterns and 2 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "star",
+                  2
+                ]
+              ]
+            },
+            "4 mooncakes, 3 lanterns and 3 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "lantern",
+                  3
+                ],
+                [
+                  "star",
+                  3
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "lantern",
+                "lantern",
+                "mooncake",
+                "star",
+                "mooncake",
+                "star",
+                "mooncake",
+                "mooncake",
+                "lantern"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 590382
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which tally marks show 11?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "These marks show 12. For 11: 2 bundles are 10, and 1 more mark makes 11."
+            },
+            {
+              "option": "6",
+              "text": "These marks show 6. For 11: 2 bundles are 10, and 1 more mark makes 11."
+            },
+            {
+              "option": "9",
+              "text": "These marks show 9. For 11: 2 bundles are 10, and 1 more mark makes 11."
+            }
+          ],
+          "right": "11. 2 bundles are 10, and 1 more mark makes 11.",
+          "optionPics": {
+            "6": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  6
+                ]
+              ]
+            },
+            "9": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  9
+                ]
+              ]
+            },
+            "11": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  11
+                ]
+              ]
+            },
+            "12": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  12
+                ]
+              ]
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai asked the class which thing each child likes best: 4 chose hearts, 7 chose lanterns and 8 chose mooncakes. Which tally chart is correct?",
+          "answer": "4 hearts, 7 lanterns and 8 mooncakes",
+          "wrong": [
+            {
+              "option": "4 hearts, 8 lanterns and 7 mooncakes",
+              "text": "This tally chart shows 8 lanterns, but there should be 7 lanterns. Read the numbers in the question again."
+            },
+            {
+              "option": "4 hearts, 6 lanterns and 8 mooncakes",
+              "text": "This tally chart shows 6 lanterns, but there should be 7 lanterns. Read the numbers in the question again."
+            },
+            {
+              "option": "4 hearts, 7 lanterns and 7 mooncakes",
+              "text": "This tally chart shows 7 mooncakes, but there should be 8 mooncakes. Read the numbers in the question again."
+            }
+          ],
+          "right": "4 hearts, 7 lanterns and 8 mooncakes. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "4 hearts, 7 lanterns and 8 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "mooncake",
+                  8
+                ]
+              ]
+            },
+            "4 hearts, 8 lanterns and 7 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "mooncake",
+                  7
+                ]
+              ]
+            },
+            "4 hearts, 6 lanterns and 8 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "lantern",
+                  6
+                ],
+                [
+                  "mooncake",
+                  8
+                ]
+              ]
+            },
+            "4 hearts, 7 lanterns and 7 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "mooncake",
+                  7
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which tally chart shows the things on the card?",
+          "answer": "5 lanterns, 6 stars and 4 mooncakes",
+          "wrong": [
+            {
+              "option": "5 lanterns, 6 stars and 5 mooncakes",
+              "text": "This tally chart shows 5 mooncakes, but there should be 4 mooncakes. Count each kind on the card."
+            },
+            {
+              "option": "5 lanterns, 6 stars and 3 mooncakes",
+              "text": "This tally chart shows 3 mooncakes, but there should be 4 mooncakes. Count each kind on the card."
+            },
+            {
+              "option": "5 lanterns, 5 stars and 4 mooncakes",
+              "text": "This tally chart shows 5 stars, but there should be 6 stars. Count each kind on the card."
+            }
+          ],
+          "right": "5 lanterns, 6 stars and 4 mooncakes. Every row matches. Count each kind on the card.",
+          "optionPics": {
+            "5 lanterns, 6 stars and 4 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "mooncake",
+                  4
+                ]
+              ]
+            },
+            "5 lanterns, 6 stars and 5 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "mooncake",
+                  5
+                ]
+              ]
+            },
+            "5 lanterns, 6 stars and 3 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ]
+              ]
+            },
+            "5 lanterns, 5 stars and 4 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  5
+                ],
+                [
+                  "mooncake",
+                  4
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "lantern",
+                "mooncake",
+                "mooncake",
+                "star",
+                "star",
+                "lantern",
+                "star",
+                "mooncake",
+                "star",
+                "lantern",
+                "lantern",
+                "star",
+                "star",
+                "lantern"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 762396
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei asked the class which thing each child likes best: 6 chose stars, 9 chose coins and 5 chose hearts. Which tally chart is correct?",
+          "answer": "6 stars, 9 coins and 5 hearts",
+          "wrong": [
+            {
+              "option": "6 stars, 11 coins and 5 hearts",
+              "text": "This tally chart shows 11 coins, but there should be 9 coins. Read the numbers in the question again."
+            },
+            {
+              "option": "6 stars, 9 coins and 6 hearts",
+              "text": "This tally chart shows 6 hearts, but there should be 5 hearts. Read the numbers in the question again."
+            },
+            {
+              "option": "6 stars, 9 coins and 4 hearts",
+              "text": "This tally chart shows 4 hearts, but there should be 5 hearts. Read the numbers in the question again."
+            }
+          ],
+          "right": "6 stars, 9 coins and 5 hearts. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "6 stars, 9 coins and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "6 stars, 11 coins and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  11
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "6 stars, 9 coins and 6 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  6
+                ]
+              ]
+            },
+            "6 stars, 9 coins and 4 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

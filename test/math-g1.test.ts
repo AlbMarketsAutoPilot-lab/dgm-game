@@ -8,7 +8,7 @@ import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/co
 import { seeded } from "../src/math/gk";
 import { G1 } from "../src/math/g1";
 import { check, climbs, countIn, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
-import { GK, WORD } from "../src/math/gk";
+import { GK, NOUN, WORD } from "../src/math/gk";
 import type { CountPic } from "../src/render/art-count";
 
 const N = (x: string) => Number(x);
@@ -225,8 +225,90 @@ function checkG1(q: Question): boolean {
     const [x, y, z] = [m[1], m[2], m[3]];
     return exactlyOne((o) => { const [p, , r] = o.split(" "); return p === "=" ? holdsEq(`${x} = ${y} ${r} ${z}`) : r === "=" ? holdsEq(`${x} ${p} ${y} = ${z}`) : false; });
   }
+  // ---- Topic 6: data (tally charts, picture graphs, tables), every answer worked out again from the data ----
+  type Rows = [string, number][];
+  const KIND = new Map<string, string>(Object.entries(NOUN).flatMap(([t, [one, many]]) => [[one, t], [many, t]] as [string, string][]));
+  const rowsOf = (p: CountPic): Rows => { if (p.kind === "graph" || p.kind === "tally") return p.rows; throw new Error(`no data in ${p.kind}`); };
+  const nOf = (rows: Rows, word: string) => { const r = rows.find(([t]) => t === KIND.get(word)); expect(r, word).toBeDefined(); return r![1]; };
+  const sumRows = (rows: Rows) => rows.reduce((a, [, n]) => a + n, 0);
+  const said = (label: string): Rows => [...label.matchAll(/(\d+) (\w+)/g)].map((x) => [KIND.get(x[2])!, N(x[1])]);
+  const same = (a: Rows, b: Rows) => JSON.stringify(a) === JSON.stringify(b);
+  const pics6 = (q.optionPics ?? {}) as Record<string, CountPic>;
+  if ((m = /^The (tally chart|picture graph) shows which thing each child chose\. (.+)$/.exec(q.question))) {
+    const p = q.pic!, rows = rowsOf(p), ask = m[2], hidden = p.kind === "tally" ? p.hide : undefined;
+    expect(p.kind).toBe(m[1] === "tally chart" ? "tally" : "graph");
+    expect(new Set(rows.map(([, n]) => n)).size).toBe(3);
+    expect(sumRows(rows)).toBeLessThanOrEqual(20);
+    if (hidden === undefined || !/rubbed out/.test(ask)) expect(hidden).toBeUndefined();
+    let k: RegExpExecArray | null;
+    if ((k = /^How many children chose (\w+)\?$/.exec(ask))) return exactlyOne((o) => N(o) === nOf(rows, k![1]));
+    if (ask === "How many children are there in all?") return exactlyOne((o) => N(o) === sumRows(rows));
+    if ((k = /^How many children chose (\w+) or (\w+)\?$/.exec(ask))) return exactlyOne((o) => N(o) === nOf(rows, k![1]) + nOf(rows, k![2]));
+    if ((k = /^How many more children chose (\w+) than (\w+)\?$/.exec(ask))) { const d = nOf(rows, k[1]) - nOf(rows, k[2]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => N(o) === d); }
+    if ((k = /^How many fewer children chose (\w+) than (\w+)\?$/.exec(ask))) { const d = nOf(rows, k[2]) - nOf(rows, k[1]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => N(o) === d); }
+    if ((k = /^How many children did not choose (\w+)\?$/.exec(ask))) return exactlyOne((o) => N(o) === sumRows(rows) - nOf(rows, k![1]));
+    if ((k = /^Which did the (most|fewest) children choose\?$/.exec(ask))) {
+      const best = [...rows].sort((x, y) => (k![1] === "most" ? y[1] - x[1] : x[1] - y[1]))[0][0];
+      return exactlyOne((o) => KIND.get(o.toLowerCase()) === best);
+    }
+    if ((k = /^How many more children would have to choose (\w+) to make as many as (\w+)\?$/.exec(ask))) { const d = nOf(rows, k[2]) - nOf(rows, k[1]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => N(o) === d); }
+    if ((k = /^Then (\d+) more (?:child chooses|children choose) (\w+)\. Which do the most children choose now\?$/.exec(ask))) {
+      const now = rows.map(([t, n]) => [t, t === KIND.get(k![2]) ? n + N(k![1]) : n] as [string, number]), top = Math.max(...now.map(([, n]) => n));
+      expect(now.filter(([, n]) => n === top)).toHaveLength(1);
+      return exactlyOne((o) => now.find(([t]) => t === KIND.get(o.toLowerCase()))?.[1] === top);
+    }
+    if ((k = /^How many more children chose (\w+) and (\w+) together than (\w+)\?$/.exec(ask))) { const d = nOf(rows, k[1]) + nOf(rows, k[2]) - nOf(rows, k[3]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => N(o) === d); }
+    if ((k = /^(\d+) children chose in all, but the marks for (\w+) are rubbed out\. How many children chose (\w+)\?$/.exec(ask))) {
+      expect([k[2], N(k[1])]).toEqual([k[3], sumRows(rows)]);
+      expect(rows[hidden!][0]).toBe(KIND.get(k[2]));
+      const seen = sumRows(rows.filter((_, j) => j !== hidden));
+      return exactlyOne((o) => N(o) === N(k![1]) - seen);
+    }
+    throw new Error(`a data question this test does not know: ${ask}`);
+  }
+  if ((m = /^Which sentence about the (tally chart|picture graph) is true\?$/.exec(q.question))) {
+    const rows = rowsOf(q.pic!);
+    const truth = (o: string) => { let k: RegExpExecArray | null;
+      if ((k = /^(\d+) more (?:child|children) chose (\w+) than (\w+)\.$/.exec(o))) return nOf(rows, k[2]) - nOf(rows, k[3]) === N(k[1]);
+      if ((k = /^The same number of children chose (\w+) and (\w+)\.$/.exec(o))) return nOf(rows, k[1]) === nOf(rows, k[2]);
+      if ((k = /^(\d+) children chose in all\.$/.exec(o))) return sumRows(rows) === N(k[1]);
+      throw new Error(`a sentence this test does not know: ${o}`); };
+    return exactlyOne(truth);
+  }
+  if ((m = /^Make a picture graph of the things on the card\. How many pictures go in the (\w+) row\?$/.exec(q.question))) {
+    const g = q.pic!; if (g.kind !== "group") throw new Error("no card");
+    return exactlyOne((o) => N(o) === g.rows.flat().filter((x) => x === KIND.get(m![1])).length);
+  }
+  if ((m = /^Which tally marks show (\d+)\?$/.exec(q.question))) {
+    for (const o of opts) { const p = pics6[o]; expect(p.kind).toBe("tally"); expect(rowsOf(p)[0][1]).toBe(N(o)); }
+    return exactlyOne((o) => N(o) === N(m![1]));
+  }
+  const pickData = /^(?:Which (tally chart|picture graph) shows the things on the card\?|.+ Which (tally chart|picture graph) is correct\?|Which (tally chart|picture graph) shows the same data as the (?:tally chart|picture graph)\?|Which (table) shows the same numbers as the (?:tally chart|picture graph)\?)$/.exec(q.question);
+  if (pickData) {
+    const want = pickData.slice(1).find(Boolean)!, kind = want === "picture graph" ? "graph" : "tally";
+    for (const o of opts) { const p = pics6[o]; expect(p.kind, o).toBe(kind); expect(p.kind === "tally" && !!p.numbers, o).toBe(want === "table"); expect(same(rowsOf(p), said(o)), o).toBe(true); }
+    let truth: Rows, k: RegExpExecArray | null;
+    const rel = (base: number, d: string, dir: string) => (dir === "more" ? base + N(d) : base - N(d));
+    if (/shows the things on the card\?$/.test(q.question)) { const g = q.pic!; if (g.kind !== "group") throw new Error("no card"); truth = said(q.answer).map(([t]) => [t, g.rows.flat().filter((x) => x === t).length]); expect(sumRows(truth)).toBe(g.rows.flat().length); }
+    else if (/(?:same data|same numbers) as the/.test(q.question)) truth = rowsOf(q.pic!);
+    else if ((k = /^\w+ asked the class which thing each child likes best: (.+)\. Which/.exec(q.question))) truth = [...k[1].matchAll(/(\d+) chose (\w+)/g)].map((x) => [KIND.get(x[2])!, N(x[1])]);
+    else if ((k = /^(\d+) children chose (\w+) and (\d+) chose (\w+)\. (\d+) (more|fewer) chose (\w+) than (\w+)\. Which/.exec(q.question))) {
+      expect(k[8]).toBe(k[2]); truth = [[KIND.get(k[2])!, N(k[1])], [KIND.get(k[7])!, rel(N(k[1]), k[5], k[6])], [KIND.get(k[4])!, N(k[3])]];
+    } else if ((k = /^(\d+) children chose (\w+)\. (\d+) (more|fewer) chose (\w+) than (\w+)\. (\d+) (more|fewer) chose (\w+) than (\w+)\. Which/.exec(q.question))) {
+      expect([k[6], k[10]]).toEqual([k[2], k[5]]); const b = rel(N(k[1]), k[3], k[4]); truth = [[KIND.get(k[2])!, N(k[1])], [KIND.get(k[5])!, b], [KIND.get(k[9])!, rel(b, k[7], k[8])]];
+    } else if ((k = /^(\d+) children chose in all: (\d+) chose (\w+) and (\d+) chose (\w+); the rest chose (\w+)\. Which/.exec(q.question)))
+      truth = [[KIND.get(k[3])!, N(k[2])], [KIND.get(k[5])!, N(k[4])], [KIND.get(k[6])!, N(k[1]) - N(k[2]) - N(k[4])]];
+    else throw new Error(`a chart question this test does not know: ${q.question}`);
+    return exactlyOne((o) => same(said(o), truth));
+  }
   return false;
 }
+
+/** The heavy check runs on the newest Topic only (owner, 2 Dec 2026: "check only the new topics, not the whole of Grade 1
+ * every time"). MATH_ALL=1 checks every chapter (before a merge); G1_TOPIC=<n> one other Topic. */
+const NEWEST = String(Math.max(...G1.map((c) => Number(c.id.slice(3).split(".")[0]))));
+const TOPIC = process.env.MATH_ALL ? "" : (process.env.G1_TOPIC ?? NEWEST);
+const CHECKED = G1.filter((c) => c.id.startsWith(`g1-${TOPIC}${TOPIC ? "." : ""}`));
 
 describe("Grade 1 chapters", () => {
   it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
@@ -243,7 +325,7 @@ describe("Grade 1 chapters", () => {
 
   it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), no voice", () => {
     const kinder = kindsOfGrade(GK, seeded), repeats = new Set<string>(), rules = new Set<string>();
-    for (const c of G1) {
+    for (const c of CHECKED) {
       const all: Question[][] = [];
       const rnd = seeded(2026);
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer

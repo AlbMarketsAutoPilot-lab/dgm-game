@@ -1,0 +1,260 @@
+{
+  "id": "g1-6.3.2",
+  "number": "6.3.2",
+  "name": "Interpret picture graphs",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start tells the kind, and each picture in the row is one. The rows line up, so the longest row is the most and the shortest is the fewest."
+    },
+    {
+      "heading": "Questions about data",
+      "text": "How many chose one kind: read its row. In all: add the three rows. How many more or fewer: take the smaller row from the bigger one. Did not choose a kind, or chose one of two kinds: add those rows."
+    },
+    {
+      "heading": "Example",
+      "text": "13 children chose apples, 11 chose pears and 6 chose plums. In all 13 + 11 + 6 = **30**; 13 − 11 = 2 more chose apples than pears."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows which thing each child chose. How many children chose coins?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 chose hearts. In the row that starts with a coin, count the pictures: 5."
+            },
+            {
+              "option": "3",
+              "text": "3 chose mooncakes. In the row that starts with a coin, count the pictures: 5."
+            },
+            {
+              "option": "4",
+              "text": "Not 4. In the row that starts with a coin, count the pictures: 5."
+            }
+          ],
+          "right": "5. In the row that starts with a coin, count the pictures: 5.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                6
+              ],
+              [
+                "mooncake",
+                3
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows which thing each child chose. Which did the most children choose?",
+          "answer": "Stars",
+          "wrong": [
+            {
+              "option": "Mooncakes",
+              "text": "2 chose mooncakes. 4 chose stars, 2 chose mooncakes and 3 chose hearts: the most is 4, the stars."
+            },
+            {
+              "option": "Hearts",
+              "text": "3 chose hearts. 4 chose stars, 2 chose mooncakes and 3 chose hearts: the most is 4, the stars."
+            },
+            {
+              "option": "All the same",
+              "text": "The rows are not the same. 4 chose stars, 2 chose mooncakes and 3 chose hearts: the most is 4, the stars."
+            }
+          ],
+          "right": "Stars. 4 chose stars, 2 chose mooncakes and 3 chose hearts: the most is 4, the stars.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "mooncake",
+                2
+              ],
+              [
+                "heart",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows which thing each child chose. How many children are there in all?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 leaves out the mooncakes. Add all three rows: 5 + 6 + 7 = 18."
+            },
+            {
+              "option": "11",
+              "text": "11 leaves out the lanterns. Add all three rows: 5 + 6 + 7 = 18."
+            },
+            {
+              "option": "13",
+              "text": "13 leaves out the hearts. Add all three rows: 5 + 6 + 7 = 18."
+            }
+          ],
+          "right": "18. Add all three rows: 5 + 6 + 7 = 18.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                5
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "lantern",
+                7
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows which thing each child chose. How many more children chose hearts than mooncakes?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is all the mooncakes. 7 chose hearts and 3 chose mooncakes: 7 − 3 = 4."
+            },
+            {
+              "option": "10",
+              "text": "10 adds the rows; compare them instead. 7 chose hearts and 3 chose mooncakes: 7 − 3 = 4."
+            },
+            {
+              "option": "7",
+              "text": "7 is all the hearts. 7 chose hearts and 3 chose mooncakes: 7 − 3 = 4."
+            }
+          ],
+          "right": "4. 7 chose hearts and 3 chose mooncakes: 7 − 3 = 4.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                4
+              ],
+              [
+                "heart",
+                7
+              ],
+              [
+                "mooncake",
+                3
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows which thing each child chose. How many fewer children chose lanterns than stars?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 adds the rows; compare them instead. 6 chose stars and 4 chose lanterns: 6 − 4 = 2."
+            },
+            {
+              "option": "4",
+              "text": "4 is all the lanterns. 6 chose stars and 4 chose lanterns: 6 − 4 = 2."
+            },
+            {
+              "option": "6",
+              "text": "6 is all the stars. 6 chose stars and 4 chose lanterns: 6 − 4 = 2."
+            }
+          ],
+          "right": "2. 6 chose stars and 4 chose lanterns: 6 − 4 = 2.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                7
+              ],
+              [
+                "star",
+                6
+              ],
+              [
+                "lantern",
+                4
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows which thing each child chose. How many children did not choose coins?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 children did choose coins. The children who did not choose coins chose the other two: 4 + 6 = 10."
+            },
+            {
+              "option": "17",
+              "text": "17 is all the children. The children who did not choose coins chose the other two: 4 + 6 = 10."
+            },
+            {
+              "option": "4",
+              "text": "4 is only the stars. The children who did not choose coins chose the other two: 4 + 6 = 10."
+            }
+          ],
+          "right": "10. The children who did not choose coins chose the other two: 4 + 6 = 10.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "coin",
+                7
+              ]
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

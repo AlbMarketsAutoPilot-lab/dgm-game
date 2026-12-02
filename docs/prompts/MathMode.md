@@ -628,6 +628,10 @@ rules for M9:
   new problems, no generator (Content safety).
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
 - **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+- **A confusing chapter title: ask for examples (owner, 2 Dec 2026, very important).** If a session does not understand
+  what a chapter's title means, it never guesses by making up exercises: it asks the owner for examples of that
+  chapter's exercises (as the owner gave for a confusing Kindergarten title) and builds the other chapters meanwhile.
+  This is for rare cases only, when a title is really confusing; clear titles are built without asking.
 
 
 ### Done in M9 (owner, 30 Nov 2026)
@@ -942,6 +946,26 @@ rules for M9:
   - **The tests** check every rule for every chapter of both grades (`test/math-check.ts`: `kindOf`, `questionKind`,
     `repeatsBelow`, `climbs`). One chapter's climb is read in its generator, because it lies only in its answers:
     Kindergarten 12.5.2 (`CLIMB_BY_ANSWERS` in `test/math-gk.test.ts`).
+- **Grade 1, Topic 6 "Represent and Interpret Data"** (owner's list, 8 chapters 6.1.1 to 6.5.1, none created). Above
+  Kindergarten's two-row picture graph: three kinds ("which thing each child chose": lanterns, coins, mooncakes, stars,
+  hearts), all different, easy 2–6, medium 3–8, hard 4–10, at most 20 in all (Common Core 1.MD.C.4: how many in each
+  kind, in all, how many more or fewer). New picture: the **tally chart** (`tally` in `src/render/art-count.ts`: four
+  marks and a fifth across for each 5; `numbers` makes it a table; `hide` rubs out one row). Questions: which tally
+  marks show a number, which tally chart or picture graph shows a card or a list, how many pictures go in a row,
+  reading a row, in all, one kind or another, how many more or fewer, did not choose, the most and the fewest, how many
+  more would make two rows the same, two steps ("Then 3 more children choose hearts. Which do the most children choose
+  now?", "… lanterns and coins together than stars?"), a rubbed-out row from the total, which sentence is true, the
+  same data in another way (tally chart, picture graph, table), and graphs from clues ("2 fewer chose coins than
+  lanterns", "the rest chose stars"). The wrong answers are the likely mistakes (another row, one row left out, the rows
+  added instead of compared, a clue read the wrong way round), shown shuffled.
+  - **Picture graphs as answers** are shown one per row upright (2 × 2 side by side), and a picture above picture
+    answers gets a fixed share of the room (`fitPicture` in `src/ui/quiz.ts`), so the answers stay countable on a phone.
+    No question has both a picture and four picture graphs as its answers (too small on a small phone): the graph's
+    data is then in words, or the question asks for one row.
+  - **Checks on the new Topic only** (owner, 2 Dec 2026: "check only the new topics, not the whole of Grade 1 every
+    time"): the long test (thousands of quizzes per chapter) runs on the newest Grade 1 Topic (`G1_TOPIC=<n>` for
+    another); Kindergarten's is skipped. `MATH_ALL=1` runs every chapter: once before a merge, or when the shared
+    question makers of `src/math/gk.ts` change.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

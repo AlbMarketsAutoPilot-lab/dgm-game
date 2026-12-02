@@ -56,7 +56,7 @@ if (new URLSearchParams(location.search).has("pics")) {
   throw new Error("pictures only");
 }
 const sp = new URLSearchParams(location.search), set1 = sp.has("set1") || sp.has("long") || sp.has("count");
-// ?gk (M9): the first 4 Kindergarten chapters instead of Grade 5's lesson 1.1 (?gk=1.3: from lesson 1.3)
-const offered = COURSE.filter((e) => e.grade.id === (sp.has("gk") ? "gk" : "g5") && e.number.startsWith(sp.get("gk") ?? "")).slice(0, 4);
+// ?gk (M9): the first 4 Kindergarten chapters instead of Grade 5's lesson 1.1 (?gk=1.3: from lesson 1.3; &grade=g1 for Grade 1)
+const offered = COURSE.filter((e) => e.grade.id === (sp.get("grade") ?? (sp.has("gk") ? "gk" : "g5")) && e.number.startsWith(sp.get("gk") ?? "")).slice(0, 4);
 const run = (): void => void showQuiz(document.body, offered, { now, set1 }).then(run);
 document.fonts.load('100px "Patrick Hand"').finally(run);

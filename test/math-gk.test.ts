@@ -27,7 +27,9 @@ describe("Kindergarten chapters", () => {
     }
   });
 
-  it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), clips for every question", () => {
+  // Kindergarten is finished: its heavy check runs only with MATH_ALL=1 (before a merge) or VOICE_LIST (owner, 2 Dec 2026:
+  // check only the new Topics)
+  it.runIf(!!process.env.MATH_ALL || !!process.env.VOICE_LIST)("thousands of quizzes per chapter: 4 different answers, one right (worked out again), clips for every question", () => {
     const says = new Map<string, string>();
     const rules = new Set<string>();
     for (const c of [...GK, { id: "gk-1.1.1", quiz: countLanternsQuiz, intro: [] as { text: string }[] }]) {

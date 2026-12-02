@@ -47,6 +47,7 @@ export type CountPic =
   | { kind: "one"; t: Thing; big?: boolean }
   | { kind: "venn"; items: { t: Thing; big: boolean }[] }
   | { kind: "graph"; rows: [Thing, number][] }
+  | { kind: "tally"; rows: [Thing, number][]; numbers?: boolean; hide?: number }
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
@@ -239,7 +240,7 @@ function group(rows: Thing[][], bg: "card" | "sheet" | "dots", scatter?: number,
     W = 150; H = 150;
     places = DICE[all.length].map(([c, r]) => [32 + c * 43, 32 + r * 43]);
   } else if (scatter !== undefined) { // scattered: each thing in its own cell of a grid (3 × 2 up to 4 things, else 4 × 2 or 4 × 3), off its centre
-    const [gc, gr] = all.length <= 4 ? [3, 2] : all.length <= 6 ? [4, 2] : [5, 3];
+    const [gc, gr] = all.length <= 4 ? [3, 2] : all.length <= 6 ? [4, 2] : all.length <= 15 ? [5, 3] : [6, 4]; // 6 × 4: Grade 1 data, up to 24 things
     const rnd = rand(scatter), spots = Array.from({ length: gc * gr }, (_, i) => i);
     for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
     W = gc * 56 + 16; H = gr * 54 + 16;
@@ -367,6 +368,26 @@ function graph(rows: [Thing, number][]): string {
     for (let c = 0; c < n; c++) s += thing(t, lw + 8 + c * cw + (cw - 2) / 2, y + 22, 0.82, ri * 20 + c + 1);
   });
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
+}
+
+/** A tally chart (Grade 1): one row per kind, its picture at the start, then its tally marks (four strokes and a fifth
+ * across them for each 5); `numbers`: the number instead of the marks (a table); `hide`: that row shows "?". */
+function tally(rows: [Thing, number][], numbers = false, hide = -1): string {
+  const lw = 58, mw = numbers ? 70 : 150, W = lw + mw + 16, H = rows.length * 50 + 16;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  rows.forEach(([t, n], ri) => {
+    const y = 8 + ri * 50, x0 = lw + 8;
+    s += `<rect x="8" y="${y}" width="${lw - 6}" height="44" rx="6" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>` + thing(t, 8 + (lw - 6) / 2, y + 22, 0.95, ri * 20)
+      + `<rect x="${x0}" y="${y}" width="${mw}" height="44" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
+    if (ri === hide) s += `<text x="${x0 + mw / 2}" y="${y + 31}" text-anchor="middle" font-size="26" font-weight="700" fill="#b0453a">?</text>`;
+    else if (numbers) s += `<text x="${x0 + mw / 2}" y="${y + 31}" text-anchor="middle" font-size="26" font-weight="700" fill="${INK}">${n}</text>`;
+    else for (let k = 0; k < n; k++) {
+      const g = Math.floor(k / 5), i = k % 5, gx = x0 + 14 + g * 46;
+      s += i < 4 ? `<path d="M${gx + i * 8} ${y + 9}V${y + 35}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`
+        : `<path d="M${gx - 5} ${y + 31}L${gx + 29} ${y + 13}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+    }
+  });
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A ${numbers ? "table" : "tally chart"}: ${rows.map(([t, n], i) => `${i === hide ? "?" : n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
 }
 
 /** An addition picture: two groups side by side with a plus sign between them (each group up to 5 things). */
@@ -524,6 +545,7 @@ export function countPic(p: CountPic): string {
     case "one": return one(p.t, p.big ?? true);
     case "venn": return venn(p.items);
     case "graph": return graph(p.rows);
+    case "tally": return tally(p.rows, p.numbers, p.hide);
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
