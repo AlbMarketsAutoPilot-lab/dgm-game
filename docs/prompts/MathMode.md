@@ -637,6 +637,62 @@ rules for M9:
   chapter's exercises (as the owner gave for a confusing Kindergarten title) and builds the other chapters meanwhile.
   This is for rare cases only, when a title is really confusing; clear titles are built without asking.
 
+### Working rules for every M9 session (owner; collected here on 3 Dec 2026 at the owner's request)
+
+> Owner, 3 Dec 2026: "include in md all and i mean all recommendations like browser check only on end of grade,
+> pedagogy check, not similar kindergarden and grade check and so on. make sure all these rules are also in md". Each
+> rule below was given by the owner on the date shown; where one differs from an older line above, this one counts.
+
+**How to talk and decide**
+- **Short, plain answers** (30 Nov 2026): the owner is on a limited plan; no repeated research, no long logs.
+- **STOP means stop at once.** A yes/no question is answered with yes or no first.
+- **Technical decisions are Claude's**: never ask the owner to choose between technical options.
+- **Never guess**: verify in the code, the docs or what the owner sends (images included); when unsure, ask.
+- **A confusing chapter title** (2 Dec 2026): ask the owner for example exercises (the rule above); rare cases only.
+- **"memorize"** (29 Nov 2026): save it to memory AND write it into this file, with the Topic's commit.
+- **Nothing new goes into this file's rules before the owner approves the text** (2 Dec 2026: "never submit rules
+  without approval"): show a new rule in chat first, word for word, saying where it comes from. The Topic records in
+  "Done in M9" follow the owner's standing approval of the method; new rules never do.
+
+**How to work through a grade**
+- **Work independently for a whole Topic** (30 Nov 2026: "work independently for whole topic. I know now your methods
+  and approve. If you have any questions stop and ask. If not secure, stop and ask. Otherwise go ahead and finish the
+  topic."). This replaces the approval lines of the list above: no confirmation round for the transcription, the short
+  titles, a chapter, a text or a picture; stop and ask only when unsure.
+- **One commit and push per Topic, at its end, only after every check passed.** Never a commit in the middle of a
+  Topic; when a hook asks for one, answer in one line that it comes at the end of the Topic. Never a pull request or a
+  merge unless the owner asks. All of a grade stays on the M9 branch until the owner asks for its merge.
+- **A short report after each Topic** (what was built, created chapters and assumptions, what was fixed, what is
+  still open), then wait for the owner's next images.
+- **Check every 15 minutes whether something is blocked** (2 Dec 2026: "time is crucial … you have to check every 15
+  minutes if something is blocked in process"): while anything long runs (file writing, tests, browser checks), look
+  at least every 15 minutes for new output, CPU use and leftover processes, and act at once if it hangs; never chain a
+  step that could hang in front of long steps; look for leftover jobs before starting the browser checks; give the
+  browser checks a 2-hour limit; tell the owner at once when the timing is off.
+
+**Checks**
+- **Unit tests per Topic, the long check on the new Topic only** (2 Dec 2026: "check only the new topics, not grade 1
+  the whole thing every time"): the long test (thousands of quizzes per chapter) runs on the newest Topic of the grade;
+  `MATH_ALL=1` runs every chapter of every grade, once before a merge, or when shared question makers change.
+- **The full browser checks once per grade, before its merge** (3 Dec 2026; the rule above): never per Topic. Per
+  Topic, only when the quiz screen changes or a new kind of picture comes: screenshots of the affected questions at
+  390 × 844, 360 × 640 and 844 × 390, looked at before the commit.
+- **Pedagogy checks for every exercise** (2 Dec 2026): "Pedagogical rules for every exercise" above, all of them, for
+  every chapter; the tests enforce them, and a Topic is finished only when they pass.
+- **Never the same exercise in two grades** (2 Dec 2026: "we can't have same exercises for kindergarten, grade 1 or
+  others"): each grade is harder than the one below (harder forms, the unknown elsewhere, strategies, larger numbers);
+  every chapter is checked against the grade below by the tests (`repeatsBelow`), and the next grade will be checked
+  against Grade 1 in the same way.
+- **The introduction teaches all 6 questions and never answers one** (29 Nov 2026): the tests check it.
+
+**Content**
+- **No audio from Grade 1 on** (1 Dec 2026): no voice clips, no speaker, no "listen" questions; Kindergarten keeps its
+  voice.
+- **Grade 1 word problems use generators, like Kindergarten** (owner, 1 Dec 2026). At the first Grade 1 Topic with
+  geometry, measurement, time or other idea chapters, ask the owner once, before building it, whether they use
+  generators too or the 5 hand-written blocks of "Content safety", and record the answer here. Each new grade asks
+  again.
+
 
 ### Done in M9 (owner, 30 Nov 2026)
 
@@ -994,6 +1050,8 @@ rules for M9:
   (3 tens and 14 ones), regrouping (4 tens and 13 ones, bags and loose things) and "which is NOT" questions. New in
   the pictures: a gold dot on the number line (`line` with `dot`). Picture answers of 6 rods or more are now shown
   one per row, so the rods stay countable on a phone.
+- **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
+  `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
