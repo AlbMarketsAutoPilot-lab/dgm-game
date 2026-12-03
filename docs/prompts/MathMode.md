@@ -986,6 +986,14 @@ rules for M9:
   `src/render/art-count.ts`: `chart` with `from` and `ask` (a part of the chart, a box with a red question mark),
   `tenRows` with `counts` (rows that are not full anywhere), `skip` (groups of 2, 5 or 10 on cards) and `jumps` (an
   open number line). Picture answers of 10 rods or more are shown one per row, like picture graphs.
+- **Grade 1, Topic 8 "Understand Place Value"** (owner's list, 13 chapters 8.1.1 to 8.7.1, none created).
+  Kindergarten already builds teens as 10 and some ones, so Grade 1 goes further (Common Core 1.NBT.B.2, 1.NBT.C.5):
+  teens as 1 ten and ones and their word names (likely misspellings: "twoteen", "forteen", "fourty"), tens as groups
+  (2 tens + ___ tens, bags of 10), two-digit numbers from blocks, rows and number sentences (40 + 7 = 47), the value
+  of a digit and the place it stands in, the nearest ten (never a number ending in 5), other names for one number
+  (3 tens and 14 ones), regrouping (4 tens and 13 ones, bags and loose things) and "which is NOT" questions. New in
+  the pictures: a gold dot on the number line (`line` with `dot`). Picture answers of 6 rods or more are now shown
+  one per row, so the rods stay countable on a phone.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

@@ -1,0 +1,183 @@
+{
+  "id": "g1-8.3.1",
+  "number": "8.3.1",
+  "name": "Build and break apart two-digit numbers - with models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rods and cubes",
+      "text": "A rod is a ten: 10 cubes joined together. A single cube is one. Each rod you add is ten more; each cube you add is one more."
+    },
+    {
+      "heading": "Tens and ones",
+      "text": "A two-digit number is tens and ones: the first digit tells the tens, the second the ones. 30 and 6 more is written 36, never 306. The 3 is worth 30; the 6 is worth 6."
+    },
+    {
+      "heading": "Example",
+      "text": "2 rods and 1 cube: 20 and 1, **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many tens and ones do the blocks show?",
+          "answer": "3 tens and 9 ones",
+          "wrong": [
+            {
+              "option": "3 tens and 8 ones",
+              "text": "Count the single cubes again."
+            },
+            {
+              "option": "4 tens and 9 ones",
+              "text": "Count the rods again: one rod for each ten."
+            },
+            {
+              "option": "3 tens and 10 ones",
+              "text": "Count the single cubes again."
+            }
+          ],
+          "right": "3 tens and 9 ones. 3 rods are 3 tens, and 9 single cubes are 9 ones: 39.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 3,
+            "ones": 9
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence matches the blocks?",
+          "answer": "20 + 9 = 29",
+          "wrong": [
+            {
+              "option": "90 + 2 = 92",
+              "text": "That swaps the rods and the cubes."
+            },
+            {
+              "option": "2 + 9 = 11",
+              "text": "Each rod is 10, not 1: 2 rods are 20."
+            },
+            {
+              "option": "30 + 9 = 39",
+              "text": "There are 2 rods, not 3."
+            }
+          ],
+          "right": "20 + 9 = 29. 2 rods are 20 and 9 cubes are 9: 29.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 2,
+            "ones": 9
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens and ones do the blocks show?",
+          "answer": "7 tens and 9 ones",
+          "wrong": [
+            {
+              "option": "7 tens and 10 ones",
+              "text": "Count the single cubes again."
+            },
+            {
+              "option": "7 tens and 8 ones",
+              "text": "Count the single cubes again."
+            },
+            {
+              "option": "9 tens and 7 ones",
+              "text": "That swaps them: count the rods for the tens, the single cubes for the ones."
+            }
+          ],
+          "right": "7 tens and 9 ones. 7 rods are 7 tens, and 9 single cubes are 9 ones: 79.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 7,
+            "ones": 9
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence matches the blocks?",
+          "answer": "50 + 8 = 58",
+          "wrong": [
+            {
+              "option": "50 + 9 = 59",
+              "text": "There are 8 single cubes, not 9."
+            },
+            {
+              "option": "60 + 8 = 68",
+              "text": "There are 5 rods, not 6."
+            },
+            {
+              "option": "80 + 5 = 85",
+              "text": "That swaps the rods and the cubes."
+            }
+          ],
+          "right": "50 + 8 = 58. 5 rods are 50 and 8 cubes are 8: 58.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 8
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blocks show 42. Add 3 rods and 2 cubes. What number do the blocks show now?",
+          "answer": "74",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "You left out the cubes: 74."
+            },
+            {
+              "option": "44",
+              "text": "You left out the rods: each rod is 10 more."
+            },
+            {
+              "option": "84",
+              "text": "That is one rod too many."
+            }
+          ],
+          "right": "74. Each rod is ten more and each cube one more: 42 and 30 and 2 more make 74.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence matches the blocks?",
+          "answer": "90 + 2 = 92",
+          "wrong": [
+            {
+              "option": "20 + 9 = 29",
+              "text": "That swaps the rods and the cubes."
+            },
+            {
+              "option": "90 + 3 = 93",
+              "text": "There are 2 single cubes, not 3."
+            },
+            {
+              "option": "9 + 2 = 11",
+              "text": "Each rod is 10, not 1: 9 rods are 90."
+            }
+          ],
+          "right": "90 + 2 = 92. 9 rods are 90 and 2 cubes are 2: 92.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 9,
+            "ones": 2
+          }
+        }
+      ]
+    }
+  ]
+}

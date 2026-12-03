@@ -70,7 +70,7 @@ export type CountPic =
   | { kind: "fill"; items: { c: Container; cups: number }[] }
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout }
-  | { kind: "line"; from: number; to: number; labels: number[]; box: number }
+  | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -497,8 +497,8 @@ function skipGroups(t: Thing, size: 2 | 5 | 10, n: number): string {
 }
 
 /** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
- * empty box under the tick of `box`. */
-function line(from: number, to: number, labels: number[], box: number): string {
+ * empty box under the tick of `box` (none when it is off the line), a gold dot on `dot` (Grade 1: the nearest ten). */
+function line(from: number, to: number, labels: number[], box: number, dot?: number): string {
   const step = 34, W = (to - from) * step + 76, H = 92, y = 34, x = (n: number) => 38 + (n - from) * step;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
@@ -506,8 +506,9 @@ function line(from: number, to: number, labels: number[], box: number): string {
     s += `<path d="M${x(n)} ${y - 8}V${y + 8}" ${S2}/>`;
     if (n === box) s += `<circle cx="${x(n)}" cy="${y}" r="5" fill="${C.gold}" ${S2} stroke-width="1.4"/><rect x="${x(n) - 14}" y="${y + 16}" width="28" height="26" rx="4" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
     else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${n}</text>`;
+    if (n === dot) s += `<circle cx="${x(n)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   }
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")} and an empty box.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")}${dot !== undefined ? ` and a dot on ${dot}` : ""}${box >= from && box <= to ? " and an empty box" : ""}.">${s}</svg>`;
 }
 
 /** A number line from 0 to `to` (10 or 20), every number written, a gold dot on `start` and `n` jumps from it (arcs with
@@ -610,7 +611,7 @@ export function countPic(p: CountPic): string {
     case "fill": return fill(p.items);
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout);
-    case "line": return line(p.from, p.to, p.labels, p.box);
+    case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
   }
 }

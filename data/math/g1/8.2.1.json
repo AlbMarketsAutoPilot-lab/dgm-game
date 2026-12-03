@@ -1,0 +1,149 @@
+{
+  "id": "g1-8.2.1",
+  "number": "8.2.1",
+  "name": "Build and break apart multiples of ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers made with tens",
+      "text": "Twenty is 2 tens, thirty is 3 tens, up to ninety, 9 tens. Tens can be split: 6 tens are 2 tens and 4 tens. A ten is 10 ones, so 6 ones are not 60."
+    },
+    {
+      "heading": "Example",
+      "text": "10 bags of 10 are 10 tens: **100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 tens = ___",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 tens is not 6: each ten is 10. Count by tens: ten, twenty, thirty, forty, fifty, sixty."
+            },
+            {
+              "option": "600",
+              "text": "600 is far too big: 6 tens is 60."
+            },
+            {
+              "option": "70",
+              "text": "That is 7 tens, one ten too many."
+            }
+          ],
+          "right": "60. Count 6 tens: ten, twenty, thirty, forty, fifty, sixty."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 tens = ___",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "700",
+              "text": "700 is far too big: 7 tens is 70."
+            },
+            {
+              "option": "7",
+              "text": "7 tens is not 7: each ten is 10. Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+            },
+            {
+              "option": "17",
+              "text": "That adds 10 to 7. 7 tens is 7 tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+            }
+          ],
+          "right": "70. Count 7 tens: ten, twenty, thirty, forty, fifty, sixty, seventy."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "50 = 1 ten + ___ tens",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 ten and 3 tens make 40."
+            },
+            {
+              "option": "5",
+              "text": "1 ten and 5 tens make 60."
+            },
+            {
+              "option": "40",
+              "text": "The blank counts tens: 40 is 4 tens."
+            }
+          ],
+          "right": "4. 50 is 5 tens: 1 ten and 4 tens."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is NOT 60?",
+          "answer": "6 ones",
+          "wrong": [
+            {
+              "option": "30 + 30",
+              "text": "30 + 30 is 60. That is true."
+            },
+            {
+              "option": "3 tens and 3 tens",
+              "text": "3 tens and 3 tens make 6 tens, 60."
+            },
+            {
+              "option": "60 ones",
+              "text": "60 ones make 60. That is true."
+            }
+          ],
+          "right": "6 ones. 6 ones is 6, not 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "80 = 3 tens + ___ tens",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "The blank counts tens: 50 is 5 tens."
+            },
+            {
+              "option": "6",
+              "text": "3 tens and 6 tens make 90."
+            },
+            {
+              "option": "4",
+              "text": "3 tens and 4 tens make 70."
+            }
+          ],
+          "right": "5. 80 is 8 tens: 3 tens and 5 tens."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 4 bags of 10 hearts. Ana has 4 bags of 10 hearts. How many hearts do they have in all?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "Ana's bags are tens too: 4 tens and 4 tens make 8 tens, 80."
+            },
+            {
+              "option": "90",
+              "text": "That is one bag too many: 8 tens is 80."
+            },
+            {
+              "option": "70",
+              "text": "That leaves out a bag: 8 tens is 80."
+            }
+          ],
+          "right": "80. 4 tens and 4 tens make 8 tens: 80."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g1-8.7.1",
+  "number": "8.7.1",
+  "name": "Regroup tens and ones",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Regrouping",
+      "text": "One ten can be broken into 10 ones, and 10 ones can be grouped into 1 ten. The number stays the same: 3 tens and 6 ones is 36, and so is 2 tens and 16 ones."
+    },
+    {
+      "heading": "Example",
+      "text": "100 coins in bags of 10: **10** full bags, none left over."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has 39 stars and puts them in bags of 10. How many bags can be filled?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "39 is how many stars there are, not bags."
+            },
+            {
+              "option": "9",
+              "text": "9 is how many are left over."
+            },
+            {
+              "option": "4",
+              "text": "4 tens would need 40."
+            }
+          ],
+          "right": "3. 39 is 3 tens and 9 ones: 3 full bags."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 38 stars and puts them in bags of 10. How many stars are left over?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "30 go in bags, and 38 − 30 = 8."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of full bags."
+            },
+            {
+              "option": "38",
+              "text": "38 is all of them; 30 go in bags."
+            }
+          ],
+          "right": "8. 38 is 3 tens and 8 ones: 3 full bags and 8 left over."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 2 bags of 10 coins and 14 loose coins. Tao puts 10 loose coins in a new bag. How many bags and loose coins are there now?",
+          "answer": "3 bags and 4 loose coins",
+          "wrong": [
+            {
+              "option": "12 bags and 4 loose coins",
+              "text": "Only one new bag was filled, not ten."
+            },
+            {
+              "option": "4 bags and 3 loose coins",
+              "text": "That swaps the bags and the loose ones."
+            },
+            {
+              "option": "2 bags and 4 loose coins",
+              "text": "The 10 loose ones went into a new bag: one more bag."
+            }
+          ],
+          "right": "3 bags and 4 loose coins. One more bag, and 14 − 10 = 4 loose: still 34 in all."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is 5 tens and 13 ones?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "5 tens is 50, not 5."
+            },
+            {
+              "option": "53",
+              "text": "13 ones are more than a ten: 50 and 13 make 63."
+            },
+            {
+              "option": "73",
+              "text": "That is one ten too many: 50 and 13 make 63."
+            }
+          ],
+          "right": "63. 13 ones are 1 ten and 3 ones, so there are 6 tens and 3 ones: 63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 7 bags of 10 coins and 18 loose coins. Tao puts 10 loose coins in a new bag. How many bags and loose coins are there now?",
+          "answer": "8 bags and 8 loose coins",
+          "wrong": [
+            {
+              "option": "7 bags and 8 loose coins",
+              "text": "The 10 loose ones went into a new bag: one more bag."
+            },
+            {
+              "option": "17 bags and 8 loose coins",
+              "text": "Only one new bag was filled, not ten."
+            },
+            {
+              "option": "8 bags and 18 loose coins",
+              "text": "The 10 that went into the new bag are not loose any more."
+            }
+          ],
+          "right": "8 bags and 8 loose coins. One more bag, and 18 − 10 = 8 loose: still 88 in all."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 68 hearts and puts them in bags of 10. How many bags can be filled?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 tens would need 70."
+            },
+            {
+              "option": "68",
+              "text": "68 is how many hearts there are, not bags."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many are left over."
+            }
+          ],
+          "right": "6. 68 is 6 tens and 8 ones: 6 full bags."
+        }
+      ]
+    }
+  ]
+}

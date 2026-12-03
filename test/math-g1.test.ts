@@ -234,6 +234,64 @@ function checkG1(q: Question): boolean {
     const eq = m[1]; for (const o of opts) expect(o, eq).toMatch(/^\d+ [+−] \d+$/);
     return exactlyOne((o) => { const [l, r] = eq.replace("___", o).split(" = "); return side(l) === side(r); });
   }
+  // ---- Topic 8: place value, every answer worked out again from the question's numbers and its picture ----
+  const wn8 = (w: string) => { const i = Array.from({ length: 121 }, (_, k) => k).find((k) => numberWord(k) === w.toLowerCase()); expect(i, w).toBeDefined(); return i!; };
+  const val8 = (o: string) => { let k: RegExpExecArray | null;
+    if ((k = /^(\d+) tens? and (\d+) (ones?|tens?)$/.exec(o))) return 10 * N(k[1]) + (k[3].startsWith("ten") ? 10 : 1) * N(k[2]);
+    if ((k = /^(\d+) (ones?|tens?)$/.exec(o))) return (k[2].startsWith("ten") ? 10 : 1) * N(k[1]);
+    if ((k = /^(\d+) \+ (\d+)$/.exec(o))) return N(k[1]) + N(k[2]);
+    throw new Error(`a way this test does not know: ${o}`); };
+  const tensOnesOf = (o: string) => { const k = /^(\d+) tens? and (\d+) ones?$/.exec(o)!; return [N(k[1]), N(k[2])]; };
+  const p8 = q.pic as CountPic | undefined, pics8 = (q.optionPics ?? {}) as Record<string, CountPic>;
+  const blocksN = (p: CountPic) => { if (p.kind !== "blocks") throw new Error("no blocks"); return 10 * p.tens + p.ones; };
+  if ((m = /^(\d+) is 1 ten and how many ones\?$/.exec(q.question))) return exactlyOne((o) => 10 + N(o) === N(m![1]));
+  if ((m = /^1 ten and (\d+) ones? make which number\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 + N(m![1]));
+  if ((m = /^Group (\d+) ones into tens and ones\. What do you get\?$/.exec(q.question))) { const n = N(m[1]); return exactlyOne((o) => tensOnesOf(o).join() === [Math.floor(n / 10), n % 10].join()); }
+  if ((m = /^Which is NOT (?:a way to make )?(\d+)\?$/.exec(q.question))) return exactlyOne((o) => val8(o) !== N(m![1]));
+  if ((m = /^How do you write (\d+) in words\?$/.exec(q.question))) return exactlyOne((o) => o === numberWord(N(m![1])));
+  if ((m = /^Which word names one more than ([a-z-]+)\?$/.exec(q.question))) return exactlyOne((o) => o === numberWord(wn8(m![1]) + 1));
+  if ((m = /^Which blocks show ([a-z-]+)\?$/.exec(q.question))) return exactlyOne((o) => blocksN(pics8[o]) === wn8(m![1]));
+  if ((m = /^The blocks show (\d+)\. How many more cubes make (\d+)\?$/.exec(q.question))) { expect(blocksN(p8!)).toBe(N(m[1])); return exactlyOne((o) => N(m![1]) + N(o) === N(m![2])); }
+  if (q.question === "Take away the rod. What number do the cubes that are left show?") { const n = blocksN(p8!); expect(Math.floor(n / 10)).toBe(1); return exactlyOne((o) => N(o) === n - 10); }
+  if ((m = /^The blocks show (\d+)\. Add (\d+) rods?(?: and (\d+) cubes?)?\. What number do the blocks show now\?$/.exec(q.question))) {
+    expect(blocksN(p8!)).toBe(N(m[1])); return exactlyOne((o) => N(o) === N(m![1]) + 10 * N(m![2]) + N(m![3] ?? "0"));
+  }
+  if ((m = /^(\d+) tens? = ___$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![1]));
+  if ((m = /^(\d+) = (\d+) tens? \+ ___ tens$/.exec(q.question))) return exactlyOne((o) => 10 * (N(m![2]) + N(o)) === N(m![1]));
+  if ((m = /^(\w+) has (\d+) bags of 10 (\w+)\. (\w+) has (\d+) bags of 10 \3\. How many \3 do they have in all\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * (N(m![2]) + N(m![5])));
+  if ((m = /^([A-Z][a-z -]+) is how many tens\?$/.exec(q.question))) return exactlyOne((o) => 10 * N(o) === wn8(m![1]));
+  if ((m = /^Which word names (\d+) tens\?$/.exec(q.question))) return exactlyOne((o) => o === numberWord(10 * N(m![1])));
+  if (q.question === "How many tens and ones do the blocks show?") { const n = blocksN(p8!); return exactlyOne((o) => tensOnesOf(o).join() === [Math.floor(n / 10), n % 10].join()); }
+  if (q.question === "Which number sentence matches the blocks?") { if (p8!.kind !== "blocks") throw new Error("no blocks"); const t = p8!.tens, k = p8!.ones; return exactlyOne((o) => o === `${10 * t} + ${k} = ${10 * t + k}`); }
+  if ((m = /^Which model shows (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return exactlyOne((o) => blocksN(pics8[o]) === 10 * N(m![1]) + N(m![2]));
+  if (q.question === "Each full row is a ten. What number does the model show?") { if (p8!.kind !== "tenRows") throw new Error("no rows"); const n = p8!.n; return exactlyOne((o) => N(o) === n); }
+  if (q.question === "How many more cubes make the next ten?") { const n = blocksN(p8!); return exactlyOne((o) => N(o) >= 1 && N(o) <= 9 && (n + N(o)) % 10 === 0); }
+  if ((m = /^(?:The dot is on (\d+)\. )?Which ten is (\d+) closest to\?$/.exec(q.question))) {
+    const n = N(m[2]); if (m[1]) { expect(N(m[1])).toBe(n); expect(p8!.kind === "line" && p8!.dot).toBe(n); }
+    return exactlyOne((o) => N(o) % 10 === 0 && Math.abs(N(o) - n) < 5);
+  }
+  if ((m = /^Which number is closest to (\d+)\?$/.exec(q.question))) { const t = N(m[1]), best = Math.min(...opts.map((o) => Math.abs(N(o) - t))); return exactlyOne((o) => Math.abs(N(o) - t) === best); }
+  if ((m = /^\w+ has (\d+) \w+\. About how many is that, to the nearest ten\?$/.exec(q.question))) { const n = N(m[1]); expect(n % 10).not.toBe(5); return exactlyOne((o) => N(o) % 10 === 0 && Math.abs(N(o) - n) < 5); }
+  if ((m = /^(\d+) = ___ tens and (\d+) ones?$/.exec(q.question))) return exactlyOne((o) => 10 * N(o) + N(m![2]) === N(m![1]));
+  if ((m = /^(\d+) \+ (\d+) = ___$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) + N(m![2]));
+  if ((m = /^Which is the same as (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return exactlyOne((o) => val8(o) === 10 * N(m![1]) + N(m![2]));
+  if ((m = /^In (\d+), what is the value of the (\d)\?$/.exec(q.question))) {
+    const n = N(m[1]), d = N(m[2]), t = Math.floor(n / 10), k = n % 10; expect(t).not.toBe(k); expect([t, k]).toContain(d);
+    return exactlyOne((o) => N(o) === (d === t ? 10 * d : d));
+  }
+  if ((m = /^Which number has (\d) in the (tens|ones) place\?$/.exec(q.question))) { const d = N(m[1]); return exactlyOne((o) => (m![2] === "tens" ? Math.floor(N(o) / 10) : N(o) % 10) === d); }
+  if ((m = /^In which number is the (\d) worth (\d+)\?$/.exec(q.question))) { const d = N(m[1]); expect(N(m[2])).toBe(10 * d); return exactlyOne((o) => Math.floor(N(o) / 10) === d); }
+  if ((m = /^(?:Which is another way to make (\d+)\?|The blocks show a number\. Which is another way to make it\?)$/.exec(q.question))) {
+    const n = m[1] ? N(m[1]) : blocksN(p8!); return exactlyOne((o) => val8(o) === n && tensOnesOf(o)[1] >= 10);
+  }
+  if ((m = /^(\d+) = (\d+) tens? and ___ ones$/.exec(q.question))) return exactlyOne((o) => 10 * N(m![2]) + N(o) === N(m![1]));
+  if ((m = /^What number is (\d+) tens? and (\d+) ones\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![1]) + N(m![2]));
+  if ((m = /^\w+ has (\d+) (\w+) and puts them in bags of 10\. (How many \2 are left over\?|How many bags can be filled\?)$/.exec(q.question))) {
+    const n = N(m[1]); return exactlyOne((o) => N(o) === (m![3].startsWith("How many bags") ? Math.floor(n / 10) : n % 10));
+  }
+  if ((m = /^(\w+) has (\d+) bags of 10 (\w+) and (\d+) loose \3\. \1 puts 10 loose \3 in a new bag\. How many bags and loose \3 are there now\?$/.exec(q.question))) {
+    const [a, b] = [N(m[2]), N(m[4])]; return exactlyOne((o) => { const k = /^(\d+) bags? and (\d+) loose \w+$/.exec(o)!; return N(k[1]) === a + 1 && N(k[2]) === b - 10; });
+  }
   // ---- Topic 7: counting to 120, every answer worked out again from the question's numbers and its picture ----
   const STEP: Record<string, number> = { twos: 2, fives: 5, tens: 10 };
   const list = (t: string) => t.split(", ").map(N);

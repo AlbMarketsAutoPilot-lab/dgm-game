@@ -1,0 +1,171 @@
+{
+  "id": "g1-8.4.2",
+  "number": "8.4.2",
+  "name": "Estimate to the nearest ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The nearest ten",
+      "text": "A number lies between two tens. It is closest to the ten that is fewer steps away: count the steps to the ten below and to the ten above."
+    },
+    {
+      "heading": "Example",
+      "text": "12 is 2 steps from 10 and 8 steps from 20: it is closest to **10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dot is on 39. Which ten is 39 closest to?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is more than ten away from 39."
+            },
+            {
+              "option": "20",
+              "text": "20 is more than ten away from 39."
+            },
+            {
+              "option": "30",
+              "text": "39 is 9 away from 30, but only 1 away from 40."
+            }
+          ],
+          "right": "40. 39 is between 30 and 40, and only 1 away from 40.",
+          "pic": {
+            "kind": "line",
+            "from": 30,
+            "to": 40,
+            "labels": [
+              30,
+              40
+            ],
+            "box": -1,
+            "dot": 39
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dot is on 59. Which ten is 59 closest to?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 is more than ten away from 59."
+            },
+            {
+              "option": "50",
+              "text": "59 is 9 away from 50, but only 1 away from 60."
+            },
+            {
+              "option": "70",
+              "text": "70 is more than ten away from 59."
+            }
+          ],
+          "right": "60. 59 is between 50 and 60, and only 1 away from 60.",
+          "pic": {
+            "kind": "line",
+            "from": 50,
+            "to": 60,
+            "labels": [
+              50,
+              60
+            ],
+            "box": -1,
+            "dot": 59
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is closest to 50?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "57 is 7 away from 50; 47 is only 3 away."
+            },
+            {
+              "option": "42",
+              "text": "42 is 8 away from 50; 47 is only 3 away."
+            },
+            {
+              "option": "54",
+              "text": "54 is 4 away from 50; 47 is only 3 away."
+            }
+          ],
+          "right": "47. It is only 3 away from 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ten is 57 closest to?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "70 is more than ten away from 57."
+            },
+            {
+              "option": "50",
+              "text": "57 is 7 away from 50, but only 3 away from 60."
+            },
+            {
+              "option": "40",
+              "text": "40 is more than ten away from 57."
+            }
+          ],
+          "right": "60. 57 is between 50 and 60, and only 3 away from 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 71 coins. About how many is that, to the nearest ten?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "71 is 9 away from 80, but only 1 away from 70."
+            },
+            {
+              "option": "71",
+              "text": "71 is the exact number; the nearest ten is asked."
+            },
+            {
+              "option": "60",
+              "text": "That ten is more than ten away."
+            }
+          ],
+          "right": "70. 71 is closest to 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is closest to 100?",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "108",
+              "text": "108 is 8 away from 100; 99 is only 1 away."
+            },
+            {
+              "option": "95",
+              "text": "95 is 5 away from 100; 99 is only 1 away."
+            },
+            {
+              "option": "104",
+              "text": "104 is 4 away from 100; 99 is only 1 away."
+            }
+          ],
+          "right": "99. It is only 1 away from 100."
+        }
+      ]
+    }
+  ]
+}
