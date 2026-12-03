@@ -1,0 +1,161 @@
+{
+  "id": "g1-10.1.1",
+  "number": "10.1.1",
+  "name": "Add multiples of ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding tens",
+      "text": "A ten is 10, not 1. Add tens like ones: count the tens, then say the number they make. To find a missing number of tens, count on by tens from the first number to the total."
+    },
+    {
+      "heading": "Example",
+      "text": "6 tens and 5 tens make 11 tens, **110**; and 110 is 4 tens more than 70."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the rods. What is 40 + 10?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the number of tens: 5 tens is 50."
+            },
+            {
+              "option": "41",
+              "text": "10 has 1 ten: that adds 10, not 1. 4 tens and 1 ten make 5 tens: 50."
+            },
+            {
+              "option": "60",
+              "text": "That is one ten too many. 4 tens and 1 ten make 5 tens: 50."
+            }
+          ],
+          "right": "50. 4 tens and 1 ten make 5 tens: 50.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              0
+            ],
+            "b": [
+              1,
+              0
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 tens + 2 tens = ___ tens",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "The blank counts tens: 60 is 6 tens."
+            },
+            {
+              "option": "8",
+              "text": "4 tens and 2 tens make 6 tens, not 8."
+            },
+            {
+              "option": "5",
+              "text": "4 tens and 2 tens make 6 tens, not 5."
+            }
+          ],
+          "right": "6. 4 tens and 2 tens make 6 tens, which is 60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "40 + ___ = 90",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "40 + 5 = 45, not 90."
+            },
+            {
+              "option": "51",
+              "text": "40 + 51 = 91, not 90."
+            },
+            {
+              "option": "49",
+              "text": "40 + 49 = 89, not 90."
+            }
+          ],
+          "right": "50. 40 + 50 = 90: 5 tens and 4 tens make 9 tens: 90."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same as 30 + 30?",
+          "answer": "6 tens",
+          "wrong": [
+            {
+              "option": "5 tens",
+              "text": "5 tens is 50: 3 tens and 3 tens make 6 tens."
+            },
+            {
+              "option": "7 tens",
+              "text": "7 tens is 70: 3 tens and 3 tens make 6 tens."
+            },
+            {
+              "option": "6 ones",
+              "text": "6 ones is 6, not 60."
+            }
+          ],
+          "right": "6 tens. 3 tens and 3 tens make 6 tens: 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 10 = 80",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 + 10 = 17, not 80."
+            },
+            {
+              "option": "80",
+              "text": "80 + 10 = 90, not 80. 80 is the total; the blank is the number you start with."
+            },
+            {
+              "option": "71",
+              "text": "71 + 10 = 81, not 80."
+            }
+          ],
+          "right": "70. 70 + 10 = 80: 7 tens and 1 ten make 8 tens: 80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is NOT 90?",
+          "answer": "60 + 40",
+          "wrong": [
+            {
+              "option": "50 + 40",
+              "text": "5 tens and 4 tens make 9 tens, 90."
+            },
+            {
+              "option": "70 + 20",
+              "text": "7 tens and 2 tens make 9 tens, 90."
+            },
+            {
+              "option": "10 + 80",
+              "text": "1 ten and 8 tens make 9 tens, 90."
+            }
+          ],
+          "right": "60 + 40. 60 + 40 = 100, not 90."
+        }
+      ]
+    }
+  ]
+}

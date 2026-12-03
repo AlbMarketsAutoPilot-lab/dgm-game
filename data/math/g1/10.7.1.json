@@ -1,0 +1,249 @@
+{
+  "id": "g1-10.7.1",
+  "number": "10.7.1",
+  "name": "Use models to add two-digit numbers - without regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with blocks",
+      "text": "Rods are tens and cubes are ones. Put both sets together: count all the rods by tens, then count on all the single cubes. Adding cubes changes the ones; adding rods changes the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "6 rods and 3 cubes, and 5 rods and 4 cubes: 11 rods and 7 cubes, **117**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "You left out the tens of 16. The tens 20 + 10 = 30; the ones 2 + 6 = 8; 30 + 8 = 38."
+            },
+            {
+              "option": "32",
+              "text": "You left out the 6 ones of 16. The tens 20 + 10 = 30; the ones 2 + 6 = 8; 30 + 8 = 38."
+            },
+            {
+              "option": "29",
+              "text": "16 has 1 ten: that adds 10, not 1. The tens 20 + 10 = 30; the ones 2 + 6 = 8; 30 + 8 = 38."
+            }
+          ],
+          "right": "38. The tens 20 + 10 = 30; the ones 2 + 6 = 8; 30 + 8 = 38.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              2
+            ],
+            "b": [
+              1,
+              6
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition do the blocks show?",
+          "answer": "11 + 25",
+          "wrong": [
+            {
+              "option": "11 + 52",
+              "text": "The rods are tens and the cubes are ones: the blocks on the right show 25."
+            },
+            {
+              "option": "21 + 25",
+              "text": "Count the rods on the left again: they show 11."
+            },
+            {
+              "option": "12 + 25",
+              "text": "Count the blocks on the left again: they show 11."
+            }
+          ],
+          "right": "11 + 25. The left blocks show 11 and the right blocks show 25.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              1,
+              1
+            ],
+            "b": [
+              2,
+              5
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the blocks. How many tens and ones are there in all?",
+          "answer": "6 tens and 8 ones",
+          "wrong": [
+            {
+              "option": "7 tens and 8 ones",
+              "text": "That is 78, not 68. The tens 30 + 30 = 60; the ones 3 + 5 = 8; 60 + 8 = 68."
+            },
+            {
+              "option": "6 tens and 7 ones",
+              "text": "That is 67, not 68. The tens 30 + 30 = 60; the ones 3 + 5 = 8; 60 + 8 = 68."
+            },
+            {
+              "option": "6 tens and 9 ones",
+              "text": "That is 69, not 68. The tens 30 + 30 = 60; the ones 3 + 5 = 8; 60 + 8 = 68."
+            }
+          ],
+          "right": "6 tens and 8 ones. The tens 30 + 30 = 60; the ones 3 + 5 = 8; 60 + 8 = 68.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              3,
+              3
+            ],
+            "b": [
+              3,
+              5
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show the sum of 41 and 22?",
+          "answer": "6 rods and 3 cubes",
+          "wrong": [
+            {
+              "option": "7 rods and 3 cubes",
+              "text": "These blocks show 73, not 63. The tens 40 + 20 = 60; the ones 1 + 2 = 3; 60 + 3 = 63."
+            },
+            {
+              "option": "6 rods and 4 cubes",
+              "text": "These blocks show 64, not 63. The tens 40 + 20 = 60; the ones 1 + 2 = 3; 60 + 3 = 63."
+            },
+            {
+              "option": "7 rods and 4 cubes",
+              "text": "These blocks show 74, not 63. The tens 40 + 20 = 60; the ones 1 + 2 = 3; 60 + 3 = 63."
+            }
+          ],
+          "right": "6 rods and 3 cubes. These blocks show 63. The tens 40 + 20 = 60; the ones 1 + 2 = 3; 60 + 3 = 63.",
+          "optionPics": {
+            "6 rods and 3 cubes": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 3,
+              "slots": 9
+            },
+            "7 rods and 3 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 3,
+              "slots": 9
+            },
+            "6 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 4,
+              "slots": 9
+            },
+            "7 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 4,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "77",
+          "wrong": [
+            {
+              "option": "71",
+              "text": "You left out the 6 ones of 16. The tens 60 + 10 = 70; the ones 1 + 6 = 7; 70 + 7 = 77."
+            },
+            {
+              "option": "68",
+              "text": "16 has 1 ten: that adds 10, not 1. The tens 60 + 10 = 70; the ones 1 + 6 = 7; 70 + 7 = 77."
+            },
+            {
+              "option": "67",
+              "text": "You left out the tens of 16. The tens 60 + 10 = 70; the ones 1 + 6 = 7; 70 + 7 = 77."
+            }
+          ],
+          "right": "77. The tens 60 + 10 = 70; the ones 1 + 6 = 7; 70 + 7 = 77.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              6,
+              1
+            ],
+            "b": [
+              1,
+              6
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which blocks show the sum of 64 and 14?",
+          "answer": "7 rods and 8 cubes",
+          "wrong": [
+            {
+              "option": "6 rods and 4 cubes",
+              "text": "These blocks show 64, not 78. The tens 60 + 10 = 70; the ones 4 + 4 = 8; 70 + 8 = 78."
+            },
+            {
+              "option": "7 rods and 9 cubes",
+              "text": "These blocks show 79, not 78. The tens 60 + 10 = 70; the ones 4 + 4 = 8; 70 + 8 = 78."
+            },
+            {
+              "option": "8 rods and 8 cubes",
+              "text": "These blocks show 88, not 78. The tens 60 + 10 = 70; the ones 4 + 4 = 8; 70 + 8 = 78."
+            }
+          ],
+          "right": "7 rods and 8 cubes. These blocks show 78. The tens 60 + 10 = 70; the ones 4 + 4 = 8; 70 + 8 = 78.",
+          "optionPics": {
+            "7 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 8,
+              "slots": 9
+            },
+            "6 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 4,
+              "slots": 9
+            },
+            "7 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 9,
+              "slots": 9
+            },
+            "8 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 8,
+              "slots": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

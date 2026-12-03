@@ -1,0 +1,190 @@
+{
+  "id": "g1-10.3.2",
+  "number": "10.3.2",
+  "name": "Hundred chart II",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding on the hundred chart",
+      "text": "Each box to the right is 1 more; each row down is 10 more. To add ones, move right; to add tens, move down; to add a number with tens and ones, do both. To find a missing start, move back: up for the tens, left for the ones."
+    },
+    {
+      "heading": "Example",
+      "text": "From 1, move 9 rows down and 9 boxes right to add 99: **100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Add 31 on the hundred chart. Where do you land?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "You left out the rows: adding 31 is 3 rows down, 1 box right."
+            },
+            {
+              "option": "29",
+              "text": "That swaps the rows and the boxes: adding 31 is 3 rows down, 1 box right."
+            },
+            {
+              "option": "46",
+              "text": "You left out the boxes: adding 31 is 3 rows down, 1 box right."
+            }
+          ],
+          "right": "47. From 16, adding 31 is 3 rows down, 1 box right: 47.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              16
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "On the hundred chart, which move adds 35?",
+          "answer": "3 rows down, 5 boxes right",
+          "wrong": [
+            {
+              "option": "4 rows down, 5 boxes right",
+              "text": "That adds 45: one row too many."
+            },
+            {
+              "option": "5 rows down, 3 boxes right",
+              "text": "That adds 53: the rows are the tens and the boxes are the ones."
+            },
+            {
+              "option": "3 rows down, 5 boxes left",
+              "text": "Moving left takes away ones: that adds 25."
+            }
+          ],
+          "right": "3 rows down, 5 boxes right. Each row down is 10 more and each box to the right is 1 more: 35 is 3 tens and 5 ones."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number do you add to go from the shaded number to the box with the question mark?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "67 is the number in the box. How much more than 25 is it?"
+            },
+            {
+              "option": "24",
+              "text": "That swaps the tens and the ones: the box is 4 rows down, 2 boxes right from 25: 42 more."
+            },
+            {
+              "option": "41",
+              "text": "That is one box too few: the box is 4 rows down, 2 boxes right from 25: 42 more."
+            }
+          ],
+          "right": "42. The box is 4 rows down, 2 boxes right from 25: 42 more.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              25
+            ],
+            "to": 100,
+            "ask": 67
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the hundred chart: 51 + 34 = ___",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "You left out the 4 ones of 34. The tens 50 + 30 = 80; the ones 1 + 4 = 5; 80 + 5 = 85."
+            },
+            {
+              "option": "58",
+              "text": "34 has 3 tens: that adds 30, not 3. The tens 50 + 30 = 80; the ones 1 + 4 = 5; 80 + 5 = 85."
+            },
+            {
+              "option": "55",
+              "text": "You left out the tens of 34. The tens 50 + 30 = 80; the ones 1 + 4 = 5; 80 + 5 = 85."
+            }
+          ],
+          "right": "85. The tens 50 + 30 = 80; the ones 1 + 4 = 5; 80 + 5 = 85.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              51
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at the shaded number. Move 2 rows down and 5 boxes to the right. Which addition did you do?",
+          "answer": "41 + 25",
+          "wrong": [
+            {
+              "option": "41 + 20",
+              "text": "You left out the boxes: you added 25."
+            },
+            {
+              "option": "41 + 7",
+              "text": "Each row down is 10, not 1: you added 2 tens and 5 ones, 25."
+            },
+            {
+              "option": "41 + 5",
+              "text": "You left out the rows: you added 25."
+            }
+          ],
+          "right": "41 + 25. 2 rows down is 20 more and 5 boxes to the right is 5 more: 25 more.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              41
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the hundred chart: ___ + 23 = 56. Which number goes in the blank?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "24 + 23 = 47, not 56."
+            },
+            {
+              "option": "32",
+              "text": "32 + 23 = 55, not 56."
+            },
+            {
+              "option": "34",
+              "text": "34 + 23 = 57, not 56."
+            }
+          ],
+          "right": "33. 33 + 23 = 56: the tens 30 + 20 = 50; the ones 3 + 3 = 6; 50 + 6 = 56.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              56
+            ],
+            "to": 100
+          }
+        }
+      ]
+    }
+  ]
+}

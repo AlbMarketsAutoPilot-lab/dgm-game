@@ -1,0 +1,150 @@
+{
+  "id": "g1-10.8.1",
+  "number": "10.8.1",
+  "name": "Add two-digit numbers without regrouping - sums to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "71 + 35: the tens make 100 and the ones make 6, so **106**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "11 + 52 = ___",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "11 has 1 ten: that adds 10, not 1. The tens 50 + 10 = 60; the ones 2 + 1 = 3; 60 + 3 = 63."
+            },
+            {
+              "option": "62",
+              "text": "You left out the 1 one of 11. The tens 50 + 10 = 60; the ones 2 + 1 = 3; 60 + 3 = 63."
+            },
+            {
+              "option": "53",
+              "text": "You left out the tens of 11. The tens 50 + 10 = 60; the ones 2 + 1 = 3; 60 + 3 = 63."
+            }
+          ],
+          "right": "63. The tens 50 + 10 = 60; the ones 2 + 1 = 3; 60 + 3 = 63."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition has a sum of 76?",
+          "answer": "42 + 34",
+          "wrong": [
+            {
+              "option": "42 + 33",
+              "text": "42 + 33 = 75, not 76."
+            },
+            {
+              "option": "43 + 34",
+              "text": "43 + 34 = 77, not 76."
+            },
+            {
+              "option": "42 + 35",
+              "text": "42 + 35 = 77, not 76."
+            }
+          ],
+          "right": "42 + 34. The tens 40 + 30 = 70; the ones 2 + 4 = 6; 70 + 6 = 76."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ + 23 = 65",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "43 + 23 = 66, not 65."
+            },
+            {
+              "option": "32",
+              "text": "32 + 23 = 55, not 65."
+            },
+            {
+              "option": "52",
+              "text": "52 + 23 = 75, not 65."
+            }
+          ],
+          "right": "42. 42 + 23 = 65: the tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is the greatest?",
+          "answer": "42 + 36",
+          "wrong": [
+            {
+              "option": "23 + 41",
+              "text": "23 + 41 = 64, and 42 + 36 = 78: 64 is less."
+            },
+            {
+              "option": "52 + 17",
+              "text": "52 + 17 = 69, and 42 + 36 = 78: 69 is less."
+            },
+            {
+              "option": "32 + 23",
+              "text": "32 + 23 = 55, and 42 + 36 = 78: 55 is less."
+            }
+          ],
+          "right": "42 + 36. 42 + 36 = 78, the greatest of the four sums.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 2___ + 43 = 65",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "23 + 43 = 66, not 65."
+            },
+            {
+              "option": "1",
+              "text": "21 + 43 = 64, not 65."
+            },
+            {
+              "option": "5",
+              "text": "25 + 43 = 68, not 65."
+            }
+          ],
+          "right": "2. 22 + 43 = 65: the tens 40 + 20 = 60; the ones 3 + 2 = 5; 60 + 5 = 65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "43 + ___ = 66",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "43 + 33 = 76, not 66."
+            },
+            {
+              "option": "22",
+              "text": "43 + 22 = 65, not 66."
+            },
+            {
+              "option": "24",
+              "text": "43 + 24 = 67, not 66."
+            }
+          ],
+          "right": "23. 43 + 23 = 66: the tens 40 + 20 = 60; the ones 3 + 3 = 6; 60 + 6 = 66."
+        }
+      ]
+    }
+  ]
+}

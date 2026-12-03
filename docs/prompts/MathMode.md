@@ -1057,6 +1057,16 @@ rules for M9:
   missing digit or number in a comparison, the words greater, less and equal, the symbols >, < and = read both ways,
   "could" stories with a number line, numbers in order and "guess my number" from clues (each wrong answer breaks one
   clue). New picture in `src/render/art-count.ts`: `blocks2` (two sets of rods and cubes with an empty box between).
+- **Grade 1, Topic 10 "Use Models and Strategies to Add Tens"** (owner's list, 24 chapters 10.1.1 to 10.9.1, none
+  created; every "Also consider" item became a chapter after its Lesson's own; Lesson 10-8 has 2 chapters as in the
+  image; "Hundred chart II" was taken as adding tens and ones on the chart). Common Core 1.NBT.C.4 and 1.NBT.C.5:
+  adding tens, 10 more, moves on the hundred chart (rows down, boxes right), open number lines with jumps of 10 and
+  of 1, blocks without and with a new ten, making a ten by breaking a one-digit number apart, place value (tens and
+  ones, the missing digit, "what did X forget?" = the new ten), sums to 40 and to 100, stories and their addition
+  sentences (the blank stands for the missing number; start and change unknown). The blocks picture `blocks2` got
+  `op: "+"` (a plus sign between the two sets). Answers like "___ + 2 = 88" now go one per row (`src/ui/quiz.ts`,
+  they broke over two lines in the 2 × 2 grid). In `test/math-g1.test.ts` the Topic 10 forms sit first in `checkG1`,
+  and a Topic 10 question that `checkG1` does not know fails the test.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

@@ -33,6 +33,116 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 10: adding tens and ones, every answer worked out again from the question's numbers and its picture ----
+  {
+    const p10 = q.pic as CountPic | undefined, pics10 = (q.optionPics ?? {}) as Record<string, CountPic>, N0 = (x: string) => Number(x), ns = (t: string) => (t.match(/\d+/g) ?? []).map(N0);
+    const sum = (o: string) => ns(o).reduce((a, b) => a + b, 0), tdg = (n: number) => Math.floor(n / 10), odg = (n: number) => n % 10;
+    const two = () => { if (p10?.kind !== "blocks2" || p10.op !== "+") throw new Error(`no blocks to add: ${q.question}`); return [10 * p10.a[0] + p10.a[1], 10 * p10.b[0] + p10.b[1]]; };
+    const jl = () => { if (p10?.kind !== "jumps") throw new Error(`no number line: ${q.question}`); return [p10.start, p10.steps.reduce((a: number, b: number) => a + b, 0)]; };
+    const hc = () => { if (p10?.kind !== "chart" || p10.to !== 100 || p10.mark.length !== 1) throw new Error(`no hundred chart: ${q.question}`); return p10; };
+    const rc = (n: number) => [Math.floor((n - 1) / 10), (n - 1) % 10];
+    const val10 = (o: string) => { const k = /^(\d+) tens?(?: and (\d+) ones?)?$|^(\d+) ones?$/.exec(o); if (!k) throw new Error(o); return k[3] ? N0(k[3]) : 10 * N0(k[1]) + N0(k[2] ?? "0"); };
+    const sumIs = (t: number) => exactlyOne((o) => N0(o) === t);
+    // 10-1, 10-2: tens, and 10 more
+    if ((m = /^Count the rods\. What is (\d+) \+ (\d+)\?$/.exec(q.question))) { expect(two()).toEqual([N0(m[1]), N0(m[2])]); return sumIs(N0(m[1]) + N0(m[2])); }
+    if ((m = /^(\d+) tens? \+ (\d+) tens? = ___ tens$/.exec(q.question))) return sumIs(N0(m[1]) + N0(m[2]));
+    if ((m = /^Which is the same as (\d+) \+ (\d+)\?$/.exec(q.question))) return exactlyOne((o) => val10(o) === N0(m![1]) + N0(m![2]));
+    if ((m = /^Which sum is NOT (\d+)\?$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d+ \+ \d+$/); return exactlyOne((o) => sum(o) !== N0(m![1])); }
+    if (q.question === "The blocks show a number. Which number is 10 more?") { if (p10?.kind !== "blocks") throw new Error("no blocks"); return sumIs(10 * p10.tens + p10.ones + 10); }
+    if ((m = /^In your head: what is 10 more than (\d+)\?$/.exec(q.question))) return sumIs(N0(m[1]) + 10);
+    if ((m = /^What is 10 more than (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return sumIs(10 * N0(m[1]) + N0(m[2]) + 10);
+    if ((m = /^(\w+) has 10 more (\w+) than (\w+)\. \1 has (\d+) \2\. How many \2 does \3 have\?$/.exec(q.question))) return sumIs(N0(m[4]) - 10);
+    if ((m = /^Start at (\d+)\. Add 10 (two|three|four) times\. Which number do you get\?$/.exec(q.question))) return sumIs(N0(m[1]) + 10 * { two: 2, three: 3, four: 4 }[m[2]]!);
+    // 10-3: the hundred chart (rows and columns worked out here)
+    if ((m = /^Start at the shaded number\. Add (\d+) on the hundred chart\. Where do you land\?$/.exec(q.question))) {
+      const s = hc().mark[0], b = N0(m[1]), [r, c] = rc(s), r2 = r + tdg(b), c2 = c + odg(b); expect(r2 <= 9 && c2 <= 9, q.question).toBe(true);
+      return sumIs(10 * r2 + c2 + 1);
+    }
+    if ((m = /^On the hundred chart, which move adds (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o.split(", ").reduce((a, part) => {
+      const k = /^(\d+) (rows?|box(?:es)?) (down|up|right|left)$/.exec(part); if (!k) throw new Error(part); return a + N0(k[1]) * (k[2].startsWith("row") ? 10 : 1) * (k[3] === "up" || k[3] === "left" ? -1 : 1); }, 0) === N0(m![1]));
+    if (/^Which (addition takes you|number do you add to go) from the shaded number to the box with the question mark\?$/.test(q.question)) {
+      const ch = hc(), s = ch.mark[0], t = ch.ask!; expect(t).toBeGreaterThan(s);
+      return q.question.startsWith("Which addition") ? exactlyOne((o) => ns(o)[0] === s && s + ns(o)[1] === t) : sumIs(t - s);
+    }
+    if ((m = /^Use the hundred chart: ___ \+ (\d+) = (\d+)\. Which number goes in the blank\?$/.exec(q.question))) { expect(hc().mark[0]).toBe(N0(m[2])); return sumIs(N0(m[2]) - N0(m[1])); }
+    if ((m = /^Use the hundred chart: (\d+) \+ (\d+) = ___$/.exec(q.question))) { expect(hc().mark[0]).toBe(N0(m[1])); return sumIs(N0(m[1]) + N0(m[2])); }
+    if ((m = /^Start at the shaded number\. Move (\d+) rows? down and (\d+) box(?:es)? to the right\. Which addition did you do\?$/.exec(q.question))) {
+      const s = hc().mark[0]; expect(rc(s)[1] + N0(m[2]) <= 9 && rc(s)[0] + N0(m[1]) <= 9).toBe(true); return exactlyOne((o) => ns(o)[0] === s && ns(o)[1] === 10 * N0(m![1]) + N0(m![2]));
+    }
+    // sums, missing numbers and digits
+    if ((m = /^(\d+) \+ (\d+) = ___$/.exec(q.question))) return sumIs(N0(m[1]) + N0(m[2]));
+    if ((m = /^(\d+) \+ ___ = (\d+)$/.exec(q.question))) return sumIs(N0(m[2]) - N0(m[1]));
+    if ((m = /^___ \+ (\d+) = (\d+)$/.exec(q.question))) return sumIs(N0(m[2]) - N0(m[1]));
+    if ((m = /^What is (\d+) tens? more than (\d+)\?$/.exec(q.question))) return sumIs(10 * N0(m[1]) + N0(m[2]));
+    if ((m = /^Which digit is missing\? (\d)___ \+ (\d+) = (\d+)$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d$/); return exactlyOne((o) => N0(`${m![1]}${o}`) + N0(m![2]) === N0(m![3])); }
+    if ((m = /^Which addition has a sum of (\d+)\?$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d+ \+ \d+$/); return exactlyOne((o) => sum(o) === N0(m![1])); }
+    if ((m = /^How many tens and ones make (\d+) \+ (\d+)\?$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d+ tens? and \d ones?$/); return exactlyOne((o) => val10(o) === N0(m![1]) + N0(m![2])); }
+    if (/^(?:Count the blocks\. How many tens and ones are there in all|Make a ten from 10 cubes\. How many tens and ones are there then)\?$/.test(q.question)) {
+      const [a, b] = two(); if (q.question.startsWith("Make")) expect(odg(a) + odg(b)).toBeGreaterThanOrEqual(10);
+      for (const o of opts) expect(o).toMatch(/^\d+ tens? and \d ones?$/); return exactlyOne((o) => val10(o) === a + b);
+    }
+    if ((m = /^(\w+) says (\d+) \+ (\d+) = (\d+)\. What did \1 forget\?$/.exec(q.question))) {
+      const [a, b, said] = [N0(m[2]), N0(m[3]), N0(m[4])]; expect(odg(a) + odg(b)).toBeGreaterThanOrEqual(10); expect(said).toBe(a + b - 10);
+      return exactlyOne((o) => o === "The new ten from the ones");
+    }
+    if (q.question === "Which sum is the greatest?") { const s = opts.map(sum); expect(new Set(s).size).toBe(4); return exactlyOne((o) => sum(o) === Math.max(...s)); }
+    // 10-4: open number lines
+    if (q.question === "Which addition sentence does the number line show?" && p10?.kind === "jumps") { const [s, b] = jl(); return exactlyOne((o) => holds(o) && ns(o)[0] === s && ns(o)[1] === b); }
+    if ((m = /^What is (\d+) \+ (\d+)\? Use the jumps on the number line\.$/.exec(q.question))) { expect(jl()).toEqual([N0(m[1]), N0(m[2])]); return sumIs(N0(m[1]) + N0(m[2])); }
+    if ((m = /^How do you add (\d+) on an open number line\?$/.exec(q.question))) return exactlyOne((o) => { const k = /^(\d+) jumps? of 10(?: and (\d+) of 1)?$/.exec(o)!; return 10 * N0(k[1]) + N0(k[2] ?? "0") === N0(m![1]); });
+    if ((m = /^Start at (\d+)\. Make (\d+) jumps? of 10(?: and (\d+) jumps? of 1)?\. Where do you end\?$/.exec(q.question))) return sumIs(N0(m[1]) + 10 * N0(m[2]) + N0(m[3] ?? "0"));
+    if ((m = /^On an open number line, you start at (\d+) and end at (\d+)\. You make 1 jump of 10\. How many jumps of 1 do you make\?$/.exec(q.question))) return sumIs(N0(m[2]) - N0(m[1]) - 10);
+    if ((m = /^(\w+) adds (\d+) \+ (\d+) on an open number line with the jump of 10 first\. Where is \1 after the jump of 10\?$/.exec(q.question))) { expect(N0(m[3])).toBeGreaterThan(10); return sumIs(N0(m[2]) + 10); }
+    if ((m = /^How many jumps of 10 add (\d+) on an open number line\?$/.exec(q.question))) return exactlyOne((o) => 10 * N0(o) === N0(m![1]));
+    if ((m = /^An open number line starts at (\d+) and ends at (\d+)\. It has only jumps of 10\. How many jumps of 10 are there\?$/.exec(q.question))) return exactlyOne((o) => N0(m![1]) + 10 * N0(o) === N0(m![2]));
+    if ((m = /^(\w+) starts at (\d+) on an open number line and makes jumps of 10 to reach (\d+)\. Which addition sentence did \1 show\?$/.exec(q.question)))
+      return exactlyOne((o) => holds(o) && ns(o)[0] === N0(m![2]) && ns(o)[2] === N0(m![3]) && ns(o)[1] % 10 === 0);
+    // 10-5 to 10-7: blocks
+    if (q.question === "Count the blocks. What is the sum?") { const [a, b] = two(); return sumIs(a + b); }
+    if (q.question === "Which addition do the blocks show?") { const [a, b] = two(); return exactlyOne((o) => ns(o)[0] === a && ns(o)[1] === b && ns(o).length === 2); }
+    if ((m = /^Which blocks show the sum of (\d+) and (\d+)\?$/.exec(q.question))) {
+      const blk = (o: string) => { const p = pics10[o]; if (p?.kind !== "blocks") throw new Error(o); const k = /^(\d+) rods?(?: and (\d+) cubes?)?$/.exec(o)!; expect([N0(k[1]), N0(k[2] ?? "0")], o).toEqual([p.tens, p.ones]); return 10 * p.tens + p.ones; };
+      return exactlyOne((o) => blk(o) === N0(m![1]) + N0(m![2]));
+    }
+    if (q.question === "How many of the cubes on the right make a ten with the cubes on the left?") { two(); const p = p10 as { a: number[]; b: number[] }; expect(p.a[1] + p.b[1]).toBeGreaterThanOrEqual(10); return exactlyOne((o) => p.a[1] + N0(o) === 10); }
+    if (q.question === "Make a ten from 10 cubes. How many rods are there then?") { const [a, b] = two(); expect(odg(a) + odg(b)).toBeGreaterThanOrEqual(10); return sumIs(tdg(a + b)); }
+    if ((m = /^To add (\d+) \+ (\d+), add the tens first: (\d+) \+ (\d+) = ___$/.exec(q.question))) { expect([N0(m[3]), N0(m[4])]).toEqual([10 * tdg(N0(m[1])), 10 * tdg(N0(m[2]))]); return sumIs(N0(m[3]) + N0(m[4])); }
+    if ((m = /^Add (\d+) \+ (\d+)\. The ones make (\d+): a new ten\. How many tens are there in all\?$/.exec(q.question))) {
+      const [a, b] = [N0(m[1]), N0(m[2])]; expect(N0(m[3])).toBe(odg(a) + odg(b)); expect(N0(m[3])).toBeGreaterThanOrEqual(10); return sumIs(tdg(a + b));
+    }
+    // 10-6: break apart to make a ten
+    if ((m = /^(\d+) \+ (\d+) = \1 \+ (\d+) \+ ___$/.exec(q.question))) { expect((N0(m[1]) + N0(m[3])) % 10).toBe(0); return exactlyOne((o) => N0(m![3]) + N0(o) === N0(m![2])); }
+    if ((m = /^Add (\d+) \+ (\d+) by making a ten\. What do you add to \1 first\?$/.exec(q.question))) return exactlyOne((o) => N0(o) < N0(m![2]) && (N0(m![1]) + N0(o)) % 10 === 0);
+    if ((m = /^Which shows (\d+) \+ (\d+) broken apart to make a ten\?$/.exec(q.question))) {
+      const [a, b] = [N0(m[1]), N0(m[2])]; for (const o of opts) { const [x, p, r] = ns(o); expect([x, p + r]).toEqual([a, b]); }
+      return exactlyOne((o) => (a + ns(o)[1]) % 10 === 0);
+    }
+    if ((m = /^Break apart (\d+) to make a ten\. What is (\d+) \+ \1\?$/.exec(q.question))) return sumIs(N0(m[1]) + N0(m[2]));
+    if ((m = /^(\d+) \+ (\d+): first add (\d+) to make (\d+)\. How many more do you add then\?$/.exec(q.question))) {
+      expect(N0(m[1]) + N0(m[3])).toBe(N0(m[4])); expect(N0(m[4]) % 10).toBe(0); return exactlyOne((o) => N0(m![3]) + N0(o) === N0(m![2]));
+    }
+    if ((m = /^Which number goes in both blanks\? (\d+) \+ (\d+) = ___ and ___ \+ (\d+) = (\d+)$/.exec(q.question))) return exactlyOne((o) => N0(o) === N0(m![1]) + N0(m![2]) && N0(o) + N0(m![3]) === N0(m![4]));
+    // 10-6 and 10-9: stories, and the addition sentence of a story (the blank stands for the missing number)
+    if ((m = /^(\w+) has (\d+) (\w+)\. \1 gets (\d+) more\. How many \3 does \1 have now\?$/.exec(q.question))) return sumIs(N0(m[2]) + N0(m[4]));
+    if ((m = /^(\w+) has (\d+) (\w+) in a box and (\d+) \3 in a bag\. How many \3 does \1 have in all\?$/.exec(q.question))) return sumIs(N0(m[2]) + N0(m[4]));
+    if ((m = /^(\w+) has (\d+) more (\w+) than (\w+)\. \4 has (\d+) \3\. How many \3 does \1 have\?$/.exec(q.question))) return sumIs(N0(m[2]) + N0(m[5]));
+    if ((m = /^(\w+) had some (\w+)\. \1 got (\d+) more\. Now \1 has (\d+) \2\. How many \2 did \1 have at first\?$/.exec(q.question))) return sumIs(N0(m[4]) - N0(m[3]));
+    if ((m = /^(\w+) has (\d+) (\w+)\. \1 gets some more\. Now \1 has (\d+) \3\. How many \3 did \1 get\?$/.exec(q.question))) return sumIs(N0(m[4]) - N0(m[2]));
+    if ((m = /^(\w+) has (\d+) (\w+), (\w+) has (\d+) and (\w+) has (\d+)\. How many \3 do they have in all\?$/.exec(q.question))) return sumIs(N0(m[2]) + N0(m[5]) + N0(m[7]));
+    if ((m = /^(.+) Which addition sentence matches the story\?$/.exec(q.question))) {
+      const st = m[1]; let k: RegExpExecArray | null, known: number[], u = 0;
+      if ((k = /^(\w+) has (\d+) (\w+)\. \1 gets (\d+) more\.$/.exec(st)) || (k = /^(\w+) has (\d+) (\w+) in a box and (\d+) \3 in a bag\.$/.exec(st))) { known = [N0(k[2]), N0(k[4])]; u = known[0] + known[1]; }
+      else if ((k = /^(\w+) has (\d+) more (\w+) than (\w+)\. \4 has (\d+) \3\.$/.exec(st))) { known = [N0(k[5]), N0(k[2])]; u = known[0] + known[1]; }
+      else if ((k = /^(\w+) had some (\w+)\. \1 got (\d+) more\. Now \1 has (\d+) \2\.$/.exec(st))) { known = [N0(k[3]), N0(k[4])]; u = known[1] - known[0]; }
+      else if ((k = /^(\w+) has (\d+) (\w+)\. \1 gets some more\. Now \1 has (\d+) \3\.$/.exec(st))) { known = [N0(k[2]), N0(k[4])]; u = known[1] - known[0]; }
+      else known = [];
+      // a story of an older Topic falls through to its own forms; the main loop flags a Topic 10 one
+      if (known.length) {
+      const same = (l: number[]) => [...l].sort((a, b) => a - b).join() === [...known].sort((a, b) => a - b).join();
+      return exactlyOne((o) => o.includes("___") && !o.includes("−") && holds(o.replace("___", String(u))) && same(ns(o)));
+      }
+    }
+  }
   // ---- Grade 1 forms (pedagogical rules): equations with the total first, start and change unknown, models ----
   if (/^Which (number sentence matches the (picture|cubes|ten frame)|number sentence does the model show|doubles fact does the model show)\?$/.test(q.question)) {
     const p = q.pic!, sub = opts.every((o) => o.includes("−"));
@@ -578,7 +688,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) check(q);
+          if (!checkG1(q)) { expect(c.id.startsWith("g1-10."), `a Topic 10 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }

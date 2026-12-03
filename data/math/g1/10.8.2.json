@@ -1,0 +1,154 @@
+{
+  "id": "g1-10.8.2",
+  "number": "10.8.2",
+  "name": "Add two-digit numbers with regrouping - sums to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "A new ten",
+      "text": "When the ones make 10 or more, 10 of them make a new ten (10 cubes make a new rod). Count the tens again with the new ten, then the ones that are left. Forgetting the new ten makes the sum 10 too small."
+    },
+    {
+      "heading": "Example",
+      "text": "67 + 49: the ones make 16, a new ten; the tens make 100 and the new ten, 110; so **116**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "33 + 59 = ___",
+          "answer": "92",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "33 has 3 tens: that adds 30, not 3. The tens 50 + 30 = 80; the ones 9 + 3 = 12, a new ten; 80 + 12 = 92."
+            },
+            {
+              "option": "62",
+              "text": "You left out the tens of 33. The tens 50 + 30 = 80; the ones 9 + 3 = 12, a new ten; 80 + 12 = 92."
+            },
+            {
+              "option": "89",
+              "text": "You left out the 3 ones of 33. The tens 50 + 30 = 80; the ones 9 + 3 = 12, a new ten; 80 + 12 = 92."
+            }
+          ],
+          "right": "92. The tens 50 + 30 = 80; the ones 9 + 3 = 12, a new ten; 80 + 12 = 92."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "84 + 16 = ___",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "You left out the 6 ones of 16. The tens 80 + 10 = 90; the ones 4 + 6 = 10, a new ten; 90 + 10 = 100."
+            },
+            {
+              "option": "90",
+              "text": "You left out the tens of 16. The tens 80 + 10 = 90; the ones 4 + 6 = 10, a new ten; 90 + 10 = 100."
+            },
+            {
+              "option": "91",
+              "text": "16 has 1 ten: that adds 10, not 1. The tens 80 + 10 = 90; the ones 4 + 6 = 10, a new ten; 90 + 10 = 100."
+            }
+          ],
+          "right": "100. The tens 80 + 10 = 90; the ones 4 + 6 = 10, a new ten; 90 + 10 = 100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition has a sum of 60?",
+          "answer": "19 + 41",
+          "wrong": [
+            {
+              "option": "20 + 41",
+              "text": "20 + 41 = 61, not 60."
+            },
+            {
+              "option": "19 + 14",
+              "text": "19 + 14 = 33, not 60."
+            },
+            {
+              "option": "19 + 31",
+              "text": "19 + 31 = 50, not 60."
+            }
+          ],
+          "right": "19 + 41. The tens 40 + 10 = 50; the ones 1 + 9 = 10, a new ten; 50 + 10 = 60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is the greatest?",
+          "answer": "12 + 79",
+          "wrong": [
+            {
+              "option": "29 + 23",
+              "text": "29 + 23 = 52, and 12 + 79 = 91: 52 is less."
+            },
+            {
+              "option": "55 + 19",
+              "text": "55 + 19 = 74, and 12 + 79 = 91: 74 is less."
+            },
+            {
+              "option": "17 + 65",
+              "text": "17 + 65 = 82, and 12 + 79 = 91: 82 is less."
+            }
+          ],
+          "right": "12 + 79. 12 + 79 = 91, the greatest of the four sums.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai says 69 + 27 = 86. What did Kai forget?",
+          "answer": "The new ten from the ones",
+          "wrong": [
+            {
+              "option": "The ones of 27",
+              "text": "Kai's sum ends in 6, and so does 96: the ones were added. The new ten is missing."
+            },
+            {
+              "option": "Nothing: the sum is right",
+              "text": "69 + 27 = 96, not 86. The tens 60 + 20 = 80; the ones 9 + 7 = 16, a new ten; 80 + 16 = 96."
+            },
+            {
+              "option": "The tens of 69",
+              "text": "86 has 8 tens: Kai counted the tens of 69 and of 27. The new ten is missing."
+            }
+          ],
+          "right": "The new ten from the ones. The tens 60 + 20 = 80; the ones 9 + 7 = 16, a new ten; 80 + 16 = 96."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "27 + ___ = 100",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "27 + 87 = 114, not 100."
+            },
+            {
+              "option": "63",
+              "text": "27 + 63 = 90, not 100."
+            },
+            {
+              "option": "72",
+              "text": "27 + 72 = 99, not 100."
+            }
+          ],
+          "right": "73. 27 + 73 = 100: the tens 70 + 20 = 90; the ones 3 + 7 = 10, a new ten; 90 + 10 = 100."
+        }
+      ]
+    }
+  ]
+}

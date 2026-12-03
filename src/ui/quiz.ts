@@ -238,7 +238,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       const opts = s.options.map((o, k) => pics?.[o] ? `<button class="qz-opt qz-optpic" data-k="${k}" aria-label="${esc(o)}">${countPic(pics[o])}</button>` : `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
         <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div><p class="qz-note" role="status" hidden></p></div>
-        <div class="qz-opts${!pics && s.options.some((o) => o.length > 14) ? " one-col" : ""}">${opts}</div>`,
+        <div class="qz-opts${!pics && s.options.some((o) => o.length > 14 || (o.includes("___") && o.length > 10)) ? " one-col" : ""}">${opts}</div>`,
         `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
       on(".qz-say", () => say(s.q.say!));

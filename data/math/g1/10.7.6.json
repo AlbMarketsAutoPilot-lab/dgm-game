@@ -1,0 +1,153 @@
+{
+  "id": "g1-10.7.6",
+  "number": "10.7.6",
+  "name": "Add two-digit numbers with regrouping - sums to 40",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "A new ten",
+      "text": "When the ones make 10 or more, 10 of them make a new ten (10 cubes make a new rod). Count the tens again with the new ten, then the ones that are left. Forgetting the new ten makes the sum 10 too small."
+    },
+    {
+      "heading": "Example",
+      "text": "46 + 37: the ones make 13, a new ten; the tens make 70 and the new ten, 80; so **83**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "18 + 22 = ___",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "You left out the 8 ones of 18. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "30",
+              "text": "The ones make 10: that is a new ten. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "31",
+              "text": "18 has 1 ten: that adds 10, not 1. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            }
+          ],
+          "right": "40. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "15 + 25 = ___",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "The ones make 10: that is a new ten. The tens 20 + 10 = 30; the ones 5 + 5 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "31",
+              "text": "15 has 1 ten: that adds 10, not 1. The tens 20 + 10 = 30; the ones 5 + 5 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "35",
+              "text": "You left out the 5 ones of 15. The tens 20 + 10 = 30; the ones 5 + 5 = 10, a new ten; 30 + 10 = 40."
+            }
+          ],
+          "right": "40. The tens 20 + 10 = 30; the ones 5 + 5 = 10, a new ten; 30 + 10 = 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition has a sum of 32?",
+          "answer": "17 + 15",
+          "wrong": [
+            {
+              "option": "27 + 15",
+              "text": "27 + 15 = 42, not 32."
+            },
+            {
+              "option": "17 + 16",
+              "text": "17 + 16 = 33, not 32."
+            },
+            {
+              "option": "17 + 51",
+              "text": "17 + 51 = 68, not 32."
+            }
+          ],
+          "right": "17 + 15. The tens 10 + 10 = 20; the ones 7 + 5 = 12, a new ten; 20 + 12 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai says 19 + 12 = 21. What did Kai forget?",
+          "answer": "The new ten from the ones",
+          "wrong": [
+            {
+              "option": "Nothing: the sum is right",
+              "text": "19 + 12 = 31, not 21. The tens 10 + 10 = 20; the ones 9 + 2 = 11, a new ten; 20 + 11 = 31."
+            },
+            {
+              "option": "The tens of 19",
+              "text": "21 has 2 tens: Kai counted the tens of 19 and of 12. The new ten is missing."
+            },
+            {
+              "option": "The ones of 12",
+              "text": "Kai's sum ends in 1, and so does 31: the ones were added. The new ten is missing."
+            }
+          ],
+          "right": "The new ten from the ones. The tens 10 + 10 = 20; the ones 9 + 2 = 11, a new ten; 20 + 11 = 31."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 2___ + 13 = 40",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "26 + 13 = 39, not 40."
+            },
+            {
+              "option": "3",
+              "text": "23 + 13 = 36, not 40."
+            },
+            {
+              "option": "0",
+              "text": "20 + 13 = 33, not 40."
+            }
+          ],
+          "right": "7. 27 + 13 = 40: the tens 20 + 10 = 30; the ones 7 + 3 = 10, a new ten; 30 + 10 = 40."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "15 + ___ = 31",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "15 + 24 = 39, not 31."
+            },
+            {
+              "option": "15",
+              "text": "15 + 15 = 30, not 31."
+            },
+            {
+              "option": "17",
+              "text": "15 + 17 = 32, not 31."
+            }
+          ],
+          "right": "16. 15 + 16 = 31: the tens 10 + 10 = 20; the ones 5 + 6 = 11, a new ten; 20 + 11 = 31."
+        }
+      ]
+    }
+  ]
+}

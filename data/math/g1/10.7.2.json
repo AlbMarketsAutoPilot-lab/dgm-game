@@ -1,0 +1,149 @@
+{
+  "id": "g1-10.7.2",
+  "number": "10.7.2",
+  "name": "Use place value to add two-digit numbers - without regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "64 + 53: the tens make 110 and the ones make 7, so **117**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 11 + 52, add the tens first: 10 + 50 = ___",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "63 is the whole sum. First add only the tens."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number of tens: 6 tens is 60."
+            },
+            {
+              "option": "50",
+              "text": "10 + 50 is 60, not 50."
+            }
+          ],
+          "right": "60. 1 ten and 5 tens make 6 tens: 60. Then add the ones."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "42 + 23 = ___",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "You left out the tens of 23. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            },
+            {
+              "option": "62",
+              "text": "You left out the 3 ones of 23. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            },
+            {
+              "option": "47",
+              "text": "23 has 2 tens: that adds 20, not 2. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            }
+          ],
+          "right": "65. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens and ones make 33 + 26?",
+          "answer": "5 tens and 9 ones",
+          "wrong": [
+            {
+              "option": "6 tens and 9 ones",
+              "text": "That is 69, not 59. The tens 30 + 20 = 50; the ones 3 + 6 = 9; 50 + 9 = 59."
+            },
+            {
+              "option": "4 tens and 9 ones",
+              "text": "That is 49, not 59. The tens 30 + 20 = 50; the ones 3 + 6 = 9; 50 + 9 = 59."
+            },
+            {
+              "option": "5 tens and 8 ones",
+              "text": "That is 58, not 59. The tens 30 + 20 = 50; the ones 3 + 6 = 9; 50 + 9 = 59."
+            }
+          ],
+          "right": "5 tens and 9 ones. The tens 30 + 20 = 50; the ones 3 + 6 = 9; 50 + 9 = 59."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ + 44 = 58",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 + 44 = 48, not 58."
+            },
+            {
+              "option": "13",
+              "text": "13 + 44 = 57, not 58."
+            },
+            {
+              "option": "15",
+              "text": "15 + 44 = 59, not 58."
+            }
+          ],
+          "right": "14. 14 + 44 = 58: the tens 40 + 10 = 50; the ones 4 + 4 = 8; 50 + 8 = 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 3___ + 43 = 79",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "39 + 43 = 82, not 79."
+            },
+            {
+              "option": "5",
+              "text": "35 + 43 = 78, not 79."
+            },
+            {
+              "option": "3",
+              "text": "33 + 43 = 76, not 79."
+            }
+          ],
+          "right": "6. 36 + 43 = 79: the tens 40 + 30 = 70; the ones 3 + 6 = 9; 70 + 9 = 79."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition has a sum of 77?",
+          "answer": "56 + 21",
+          "wrong": [
+            {
+              "option": "55 + 21",
+              "text": "55 + 21 = 76, not 77."
+            },
+            {
+              "option": "65 + 21",
+              "text": "65 + 21 = 86, not 77."
+            },
+            {
+              "option": "46 + 21",
+              "text": "46 + 21 = 67, not 77."
+            }
+          ],
+          "right": "56 + 21. The tens 50 + 20 = 70; the ones 6 + 1 = 7; 70 + 7 = 77."
+        }
+      ]
+    }
+  ]
+}

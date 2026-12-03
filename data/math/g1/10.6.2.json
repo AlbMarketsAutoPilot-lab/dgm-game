@@ -1,0 +1,149 @@
+{
+  "id": "g1-10.6.2",
+  "number": "10.6.2",
+  "name": "Break apart a one-digit number to add",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to make a ten",
+      "text": "Break the number you add into two parts: the first part takes you to the next ten, then add the rest. The two parts together must make the number you add."
+    },
+    {
+      "heading": "Example",
+      "text": "96 + 7: break 7 into 4 and 3; 96 + 4 = 100, then 100 + 3 = **103**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "32 + 9 = 32 + 8 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "You already added 8: 9 is 8 and 1."
+            },
+            {
+              "option": "8",
+              "text": "8 and 8 make 16, not 9."
+            },
+            {
+              "option": "0",
+              "text": "8 and 0 make 8, not 9."
+            }
+          ],
+          "right": "1. 9 is 8 and 1: 32 + 8 = 40, then 40 + 1 = 41."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add 39 + 5 by making a ten. What do you add to 39 first?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "39 + 2 = 41, not the next ten, 40."
+            },
+            {
+              "option": "5",
+              "text": "39 + 5 = 44, not the next ten, 40."
+            },
+            {
+              "option": "9",
+              "text": "39 + 9 = 48, not the next ten, 40."
+            }
+          ],
+          "right": "1. 39 + 1 = 40, the next ten; then add the 4 left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows 28 + 5 broken apart to make a ten?",
+          "answer": "28 + 2 + 3",
+          "wrong": [
+            {
+              "option": "28 + 3 + 2",
+              "text": "28 + 3 = 31, not a ten: add 2 first to make 30."
+            },
+            {
+              "option": "28 + 4 + 1",
+              "text": "28 + 4 = 32, not a ten: add 2 first to make 30."
+            },
+            {
+              "option": "28 + 1 + 4",
+              "text": "28 + 1 = 29, not a ten: add 2 first to make 30."
+            }
+          ],
+          "right": "28 + 2 + 3. 28 + 2 = 30, a ten; then 30 + 3 = 33."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Break apart 5 to make a ten. What is 56 + 5?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 is the ten you make first. Then add the rest of 5."
+            },
+            {
+              "option": "51",
+              "text": "The ones make 11: that is a new ten. The ones 6 + 5 = 11, a new ten and 1 one; 50 + 11 = 61."
+            },
+            {
+              "option": "62",
+              "text": "That is one too many. The ones 6 + 5 = 11, a new ten and 1 one; 50 + 11 = 61."
+            }
+          ],
+          "right": "61. The ones 6 + 5 = 11, a new ten and 1 one; 50 + 11 = 61."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "89 + 7: first add 1 to make 90. How many more do you add then?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "You already added 1 of the 7: 6 are left."
+            },
+            {
+              "option": "5",
+              "text": "1 and 5 make 6, not 7: 7 is 1 and 6."
+            },
+            {
+              "option": "4",
+              "text": "1 and 4 make 5, not 7: 7 is 1 and 6."
+            }
+          ],
+          "right": "6. 7 is 1 and 6: 90 + 6 = 96."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number goes in both blanks? 87 + 3 = ___ and ___ + 6 = 96",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "96",
+              "text": "96 is the sum at the end: 87 + 3 is 90."
+            },
+            {
+              "option": "91",
+              "text": "87 + 3 is 90, not 91."
+            },
+            {
+              "option": "89",
+              "text": "87 + 3 is 90, not 89."
+            }
+          ],
+          "right": "90. 87 + 3 = 90, and 90 + 6 = 96."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "g1-10.3.1",
+  "number": "10.3.1",
+  "name": "Use a hundred chart to add tens or ones - without regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding on the hundred chart",
+      "text": "Each box to the right is 1 more; each row down is 10 more. To add ones, move right; to add tens, move down; to add a number with tens and ones, do both. To find a missing start, move back: up for the tens, left for the ones."
+    },
+    {
+      "heading": "Example",
+      "text": "From 1, move 9 boxes right to add 9: **10**. From 9, move 9 rows down to add 90: **99**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Add 5 on the hundred chart. Where do you land?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "That goes to the left: adding moves to the right."
+            },
+            {
+              "option": "84",
+              "text": "Adding 5 moves 5 boxes to the right, not 5 rows down."
+            },
+            {
+              "option": "49",
+              "text": "That is one row too far: adding 5 is 5 boxes right."
+            }
+          ],
+          "right": "39. From 34, adding 5 is 5 boxes right: 39.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              34
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Add 20 on the hundred chart. Where do you land?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "Adding 20 moves 2 rows down, not 2 boxes to the right."
+            },
+            {
+              "option": "10",
+              "text": "That goes up: adding tens moves down."
+            },
+            {
+              "option": "40",
+              "text": "That is one row too few: adding 20 is 2 rows down."
+            }
+          ],
+          "right": "50. From 30, adding 20 is 2 rows down: 50.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              30
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On the hundred chart, which move adds 50?",
+          "answer": "5 rows down",
+          "wrong": [
+            {
+              "option": "5 boxes right",
+              "text": "That adds 5, not 50."
+            },
+            {
+              "option": "5 boxes left",
+              "text": "Moving left takes away 5."
+            },
+            {
+              "option": "5 rows up",
+              "text": "Moving up takes away 50."
+            }
+          ],
+          "right": "5 rows down. Each row down is 10 more and each box to the right is 1 more: 50 is 5 tens."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition takes you from the shaded number to the box with the question mark?",
+          "answer": "66 + 30",
+          "wrong": [
+            {
+              "option": "66 + 3",
+              "text": "Each row down is 10, not 1: the box is 3 rows down from 66: 30 more."
+            },
+            {
+              "option": "66 + 31",
+              "text": "That is one box too many: the box is 3 rows down from 66: 30 more."
+            },
+            {
+              "option": "66 + 29",
+              "text": "That is one box too few: the box is 3 rows down from 66: 30 more."
+            }
+          ],
+          "right": "66 + 30. The box is 3 rows down from 66: 30 more.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              66
+            ],
+            "to": 100,
+            "ask": 96
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the hundred chart: ___ + 30 = 83. Which number goes in the blank?",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "80 + 30 = 110, not 83."
+            },
+            {
+              "option": "54",
+              "text": "54 + 30 = 84, not 83."
+            },
+            {
+              "option": "43",
+              "text": "43 + 30 = 73, not 83."
+            }
+          ],
+          "right": "53. 53 + 30 = 83: the tens 50 + 30 = 80, and the 3 ones stay: 83.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              83
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number do you add to go from the shaded number to the box with the question mark?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "87 is the number in the box. How much more than 57 is it?"
+            },
+            {
+              "option": "3",
+              "text": "Each row down is 10, not 1: the box is 3 rows down from 57: 30 more."
+            },
+            {
+              "option": "20",
+              "text": "That is one row too few: the box is 3 rows down from 57: 30 more."
+            }
+          ],
+          "right": "30. The box is 3 rows down from 57: 30 more.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              57
+            ],
+            "to": 100,
+            "ask": 87
+          }
+        }
+      ]
+    }
+  ]
+}

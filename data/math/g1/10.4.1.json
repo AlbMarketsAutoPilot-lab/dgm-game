@@ -1,0 +1,169 @@
+{
+  "id": "g1-10.4.1",
+  "number": "10.4.1",
+  "name": "Addition sentences using number lines - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "Start at the first number. A long jump adds 10 and a short jump adds 1: add up the jumps to know how much is added. To add a number like 24, make 2 jumps of 10 and 4 jumps of 1."
+    },
+    {
+      "heading": "Example",
+      "text": "From 9, 1 jump of 10 reaches 19, then 2 jumps of 1 reach **21**: 9 + 12 = 21."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence does the number line show?",
+          "answer": "6 + 11 = 17",
+          "wrong": [
+            {
+              "option": "6 + 2 = 8",
+              "text": "Each long jump is 10, not 1: from 6, 1 jump of 10 and 1 jump of 1 add 11: 17."
+            },
+            {
+              "option": "6 + 10 = 16",
+              "text": "You left out the jumps of 1: from 6, 1 jump of 10 and 1 jump of 1 add 11: 17."
+            },
+            {
+              "option": "6 + 1 = 7",
+              "text": "You left out the jump of 10: from 6, 1 jump of 10 and 1 jump of 1 add 11: 17."
+            }
+          ],
+          "right": "6 + 11 = 17. From 6, 1 jump of 10 and 1 jump of 1 add 11: 17.",
+          "pic": {
+            "kind": "jumps",
+            "start": 6,
+            "steps": [
+              10,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 5 + 15? Use the jumps on the number line.",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Each long jump is 10, not 1. The ones 5 + 5 = 10, a new ten; 10 + 10 = 20."
+            },
+            {
+              "option": "10",
+              "text": "The ones make 10: that is a new ten. The ones 5 + 5 = 10, a new ten; 10 + 10 = 20."
+            },
+            {
+              "option": "19",
+              "text": "That is one too few. The ones 5 + 5 = 10, a new ten; 10 + 10 = 20."
+            }
+          ],
+          "right": "20. The ones 5 + 5 = 10, a new ten; 10 + 10 = 20.",
+          "pic": {
+            "kind": "jumps",
+            "start": 5,
+            "steps": [
+              10,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you add 14 on an open number line?",
+          "answer": "1 jump of 10 and 4 of 1",
+          "wrong": [
+            {
+              "option": "2 jumps of 10 and 4 of 1",
+              "text": "That adds 24, not 14."
+            },
+            {
+              "option": "14 jumps of 10",
+              "text": "That adds 140, not 14."
+            },
+            {
+              "option": "1 jump of 10 and 3 of 1",
+              "text": "That adds 13, not 14."
+            }
+          ],
+          "right": "1 jump of 10 and 4 of 1. 14 is 1 ten and 4 ones: a long jump for each ten, a short jump for each one."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 8. Make 1 jump of 10 and 1 jump of 1. Where do you end?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "You left out the jumps of 1: 1 jump of 10 and 1 jump of 1 add 11."
+            },
+            {
+              "option": "10",
+              "text": "A jump of 10 adds 10, not 1: 1 jump of 10 and 1 jump of 1 add 11."
+            },
+            {
+              "option": "9",
+              "text": "That is one jump of 10 too few: 1 jump of 10 and 1 jump of 1 add 11."
+            }
+          ],
+          "right": "19. From 8, 1 jump of 10 and 1 jump of 1 add 11: 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On an open number line, you start at 6 and end at 19. You make 1 jump of 10. How many jumps of 1 do you make?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "1 jump of 10 and 13 jumps of 1 go from 6 to 29, not 19."
+            },
+            {
+              "option": "4",
+              "text": "1 jump of 10 and 4 jumps of 1 go from 6 to 20, not 19."
+            },
+            {
+              "option": "9",
+              "text": "1 jump of 10 and 9 jumps of 1 go from 6 to 25, not 19."
+            }
+          ],
+          "right": "3. From 6, 1 jump of 10 reaches 16; 3 jumps of 1 more reach 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao adds 4 + 16 on an open number line with the jump of 10 first. Where is Tao after the jump of 10?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 is the end, after all the jumps. The jump of 10 comes first: 4 + 10."
+            },
+            {
+              "option": "5",
+              "text": "That is a jump of 1. A jump of 10 is 10 more."
+            },
+            {
+              "option": "15",
+              "text": "One jump of 10 from 4 reaches 14."
+            }
+          ],
+          "right": "14. Tao starts at 4; the jump of 10 reaches 14, then the jumps of 1 reach 20."
+        }
+      ]
+    }
+  ]
+}

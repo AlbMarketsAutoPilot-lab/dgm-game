@@ -53,7 +53,7 @@ export type CountPic =
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
   | { kind: "chart"; hide: number[]; mark: number[]; to?: number; from?: number; ask?: number }
   | { kind: "blocks"; tens: number; ones: number; slots?: number }
-  | { kind: "blocks2"; a: [number, number]; b: [number, number] }
+  | { kind: "blocks2"; a: [number, number]; b: [number, number]; op?: "+" }
   | { kind: "tenRows"; t: Thing; n: number; rows?: number; counts?: number[] }
   | { kind: "skip"; t: Thing; size: 2 | 5 | 10; n: number }
   | { kind: "jumps"; start: number; steps: (1 | 10)[] }
@@ -472,8 +472,9 @@ function blocks(tens: number, ones: number, slots?: number): string {
 }
 
 /** Two sets of base-ten blocks side by side (Grade 1: comparing with >, < and =), an empty box between them for the
- * symbol. `a` is on the left and `b` on the right, each [rods, single cubes]. */
-function blocks2(a: [number, number], b: [number, number]): string {
+ * symbol, or a plus sign (`plus`, Grade 1 Topic 10: adding). `a` is on the left and `b` on the right, each [rods, single
+ * cubes]. */
+function blocks2(a: [number, number], b: [number, number], plus = false): string {
   const c = 12, d = 4, rw = 22, H = 10 * c + 44, box = 40, gap = 22;
   const [f, hi, lo] = CUBE.blue;
   const small = (x: number, y: number, top: boolean) => (top ? `<path d="M${x} ${y}l${d} ${-d}h${c}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.2"/>` : "")
@@ -490,10 +491,12 @@ function blocks2(a: [number, number], b: [number, number]): string {
   const xb = 16 + width(a) + gap, xr = xb + box + gap, W = xr + width(b) + 16;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   s += set(a, 16) + set(b, xr);
-  s += `<rect x="${xb}" y="${22 + 5 * c - box / 2}" width="${box}" height="${box}" rx="6" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
+  const my = 22 + 5 * c, mx = xb + box / 2;
+  s += plus ? `<path d="M${mx - 13} ${my}H${mx + 13}M${mx} ${my - 13}V${my + 13}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`
+    : `<rect x="${xb}" y="${my - box / 2}" width="${box}" height="${box}" rx="6" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
   s += `<path d="M10 ${H - 11}H${W - 10}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>`;
   const say = ([t, o]: [number, number]) => `${t} ${t === 1 ? "rod" : "rods"} and ${o} ${o === 1 ? "cube" : "cubes"}`;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="Two sets of blocks with an empty box between them. Left: ${say(a)}. Right: ${say(b)}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="Two sets of blocks ${plus ? "to add, with a plus sign" : "with an empty box"} between them. Left: ${say(a)}. Right: ${say(b)}.">${s}</svg>`;
 }
 
 /** Things in rows of ten, each row on a soft strip (counted by tens, then by ones). `counts` (Grade 1): how many things
@@ -620,7 +623,7 @@ export function countPic(p: CountPic): string {
     case "trainAway": return trainAway(p.n, p.k, p.colour);
     case "chart": return chart(p.hide, p.mark, p.to, p.from, p.ask);
     case "blocks": return blocks(p.tens, p.ones, p.slots);
-    case "blocks2": return blocks2(p.a, p.b);
+    case "blocks2": return blocks2(p.a, p.b, p.op === "+");
     case "tenRows": return tenRows(p.t, p.n, p.rows, p.counts);
     case "skip": return skipGroups(p.t, p.size, p.n);
     case "jumps": return jumps(p.start, p.steps);

@@ -1,0 +1,153 @@
+{
+  "id": "g1-10.7.4",
+  "number": "10.7.4",
+  "name": "Use place value to add two-digit numbers - with regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "A new ten",
+      "text": "When the ones make 10 or more, 10 of them make a new ten (10 cubes make a new rod). Count the tens again with the new ten, then the ones that are left. Forgetting the new ten makes the sum 10 too small."
+    },
+    {
+      "heading": "Example",
+      "text": "57 + 48: the ones make 15, a new ten and 5 ones; the tens make 90 and the new ten, 100; so **105**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add 34 + 27. The ones make 11: a new ten. How many tens are there in all?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "You left out the new ten: 5 tens and 1 new ten."
+            },
+            {
+              "option": "61",
+              "text": "61 is the sum. Count the tens: 5 tens and 1 new ten."
+            },
+            {
+              "option": "7",
+              "text": "There is only one new ten: 5 tens and 1 new ten make 6 tens."
+            }
+          ],
+          "right": "6. 3 tens and 2 tens make 5 tens, and the new ten makes 6 tens."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "49 + 21 = ___",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "21 has 2 tens: that adds 20, not 2. The tens 40 + 20 = 60; the ones 9 + 1 = 10, a new ten; 60 + 10 = 70."
+            },
+            {
+              "option": "50",
+              "text": "You left out the tens of 21. The tens 40 + 20 = 60; the ones 9 + 1 = 10, a new ten; 60 + 10 = 70."
+            },
+            {
+              "option": "69",
+              "text": "You left out the 1 one of 21. The tens 40 + 20 = 60; the ones 9 + 1 = 10, a new ten; 60 + 10 = 70."
+            }
+          ],
+          "right": "70. The tens 40 + 20 = 60; the ones 9 + 1 = 10, a new ten; 60 + 10 = 70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens and ones make 49 + 16?",
+          "answer": "6 tens and 5 ones",
+          "wrong": [
+            {
+              "option": "5 tens and 5 ones",
+              "text": "That is 55: the ones make a new ten. The tens 40 + 10 = 50; the ones 9 + 6 = 15, a new ten; 50 + 15 = 65."
+            },
+            {
+              "option": "6 tens and 6 ones",
+              "text": "That is 66, not 65. The tens 40 + 10 = 50; the ones 9 + 6 = 15, a new ten; 50 + 15 = 65."
+            },
+            {
+              "option": "6 tens and 4 ones",
+              "text": "That is 64, not 65. The tens 40 + 10 = 50; the ones 9 + 6 = 15, a new ten; 50 + 15 = 65."
+            }
+          ],
+          "right": "6 tens and 5 ones. The tens 40 + 10 = 50; the ones 9 + 6 = 15, a new ten; 50 + 15 = 65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea says 16 + 34 = 40. What did Lea forget?",
+          "answer": "The new ten from the ones",
+          "wrong": [
+            {
+              "option": "The tens of 16",
+              "text": "40 has 4 tens: Lea counted the tens of 16 and of 34. The new ten is missing."
+            },
+            {
+              "option": "Nothing: the sum is right",
+              "text": "16 + 34 = 50, not 40. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+            },
+            {
+              "option": "The ones of 34",
+              "text": "Lea's sum ends in 0, and so does 50: the ones were added. The new ten is missing."
+            }
+          ],
+          "right": "The new ten from the ones. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 7___ + 11 = 90",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "70 + 11 = 81, not 90."
+            },
+            {
+              "option": "8",
+              "text": "78 + 11 = 89, not 90."
+            },
+            {
+              "option": "1",
+              "text": "71 + 11 = 82, not 90."
+            }
+          ],
+          "right": "9. 79 + 11 = 90: the tens 70 + 10 = 80; the ones 9 + 1 = 10, a new ten; 80 + 10 = 90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition has a sum of 97?",
+          "answer": "79 + 18",
+          "wrong": [
+            {
+              "option": "78 + 18",
+              "text": "78 + 18 = 96, not 97."
+            },
+            {
+              "option": "79 + 19",
+              "text": "79 + 19 = 98, not 97."
+            },
+            {
+              "option": "79 + 17",
+              "text": "79 + 17 = 96, not 97."
+            }
+          ],
+          "right": "79 + 18. The tens 70 + 10 = 80; the ones 9 + 8 = 17, a new ten; 80 + 17 = 97."
+        }
+      ]
+    }
+  ]
+}

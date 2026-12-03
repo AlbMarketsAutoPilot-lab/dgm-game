@@ -1,0 +1,239 @@
+{
+  "id": "g1-10.7.3",
+  "number": "10.7.3",
+  "name": "Use models to add two-digit numbers - with regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with blocks",
+      "text": "Rods are tens and cubes are ones. Put both sets together: count all the rods by tens, then count on all the single cubes. Adding cubes changes the ones; adding rods changes the tens."
+    },
+    {
+      "heading": "A new ten",
+      "text": "When the ones make 10 or more, 10 of them make a new ten (10 cubes make a new rod). Count the tens again with the new ten, then the ones that are left. Forgetting the new ten makes the sum 10 too small."
+    },
+    {
+      "heading": "Example",
+      "text": "6 rods and 8 cubes, and 4 rods and 5 cubes: 13 cubes make a new rod, so 11 rods and 3 cubes, **113**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "You left out the 8 ones of 18. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "30",
+              "text": "The ones make 10: that is a new ten. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            },
+            {
+              "option": "31",
+              "text": "18 has 1 ten: that adds 10, not 1. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40."
+            }
+          ],
+          "right": "40. The tens 20 + 10 = 30; the ones 2 + 8 = 10, a new ten; 30 + 10 = 40.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              1,
+              8
+            ],
+            "b": [
+              2,
+              2
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Make a ten from 10 cubes. How many tens and ones are there then?",
+          "answer": "3 tens and 0 ones",
+          "wrong": [
+            {
+              "option": "2 tens and 0 ones",
+              "text": "That is 20: the ones make a new ten. The tens 10 + 10 = 20; the ones 7 + 3 = 10, a new ten; 20 + 10 = 30."
+            },
+            {
+              "option": "4 tens and 0 ones",
+              "text": "That is 40, not 30. The tens 10 + 10 = 20; the ones 7 + 3 = 10, a new ten; 20 + 10 = 30."
+            },
+            {
+              "option": "3 tens and 1 one",
+              "text": "That is 31, not 30. The tens 10 + 10 = 20; the ones 7 + 3 = 10, a new ten; 20 + 10 = 30."
+            }
+          ],
+          "right": "3 tens and 0 ones. The tens 10 + 10 = 20; the ones 7 + 3 = 10, a new ten; 20 + 10 = 30.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              1,
+              7
+            ],
+            "b": [
+              1,
+              3
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show the sum of 19 and 41?",
+          "answer": "6 rods",
+          "wrong": [
+            {
+              "option": "7 rods",
+              "text": "These blocks show 70, not 60. The tens 40 + 10 = 50; the ones 1 + 9 = 10, a new ten; 50 + 10 = 60."
+            },
+            {
+              "option": "7 rods and 1 cube",
+              "text": "These blocks show 71, not 60. The tens 40 + 10 = 50; the ones 1 + 9 = 10, a new ten; 50 + 10 = 60."
+            },
+            {
+              "option": "5 rods",
+              "text": "These blocks show 50, not 60. The tens 40 + 10 = 50; the ones 1 + 9 = 10, a new ten; 50 + 10 = 60."
+            }
+          ],
+          "right": "6 rods. These blocks show 60. The tens 40 + 10 = 50; the ones 1 + 9 = 10, a new ten; 50 + 10 = 60.",
+          "optionPics": {
+            "6 rods": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 0,
+              "slots": 9
+            },
+            "7 rods": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 0,
+              "slots": 9
+            },
+            "7 rods and 1 cube": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 1,
+              "slots": 9
+            },
+            "5 rods": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 0,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Make a ten from 10 cubes. How many rods are there then?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "52 is the sum. Count the rods: 4 and 1 new rod."
+            },
+            {
+              "option": "4",
+              "text": "You left out the new rod: 12 cubes make 1 new rod and 2 cubes."
+            },
+            {
+              "option": "6",
+              "text": "Only 10 of the 12 cubes make a new rod: 4 rods and 1 new rod."
+            }
+          ],
+          "right": "5. 4 rods and 1 new rod make 5; 2 cubes are left: 52.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              2,
+              3
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition do the blocks show?",
+          "answer": "14 + 58",
+          "wrong": [
+            {
+              "option": "41 + 58",
+              "text": "The rods are tens and the cubes are ones: the blocks on the left show 14."
+            },
+            {
+              "option": "14 + 85",
+              "text": "The rods are tens and the cubes are ones: the blocks on the right show 58."
+            },
+            {
+              "option": "24 + 58",
+              "text": "Count the rods on the left again: they show 14."
+            }
+          ],
+          "right": "14 + 58. The left blocks show 14 and the right blocks show 58.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              1,
+              4
+            ],
+            "b": [
+              5,
+              8
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "28 has 2 tens: that adds 20, not 2. The tens 30 + 20 = 50; the ones 6 + 8 = 14, a new ten; 50 + 14 = 64."
+            },
+            {
+              "option": "44",
+              "text": "You left out the tens of 28. The tens 30 + 20 = 50; the ones 6 + 8 = 14, a new ten; 50 + 14 = 64."
+            },
+            {
+              "option": "54",
+              "text": "The ones make 14: that is a new ten. The tens 30 + 20 = 50; the ones 6 + 8 = 14, a new ten; 50 + 14 = 64."
+            }
+          ],
+          "right": "64. The tens 30 + 20 = 50; the ones 6 + 8 = 14, a new ten; 50 + 14 = 64.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              8
+            ],
+            "b": [
+              3,
+              6
+            ],
+            "op": "+"
+          }
+        }
+      ]
+    }
+  ]
+}
