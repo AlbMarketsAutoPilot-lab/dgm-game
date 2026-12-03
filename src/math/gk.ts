@@ -4,7 +4,9 @@
 // check every question the generators make. Chapter 1.1.1 has its own generator (gen-count-lanterns.ts).
 // Set 1 of each chapter (data/math/gk/<number>.json, written by tools/math/make-gk.mjs) is its generator with seed 1.
 import type { IntroPart, Level, Question } from "./course";
-import type { CompId, Container, CountPic, CubeColour, FlatKind, HThing, Layout, LenThing, WeighThing, LanternColour, ObjectKind, SceneItem, SolidKind, Thing } from "../render/art-count";
+import type { CompId, Container, CountPic, CubeColour, FlatKind, HThing, Layout, LenThing, WeighThing, LanternColour, ObjectKind as AnyObject, SceneItem, SolidKind, Thing } from "../render/art-count";
+/** Kindergarten's things (the Grade 1 things of Topic 14, a book, a cereal box, a drum and a traffic cone, are not used here). */
+type ObjectKind = Exclude<AnyObject, "book" | "cereal" | "drum" | "trafficcone">;
 
 type Rnd = () => number;
 

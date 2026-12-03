@@ -1103,6 +1103,21 @@ rules for M9:
   colours as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
   puts the question on the left and the answers 2 × 2 on the right (`qpic` in `src/ui/quiz.ts`; before, the answers
   were cut off). The Topic 13 forms sit first in `checkG1`.
+- **Grade 1, Topic 14 "Reason with Shapes and Their Attributes"** (owner's list, 25 chapters 14.1.1 to 14.9.2, none
+  created: every "Also consider" is a chapter: 14.2.5, 14.6.2, 14.7.5). Generators, like Kindergarten (the owner's
+  answer above). Common Core 1.G.A.1 and 1.G.A.2, above Kindergarten's naming and counting sides: any shape on dot paper,
+  turned or slanted (sides and vertices to 8, a point on a straight side is no vertex), what every triangle, square,
+  rectangle or hexagon has, what two shapes share or only one has, open and closed, sorting rules and the odd one out,
+  square corners and equal sides (a square is a rectangle, a rectangle need not be a square), why a shape is or is not
+  one (open, unequal sides, the wrong count; colour, size and turning never matter), riddles, straws; composing with up
+  to 4 pieces (which pieces, the piece in the gap, the shape they make, pattern blocks, two steps: each rectangle of 2
+  squares); solids: faces, vertices and edges (more, the same, in all), naming solids turned, tracing faces, what rolls
+  or stacks, things around us, towers and prisms of small cubes, Venn diagrams of shapes and of solids. New
+  `src/render/art-geo.ts`: `geo` (a shape from its corners, open, curved or with a red side), `geoMany`, `venn2`,
+  `tiles` (pieces together, apart or with a gap), `stack`, `turned`; new objects book, cereal box, drum, traffic cone
+  (Kindergarten's own list is unchanged). Every answer is worked out again in the test from the corners, the pieces, the
+  solids and the rings. Quiz screen: answers too long for two columns under a picture are lower, upright, so the picture
+  keeps its room (13.3.2's clock was small before). The Topic 14 forms sit first in `checkG1`.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

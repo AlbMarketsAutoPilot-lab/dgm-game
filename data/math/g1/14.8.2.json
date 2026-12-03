@@ -1,0 +1,203 @@
+{
+  "id": "g1-14.8.2",
+  "number": "14.8.2",
+  "name": "Compose bigger three-dimensional shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A cube has 6 square faces. A rectangular prism, like a book or a cereal box, has 6 faces, some long rectangles. A pyramid has a square face and 4 triangle faces. A cylinder has 2 circle faces, a cone 1 circle face and a point, a sphere no flat face."
+    },
+    {
+      "heading": "Bigger shapes",
+      "text": "Towers of cubes put side by side make a bigger rectangular prism: add the cubes of each tower. Two shapes alike have twice the cubes. The flat faces of a tower: add the flat faces of each shape."
+    },
+    {
+      "heading": "Example",
+      "text": "3 towers of 2 cubes: 2, 4, 6, so **6** cubes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei builds 2 towers of 3 cubes each and puts them side by side. How many cubes are in the new shape?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is one tower; there are 2."
+            },
+            {
+              "option": "5",
+              "text": "Each tower has 3 cubes: add 3 for each of the 2 towers."
+            },
+            {
+              "option": "7",
+              "text": "Add 3 for each tower."
+            }
+          ],
+          "right": "6. 3 and 3: 6 cubes."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai puts 2 shapes like this one together. How many small cubes are there in all?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is one shape; there are 2 of them."
+            },
+            {
+              "option": "13",
+              "text": "Each shape has 6 cubes: add 6 and 6."
+            },
+            {
+              "option": "11",
+              "text": "Each shape has 6 cubes: add 6 and 6."
+            }
+          ],
+          "right": "12. Each shape has 6 small cubes, and there are 2 shapes.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many flat faces do the solid shapes of this tower have in all?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Add the flat faces of each shape: a cube 6, a cone 1."
+            },
+            {
+              "option": "6",
+              "text": "Add the flat faces of each shape: a cube 6, a cone 1."
+            },
+            {
+              "option": "2",
+              "text": "2 is the number of shapes; add their flat faces."
+            }
+          ],
+          "right": "7. A cube 6, a cone 1.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "cube",
+              "cone"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam builds 2 towers of 4 cubes each and puts them side by side. How many cubes are in the new shape?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is one tower; there are 2."
+            },
+            {
+              "option": "6",
+              "text": "Each tower has 4 cubes: add 4 for each of the 2 towers."
+            },
+            {
+              "option": "9",
+              "text": "Add 4 for each tower."
+            }
+          ],
+          "right": "8. 4 and 4: 8 cubes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many flat faces do the solid shapes of this tower have in all?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Add the flat faces of each shape: a rectangular prism 6, a cylinder 2, a sphere 0."
+            },
+            {
+              "option": "7",
+              "text": "Add the flat faces of each shape: a rectangular prism 6, a cylinder 2, a sphere 0."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of shapes; add their flat faces."
+            }
+          ],
+          "right": "8. A rectangular prism 6, a cylinder 2, a sphere 0.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "box",
+              "cylinder",
+              "sphere"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai builds 3 towers of 4 cubes each and puts them side by side. How many cubes are in the new shape?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is one tower; there are 3."
+            },
+            {
+              "option": "7",
+              "text": "Each tower has 4 cubes: add 4 for each of the 3 towers."
+            },
+            {
+              "option": "13",
+              "text": "Add 4 for each tower."
+            }
+          ],
+          "right": "12. 4 and 4 and 4: 12 cubes."
+        }
+      ]
+    }
+  ]
+}

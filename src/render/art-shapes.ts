@@ -13,7 +13,7 @@ export type SolidKind = "sphere" | "cube" | "cone" | "cylinder" | "box" | "pyram
 /** Things from the real world: flat-looking (clock, cookie, pennant, sandwich, window, frame, door, envelope, honeycomb
  * tile, nut) and solid (ball, orange, die, gift, ice cream cone, party hat, can, candle). */
 export type ObjectKind = "clock" | "cookie" | "pennant" | "sandwich" | "window" | "frame" | "door" | "envelope" | "honeycomb" | "nut"
-  | "ball" | "orange" | "die" | "gift" | "icecream" | "partyhat" | "can" | "candle";
+  | "ball" | "orange" | "die" | "gift" | "icecream" | "partyhat" | "can" | "candle" | "book" | "cereal" | "drum" | "trafficcone";
 export type SceneItem = SolidKind | ObjectKind;
 
 /** Colours: base, dark, light. */
@@ -60,7 +60,7 @@ export function flat(s: FlatKind, x: number, y: number, r: number, c = 0, rot = 
 }
 
 // ---- solid shapes ----
-const solidDefs = (c: number) => { const [base, dark, light] = pal(c);
+export const solidDefs = (c: number) => { const [base, dark, light] = pal(c);
   return `<defs><radialGradient id="geoS${c}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="${light}"/><stop offset=".6" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></radialGradient>`
     + `<linearGradient id="geoH${c}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset=".3" stop-color="${light}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>`; };
 /** A solid shape standing at (x, y) (its middle), `k` its size (1 = about 70 units tall), with its shadow. */
@@ -129,6 +129,15 @@ export function object(o: ObjectKind, x: number, y: number, k = 1): string {
     case "partyhat": return g(`${sh(30, 33)}<path d="M-28 30L0 -32L28 30A28 8 0 0 1 -28 30Z" fill="#5b8fd9" ${S2}/><path d="M-14 0L14 0M-21 15L21 15" stroke="${C.yellow}" stroke-width="5"/><path d="M-28 30L0 -32L28 30A28 8 0 0 1 -28 30Z" fill="none" ${S2}/>${ring(0, -34, 6, "#e8607f")}`);
     case "can": return g(`${sh(26, 33)}<path d="M-22 -26V28A22 7 0 0 0 22 28V-26Z" fill="#c9d3dc" ${S2}/><path d="M-22 -14V18A22 7 0 0 0 22 18V-14A22 7 0 0 1 -22 -14Z" fill="${C.red}" stroke="${INK}" stroke-width="1.4"/><path d="M-12 0h24" stroke="#fff6c8" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-26" rx="22" ry="7" fill="#e3e8ee" ${S2}/><ellipse cx="0" cy="-26" rx="15" ry="4.4" fill="none" stroke="#8d99a6" stroke-width="1.2"/>`);
     case "candle": return g(`${sh(20, 39)}<path d="M-14 -18V36A14 4.5 0 0 0 14 36V-18Z" fill="#f6ecd6" ${S2}/><path d="M-8 -16v46" stroke="#fffdf6" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-18" rx="14" ry="4.5" fill="#fffdf6" ${S2}/><path d="M0 -18v-7" stroke="${INK}" stroke-width="1.6"/><path d="M0 -40c7 8 6 14 0 15c-6 -1 -7 -7 0 -15z" fill="${C.yellow}" ${S2} stroke-width="1.4"/><path d="M0 -32c3 4 2 6 0 7c-2 -1 -3 -3 0 -7z" fill="#e8862f"/>`);
+    // Grade 1 (Topic 14): a book and a cereal box (rectangular prisms), a drum (a cylinder), a traffic cone (a cone)
+    case "book": { const w = 58, h = 18, d = 16, x0 = -w / 2 - d / 2, y0 = 4;
+      return g(`${sh(36, 28)}<path d="${poly([[x0, y0], [x0 + d, y0 - d], [x0 + w + d, y0 - d], [x0 + w, y0]])}" fill="#3d74c4" ${S2}/><path d="${poly([[x0 + w, y0], [x0 + w + d, y0 - d], [x0 + w + d, y0 + h - d], [x0 + w, y0 + h]])}" fill="#fffdf6" ${S2}/>`
+        + `<path d="M${x0 + w + 3} ${y0 + 4}l${d - 6} ${-d + 6}M${x0 + w + 3} ${y0 + 9}l${d - 6} ${-d + 6}M${x0 + w + 3} ${y0 + 14}l${d - 6} ${-d + 6}" stroke="#c9bfa8" stroke-width="1"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#2c5aa0" ${S2}/><path d="M${x0 + 8} ${y0 + 9}h${w - 16}" stroke="${C.gold}" stroke-width="2.4" stroke-linecap="round"/>`); }
+    case "cereal": { const w = 40, h = 62, d = 14, x0 = -w / 2 - d / 2, y0 = -h / 2 + d / 2;
+      return g(`${sh(30, 40)}<path d="${poly([[x0, y0], [x0 + d, y0 - d], [x0 + w + d, y0 - d], [x0 + w, y0]])}" fill="#f6c94a" ${S2}/><path d="${poly([[x0 + w, y0], [x0 + w + d, y0 - d], [x0 + w + d, y0 + h - d], [x0 + w, y0 + h]])}" fill="#b8861a" ${S2}/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#e8a91c" ${S2}/>`
+        + `<ellipse cx="${x0 + w / 2}" cy="${y0 + 40}" rx="14" ry="9" fill="#fffdf6" ${S2} stroke-width="1.4"/><circle cx="${x0 + w / 2 - 5}" cy="${y0 + 38}" r="3" fill="#d98b55"/><circle cx="${x0 + w / 2 + 4}" cy="${y0 + 40}" r="3" fill="#d98b55"/><rect x="${x0 + 6}" y="${y0 + 8}" width="${w - 12}" height="12" rx="3" fill="${C.red}" stroke="${INK}" stroke-width="1.2"/>`); }
+    case "drum": return g(`${sh(32, 30)}<path d="M-30 -18V22A30 9 0 0 0 30 22V-18Z" fill="${C.red}" ${S2}/><path d="M-30 -10L-15 22M-15 -2L0 31M0 -2L15 22M15 -10L30 18M-30 14L-15 -2M0 31L15 -2" stroke="${C.gold}" stroke-width="2" opacity=".9"/><path d="M-30 -14V-6A30 9 0 0 0 30 -6V-14M-30 18V26" fill="none" stroke="#fffdf6" stroke-width="3"/><ellipse cx="0" cy="-18" rx="30" ry="9" fill="#fffdf6" ${S2}/><path d="M-36 -40L-8 -22M36 -40L8 -22" stroke="#9a4a32" stroke-width="3.4" stroke-linecap="round"/>`);
+    case "trafficcone": return g(`<rect x="-32" y="28" width="64" height="8" rx="2" fill="#e8862f" ${S2}/><path d="M-26 28L-5 -38H5L26 28A26 6 0 0 1 -26 28Z" fill="#f07a1e" ${S2}/><path d="M-15 -6L15 -6L19 6L-19 6Z" fill="#fffdf6" stroke="${INK}" stroke-width="1.2"/><path d="M-9 -24L9 -24L11 -16L-11 -16Z" fill="#fffdf6" stroke="${INK}" stroke-width="1.2"/>`);
   }
 }
 
@@ -139,7 +148,7 @@ export function oneObject(o: ObjectKind): string { return svg(120, 120, `A pictu
 
 const isSolid = (t: string): t is SolidKind => ["sphere", "cube", "cone", "cylinder", "box", "pyramid"].includes(t);
 const isFlat = (t: string): t is FlatKind => !isSolid(t) && !OBJECTS.includes(t as ObjectKind);
-const OBJECTS: ObjectKind[] = ["clock", "cookie", "pennant", "sandwich", "window", "frame", "door", "envelope", "honeycomb", "nut", "ball", "orange", "die", "gift", "icecream", "partyhat", "can", "candle"];
+const OBJECTS: ObjectKind[] = ["clock", "cookie", "pennant", "sandwich", "window", "frame", "door", "envelope", "honeycomb", "nut", "ball", "orange", "die", "gift", "icecream", "partyhat", "can", "candle", "book", "cereal", "drum", "trafficcone"];
 /** A scene item (a solid or a thing) drawn at (x, y). */
 const item = (t: SceneItem, x: number, y: number, k: number, c: number) => (isSolid(t) ? solid(t, x, y, k, c) : object(t, x, y, k * 0.95));
 

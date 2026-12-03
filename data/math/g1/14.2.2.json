@@ -1,0 +1,391 @@
+{
+  "id": "g1-14.2.2",
+  "number": "14.2.2",
+  "name": "Equal sides",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal sides",
+      "text": "Sides are equal when they are the same length. On dot paper, count the spaces between the dots along each side; a slanted side is compared with other slanted sides. A unit is one space. A square: 4 equal sides and 4 square corners. A rectangle: 4 square corners, its sides 2 long and 2 short (or all equal: a square). A diamond: 4 equal sides, no square corner."
+    },
+    {
+      "heading": "Example",
+      "text": "A door is a long rectangle: **2 long sides and 2 short sides**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has 4 sides that are all the same length?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "Its sides are not all the same length: count the dots along each side."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its sides are not all the same length: count the dots along each side."
+            },
+            {
+              "option": "the pink shape",
+              "text": "Its sides are not all the same length: count the dots along each side."
+            }
+          ],
+          "right": "the blue shape. All 4 sides are the same length: count the dots along each one.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shape has 4 sides, all 2 units long, and 4 square corners. What shape is it?",
+          "answer": "a square",
+          "wrong": [
+            {
+              "option": "a triangle",
+              "text": "A triangle has 3 sides, not 4."
+            },
+            {
+              "option": "a diamond",
+              "text": "A diamond has 4 equal sides too, but no square corners."
+            },
+            {
+              "option": "a pentagon",
+              "text": "A pentagon has 5 sides, not 4."
+            }
+          ],
+          "right": "a square. 4 equal sides and 4 square corners make a square."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many other sides are as long as the red side?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 counts the red side too; the question asks for the other sides."
+            },
+            {
+              "option": "2",
+              "text": "Not all of them: Count the dots along each side and compare with the red side."
+            },
+            {
+              "option": "3",
+              "text": "Count the dots along each side and compare with the red side."
+            }
+          ],
+          "right": "0. No other side is exactly as long as the red side.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "hi": 1,
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shape has 4 sides, 4, 1, 4 and 1 units long, and 4 square corners. What shape is it?",
+          "answer": "a rectangle",
+          "wrong": [
+            {
+              "option": "a square",
+              "text": "A square's 4 sides are all the same length; 4 and 1 are not."
+            },
+            {
+              "option": "a diamond",
+              "text": "A diamond has no square corners."
+            },
+            {
+              "option": "a hexagon",
+              "text": "A hexagon has 6 sides, not 4."
+            }
+          ],
+          "right": "a rectangle. 4 sides and 4 square corners make a rectangle; its sides are not all equal, so it is not a square."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many other sides are as long as the red side?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 counts the red side too; the question asks for the other sides."
+            },
+            {
+              "option": "5",
+              "text": "Not all of them: Count the dots along each side and compare with the red side."
+            },
+            {
+              "option": "0",
+              "text": "Count the dots along each side and compare with the red side."
+            }
+          ],
+          "right": "1. 1 other side is exactly as long as the red side.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "hi": 4,
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape has 2 long sides and 2 short sides?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 3 sides, not 4."
+            },
+            {
+              "option": "the pink shape",
+              "text": "Its sides are not 2 long and 2 short: count the dots along each side."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 3 sides, not 4."
+            }
+          ],
+          "right": "the purple shape. 2 sides are long and 2 sides are short: count the dots along each side.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

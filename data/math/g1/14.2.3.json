@@ -1,0 +1,318 @@
+{
+  "id": "g1-14.2.3",
+  "number": "14.2.3",
+  "name": "Name the two-dimensional shape and explain your answer",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What makes a shape",
+      "text": "A shape is named by its sides and corners: a triangle has 3 straight sides, a pentagon 5, a hexagon 6, an octagon 8. A square has 4 equal sides and 4 square corners; a rectangle has 4 sides and 4 square corners. Colour, size and turning never change a shape."
+    },
+    {
+      "heading": "A good reason",
+      "text": "To explain a shape's name, say what makes it: the number of sides, closed, equal sides, square corners. Colour, size or turning is never a reason. A shape is not a square when it is open, has another number of sides, or its sides are not equal."
+    },
+    {
+      "heading": "Example",
+      "text": "This is a triangle **because it is closed with 3 straight sides**, not because it is red."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Why is this shape a triangle?",
+          "answer": "It has 3 sides",
+          "wrong": [
+            {
+              "option": "It is turned",
+              "text": "Turning never changes a shape: count its sides."
+            },
+            {
+              "option": "It is big",
+              "text": "Size never makes a shape: a small one is the same shape."
+            },
+            {
+              "option": "It is yellow",
+              "text": "Colour never makes a shape: any shape can be any colour."
+            }
+          ],
+          "right": "It has 3 sides. Any closed shape with 3 straight sides is a triangle, whatever its colour, size or turn.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea says this shape is a square. Why is Lea wrong?",
+          "answer": "It is open",
+          "wrong": [
+            {
+              "option": "It has 4 sides",
+              "text": "It does not: count its sides again."
+            },
+            {
+              "option": "Unequal sides",
+              "text": "Sides of different lengths are fine for a square: that is not why."
+            },
+            {
+              "option": "It is big",
+              "text": "Size never makes a shape: a small one is the same shape."
+            }
+          ],
+          "right": "It is open. Its ends do not meet, and a square is closed.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "open": true,
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Why is this shape a pentagon?",
+          "answer": "It has 5 sides",
+          "wrong": [
+            {
+              "option": "It has 6 sides",
+              "text": "Count again: it has 5 sides, not 6."
+            },
+            {
+              "option": "It is turned",
+              "text": "Turning never changes a shape: count its sides."
+            },
+            {
+              "option": "It is orange",
+              "text": "Colour never makes a shape: any shape can be any colour."
+            }
+          ],
+          "right": "It has 5 sides. Any closed shape with 5 straight sides is a pentagon, whatever its colour, size or turn.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana says this shape is a square. Why is Ana wrong?",
+          "answer": "Unequal sides",
+          "wrong": [
+            {
+              "option": "It is yellow",
+              "text": "Colour never makes a shape: any shape can be any colour."
+            },
+            {
+              "option": "It is open",
+              "text": "It is closed: all its sides meet."
+            },
+            {
+              "option": "It has 4 sides",
+              "text": "It does not: count its sides again."
+            }
+          ],
+          "right": "Unequal sides. Its 4 sides are not all the same length, and a square's are.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says this shape is a hexagon. Why is Tao wrong?",
+          "answer": "It has 5 sides",
+          "wrong": [
+            {
+              "option": "Unequal sides",
+              "text": "Sides of different lengths are fine for a hexagon: that is not why."
+            },
+            {
+              "option": "It is turned",
+              "text": "Turning never changes a shape: count its sides."
+            },
+            {
+              "option": "It is pink",
+              "text": "Colour never makes a shape: any shape can be any colour."
+            }
+          ],
+          "right": "It has 5 sides. A hexagon has 6 sides.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Why is this shape an octagon?",
+          "answer": "It has 8 sides",
+          "wrong": [
+            {
+              "option": "It is big",
+              "text": "Size never makes a shape: a small one is the same shape."
+            },
+            {
+              "option": "It has 9 sides",
+              "text": "Count again: it has 8 sides, not 9."
+            },
+            {
+              "option": "It is blue",
+              "text": "Colour never makes a shape: any shape can be any colour."
+            }
+          ],
+          "right": "It has 8 sides. Any closed shape with 8 straight sides is an octagon, whatever its colour, size or turn.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "c": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,750 @@
+{
+  "id": "g1-14.1.4",
+  "number": "14.1.4",
+  "name": "Open and closed shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open and closed",
+      "text": "A closed shape has no gap: its lines meet all the way around. An open shape has a gap: two ends do not meet. A triangle, a square or any named shape is always closed. Joining the two ends with a straight line closes the shape; if that line goes on straight from a side, it makes that side longer, not a new side."
+    },
+    {
+      "heading": "Example",
+      "text": "A fence with the gate open is **open**; with the gate shut it is closed."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is closed?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "Its two ends do not meet: there is a gap, so it is open."
+            },
+            {
+              "option": "the green shape",
+              "text": "Its two ends do not meet: there is a gap, so it is open."
+            },
+            {
+              "option": "the pink shape",
+              "text": "Its two ends do not meet: there is a gap, so it is open."
+            }
+          ],
+          "right": "the yellow shape. Its lines meet all the way around, with no gap: it is closed.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "open": true,
+                "c": 5
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "open": true,
+                "c": 1
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "curve": true,
+                "open": true,
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is open?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "Its lines meet all the way around, with no gap: it is closed."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "Its lines meet all the way around, with no gap: it is closed."
+            },
+            {
+              "option": "the green shape",
+              "text": "Its lines meet all the way around, with no gap: it is closed."
+            }
+          ],
+          "right": "the orange shape. Its two ends do not meet: there is a gap, so it is open.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "open": true,
+                "c": 2
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of these shapes are closed?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 counts every shape; some are open."
+            },
+            {
+              "option": "4",
+              "text": "Look again for a gap in each shape: a shape with a gap is open."
+            },
+            {
+              "option": "2",
+              "text": "Look again for a gap in each shape: a shape with a gap is open."
+            }
+          ],
+          "right": "3. 3 shapes have no gap; the other 3 are open.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "open": true,
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "open": true,
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "curve": true,
+                "open": true,
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Why is this shape not a triangle?",
+          "answer": "It is open",
+          "wrong": [
+            {
+              "option": "It is turned",
+              "text": "Turning never changes a shape: a turned triangle is still a triangle."
+            },
+            {
+              "option": "It is green",
+              "text": "Colour never changes what shape it is: a triangle can be any colour."
+            },
+            {
+              "option": "It is big",
+              "text": "Size never changes a shape: a big triangle is still a triangle."
+            }
+          ],
+          "right": "It is open. Its ends do not meet; a triangle is closed: all its sides meet.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "open": true,
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these shapes are open?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 are the closed ones. An open shape has a gap: its ends do not meet."
+            },
+            {
+              "option": "7",
+              "text": "7 counts every shape; some are closed."
+            },
+            {
+              "option": "3",
+              "text": "Look again for a gap in each shape: a shape with no gap is closed."
+            }
+          ],
+          "right": "2. 2 shapes have a gap; the other 5 are closed.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    1
+                  ],
+                  [
+                    6,
+                    3
+                  ]
+                ],
+                "curve": true,
+                "open": true,
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "open": true,
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Join the two ends with one straight line. How many sides will the shape have?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Join the ends, then count the sides of the closed shape: a straight line made of two pieces is one side."
+            },
+            {
+              "option": "5",
+              "text": "Join the ends, then count the sides of the closed shape: a straight line made of two pieces is one side."
+            },
+            {
+              "option": "2",
+              "text": "Join the ends, then count the sides of the closed shape: a straight line made of two pieces is one side."
+            }
+          ],
+          "right": "4. Once the ends are joined the shape is closed, with 4 sides: the new line is one more side.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "open": true,
+              "c": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

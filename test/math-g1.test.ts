@@ -33,6 +33,222 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 14: shapes, every answer worked out again from the corners drawn, the pieces, the solids and the rings ----
+  {
+    type P = [number, number][];
+    const p14 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
+    const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+    const art = (o: string) => (/^[aeiou]/.test(o) ? `an ${o}` : `a ${o}`);
+    // the shape's real corners (a point on a straight side is none), its sides, square corners, equal sides
+    const cut = (p: P, open = false) => p.filter((b, i) => {
+      if (open && (i === 0 || i === p.length - 1)) return true;
+      const a = p[(i + p.length - 1) % p.length], c = p[(i + 1) % p.length], u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]];
+      return u[0] * v[1] - u[1] * v[0] !== 0 || u[0] * v[0] + u[1] * v[1] < 0;
+    });
+    const sides = (p: P) => cut(p).length;
+    const lens = (p: P) => { const c = cut(p); return c.map((a, i) => (c[(i + 1) % c.length][0] - a[0]) ** 2 + (c[(i + 1) % c.length][1] - a[1]) ** 2); };
+    const sq = (p: P) => { const c = cut(p), A = Math.sign(c.reduce((s, a, i) => s + a[0] * c[(i + 1) % c.length][1] - a[1] * c[(i + 1) % c.length][0], 0));
+      return c.filter((b, i) => { const a = c[(i + c.length - 1) % c.length], d = c[(i + 1) % c.length], u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - b[0], d[1] - b[1]]; return u[0] * v[0] + u[1] * v[1] === 0 && Math.sign(u[0] * v[1] - u[1] * v[0]) === A; }).length; };
+    const equal = (p: P) => new Set(lens(p)).size === 1;
+    const NS: Record<string, number> = { triangle: 3, square: 4, rectangle: 4, pentagon: 5, hexagon: 6, octagon: 8 };
+    const nameOf = (p: P) => { const n = sides(p); return n === 4 ? (sq(p) === 4 ? (equal(p) ? "square" : "rectangle") : null) : ({ 3: "triangle", 5: "pentagon", 6: "hexagon", 8: "octagon" } as Record<number, string>)[n] ?? null; };
+    const shapeOf = (p?: CountPic) => { if (p?.kind !== "geo") throw new Error("no shape"); return p.shape; };
+    const two = () => { if (p14?.kind !== "geoMany") throw new Error("no shapes"); return p14.items.map((s) => s.pts as P); };
+    const has = (o: string, p: P) => { const k = /^(\d) (sides|vertices)$/.exec(o); return k ? sides(p) === N0(k[1]) : o === "equal sides" ? equal(p) : (() => { throw new Error(o); })(); };
+    const pickPics = (ok: (s: { pts: P; open?: boolean; curve?: boolean }) => boolean) => exactlyOne((o) => ok(shapeOf(OP(o)) as { pts: P; open?: boolean; curve?: boolean }));
+    const closed = (s: { open?: boolean; curve?: boolean }) => !s.open && !s.curve;
+    let k: RegExpExecArray | null;
+    if ((k = /^Which is true about every (triangle|square|rectangle|hexagon)\?$/.exec(q.question)))
+      return exactlyOne((o) => o === { triangle: "It has 3 straight sides and 3 vertices.", square: "It has 4 equal sides and 4 square corners.", rectangle: "It has 4 straight sides and 4 square corners.", hexagon: "It has 6 straight sides and 6 vertices." }[k![1]]);
+    if (/^\w+ (turns this shape around and paints it \w+|draws this shape again, twice as big|flips this shape over)\. What shape is it now\?$/.test(q.question)) {
+      const n = nameOf(shapeOf(p14).pts as P)!;
+      if (n === "square") expect(opts).not.toContain("a rectangle");
+      return exactlyOne((o) => o === art(n));
+    }
+    if (q.question === "Shapes A and B both have ___.") { const [a, b] = two(); return exactlyOne((o) => has(o, a) && has(o, b)); }
+    if ((k = /^Only shape (A|B) has ___\.$/.exec(q.question))) { const [a, b] = two(), [me, other] = k[1] === "A" ? [a, b] : [b, a]; return exactlyOne((o) => has(o, me) && !has(o, other)); }
+    if (/^How many more (sides|vertices) does shape B have than shape A\?$/.test(q.question)) { const [a, b] = two(); expect(sides(b)).toBeGreaterThan(sides(a)); return is(sides(b) - sides(a)); }
+    if (/^Count the (sides|vertices) of this shape\.$/.test(q.question)) return is(sides(shapeOf(p14).pts as P));
+    if (q.question === "How many sides and vertices does this shape have in all?") return is(2 * sides(shapeOf(p14).pts as P));
+    if ((k = /^Which of these shapes has (\d) (sides|vertices)\?$/.exec(q.question))) return pickPics((s) => closed(s) && sides(s.pts) === N0(k![1]));
+    if ((k = /^Which shape is (closed|open)\?$/.exec(q.question))) return pickPics((s) => !!s.open === (k![1] === "open"));
+    if ((k = /^How many of these shapes are (closed|open)\?$/.exec(q.question)) && p14?.kind === "geoMany") return is(p14.items.filter((s) => !!s.open === (k![1] === "open")).length);
+    if ((k = /^Why is this shape not an? (\w+)\?$/.exec(q.question))) { const s = shapeOf(p14); expect(s.open).toBe(true); expect(nameOf(cut(s.pts as P, false) as P)).toBe(k[1]); return exactlyOne((o) => o === "It is open"); }
+    if (q.question === "Join the two ends with one straight line. How many sides will the shape have?") { const s = shapeOf(p14); expect(s.open).toBe(true); return is(sides(s.pts as P)); }
+    const RULES = ["3 sides", "4 sides", "5 sides", "6 sides", "equal sides"];
+    if (q.question === "What is the sorting rule for these shapes?") { const all = two(); return exactlyOne((o) => all.every((p) => has(o, p))); }
+    if ((k = /^This group is for shapes with (.+)\. Which shape belongs in it\?$/.exec(q.question))) return pickPics((s) => closed(s) && has(k![1], s.pts));
+    if (q.question === "Which shape does not belong with the others?") {
+      const all = two(), odd = [0, 1, 2, 3].filter((j) => RULES.some((r) => all.filter((_, i) => i !== j).every((p) => has(r, p))));
+      expect(odd.length).toBe(1);
+      return exactlyOne((o) => o === "ABCD"[odd[0]]);
+    }
+    if (q.question === "Count the square corners in this shape.") return is(sq(shapeOf(p14).pts as P));
+    if ((k = /^Which shape has exactly (\d) square corners?\?$/.exec(q.question))) return pickPics((s) => closed(s) && sq(s.pts) === N0(k![1]));
+    if (q.question === "How many square corners do shapes A and B have in all?") { const [a, b] = two(); return is(sq(a) + sq(b)); }
+    if (q.question === "Which of these shapes has no square corner at all?") return pickPics((s) => closed(s) && sq(s.pts) === 0);
+    if (q.question === "Which shape has 4 sides that are all the same length?") return pickPics((s) => closed(s) && sides(s.pts) === 4 && equal(s.pts));
+    if (/^A shape has 4 sides, all \d units long, and 4 square corners\. What shape is it\?$/.test(q.question)) { expect(opts).not.toContain("a rectangle"); return exactlyOne((o) => o === "a square"); }
+    if ((k = /^A shape has 4 sides, (\d), (\d), (\d) and (\d) units long, and 4 square corners\. What shape is it\?$/.exec(q.question))) {
+      expect([k[1], k[2]]).toEqual([k[3], k[4]]); expect(k[1]).not.toBe(k[2]); return exactlyOne((o) => o === "a rectangle");
+    }
+    if (q.question === "How many other sides are as long as the red side?") { const s = shapeOf(p14), L = lens(s.pts as P); expect(cut(s.pts as P).length).toBe(s.pts.length); return is(L.filter((x, i) => i !== s.hi && x === L[s.hi!]).length); }
+    if (q.question === "Which shape has 2 long sides and 2 short sides?") return pickPics((s) => { const L = lens(s.pts); return closed(s) && L.length === 4 && new Set(L).size === 2 && L.filter((x) => x === L[0]).length === 2; });
+    if ((k = /^Why is this shape an? (\w+)\?$/.exec(q.question))) { const s = shapeOf(p14); expect(closed(s) && nameOf(s.pts as P)).toBe(k[1]); return exactlyOne((o) => o === `It has ${NS[k![1]]} sides`); }
+    if ((k = /^(\w+) says this shape is an? (\w+)\. Why is \1 wrong\?$/.exec(q.question))) {
+      const s = shapeOf(p14), claim = k[2], n = s.open ? 0 : sides(s.pts as P);
+      const reason = (o: string) => { const r = /^It has (\d) sides$/.exec(o); return o === "It is open" ? !!s.open : o === "Unequal sides" ? claim === "square" && !s.open && !equal(s.pts as P) : r ? !s.open && n === N0(r[1]) && n !== NS[claim] : false; };
+      return exactlyOne(reason);
+    }
+    if ((k = /^Which of these is an? (triangle|square|pentagon|hexagon|octagon)\?$/.exec(q.question))) return pickPics((s) => closed(s) && nameOf(s.pts) === k![1]);
+    if ((k = /^How many of these shapes are (\w+)s\?( Squares count too\.)?$/.exec(q.question)) && p14?.kind === "geoMany") {
+      const w = k[1], hit = (p: P) => nameOf(p) === w || (w === "rectangle" && nameOf(p) === "square");
+      expect(!!k[2]).toBe(w === "rectangle");
+      return is(p14.items.filter((s) => closed(s) && hit(s.pts as P)).length);
+    }
+    if (q.question === "Is every square a rectangle?") return exactlyOne((o) => o === "Yes, always.");
+    if (q.question === "Is every rectangle a square?") return exactlyOne((o) => o === "No, only some are.");
+    if (q.question === "Which shape is a rectangle but not a square?") return pickPics((s) => closed(s) && nameOf(s.pts) === "rectangle");
+    if ((k = /^I have (.+)\. What shape am I\?$/.exec(q.question))) {
+      const t = k[1], byN = (n: number) => art(Object.keys(NS).find((x) => NS[x] === n && x !== "rectangle")!);
+      let r: RegExpExecArray | null, want: string;
+      if ((r = /^(\d) sides and (\d) vertices$/.exec(t))) { expect(r[1]).toBe(r[2]); want = byN(N0(r[1])); }
+      else if ((r = /^(\d) (more|fewer) sides? than an? (\w+)$/.exec(t))) want = byN(NS[r[3]] + (r[2] === "more" ? 1 : -1) * N0(r[1]));
+      else if ((r = /^twice as many sides as an? (\w+)$/.exec(t))) want = byN(2 * NS[r[1]]);
+      else want = { "4 square corners, and my sides are not all the same length": "a rectangle", "4 equal sides and 4 square corners": "a square", "4 equal sides, but no square corners": "a diamond" }[t]!;
+      if (want === "a square") expect(opts).not.toContain("a rectangle");
+      return exactlyOne((o) => o === want);
+    }
+    if ((k = /^(\w+) draws a shape with (\d) sides and (no square corner|(\d) square corners?)\. Which shape did \1 draw\?$/.exec(q.question))) return pickPics((s) => closed(s) && sides(s.pts) === N0(k![2]) && sq(s.pts) === (k![4] ? N0(k![4]) : 0));
+    if ((k = /^(\w+) makes an? (\w+) and an? (\w+) with straws, one straw for each side\. How many straws does \1 use\?$/.exec(q.question))) return is(NS[k[2]] + NS[k[3]]);
+    if ((k = /^\w+ has (\d+) straws and makes an? (\w+), one straw for each side\. How many straws are left\?$/.exec(q.question))) return is(N0(k[1]) - NS[k[2]]);
+    // ---- pieces: the shape they make is worked out from their corners (a convex shape: no gap, no overlap) ----
+    if (p14?.kind === "tiles" || /^Which pattern blocks can make/.test(q.question)) {
+      const sing = (w: string) => (w === "rhombuses" ? "rhombus" : w.replace(/s$/, ""));
+      const made = (): string => {
+        if (p14?.kind !== "tiles") throw new Error("no pieces");
+        const ps = p14.pieces;
+        if (ps.every((p) => p.arc)) { const turn = ps.reduce((a, p) => a + p.arc![4] - p.arc![3], 0); for (const p of ps) expect(p.arc!.slice(0, 3)).toEqual(ps[0].arc!.slice(0, 3)); return turn === 360 ? "circle" : turn === 180 ? "half circle" : "?"; }
+        const pts = ps.flatMap((p) => p.pts!) as P, ar = (p: P) => Math.abs(p.reduce((s, a, i) => s + a[0] * p[(i + 1) % p.length][1] - a[1] * p[(i + 1) % p.length][0], 0)) / 2;
+        // the convex hull of all the corners: the pieces fill it exactly when their areas add up to its area
+        const srt = [...new Map(pts.map((p) => [`${p[0].toFixed(3)},${p[1].toFixed(3)}`, p])).values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const cr = (o: number[], a: number[], b: number[]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const half = (l: P) => l.reduce((h: P, p) => { while (h.length >= 2 && cr(h[h.length - 2], h[h.length - 1], p) <= 1e-3) h.pop(); h.push(p); return h; }, []);
+        const lo = half(srt), up = half([...srt].reverse()), hull = [...lo.slice(0, -1), ...up.slice(0, -1)] as P;
+        expect(Math.abs(ps.reduce((a, p) => a + ar(p.pts as P), 0) - ar(hull))).toBeLessThan(1e-3) // corners rounded to 4 places;
+        const n = hull.length, L = hull.map((a, i) => Math.hypot(hull[(i + 1) % n][0] - a[0], hull[(i + 1) % n][1] - a[1])), eq = L.every((x) => Math.abs(x - L[0]) < 1e-3);
+        const right = hull.every((b, i) => { const a = hull[(i + n - 1) % n], c = hull[(i + 1) % n]; return Math.abs((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) < 1e-3; });
+        if (n === 3) return "triangle";
+        if (n === 6) return "hexagon";
+        if (n === 4) return right ? (eq ? "square" : "rectangle") : eq ? "rhombus" : "trapezoid";
+        return "?";
+      };
+      if ((k = /^Count the pieces\. How many (.+) fill this (.+)\?$/.exec(q.question))) { expect(made()).toBe(k[2]); return is(p14!.kind === "tiles" ? p14.pieces.filter((p) => p.name === sing(k![1])).length : NaN); }
+      if (q.question === "Which pieces make this shape?" && p14?.kind === "tiles") { const ps = p14.pieces; expect(new Set(ps.map((p) => p.name)).size).toBe(1); const w = ps[0].name; return exactlyOne((o) => o === `${ps.length} ${ps.length === 1 ? w : w === "rhombus" ? "rhombuses" : `${w}s`}`); }
+      if (q.question === "Which piece fills the gap?" && p14?.kind === "tiles") { made(); return exactlyOne((o) => o === art(p14.pieces[p14.gap!].name)); }
+      if (/^(\w+) has these pieces\. Which shape can \1 make with all of them\?$/.test(q.question)) { const t = made(); if (t === "square") expect(opts).not.toContain("a rectangle"); return exactlyOne((o) => o === art(t)); }
+      if ((k = /^Which pattern blocks can make an? (\w+)\?$/.exec(q.question))) {
+        const PB: Record<string, number> = { triangle: 1, rhombus: 2, trapezoid: 3, hexagon: 6 };
+        return exactlyOne((o) => { const r = /^(\d) (\w+)$/.exec(o)!; return N0(r[1]) * PB[sing(r[2])] === PB[k![1]]; });
+      }
+      if ((k = /^(Each .+)\. How many (triangles|small squares) make this (\w+)\?$/.exec(q.question)) && p14?.kind === "tiles") {
+        expect(made()).toBe(k[3]);
+        const per: Record<string, number> = { triangle: 1 };
+        for (const r of k[1].matchAll(/(\w+) (?:is made )?of (\d+)/g)) per[r[1]] = N0(r[2]);
+        return is(p14.pieces.reduce((a, p) => a + per[p.name], 0));
+      }
+    }
+    if ((k = /^(\d) (half|quarter) circles make 1 circle\. How many \2 circles make (\d) circles\?$/.exec(q.question))) { expect(N0(k[1])).toBe(k[2] === "half" ? 2 : 4); return is(N0(k[1]) * N0(k[3])); }
+    // ---- solid shapes: faces, vertices and edges, what each can do, the things shaped like them ----
+    const SN: Record<string, string> = { sphere: "sphere", cube: "cube", cone: "cone", cylinder: "cylinder", box: "rectangular prism", pyramid: "pyramid" };
+    const BY: Record<string, string> = Object.fromEntries(Object.entries(SN).map(([a, b]) => [b, a]));
+    const V: Record<string, Record<string, number>> = { sphere: { "flat faces": 0, faces: 0 }, cube: { faces: 6, "flat faces": 6, vertices: 8, edges: 12 }, box: { faces: 6, "flat faces": 6, vertices: 8, edges: 12 },
+      pyramid: { faces: 5, "flat faces": 5, vertices: 5, edges: 8 }, cylinder: { "flat faces": 2 }, cone: { "flat faces": 1 } };
+    const FACE: Record<string, string[]> = { sphere: [], cube: ["square"], box: ["rectangle"], pyramid: ["square", "triangle"], cylinder: ["circle"], cone: ["circle"] };
+    const ROLL = ["sphere", "cylinder", "cone"], STACK = ["cube", "box", "cylinder"];
+    const TH: Record<string, [string, string]> = { ball: ["ball", "sphere"], orange: ["orange", "sphere"], die: ["dice", "cube"], gift: ["gift", "cube"], book: ["book", "box"], cereal: ["cereal box", "box"], can: ["can", "cylinder"], candle: ["candle", "cylinder"], drum: ["drum", "cylinder"], partyhat: ["party hat", "cone"], trafficcone: ["traffic cone", "cone"] };
+    const THN: Record<string, string> = Object.fromEntries(Object.values(TH));
+    const solidOf = (p?: CountPic) => (p?.kind === "solid" ? p.s : p?.kind === "turned" ? p.t : p?.kind === "object" ? TH[p.o][1] : (() => { throw new Error("no solid"); })());
+    const aS = (s: string) => art(SN[s]);
+    if ((k = /^Which is true about every (.+)\?$/.exec(q.question)))
+      return exactlyOne((o) => o === { sphere: "It has no flat faces and no vertices.", cube: "It has 6 flat faces that are squares.", cylinder: "It has 2 flat faces that are circles.", cone: "It has 1 flat face, a circle, and a point.", box: "It has 6 flat faces, 8 vertices and 12 edges.", pyramid: "It has a square face and 4 triangle faces." }[BY[k![1]]]);
+    if ((k = /^Count the (faces|vertices|edges) of this solid shape\.$/.exec(q.question))) return is(V[solidOf(p14)][k[1]]);
+    if (q.question === "How many faces and vertices does this solid shape have in all?") { const s = solidOf(p14); return is(V[s].faces + V[s].vertices); }
+    if ((k = /^How many (flat faces|edges|vertices) do an? (.+) and an? (.+) have in all\?$/.exec(q.question))) return is(V[BY[k[2]]][k[1]] + V[BY[k[3]]][k[1]]);
+    if ((k = /^How many more (flat faces|edges|vertices) (?:does an?|do (2)) (.+?) have than an? (.+)\?$/.exec(q.question))) { const a = BY[k[2] ? k[3].replace(/s$/, "") : k[3]]; return is(V[a][k[1]] * (k[2] ? 2 : 1) - V[BY[k[4]]][k[1]]); }
+    if ((k = /^Which has more (flat faces|edges|vertices): an? (.+) or an? (.+)\?$/.exec(q.question))) { const x = V[BY[k[2]]][k[1]], y = V[BY[k[3]]][k[1]]; return exactlyOne((o) => o === (x === y ? "the same number" : x > y ? `the ${k![2]}` : `the ${k![3]}`)); }
+    if ((k = /^Which solid shape has the same number of (faces|vertices|edges) as an? (.+)\?$/.exec(q.question))) { const n = V[BY[k[2]]][k[1]]; return exactlyOne((o) => o !== art(k![2]) && V[BY[o.replace(/^an? /, "")]][k![1] === "faces" ? "flat faces" : k![1]] === n && (k![1] === "faces" || ["cube", "box", "pyramid"].includes(BY[o.replace(/^an? /, "")]))); }
+    if (q.question === "Name this solid shape.") return exactlyOne((o) => o === SN[solidOf(p14)]);
+    if ((k = /^I have (.+)\. What solid shape am I\?$/.exec(q.question))) {
+      const s = { "2 flat faces that are circles, and I can roll": "cylinder", "no flat faces, and I roll every way": "sphere", "1 flat face, a circle, and a point": "cone", "a square face at the bottom and 4 triangle faces": "pyramid", "6 flat faces, and they are all squares": "cube", "6 flat faces, and some of them are long rectangles": "box" }[k[1]]!;
+      if (s === "cube" || s === "box") expect(opts.filter((o) => o === aS("cube") || o === aS("box")).length).toBe(1);
+      return exactlyOne((o) => o === aS(s));
+    }
+    if ((k = /^Which of these is an? (.+)\?$/.exec(q.question)) && q.optionPics) { const s = BY[k[1]]; if (s === "box" || s === "cube") for (const o of opts) expect(solidOf(OP(o))).not.toBe(s === "box" ? "cube" : "box"); return exactlyOne((o) => solidOf(OP(o)) === s); }
+    if (p14?.kind === "shelf") {
+      const all = p14.rows.flat().filter(Boolean).map((x) => (x! in SN ? x! : TH[x!][1]));
+      if ((k = /^How many (.+)s are on the shelf\?$/.exec(q.question))) return is(all.filter((s) => s === BY[k![1]]).length);
+      if ((k = /^How many things on the shelf have the shape of an? (.+)\?$/.exec(q.question))) { expect(p14.rows.flat().every((x) => !x || x in TH)).toBe(true); return is(all.filter((s) => s === BY[k![1]]).length); }
+      if (q.question === "How many things on the shelf can roll?") return is(all.filter((s) => ROLL.includes(s)).length);
+      if (q.question === "How many things on the shelf can be stacked?") return is(all.filter((s) => STACK.includes(s)).length);
+      if ((k = /^How many flat faces do (.+) have in all\?$/.exec(q.question))) {
+        const names = k[1].split(/, | and /).map((x) => x.replace(/^the /, "")), shown = p14.rows.flat().map((x) => TH[x!][0]);
+        expect(names.sort()).toEqual(shown.sort());
+        return is(names.reduce((a, n) => a + V[THN[n]]["flat faces"], 0));
+      }
+    }
+    if ((k = /^\w+ traces every flat face of a solid shape and gets (.+)\. Which solid shape is it\?$/.exec(q.question))) {
+      const s = { "2 circles": "cylinder", "6 squares": "cube", "1 square and 4 triangles": "pyramid", "1 circle": "cone", "6 rectangles, some long and thin": "box" }[k[1]]!;
+      if (s === "cube" || s === "box") expect(opts.filter((o) => o === aS("cube") || o === aS("box")).length).toBe(1);
+      return exactlyOne((o) => o === aS(s));
+    }
+    if ((k = /^How many of the flat faces of an? (\w+) are (\w+)\?$/.exec(q.question))) return is(({ "pyramid:triangles": 4, "cube:squares": 6, "cylinder:circles": 2 } as Record<string, number>)[`${k[1]}:${k[2]}`]!);
+    if ((k = /^Which flat shape is a face of both an? (.+) and an? (.+)\?$/.exec(q.question))) return exactlyOne((o) => FACE[BY[k![1]]].includes(o.slice(2)) && FACE[BY[k![2]]].includes(o.slice(2)));
+    if ((k = /^Which flat shape is a face of an? (.+) but not of an? (.+)\?$/.exec(q.question))) return exactlyOne((o) => FACE[BY[k![1]]].includes(o.slice(2)) && !FACE[BY[k![2]]].includes(o.slice(2)));
+    const can = (s: string, w: string) => (w === "can roll" ? ROLL.includes(s) : w === "cannot roll" ? !ROLL.includes(s) : w === "can be stacked" ? STACK.includes(s) : !STACK.includes(s));
+    if ((k = /^Which solid shape (can be stacked but cannot roll|can roll but cannot be stacked|can neither roll nor be stacked)\?$/.exec(q.question))) {
+      const ws = k[1] === "can neither roll nor be stacked" ? ["cannot roll", "cannot be stacked"] : k[1].split(" but ");
+      return exactlyOne((o) => ws.every((w) => can(BY[o.replace(/^an? /, "")], w)));
+    }
+    if ((k = /^\w+ needs a thing that (can roll and can be stacked|can be stacked but cannot roll|can roll but cannot be stacked)\. Which thing\?$/.exec(q.question))) return exactlyOne((o) => k![1].split(/ and | but /).every((w) => can(solidOf(OP(o)), w)));
+    if ((k = /^Which thing has (2 flat faces that are circles|6 flat faces|no flat faces|1 flat face and a point)\?$/.exec(q.question))) {
+      const ok = { "2 flat faces that are circles": ["cylinder"], "6 flat faces": ["cube", "box"], "no flat faces": ["sphere"], "1 flat face and a point": ["cone"] }[k[1]]!;
+      for (const o of opts) expect(o).toBe(`the ${TH[(OP(o) as { o: string }).o][0]}`);
+      return exactlyOne((o) => ok.includes(solidOf(OP(o))));
+    }
+    if ((k = /^Which thing has the same solid shape as an? (.+)\?$/.exec(q.question))) { expect(opts).not.toContain(`the ${k[1]}`); return exactlyOne((o) => solidOf(OP(o)) === THN[k![1]]); }
+    if (p14?.kind === "stack") {
+      if ((k = /^This shape is made of (.+?),? and one more solid shape\. Which one\?$/.exec(q.question))) {
+        const left = [...p14.items];
+        for (const n of k[1].split(" and ")) left.splice(left.indexOf(BY[n.replace(/^an? /, "")] as never), 1);
+        expect(left.length).toBe(1);
+        return exactlyOne((o) => o === aS(left[0]));
+      }
+      if (q.question === "How many solid shapes make this tower?") return is(p14.items.length);
+      if ((k = /^What solid shape do these (\d) cubes make together\?$/.exec(q.question))) { expect(p14.side).toBe(true); expect(p14.items).toEqual(Array(N0(k[1])).fill("cube")); return exactlyOne((o) => o === "a rectangular prism"); }
+      if (q.question === "How many flat faces do the solid shapes of this tower have in all?") return is(p14.items.reduce((a, s) => a + V[s]["flat faces"], 0));
+    }
+    if (p14?.kind === "build") {
+      const n = p14.cells.length, xs = new Set(p14.cells.map((c) => c[0])).size, ys = new Set(p14.cells.map((c) => c[1])).size, zs = new Set(p14.cells.map((c) => c[2])).size;
+      expect(n).toBe(xs * ys * zs); // a full rectangular prism of small cubes
+      if (q.question === "How many small cubes make this rectangular prism?") return is(n);
+      if (q.question === "How many small cubes make this big cube? One is hidden at the back.") { expect([xs, ys, zs]).toEqual([2, 2, 2]); return is(n); }
+      if (/^\w+ puts 2 shapes like this one together\. How many small cubes are there in all\?$/.test(q.question)) return is(2 * n);
+    }
+    if ((k = /^\w+ builds (\d) towers of (\d) cubes each and puts them side by side\. How many cubes are in the new shape\?$/.exec(q.question))) return is(N0(k[1]) * N0(k[2]));
+    if (p14?.kind === "venn2") {
+      const solids = p14.items.some((x) => x.s), ring = (lab: string, x: (typeof p14.items)[number]) => {
+        if (solids) return lab === "can roll" ? ROLL.includes(x.s!) : STACK.includes(x.s!);
+        const p = x.shape!.pts as P; return lab === "4 sides" ? sides(p) === 4 : lab === "3 sides" ? sides(p) === 3 : lab === "equal sides" ? equal(p) : sq(p) > 0;
+      };
+      for (const x of p14.items) { const l = ring(p14.left, x), r = ring(p14.right, x); expect(x.where).toBe(l && r ? "B" : l ? "L" : r ? "R" : "O"); }
+      const c = (w: string) => p14.items.filter((x) => x.where === w).length;
+      if (q.question === "How many shapes are in both rings?") return is(c("B"));
+      if (q.question === "How many shapes are in only one ring?") return is(c("L") + c("R"));
+      if (q.question === "How many shapes are outside both rings?") return is(c("O"));
+      if ((k = /^How many shapes (?:have )?(.+)\?$/.exec(q.question))) { const lab = k[1]; expect([p14.left, p14.right]).toContain(lab); return is(p14.items.filter((x) => ring(lab, x)).length); }
+    }
+  }
   // ---- Topic 13: time and money, every answer worked out again from the coins, the clock's hands or the times said ----
   {
     const p13 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
@@ -943,7 +1159,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(/^g1-1[0-3]\./.test(c.id), `a Topic 10 to 13 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[0-4]\./.test(c.id), `a Topic 10 to 14 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }

@@ -1,0 +1,739 @@
+{
+  "id": "g1-14.2.5",
+  "number": "14.2.5",
+  "name": "Identify squares and other rectangles",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Squares are rectangles",
+      "text": "A rectangle has 4 sides and 4 square corners. A square has that too, and its 4 sides are equal: every square is a rectangle, but only some rectangles are squares. A square standing on a corner is still a square; a diamond is not, its corners are not square corners."
+    },
+    {
+      "heading": "Example",
+      "text": "A chess board is a square, so it is **a rectangle too**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is every rectangle a square?",
+          "answer": "No, only some are.",
+          "wrong": [
+            {
+              "option": "Yes, always.",
+              "text": "A long rectangle has 2 long and 2 short sides: it is not a square."
+            },
+            {
+              "option": "No, never.",
+              "text": "A rectangle with 4 equal sides is a square."
+            },
+            {
+              "option": "Only big ones.",
+              "text": "Size never matters: only the rectangles with 4 equal sides are squares."
+            }
+          ],
+          "right": "No, only some are. Only the rectangles with 4 equal sides are squares."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these is a square?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "Its corners are not square corners."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Its sides are not all the same length: it is a rectangle, not a square."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "Its corners are not square corners."
+            }
+          ],
+          "right": "the purple shape. 4 equal sides and 4 square corners: a square, even standing on a corner.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of these shapes are squares?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 are the other shapes."
+            },
+            {
+              "option": "6",
+              "text": "6 counts every shape; check each one."
+            },
+            {
+              "option": "3",
+              "text": "Check each shape again: count its sides and look at its corners."
+            }
+          ],
+          "right": "2. Each one is closed, with 4 sides all the same length, and 4 square corners.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is a rectangle but not a square?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "It is a square: its 4 sides are equal."
+            },
+            {
+              "option": "the purple shape",
+              "text": "Its corners are not all square corners: it is not a rectangle."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Its corners are not all square corners: it is not a rectangle."
+            }
+          ],
+          "right": "the pink shape. 4 square corners, and 2 sides longer than the other 2: a rectangle that is not a square.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these shapes are rectangles? Squares count too.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Squares are rectangles too: count them as well."
+            },
+            {
+              "option": "3",
+              "text": "3 are the other shapes."
+            },
+            {
+              "option": "8",
+              "text": "8 counts every shape; check each one."
+            }
+          ],
+          "right": "5. Each one has 4 sides and 4 square corners.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is a square?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "Its corners are not square corners."
+            },
+            {
+              "option": "the purple shape",
+              "text": "Its corners are not square corners."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its sides are not all the same length: it is a rectangle, not a square."
+            }
+          ],
+          "right": "the yellow shape. 4 equal sides and 4 square corners: a square, even standing on a corner.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

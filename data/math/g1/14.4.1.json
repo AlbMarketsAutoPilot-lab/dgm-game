@@ -1,0 +1,467 @@
+{
+  "id": "g1-14.4.1",
+  "number": "14.4.1",
+  "name": "Compose two-dimensional shapes using up to 4 smaller shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pieces",
+      "text": "Small shapes put together make a bigger shape. Look at its outside edge to name it. Pattern blocks all have sides of the same length: 2 triangles make a rhombus (a diamond), 3 triangles a trapezoid, 6 triangles a hexagon."
+    },
+    {
+      "heading": "A gap",
+      "text": "When a piece is missing, look at the gap: its sides and corners tell which piece fills it. A half circle has a curved side and a straight side; a quarter circle a curved side and a square corner."
+    },
+    {
+      "heading": "Example",
+      "text": "Two slices of toast cut corner to corner are **2 triangles**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the pieces. How many squares fill this rectangle?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Point to each square once as you count."
+            },
+            {
+              "option": "1",
+              "text": "Point to each square once as you count."
+            },
+            {
+              "option": "4",
+              "text": "Point to each square once as you count."
+            }
+          ],
+          "right": "2. 2 squares fill the rectangle.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "square",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "square",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pieces make this shape?",
+          "answer": "2 half circles",
+          "wrong": [
+            {
+              "option": "3 half circles",
+              "text": "Count the pieces again: there are 2."
+            },
+            {
+              "option": "2 quarter circles",
+              "text": "These pieces have a curved side and a straight side: they are half circles."
+            },
+            {
+              "option": "1 half circle",
+              "text": "Count the pieces again: there are 2."
+            }
+          ],
+          "right": "2 half circles. Together they make a circle.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "half circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  180,
+                  360
+                ]
+              },
+              {
+                "name": "half circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  0,
+                  180
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which piece fills the gap?",
+          "answer": "a triangle",
+          "wrong": [
+            {
+              "option": "a trapezoid",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            },
+            {
+              "option": "a half circle",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            },
+            {
+              "option": "a quarter circle",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            }
+          ],
+          "right": "a triangle. The gap has 3 straight sides.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "gap": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the pieces. How many triangles fill this trapezoid?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Point to each triangle once as you count."
+            },
+            {
+              "option": "2",
+              "text": "Point to each triangle once as you count."
+            },
+            {
+              "option": "5",
+              "text": "Point to each triangle once as you count."
+            }
+          ],
+          "right": "3. 3 triangles fill the trapezoid.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pieces make this shape?",
+          "answer": "3 rhombuses",
+          "wrong": [
+            {
+              "option": "4 rhombuses",
+              "text": "Count the pieces again: there are 3."
+            },
+            {
+              "option": "3 quarter circles",
+              "text": "These pieces have 4 equal sides and no square corners: they are rhombuses."
+            },
+            {
+              "option": "2 rhombuses",
+              "text": "Count the pieces again: there are 3."
+            }
+          ],
+          "right": "3 rhombuses. Together they make a hexagon.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "rhombus",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "rhombus",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ]
+                ]
+              },
+              {
+                "name": "rhombus",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which piece fills the gap?",
+          "answer": "a rhombus",
+          "wrong": [
+            {
+              "option": "a triangle",
+              "text": "The gap has 4 equal sides and no square corners: a rhombus fits."
+            },
+            {
+              "option": "a square",
+              "text": "The gap has 4 equal sides and no square corners: a rhombus fits."
+            },
+            {
+              "option": "a rectangle",
+              "text": "The gap has 4 equal sides and no square corners: a rhombus fits."
+            }
+          ],
+          "right": "a rhombus. The gap has 4 equal sides and no square corners.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "rhombus",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ]
+                ]
+              }
+            ],
+            "gap": 0
+          }
+        }
+      ]
+    }
+  ]
+}

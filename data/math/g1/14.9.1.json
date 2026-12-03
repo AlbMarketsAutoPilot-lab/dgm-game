@@ -1,0 +1,751 @@
+{
+  "id": "g1-14.9.1",
+  "number": "14.9.1",
+  "name": "Count shapes in a Venn diagram",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two rings",
+      "text": "Each ring holds the shapes that have its label. Where the rings cross, the shapes have both. A shape in no ring has neither. The shapes with a label are all inside its ring, the middle part too; only one ring leaves out the middle."
+    },
+    {
+      "heading": "Square corners",
+      "text": "A square corner fits the corner of a page exactly. Some corners are wider, some narrower: they are not square corners. A corner pushed inward does not count."
+    },
+    {
+      "heading": "Roll and stack",
+      "text": "A shape with a curved side can roll: a sphere, a cylinder, a cone. A shape with flat faces top and bottom can be stacked: a cube, a rectangular prism, a cylinder. A pyramid does neither."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many shapes are in both rings?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the whole left ring; only the middle part is in both."
+            },
+            {
+              "option": "3",
+              "text": "3 is the whole right ring; only the middle part is in both."
+            },
+            {
+              "option": "4",
+              "text": "Those are in one ring only; count the middle part."
+            }
+          ],
+          "right": "2. 2 shapes are in the middle, where the rings cross.",
+          "pic": {
+            "kind": "venn2",
+            "left": "4 sides",
+            "right": "a square corner",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "c": 1
+                },
+                "c": 1,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 5
+                },
+                "c": 5,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 3
+                },
+                "c": 3,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ],
+                  "c": 5
+                },
+                "c": 5,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many shapes have 4 sides?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The shapes in the middle are in this ring too: count them as well."
+            },
+            {
+              "option": "5",
+              "text": "5 counts every shape; some are not in this ring."
+            },
+            {
+              "option": "4",
+              "text": "Count every shape inside this ring, the middle part too."
+            }
+          ],
+          "right": "3. All the shapes inside the \"4 sides\" ring, the middle part too.",
+          "pic": {
+            "kind": "venn2",
+            "left": "4 sides",
+            "right": "a square corner",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  "c": 3
+                },
+                "c": 3,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "c": 3
+                },
+                "c": 3,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many shapes are in only one ring?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The shapes in the middle are in both rings: leave them out."
+            },
+            {
+              "option": "1",
+              "text": "1 is only the left ring; add the right one."
+            },
+            {
+              "option": "4",
+              "text": "Count the shapes in one ring only, left and right, not the middle."
+            }
+          ],
+          "right": "2. 1 only in the left ring and 1 only in the right ring.",
+          "pic": {
+            "kind": "venn2",
+            "left": "3 sides",
+            "right": "a square corner",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 1
+                },
+                "c": 1,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "R"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many shapes are outside both rings?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Count only the shapes that are in no ring."
+            },
+            {
+              "option": "0",
+              "text": "Count only the shapes that are in no ring."
+            },
+            {
+              "option": "4",
+              "text": "4 are the shapes inside the rings."
+            }
+          ],
+          "right": "1. They fit neither ring.",
+          "pic": {
+            "kind": "venn2",
+            "left": "equal sides",
+            "right": "a square corner",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "c": 1
+                },
+                "c": 1,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 5
+                },
+                "c": 5,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  "c": 5
+                },
+                "c": 5,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many shapes can stack?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The shapes in the middle are in this ring too: count them as well."
+            },
+            {
+              "option": "3",
+              "text": "3 counts every shape; some are not in this ring."
+            },
+            {
+              "option": "4",
+              "text": "Count every shape inside this ring, the middle part too."
+            }
+          ],
+          "right": "2. All the shapes inside the \"can stack\" ring, the middle part too.",
+          "pic": {
+            "kind": "venn2",
+            "left": "can roll",
+            "right": "can stack",
+            "items": [
+              {
+                "s": "cone",
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "s": "cylinder",
+                "c": 1,
+                "where": "B"
+              },
+              {
+                "s": "cube",
+                "c": 1,
+                "where": "R"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many shapes are in only one ring?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The shapes in the middle are in both rings: leave them out."
+            },
+            {
+              "option": "1",
+              "text": "1 is only the left ring; add the right one."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the right ring; add the left one."
+            }
+          ],
+          "right": "3. 1 only in the left ring and 2 only in the right ring.",
+          "pic": {
+            "kind": "venn2",
+            "left": "can roll",
+            "right": "can stack",
+            "items": [
+              {
+                "s": "cone",
+                "c": 4,
+                "where": "L"
+              },
+              {
+                "s": "cylinder",
+                "c": 2,
+                "where": "B"
+              },
+              {
+                "s": "box",
+                "c": 3,
+                "where": "R"
+              },
+              {
+                "s": "cube",
+                "c": 3,
+                "where": "R"
+              },
+              {
+                "s": "pyramid",
+                "c": 1,
+                "where": "O"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

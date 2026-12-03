@@ -273,6 +273,9 @@
 .qz-ask.pic.cols > * { max-width: none; }
 .qz-ask.pic.cols .qz-opts { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .5em; }
 .qz-ask.pic.cols .qz-opt { min-height: 2.4em; }
+/* answers too long for two columns under a picture, upright (half past twelve, rectangular prism): lower, so the picture keeps its room */
+.qz-ask.pic:not(.cols) .qz-opts.one-col { gap: .375em; }
+.qz-ask.pic:not(.cols) .qz-opts.one-col .qz-opt { min-height: 2.2em; }
 /* the correction of a picture question shows its picture again, so the child can count once more (M9) */
 .qz-cpic .qz-count { width: min(100%, 22em); height: auto; max-height: min(26vh, 7em); display: block; margin: .5em auto 0; }
 .qz-mid.tight .qz-cpic .qz-count { max-height: min(24vh, 6em); margin-top: 0; }

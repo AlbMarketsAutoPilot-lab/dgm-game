@@ -1,0 +1,419 @@
+{
+  "id": "g1-14.5.1",
+  "number": "14.5.1",
+  "name": "Compose two-dimensional shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pieces",
+      "text": "Small shapes put together make a bigger shape. Look at its outside edge to name it. Pattern blocks all have sides of the same length: 2 triangles make a rhombus (a diamond), 3 triangles a trapezoid, 6 triangles a hexagon."
+    },
+    {
+      "heading": "Pieces made of pieces",
+      "text": "A shape made of pieces can be made again from smaller pieces: add the small pieces of each part. 2 half circles make a circle, so each circle needs 2; 4 quarter circles make a circle, so each needs 4."
+    },
+    {
+      "heading": "Example",
+      "text": "2 pizzas cut in 4 slices each: **8** slices."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each rectangle is made of 2 small squares. How many small squares make this square?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number of pieces; each one is made of smaller small squares."
+            },
+            {
+              "option": "5",
+              "text": "Add the small squares of each piece."
+            },
+            {
+              "option": "3",
+              "text": "Add the small squares of each piece."
+            }
+          ],
+          "right": "4. 2 and 2 make 4 small squares.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "rectangle",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              {
+                "name": "rectangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 half circles make 1 circle. How many half circles make 3 circles?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of circles; each needs 2 half circles."
+            },
+            {
+              "option": "5",
+              "text": "Each circle needs 2 half circles: add 2 for each of the 3 circles."
+            },
+            {
+              "option": "7",
+              "text": "Count 2 for each circle."
+            }
+          ],
+          "right": "6. 2, 2, 2: 2 for each of the 3 circles."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each trapezoid is made of 3 triangles. How many triangles make this hexagon?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number of pieces; each one is made of smaller triangles."
+            },
+            {
+              "option": "7",
+              "text": "Add the triangles of each piece."
+            },
+            {
+              "option": "5",
+              "text": "Add the triangles of each piece."
+            }
+          ],
+          "right": "6. 3 and 3 make 6 triangles.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "trapezoid",
+                "pts": [
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "trapezoid",
+                "pts": [
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which piece fills the gap?",
+          "answer": "a triangle",
+          "wrong": [
+            {
+              "option": "a square",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            },
+            {
+              "option": "a rhombus",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            },
+            {
+              "option": "a trapezoid",
+              "text": "The gap has 3 straight sides: a triangle fits."
+            }
+          ],
+          "right": "a triangle. The gap has 3 straight sides.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "gap": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each trapezoid is made of 3 triangles and each rhombus of 2. How many triangles make this hexagon?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of pieces; each one is made of smaller triangles."
+            },
+            {
+              "option": "7",
+              "text": "Add the triangles of each piece."
+            },
+            {
+              "option": "5",
+              "text": "Add the triangles of each piece."
+            }
+          ],
+          "right": "6. 3 and 2 and 1 make 6 triangles.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "trapezoid",
+                "pts": [
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "rhombus",
+                "pts": [
+                  [
+                    0.5,
+                    -0.866
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ],
+                  [
+                    1,
+                    -1.7321
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    2.5,
+                    -0.866
+                  ],
+                  [
+                    2,
+                    -1.7321
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 quarter circles make 1 circle. How many quarter circles make 3 circles?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of circles; each needs 4 quarter circles."
+            },
+            {
+              "option": "7",
+              "text": "Each circle needs 4 quarter circles: add 4 for each of the 3 circles."
+            },
+            {
+              "option": "13",
+              "text": "Count 4 for each circle."
+            }
+          ],
+          "right": "12. 4, 4, 4: 4 for each of the 3 circles."
+        }
+      ]
+    }
+  ]
+}
