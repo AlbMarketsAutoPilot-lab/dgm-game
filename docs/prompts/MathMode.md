@@ -910,15 +910,19 @@ rules for M9:
   introductions only (no question changed). `test/math-g1.test.ts` now fails if a sum or difference written in an
   introduction is in a question or its right answer. The Kindergarten chapters have the same "3 + 2 = 5" example in
   their shared part (not changed: Kindergarten is finished and merged; for the owner to decide).
-- **Grade 1, Topic 5 "Work with Addition and Subtraction Equations"** (owner's list, 15 chapters 5.1.1 to 5.7.1, none
-  created; **Lesson 5-3 is not in the owner's images** (the first image ends at 5-2, the next starts at 5-4): asked on 2 Dec
-  2026, no answer yet, built without it; the image of Lesson 5-6 ends at 5.6.4, taken as its last chapter). Equations
+- **Grade 1, Topic 5 "Work with Addition and Subtraction Equations"** (owner's list, 17 chapters 5.1.1 to 5.7.1, none
+  created; Lesson 5-3 was missing from the first images and came on 2 Dec 2026, after Topic 6, and was built then; the
+  image of Lesson 5-6 ends at 5.6.4, taken as its last chapter). Equations
   with the unknown in any place ("___ + 6 = 14", "14 = 6 + ___", "8 = 14 − ___", "6 = ___ − 3"), true or false ("Which
   number sentence is false?", "… is true? Look at both sides of =": "7 + 2 = 4 + 5"), three numbers in Grade 1 forms
   ("4 + ___ + 6 = 15", "7 + 5 + 3 = 10 + ___", "Which is the same as 7 + 6 + 3?": Kindergarten's Step Up Topic already
   asks "2 + 3 + 4 = ___"), three-addend stories to 20 (and "the rest are tiny": a whole and two parts), stories with
   models, comparison stories to 20 (how many more or fewer; more than / fewer than), which signs make a sentence true
   ("8 ___ 5 ___ 13", "Which number sentence uses the right signs for 8, 5 and 13?").
+  Lesson 5-3 "Make True Equations": an operation on both sides of = ("Which number makes both sides the same? 4 + 9 =
+  6 + ___", "14 − 3 = 16 − ___", "8 + 8 = 17 − ___", "___ + 9 = 20 − 4"; the wrong answers include the total itself and
+  a number copied from the other side, the two classic mistakes with =) and "Which makes the equation true? 4 + 9 = ___"
+  with additions and subtractions as the answers (never two turn-arounds of each other, never 10 + a number).
 - **The pedagogical rules applied to everything built so far** (owner, 2 Dec 2026: "checking if what we did till now
   complies with rules you will set"; section "Pedagogical rules for every exercise" above). A measurement found 72 of
   the Grade 1 chapters asking questions Kindergarten can produce. Repaired:

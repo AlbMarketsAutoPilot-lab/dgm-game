@@ -225,6 +225,15 @@ function checkG1(q: Question): boolean {
     const [x, y, z] = [m[1], m[2], m[3]];
     return exactlyOne((o) => { const [p, , r] = o.split(" "); return p === "=" ? holdsEq(`${x} = ${y} ${r} ${z}`) : r === "=" ? holdsEq(`${x} ${p} ${y} = ${z}`) : false; });
   }
+  // ---- Lesson 5-3: an operation on both sides of = ----
+  if ((m = /^Which number makes both sides the same\? (.+)$/.exec(q.question))) {
+    const eq = m[1]; expect(eq.split(" = ").every((e) => /[+−]/.test(e))).toBe(true);
+    return exactlyOne((o) => { const [l, r] = eq.replace("___", o).split(" = "); return side(l) === side(r); });
+  }
+  if ((m = /^Which makes the equation true\? (.+)$/.exec(q.question))) {
+    const eq = m[1]; for (const o of opts) expect(o, eq).toMatch(/^\d+ [+−] \d+$/);
+    return exactlyOne((o) => { const [l, r] = eq.replace("___", o).split(" = "); return side(l) === side(r); });
+  }
   // ---- Topic 6: data (tally charts, picture graphs, tables), every answer worked out again from the data ----
   type Rows = [string, number][];
   const KIND = new Map<string, string>(Object.entries(NOUN).flatMap(([t, [one, many]]) => [[one, t], [many, t]] as [string, string][]));
