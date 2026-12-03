@@ -1,0 +1,257 @@
+{
+  "id": "g2-2.1.1",
+  "number": "2.1.1",
+  "name": "Even or odd number of shapes - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Even and odd",
+      "text": "Put the things in pairs. If none is left over, the number is even: it is a double, like 6 and 6. If 1 is left over, it is odd: a double and 1 more."
+    },
+    {
+      "heading": "Two kinds",
+      "text": "Count each kind on its own and think of its pairs. For all the shapes, add the two numbers first."
+    },
+    {
+      "heading": "Example",
+      "text": "24 shells: 12 pairs, none left over: 24 = **12 + 12**, even. 25 shells: 25 = **12 + 12 + 1**, odd."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Can the stars be put in pairs with none left over?",
+          "answer": "Yes: 4 pairs",
+          "wrong": [
+            {
+              "option": "No: 3 pairs and 1 left over",
+              "text": "That would be 7 stars. Count again: there are 8."
+            },
+            {
+              "option": "No: 4 pairs and 1 left over",
+              "text": "That would be 9 stars. Count again: there are 8."
+            },
+            {
+              "option": "Yes: 5 pairs",
+              "text": "That would be 10 stars. Count again: there are 8."
+            }
+          ],
+          "right": "Yes: 4 pairs. There are 8 stars: 4 pairs and none left over, so 8 is even.",
+          "pic": {
+            "kind": "pairs",
+            "t": "star",
+            "n": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation shows how many squares there are as a double, or a double and 1 more?",
+          "answer": "5 + 5 + 1 = 11",
+          "wrong": [
+            {
+              "option": "5 + 6 = 11",
+              "text": "5 + 6 is true, but 5 and 6 are not a double. 11 = 5 + 5 + 1."
+            },
+            {
+              "option": "5 + 5 = 10",
+              "text": "That would be 10 squares. Count again: there are 11."
+            },
+            {
+              "option": "6 + 6 = 12",
+              "text": "That would be 12 squares. Count again: there are 11."
+            }
+          ],
+          "right": "5 + 5 + 1 = 11. There are 11 squares: 5 pairs and 1 left over, so 11 is odd.",
+          "pic": {
+            "kind": "pairs",
+            "t": "square",
+            "n": 11
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many hearts are there, and is that number even or odd?",
+          "answer": "13, odd",
+          "wrong": [
+            {
+              "option": "13, even",
+              "text": "13 is not even: 6 pairs and 1 left over, so 13 is odd."
+            },
+            {
+              "option": "15, odd",
+              "text": "Count again: there are 13 hearts, not 15."
+            },
+            {
+              "option": "14, even",
+              "text": "Count again: there are 13 hearts, not 14."
+            }
+          ],
+          "right": "13, odd. 6 pairs and 1 left over, so 13 is odd.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 7987
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation shows how many squares there are as a double, or a double and 1 more?",
+          "answer": "6 + 6 = 12",
+          "wrong": [
+            {
+              "option": "5 + 7 = 12",
+              "text": "5 + 7 is true, but 5 and 7 are not a double. 12 = 6 + 6."
+            },
+            {
+              "option": "6 + 6 = 13",
+              "text": "6 + 6 = 12, not 13."
+            },
+            {
+              "option": "6 + 6 + 1 = 13",
+              "text": "That would be 13 squares. Count again: there are 12."
+            }
+          ],
+          "right": "6 + 6 = 12. There are 12 squares: 6 pairs and none left over, so 12 is even.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 3233
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count each kind of shape. Which kind has an even number?",
+          "answer": "Both",
+          "wrong": [
+            {
+              "option": "Only the stars",
+              "text": "There are 10 stars, even, and 8 triangles, even."
+            },
+            {
+              "option": "Only the triangles",
+              "text": "There are 10 stars, even, and 8 triangles, even."
+            },
+            {
+              "option": "Neither",
+              "text": "There are 10 stars, even, and 8 triangles, even."
+            }
+          ],
+          "right": "Both. There are 10 stars, even, and 8 triangles, even.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "triangle",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "star",
+                "triangle",
+                "star",
+                "triangle",
+                "triangle",
+                "star"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 5101
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many shapes are there in all, and is that number even or odd?",
+          "answer": "15, odd",
+          "wrong": [
+            {
+              "option": "15, even",
+              "text": "9 triangles and 6 squares make 9 + 6 = 15: 7 pairs and 1 left over, so 15 is odd."
+            },
+            {
+              "option": "6, even",
+              "text": "That counts only the squares. 9 triangles and 6 squares make 9 + 6 = 15."
+            },
+            {
+              "option": "16, even",
+              "text": "9 triangles and 6 squares make 9 + 6 = 15, not 16."
+            }
+          ],
+          "right": "15, odd. 9 triangles and 6 squares make 9 + 6 = 15: 7 pairs and 1 left over, so 15 is odd.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "square",
+                "triangle",
+                "square",
+                "triangle",
+                "square",
+                "square",
+                "triangle",
+                "triangle",
+                "square",
+                "square",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 1438
+          }
+        }
+      ]
+    }
+  ]
+}

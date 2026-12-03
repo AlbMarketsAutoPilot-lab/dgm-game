@@ -5,7 +5,7 @@
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
-import { seeded } from "../src/math/gk";
+import { NOUN, seeded } from "../src/math/gk";
 import { G1 } from "../src/math/g1";
 import { G2 } from "../src/math/g2";
 import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
@@ -32,6 +32,19 @@ const framesOf = (p: CountPic | undefined): [number, number] => { if (p?.kind !=
 const lineOf = (p: CountPic | undefined) => { if (p?.kind !== "open") throw new Error("no open number line"); return { start: p.start, steps: p.steps, end: p.start + sum(p.steps), ask: p.askStep, shown: !!p.end }; };
 const twoOf = (p: CountPic | undefined): [number, number] => { if (p?.kind === "sum") return [p.a.length, p.b.length]; const r = rowsOf(p); expect(r.length).toBe(2); return [r[0], r[1]]; };
 const awayOf = (p: CountPic | undefined): [number, number] => { if (p?.kind !== "away") throw new Error("nothing crossed out"); return [p.n, p.k]; };
+/** Topic 2: even or odd; the things of a plural name in a picture; the rows and columns of an array. */
+const P = (n: number) => (n % 2 ? "odd" : "even");
+const THING = new Map(Object.entries(NOUN).map(([t, [, pl]]) => [pl, t]));
+const countOf = (p: CountPic | undefined, pl: string): number => {
+  const t = THING.get(pl); expect(t, pl).toBeDefined();
+  if (p?.kind === "pairs") { expect(p.t).toBe(t); return p.n; }
+  if (p?.kind === "group") return p.rows.flat().filter((x) => x === t).length;
+  throw new Error("no things to count");
+};
+const arrOf = (p: CountPic | undefined): [number, number] => { if (p?.kind !== "array") throw new Error("no array"); expect(p.rows * p.cols).toBeLessThanOrEqual(25); return [p.rows, p.cols]; };
+const reps = (a: number, k: number) => Array.from({ length: k }, () => a);
+const ORDS = ["", "first", "second", "third", "fourth", "fifth", "sixth"];
+
 /** The numbers an equation fits a picture with: true, and the picture's numbers exactly. */
 const fits = (o: string, ns: number[]) => holds(o) && bag(numsIn(o)) === bag(ns);
 
@@ -87,6 +100,92 @@ function checkG2(q: Question): boolean {
     if (p?.kind === "barCmp") { const v = p.ask === "big" ? p.big : p.ask === "small" ? p.small : p.big - p.small; expect(v, Q).toBe(story); for (const n of [p.big, p.small, p.big - p.small].filter((x) => x !== v)) expect(numsIn(Q)).toContain(n); for (const w of p.names) expect(Q).toContain(w); }
     return is(story);
   }
+  // ---- Topic 2: even and odd ----
+  const dblOf = (n: number) => [Math.floor(n / 2), Math.floor(n / 2), ...(n % 2 ? [1] : [])];
+  if ((m = /^How many (\w+) are there, and is that number even or odd\?$/.exec(Q))) { const n = countOf(p, m[1]); return exactlyOne((o) => o === `${n}, ${P(n)}`); }
+  if ((m = /^Can the (\w+) be put in pairs with none left over\?$/.exec(Q))) { const n = countOf(p, m[1]); return exactlyOne((o) => o === (n % 2 ? `No: ${(n - 1) / 2} pair${n > 3 ? "s" : ""} and 1 left over` : `Yes: ${n / 2} pairs`)); }
+  if ((m = /^Which equation shows how many (\w+) there are as a double, or a double and 1 more\?$/.exec(Q))) { const n = countOf(p, m[1]); return exactlyOne((o) => holds(o) && val(o.split(" = ")[1]) === n && same(terms(o.split(" = ")[0]), dblOf(n))); }
+  if ((m = /^Count each kind of shape\. Which kind has an (even|odd) number\?$/.exec(Q)) || Q === "How many shapes are there in all, and is that number even or odd?") {
+    if (p?.kind !== "group") throw new Error("no shapes"); const all = p.rows.flat(), kinds = [...new Set(all)]; expect(kinds.length).toBe(2);
+    if (!m) return exactlyOne((o) => o === `${all.length}, ${P(all.length)}`);
+    const ok = kinds.filter((t) => P(all.filter((x) => x === t).length) === m![1]);
+    return exactlyOne((o) => o === (ok.length === 2 ? "Both" : ok.length === 0 ? "Neither" : `Only the ${NOUN[ok[0]][1]}`));
+  }
+  if ((m = /^Which two numbers are both (even|odd)\?$/.exec(Q))) return exactlyOne((o) => pairOf(o).every((x) => P(N(x)) === m![1]));
+  if ((m = /^Pick all the (even|odd) numbers from (.+)\. Which list is right\?$/.exec(Q))) { const r = m[2].split(", ").map(N).filter((x) => P(x) === m![1]).join(", "); return exactlyOne((o) => o === r); }
+  if ((m = /^Which list has only (even|odd) numbers\?$/.exec(Q))) return exactlyOne((o) => o.split(", ").every((x) => P(N(x)) === m![1]));
+  if ((m = /^Which number is (even|odd) and (greater|less) than (\d+)\?$/.exec(Q))) return exactlyOne((o) => P(N(o)) === m![1] && (m![2] === "greater" ? N(o) > N(m![3]) : N(o) < N(m![3])));
+  if ((m = /^(\w+) says (\d+) is (even|odd)\. Is \1 right\?$/.exec(Q))) { const n = N(m[2]), ok = P(n) === m[3]; return exactlyOne((o) => { const [v, e] = o.split(": "); return (v === "Yes") === ok && holds(e) && N(e.split(" = ")[0]) === n && same(terms(e.split(" = ")[1]), dblOf(n)); }); }
+  if ((m = /^(\w+) says (\d+) is (even|odd) because (\d) is \3\. Is \1 right\?$/.exec(Q))) {
+    const n = N(m[2]), d = N(m[4]), ok = P(n) === m[3]; expect(P(d)).toBe(m[3]); expect([n % 10, Math.floor(n / 10)]).toContain(d);
+    return exactlyOne((o) => { const x = /^(Yes|No): (\d+) ends in (\d), which is (even|odd)$/.exec(o); expect(x, o).not.toBeNull(); return (x![1] === "Yes") === ok && N(x![2]) === n && N(x![3]) === n % 10 && x![4] === P(n % 10); });
+  }
+  if ((m = /^I am an (even|odd) number between (\d+) and (\d+)\. I am not (\d+)\. What number am I\?$/.exec(Q))) return exactlyOne((o) => P(N(o)) === m![1] && N(o) > N(m![2]) && N(o) < N(m![3]) && N(o) !== N(m![4]));
+  if ((m = /^How many (even|odd) numbers are between (\d+) and (\d+)\?$/.exec(Q))) { let c = 0; for (let x = N(m[2]) + 1; x < N(m[3]); x++) if (P(x) === m[1]) c++; return is(c); }
+  if ((m = /^Which sum of two equal numbers makes (\d+)\?$/.exec(Q))) return exactlyOne((o) => { const t = terms(o); return t.length === 2 && t[0] === t[1] && sum(t) === N(m![1]); });
+  if ((m = /^(\w+) puts (\d+) (\w+) in two equal rows\. How many \3 are in each row\?$/.exec(Q))) { expect(N(m[2]) % 2).toBe(0); return is(N(m[2]) / 2); }
+  if ((m = /^(\w+) has (\d+) red (\w+) and (\d+) blue \3\. \1 puts all of them in two equal rows\. How many \3 are in each row\?$/.exec(Q))) { const n = N(m[2]) + N(m[4]); expect(n % 2).toBe(0); return is(n / 2); }
+  if ((m = /^Which shows that (\d+) is odd: a double and 1 more\?$/.exec(Q))) return exactlyOne((o) => { const t = terms(o); return t.length === 3 && t[0] === t[1] && t[2] === 1 && sum(t) === N(m![1]); });
+  if ((m = /^(\d+) \+ ___ makes an (even|odd) number\. Which number can go in the blank\?$/.exec(Q))) return exactlyOne((o) => P(N(m![1]) + N(o)) === m![2]);
+  if ((m = /^(\w+) adds (two odd numbers|two even numbers|an odd number and an even number|three odd numbers)\. Is the sum even or odd\?$/.exec(Q))) { const odds = { "two odd numbers": 2, "two even numbers": 0, "an odd number and an even number": 1, "three odd numbers": 3 }[m[2]]!; return exactlyOne((o) => o === `Always ${P(odds)}`); }
+  if ((m = /^The jumps of 2 (start at|go back from) (\d+)\. Where does the last jump land, and is that number even or odd\?$/.exec(Q))) { const l = lineOf(p), d = m[1] === "start at" ? 2 : -2; expect([l.start, l.shown, l.steps.every((x) => x === d)]).toEqual([N(m[2]), false, true]); return exactlyOne((o) => o === `${l.end}, ${P(l.end)}`); }
+  if ((m = /^Jumps of 2 go from (\d+) to (\d+)\. How many jumps are there\?$/.exec(Q))) { const g = N(m[2]) - N(m[1]); expect(g % 2).toBe(0); return is(g / 2); }
+  if ((m = /^Start at (\d+) and jump( back)? 2 at a time\. Which number will you land on\?$/.exec(Q))) { const s = N(m[1]); return exactlyOne((o) => (m![2] ? N(o) < s && N(o) >= 0 && (s - N(o)) % 2 === 0 : N(o) > s && (N(o) - s) % 2 === 0)); }
+  if ((m = /^Which digit makes (\d)___ an (even|odd) number\?$/.exec(Q))) return exactlyOne((o) => N(o) >= 0 && N(o) <= 9 && P(N(o)) === m![2]);
+  if ((m = /^What is the (greatest|least) (even|odd) number with (\d) tens\?$/.exec(Q))) { const l = Array.from({ length: 10 }, (_, j) => 10 * N(m![3]) + j).filter((x) => P(x) === m![2]); return is(m[1] === "greatest" ? Math.max(...l) : Math.min(...l)); }
+  if ((m = /^A number has (\d) tens\. Its ones digit is (even|odd) and (greater|less) than (\d)\. What is the number\?$/.exec(Q))) return exactlyOne((o) => { const x = N(o), d = x % 10; return Math.floor(x / 10) === N(m![1]) && P(d) === m![2] && (m![3] === "greater" ? d > N(m![4]) : d < N(m![4])); });
+  if ((m = /^Which of these is an (even|odd) number\?$/.exec(Q))) return exactlyOne((o) => { const x = /^(\d) tens and (\d) ones?$/.exec(o); expect(x, o).not.toBeNull(); return P(N(x![2])) === m![1]; });
+  if ((m = /^How many of these numbers are (even|odd): (.+)\?$/.exec(Q))) return is(m[2].split(", ").map(N).filter((x) => P(x) === m![1]).length);
+  if ((m = /^What is the (\w+) (even|odd) number (before|after) (\d+)\?$/.exec(Q))) { const k = ORDS.indexOf(m[1]), d = m[3] === "after" ? 1 : -1; expect(k).toBeGreaterThan(0); let x = N(m[4]), c = 0; while (c < k) { x += d; if (P(x) === m[2]) c++; } return is(x); }
+  if ((m = /^Which (even|odd) numbers come just before and just after (\d+)\?$/.exec(Q))) { let a = N(m[2]) - 1, b = N(m[2]) + 1; while (P(a) !== m[1]) a--; while (P(b) !== m[1]) b++; return exactlyOne((o) => o === `${a} and ${b}`); }
+  if ((m = /^(\w+) counts the (even|odd) numbers from (\d+): \3, (\d+) and so on\. What is the (\w+) number \1 says\?$/.exec(Q))) { const s = N(m[3]), k = ORDS.indexOf(m[5]); expect([P(s), N(m[4]), k > 0]).toEqual([m[2], s + 2, true]); return is(s + 2 * (k - 1)); }
+
+  // ---- Topic 2: arrays (rows of c: c + c + …; columns of r: r + r + …) ----
+  const matches = (o: string) => { const [r, c] = arrOf(p); return holds(o) && (same(terms(exprOf(o)), reps(c, r)) || same(terms(exprOf(o)), reps(r, c))); };
+  if (Q === "How many rows are there, and how many are in each row?") { const [r, c] = arrOf(p); return exactlyOne((o) => o === `${r} rows of ${c}`); }
+  if ((m = /^Each (row|column) is one number\. Which array shows (.+)\?$/.exec(Q))) {
+    const t = terms(m[2]), pics = q.optionPics as Record<string, CountPic>, cols = m[1] === "column"; expect(new Set(t).size).toBe(1);
+    const shows = (r: number, c: number, byCols: boolean) => (byCols ? c === t.length && r === t[0] : r === t.length && c === t[0]);
+    for (const o of opts) { const [r, c] = arrOf(pics[o]); expect(o).toBe(`${r} rows of ${c}`); if (o !== q.answer) expect(shows(r, c, !cols), `${Q}: ${o} shows it the other way`).toBe(false); }
+    return exactlyOne((o) => { const [r, c] = arrOf(pics[o]); return shows(r, c, cols); });
+  }
+  if ((m = /^(\w+) says the array shows (.+)\. What did \1 do wrong\?$/.exec(Q))) {
+    const [r, c] = arrOf(p), t = terms(m[2]), who = m[1];
+    const rules = [same(t, [c, r]), r > 2 && same(t, reps(c, r - 1)), same(t, reps(c, r + 1)), same(t, reps(c + 1, r))];
+    expect(rules.filter(Boolean).length, Q).toBe(1); expect(same(t, reps(c, r)) || same(t, reps(r, c))).toBe(false);
+    const E = [`${who} added the rows and the number in a row`, `${who} left out a row`, `${who} added one row too many`, `${who} counted one too many in each row`];
+    return exactlyOne((o) => o === E[rules.indexOf(true)]);
+  }
+  if ((m = /^Each row has the same number\. A card covers (\d+) rows?\. (How many (\w+) are there in all|Which addition sentence shows how many (\w+) there are in all)\?$/.exec(Q))) {
+    if (p?.kind !== "array") throw new Error("no array"); expect(p.cover).toBe(N(m[1])); expect(p.cover! < p.rows).toBe(true);
+    const [r, c] = arrOf(p); return m[3] ? is(r * c) : exactlyOne((o) => holds(o) && same(terms(exprOf(o)), reps(c, r)));
+  }
+  if ((m = /^Then 1 more row is added to the array\. Which addition sentence shows how many (\w+) there are now\?$/.exec(Q))) { const [r, c] = arrOf(p); return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), reps(c, r + 1))); }
+  if ((m = /^(\w+) has (\d+) rows of (\d+) (\w+)\. (\w+) has (\d+) rows of (\d+) \4\. Who has more \4, and how many more\?$/.exec(Q))) {
+    const a = N(m[2]) * N(m[3]), b = N(m[6]) * N(m[7]); expect(a).not.toBe(b);
+    return exactlyOne((o) => o === `${a > b ? m![1] : m![5]}, ${Math.abs(a - b)} more`);
+  }
+  if ((m = /^Add the rows of the array\. (.+)$/.exec(Q))) {
+    const [r, c] = arrOf(p), eq = m[1]; expect((eq.match(/___/g) ?? []).length).toBe(1);
+    const ok = (x: number) => { const f = fill(eq, x); return holds(f) && same(terms(exprOf(f)), reps(c, r)); };
+    return exactlyOne((o) => ok(N(o)));
+  }
+  if (Q === "Which addition sentence does NOT match the array?") return exactlyOne((o) => !matches(o));
+  if ((m = /^(\w+) writes (.+) for the array\. Which addition sentence is right\?$/.exec(Q))) { expect(matches(m[2])).toBe(false); return exactlyOne(matches); }
+  if ((m = /^Add the (rows|columns): (.+)\. Which addition sentence adds the (rows|columns)\?$/.exec(Q))) {
+    const [r, c] = arrOf(p), reading = (by: string) => (by === "rows" ? reps(c, r) : reps(r, c)); expect(m[1]).not.toBe(m[3]);
+    expect(holds(m[2]) && same(terms(exprOf(m[2])), reading(m[1]))).toBe(true); return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), reading(m![3])));
+  }
+  if (Q === "Which two addition sentences both match the array?") return exactlyOne((o) => { const [x, y] = pairOf(o); return x !== y && matches(x) && matches(y); });
+  if ((m = /^Which array has rows that make (.+) and columns that make (.+)\?$/.exec(Q))) { const pics = q.optionPics as Record<string, CountPic>; return exactlyOne((o) => { const [r, c] = arrOf(pics[o]); expect(o).toBe(`${r} rows of ${c}`); return same(terms(m![1]), reps(c, r)) && same(terms(m![2]), reps(r, c)); }); }
+  if ((m = /^An array has (\d+) rows of (\d+)\. Which addition sentence adds its columns\?$/.exec(Q))) return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), reps(N(m![1]), N(m![2]))));
+  if ((m = /^An array has (\d+) rows and (\d+) (\w+) in all\. Which addition sentence adds its rows\?$/.exec(Q))) { const r = N(m[1]), n = N(m[2]); expect(n % r).toBe(0); return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), reps(n / r, r))); }
+  if ((m = /^(\w+) puts ([\w ]+) in (\d+) rows\. Each row has (\d+) \2\. How many \2 are there in all\?$/.exec(Q))) return is(N(m[3]) * N(m[4]));
+  if ((m = /^(\w+) puts (\d+) ([\w ]+) in rows of (\d+)\. How many rows does \1 make\?$/.exec(Q))) { expect(N(m[2]) % N(m[4])).toBe(0); return is(N(m[2]) / N(m[4])); }
+  if ((m = /^There are (\d+) rows of (\d+) ([\w ]+)\. (\w+) (brings|takes away) (\d+) (?:more )?\3\. How many \3 are (there now|left)\?$/.exec(Q))) { expect(m[5] === "brings").toBe(m[7] === "there now"); return is(N(m[1]) * N(m[2]) + (m[5] === "brings" ? 1 : -1) * N(m[6])); }
+  if ((m = /^(\w+) has (\d+) rows of (\d+) (\w+) and (\d+) rows of (\d+) \4\. How many \4 does \1 have in all\?$/.exec(Q))) return is(N(m[2]) * N(m[3]) + N(m[5]) * N(m[6]));
+  if ((m = /^There are (\d+) rows of (\d+) ([\w ]+) and (\d+) more \3\. Which addition sentence shows how many \3 there are\?$/.exec(Q))) { const [r, c, k] = [N(m[1]), N(m[2]), N(m[4])]; return exactlyOne((o) => holds(o) && (same(terms(exprOf(o)), [...reps(c, r), k]) || same(terms(exprOf(o)), [...reps(r, c), k]))); }
+
   if (Q === "Which equation matches the bar diagram?") {
     if (p?.kind !== "bar") throw new Error("no bar diagram");
     const hidden = p.ask === -1 ? sum(p.parts) : p.parts[p.ask];

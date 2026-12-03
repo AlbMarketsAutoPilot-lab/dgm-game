@@ -43,7 +43,11 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  *   with sticks, small cubes built into a solid;
  * - lengths, heights, fill, scale, measure: Topic 14 (art-measure.ts): things in rows from a start line, things standing
  *   (one may stand on a box), containers with their cups, a balance scale, a thing measured with clips or cubes;
- * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
+ * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9);
+ * - pairs: n things put in pairs (Grade 2 Topic 2): two rows, each pair one above the other on its own tile, the one left
+ *   over (an odd number) alone at the end;
+ * - array: an array (Grade 2 Topic 2): `rows` rows of `cols` things, in straight rows and columns; `cover`: that many of
+ *   the last rows hidden under a paper card. */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
   | { kind: "strings"; rows: LanternColour[][] }
@@ -95,7 +99,9 @@ export type CountPic =
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number }
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
   | { kind: "bar"; parts: number[]; ask: number }
-  | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] };
+  | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
+  | { kind: "pairs"; t: Thing; n: number }
+  | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -553,6 +559,37 @@ function skipGroups(t: Thing, size: 2 | 5 | 10, n: number): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${n} groups of ${size} ${NAME[t][1]}.">${s}</svg>`;
 }
 
+/** Things put in pairs (Grade 2, even and odd): each pair one above the other on a tile, the one left over alone. */
+function pairs(t: Thing, n: number): string {
+  const cell = 40, cols = Math.ceil(n / 2), W = Math.max(5, cols) * cell + 24, H = 2 * 46 + 26, x0 = W / 2 - (cols * cell) / 2;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let j = 0; j < cols; j++) {
+    const x = x0 + j * cell + cell / 2;
+    if (2 * j + 1 < n) s += `<rect x="${x - cell / 2 + 3}" y="9" width="${cell - 6}" height="${H - 18}" rx="9" fill="#f2e6c8" stroke="#c9b48a" stroke-width="1.3"/>`;
+    s += thing(t, x, 13 + 23, 0.98, 2 * j);
+    if (2 * j + 1 < n) s += thing(t, x, 13 + 46 + 23, 0.98, 2 * j + 1);
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${n} ${NAME[t][n === 1 ? 0 : 1]} in pairs${n % 2 ? ", one left over" : ""}.">${s}</svg>`;
+}
+
+/** An array: `rows` rows of `cols` things in straight rows and columns (each row on a soft strip, so rows read first);
+ * the last `cover` rows hidden under a paper card. */
+function array(t: Thing, rows: number, cols: number, cover = 0): string {
+  const cell = 46, W = Math.max(4, cols) * cell + 28, H = rows * cell + 22, x0 = W / 2 - (cols * cell) / 2;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let r = 0; r < rows - cover; r++) {
+    const y = 11 + r * cell;
+    s += `<rect x="${x0 - 4}" y="${y + 3}" width="${cols * cell + 8}" height="${cell - 6}" rx="8" fill="#f2e6c8" opacity=".75"/>`;
+    for (let c = 0; c < cols; c++) s += thing(t, x0 + c * cell + cell / 2, y + cell / 2, 1.08, r * cols + c);
+  }
+  if (cover) { // a paper card over the hidden rows, a little wider than them
+    const y = 11 + (rows - cover) * cell;
+    s += `<rect x="${x0 - 10}" y="${y + 4}" width="${cols * cell + 20}" height="${cover * cell - 2}" rx="7" fill="#2b124826"/><rect x="${x0 - 12}" y="${y}" width="${cols * cell + 20}" height="${cover * cell - 2}" rx="7" fill="#e9d9b6" ${S2}/>`
+      + `<path d="M${x0 - 4} ${y + 9}H${x0 + cols * cell - 4}" stroke="#c9b48a" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An array of ${NAME[t][1]}: ${rows} ${rows === 1 ? "row" : "rows"} of ${cols}${cover ? `, the last ${cover === 1 ? "row" : `${cover} rows`} under a card` : ""}.">${s}</svg>`;
+}
+
 /** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
  * empty box under the tick of `box` (none when it is off the line), a gold dot on `dot` (Grade 1: the nearest ten). */
 function line(from: number, to: number, labels: number[], box: number, dot?: number): string {
@@ -691,5 +728,7 @@ export function countPic(p: CountPic): string {
     case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
     case "bar": return bar(p.parts, p.ask);
     case "barCmp": return barCmp(p.big, p.small, p.ask, p.names);
+    case "pairs": return pairs(p.t, p.n);
+    case "array": return array(p.t, p.rows, p.cols, p.cover);
   }
 }

@@ -1,0 +1,153 @@
+{
+  "id": "g2-2.1.3",
+  "number": "2.1.3",
+  "name": "Addition sentences for even and odd numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two equal numbers",
+      "text": "An even number is the sum of two equal numbers. An odd number is two equal numbers and 1 more. Two equal rows hold an even number."
+    },
+    {
+      "heading": "Even and odd sums",
+      "text": "Even and even make even. Odd and odd make even too: the two left over make a pair. Even and odd make odd. Three odd numbers make odd: one is left over again."
+    },
+    {
+      "heading": "Example",
+      "text": "22 = 11 + 11 is **even**. 23 = 11 + 11 + 1 is **odd**. 21 + 23 = 44 is even."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum of two equal numbers makes 12?",
+          "answer": "6 + 6",
+          "wrong": [
+            {
+              "option": "5 + 7",
+              "text": "5 + 7 makes 12, but 5 and 7 are not equal."
+            },
+            {
+              "option": "12 + 12",
+              "text": "12 + 12 = 24: that doubles 12."
+            },
+            {
+              "option": "5 + 5",
+              "text": "5 + 5 = 10, not 12."
+            }
+          ],
+          "right": "6 + 6. 6 + 6 = 12: 12 is even."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai puts 12 shells in two equal rows. How many shells are in each row?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Two rows of 7 make 7 + 7 = 14, not 12."
+            },
+            {
+              "option": "5",
+              "text": "Two rows of 5 make 5 + 5 = 10, not 12."
+            },
+            {
+              "option": "8",
+              "text": "Two rows of 8 make 8 + 8 = 16, not 12."
+            }
+          ],
+          "right": "6. 6 + 6 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows that 17 is odd: a double and 1 more?",
+          "answer": "8 + 8 + 1",
+          "wrong": [
+            {
+              "option": "7 + 7 + 1",
+              "text": "7 + 7 + 1 = 15, not 17."
+            },
+            {
+              "option": "8 + 8",
+              "text": "8 + 8 = 16: that is the double without 1 more."
+            },
+            {
+              "option": "9 + 9 + 1",
+              "text": "9 + 9 + 1 = 19, not 17."
+            }
+          ],
+          "right": "8 + 8 + 1. 8 + 8 = 16, and 1 more makes 17."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 + ___ makes an even number. Which number can go in the blank?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "3 + 8 = 11, which is odd."
+            },
+            {
+              "option": "6",
+              "text": "3 + 6 = 9, which is odd."
+            },
+            {
+              "option": "4",
+              "text": "3 + 4 = 7, which is odd."
+            }
+          ],
+          "right": "5. 3 + 5 = 8, which is even: odd and odd make even."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 5 red stickers and 7 blue stickers. Sam puts all of them in two equal rows. How many stickers are in each row?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Two rows of 5 make 10, not 12."
+            },
+            {
+              "option": "12",
+              "text": "12 is all of them: 5 + 7 = 12. Two equal rows: 6 + 6."
+            },
+            {
+              "option": "7",
+              "text": "Two rows of 7 make 14, not 12."
+            }
+          ],
+          "right": "6. 5 + 7 = 12, and 12 = 6 + 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea adds an odd number and an even number. Is the sum even or odd?",
+          "answer": "Always odd",
+          "wrong": [
+            {
+              "option": "Always even",
+              "text": "It is always the same: 3 + 4 = 7. One number is left over after the odd numbers pair up their extra ones."
+            },
+            {
+              "option": "Sometimes even and sometimes odd",
+              "text": "It is always the same: 3 + 4 = 7. One number is left over after the odd numbers pair up their extra ones."
+            },
+            {
+              "option": "Even only when the numbers are equal",
+              "text": "It is always the same: 3 + 4 = 7. One number is left over after the odd numbers pair up their extra ones."
+            }
+          ],
+          "right": "Always odd: one number is left over after the odd numbers pair up their extra ones. For example 3 + 4 = 7."
+        }
+      ]
+    }
+  ]
+}

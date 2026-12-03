@@ -1159,6 +1159,18 @@ rules for M9:
   `open` (an open number line, stops placed by value), `bar` (a part-whole bar diagram) and `barCmp` (two bars to
   compare); bar diagrams as answers are one per row upright and beside the question side by side (`wide` and `side`
   in `src/ui/quiz.ts`), checked at 390×844, 360×640 and 844×390.
+- **Grade 2 Topic 2 "Work with Equal Groups"** (owner's list, 11 chapters, and 2 "also consider" titles made chapters:
+  2.1.4 "Even or odd numbers on number lines" and 2.2.3 "Which even or odd number comes before or after?"; 13 chapters
+  2.1.1 to 2.5.1). Grade 1 Topic 16 already finds even and odd (pairs, numbers to 100, number lines, sums) and adds the
+  rows of arrays, so the test's first run found repeats and the whole Topic was made harder (Common Core 2.OA.C.3,
+  2.OA.C.4): even or odd as a double or a double and 1 ("7 + 7 + 1"), claims to judge with the reason ("58 is odd
+  because 5 is odd"), rules for sums (always, sometimes), counts between two numbers, the second or third even number
+  before or after, digits, tens and ones; arrays read both ways, the mistake in a wrong sentence named, rows hidden
+  under a card, a row added, two arrays compared ("who has more, and how many more"), blanks in array sentences, and
+  stories that join, take away or add a second array. New pictures in `src/render/art-count.ts`: `pairs` (things in
+  pairs, the leftover alone) and `array` (rows on strips, `cover` rows under a paper card); arrays also as answers.
+  Checked at 390×844, 360×640 and 844×390. Test note: vitest keeps transformed files in `node_modules/.vitest-cache`;
+  after new data files it must be deleted, or `import.meta.glob` in `course.ts` does not see them.
 - **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
   session" above.

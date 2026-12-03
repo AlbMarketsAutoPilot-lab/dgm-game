@@ -1,0 +1,199 @@
+{
+  "id": "g2-2.3.3",
+  "number": "2.3.3",
+  "name": "Write addition sentences for arrays in two ways",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rows and columns",
+      "text": "Add the rows: one number for each row. Add the columns: one number for each column, as many as there are things in a row. Both ways give the same total."
+    },
+    {
+      "heading": "Example",
+      "text": "2 rows of 7: the rows give 7 + 7 = **14**; the 7 columns of 2 give 14 too."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the rows: 4 + 4 = 8. Which addition sentence adds the columns?",
+          "answer": "2 + 2 + 2 + 2 = 8",
+          "wrong": [
+            {
+              "option": "2 + 2 + 2 + 2 = 9",
+              "text": "2 + 2 + 2 + 2 = 8, not 9."
+            },
+            {
+              "option": "2 + 2 + 2 = 6",
+              "text": "That is one column too few: there are 4 columns."
+            },
+            {
+              "option": "2 + 2 + 2 + 2 + 2 = 10",
+              "text": "That is one column too many: there are 4 columns."
+            }
+          ],
+          "right": "2 + 2 + 2 + 2 = 8. 4 columns of 2: the same total, 8.",
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 2,
+            "cols": 4
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the columns: 4 + 4 = 8. Which addition sentence adds the rows?",
+          "answer": "2 + 2 + 2 + 2 = 8",
+          "wrong": [
+            {
+              "option": "2 + 2 + 2 = 6",
+              "text": "That is one row too few: there are 4 rows."
+            },
+            {
+              "option": "4 + 4 = 8",
+              "text": "That adds the columns again. Add the rows: 2 + 2 + 2 + 2 = 8."
+            },
+            {
+              "option": "2 + 2 + 2 + 2 + 2 = 10",
+              "text": "That is one row too many: there are 4 rows."
+            }
+          ],
+          "right": "2 + 2 + 2 + 2 = 8. 4 rows of 2: the same total, 8.",
+          "pic": {
+            "kind": "array",
+            "t": "heart",
+            "rows": 4,
+            "cols": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which array has rows that make 2 + 2 + 2 and columns that make 3 + 3?",
+          "answer": "3 rows of 2",
+          "wrong": [
+            {
+              "option": "2 rows of 3",
+              "text": "Its rows make 3 + 3 and its columns make 2 + 2 + 2."
+            },
+            {
+              "option": "2 rows of 2",
+              "text": "Its rows make 2 + 2 and its columns make 2 + 2."
+            },
+            {
+              "option": "4 rows of 2",
+              "text": "Its rows make 2 + 2 + 2 + 2 and its columns make 4 + 4."
+            }
+          ],
+          "right": "3 rows of 2. 3 rows of 2, and 2 columns of 3.",
+          "optionPics": {
+            "3 rows of 2": {
+              "kind": "array",
+              "t": "heart",
+              "rows": 3,
+              "cols": 2
+            },
+            "2 rows of 3": {
+              "kind": "array",
+              "t": "heart",
+              "rows": 2,
+              "cols": 3
+            },
+            "2 rows of 2": {
+              "kind": "array",
+              "t": "heart",
+              "rows": 2,
+              "cols": 2
+            },
+            "4 rows of 2": {
+              "kind": "array",
+              "t": "heart",
+              "rows": 4,
+              "cols": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two addition sentences both match the array?",
+          "answer": "4 + 4 = 8 and 2 + 2 + 2 + 2 = 8",
+          "wrong": [
+            {
+              "option": "4 + 4 + 4 = 12 and 2 + 2 + 2 + 2 = 8",
+              "text": "The first one adds 3 rows, but there are 2."
+            },
+            {
+              "option": "4 + 4 = 8 and 4 + 2 = 6",
+              "text": "The second one adds the number of rows and the number in a row."
+            },
+            {
+              "option": "4 + 4 = 8 and 2 + 2 + 2 + 2 + 2 = 10",
+              "text": "The second one adds 5 columns, but there are 4."
+            }
+          ],
+          "right": "4 + 4 = 8 and 2 + 2 + 2 + 2 = 8. The rows and the columns give the same total, 8.",
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 2,
+            "cols": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 3 rows of 4. Which addition sentence adds its columns?",
+          "answer": "3 + 3 + 3 + 3 = 12",
+          "wrong": [
+            {
+              "option": "4 + 4 + 4 = 12",
+              "text": "That adds the rows. Each column has one thing from each row."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 13",
+              "text": "3 + 3 + 3 + 3 = 12, not 13."
+            },
+            {
+              "option": "4 + 4 + 4 + 4 = 16",
+              "text": "Each column has 3, one from each row, not 4."
+            }
+          ],
+          "right": "3 + 3 + 3 + 3 = 12. 4 columns, each with one thing from each of the 3 rows."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two addition sentences both match the array?",
+          "answer": "5 + 5 + 5 = 15 and 3 + 3 + 3 + 3 + 3 = 15",
+          "wrong": [
+            {
+              "option": "5 + 5 + 5 + 5 = 20 and 3 + 3 + 3 + 3 + 3 = 15",
+              "text": "The first one adds 4 rows, but there are 3."
+            },
+            {
+              "option": "5 + 5 + 5 = 15 and 5 + 3 = 8",
+              "text": "The second one adds the number of rows and the number in a row."
+            },
+            {
+              "option": "5 + 5 + 5 = 16 and 3 + 3 + 3 + 3 + 3 = 15",
+              "text": "The first one is not true: 5 + 5 + 5 = 15."
+            }
+          ],
+          "right": "5 + 5 + 5 = 15 and 3 + 3 + 3 + 3 + 3 = 15. The rows and the columns give the same total, 15.",
+          "pic": {
+            "kind": "array",
+            "t": "heart",
+            "rows": 3,
+            "cols": 5
+          }
+        }
+      ]
+    }
+  ]
+}
