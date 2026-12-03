@@ -1,0 +1,187 @@
+{
+  "id": "g2-4.6.1",
+  "number": "4.6.1",
+  "name": "Add three numbers up to two digits each",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three or four numbers",
+      "text": "Add them in any order. Look for ones that make 10 and add those numbers first. In a column, the ones of three or four numbers can make 20 or more: then 2 new tens go over the tens, not 1."
+    },
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "The ones make 11: a new ten goes over the tens and must be added."
+            },
+            {
+              "option": "71",
+              "text": "Tens: 2 + 1 + 2 and 1 new make 6. The sum is 61, not 71."
+            },
+            {
+              "option": "62",
+              "text": "Ones: 6 + 1 + 4 = 11: write 1 and put 1 over the tens. The sum is 61, not 62."
+            }
+          ],
+          "right": "61. Ones: 6 + 1 + 4 = 11: write 1 and put 1 over the tens. Tens: 2 + 1 + 2 and 1 new make 6.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              26,
+              11,
+              24
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 28 + 15 + 25, which two numbers have ones that make a ten?",
+          "answer": "15 and 25",
+          "wrong": [
+            {
+              "option": "28 and 25",
+              "text": "The ones: 8 + 5 = 13, not 10."
+            },
+            {
+              "option": "No two of them",
+              "text": "15 and 25: 5 + 5 = 10."
+            },
+            {
+              "option": "28 and 15",
+              "text": "The ones: 8 + 5 = 13, not 10."
+            }
+          ],
+          "right": "15 and 25. The ones: 5 + 5 = 10. Add them first: 15 + 25 = 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ones make 18. Which number goes in the small box over the tens?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is all the ones: only the new tens go over the tens, and 8 is written under the ones."
+            },
+            {
+              "option": "2",
+              "text": "18 ones are 1 ten and 8 ones."
+            },
+            {
+              "option": "8",
+              "text": "8 is written under the ones; the new ten goes on top."
+            }
+          ],
+          "right": "1. 18 ones are 1 ten and 8 ones: write 8 under the ones and 1 over the tens.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              24,
+              29,
+              15
+            ],
+            "below": [],
+            "carry": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "59 is the sum; this box is the tens."
+            },
+            {
+              "option": "30",
+              "text": "The tens are 10 + 20 + 10 = 40, not 30."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of tens: 4 tens is 40."
+            }
+          ],
+          "right": "40. Tens: 10 + 20 + 10 = 40. Ones: 6 + 9 + 4 = 19. 40 + 19 = 59.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              16,
+              29,
+              14
+            ],
+            "below": [
+              "?",
+              19,
+              59
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT equal to 33 + 28 + 15?",
+          "answer": "35 + 15 + 28",
+          "wrong": [
+            {
+              "option": "15 + 33 + 28",
+              "text": "15 + 33 + 28 has the same numbers in another order: it makes 76 too."
+            },
+            {
+              "option": "28 + 15 + 33",
+              "text": "28 + 15 + 33 has the same numbers in another order: it makes 76 too."
+            },
+            {
+              "option": "15 + 28 + 33",
+              "text": "15 + 28 + 33 has the same numbers in another order: it makes 76 too."
+            }
+          ],
+          "right": "35 + 15 + 28. It makes 78, not 76: 35 is not one of the numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao adds 36 + 19 + 15 in a column. The ones make 20, and Tao writes 1 over the tens. What is the right sum?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "The 2 tens from the ones must be added to the tens."
+            },
+            {
+              "option": "71",
+              "text": "The sum is 70, not 71."
+            },
+            {
+              "option": "60",
+              "text": "20 ones are 2 tens and 0 ones: write 2 over the tens, not 1."
+            }
+          ],
+          "right": "70. 20 ones are 2 tens and 0 ones: write 0, put 2 over the tens, then 3 + 1 + 1 + 2 = 7 tens."
+        }
+      ]
+    }
+  ]
+}

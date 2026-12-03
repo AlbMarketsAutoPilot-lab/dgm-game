@@ -1,0 +1,188 @@
+{
+  "id": "g2-4.3.1",
+  "number": "4.3.1",
+  "name": "Use place value to add two-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    },
+    {
+      "heading": "Digits",
+      "text": "The tens digit is on the left, the ones digit on the right. When the ones make a new ten, the tens digit of the sum is one more. A missing digit: try the digit that makes the ones right, then check the tens."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "The tens digit is on the left and the ones digit on the right."
+            },
+            {
+              "option": "53",
+              "text": "Ones: 1 + 3 = 4. The sum is 54, not 53."
+            },
+            {
+              "option": "64",
+              "text": "Tens: 3 + 2 make 5. The sum is 54, not 64."
+            }
+          ],
+          "right": "54. Ones: 1 + 3 = 4. Tens: 3 + 2 make 5.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              31,
+              23
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "50 + 4 = 54, not 64."
+            },
+            {
+              "option": "55",
+              "text": "50 + 4 = 54, not 55."
+            },
+            {
+              "option": "53",
+              "text": "50 + 4 = 54, not 53."
+            }
+          ],
+          "right": "54. Tens: 30 + 20 = 50. Ones: 1 + 3 = 4. 50 + 4 = 54.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              31,
+              23
+            ],
+            "below": [
+              50,
+              4,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "The tens are 20 + 30 = 50, not 60."
+            },
+            {
+              "option": "5",
+              "text": "5 is the number of tens: 5 tens is 50."
+            },
+            {
+              "option": "53",
+              "text": "53 is the sum; this box is the tens."
+            }
+          ],
+          "right": "50. Tens: 20 + 30 = 50. Ones: 1 + 2 = 3. 50 + 3 = 53.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              21,
+              32
+            ],
+            "below": [
+              "?",
+              3,
+              53
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the ones digit of 42 + 35?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "2 + 5 = 7: the ones digit is 7."
+            },
+            {
+              "option": "3",
+              "text": "Add the ones, do not take them away: 2 + 5 = 7."
+            },
+            {
+              "option": "9",
+              "text": "2 + 5 = 7: the ones digit is 7."
+            }
+          ],
+          "right": "7. 42 + 35 = 77."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "24 + 41 = 60 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The ones of 41 are missing too: 4 + 1. 24 + 41 = 65, but 60 + 4 = 64."
+            },
+            {
+              "option": "41",
+              "text": "60 already holds the tens of both numbers; only the ones are missing. 24 + 41 = 65, but 60 + 41 = 101."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 24 + 41 = 65, but 60 + 2 = 62."
+            }
+          ],
+          "right": "5. 20 + 40 = 60, and the ones make 4 + 1: 24 + 41 = 65 and 60 + 5 = 65: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 5? + 17 = 69",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "54 + 17 = 69 is not true: 71, not 69."
+            },
+            {
+              "option": "5",
+              "text": "55 + 17 = 69 is not true: 72, not 69."
+            },
+            {
+              "option": "0",
+              "text": "50 + 17 = 69 is not true: 67, not 69."
+            }
+          ],
+          "right": "2. 52 + 17 = 69."
+        }
+      ]
+    }
+  ]
+}

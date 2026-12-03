@@ -1,0 +1,169 @@
+{
+  "id": "g2-4.3.2",
+  "number": "4.3.2",
+  "name": "Add two-digit numbers without regrouping - sums to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "In your head",
+      "text": "Break apart the second number into tens and ones: add the tens, then the ones. 46 + 46 is 46 and 40, which make 86, then 6 more: 92. Check each step."
+    },
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Digits",
+      "text": "The tens digit is on the left, the ones digit on the right. When the ones make a new ten, the tens digit of the sum is one more. A missing digit: try the digit that makes the ones right, then check the tens."
+    },
+    {
+      "heading": "Compare and balance",
+      "text": "Same sum: when one number gets some more and the other gets the same number fewer, the sum does not change. When both sides of = have numbers, work out the side you can; the blank makes the other side the same."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add in your head: 22 + 43 = ___",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "43 is 40 + 3: add 4 tens, not 4 ones. 22 + 43 = 65, not 29."
+            },
+            {
+              "option": "63",
+              "text": "With 63: 22 + 43 = 65, not 63."
+            },
+            {
+              "option": "67",
+              "text": "With 67: 22 + 43 = 65, not 67."
+            }
+          ],
+          "right": "65. 22 + 40 = 62, then + 3: 22 + 43 = 65.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "Ones: 6 + 3 = 9. The sum is 79, not 78."
+            },
+            {
+              "option": "80",
+              "text": "Ones: 6 + 3 = 9. The sum is 79, not 80."
+            },
+            {
+              "option": "97",
+              "text": "The tens digit is on the left and the ones digit on the right."
+            }
+          ],
+          "right": "79. Ones: 6 + 3 = 9. Tens: 3 + 4 make 7.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              36,
+              43
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao adds 56 + 21 in steps: 56 + 20 = 66, then 66 + 1 = 67. Which step is wrong?",
+          "answer": "The first step",
+          "wrong": [
+            {
+              "option": "The second step",
+              "text": "56 + 20 = 76, not 66; 66 + 1 = 67."
+            },
+            {
+              "option": "Neither: both steps are right",
+              "text": "56 + 20 = 76, not 66; 66 + 1 = 67."
+            },
+            {
+              "option": "Both steps",
+              "text": "56 + 20 = 76, not 66; 66 + 1 = 67."
+            }
+          ],
+          "right": "The first step. 56 + 20 = 76, not 66; 66 + 1 = 67."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digit is missing? 42 + ?5 = 77",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "42 + 45 = 77 is not true: 87, not 77."
+            },
+            {
+              "option": "2",
+              "text": "42 + 25 = 77 is not true: 67, not 77."
+            },
+            {
+              "option": "5",
+              "text": "42 + 55 = 77 is not true: 97, not 77."
+            }
+          ],
+          "right": "3. 42 + 35 = 77."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition has the same sum as 24 + 64?",
+          "answer": "14 + 74",
+          "wrong": [
+            {
+              "option": "24 + 74",
+              "text": "24 + 74 = 98, not 88."
+            },
+            {
+              "option": "34 + 74",
+              "text": "34 + 74 = 108, not 88."
+            },
+            {
+              "option": "14 + 64",
+              "text": "14 + 64 = 78, not 88."
+            }
+          ],
+          "right": "14 + 74. 14 is 10 less than 24, and 74 is 10 more than 64: both make 88."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "42 + 36 = ___ + 62",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "78 + 62 is more than 78. 42 + 36 = 78, but 78 + 62 = 140."
+            },
+            {
+              "option": "13",
+              "text": "With 13: 42 + 36 = 78, but 13 + 62 = 75."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 42 + 36 = 78, but 15 + 62 = 77."
+            }
+          ],
+          "right": "16. 42 + 36 = 78, and 78 − 62 = 16: 42 + 36 = 78 and 16 + 62 = 78: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

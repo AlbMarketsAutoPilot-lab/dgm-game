@@ -3,7 +3,8 @@
 //   is, so a jump of 5 is longer than a jump of 2;
 // - bar: a bar diagram (a tape diagram) of parts and a whole, one of them asked with a red question mark;
 // - barCmp: two bars to compare, the bigger one on top, the difference marked beside the smaller one;
-// - io: an input/output table (Topic 3): the rule on top, then a row of In numbers and a row of Out numbers.
+// - io: an input/output table (Topic 3): the rule on top, then a row of In numbers and a row of Out numbers;
+// - col: a column addition (Topic 4), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it.
 // The game's own style: paper card, purple ink outline, soft festival colours.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -95,4 +96,44 @@ export function io(rule: number | undefined, ins: number[], outs: number[], ask?
   });
   const said = ins.map((v, c) => `in ${ask && ask[0] === "in" && ask[1] === c ? "a question mark" : v}, out ${ask && ask[0] === "out" && ask[1] === c ? "a question mark" : outs[c]}`).join("; ");
   return svg(W, H, `An input and output table, the rule: add ${rule ?? "an unknown number"}; ${said}.`, s);
+}
+
+/** A column addition (Topic 4): the numbers one under another, tens under tens and ones under ones (T and O on top, H
+ * too when a number has 3 digits), + before the last one, a line, then the rows under it. `below`: the sum alone, or the
+ * partial sums (the tens, the ones, then their total after a second line, labelled); an empty list leaves the answer row
+ * blank. `carry`: the small number over the tens (the new tens), or "?". Every "?" is a red box. */
+export function col(nums: number[], carry?: number | "?", below: (number | "?")[] = ["?"]): string {
+  const cw = 34, xs = 30, xO = 112, xT = xO - cw, xH = xT - cw, rh = nums.length > 3 ? 36 : 42, part = below.length === 3;
+  const wide = [...nums, ...below].some((v) => typeof v === "number" && v >= 100), W = part ? (wide ? 336 : 300) : 150;
+  let y = 32;
+  let s = num(xT, y, "T", 18, "#7a5a3a") + num(xO, y, "O", 18, "#7a5a3a") + (wide ? num(xH, y, "H", 18, "#7a5a3a") : "");
+  y += carry === undefined ? 8 : 34;
+  if (carry === "?") s += `<rect x="${xT - 13}" y="${y - 31}" width="26" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(xT, y - 11, "?", 20, C.red)}`;
+  else if (carry !== undefined) s += num(xT, y - 10, carry, 20, "#2f5a9e");
+  /** A number written digit by digit, its ones at x. */
+  const write = (v: number, yy: number, fill = INK, x = xO) => String(v).split("").reverse().map((d, i) => num(x - i * cw, yy, d, 30, fill)).join("");
+  const box = (yy: number, n: number, x = xO) => { const w = 18 + n * cw, l = x + 17 - w; return `<rect x="${l}" y="${yy - 31}" width="${w}" height="38" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${num(l + w / 2, yy - 3, "?", 26, C.red)}`; };
+  nums.forEach((v, i) => { y += rh; s += write(v, y) + (i === nums.length - 1 ? num(xs, y, "+", 30) : ""); });
+  const line = (yy: number, a = xs - 14, b = xO + 22) => `<path d="M${a} ${yy}H${b}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+  y += 14; s += line(y);
+  const labels = ["tens", "ones", "sum"];
+  if (part) {
+    // the partial sums beside the column: tens, ones, a line, then the sum (the label says it is the sum)
+    const xP = wide ? 306 : 272, top = 32 + (carry === undefined ? 8 : 34);
+    s += `<path d="M162 ${top + 8}V${y}" stroke="#d9c9a8" stroke-width="2"/>`;
+    let yy = top;
+    below.forEach((v, i) => {
+      if (i === 2) { yy += 10; s += line(yy, 172, xP + 22); }
+      yy += 42;
+      s += `<text x="168" y="${yy - 6}" font-size="18" fill="#7a5a3a">${labels[i]}</text>`;
+      s += v === "?" ? box(yy, wide ? 3 : 2, xP) : write(v, yy, i < 2 ? "#5a3f8a" : INK, xP);
+    });
+    y = Math.max(y, yy);
+  } else {
+    below.forEach((v) => { y += rh; s += v === "?" ? box(y, wide ? 3 : 2) : write(v, y); });
+    if (!below.length) y += 12;
+  }
+  const H = y + 16;
+  const said = below.map((v, i) => `${part ? `${labels[i]} ` : ""}${v === "?" ? "a question mark" : v}`).join(", ");
+  return svg(W, H, `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}; ${part ? "beside it" : "under the line"}: ${said || "nothing yet"}.`, card(W, H) + s);
 }

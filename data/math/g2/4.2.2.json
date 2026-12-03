@@ -1,0 +1,181 @@
+{
+  "id": "g2-4.2.2",
+  "number": "4.2.2",
+  "name": "Use models to add two-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Is there a trade?",
+      "text": "Add only the ones first. If they make 9 or fewer, there is no trade: the rods stay as they are. If they make 10 or more, trade 10 cubes for 1 new rod."
+    },
+    {
+      "heading": "Trade 10 cubes",
+      "text": "9 rods and 12 cubes is not 912: 12 cubes are 1 ten and 2 ones. Trade 10 cubes for 1 rod: 10 rods and 2 cubes. Always trade before you write the number."
+    },
+    {
+      "heading": "What was added?",
+      "text": "To find the number that was added, count up from the start to what there is now: the rods, then the cubes. To compare two sums, find each one, then take the smaller from the bigger."
+    },
+    {
+      "heading": "The next rod",
+      "text": "After the blocks are put together and traded, count the single cubes. The next rod needs 10 cubes: find what is missing to make 10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam puts the blocks for 34 and the blocks for 27 together. Sam trades 10 cubes for 1 rod if there are 10 or more. How many rods and cubes are there then?",
+          "answer": "6 rods and 1 cube",
+          "wrong": [
+            {
+              "option": "5 rods and 11 cubes",
+              "text": "That is before the trade: 10 of the 11 cubes make 1 new rod."
+            },
+            {
+              "option": "5 rods and 1 cube",
+              "text": "The 10 cubes became 1 new rod: count it with the other rods."
+            },
+            {
+              "option": "6 rods and 2 cubes",
+              "text": "Count the cubes again: 34 + 27 = 61: 6 rods and 1 cube."
+            }
+          ],
+          "right": "6 rods and 1 cube. 4 + 7 = 11 cubes: 10 of them make 1 new rod, and 1 is left. 34 + 27 = 61: 6 rods and 1 cube."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blocks show 29 + 19. Trade 10 cubes for 1 rod if you can. How many single cubes are left?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Count again: 9 + 9 = 18 cubes: 10 become a rod and 8 are left."
+            },
+            {
+              "option": "10",
+              "text": "Count again: 9 + 9 = 18 cubes: 10 become a rod and 8 are left."
+            },
+            {
+              "option": "7",
+              "text": "Count again: 9 + 9 = 18 cubes: 10 become a rod and 8 are left."
+            }
+          ],
+          "right": "8. 9 + 9 = 18 cubes: 10 become a rod and 8 are left.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              1,
+              9
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition needs a trade, 10 cubes for 1 new rod?",
+          "answer": "35 + 27",
+          "wrong": [
+            {
+              "option": "14 + 72",
+              "text": "4 + 2 = 6 cubes: fewer than 10, so no new rod."
+            },
+            {
+              "option": "61 + 21",
+              "text": "1 + 1 = 2 cubes: fewer than 10, so no new rod."
+            },
+            {
+              "option": "22 + 66",
+              "text": "2 + 6 = 8 cubes: fewer than 10, so no new rod."
+            }
+          ],
+          "right": "35 + 27. 5 + 7 = 12 cubes: 10 of them make a new rod."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The blocks show 59 + 13. Put them together and trade 10 cubes for 1 rod if you can. How many more cubes would make the next rod?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "2 + 10 = 12, not 10."
+            },
+            {
+              "option": "7",
+              "text": "2 + 7 = 9, not 10."
+            },
+            {
+              "option": "9",
+              "text": "2 + 9 = 11, not 10."
+            }
+          ],
+          "right": "8. 59 + 13 = 72: 7 rods and 2 cubes, and 2 + 8 = 10 cubes make the next rod.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              5,
+              9
+            ],
+            "b": [
+              1,
+              3
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai adds 13 + 78 with blocks and gets 8 rods and 11 cubes. Kai writes 811. What is the right sum?",
+          "answer": "91",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Rods are tens: 8 rods are 80, not 8."
+            },
+            {
+              "option": "101",
+              "text": "Only 1 new rod comes from 11 cubes: 9 rods and 1 cube."
+            },
+            {
+              "option": "81",
+              "text": "11 cubes make 1 new rod: 9 rods and 1 cube, not 8 rods."
+            }
+          ],
+          "right": "91. Trade 10 of the 11 cubes for 1 rod: 9 rods and 1 cube is 91."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has the blocks for 18. Ana adds some rods and cubes and trades 10 cubes for 1 rod if there are 10 or more. Now Ana has 8 rods and 2 cubes. Which number did Ana add?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "18 + 63 = 81, not 82."
+            },
+            {
+              "option": "65",
+              "text": "18 + 65 = 83, not 82."
+            },
+            {
+              "option": "82",
+              "text": "82 is what Ana has now; the 18 were there at the start."
+            }
+          ],
+          "right": "64. 8 rods and 2 cubes is 82; count up from 18 to 82: 18 + 64 = 82."
+        }
+      ]
+    }
+  ]
+}

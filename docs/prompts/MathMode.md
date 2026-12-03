@@ -1184,6 +1184,19 @@ rules for M9:
   stops in order with gaps 40 + 6 per step (at most 30 steps), so a long jump still fits a phone; Topics 1 and 2 (within
   20) are drawn as before. Bars are 260 to 360 wide. `eqQ` takes the highest number (Topic 3 passes 100). Checked at
   390×844, 360×640 and 844×390.
+- **Grade 2 Topic 4 "Fluently Add Within 100"** (owner's list, 9 lessons 4-1 to 4-9, 17 chapters 4.1.1 to 4.9.3, none
+  created). Lessons 4-1 and 4-2 share one list of 4 titles in the owner's images; Claude put the two "without
+  regrouping" titles in 4-1 and the two "with regrouping" titles in 4-2. Grade 1 Topic 10 already adds with blocks (a
+  plus sign, new tens, add the tens first) and asks "Which sum is the greatest?" and missing addends without a new
+  ten, so Grade 2 goes further (Common Core 2.NBT.B.5, 2.NBT.B.6, 2.NBT.B.9, 2.OA.A.1): trading 10 cubes for a rod
+  (which addition needs a trade, rods and cubes after it, the cubes left, cubes to the next rod, "9 rods and 12 cubes
+  is not 912", the number added), column additions (the sum, the new ten in the small box, a missing digit, what a
+  child did wrong), partial sums, steps in the head and the wrong step, the same sum with one number up and the other
+  down, making 100, sentences with blanks on both sides, three and four numbers (pairs whose ones make tens, a carry
+  of 2), one- and two-step stories with three or four numbers, and bar diagrams for stories. New picture `col` in
+  `src/render/art-g2.ts`: T and O headers, a carry digit or a red box over the tens, the sum under the line, or the
+  partial sums (tens, ones, sum) in a panel beside the column so the picture stays wide and readable. Checked at
+  390×844, 360×640 and 844×390.
 - **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
   session" above.

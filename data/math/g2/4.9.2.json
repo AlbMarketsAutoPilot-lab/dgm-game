@@ -1,0 +1,264 @@
+{
+  "id": "g2-4.9.2",
+  "number": "4.9.2",
+  "name": "Use models to solve word problems involving addition situations - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar diagrams",
+      "text": "The whole is the long bar on top; the parts are under it. To compare, the longer bar is the one who has more. The red question mark is what the story asks."
+    },
+    {
+      "heading": "Addition situations",
+      "text": "Add when things are put together or more come, when you look for how many there were before some were taken, and when someone has some fewer than another: the other has more. An equation has a blank for what is asked."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea finds 49 beads on Monday and 17 on Tuesday. How many beads does Lea find in all?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "49 − 17 = 32: taking away does not fit this story."
+            },
+            {
+              "option": "56",
+              "text": "The ones make a new ten: 49 + 17 = 66, not 56."
+            },
+            {
+              "option": "76",
+              "text": "Check it in the equation: 49 + 17 = 66, not 76."
+            }
+          ],
+          "right": "66. Put both days together: 49 + 17 = 66.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              49,
+              17
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 34 beads on the shelf. Lea brings 27 more. How many beads are on the shelf now? Which bar diagram shows the story?",
+          "answer": "34 and 27 make ?",
+          "wrong": [
+            {
+              "option": "34 and ? make 61",
+              "text": "It does not show the story: check the numbers, who has more and what is asked."
+            },
+            {
+              "option": "44 and 27 make ?",
+              "text": "Its numbers do not fit the story: the whole is 61."
+            },
+            {
+              "option": "? and 7 make 34",
+              "text": "Its numbers do not fit the story: the whole is 61."
+            }
+          ],
+          "right": "34 and 27 make ?. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "34 and 27 make ?": {
+              "kind": "bar",
+              "parts": [
+                34,
+                27
+              ],
+              "ask": -1
+            },
+            "34 and ? make 61": {
+              "kind": "bar",
+              "parts": [
+                34,
+                27
+              ],
+              "ask": 1
+            },
+            "44 and 27 make ?": {
+              "kind": "bar",
+              "parts": [
+                44,
+                27
+              ],
+              "ask": -1
+            },
+            "? and 7 make 34": {
+              "kind": "bar",
+              "parts": [
+                27,
+                7
+              ],
+              "ask": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 35 marbles. Ana has 27 fewer marbles than Kai. How many marbles does Kai have?",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "35 − 27 = 8: taking away does not fit this story."
+            },
+            {
+              "option": "52",
+              "text": "The ones make a new ten: 35 + 27 = 62, not 52."
+            },
+            {
+              "option": "72",
+              "text": "Check it in the equation: 35 + 27 = 62, not 72."
+            }
+          ],
+          "right": "62. Kai has 27 more than Ana: 35 + 27 = 62.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 62,
+            "small": 35,
+            "ask": "big",
+            "names": [
+              "Kai",
+              "Ana"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some paper boats were in a basket. Lea took 13 of them. Now 59 are left in the basket. How many paper boats were in the basket at first?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "59 − 13 = 46: taking away does not fit this story."
+            },
+            {
+              "option": "62",
+              "text": "The ones make a new ten: 62 − 13 = 49, not 59."
+            },
+            {
+              "option": "82",
+              "text": "Check it in the equation: 82 − 13 = 69, not 59."
+            }
+          ],
+          "right": "72. Put back the 13 taken: 72 − 13 = 59.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              13,
+              59
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam reads 11 pages on Monday, 32 on Tuesday and 33 on Wednesday. How many pages does Sam read in all?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "That is only the first step; there is one more step to do."
+            },
+            {
+              "option": "21",
+              "text": "32 − 11 = 21: taking away does not fit this story."
+            },
+            {
+              "option": "66",
+              "text": "Check it in the equation: 11 + 32 + 33 = 76, not 66."
+            }
+          ],
+          "right": "76. Add the three days: 11 + 32 + 33 = 76.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              11,
+              32,
+              33
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 18 books. Sam has 64 fewer books than Lea. How many books does Lea have? Which bar diagram shows the story?",
+          "answer": "Lea ?, Sam 18, 64 more",
+          "wrong": [
+            {
+              "option": "Lea 100, Sam 18, ? more",
+              "text": "It does not show the story: check the numbers, who has more and what is asked."
+            },
+            {
+              "option": "Lea ?, Sam 28, 64 more",
+              "text": "It does not show the story: check the numbers, who has more and what is asked."
+            },
+            {
+              "option": "Sam 82, Lea ?, 64 more",
+              "text": "It does not show the story: check the numbers, who has more and what is asked."
+            }
+          ],
+          "right": "Lea ?, Sam 18, 64 more. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "Lea ?, Sam 18, 64 more": {
+              "kind": "barCmp",
+              "big": 82,
+              "small": 18,
+              "ask": "big",
+              "names": [
+                "Lea",
+                "Sam"
+              ]
+            },
+            "Lea 100, Sam 18, ? more": {
+              "kind": "barCmp",
+              "big": 100,
+              "small": 18,
+              "ask": "diff",
+              "names": [
+                "Lea",
+                "Sam"
+              ]
+            },
+            "Lea ?, Sam 28, 64 more": {
+              "kind": "barCmp",
+              "big": 92,
+              "small": 28,
+              "ask": "big",
+              "names": [
+                "Lea",
+                "Sam"
+              ]
+            },
+            "Sam 82, Lea ?, 64 more": {
+              "kind": "barCmp",
+              "big": 82,
+              "small": 18,
+              "ask": "small",
+              "names": [
+                "Sam",
+                "Lea"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
