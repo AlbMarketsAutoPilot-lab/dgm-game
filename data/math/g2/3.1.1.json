@@ -1,0 +1,193 @@
+{
+  "id": "g2-3.1.1",
+  "number": "3.1.1",
+  "name": "One more or ten more",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The hundred chart",
+      "text": "One box to the right is 1 more, one box to the left is 1 less. One row down is 10 more, one row up is 10 less. With one number shown, count the rows and the boxes from it."
+    },
+    {
+      "heading": "Tens and ones",
+      "text": "Counting on by 10 adds a ten; counting on by 1 adds a one. From 71: 81, 91, 92 is 2 tens and 1 one more, so 71 + 21 = 92. To find the start, count back."
+    },
+    {
+      "heading": "Patterns",
+      "text": "Find what is added from one number to the next (10 more and 1 more adds 11; 10 more and 1 less adds 9), then add it again for the next number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 46 and count on: 56, 57, 58. Which addition did you do?",
+          "answer": "46 + 12",
+          "wrong": [
+            {
+              "option": "46 + 22",
+              "text": "It counts on by 10 only once: 1 ten and 2 ones make 12."
+            },
+            {
+              "option": "46 + 3",
+              "text": "From 46 to 56 is 10 more, not 1 more: 1 ten and 2 ones make 12."
+            },
+            {
+              "option": "46 + 21",
+              "text": "The jumps of 10 are the tens: 1 ten and 2 ones make 12, not 21."
+            }
+          ],
+          "right": "46 + 12. 1 ten and 2 ones more: 46 + 12 = 58."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana says 1 more than 49 is 59. What did Ana do?",
+          "answer": "Ana found 10 more, not 1 more",
+          "wrong": [
+            {
+              "option": "Ana found 1 less, not 1 more",
+              "text": "1 less than 49 is 48, not 59."
+            },
+            {
+              "option": "Ana found 10 less, not 1 more",
+              "text": "10 less than 49 is 39, not 59."
+            },
+            {
+              "option": "Ana found 11 more, not 1 more",
+              "text": "11 more than 49 is 60, not 59."
+            }
+          ],
+          "right": "Ana found 10 more, not 1 more: 10 more than 49 is 59. 1 more than 49 is 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Only one number is shown on this part of the hundred chart. Which number goes in the box with the question mark?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "The box is 2 rows up (20 less) and 1 box to the left (1 less) from 52: 31, not 30."
+            },
+            {
+              "option": "21",
+              "text": "The box is 2 rows up (20 less) and 1 box to the left (1 less) from 52: 31, not 21."
+            },
+            {
+              "option": "40",
+              "text": "The box is 2 rows up (20 less) and 1 box to the left (1 less) from 52: 31, not 40."
+            }
+          ],
+          "right": "31. The box is 2 rows up (20 less) and 1 box to the left (1 less) from 52: 52, 32, 31.",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "mark": [
+              52
+            ],
+            "to": 60,
+            "from": 31,
+            "ask": 31
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What comes next? 42, 54, 66, 78, ___",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "89",
+              "text": "78 + 12 = 90, not 89."
+            },
+            {
+              "option": "91",
+              "text": "78 + 12 = 90, not 91."
+            },
+            {
+              "option": "79",
+              "text": "78 + 1 = 79: the rule is 10 more and 2 more."
+            }
+          ],
+          "right": "90. Each number is 10 more and 2 more than the one before: 78 + 12 = 90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rule makes the pattern 17, 39, 61, 83?",
+          "answer": "20 more and 2 more each time",
+          "wrong": [
+            {
+              "option": "20 more and 1 more each time",
+              "text": "20 more and 1 more: 17 + 21 = 38, not 39."
+            },
+            {
+              "option": "1 more each time",
+              "text": "1 more: 17 + 1 = 18, not 39."
+            },
+            {
+              "option": "10 more and 1 less each time",
+              "text": "10 more and 1 less: 17 + 9 = 26, not 39."
+            }
+          ],
+          "right": "20 more and 2 more each time. 17 + 22 = 39, 39 + 22 = 61, 61 + 22 = 83."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 10 + 10 + 1 + 1 + 1 = 78",
+          "answer": "55",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "That counts back only the tens; count back 3 ones too. 58 + 10 + 10 + 1 + 1 + 1 = 81, not 78."
+            },
+            {
+              "option": "73",
+              "text": "The jumps of 10 are tens: count back 2 tens and 3 ones. 73 + 10 + 10 + 1 + 1 + 1 = 96, not 78."
+            },
+            {
+              "option": "53",
+              "text": "With 53: 53 + 10 + 10 + 1 + 1 + 1 = 76, not 78."
+            }
+          ],
+          "right": "55. 78 − 23 = 55: 55 + 10 + 10 + 1 + 1 + 1 = 78.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

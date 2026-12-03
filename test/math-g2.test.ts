@@ -69,6 +69,10 @@ function storyAnswer(q: string): number | null {
     [/^(\w+) has (\d+) [\w ]+\. (\w+) has (\d+) more [\w ]+ than \1\. How many [\w ]+ do they have in all\?/, ([a, d]) => a + a + d],
     [/^(\w+) reads (\d+) pages on Monday, (\d+) on Tuesday and (\d+) on Wednesday\. How many pages does \1 read in all\?/, ([a, b, c]) => a + b + c],
     [/^(\w+) has (\d+) ([\w ]+)\. How many more \3 does \1 need to have (\d+)\?$/, ([k, n]) => n - k],
+    [/^(\w+) has (\d+) ([\w ]+)\. \1 buys (\d+) bags? of 10 \3, then (\d+) more bags? of 10\. How many \3 does \1 have now\?/, ([a, k1, , k2]) => a + 10 * (k1 + k2)],
+    [/^(\w+) has (\d+) red ([\w ]+), (\d+) blue \3 and (\d+) green \3\. How many \3 does \1 have in all\?/, ([x, y, z]) => x + y + z],
+    [/^(\w+) has (\d+) red ([\w ]+), some blue \3 and (\d+) green \3, (\d+) \3 in all\. How many blue \3 does \1 have\?/, ([x, z, s]) => s - x - z],
+    [/^(\w+) has (\d+) red ([\w ]+), (\d+) blue \3 and (\d+) green \3\. \1 gives (\d+) \3 to \w+\. How many \3 does \1 have now\?/, ([x, y, z, k]) => x + y + z - k],
   ];
   for (const [re, f] of s) { const m = re.exec(q); if (m) { const v = f(numsIn(m[0])); expect(v, q).toBeGreaterThanOrEqual(0); return v; } }
   return null;
@@ -91,6 +95,13 @@ function checkG2(q: Question): boolean {
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);
   if (story !== null) {
+    // Topic 3: the sentence uses the story's numbers and its answer, and it is true (what someone wrote is not it)
+    if (/ Which addition sentence (?:tells the story|shows how many they have in all|is right|tells the story, with the answer in it)\?$/.test(Q)) {
+      const known = numsIn(Q.slice(0, Q.indexOf("?") + 1)), ok = [...known, story];
+      const fit = (o: string) => holds(o) && numsIn(o).includes(story) && numsIn(o).every((x) => ok.includes(x)) && known.every((x) => numsIn(o).includes(x));
+      const w = / \w+ writes (.+)\. Which addition sentence is right\?$/.exec(Q); if (w) expect(fit(w[1])).toBe(false);
+      return exactlyOne(fit);
+    }
     if (/ Which equation (?:can you use to solve|matches) the story\?$/.test(Q)) return exactlyOne((o) => (o.match(/___/g) ?? []).length === 1 && holds(fill(o, story)));
     if (/ Which bar diagram shows the story\?$/.test(Q)) {
       const want = storyBar(Q), pics = q.optionPics as Record<string, CountPic>;
@@ -186,6 +197,121 @@ function checkG2(q: Question): boolean {
   if ((m = /^(\w+) has (\d+) rows of (\d+) (\w+) and (\d+) rows of (\d+) \4\. How many \4 does \1 have in all\?$/.exec(Q))) return is(N(m[2]) * N(m[3]) + N(m[5]) * N(m[6]));
   if ((m = /^There are (\d+) rows of (\d+) ([\w ]+) and (\d+) more \3\. Which addition sentence shows how many \3 there are\?$/.exec(Q))) { const [r, c, k] = [N(m[1]), N(m[2]), N(m[4])]; return exactlyOne((o) => holds(o) && (same(terms(exprOf(o)), [...reps(c, r), k]) || same(terms(exprOf(o)), [...reps(r, c), k]))); }
 
+
+  // ---- Topic 3: adding within 100 ----
+  const jumpsOf = (o: string) => o.split(", ").map((x) => { const j = /^([+−])(\d+)$/.exec(x); expect(j, o).not.toBeNull(); return (j![1] === "+" ? 1 : -1) * N(j![2]); });
+  /** "Both jumps are right" or "The +7: it should be −7": exactly one makes the jumps add b. */
+  const fixes = (x: number, y: number, b: number) => { expect(x).not.toBe(y); return exactlyOne((o) => { if (o === "Both jumps are right") return x + y === b; const f = /^The \+(\d+): it should be ([+−])(\d+)$/.exec(o); expect(f, o).not.toBeNull(); const v = (f![2] === "+" ? 1 : -1) * N(f![3]), was = N(f![1]); expect([x, y]).toContain(was); return (was === x ? v + y : x + v) === b; }); };
+  if ((m = /^Start at (\d+) and count on: (.+)\. Which addition did you do\?$/.exec(Q))) {
+    const a = N(m[1]), l = [a, ...m[2].split(", ").map(N)], d = l.slice(1).map((x, j) => x - l[j]), t = d.filter((x) => x === 10).length;
+    expect(d.every((x, j) => (j < t ? x === 10 : x === 1))).toBe(true); return exactlyOne((o) => o === `${a} + ${l[l.length - 1] - a}`);
+  }
+  if ((m = /^(\w+) says (1|10) more than (\d+) is (\d+)\. What did \1 do\?$/.exec(Q))) {
+    const n = N(m[3]), c = N(m[4]); expect(c).not.toBe(n + N(m[2]));
+    return exactlyOne((o) => { const f = /^\w+ found (\d+) (more|less), not (1|10) more$/.exec(o); expect(f, o).not.toBeNull(); return n + (f![2] === "more" ? 1 : -1) * N(f![1]) === c; });
+  }
+  if (Q === "Only one number is shown on this part of the hundred chart. Which number goes in the box with the question mark?") {
+    if (p?.kind !== "chart") throw new Error("no chart"); const from = p.from!, to = p.to!; expect([to - from, (from - 1) % 10, p.mark.length, to <= 100]).toEqual([29, 0, 1, true]);
+    for (let x = from; x <= to; x++) if (x !== p.mark[0] && x !== p.ask) expect(p.hide).toContain(x);
+    expect(p.hide).not.toContain(p.mark[0]); return is(p.ask!);
+  }
+  if ((m = /^What comes next\? (.+), ___$/.exec(Q))) { const l = m[1].split(", ").map(N), d = l[1] - l[0]; expect(l.every((x, j) => !j || x - l[j - 1] === d)).toBe(true); return is(l[l.length - 1] + d); }
+  if ((m = /^Which rule makes the pattern (.+)\?$/.exec(Q))) {
+    const l = m[1].split(", ").map(N), d = l[1] - l[0]; expect(l.every((x, j) => !j || x - l[j - 1] === d)).toBe(true);
+    return exactlyOne((o) => { const f = /^(\d+) more(?: and (\d+) (more|less))? each time$/.exec(o); expect(f, o).not.toBeNull(); return N(f![1]) + (f![2] ? (f![3] === "more" ? 1 : -1) * N(f![2]) : 0) === d; });
+  }
+  if ((m = /^The open number line adds (\d+) \+ (\d+)(?:: ahead (\d+), then back (\d+))?\. Where does the last jump land\?$/.exec(Q))) {
+    const l = lineOf(p); expect([l.start, sum(l.steps), l.shown]).toEqual([N(m[1]), N(m[2]), false]);
+    if (m[3]) expect(l.steps).toEqual([N(m[3]), -N(m[4])]); else expect(l.steps).toEqual([N(m[2]) - (N(m[2]) % 10), N(m[2]) % 10]);
+    return is(l.end);
+  }
+  if ((m = /^Which number was added to (\d+) on the open number line\?$/.exec(Q)) || (m = /^The open number line jumps ahead, then back\. Which number was added to (\d+)\?$/.exec(Q))) {
+    const l = lineOf(p); expect([l.start, l.shown]).toEqual([N(m[1]), true]); if (Q.includes("ahead")) expect([l.steps.length, l.steps[0] > 0, l.steps[1] < 0]).toEqual([2, true, true]); return is(sum(l.steps));
+  }
+  if (Q === "One stop on the open number line has no number. Which number goes there?") {
+    if (p?.kind !== "open") throw new Error("no open number line"); const l = lineOf(p); expect(l.shown).toBe(true); expect(p.hide!.length).toBe(1);
+    const stops = l.steps.reduce((z, k) => [...z, z[z.length - 1] + k], [l.start]); return is(stops[p.hide![0]]);
+  }
+  if ((m = /^The open number line adds (\d+) to (\d+)( by making the next ten)?\. How big is the jump with the question mark\?$/.exec(Q))) {
+    const l = lineOf(p); expect([l.start, sum(l.steps), l.shown, l.ask !== undefined]).toEqual([N(m[2]), N(m[1]), true, true]); if (m[3]) expect((l.start + l.steps[0]) % 10).toBe(0); return is(l.steps[l.ask!]);
+  }
+  if ((m = /^(\w+) adds (\d+) \+ (\d+) with a jump of \+(\d+)\. How far back is the jump with the question mark\?$/.exec(Q))) {
+    const l = lineOf(p); expect([l.start, l.steps[0], l.ask, l.steps.length]).toEqual([N(m[2]), N(m[4]), 1, 2]); expect(sum(l.steps)).toBe(N(m[3])); return is(-l.steps[1]);
+  }
+  if ((m = /^\w+ adds (\d+) \+ (\d+) on an open number line with a jump of \+(\d+) and a jump of \+(\d+)\. Is one of the jumps wrong\?$/.exec(Q))) return fixes(N(m[3]), N(m[4]), N(m[2]));
+  if ((m = /^\w+ adds (\d+) \+ (\d+) with a jump of \+(\d+), then a jump of \+(\d+)\. Which jump is wrong\?$/.exec(Q))) return fixes(N(m[3]), N(m[4]), N(m[2]));
+  if ((m = /^Which jumps add (\d+) to (\d+) and stop on a ten on the way\?$/.exec(Q))) {
+    const b = N(m[1]), a = N(m[2]); return exactlyOne((o) => { const j = jumpsOf(o), st = j.reduce((z, k) => [...z, z[z.length - 1] + k], [a]); return sum(j) === b && st.slice(1, -1).some((x) => x % 10 === 0); });
+  }
+  if ((m = /^Which jumps add (\d+) to (\d+) with a jump of tens, then a jump back\?$/.exec(Q))) { const b = N(m[1]); return exactlyOne((o) => { const j = jumpsOf(o); return j.length === 2 && j[0] > 0 && j[0] % 10 === 0 && j[1] < 0 && sum(j) === b; }); }
+  if ((m = /^(\w+) says (\d+) \+ (\d+) = (\d+)\. What did \1 do wrong\?$/.exec(Q))) {
+    const a = N(m[2]), t = N(m[3]), c = N(m[4]), k = t / 10; expect(t % 10).toBe(0); expect(c).not.toBe(a + t);
+    return exactlyOne((o) => {
+      let f: RegExpExecArray | null;
+      if ((f = /^\w+ added (\d+) ones?, not (\d+) tens?$/.exec(o))) { expect(N(f[2])).toBe(k); return a + N(f[1]) === c; }
+      if ((f = /^\w+ added (\d+) tens?, not (\d+) tens?$/.exec(o))) { expect(N(f[2])).toBe(k); return a + 10 * N(f[1]) === c; }
+      if ((f = /^\w+ left out the (\d+) tens? of (\d+)$/.exec(o))) { expect([N(f[2]), N(f[1])]).toEqual([a, Math.floor(a / 10)]); return t + (a % 10) === c; }
+      throw new Error(`an option this test does not know: ${o}`);
+    });
+  }
+  if ((m = /^Which addition has the same sum as (\d+) \+ (\d+)(, and starts with a ten)?\?$/.exec(Q))) { const v = N(m[1]) + N(m[2]); return exactlyOne((o) => val(o) === v && terms(o).length === 2 && (!m![3] || terms(o)[0] % 10 === 0)); }
+  if ((m = /^To add (\d+) \+ (\d+), (\w+) breaks apart \2 to make the next ten first\. Which parts does \3 add, in order\?$/.exec(Q))) {
+    const a = N(m[1]), k = N(m[2]); return exactlyOne((o) => { const f = /^(\d+), then (\d+)$/.exec(o)!; return N(f[1]) + N(f[2]) === k && (a + N(f[1])) % 10 === 0; });
+  }
+  if ((m = /^Which addition can you do by breaking apart (\d+) into (\d+) first, then (\d+), to make the next ten\?$/.exec(Q))) {
+    const k = N(m[1]), u = N(m[2]); expect(u + N(m[3])).toBe(k); return exactlyOne((o) => { const [x, y] = terms(o); return y === k && x % 10 !== 0 && 10 - (x % 10) === u; });
+  }
+  if ((m = /^(\w+) adds (\d+) \+ (\d+) as (.+)\. That does not make the next ten\. Which way does\?$/.exec(Q))) {
+    const a = N(m[2]), k = N(m[3]), way = terms(m[4]); expect(way[0]).toBe(a); expect((a + way[1]) % 10).not.toBe(0);
+    return exactlyOne((o) => { const t = terms(o); return t.length === 3 && t[0] === a && t[1] + t[2] === k && t[2] > 0 && (a + t[1]) % 10 === 0; });
+  }
+  if ((m = /^\w+ adds (\d+) to a number in the (\d)0s by breaking \1 into (\d+) and (\d+) to make the next ten\. What is the sum\?$/.exec(Q))) {
+    const k = N(m[1]), u = N(m[3]); expect(u + N(m[4])).toBe(k); return is(10 * N(m[2]) + 10 - u + k);
+  }
+  if ((m = /^To add (\d+) \+ (\d+), (\w+) adds (\d+) first, then (\d+)\. Which number does \3 have after adding \4\?$/.exec(Q))) { expect([N(m[4]) + N(m[5]), N(m[4]) % 10]).toEqual([N(m[2]), 0]); return is(N(m[1]) + N(m[4])); }
+  if ((m = /^Which shows (\d+) \+ (\d+) with both numbers broken into tens and ones\?$/.exec(Q))) { const a = N(m[1]), b = N(m[2]); return exactlyOne((o) => same(terms(o), [a - (a % 10), b - (b % 10), a % 10, b % 10])); }
+  if ((m = /^(\w+) adds (\d+) \+ (\d+): (\d+ \+ \d+) = (\d+) and (\d \+ \d) = (\d+)\. \1 writes (\d+)\. What is the right sum\?$/.exec(Q))) {
+    const a = N(m[2]), b = N(m[3]); expect(holds(`${m[4]} = ${m[5]}`) && holds(`${m[6]} = ${m[7]}`)).toBe(true); expect(N(m[8])).not.toBe(a + b); return is(a + b);
+  }
+  if ((m = /^(\w+) adds (\d+) \+ (\d+) by adding (\d+) instead: \2 \+ \4 = (\d+)\. What must \1 do next\?$/.exec(Q))) {
+    const a = N(m[2]), b = N(m[3]), t = N(m[5]); expect(a + N(m[4])).toBe(t);
+    return exactlyOne((o) => { const f = /^(?:(Take away|Add) (\d+)|Nothing): (\d+)$/.exec(o); expect(f, o).not.toBeNull(); const v = f![1] ? t + (f![1] === "Add" ? 1 : -1) * N(f![2]) : t; expect(v).toBe(N(f![3])); return v === a + b; });
+  }
+  if ((m = /^(\w+) says (\d+) \+ (\d+) = (\d+) \+ (\d+)\. Is \1 right\?$/.exec(Q))) {
+    const l = `${m[2]} + ${m[3]}`, ok = holds(`${l} = ${m[4]} + ${m[5]}`);
+    return exactlyOne((o) => { const y = /^Yes: both sides make (\d+)$/.exec(o); if (y) return ok && N(y[1]) === val(l); const no = /^No: (.+)$/.exec(o)!; expect(no[1].startsWith(`${l} = ${m![4]} + `)).toBe(true); return !ok && holds(no[1]); });
+  }
+  if ((m = /^To add (\d+) \+ (\d+), (\w+) adds (\d+) to \1 and takes \4 from \2\. Which addition does \3 do, and what is the sum\?$/.exec(Q))) { const a = N(m[1]), b = N(m[2]), d = N(m[4]); return exactlyOne((o) => o === `${a + d} + ${b - d} = ${a + b}`); }
+  if ((m = /^How many ways can you make (\d+) by adding two of the numbers 10, 20, 30, 40, 50, 60, 70, 80, 90\? A number may be used twice, and two numbers in the other order count as the same way\.$/.exec(Q))) {
+    const n = N(m[1]); let c = 0; for (let x = 10; x <= 90; x += 10) for (let y = x; y <= 90; y += 10) if (x + y === n) c++; return is(c);
+  }
+  if ((m = /^(\w+) makes (\d+) with (\d+) \+ (\d+)\. (\w+) starts with (\d+) instead of \3\. What must \5 add to \6 to make \2\?$/.exec(Q))) { expect(N(m[3]) + N(m[4])).toBe(N(m[2])); return is(N(m[2]) - N(m[6])); }
+  if (p?.kind === "io") {
+    const cols = p.ins.map((x, j) => [x, p.outs[j]]), full = cols.filter((_, j) => !p.ask || p.ask[1] !== j);
+    if (Q === "One Out number does not follow the rule. Which one?") { expect(p.rule).toBeDefined(); expect(p.ask).toBeUndefined(); const bad = cols.filter(([x, y]) => x + p.rule! !== y); expect(bad.length).toBe(1); for (const o of opts) expect(p.outs).toContain(N(o)); return is(bad[0][1]); }
+    const r = p.rule ?? full[0][1] - full[0][0]; for (const [x, y] of full) expect(x + r).toBe(y);
+    if (Q === "What is the rule of the table?") { expect([p.rule, p.ask]).toEqual([undefined, undefined]); return exactlyOne((o) => o === `Add ${r}`); }
+    expect(Q).toBe(p.rule === undefined ? "Find the rule first. Which number goes in the box with the question mark?" : "Use the rule. Which number goes in the box with the question mark?");
+    const [row, j] = p.ask!; return is(row === "in" ? p.outs[j] - r : p.ins[j] + r);
+  }
+  if ((m = /^(\w+) has (\d+) red ([\w ]+), (\d+) blue \3 and (\d+) green \3\. Which addition sentence tells the story\?$/.exec(Q))) return exactlyOne((o) => holds(o) && same(terms(o.split(" = ")[0]), [N(m![2]), N(m![4]), N(m![5])]));
+  if ((m = /^(\w+) has (\d+) red ([\w ]+), (\d+) blue \3 and (\d+) green \3\. To add them, which two numbers make 10 first\?$/.exec(Q))) {
+    const l = [N(m[2]), N(m[4]), N(m[5])], ten = [[0, 1], [0, 2], [1, 2]].filter(([i, j]) => l[i] + l[j] === 10);
+    return exactlyOne((o) => (ten.length ? ten.some(([i, j]) => o === `${l[i]} and ${l[j]}`) : o === "No two of them make 10"));
+  }
+  if ((m = /^(\w+) has (\d+), (\d+) and (\d+) ([\w ]+) in three bags\. (\w+) has (\d+), (\d+) and (\d+)\. Who has more \5, and how many more\?$/.exec(Q))) {
+    const a = N(m[2]) + N(m[3]) + N(m[4]), b = N(m[7]) + N(m[8]) + N(m[9]); return exactlyOne((o) => o === (a === b ? "They have the same number" : `${a > b ? m![1] : m![6]}, ${Math.abs(a - b)} more`));
+  }
+  if ((m = /^(\w+) says (\d+) \+ (\d+) = (\d+)\. Is \1 right\?$/.exec(Q))) {
+    const s = N(m[2]) + N(m[3]), ok = N(m[4]) === s; return exactlyOne((o) => { const f = /^(Yes|No): the sum is (\d+)$/.exec(o); expect(f, o).not.toBeNull(); return (f![1] === "Yes") === ok && N(f![2]) === s; });
+  }
+  if ((m = /^Which addition sentence describes the (blocks|picture|open number line|bar diagram)\?$/.exec(Q))) {
+    const ps = m[1] === "blocks" ? (() => { if (p?.kind !== "blocks2") throw new Error("no blocks"); expect(p.op).toBe("+"); return [10 * p.a[0] + p.a[1], 10 * p.b[0] + p.b[1]]; })()
+      : m[1] === "picture" ? rowsOf(p) : m[1] === "open number line" ? (() => { const l = lineOf(p); expect(l.shown).toBe(true); return [l.start, sum(l.steps)]; })()
+      : (() => { if (p?.kind !== "bar") throw new Error("no bar diagram"); expect(p.ask).toBe(-1); return p.parts; })();
+    return exactlyOne((o) => holds(o) && same(terms(o.split(" = ")[0]), ps));
+  }
+
   if (Q === "Which equation matches the bar diagram?") {
     if (p?.kind !== "bar") throw new Error("no bar diagram");
     const hidden = p.ask === -1 ? sum(p.parts) : p.parts[p.ask];
@@ -210,7 +336,7 @@ function checkG2(q: Question): boolean {
   if ((m = /^Which two numbers make (\d+)\? (.+)$/.exec(Q))) { const l = m[2].split(", ").map(N); return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); expect(l).toContain(x); expect(l).toContain(y); return x + y === N(m![1]); }); }
   if ((m = /^Which two sums both make (\d+)\?$/.exec(Q))) return exactlyOne((o) => pairOf(o).every((e) => val(e) === N(m![1])));
   if ((m = /^Two numbers make (\d+)\. One is (\d+) more than the other\. Which are they\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); return x + y === N(m![1]) && x - y === N(m![2]); });
-  if (Q === "Which three numbers make 10?") return exactlyOne((o) => { const l = o.split(", ").map(N); expect(l.length).toBe(3); return sum(l) === 10; });
+  if ((m = /^Which three numbers make (\d+)\?$/.exec(Q))) return exactlyOne((o) => { const l = o.split(", ").map(N); expect(l.length).toBe(3); return sum(l) === N(m![1]); });
   if ((m = /^Which is a way to make (\d+)( with three numbers)?\?$/.exec(Q))) return exactlyOne((o) => val(o) === N(m![1]) && (!m![2] || terms(o).length === 3));
   if ((m = /^Which is NOT a way to make (\d+)\?$/.exec(Q))) return exactlyOne((o) => val(o) !== N(m![1]));
   if ((m = /^(\d+) \+ (\d+) = (\d+)\. Which sum is also \3\?$/.exec(Q))) { expect(N(m[1]) + N(m[2])).toBe(N(m[3])); return exactlyOne((o) => val(o) === N(m![3])); }

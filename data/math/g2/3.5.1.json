@@ -1,0 +1,150 @@
+{
+  "id": "g2-3.5.1",
+  "number": "3.5.1",
+  "name": "Ways to make a number using addition",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ways to make a number",
+      "text": "Many additions make the same number. Check each: add the tens, add the ones, make a new ten when the ones make 10 or more. If one number grows, the other must shrink by as much."
+    },
+    {
+      "heading": "Example",
+      "text": "Tens that make 40: 10 and 30, 20 and 20 (30 and 10 is the same way): **2** ways."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is NOT a way to make 64?",
+          "answer": "51 + 23",
+          "wrong": [
+            {
+              "option": "12 + 52",
+              "text": "12 + 52 = 64: it is a way."
+            },
+            {
+              "option": "33 + 31",
+              "text": "33 + 31 = 64: it is a way."
+            },
+            {
+              "option": "52 + 12",
+              "text": "52 + 12 = 64: it is a way."
+            }
+          ],
+          "right": "51 + 23. It makes 74, not 64."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers make 63? 46, 56, 28, 17",
+          "answer": "46 and 17",
+          "wrong": [
+            {
+              "option": "56 and 17",
+              "text": "56 + 17 = 73, not 63."
+            },
+            {
+              "option": "28 and 17",
+              "text": "28 + 17 = 45, not 63."
+            },
+            {
+              "option": "56 and 28",
+              "text": "56 + 28 = 84, not 63."
+            }
+          ],
+          "right": "46 and 17. 46 + 17 = 63."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many ways can you make 60 by adding two of the numbers 10, 20, 30, 40, 50, 60, 70, 80, 90? A number may be used twice, and two numbers in the other order count as the same way.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Only 3: 10 + 50, 20 + 40, 30 + 30."
+            },
+            {
+              "option": "4",
+              "text": "Only 3: 10 + 50, 20 + 40, 30 + 30."
+            },
+            {
+              "option": "2",
+              "text": "There is one more: 10 + 50, 20 + 40, 30 + 30."
+            }
+          ],
+          "right": "3. 10 + 50, 20 + 40, 30 + 30 (30 + 30 uses one number twice)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which three numbers make 64?",
+          "answer": "18, 34, 12",
+          "wrong": [
+            {
+              "option": "37, 16, 13",
+              "text": "37 + 16 + 13 = 66, not 64."
+            },
+            {
+              "option": "16, 24, 14",
+              "text": "16 + 24 + 14 = 54, not 64."
+            },
+            {
+              "option": "15, 25, 34",
+              "text": "15 + 25 + 34 = 74, not 64."
+            }
+          ],
+          "right": "18, 34, 12. 18 + 34 + 12 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "37 + ___ + 17 = 70",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That leaves out the 17. 37 + 33 + 17 = 87, not 70."
+            },
+            {
+              "option": "53",
+              "text": "That leaves out the 37. 37 + 53 + 17 = 107, not 70."
+            },
+            {
+              "option": "13",
+              "text": "With 13: 37 + 13 + 17 = 67, not 70."
+            }
+          ],
+          "right": "16. 37 + 17 = 54, and 70 − 54 = 16: 37 + 16 + 17 = 70.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei makes 82 with 37 + 45. Ana starts with 40 instead of 37. What must Ana add to 40 to make 82?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "40 + 41 = 81, not 82."
+            },
+            {
+              "option": "48",
+              "text": "40 is 3 more than 37, so add 3 less, not 3 more."
+            },
+            {
+              "option": "52",
+              "text": "40 + 52 = 92, not 82."
+            }
+          ],
+          "right": "42. 40 is 3 more than 37, so add 3 less than 45: 40 + 42 = 82."
+        }
+      ]
+    }
+  ]
+}

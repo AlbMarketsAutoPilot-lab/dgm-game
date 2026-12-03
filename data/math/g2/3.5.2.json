@@ -1,0 +1,259 @@
+{
+  "id": "g2-3.5.2",
+  "number": "3.5.2",
+  "name": "Addition input/output tables - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Input and output tables",
+      "text": "The rule says what to add: each In number plus the rule is its Out number. A missing In: the Out take away the rule. No rule shown: find it from a full column, then use it."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule add 47: In 47, Out **94**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "72 + 13: the ones make a new ten, so 85."
+            },
+            {
+              "option": "86",
+              "text": "72 + 13 = 85, not 86."
+            },
+            {
+              "option": "84",
+              "text": "72 + 13 = 85, not 84."
+            }
+          ],
+          "right": "85. 72 + 13 = 85.",
+          "pic": {
+            "kind": "io",
+            "rule": 13,
+            "ins": [
+              18,
+              22,
+              48,
+              72
+            ],
+            "outs": [
+              31,
+              35,
+              61,
+              85
+            ],
+            "ask": [
+              "out",
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the rule of the table?",
+          "answer": "Add 16",
+          "wrong": [
+            {
+              "option": "Add 6",
+              "text": "11 + 6 = 17, not 27."
+            },
+            {
+              "option": "Add 26",
+              "text": "11 + 26 = 37, not 27."
+            },
+            {
+              "option": "Add 15",
+              "text": "11 + 15 = 26, not 27."
+            }
+          ],
+          "right": "Add 16. 11 + 16 = 27, 28 + 16 = 44, and so on.",
+          "pic": {
+            "kind": "io",
+            "ins": [
+              11,
+              28,
+              46,
+              58
+            ],
+            "outs": [
+              27,
+              44,
+              62,
+              74
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 + 34 = 46, not 56."
+            },
+            {
+              "option": "90",
+              "text": "The In number is the smaller one: take the rule away, do not add it."
+            },
+            {
+              "option": "23",
+              "text": "23 + 34 = 57, not 56."
+            }
+          ],
+          "right": "22. 22 + 34 = 56.",
+          "pic": {
+            "kind": "io",
+            "rule": 34,
+            "ins": [
+              22,
+              24,
+              29,
+              38
+            ],
+            "outs": [
+              56,
+              58,
+              63,
+              72
+            ],
+            "ask": [
+              "in",
+              0
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "96",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "78 + 18: the ones make a new ten, so 96."
+            },
+            {
+              "option": "97",
+              "text": "78 + 18 = 96, not 97."
+            },
+            {
+              "option": "95",
+              "text": "78 + 18 = 96, not 95."
+            }
+          ],
+          "right": "96. 78 + 18 = 96.",
+          "pic": {
+            "kind": "io",
+            "rule": 18,
+            "ins": [
+              44,
+              45,
+              69,
+              78
+            ],
+            "outs": [
+              62,
+              63,
+              87,
+              96
+            ],
+            "ask": [
+              "out",
+              3
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the rule first. Which number goes in the box with the question mark?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "49 + 26 = 75, not 85."
+            },
+            {
+              "option": "65",
+              "text": "49 + 26: the ones make a new ten, so 75."
+            },
+            {
+              "option": "76",
+              "text": "49 + 26 = 75, not 76."
+            }
+          ],
+          "right": "75. The rule is add 26: 51 + 26 = 77. 49 + 26 = 75.",
+          "pic": {
+            "kind": "io",
+            "ins": [
+              49,
+              51,
+              59,
+              71
+            ],
+            "outs": [
+              75,
+              77,
+              85,
+              97
+            ],
+            "ask": [
+              "out",
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One Out number does not follow the rule. Which one?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "12 + 27 = 39: it follows the rule."
+            },
+            {
+              "option": "56",
+              "text": "29 + 27 = 56: it follows the rule."
+            },
+            {
+              "option": "64",
+              "text": "37 + 27 = 64: it follows the rule."
+            }
+          ],
+          "right": "49. 21 + 27 = 48, not 49.",
+          "pic": {
+            "kind": "io",
+            "rule": 27,
+            "ins": [
+              12,
+              21,
+              29,
+              37
+            ],
+            "outs": [
+              39,
+              49,
+              56,
+              64
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

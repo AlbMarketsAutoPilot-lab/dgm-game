@@ -1171,6 +1171,19 @@ rules for M9:
   pairs, the leftover alone) and `array` (rows on strips, `cover` rows under a paper card); arrays also as answers.
   Checked at 390×844, 360×640 and 844×390. Test note: vitest keeps transformed files in `node_modules/.vitest-cache`;
   after new data files it must be deleted, or `import.meta.glob` in `course.ts` does not see them.
+- **Grade 2 Topic 3 "Add Within 100 Using Strategies"** (owner's list, 7 lessons 3-1 to 3-7, 9 chapters, and 4 "also
+  consider" titles made chapters: 3.2.2, 3.5.2, 3.6.2 and 3.7.2; 13 chapters 3.1.1 to 3.7.2; the topic name is enVision's, the owner's images do not show it). Grade 1 Topics 9, 10 and 16 already add
+  tens and ones on hundred charts and open number lines, break apart and make a ten, so Grade 2 goes further (Common
+  Core 2.NBT.B.5, 2.NBT.B.6, 2.NBT.B.9, 2.OA.A.1): sums of two two-digit numbers to 100 with a new ten, which addition
+  a count or a path did, chart pieces with one number shown, rules of patterns, open lines read backwards (the number
+  added, a hidden stop, the size of a jump, a wrong jump, stops on a ten), breaking apart to the next ten and the
+  mistake when a ten is forgotten, compensation both ways (give and take, both numbers changed, the jump back),
+  input/output tables (the rule, a missing In or Out, the Out that breaks the rule), one- and two-step stories, three
+  numbers with a ten to find, and sentences for stories and pictures (bars, blocks, open lines, things). New picture
+  `io` in `src/render/art-g2.ts` (rule line, In and Out rows, a red box asked). Open number lines past 20 keep their
+  stops in order with gaps 40 + 6 per step (at most 30 steps), so a long jump still fits a phone; Topics 1 and 2 (within
+  20) are drawn as before. Bars are 260 to 360 wide. `eqQ` takes the highest number (Topic 3 passes 100). Checked at
+  390×844, 360×640 and 844×390.
 - **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
   session" above.

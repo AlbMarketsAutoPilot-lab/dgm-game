@@ -1,0 +1,195 @@
+{
+  "id": "g2-3.2.1",
+  "number": "3.2.1",
+  "name": "Use number lines to add two-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "Jump the tens first, then the ones: 38 + 38 is +30 to 68, then +8 to 76. Or stop on a ten: +30 to 68, +2 to 70, +6 to 76. All the jumps together are the number added."
+    },
+    {
+      "heading": "Check the jumps",
+      "text": "The tens jump is the tens of the number added, the ones jumps make its ones. A missing jump or stop: what the other jumps leave."
+    },
+    {
+      "heading": "Example",
+      "text": "38 + 38 with a stop on a ten: **+30, +2, +6**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line adds 22 + 43. Where does the last jump land?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "The jumps are +40 and +3: 62, then 65, not 75."
+            },
+            {
+              "option": "66",
+              "text": "62 + 3 = 65, not 66."
+            },
+            {
+              "option": "64",
+              "text": "62 + 3 = 65, not 64."
+            }
+          ],
+          "right": "65. 22 + 40 = 62, then + 3 = 65.",
+          "pic": {
+            "kind": "open",
+            "start": 22,
+            "steps": [
+              40,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number was added to 34 on the open number line?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That leaves out the jump of 20: 20 + 6 + 1 = 27."
+            },
+            {
+              "option": "20",
+              "text": "That is only the first jump; add all the jumps: 20 + 6 + 1 = 27."
+            },
+            {
+              "option": "26",
+              "text": "20 + 6 + 1 = 27, not 26."
+            }
+          ],
+          "right": "27. The jumps are 20 + 6 + 1 = 27: 34 + 27 = 61.",
+          "pic": {
+            "kind": "open",
+            "start": 34,
+            "steps": [
+              20,
+              6,
+              1
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One stop on the open number line has no number. Which number goes there?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "55 + 5 = 60, not 59."
+            },
+            {
+              "option": "70",
+              "text": "55 + 5 = 60, not 70."
+            },
+            {
+              "option": "61",
+              "text": "55 + 5 = 60, not 61."
+            }
+          ],
+          "right": "60. 55 + 5 = 60, a ten; then 60 + 2 = 62.",
+          "pic": {
+            "kind": "open",
+            "start": 35,
+            "steps": [
+              20,
+              5,
+              2
+            ],
+            "end": true,
+            "hide": [
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line adds 13 to 59. How big is the jump with the question mark?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "3 + 12 = 15, not 13."
+            },
+            {
+              "option": "11",
+              "text": "3 + 11 = 14, not 13."
+            },
+            {
+              "option": "20",
+              "text": "1 + 2 = 3, and 3 + 20 is not 13."
+            }
+          ],
+          "right": "10. All the jumps add 13: 13 − 3 = 10.",
+          "pic": {
+            "kind": "open",
+            "start": 59,
+            "steps": [
+              10,
+              1,
+              2
+            ],
+            "end": true,
+            "askStep": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai adds 13 + 78 on an open number line with a jump of +60 and a jump of +8. Is one of the jumps wrong?",
+          "answer": "The +60: it should be +70",
+          "wrong": [
+            {
+              "option": "The +8: it should be +6",
+              "text": "With +6 the line ends at 79, not 91."
+            },
+            {
+              "option": "The +8: it should be +7",
+              "text": "With +7 the line ends at 80, not 91."
+            },
+            {
+              "option": "Both jumps are right",
+              "text": "13 + 60 + 8 = 81, not 91: a jump is wrong."
+            }
+          ],
+          "right": "The +60: it should be +70. 78 is 7 tens and 8 ones: jumps of +70 and +8 end at 91."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which jumps add 66 to 26 and stop on a ten on the way?",
+          "answer": "+60, +4, +2",
+          "wrong": [
+            {
+              "option": "+60, +4, +3",
+              "text": "60 + 4 + 3 = 67, not 66."
+            },
+            {
+              "option": "+60, +3, +3",
+              "text": "86 + 3 = 89: not a ten."
+            },
+            {
+              "option": "+70, +4, +2",
+              "text": "70 + 4 + 2 = 76, not 66."
+            }
+          ],
+          "right": "+60, +4, +2. 26 + 60 = 86, + 4 = 90, a ten, + 2 = 92."
+        }
+      ]
+    }
+  ]
+}

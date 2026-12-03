@@ -8,7 +8,7 @@ import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, t
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
 import { place } from "./art-place";
-import { bar, barCmp, open } from "./art-g2";
+import { bar, barCmp, io, open } from "./art-g2";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -100,6 +100,7 @@ export type CountPic =
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
   | { kind: "bar"; parts: number[]; ask: number }
   | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
+  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number] }
   | { kind: "pairs"; t: Thing; n: number }
   | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number };
 
@@ -728,6 +729,7 @@ export function countPic(p: CountPic): string {
     case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
     case "bar": return bar(p.parts, p.ask);
     case "barCmp": return barCmp(p.big, p.small, p.ask, p.names);
+    case "io": return io(p.rule, p.ins, p.outs, p.ask);
     case "pairs": return pairs(p.t, p.n);
     case "array": return array(p.t, p.rows, p.cols, p.cover);
   }

@@ -1,0 +1,176 @@
+{
+  "id": "g2-3.4.1",
+  "number": "3.4.1",
+  "name": "Use compensation to add on a number line - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compensation",
+      "text": "To add a number just under a ten, add the ten, then take back what was too much. 47 + 47: add 50 (97), then back 3: 94. On an open number line: a jump ahead, then a jump back."
+    },
+    {
+      "heading": "Example",
+      "text": "47 + 47 on an open number line: **+50, then back 3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line adds 29 + 19: ahead 20, then back 1. Where does the last jump land?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "29 + 20 = 49, not 39."
+            },
+            {
+              "option": "47",
+              "text": "49 − 1 = 48, not 47."
+            },
+            {
+              "option": "58",
+              "text": "29 + 20 = 49, not 59."
+            }
+          ],
+          "right": "48. 29 + 20 = 49, then back 1: 48.",
+          "pic": {
+            "kind": "open",
+            "start": 29,
+            "steps": [
+              20,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line jumps ahead, then back. Which number was added to 23?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "The jump of 1 goes back, so take it away: 40 − 1 = 39."
+            },
+            {
+              "option": "40",
+              "text": "That leaves out the jump back: 40 − 1 = 39."
+            },
+            {
+              "option": "29",
+              "text": "40 − 1 = 39, not 29."
+            }
+          ],
+          "right": "39. Ahead 40, back 1: 40 − 1 = 39, so 23 + 39 = 62.",
+          "pic": {
+            "kind": "open",
+            "start": 23,
+            "steps": [
+              40,
+              -1
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam adds 17 + 58 with a jump of +60. How far back is the jump with the question mark?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "60 − 3 = 57, not 58."
+            },
+            {
+              "option": "12",
+              "text": "60 − 12 = 48, not 58."
+            },
+            {
+              "option": "8",
+              "text": "60 − 8 = 52, not 58."
+            }
+          ],
+          "right": "2. 60 is 2 more than 58, so jump back 2: 77 − 2 = 75.",
+          "pic": {
+            "kind": "open",
+            "start": 17,
+            "steps": [
+              60,
+              -2
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which jumps add 39 to 34 with a jump of tens, then a jump back?",
+          "answer": "+40, −1",
+          "wrong": [
+            {
+              "option": "+40, +1",
+              "text": "40 + 1 = 41, not 39: the second jump goes back."
+            },
+            {
+              "option": "+50, −1",
+              "text": "50 − 1 = 49, not 39."
+            },
+            {
+              "option": "+40, −9",
+              "text": "40 − 9 = 31, not 39."
+            }
+          ],
+          "right": "+40, −1. 39 is 1 less than 40: 34 + 40 = 74, back 1 is 73."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which jumps add 59 to 23 with a jump of tens, then a jump back?",
+          "answer": "+60, −1",
+          "wrong": [
+            {
+              "option": "+70, −1",
+              "text": "70 − 1 = 69, not 59."
+            },
+            {
+              "option": "+60, −9",
+              "text": "60 − 9 = 51, not 59."
+            },
+            {
+              "option": "+50, −1",
+              "text": "50 − 1 = 49, not 59."
+            }
+          ],
+          "right": "+60, −1. 59 is 1 less than 60: 23 + 60 = 83, back 1 is 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei adds 59 + 19 with a jump of +20, then a jump of +1. Which jump is wrong?",
+          "answer": "The +1: it should be −1",
+          "wrong": [
+            {
+              "option": "The +20: it should be +10",
+              "text": "59 + 10 + 1 = 70, not 78."
+            },
+            {
+              "option": "The +20: it should be +30",
+              "text": "59 + 30 + 1 = 90, not 78."
+            },
+            {
+              "option": "Both jumps are right",
+              "text": "59 + 20 + 1 = 80, not 78."
+            }
+          ],
+          "right": "The +1: it should be −1. +20 is 1 too many, so the next jump goes back 1: 79 − 1 = 78."
+        }
+      ]
+    }
+  ]
+}
