@@ -1,0 +1,156 @@
+{
+  "id": "g1-9.5.2",
+  "number": "9.5.2",
+  "name": "Put numbers in order - up to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Putting numbers in order",
+      "text": "From least to greatest: start with the number with the fewest tens; for the same tens, the fewer ones first. From greatest to least, the other way. Each number must fit between its neighbours."
+    },
+    {
+      "heading": "Compare the tens first",
+      "text": "The number with more tens is greater, even when the other has more ones. When the tens are the same, the number with more ones is greater. A number with the same digits the other way round is not equal."
+    },
+    {
+      "heading": "Example",
+      "text": "From least to greatest: **9, 90, 100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "14, 34, 61, 94",
+          "wrong": [
+            {
+              "option": "61, 14, 34, 94",
+              "text": "That puts the ones in order. Compare the tens first, then the ones."
+            },
+            {
+              "option": "14, 34, 94, 61",
+              "text": "94 and 61 are in the wrong order. 94 has 9 tens and 61 has 6 tens, so 94 is greater."
+            },
+            {
+              "option": "14, 61, 34, 94",
+              "text": "61 and 34 are in the wrong order. 61 has 6 tens and 34 has 3 tens, so 61 is greater."
+            }
+          ],
+          "right": "14, 34, 61, 94. Compare the tens first, then the ones: from least to greatest."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "These numbers are in order from least to greatest: 15, 28, ___, 47. Which number can go in the blank?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "93",
+              "text": "93 is greater than 47. 93 has 9 tens and 47 has 4 tens, so 93 is greater."
+            },
+            {
+              "option": "48",
+              "text": "48 is greater than 47. 48 and 47 both have 4 tens, and 8 ones is more than 7, so 48 is greater."
+            },
+            {
+              "option": "25",
+              "text": "25 is less than 28. 28 and 25 both have 2 tens, and 8 ones is more than 5, so 28 is greater."
+            }
+          ],
+          "right": "39. 39 is greater than 28 and less than 47.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list is in order from greatest to least?",
+          "answer": "93, 91, 84, 12",
+          "wrong": [
+            {
+              "option": "84, 93, 12, 91",
+              "text": "That puts the ones in order. Compare the tens first, then the ones."
+            },
+            {
+              "option": "91, 93, 84, 12",
+              "text": "91 and 93 are in the wrong order. 93 and 91 both have 9 tens, and 3 ones is more than 1, so 93 is greater."
+            },
+            {
+              "option": "93, 84, 91, 12",
+              "text": "84 and 91 are in the wrong order. 91 has 9 tens and 84 has 8 tens, so 91 is greater."
+            }
+          ],
+          "right": "93, 91, 84, 12. Compare the tens first, then the ones: from greatest to least."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put 41, 67, 69 and 36 in order from least to greatest. Which number comes second?",
+          "answer": "41",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "In order: 36, 41, 67, 69. 36 comes first, not second."
+            },
+            {
+              "option": "67",
+              "text": "In order: 36, 41, 67, 69. 67 comes third, not second."
+            },
+            {
+              "option": "69",
+              "text": "In order: 36, 41, 67, 69. 69 comes fourth, not second."
+            }
+          ],
+          "right": "41. In order from least to greatest: 36, 41, 67, 69.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "56, 57, 58, 85",
+          "wrong": [
+            {
+              "option": "85, 56, 57, 58",
+              "text": "That puts the ones in order. Compare the tens first, then the ones."
+            },
+            {
+              "option": "56, 57, 85, 58",
+              "text": "85 and 58 are in the wrong order. 85 has 8 tens and 58 has 5 tens, so 85 is greater."
+            },
+            {
+              "option": "85, 58, 57, 56",
+              "text": "That is from greatest to least."
+            }
+          ],
+          "right": "56, 57, 58, 85. Compare the tens first, then the ones: from least to greatest."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These numbers are in order from greatest to least: 37, 23, ___, 17. Which number can go in the blank?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is less than 17. 17 and 12 both have 1 ten, and 7 ones is more than 2, so 17 is greater."
+            },
+            {
+              "option": "24",
+              "text": "24 is greater than 23. 24 and 23 both have 2 tens, and 4 ones is more than 3, so 24 is greater."
+            },
+            {
+              "option": "17",
+              "text": "17 is not greater than 17: it is the same number."
+            }
+          ],
+          "right": "21. 21 is greater than 17 and less than 23.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

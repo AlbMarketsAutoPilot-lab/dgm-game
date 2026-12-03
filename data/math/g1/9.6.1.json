@@ -1,0 +1,155 @@
+{
+  "id": "g1-9.6.1",
+  "number": "9.6.1",
+  "name": "Guess the number",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Clues",
+      "text": "A clue tells something about the number: how many tens or ones, or what it is greater or less than. The number must fit every clue, not only one. Check each answer with each clue."
+    },
+    {
+      "heading": "Example",
+      "text": "I am greater than 100 and less than 102: I am **101**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Guess my number. I am greater than 60 and less than 70. I have 1 one. What number am I?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "62 does not fit every clue: 62 has 2 ones, not 1."
+            },
+            {
+              "option": "51",
+              "text": "51 does not fit every clue: 51 is not greater than 60."
+            },
+            {
+              "option": "63",
+              "text": "63 does not fit every clue: 63 has 3 ones, not 1."
+            }
+          ],
+          "right": "61. 61 fits every clue: it is greater than 60 and less than 70; it has 1 one.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Guess my number. I have 5 tens. I am greater than 56 and less than 58. What number am I?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "58 does not fit every clue: 58 is not less than 58."
+            },
+            {
+              "option": "56",
+              "text": "56 does not fit every clue: 56 is not greater than 56."
+            },
+            {
+              "option": "55",
+              "text": "55 does not fit every clue: 55 is not greater than 56."
+            }
+          ],
+          "right": "57. 57 fits every clue: it has 5 tens; it is greater than 56 and less than 58.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Guess my number. I have 5 tens. My ones digit is 3 more than my tens digit. What number am I?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "47 does not fit every clue: 47 has 4 tens, not 5."
+            },
+            {
+              "option": "57",
+              "text": "57 does not fit every clue: in 57, the ones digit is not 3 more than the tens digit."
+            },
+            {
+              "option": "59",
+              "text": "59 does not fit every clue: in 59, the ones digit is not 3 more than the tens digit."
+            }
+          ],
+          "right": "58. 58 fits every clue: it has 5 tens; its ones digit is 3 more than its tens digit.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Guess my number. My two digits are the same. I am greater than 19 and less than 23. What number am I?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "21 does not fit every clue: the two digits of 21 are not the same."
+            },
+            {
+              "option": "11",
+              "text": "11 does not fit every clue: 11 is not greater than 19."
+            },
+            {
+              "option": "20",
+              "text": "20 does not fit every clue: the two digits of 20 are not the same."
+            }
+          ],
+          "right": "22. 22 fits every clue: its two digits are the same; it is greater than 19 and less than 23.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Guess my number. I am greater than 59 and less than 76. I have 8 ones. What number am I?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "67 does not fit every clue: 67 has 7 ones, not 8."
+            },
+            {
+              "option": "58",
+              "text": "58 does not fit every clue: 58 is not greater than 59."
+            },
+            {
+              "option": "69",
+              "text": "69 does not fit every clue: 69 has 9 ones, not 8."
+            }
+          ],
+          "right": "68. 68 fits every clue: it is greater than 59 and less than 76; it has 8 ones.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Guess my number. My ones digit is 4 more than my tens digit. I am greater than 55 and less than 63. What number am I?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "48 does not fit every clue: 48 is not greater than 55."
+            },
+            {
+              "option": "58",
+              "text": "58 does not fit every clue: in 58, the ones digit is not 4 more than the tens digit."
+            },
+            {
+              "option": "60",
+              "text": "60 does not fit every clue: in 60, the ones digit is not 4 more than the tens digit."
+            }
+          ],
+          "right": "59. 59 fits every clue: its ones digit is 4 more than its tens digit; it is greater than 55 and less than 63.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

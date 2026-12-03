@@ -1,0 +1,166 @@
+{
+  "id": "g1-9.5.1",
+  "number": "9.5.1",
+  "name": "Comparison word problems - up to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Comparing in stories",
+      "text": "More means a greater number; fewer means a smaller number. \"Could have\" means many numbers work: choose the one that fits. More than one number but fewer than another means between them. On a number line, greater numbers are to the right."
+    },
+    {
+      "heading": "Example",
+      "text": "Lea has 100 beads and Kai has fewer. Kai could have **99**, but not 100 or 101."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 88 shells. Mei has fewer shells than Lea. How many shells could Mei have?",
+          "answer": "83",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "88 is as many as Lea has, not fewer."
+            },
+            {
+              "option": "90",
+              "text": "90 is greater than 88: Mei would have more than Lea."
+            },
+            {
+              "option": "98",
+              "text": "98 is greater than 88: Mei would have more than Lea."
+            }
+          ],
+          "right": "83. 83 is less than 88, so Mei would have fewer than Lea.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 49 lanterns. Ana has more lanterns than Lea. How many lanterns could Ana have?",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "49 is as many as Lea has, not more."
+            },
+            {
+              "option": "39",
+              "text": "39 is less than 49: Ana would have fewer than Lea."
+            },
+            {
+              "option": "31",
+              "text": "31 is less than 49: Ana would have fewer than Lea."
+            }
+          ],
+          "right": "53. 53 is greater than 49, so Ana would have more than Lea.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has more stickers than Tao but fewer than Ana. Tao has 52 stickers and Ana has 63. How many stickers could Lea have?",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "26 is less than 52. 52 has 5 tens and 26 has 2 tens, so 52 is greater."
+            },
+            {
+              "option": "63",
+              "text": "63 is not less than 63: it is the same number."
+            },
+            {
+              "option": "51",
+              "text": "51 is less than 52. 52 and 51 both have 5 tens, and 2 ones is more than 1, so 52 is greater."
+            }
+          ],
+          "right": "62. 62 is greater than 52 and less than 63.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dot shows Tao's score. Lea scored more points than Tao. What could Lea's score be?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "56 is Tao's score: the dot is on 56."
+            },
+            {
+              "option": "52",
+              "text": "52 is less than 56: on a number line it is to the left of the dot."
+            },
+            {
+              "option": "55",
+              "text": "55 is less than 56: on a number line it is to the left of the dot."
+            }
+          ],
+          "right": "57. The dot is on 56. 57 is greater than 56: right of the dot.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 50,
+            "to": 60,
+            "labels": [
+              50,
+              55,
+              60
+            ],
+            "box": -1,
+            "dot": 56
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 70 shells. Sam has 10 fewer than Mei. Kai has 62 and Tao has 79. Who has the fewest shells?",
+          "answer": "Sam",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "Mei has 70, and Sam has 10 fewer than 70: 60. 70 has 7 tens and 60 has 6 tens, so 70 is greater."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai has 62, and Sam has 10 fewer than 70: 60. 62 and 60 both have 6 tens, and 2 ones is more than 0, so 62 is greater."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao has 79, and Sam has 10 fewer than 70: 60. 79 has 7 tens and 60 has 6 tens, so 79 is greater."
+            }
+          ],
+          "right": "Sam. Sam has 10 fewer than 70: 60: the least number of the four."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has more stickers than Mei but fewer than Lea. Mei has 21 stickers and Lea has 23. How many stickers could Ana have?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "23 is not less than 23: it is the same number."
+            },
+            {
+              "option": "26",
+              "text": "26 is greater than 23. 26 and 23 both have 2 tens, and 6 ones is more than 3, so 26 is greater."
+            },
+            {
+              "option": "18",
+              "text": "18 is less than 21. 21 has 2 tens and 18 has 1 ten, so 21 is greater."
+            }
+          ],
+          "right": "22. 22 is greater than 21 and less than 23.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

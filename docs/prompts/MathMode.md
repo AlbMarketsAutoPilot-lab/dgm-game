@@ -1050,6 +1050,13 @@ rules for M9:
   (3 tens and 14 ones), regrouping (4 tens and 13 ones, bags and loose things) and "which is NOT" questions. New in
   the pictures: a gold dot on the number line (`line` with `dot`). Picture answers of 6 rods or more are now shown
   one per row, so the rods stay countable on a phone.
+- **Grade 1, Topic 9 "Compare Two-Digit Numbers"** (owner's list, 9 chapters 9.1.1 to 9.6.1, none created; the
+  title of 9.4.2 was cut off in the image and was taken as "Symbols with models"). Grade 1 goes past Kindergarten's
+  numbers to 20 (Common Core 1.NBT.B.3, 1.NBT.C.5): 1 and 10 more or less (start unknown, stories, chains), moves and
+  columns on the hundred chart, comparing by tens first (traps: swapped digits, more ones but fewer tens), the
+  missing digit or number in a comparison, the words greater, less and equal, the symbols >, < and = read both ways,
+  "could" stories with a number line, numbers in order and "guess my number" from clues (each wrong answer breaks one
+  clue). New picture in `src/render/art-count.ts`: `blocks2` (two sets of rods and cubes with an empty box between).
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

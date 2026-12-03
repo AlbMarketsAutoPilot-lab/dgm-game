@@ -1,0 +1,155 @@
+{
+  "id": "g1-9.3.2",
+  "number": "9.3.2",
+  "name": "Compare numbers up to 100 using words",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare the tens first",
+      "text": "The number with more tens is greater, even when the other has more ones. When the tens are the same, the number with more ones is greater. A number with the same digits the other way round is not equal."
+    },
+    {
+      "heading": "Greater than, less than, equal to",
+      "text": "Read from left to right: the first number is greater than, less than or equal to the second. If a number is greater than another, the other is less than it."
+    },
+    {
+      "heading": "Example",
+      "text": "100 is greater than 99, so 99 is **less than** 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number makes the sentence true? 68 is less than ___.",
+          "answer": "81",
+          "wrong": [
+            {
+              "option": "68",
+              "text": "68 is equal to 68, not less than it."
+            },
+            {
+              "option": "58",
+              "text": "68 is not less than 58. 68 has 6 tens and 58 has 5 tens, so 68 is greater."
+            },
+            {
+              "option": "51",
+              "text": "68 is not less than 51. 68 has 6 tens and 51 has 5 tens, so 68 is greater."
+            }
+          ],
+          "right": "81. 68 is less than 81. 81 has 8 tens and 68 has 6 tens, so 81 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which makes the sentence true? 74 is equal to ___.",
+          "answer": "7 tens and 4 ones",
+          "wrong": [
+            {
+              "option": "8 tens and 4 ones",
+              "text": "8 tens and 4 ones is 84, not 74."
+            },
+            {
+              "option": "4 tens and 7 ones",
+              "text": "4 tens and 7 ones is 47: the tens and the ones are swapped."
+            },
+            {
+              "option": "7 tens and 5 ones",
+              "text": "7 tens and 5 ones is 75, not 74."
+            }
+          ],
+          "right": "7 tens and 4 ones. 7 tens and 4 ones is 74, the same number: equal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number makes the sentence true? 48 is greater than ___.",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "84",
+              "text": "48 is not greater than 84. 84 has 8 tens and 48 has 4 tens, so 84 is greater."
+            },
+            {
+              "option": "48",
+              "text": "48 is equal to 48, not greater than it."
+            },
+            {
+              "option": "49",
+              "text": "48 is not greater than 49. 49 and 48 both have 4 tens, and 9 ones is more than 8, so 49 is greater."
+            }
+          ],
+          "right": "46. 48 is greater than 46. 48 and 46 both have 4 tens, and 8 ones is more than 6, so 48 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words make the sentence true? 59 ___ 60.",
+          "answer": "is less than",
+          "wrong": [
+            {
+              "option": "is equal to",
+              "text": "59 is not equal to 60. 60 has 6 tens and 59 has 5 tens, so 60 is greater."
+            },
+            {
+              "option": "is 10 more than",
+              "text": "10 more than 60 is 70, not 59."
+            },
+            {
+              "option": "is greater than",
+              "text": "59 is not greater than 60. 60 has 6 tens and 59 has 5 tens, so 60 is greater."
+            }
+          ],
+          "right": "is less than. 60 has 6 tens and 59 has 5 tens, so 60 is greater."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these sentences is true?",
+          "answer": "44 is greater than 43.",
+          "wrong": [
+            {
+              "option": "69 is equal to 96.",
+              "text": "Not true: 69 and 96 have the same digits, but 96 has 9 tens and 69 has 6 tens, so 96 is greater."
+            },
+            {
+              "option": "69 is greater than 96.",
+              "text": "Not true: 96 has 9 tens and 69 has 6 tens, so 96 is greater."
+            },
+            {
+              "option": "43 is greater than 44.",
+              "text": "Not true: 44 and 43 both have 4 tens, and 4 ones is more than 3, so 44 is greater."
+            }
+          ],
+          "right": "44 is greater than 43. 44 and 43 both have 4 tens, and 4 ones is more than 3, so 44 is greater."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words make the sentence true? 67 ___ 60.",
+          "answer": "is greater than",
+          "wrong": [
+            {
+              "option": "is equal to",
+              "text": "67 is not equal to 60. 67 and 60 both have 6 tens, and 7 ones is more than 0, so 67 is greater."
+            },
+            {
+              "option": "is 10 more than",
+              "text": "10 more than 60 is 70, not 67."
+            },
+            {
+              "option": "is less than",
+              "text": "67 is not less than 60. 67 and 60 both have 6 tens, and 7 ones is more than 0, so 67 is greater."
+            }
+          ],
+          "right": "is greater than. 67 and 60 both have 6 tens, and 7 ones is more than 0, so 67 is greater."
+        }
+      ]
+    }
+  ]
+}

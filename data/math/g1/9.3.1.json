@@ -1,0 +1,155 @@
+{
+  "id": "g1-9.3.1",
+  "number": "9.3.1",
+  "name": "Use place value to compare numbers up to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare the tens first",
+      "text": "The number with more tens is greater, even when the other has more ones. When the tens are the same, the number with more ones is greater. A number with the same digits the other way round is not equal."
+    },
+    {
+      "heading": "Example",
+      "text": "80 and 8: 80 has 8 tens and 8 has 0 tens, so **80** is greater."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is the greatest? 94, 61, 34, 14",
+          "answer": "94",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "94 has 9 tens and 61 has 6 tens, so 94 is greater."
+            },
+            {
+              "option": "34",
+              "text": "94 has 9 tens and 34 has 3 tens, so 94 is greater."
+            },
+            {
+              "option": "14",
+              "text": "94 has 9 tens and 14 has 1 ten, so 94 is greater."
+            }
+          ],
+          "right": "94. Compare the tens first, then the ones: 94 is the greatest of the four.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is greater than 58 but less than 66?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "95",
+              "text": "95 is greater than 66. 95 has 9 tens and 66 has 6 tens, so 95 is greater."
+            },
+            {
+              "option": "69",
+              "text": "69 is greater than 66. 69 and 66 both have 6 tens, and 9 ones is more than 6, so 69 is greater."
+            },
+            {
+              "option": "56",
+              "text": "56 is less than 58. 58 and 56 both have 5 tens, and 8 ones is more than 6, so 58 is greater."
+            }
+          ],
+          "right": "59. 59 is greater than 58 and less than 66.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is the greatest? 76, 33, 21, 73",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "76 has 7 tens and 33 has 3 tens, so 76 is greater."
+            },
+            {
+              "option": "21",
+              "text": "76 has 7 tens and 21 has 2 tens, so 76 is greater."
+            },
+            {
+              "option": "73",
+              "text": "76 and 73 both have 7 tens, and 6 ones is more than 3, so 76 is greater."
+            }
+          ],
+          "right": "76. Compare the tens first, then the ones: 76 is the greatest of the four.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digit makes this true? 6___ is less than 67.",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "67 is equal to 67, not less than it."
+            },
+            {
+              "option": "8",
+              "text": "68 is greater than 67. 68 and 67 both have 6 tens, and 8 ones is more than 7, so 68 is greater."
+            },
+            {
+              "option": "9",
+              "text": "69 is greater than 67. 69 and 67 both have 6 tens, and 9 ones is more than 7, so 69 is greater."
+            }
+          ],
+          "right": "0. 60 is less than 67. 67 and 60 both have 6 tens, and 7 ones is more than 0, so 67 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is the least? 38, 18, 81, 83",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "38 has 3 tens and 18 has 1 ten, so 38 is greater."
+            },
+            {
+              "option": "81",
+              "text": "81 has 8 tens and 18 has 1 ten, so 81 is greater."
+            },
+            {
+              "option": "83",
+              "text": "83 has 8 tens and 18 has 1 ten, so 83 is greater."
+            }
+          ],
+          "right": "18. Compare the tens first, then the ones: 18 is the least of the four.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit makes this true? ___8 is greater than 68.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "68 is equal to 68, not greater than it."
+            },
+            {
+              "option": "2",
+              "text": "28 is less than 68. 68 has 6 tens and 28 has 2 tens, so 68 is greater."
+            },
+            {
+              "option": "1",
+              "text": "18 is less than 68. 68 has 6 tens and 18 has 1 ten, so 68 is greater."
+            }
+          ],
+          "right": "7. 78 is greater than 68. 78 has 7 tens and 68 has 6 tens, so 78 is greater.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "g1-9.4.2",
+  "number": "9.4.2",
+  "name": "Compare numbers up to 100 using symbols with models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The symbols >, < and =",
+      "text": "> means is greater than; < means is less than; = means is equal to. The open side always faces the greater number. Read from left to right."
+    },
+    {
+      "heading": "Comparing blocks",
+      "text": "Count the rods for the tens and the single cubes for the ones. More blocks in all does not mean greater: the side with more rods is greater."
+    },
+    {
+      "heading": "Example",
+      "text": "10 rods and 9 rods: 100 **>** 90."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the blocks on each side. Which comparison is true?",
+          "answer": "29 < 64",
+          "wrong": [
+            {
+              "option": "29 = 64",
+              "text": "Not true: 29 = 64 says 29 is equal to 64. 64 has 6 tens and 29 has 2 tens, so 64 is greater."
+            },
+            {
+              "option": "29 > 64",
+              "text": "Not true: 29 > 64 says 29 is greater than 64. 64 has 6 tens and 29 has 2 tens, so 64 is greater."
+            },
+            {
+              "option": "64 < 29",
+              "text": "Not true: 64 < 29 says 64 is less than 29. 64 has 6 tens and 29 has 2 tens, so 64 is greater."
+            }
+          ],
+          "right": "29 < 64. On the left, 2 rods and 9 cubes: 29. On the right, 6 rods and 4 cubes: 64. 64 has 6 tens and 29 has 2 tens, so 64 is greater. The open side of > or < faces the greater number.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              9
+            ],
+            "b": [
+              6,
+              4
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which blocks make this true? ___ > 24",
+          "answer": "3 rods and 3 cubes",
+          "wrong": [
+            {
+              "option": "2 rods and 4 cubes",
+              "text": "These blocks show 24, equal to 24."
+            },
+            {
+              "option": "1 rod and 4 cubes",
+              "text": "These blocks show 14. 24 has 2 tens and 14 has 1 ten, so 24 is greater."
+            },
+            {
+              "option": "1 rod and 3 cubes",
+              "text": "These blocks show 13. 24 has 2 tens and 13 has 1 ten, so 24 is greater."
+            }
+          ],
+          "right": "3 rods and 3 cubes. These blocks show 33, and 33 is greater than 24.",
+          "optionPics": {
+            "3 rods and 3 cubes": {
+              "kind": "blocks",
+              "tens": 3,
+              "ones": 3,
+              "slots": 9
+            },
+            "2 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 2,
+              "ones": 4,
+              "slots": 9
+            },
+            "1 rod and 4 cubes": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 4,
+              "slots": 9
+            },
+            "1 rod and 3 cubes": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 3,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the blocks on each side. Which comparison is true?",
+          "answer": "56 < 58",
+          "wrong": [
+            {
+              "option": "56 > 58",
+              "text": "Not true: 56 > 58 says 56 is greater than 58. 58 and 56 both have 5 tens, and 8 ones is more than 6, so 58 is greater."
+            },
+            {
+              "option": "58 = 56",
+              "text": "Not true: 58 = 56 says 58 is equal to 56. 58 and 56 both have 5 tens, and 8 ones is more than 6, so 58 is greater."
+            },
+            {
+              "option": "58 < 56",
+              "text": "Not true: 58 < 56 says 58 is less than 56. 58 and 56 both have 5 tens, and 8 ones is more than 6, so 58 is greater."
+            }
+          ],
+          "right": "56 < 58. On the left, 5 rods and 6 cubes: 56. On the right, 5 rods and 8 cubes: 58. 58 and 56 both have 5 tens, and 8 ones is more than 6, so 58 is greater. The open side of > or < faces the greater number.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              5,
+              6
+            ],
+            "b": [
+              5,
+              8
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks make this true? ___ < 72",
+          "answer": "5 rods and 4 cubes",
+          "wrong": [
+            {
+              "option": "7 rods and 2 cubes",
+              "text": "These blocks show 72, equal to 72."
+            },
+            {
+              "option": "8 rods and 3 cubes",
+              "text": "These blocks show 83. 83 has 8 tens and 72 has 7 tens, so 83 is greater."
+            },
+            {
+              "option": "7 rods and 4 cubes",
+              "text": "These blocks show 74. 74 and 72 both have 7 tens, and 4 ones is more than 2, so 74 is greater."
+            }
+          ],
+          "right": "5 rods and 4 cubes. These blocks show 54, and 54 is less than 72.",
+          "optionPics": {
+            "5 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 4,
+              "slots": 9
+            },
+            "7 rods and 2 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 2,
+              "slots": 9
+            },
+            "8 rods and 3 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 3,
+              "slots": 9
+            },
+            "7 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 4,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the blocks on each side. Which comparison is true?",
+          "answer": "50 > 49",
+          "wrong": [
+            {
+              "option": "49 = 50",
+              "text": "Not true: 49 = 50 says 49 is equal to 50. 50 has 5 tens and 49 has 4 tens, so 50 is greater."
+            },
+            {
+              "option": "50 < 49",
+              "text": "Not true: 50 < 49 says 50 is less than 49. 50 has 5 tens and 49 has 4 tens, so 50 is greater."
+            },
+            {
+              "option": "49 > 50",
+              "text": "Not true: 49 > 50 says 49 is greater than 50. 50 has 5 tens and 49 has 4 tens, so 50 is greater."
+            }
+          ],
+          "right": "50 > 49. On the left, 4 rods and 9 cubes: 49. On the right, 5 rods and 0 cubes: 50. 50 has 5 tens and 49 has 4 tens, so 50 is greater. The open side of > or < faces the greater number.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              9
+            ],
+            "b": [
+              5,
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which blocks make this true? ___ = 88",
+          "answer": "8 rods and 8 cubes",
+          "wrong": [
+            {
+              "option": "8 rods and 7 cubes",
+              "text": "These blocks show 87. 88 and 87 both have 8 tens, and 8 ones is more than 7, so 88 is greater."
+            },
+            {
+              "option": "7 rods and 8 cubes",
+              "text": "These blocks show 78. 88 has 8 tens and 78 has 7 tens, so 88 is greater."
+            },
+            {
+              "option": "8 rods and 9 cubes",
+              "text": "These blocks show 89. 89 and 88 both have 8 tens, and 9 ones is more than 8, so 89 is greater."
+            }
+          ],
+          "right": "8 rods and 8 cubes. These blocks show 88, and 88 is equal to 88.",
+          "optionPics": {
+            "8 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 8,
+              "slots": 9
+            },
+            "8 rods and 7 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 7,
+              "slots": 9
+            },
+            "7 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 8,
+              "slots": 9
+            },
+            "8 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 9,
+              "slots": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g1-9.1.1",
+  "number": "9.1.1",
+  "name": "One or ten more/less",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "1 more, 1 less, 10 more, 10 less",
+      "text": "1 more or 1 less changes the ones. 10 more or 10 less changes the tens, and the ones stay the same. After a 9, 1 more makes the next ten; from a ten, 1 less ends in 9. When the start is missing, go back the other way."
+    },
+    {
+      "heading": "Example",
+      "text": "1 less than 100 is **99**, and 10 less than 100 is **90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "59 + 10 = ___",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "That is 20 more: the tens digit changes by one only."
+            },
+            {
+              "option": "49",
+              "text": "That is 10 less. Adding 10 makes a number greater."
+            },
+            {
+              "option": "60",
+              "text": "That is 1 more. 10 more: the tens digit goes up by one and the ones stay 9."
+            }
+          ],
+          "right": "69. 59 is 5 tens and 9 ones; 10 more is 6 tens and 9 ones: 69."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 48 mooncakes. Mei has 10 more mooncakes than Kai. How many mooncakes does Mei have?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "That is 1 more, not 10 more."
+            },
+            {
+              "option": "48",
+              "text": "48 is how many Kai has. Mei has 10 more."
+            },
+            {
+              "option": "68",
+              "text": "That is 20 more: 10 more changes the tens digit by one."
+            }
+          ],
+          "right": "58. 10 more than 48: the tens go up by one and the ones stay 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "44 − 10 = ___",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "The ones stay the same: 44 has 4 ones, and so has 34."
+            },
+            {
+              "option": "43",
+              "text": "That is 1 less. 10 less: the tens digit goes down by one and the ones stay 4."
+            },
+            {
+              "option": "24",
+              "text": "That is 20 less: the tens digit changes by one only."
+            }
+          ],
+          "right": "34. 44 is 4 tens and 4 ones; 10 less is 3 tens and 4 ones: 34."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10 less than ___ is 42.",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "10 less than 62 is 52, not 42. Go back only 10 from 42."
+            },
+            {
+              "option": "42",
+              "text": "10 less than 42 is 32, not 42. The blank is the number you start from."
+            },
+            {
+              "option": "43",
+              "text": "10 less than 43 is 33, not 42. Go back 10, not 1."
+            }
+          ],
+          "right": "52. 10 less than 52 is 42: the tens go down by one and the ones stay the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 60. Find 10 less, then 1 less. Which number do you get?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "After 10 less, find 1 less, not 1 more."
+            },
+            {
+              "option": "69",
+              "text": "First find 10 less, not 10 more."
+            },
+            {
+              "option": "50",
+              "text": "50 is only 10 less. Then find 1 less."
+            }
+          ],
+          "right": "49. 10 less than 60 is 50; 1 less than 50 is 49."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are 1 more and 10 more than 59?",
+          "answer": "60 and 69",
+          "wrong": [
+            {
+              "option": "60 and 70",
+              "text": "70 is 11 more than 59: 10 more keeps the ones the same."
+            },
+            {
+              "option": "58 and 49",
+              "text": "Those are 1 less and 10 less than 59."
+            },
+            {
+              "option": "69 and 60",
+              "text": "That swaps them: 1 more changes the ones, 10 more changes the tens."
+            }
+          ],
+          "right": "60 and 69. 1 more than 59 is 60; 10 more than 59 is 69: the tens go up by one."
+        }
+      ]
+    }
+  ]
+}

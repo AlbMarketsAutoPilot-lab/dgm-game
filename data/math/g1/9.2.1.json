@@ -1,0 +1,194 @@
+{
+  "id": "g1-9.2.1",
+  "number": "9.2.1",
+  "name": "Hundred chart",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The hundred chart",
+      "text": "Along a row each box is 1 more than the box on its left. Down a column each box is 10 more than the box above it, so all the numbers of a column end in the same digit. One row down and one box to the right is 11 more; one row down and one box to the left is 9 more."
+    },
+    {
+      "heading": "Example",
+      "text": "From 5, one row down is **15**, and two rows down is **25**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Move 1 row down and 1 box to the left. Where do you land?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "That swaps the rows and the boxes. Each row down is 10 more; each box to the right is 1 more."
+            },
+            {
+              "option": "74",
+              "text": "That goes to the right, not to the left."
+            },
+            {
+              "option": "73",
+              "text": "You left out the box. 1 row down is 10 more: 73; 1 box to the left takes away 1: 72."
+            }
+          ],
+          "right": "72. 1 row down is 10 more: 73; 1 box to the left takes away 1: 72.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              63
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "On the hundred chart, which number is in the same column as 27?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 has the digits of 27 the other way round. The numbers of a column all end in 7."
+            },
+            {
+              "option": "38",
+              "text": "38 is one row down and one box to the right. The numbers of a column all end in 7."
+            },
+            {
+              "option": "26",
+              "text": "26 is in the column on the left: 1 less."
+            }
+          ],
+          "right": "17. Down a column each number is 10 more than the one above it, so the numbers of a column all end in 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three boxes in one column are empty. Which numbers go in them?",
+          "answer": "14, 24, 34",
+          "wrong": [
+            {
+              "option": "13, 23, 33",
+              "text": "Those are in the column on the left. The first empty box is right below 4."
+            },
+            {
+              "option": "15, 25, 35",
+              "text": "Those are in the next column. The first empty box is right below 4."
+            },
+            {
+              "option": "14, 15, 16",
+              "text": "Those count by ones. Down a column, each box is 10 more than the box above it."
+            }
+          ],
+          "right": "14, 24, 34. The box above the first empty box holds 4; each box down is 10 more.",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              14,
+              24,
+              34
+            ],
+            "mark": [],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at the shaded number. Move 2 rows up and 2 boxes to the left. Where do you land?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That goes to the right, not to the left."
+            },
+            {
+              "option": "78",
+              "text": "You left out the boxes. 2 rows up is 20 less: 78; 2 boxes to the left takes away 2: 76."
+            },
+            {
+              "option": "96",
+              "text": "You left out the rows. 2 rows up is 20 less: 78; 2 boxes to the left takes away 2: 76."
+            }
+          ],
+          "right": "76. 2 rows up is 20 less: 78; 2 boxes to the left takes away 2: 76.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              98
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shaded numbers make a pattern. Which number comes next in the pattern?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "That goes down and to the left. The pattern goes down and to the right."
+            },
+            {
+              "option": "79",
+              "text": "That skips a row. Each shaded number is only one row below the one before it."
+            },
+            {
+              "option": "68",
+              "text": "68 is straight down. The pattern also moves one box to the right each time."
+            }
+          ],
+          "right": "69. Each shaded number is one row down (10 more) and one box to the right (1 more): 11 more each time.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              36,
+              47,
+              58
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at the shaded number. Move 4 rows up and 2 boxes to the left. Where do you land?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "You left out the rows. 4 rows up is 40 less: 19; 2 boxes to the left takes away 2: 17."
+            },
+            {
+              "option": "19",
+              "text": "You left out the boxes. 4 rows up is 40 less: 19; 2 boxes to the left takes away 2: 17."
+            },
+            {
+              "option": "35",
+              "text": "That swaps the rows and the boxes. Each row down is 10 more; each box to the right is 1 more."
+            }
+          ],
+          "right": "17. 4 rows up is 40 less: 19; 2 boxes to the left takes away 2: 17.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              59
+            ],
+            "to": 100
+          }
+        }
+      ]
+    }
+  ]
+}

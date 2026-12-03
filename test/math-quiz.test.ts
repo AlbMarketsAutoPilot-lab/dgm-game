@@ -21,8 +21,8 @@ describe("course", () => {
       const gk = COURSE.filter((e) => e.grade.id === "gk" && e.topic.number === t);
       expect([gk.length, gk[0].number, gk[gk.length - 1].number]).toEqual([n, first, last]);
     }
-    // Grade 1 (owner's lists, M9): Topic 1, 37 chapters from 1.1.1 to 1.9.3; Topic 2, 23 from 2.1.1 to 2.9.3; Topic 3, 18 from 3.1.1 to 3.9.2; Topic 4, 19 from 4.1.1 to 4.9.4; Topic 5, 17 from 5.1.1 to 5.7.1; Topic 6, 8 from 6.1.1 to 6.5.1; Topic 7, 15 from 7.1.1 to 7.7.1; Topic 8, 13 from 8.1.1 to 8.7.1
-    for (const [t, n, first, last] of [["1", 37, "1.1.1", "1.9.3"], ["2", 23, "2.1.1", "2.9.3"], ["3", 18, "3.1.1", "3.9.2"], ["4", 19, "4.1.1", "4.9.4"], ["5", 17, "5.1.1", "5.7.1"], ["6", 8, "6.1.1", "6.5.1"], ["7", 15, "7.1.1", "7.7.1"], ["8", 13, "8.1.1", "8.7.1"]] as const) {
+    // Grade 1 (owner's lists, M9): Topic 1, 37 chapters from 1.1.1 to 1.9.3; Topic 2, 23 from 2.1.1 to 2.9.3; Topic 3, 18 from 3.1.1 to 3.9.2; Topic 4, 19 from 4.1.1 to 4.9.4; Topic 5, 17 from 5.1.1 to 5.7.1; Topic 6, 8 from 6.1.1 to 6.5.1; Topic 7, 15 from 7.1.1 to 7.7.1; Topic 8, 13 from 8.1.1 to 8.7.1; Topic 9, 9 from 9.1.1 to 9.6.1
+    for (const [t, n, first, last] of [["1", 37, "1.1.1", "1.9.3"], ["2", 23, "2.1.1", "2.9.3"], ["3", 18, "3.1.1", "3.9.2"], ["4", 19, "4.1.1", "4.9.4"], ["5", 17, "5.1.1", "5.7.1"], ["6", 8, "6.1.1", "6.5.1"], ["7", 15, "7.1.1", "7.7.1"], ["8", 13, "8.1.1", "8.7.1"], ["9", 9, "9.1.1", "9.6.1"]] as const) {
       const g1 = COURSE.filter((e) => e.grade.id === "g1" && e.topic.number === t);
       expect([g1.length, g1[0].number, g1[g1.length - 1].number]).toEqual([n, first, last]);
     }
