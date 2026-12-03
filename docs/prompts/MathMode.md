@@ -628,6 +628,10 @@ rules for M9:
   new problems, no generator (Content safety).
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
 - **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+- **Browser checks once per grade (owner, 3 Dec 2026).** The full browser checks (35, about 40 minutes) test the game
+  itself (whole games, every screen at 22 sizes, the published build), not the chapters: they run once per grade,
+  before its merge. Per Topic: the unit tests (the long question check on the new Topic only), plus phone-size
+  screenshots of the affected questions when a Topic changes the quiz screen or adds a new kind of picture.
 - **A confusing chapter title: ask for examples (owner, 2 Dec 2026, very important).** If a session does not understand
   what a chapter's title means, it never guesses by making up exercises: it asks the owner for examples of that
   chapter's exercises (as the owner gave for a confusing Kindergarten title) and builds the other chapters meanwhile.
@@ -970,6 +974,18 @@ rules for M9:
     time"): the long test (thousands of quizzes per chapter) runs on the newest Grade 1 Topic (`G1_TOPIC=<n>` for
     another); Kindergarten's is skipped. `MATH_ALL=1` runs every chapter: once before a merge, or when the shared
     question makers of `src/math/gk.ts` change.
+- **Grade 1, Topic 7 "Extend the Counting Sequence"** (owner's list, 15 chapters 7.1.1 to 7.7.1, none created; the
+  "Also consider" items are chapters numbered after their Lesson's). Kindergarten Topics 11 and 15 already count to 120
+  by ones and by tens from a ten, so Grade 1 goes further (Common Core 1.NBT.A.1, 1.NBT.C.5): skip-counting by tens
+  from any number (24, 34, 44: the ones stay), by fives and by twos, counting across 100 and 110, 10 to 12 tens and
+  ones, one or ten more and less across 100, ten more than ___, a part of the number chart (81 or 71 to 120) with counting
+  on, the steps to a box, or most numbers rubbed out (one number to find another by rows and columns), sequences whose
+  rule or step must be found (by 1 or 10, blanks anywhere), open number lines (jumps of 10 and 1), rows that are not
+  full (counted by tens, then the other rows), numbers written from their names (607, 10012 as the likely mistakes) and
+  what skip-counted numbers have in common (by tens from 7, every number ends in 7). New pictures in
+  `src/render/art-count.ts`: `chart` with `from` and `ask` (a part of the chart, a box with a red question mark),
+  `tenRows` with `counts` (rows that are not full anywhere), `skip` (groups of 2, 5 or 10 on cards) and `jumps` (an
+  open number line). Picture answers of 10 rods or more are shown one per row, like picture graphs.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

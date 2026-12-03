@@ -1,0 +1,163 @@
+{
+  "id": "g1-7.6.2",
+  "number": "7.6.2",
+  "name": "Count objects by tens and ones - up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones to 120",
+      "text": "10 tens are 100, 11 tens are 110 and 12 tens are 120. Rods and cubes: count the rods by tens, then the cubes by ones. One more changes the ones; ten more changes the tens."
+    },
+    {
+      "heading": "Writing numbers",
+      "text": "Write the tens, then the ones: forty is 4 tens, written 40; forty and 6 more is written with a 4 and a 6, never 406. One hundred twenty is written 120."
+    },
+    {
+      "heading": "Example",
+      "text": "Three bags of 10 marbles: ten, twenty, **thirty** marbles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write one hundred six?",
+          "answer": "106",
+          "wrong": [
+            {
+              "option": "116",
+              "text": "That is one hundred sixteen, not one hundred six."
+            },
+            {
+              "option": "160",
+              "text": "That is one hundred sixty, not one hundred six."
+            },
+            {
+              "option": "1006",
+              "text": "One hundred six is not 100 and 6 written side by side: it is written 106."
+            }
+          ],
+          "right": "106. One hundred six is one hundred and 6 more: 106."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 10 bags of 10 stars and 9 more stars. How many stars does Tao have?",
+          "answer": "109",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Each bag is 10, not 1: 10 bags are 100."
+            },
+            {
+              "option": "99",
+              "text": "That leaves out a bag: 10 bags are 100."
+            },
+            {
+              "option": "1009",
+              "text": "100 and 9 are not written side by side: 100 and 9 more make 109."
+            }
+          ],
+          "right": "109. 10 bags of ten: 100. 9 more: 109."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number do the rods and cubes show?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "106",
+              "text": "You counted a cube two times. 10 rods are 100, and 5 cubes more make 105."
+            },
+            {
+              "option": "104",
+              "text": "You left out a cube. 10 rods are 100, and 5 cubes more make 105."
+            },
+            {
+              "option": "95",
+              "text": "You left out a rod. 10 rods are 100, and 5 cubes more make 105."
+            }
+          ],
+          "right": "105. Count the rods by tens, then the cubes by ones: 10 rods are 100, and 5 cubes more make 105.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 10,
+            "ones": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you write one hundred thirteen?",
+          "answer": "113",
+          "wrong": [
+            {
+              "option": "114",
+              "text": "That is one hundred fourteen, not one hundred thirteen."
+            },
+            {
+              "option": "103",
+              "text": "That is one hundred three, not one hundred thirteen."
+            },
+            {
+              "option": "1013",
+              "text": "That is too many digits: one hundred thirteen has 3 digits, 113."
+            }
+          ],
+          "right": "113. One hundred thirteen is one hundred and 13 more: 113."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 11 bags of 10 coins and 4 more coins. How many coins does Lea have?",
+          "answer": "114",
+          "wrong": [
+            {
+              "option": "1104",
+              "text": "110 and 4 are not written side by side: 110 and 4 more make 114."
+            },
+            {
+              "option": "124",
+              "text": "That counts one bag too many: 11 bags are 110."
+            },
+            {
+              "option": "104",
+              "text": "That leaves out a bag: 11 bags are 110."
+            }
+          ],
+          "right": "114. 11 bags of ten: 110. 4 more: 114."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number do the rods and cubes show?",
+          "answer": "116",
+          "wrong": [
+            {
+              "option": "115",
+              "text": "You left out a cube. 11 rods are 110, and 6 cubes more make 116."
+            },
+            {
+              "option": "106",
+              "text": "You left out a rod. 11 rods are 110, and 6 cubes more make 116."
+            },
+            {
+              "option": "117",
+              "text": "You counted a cube two times. 11 rods are 110, and 6 cubes more make 116."
+            }
+          ],
+          "right": "116. Count the rods by tens, then the cubes by ones: 11 rods are 110, and 6 cubes more make 116.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 11,
+            "ones": 6
+          }
+        }
+      ]
+    }
+  ]
+}

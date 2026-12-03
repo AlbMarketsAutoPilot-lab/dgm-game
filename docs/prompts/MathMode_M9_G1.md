@@ -141,9 +141,14 @@ anywhere, change and start unknown, models, true or false), never Kindergarten's
 8. **Record the Topic in docs/prompts/MathMode.md**, Step M9, "Done in M9", as a new bullet before "The next
    session": the Topic, its count, created chapters, assumptions, the kinds of question, new pictures, any decision of
    the owner.
-9. **All checks**: `npx tsc --noEmit`; `npx vitest run` (all tests, 230 so far, must pass); then the full browser
-   checks `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:browser` (about 15 minutes, in the background).
-   **Read the result before committing: it must say "35 of 35 browser checks passed."**
+9. **All checks**: `npx tsc --noEmit`; `npx vitest run` (all tests must pass; the long question check runs on the
+   newest Topic only, `G1_TOPIC=<n>` for another). **No full browser run per Topic** (owner, 3 Dec 2026): the 35 browser
+   checks (about 40 minutes) run **once per grade**, before its merge, with `MATH_ALL=1` unit tests too. Per Topic, only
+   when it changes the quiz screen (`src/ui/quiz.ts`, `quiz.css`) or adds a new kind of picture: screenshots of the
+   affected questions at phone sizes (390 × 844, 360 × 640, 844 × 390) through `quiz.html?fast&set1&grade=g1&gk=<chapter>`
+   (step 7's dev server). The full run: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:browser` in the
+   background with a timeout over 30 minutes (the session stops background jobs at 30 minutes by default); it must say
+   "35 of 35 browser checks passed."
 10. **Commit and push** (only now): one commit for the Topic, message like
     `Math mode M9: Grade 1 Topic 1 "<name>" (N chapters)` with a short list of what was built; end it with the
     attribution lines the session gives; never a model name in the repository. `git push origin claude/math-M9`.

@@ -1,0 +1,209 @@
+{
+  "id": "g1-7.6.1",
+  "number": "7.6.1",
+  "name": "Count objects to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rows that are not full",
+      "text": "Count the full rows by tens. Then count on the things in the other rows one by one: a row that is not full is not a ten."
+    },
+    {
+      "heading": "Writing numbers",
+      "text": "Write the tens, then the ones: forty is 4 tens, written 40; forty and 6 more is written with a 4 and a 6, never 406. One hundred twenty is written 120."
+    },
+    {
+      "heading": "Example",
+      "text": "Two full rows and a row of 4: ten, twenty, then twenty-one … **twenty-four**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write twenty-seven?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "That is seventeen, not twenty-seven."
+            },
+            {
+              "option": "37",
+              "text": "That is thirty-seven, not twenty-seven."
+            },
+            {
+              "option": "207",
+              "text": "Twenty-seven is not 20 and 7 written side by side: 20 and 7 make 27."
+            }
+          ],
+          "right": "27. Twenty-seven is 2 tens and 7 ones: 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Some rows are full and some are not. How many mooncakes are there?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "Count each one once. 4 full rows are 40; the other row has 5."
+            },
+            {
+              "option": "35",
+              "text": "You left out a full row. 4 full rows are 40; the other row has 5."
+            },
+            {
+              "option": "40",
+              "text": "You left out the row of 5. 4 full rows are 40; the other row has 5."
+            }
+          ],
+          "right": "45. 4 full rows are 40; the other row has 5: 45 in all.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "mooncake",
+            "n": 45,
+            "counts": [
+              10,
+              10,
+              10,
+              10,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some rows are full and some are not. How many hearts are there?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "The row of 8 is not a full ten. 5 full rows are 50; the other row has 8."
+            },
+            {
+              "option": "59",
+              "text": "Count each one once. 5 full rows are 50; the other row has 8."
+            },
+            {
+              "option": "57",
+              "text": "You left out one. 5 full rows are 50; the other row has 8."
+            }
+          ],
+          "right": "58. 5 full rows are 50; the other row has 8: 58 in all.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "heart",
+            "n": 58,
+            "counts": [
+              10,
+              8,
+              10,
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you write sixty-eight?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "608",
+              "text": "Sixty-eight is not 60 and 8 written side by side: 60 and 8 make 68."
+            },
+            {
+              "option": "58",
+              "text": "That is fifty-eight, not sixty-eight."
+            },
+            {
+              "option": "86",
+              "text": "That is eighty-six: the tens are written first."
+            }
+          ],
+          "right": "68. Sixty-eight is 6 tens and 8 ones: 68."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some rows are full and some are not. How many stars are there?",
+          "answer": "71",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "You left out the row of 5. 6 full rows are 60; the other rows have 6 and 5."
+            },
+            {
+              "option": "72",
+              "text": "Count each one once. 6 full rows are 60; the other rows have 6 and 5."
+            },
+            {
+              "option": "61",
+              "text": "You left out a full row. 6 full rows are 60; the other rows have 6 and 5."
+            }
+          ],
+          "right": "71. 6 full rows are 60; the other rows have 6 and 5: 71 in all.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "star",
+            "n": 71,
+            "counts": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              6,
+              10,
+              5
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some rows are full and some are not. How many coins are there?",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "Count each one once. 7 full rows are 70; the other rows have 5 and 7."
+            },
+            {
+              "option": "72",
+              "text": "You left out a full row. 7 full rows are 70; the other rows have 5 and 7."
+            },
+            {
+              "option": "87",
+              "text": "The row of 5 is not a full ten. 7 full rows are 70; the other rows have 5 and 7."
+            }
+          ],
+          "right": "82. 7 full rows are 70; the other rows have 5 and 7: 82 in all.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "coin",
+            "n": 82,
+            "counts": [
+              10,
+              10,
+              10,
+              5,
+              7,
+              10,
+              10,
+              10,
+              10
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

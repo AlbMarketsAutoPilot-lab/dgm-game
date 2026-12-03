@@ -76,9 +76,10 @@ export function countIn(p: CountPic, what: string): number {
     case "away": return is(p.t) ? p.n - p.k : 0;
     case "trainAway": return p.n - p.k;
     case "blocks": expect(what).toBe("cubes"); return 10 * p.tens + p.ones;
-    case "tenRows": return is(p.t) ? p.n : 0;
+    case "tenRows": if (p.counts) expect(p.counts.reduce((a, k) => a + k, 0)).toBe(p.n); return is(p.t) ? p.n : 0;
+    case "skip": return is(p.t) ? p.size * p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "hops": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "hops": case "jumps": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -571,6 +572,9 @@ function modelOf(p: CountPic): string {
   if (p.kind === "lengths") return `lengths:${p.items.every((x) => x.off === 0) ? "from one start" : "different starts"}`;
   if (p.kind === "graph") return `graph:${p.rows.length} rows`;
   if (p.kind === "tally") return `tally:${p.numbers ? "numbers" : "marks"}:${p.rows.length} rows${p.hide === undefined ? "" : ":one hidden"}`;
+  if (p.kind === "chart") return `chart:${p.from ? "part" : "whole"}${p.ask ? ":ask" : ""}`;
+  if (p.kind === "tenRows") return `tenRows:${p.counts ? "uneven" : "full rows"}`;
+  if (p.kind === "skip") return `skip:${p.size}`;
   if (p.kind === "heights") return `heights:${p.items.every((x) => x.lift === 0) ? "on the ground" : "one lifted"}`;
   return p.kind;
 }

@@ -8,7 +8,7 @@ import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/co
 import { seeded } from "../src/math/gk";
 import { G1 } from "../src/math/g1";
 import { check, climbs, countIn, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
-import { GK, NOUN, WORD } from "../src/math/gk";
+import { GK, NOUN, WORD, numberWord } from "../src/math/gk";
 import type { CountPic } from "../src/render/art-count";
 
 const N = (x: string) => Number(x);
@@ -233,6 +233,75 @@ function checkG1(q: Question): boolean {
   if ((m = /^Which makes the equation true\? (.+)$/.exec(q.question))) {
     const eq = m[1]; for (const o of opts) expect(o, eq).toMatch(/^\d+ [+−] \d+$/);
     return exactlyOne((o) => { const [l, r] = eq.replace("___", o).split(" = "); return side(l) === side(r); });
+  }
+  // ---- Topic 7: counting to 120, every answer worked out again from the question's numbers and its picture ----
+  const STEP: Record<string, number> = { twos: 2, fives: 5, tens: 10 };
+  const list = (t: string) => t.split(", ").map(N);
+  const steps = (l: number[], d: number) => l.every((x, i) => i === 0 || x === l[i - 1] + d);
+  const p7 = q.pic as CountPic | undefined;
+  if ((m = /^Each (row|rod) has 10 (\w+)\. How many tens, and how many \2 in all\?$/.exec(q.question))) {
+    const k = p7!.kind === "blocks" ? p7!.tens : p7!.kind === "tenRows" ? p7!.n / 10 : NaN; expect(Number.isInteger(k)).toBe(true);
+    return exactlyOne((o) => o === `${k} ${k === 1 ? "ten" : "tens"}, ${10 * k}`);
+  }
+  if ((m = /^(\w+) has (\d+) bags\. Each bag holds 10 (\w+)\. How many \3 does \1 have\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![2]));
+  if ((m = /^How many tens make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => 10 * N(o) === N(m![1]));
+  if ((m = /^Skip-count by (twos|fives|tens): ([\d, ]+), ___$/.exec(q.question))) { const l = list(m[2]), d = STEP[m[1]]; expect(steps(l, d)).toBe(true); return exactlyOne((o) => N(o) === l[l.length - 1] + d); }
+  if ((m = /^Skip-count by (fives|tens)\. Which number is missing\? (.+)$/.exec(q.question))) {
+    const parts = m[2].split(", "), i = parts.indexOf("___"), d = STEP[m[1]], l = parts.map((x, j) => (j === i ? N(parts[0] === "___" ? parts[1] : parts[0]) + (j - (i === 0 ? 1 : 0)) * d : N(x)));
+    expect(steps(l, d)).toBe(true); return exactlyOne((o) => N(o) === l[i]);
+  }
+  if ((m = /^Start at (\d+)\. Skip-count by tens (\d+) times\. Which number do you say last\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) + 10 * N(m![2]));
+  if ((m = /^Count the (\w+) by (twos|fives|tens)\. How many \1 are there\?$/.exec(q.question))) { expect(p7!.kind === "skip" && p7!.size).toBe(STEP[m[2]]); return exactlyOne((o) => N(o) === countIn(p7!, m![1])); }
+  if ((m = /^Which numbers count by (twos|fives|tens)\?$/.exec(q.question))) return exactlyOne((o) => steps(list(o), STEP[m![1]]));
+  if ((m = /^Count up by one\. Which number comes after (\d+)\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) + 1);
+  if ((m = /^Which number comes between (\d+) and (\d+)\?$/.exec(q.question))) { expect(N(m[2])).toBe(N(m[1]) + 2); return exactlyOne((o) => N(o) === N(m![1]) + 1); }
+  if ((m = /^Which number comes (\d+) after (\d+)\? Count up by ones\.$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![2]) + N(m![1]));
+  if ((m = /^Count forward: (\d+), (\d+), ___, ___, ___\. Which numbers come next\?$/.exec(q.question))) { const b = N(m[2]); expect(b).toBe(N(m[1]) + 1); return exactlyOne((o) => o === `${b + 1}, ${b + 2}, ${b + 3}`); }
+  if ((m = /^Count forward (\d+) from (\d+)\. Which number do you land on\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![2]) + N(m![1]));
+  if (q.question === "Which list counts forward by ones?") return exactlyOne((o) => steps(list(o), 1));
+  if (q.question === "What number do the rods and cubes show?") { expect(p7!.kind).toBe("blocks"); return exactlyOne((o) => N(o) === countIn(p7!, "cubes")); }
+  if ((m = /^How many tens and ones are in (\d+)\?$/.exec(q.question))) { const n = N(m[1]);
+    return exactlyOne((o) => { const k = /^(\d+) tens? and (\d+) ones?$/.exec(o)!; return N(k[1]) === Math.floor(n / 10) && N(k[2]) === n % 10; }); }
+  if ((m = /^What number has (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![1]) + N(m![2]));
+  if ((m = /^Which number is (one|ten) (more|less) than (\d+)\?$/.exec(q.question))) { const d = (m[1] === "one" ? 1 : 10) * (m[2] === "more" ? 1 : -1); return exactlyOne((o) => N(o) === N(m![3]) + d); }
+  if ((m = /^Ten more than ___ is (\d+)\.$/.exec(q.question))) return exactlyOne((o) => N(o) + 10 === N(m![1]));
+  if ((m = /^Start at (\d+)\. Find ten more, then one more\. Which number do you get\?$/.exec(q.question))) return exactlyOne((o) => N(o) === N(m![1]) + 11);
+  if (p7?.kind === "chart" && p7.from) {
+    const { hide, mark, ask, from, to } = p7, all = Array.from({ length: to! - from + 1 }, (_, i) => from + i), seen = all.filter((x) => !hide.includes(x) && x !== ask);
+    if ((m = /^Start at the shaded number\. Count on (\d+)\. Which number do you land on\?$/.exec(q.question))) { expect([mark.length, ask]).toEqual([1, undefined]); return exactlyOne((o) => N(o) === mark[0] + N(m![1])); }
+    if ((m = /^Start at the shaded number\. Count on by tens (\d+) times\. Which number do you land on\?$/.exec(q.question))) { expect(mark).toHaveLength(1); return exactlyOne((o) => N(o) === mark[0] + 10 * N(m![1])); }
+    if (q.question === "How many do you count on from the shaded number to the box with the question mark?") { expect(mark).toHaveLength(1); return exactlyOne((o) => mark[0] + N(o) === ask); }
+    if (q.question === "Use the number you can see. Which number goes in the box with the question mark?") { expect(seen).toHaveLength(1); expect(hide).toHaveLength(all.length - 2); return exactlyOne((o) => N(o) === ask); }
+    if (q.question === "Two boxes are empty. Which numbers go in them?") { expect(hide).toHaveLength(2); return exactlyOne((o) => o === hide.join(", ")); }
+    throw new Error(`a chart question this test does not know: ${q.question}`);
+  }
+  if ((m = /^What is the rule\? ([\d, ]+)$/.exec(q.question))) { const l = list(m[1]), d = l[1] - l[0]; expect(steps(l, d)).toBe(true); return exactlyOne((o) => o === `count up by ${d}`); }
+  if ((m = /^Count up by (\d+): ___, ([\d, ]+)$/.exec(q.question))) { const l = list(m[2]), d = N(m[1]); expect(steps(l, d)).toBe(true); return exactlyOne((o) => N(o) === l[0] - d); }
+  if ((m = /^Count up by (\d+): (\d+), ___, (\d+), ___$/.exec(q.question))) { const d = N(m[1]), a = N(m[2]); expect(N(m[3])).toBe(a + 2 * d); return exactlyOne((o) => o === `${a + d}, ${a + 3 * d}`); }
+  if ((m = /^The numbers count up by the same step\. Which numbers are missing\? (.+)$/.exec(q.question))) {
+    const parts = m[1].split(", "), i = parts.findIndex((x, j) => x !== "___" && parts[j + 1] !== undefined && parts[j + 1] !== "___");
+    expect(i, q.question).toBeGreaterThanOrEqual(0);
+    const d = N(parts[i + 1]) - N(parts[i]), l = parts.map((_, j) => N(parts[i]) + (j - i) * d);
+    parts.forEach((x, j) => { if (x !== "___") expect(N(x)).toBe(l[j]); });
+    return exactlyOne((o) => o === parts.flatMap((x, j) => (x === "___" ? [l[j]] : [])).join(", "));
+  }
+  if ((m = /^Which list counts up by (\d+)\?$/.exec(q.question))) return exactlyOne((o) => steps(list(o), N(m![1])));
+  if (q.question === "The number line counts by ones. Which number goes in the box?") {
+    if (p7!.kind !== "line") throw new Error("no number line"); expect(p7.labels.length).toBeGreaterThanOrEqual(1); return exactlyOne((o) => N(o) === p7.box);
+  }
+  if ((m = /^Start at (\d+)\. Follow the jumps\. Which number goes in the box\?$/.exec(q.question))) {
+    if (p7!.kind !== "jumps") throw new Error("no jumps"); expect(p7.start).toBe(N(m[1])); return exactlyOne((o) => N(o) === p7.start + p7.steps.reduce((a, k) => a + k, 0));
+  }
+  if ((m = /^Which jumps go from (\d+) to (\d+) on an open number line\?$/.exec(q.question))) {
+    return exactlyOne((o) => { const k = /^(\d+) jumps? of 10 and (\d+) jumps? of 1$/.exec(o)!; return N(m![1]) + 10 * N(k[1]) + N(k[2]) === N(m![2]) && N(k[2]) < 10; });
+  }
+  if ((m = /^Some rows are full and some are not\. How many (\w+) are there\?$/.exec(q.question))) {
+    if (p7!.kind !== "tenRows" || !p7.counts) throw new Error("no rows"); expect(p7.counts.some((k) => k < 10)).toBe(true); return exactlyOne((o) => N(o) === countIn(p7, m![1]));
+  }
+  if ((m = /^How do you write (.+)\?$/.exec(q.question))) { const n = Array.from({ length: 121 }, (_, i) => i).find((i) => numberWord(i) === m![1]); expect(n, m[1]).toBeDefined(); return exactlyOne((o) => N(o) === n); }
+  if ((m = /^(\w+) has (\d+) bags of 10 (\w+) and (\d+) more \3\. How many \3 does \1 have\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![2]) + N(m![4]));
+  if ((m = /^(\w+) skip-counts by (twos|fives|tens), starting at (\d+): ([\d, ]+), … Which of these numbers will \1 say\?$/.exec(q.question))) {
+    const d = STEP[m[2]], s0 = N(m[3]), l = list(m[4]); expect([l[0], steps(l, d)]).toEqual([s0, true]); return exactlyOne((o) => N(o) >= s0 && (N(o) - s0) % d === 0);
   }
   // ---- Topic 6: data (tally charts, picture graphs, tables), every answer worked out again from the data ----
   type Rows = [string, number][];

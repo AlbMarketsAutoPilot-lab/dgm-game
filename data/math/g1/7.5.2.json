@@ -1,0 +1,205 @@
+{
+  "id": "g1-7.5.2",
+  "number": "7.5.2",
+  "name": "Number lines - up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "An open number line shows only the numbers you need. A long jump is 10 more and a short jump is 1 more. Make the long jumps first, then the short ones."
+    },
+    {
+      "heading": "Number lines",
+      "text": "Each tick is one more than the tick on its left. Count on from the nearest number you can see."
+    },
+    {
+      "heading": "Example",
+      "text": "From 8, one long jump and two short jumps land on **20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 59. Follow the jumps. Which number goes in the box?",
+          "answer": "71",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "You left out a jump of 1: sixty-nine, then seventy, seventy-one."
+            },
+            {
+              "option": "69",
+              "text": "You left out the jumps of 1: sixty-nine, then seventy, seventy-one."
+            },
+            {
+              "option": "80",
+              "text": "That swaps the jumps: 1 ten and 2 ones, sixty-nine, then seventy, seventy-one."
+            }
+          ],
+          "right": "71. From 59: sixty-nine, then seventy, seventy-one.",
+          "pic": {
+            "kind": "jumps",
+            "start": 59,
+            "steps": [
+              10,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The number line counts by ones. Which number goes in the box?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "Each tick is one more, not ten more: count on from 65: sixty-six, sixty-seven, sixty-eight."
+            },
+            {
+              "option": "70",
+              "text": "Each tick is one more: count on from 65: sixty-six, sixty-seven, sixty-eight."
+            },
+            {
+              "option": "67",
+              "text": "67 is one tick too early: count on from 65: sixty-six, sixty-seven, sixty-eight."
+            }
+          ],
+          "right": "68. Each tick is one more than the tick on its left: count on from 65: sixty-six, sixty-seven, sixty-eight.",
+          "pic": {
+            "kind": "line",
+            "from": 65,
+            "to": 73,
+            "labels": [
+              65,
+              69,
+              73
+            ],
+            "box": 68
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 34. Follow the jumps. Which number goes in the box?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "You left out a jump of 1: forty-four, fifty-four, then fifty-five, fifty-six."
+            },
+            {
+              "option": "54",
+              "text": "You left out the jumps of 1: forty-four, fifty-four, then fifty-five, fifty-six."
+            },
+            {
+              "option": "66",
+              "text": "One jump of 10 too many: forty-four, fifty-four, then fifty-five, fifty-six."
+            }
+          ],
+          "right": "56. From 34: forty-four, fifty-four, then fifty-five, fifty-six.",
+          "pic": {
+            "kind": "jumps",
+            "start": 34,
+            "steps": [
+              10,
+              10,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number line counts by ones. Which number goes in the box?",
+          "answer": "94",
+          "wrong": [
+            {
+              "option": "95",
+              "text": "95 is one tick too far: count on from 93: ninety-four."
+            },
+            {
+              "option": "104",
+              "text": "Each tick is one more, not ten more: count on from 93: ninety-four."
+            },
+            {
+              "option": "96",
+              "text": "Each tick is one more: count on from 93: ninety-four."
+            }
+          ],
+          "right": "94. Each tick is one more than the tick on its left: count on from 93: ninety-four.",
+          "pic": {
+            "kind": "line",
+            "from": 93,
+            "to": 101,
+            "labels": [
+              93,
+              101
+            ],
+            "box": 94
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which jumps go from 42 to 64 on an open number line?",
+          "answer": "2 jumps of 10 and 2 jumps of 1",
+          "wrong": [
+            {
+              "option": "3 jumps of 10 and 2 jumps of 1",
+              "text": "That lands on 74, ten past 64."
+            },
+            {
+              "option": "1 jump of 10 and 2 jumps of 1",
+              "text": "That lands on 54, ten before 64."
+            },
+            {
+              "option": "2 jumps of 10 and 3 jumps of 1",
+              "text": "That lands on 65, one past 64."
+            }
+          ],
+          "right": "2 jumps of 10 and 2 jumps of 1. From 42, 2 tens lands on 62, and 2 more on 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 95. Follow the jumps. Which number goes in the box?",
+          "answer": "119",
+          "wrong": [
+            {
+              "option": "118",
+              "text": "You left out a jump of 1: one hundred five, one hundred fifteen, then one hundred sixteen, one hundred seventeen, one hundred eighteen, one hundred nineteen."
+            },
+            {
+              "option": "101",
+              "text": "A long jump is 10, not 1: one hundred five, one hundred fifteen, then one hundred sixteen, one hundred seventeen, one hundred eighteen, one hundred nineteen."
+            },
+            {
+              "option": "115",
+              "text": "You left out the jumps of 1: one hundred five, one hundred fifteen, then one hundred sixteen, one hundred seventeen, one hundred eighteen, one hundred nineteen."
+            }
+          ],
+          "right": "119. From 95: one hundred five, one hundred fifteen, then one hundred sixteen, one hundred seventeen, one hundred eighteen, one hundred nineteen.",
+          "pic": {
+            "kind": "jumps",
+            "start": 95,
+            "steps": [
+              10,
+              10,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

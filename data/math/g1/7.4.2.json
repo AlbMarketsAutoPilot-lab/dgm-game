@@ -1,0 +1,149 @@
+{
+  "id": "g1-7.4.2",
+  "number": "7.4.2",
+  "name": "Sequences up to 120 - count up by 1 and 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sequences",
+      "text": "Find the step: look at two numbers side by side. Counting up by 1, each number is one more; by 10, ten more, and the ones stay the same. A missing number is one step more than the number before it."
+    },
+    {
+      "heading": "Example",
+      "text": "2, 12, 22, 32: each number is ten more, so the rule is **count up by 10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the rule? 46, 56, 66, 76",
+          "answer": "count up by 10",
+          "wrong": [
+            {
+              "option": "count up by 2",
+              "text": "Each number is 10 more than the one before, not 2 more."
+            },
+            {
+              "option": "count up by 5",
+              "text": "Each number is 10 more than the one before, not 5 more."
+            },
+            {
+              "option": "count up by 1",
+              "text": "Each number is 10 more than the one before, not 1 more."
+            }
+          ],
+          "right": "count up by 10. 46 and 10 more is 56; 56 and 10 more is 66."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count up by 1: ___, 71, 72, 73",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "69",
+              "text": "That is 1 less than 70: two steps back from 71."
+            },
+            {
+              "option": "72",
+              "text": "72 comes after 71. The missing number comes before it."
+            },
+            {
+              "option": "61",
+              "text": "That is 10 less than 71. The rule is 1."
+            }
+          ],
+          "right": "70. Count back one step: 1 less than 71 is 70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count up by 1: 99, ___, 101, ___",
+          "answer": "100, 102",
+          "wrong": [
+            {
+              "option": "99, 101",
+              "text": "Count up 1 from 99: 100."
+            },
+            {
+              "option": "109, 111",
+              "text": "Those are 10 more, not 1 more."
+            },
+            {
+              "option": "100, 103",
+              "text": "The last blank is 1 more than 101: 102."
+            }
+          ],
+          "right": "100, 102. Ninety-nine, one hundred, one hundred one, one hundred two: 1 more each time."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the rule? 102, 103, 104, 105",
+          "answer": "count up by 1",
+          "wrong": [
+            {
+              "option": "count up by 5",
+              "text": "Each number is 1 more than the one before, not 5 more."
+            },
+            {
+              "option": "count up by 2",
+              "text": "Each number is 1 more than the one before, not 2 more."
+            },
+            {
+              "option": "count up by 10",
+              "text": "Each number is 1 more than the one before, not 10 more."
+            }
+          ],
+          "right": "count up by 1. 102 and 1 more is 103; 103 and 1 more is 104."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count up by 10: 43, ___, 63, ___",
+          "answer": "53, 73",
+          "wrong": [
+            {
+              "option": "53, 83",
+              "text": "The last blank is 10 more than 63: 73."
+            },
+            {
+              "option": "52, 72",
+              "text": "Count up 10 from 43: 53."
+            },
+            {
+              "option": "53, 63",
+              "text": "63 is already in the line. The last blank comes after it."
+            }
+          ],
+          "right": "53, 73. Forty-three, fifty-three, sixty-three, seventy-three: 10 more each time."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count up by 10: ___, 94, 104, 114",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "104",
+              "text": "104 comes after 94. The missing number comes before it."
+            },
+            {
+              "option": "74",
+              "text": "That is 10 less than 84: two steps back from 94."
+            },
+            {
+              "option": "93",
+              "text": "That is 1 less than 94. The rule is 10."
+            }
+          ],
+          "right": "84. Count back one step: 10 less than 94 is 84."
+        }
+      ]
+    }
+  ]
+}

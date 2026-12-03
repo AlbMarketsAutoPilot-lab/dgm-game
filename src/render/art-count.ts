@@ -51,9 +51,11 @@ export type CountPic =
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
-  | { kind: "chart"; hide: number[]; mark: number[]; to?: number }
+  | { kind: "chart"; hide: number[]; mark: number[]; to?: number; from?: number; ask?: number }
   | { kind: "blocks"; tens: number; ones: number; slots?: number }
-  | { kind: "tenRows"; t: Thing; n: number; rows?: number }
+  | { kind: "tenRows"; t: Thing; n: number; rows?: number; counts?: number[] }
+  | { kind: "skip"; t: Thing; size: 2 | 5 | 10; n: number }
+  | { kind: "jumps"; start: number; steps: (1 | 10)[] }
   | { kind: "flat"; s: FlatKind; c: number; rot: number }
   | { kind: "solid"; s: SolidKind; c: number }
   | { kind: "object"; o: ObjectKind }
@@ -436,17 +438,21 @@ function trainAway(n: number, k: number, c: CubeColour): string {
     + `<path d="M12 ${H - 11}H${W - 12}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>${s}</svg>`;
 }
 
-/** A number chart: 1 to 20 in two rows of 10 on a paper card; hidden numbers are empty boxes, marked ones shaded gold. */
-function chart(hide: number[], mark: number[], to = 20): string {
-  const cw = 30, ch = to > 50 ? 30 : 34, W = 10 * cw + 20, H = (to / 10) * ch + 20, fs = to === 100 ? 12.5 : 14;
+/** A number chart: 1 to 20 in two rows of 10 on a paper card; hidden numbers are empty boxes, marked ones shaded gold.
+ * `from` (Grade 1): only the rows from `from` (a number that starts a row) to `to`; `ask`: the box of the question, with a
+ * red question mark. */
+function chart(hide: number[], mark: number[], to = 20, from = 1, ask?: number): string {
+  const rows = (to - from + 1) / 10, cw = from > 1 ? 34 : 30, ch = to > 50 && from === 1 ? 30 : 34, W = 10 * cw + 20, H = rows * ch + 20, fs = from > 1 ? 13 : to === 100 ? 12.5 : 14;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
-  for (let n = 1; n <= to; n++) {
-    const x = 10 + ((n - 1) % 10) * cw, y = 10 + Math.floor((n - 1) / 10) * ch, hidden = hide.includes(n), marked = mark.includes(n);
-    s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${hidden ? "#ffffff" : marked ? "#f6d55c" : "#f6ecd6"}" stroke="${hidden ? INK : "#c9b48a"}" stroke-width="${hidden ? 1.6 : 1.1}"${hidden ? ' stroke-dasharray="3 2.5"' : ""}/>`;
-    if (!hidden) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
+  for (let n = from; n <= to; n++) {
+    const x = 10 + ((n - from) % 10) * cw, y = 10 + Math.floor((n - from) / 10) * ch, hidden = hide.includes(n) || n === ask, marked = mark.includes(n);
+    s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${hidden ? "#ffffff" : marked ? "#f6d55c" : "#f6ecd6"}" stroke="${n === ask ? C.red : hidden ? INK : "#c9b48a"}" stroke-width="${n === ask ? 2.2 : hidden ? 1.6 : 1.1}"${hidden && n !== ask ? ' stroke-dasharray="3 2.5"' : ""}/>`;
+    if (n === ask) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="${C.red}">?</text>`;
+    else if (!hidden) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 5}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
   }
-  const said = [hide.length ? `${hide.length === 1 ? "one box is" : `${hide.length} boxes are`} empty` : "", mark.length ? `${mark.length === 1 ? "one number is" : `${mark.length} numbers are`} shaded` : ""].filter(Boolean).join(", ");
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number chart from 1 to ${to}${said ? `: ${said}` : ""}.">${s}</svg>`;
+  const empty = hide.filter((n) => n !== ask).length;
+  const said = [empty ? `${empty === 1 ? "one box is" : `${empty} boxes are`} empty` : "", mark.length ? `${mark.length === 1 ? "one number is" : `${mark.length} numbers are`} shaded` : "", ask ? "one box has a question mark" : ""].filter(Boolean).join(", ");
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${from > 1 ? `Part of a number chart, from ${from} to ${to}` : `A number chart from 1 to ${to}`}${said ? `: ${said}` : ""}.">${s}</svg>`;
 }
 
 /** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. */
@@ -464,16 +470,30 @@ function blocks(tens: number, ones: number, slots?: number): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}.">${s}</svg>`;
 }
 
-/** Things in rows of ten, each row on a soft strip (counted by tens, then by ones). */
-function tenRows(t: Thing, n: number, rows = Math.max(1, Math.ceil(n / 10))): string {
-  const cell = 27, rh = 31, W = 10 * cell + 36, H = rows * rh + 22;
+/** Things in rows of ten, each row on a soft strip (counted by tens, then by ones). `counts` (Grade 1): how many things
+ * each row holds, so a row that is not full can be anywhere. */
+function tenRows(t: Thing, n: number, rows = Math.max(1, Math.ceil(n / 10)), counts?: number[]): string {
+  const per = counts ?? Array.from({ length: rows }, (_, r) => Math.max(0, Math.min(10, n - 10 * r))), cell = 27, rh = 31, W = 10 * cell + 36, H = per.length * rh + 22;
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
-  for (let r = 0; r < rows; r++) {
-    const y = 11 + r * rh, k = Math.max(0, Math.min(10, n - 10 * r));
+  per.forEach((k, r) => {
+    const y = 11 + r * rh;
     s += `<rect x="12" y="${y}" width="${W - 24}" height="${rh - 4}" rx="6" fill="#f2e6c8" opacity=".55"/>`;
     for (let i = 0; i < k; i++) s += thing(t, 18 + cell / 2 + i * cell, y + (rh - 4) / 2, 0.66, r * 10 + i);
-  }
+  });
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label(Array(n).fill(t))} in rows of ten.">${s}</svg>`;
+}
+
+/** Things in groups of 2, 5 or 10 (Grade 1: skip-counting), each group on its own soft card: 5 pairs, 2 fives or one ten
+ * to a row. */
+function skipGroups(t: Thing, size: 2 | 5 | 10, n: number): string {
+  const cell = 27, gap = 12, per = 10 / size, gw = size * cell + 8, W = per * gw + (per - 1) * gap + 24, rows = Math.ceil(n / per), rh = 33, H = rows * rh + 20;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let g = 0; g < n; g++) {
+    const x = 12 + (g % per) * (gw + gap), y = 10 + Math.floor(g / per) * rh;
+    s += `<rect x="${x}" y="${y}" width="${gw}" height="${rh - 4}" rx="8" fill="#f2e6c8" stroke="#c9b48a" stroke-width="1.2"/>`;
+    for (let i = 0; i < size; i++) s += thing(t, x + 4 + cell / 2 + i * cell, y + (rh - 4) / 2, 0.66, g * size + i);
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${n} groups of ${size} ${NAME[t][1]}.">${s}</svg>`;
 }
 
 /** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
@@ -505,6 +525,28 @@ function hops(start: number, n: number, back: boolean, to: number): string {
   s += `<circle cx="${x(start)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   const label = n ? `A number line from 0 to ${to}: a dot on ${start} and ${n} ${n === 1 ? "jump" : "jumps"} ${back ? "back" : "forward"}.` : `A number line from 0 to ${to} with a dot on ${start}.`;
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+}
+
+/** An open number line (Grade 1): no ticks but the stops, a gold dot on `start` with its number, then one jump for each
+ * step (a long arc for +10, a short one for +1, the step written above it), and a box with a red question mark at the end. */
+function jumps(start: number, steps: (1 | 10)[]): string {
+  const len = (k: number) => (k === 10 ? 64 : 30), W = steps.reduce((a, k) => a + len(k), 0) + 92, H = 116, y = 70;
+  let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  let x = 46;
+  s += `<path d="M${x} ${y - 8}V${y + 8}" ${S2}/><text x="${x}" y="${y + 30}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${start}</text>`;
+  for (const k of steps) {
+    const a = x, b = x + len(k), m = (a + b) / 2, top = k === 10 ? 40 : 24;
+    s += `<path d="M${a} ${y - 6}Q${m} ${y - top - 8} ${b} ${y - 7}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<path d="M${b - 7} ${y - 15}L${b} ${y - 7}L${b - 1} ${y - 17}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<text x="${m}" y="${y - top / 2 - 14}" text-anchor="middle" font-size="${k === 10 ? 13 : 11.5}" font-weight="700" fill="${k === 10 ? "#2f5a9e" : "#a8322b"}">+${k}</text>`
+      + `<path d="M${b} ${y - 6}V${y + 6}" ${S2}/>`;
+    x = b;
+  }
+  s += `<circle cx="46" cy="${y}" r="6" fill="${C.gold}" ${S2} stroke-width="1.6"/>`
+    + `<rect x="${x - 17}" y="${y + 13}" width="34" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2"/><text x="${x}" y="${y + 32}" text-anchor="middle" font-size="17" font-weight="800" fill="${C.red}">?</text>`;
+  const tens = steps.filter((k) => k === 10).length, ones = steps.length - tens;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An open number line: it starts at ${start}, then ${tens} ${tens === 1 ? "jump" : "jumps"} of 10 and ${ones} ${ones === 1 ? "jump" : "jumps"} of 1; the end is a question mark.">${s}</svg>`;
 }
 
 /** A wooden pole with a gold top. */
@@ -549,9 +591,11 @@ export function countPic(p: CountPic): string {
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
-    case "chart": return chart(p.hide, p.mark, p.to);
+    case "chart": return chart(p.hide, p.mark, p.to, p.from, p.ask);
     case "blocks": return blocks(p.tens, p.ones, p.slots);
-    case "tenRows": return tenRows(p.t, p.n, p.rows);
+    case "tenRows": return tenRows(p.t, p.n, p.rows, p.counts);
+    case "skip": return skipGroups(p.t, p.size, p.n);
+    case "jumps": return jumps(p.start, p.steps);
     case "flat": return oneFlat(p.s, p.c, p.rot);
     case "solid": return oneSolid(p.s, p.c);
     case "object": return oneObject(p.o);
