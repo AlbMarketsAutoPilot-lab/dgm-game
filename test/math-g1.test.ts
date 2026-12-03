@@ -33,6 +33,81 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 12: measuring lengths, every answer worked out again from the picture's sizes or the sentences' order ----
+  {
+    const p12 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
+    /** the sizes of the things in a lengths or heights picture (their own length or height: not where they start or end) */
+    const sizes = (): Map<string, number> => {
+      if (p12?.kind === "lengths") return new Map(p12.items.map((i) => [i.t, i.len]));
+      if (p12?.kind === "heights") return new Map(p12.items.map((i) => [i.t, i.h]));
+      throw new Error(`no lengths or heights: ${q.question}`);
+    };
+    const meas = (t: string, unit: string) => { if (p12?.kind !== "measure" || p12.t !== t || p12.unit !== unit) throw new Error(`no ${unit}s under the ${t}: ${q.question}`); return p12; };
+    const bare = (o: string) => o.replace(/^the /, "");
+    if ((m = /^How many are (longer|taller|shorter) than the (\w+)\?$/.exec(q.question))) {
+      const s = sizes(), x = s.get(m[2])!; expect([s.size, x === undefined]).toEqual([4, false]);
+      return is([...s.values()].filter((v) => (m![1] === "shorter" ? v < x : v > x)).length);
+    }
+    if ((m = /^Which is (longer|taller) than the (\w+) and shorter than the (\w+)\?$/.exec(q.question))) {
+      const s = sizes(), [lo, hi] = [s.get(m[2])!, s.get(m[3])!]; return exactlyOne((o) => s.get(bare(o))! > lo && s.get(bare(o))! < hi);
+    }
+    if ((m = /^Put A, B and C in order from the (shortest|longest|tallest) to the (shortest|longest|tallest)\.$/.exec(q.question))) {
+      if ((p12?.kind !== "lengths" && p12?.kind !== "heights") || !p12.labels) throw new Error(`no letters: ${q.question}`);
+      const s = [...sizes().values()], up = m[1] === "shortest", at = (c: string) => "ABC".indexOf(c);
+      const rightOrder = (o: string) => { const l = o.split(", ").map(at); expect([...l].sort().join(), o).toBe("0,1,2"); return l.every((x, i) => i === 0 || (up ? s[l[i - 1]] < s[x] : s[l[i - 1]] > s[x])); };
+      return exactlyOne(rightOrder);
+    }
+    if ((m = /^Which is the (second|third) (longest|tallest)\?$/.exec(q.question))) {
+      const s = sizes(), r = m[1] === "second" ? 1 : 2, o = [...s.keys()].sort((a, b) => s.get(b)! - s.get(a)!); expect(o.length).toBe(4); return exactlyOne((x) => x === `the ${o[r]}`);
+    }
+    if ((m = /^How many (cubes|paper clips) (longer|shorter) is the (\w+) than the (\w+)\?$/.exec(q.question))) {
+      if (p12?.kind !== "measure2" || p12.unit !== (m[1] === "cubes" ? "cube" : "clip")) throw new Error(`no measure2: ${q.question}`);
+      const n = new Map(p12.items.map((i) => [i.t as string, i.n])), d = n.get(m[3])! - n.get(m[4])!; expect(m[2] === "longer" ? d > 0 : d < 0, q.question).toBe(true); return is(Math.abs(d));
+    }
+    // 12-2: comparing through a third thing: the sentences give an order (as long as: the same), worked out again by closure
+    const rel = [...q.question.matchAll(/(?:The |A )?(\w+) is (longer|taller|shorter|as long as) (?:than )?(?:the )?(\w+)\./g)];
+    if (rel.length === 2 && p12 === undefined) {
+      const same = new Map<string, string>(), id = (x: string) => same.get(x) ?? x, big = new Set<string>();
+      for (const r of rel) if (r[2] === "as long as") same.set(r[1], r[3]);
+      for (const r of rel) if (r[2] !== "as long as") big.add(r[2] === "shorter" ? `${id(r[3])}>${id(r[1])}` : `${id(r[1])}>${id(r[3])}`);
+      const all = [...new Set(rel.flatMap((r) => [id(r[1]), id(r[3])]))];
+      for (const a of all) for (const b of all) for (const c of all) if (big.has(`${a}>${b}`) && big.has(`${b}>${c}`)) big.add(`${a}>${c}`);
+      if ((m = /Which is (longer|taller|shorter), the (\w+) or the (\w+)\?$/.exec(q.question))) {
+        const [x, y] = [m[2], m[3]], short = m[1] === "shorter";
+        if (big.has(`${id(x)}>${id(y)}`)) return exactlyOne((o) => o === `the ${short ? y : x}`);
+        if (big.has(`${id(y)}>${id(x)}`)) return exactlyOne((o) => o === `the ${short ? x : y}`);
+        return exactlyOne((o) => o === "You cannot tell");
+      }
+      if ((m = /(?:Which is|Who is) the (longest|tallest|shortest)\?$/.exec(q.question))) {
+        const top = all.filter((a) => all.every((b) => b === a || (m![1] === "shortest" ? big.has(`${b}>${a}`) : big.has(`${a}>${b}`)))); expect(top.length, q.question).toBe(1);
+        return exactlyOne((o) => bare(o) === top[0]);
+      }
+      throw new Error(`a comparison this test does not know: ${q.question}`);
+    }
+    // 12-3: units, trains and towers
+    if ((m = /^The paper clips lie end to end under the (\w+)\. How many paper clips long is it\?$/.exec(q.question))) { const p = meas(m[1], "clip"); expect(p.upto).toBeUndefined(); return is(p.n); }
+    if ((m = /^Count the cubes in the (train|tower)\. How many cubes (long|tall) is the (\w+)\?$/.exec(q.question))) { const p = meas(m[3], "cube"); expect(p.upto).toBeUndefined(); return is(p.n); }
+    if ((m = /^The (\w+) is (\d+) cubes (long|tall)\. The cube (train|tower) is too short\. How many more cubes make it as \3 as the \1\?$/.exec(q.question))) {
+      const p = meas(m[1], "cube"); expect([p.n, p.upto! < p.n]).toEqual([N0(m[2]), true]); return is(p.n - p.upto!);
+    }
+    if ((m = /^The (\w+) is (\d+) cubes (long|tall)\. The (\w+) is (\d+) cubes (shorter|longer|taller)\. How many cubes (long|tall) is the \4\?$/.exec(q.question))) return is(m[6] === "shorter" ? N0(m[2]) - N0(m[5]) : N0(m[2]) + N0(m[5]));
+    if ((m = /^A (\w+) (\d+) cubes long and a (\w+) (\d+) cubes long lie end to end\. How many cubes long is the train you need\?$/.exec(q.question))) return is(N0(m[2]) + N0(m[4]));
+    if ((m = /^A (\w+) (\d+) cubes tall stands on a box (\d+) cubes tall\. How many cubes is it from the ground to the top of the \1\?$/.exec(q.question))) return is(N0(m[2]) + N0(m[3]));
+    if ((m = /^A (\w+) stands on a box (\d+) cubes tall\. The top of the \1 is (\d+) cubes above the ground\. How many cubes tall is the \1\?$/.exec(q.question))) return is(N0(m[3]) - N0(m[2]));
+    if ((m = /^The (\w+) is (\d+) shoes long\. The (\w+) is (\d+) shoes long\. How many shoes longer is the \1 than the \3\?$/.exec(q.question))) return is(N0(m[2]) - N0(m[4]));
+    if ((m = /^A ribbon is (\d+) cubes long\. \w+ cuts off a piece (\d+) cubes long\. How many cubes long is the ribbon now\?$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
+    if ((m = /^\w+ measures the \w+ with paper clips, but (leaves gaps between them|lets them overlap)\. Is \w+'s number too big or too small\?$/.exec(q.question))) return exactlyOne((o) => o === (m![1].startsWith("leaves") ? "Too small" : "Too big"));
+    if ((m = /^\w+ measured the \w+ with paper clips and (left gaps between them|let them overlap): (\d+) clips\. Which could be the right number of clips\?$/.exec(q.question))) {
+      const n = N0(m[2]); return exactlyOne((o) => (m![1].startsWith("left") ? N0(o) > n : N0(o) < n));
+    }
+    if ((m = /^(\w+) measures the (\w+) with paper clips\. (\w+) measures the same \2 with pencils\. Who counts (more|fewer)\?$/.exec(q.question))) return exactlyOne((o) => o === (m![4] === "more" ? m![1] : m![3]));
+    if ((m = /^(\w+) walks heel to toe along the (\w+): (\d+) steps\. (\w+) walks heel to toe along the same \2: (\d+) steps\. Whose feet are longer\?$/.exec(q.question))) {
+      expect(N0(m[3]) !== N0(m[5])).toBe(true); return exactlyOne((o) => o === `${N0(m![3]) < N0(m![5]) ? m![1] : m![4]}'s`);
+    }
+    // 12-4: tools
+    if ((m = /^Which can you use to measure how (long|tall) the \w+ is\?$/.exec(q.question))) return exactlyOne((o) => ["paper clips", "cubes", "a ruler", "steps"].includes(o));
+    if ((m = /^How do you measure how (long|tall) the \w+ is with cubes\?$/.exec(q.question))) return exactlyOne((o) => o === (m![1] === "long" ? "End to end, from one end to the other" : "Stacked from the bottom to the top"));
+  }
   // ---- Topic 11: subtracting tens, every answer worked out again from the question's numbers and its picture ----
   {
     const p11 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), ns = (t: string) => (t.match(/\d+/g) ?? []).map(N0), is = (t: number) => exactlyOne((o) => N0(o) === t);
@@ -776,7 +851,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(/^g1-1[01]\./.test(c.id), `a Topic 10 or 11 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[012]\./.test(c.id), `a Topic 10, 11 or 12 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }

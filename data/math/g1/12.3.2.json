@@ -1,0 +1,178 @@
+{
+  "id": "g1-12.3.2",
+  "number": "12.3.2",
+  "name": "Build cube trains to measure length",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cube trains",
+      "text": "Build a train of cubes as long as the thing and count the cubes. If the train is too short, count how many cubes are missing. Two things end to end: add their lengths. Shorter by some cubes: subtract; longer: add."
+    },
+    {
+      "heading": "Example",
+      "text": "A bench 24 cubes long and a stool 9 cubes long end to end: **33** cubes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the cubes in the train. How many cubes long is the paintbrush?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Count again: point to each one once. The paintbrush is 11 cubes long."
+            },
+            {
+              "option": "13",
+              "text": "Count again: point to each one once. The paintbrush is 11 cubes long."
+            },
+            {
+              "option": "9",
+              "text": "Count again, up to the end of the paintbrush: 11 cubes."
+            }
+          ],
+          "right": "11. Count each one once: 11 cubes.",
+          "pic": {
+            "kind": "measure",
+            "t": "paintbrush",
+            "n": 11,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The paintbrush is 10 cubes long. The cube train is too short. How many more cubes make it as long as the paintbrush?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The paintbrush is 10 cubes long and there are 5: 5 more."
+            },
+            {
+              "option": "4",
+              "text": "The paintbrush is 10 cubes long and there are 5: 5 more."
+            },
+            {
+              "option": "10",
+              "text": "10 is the whole paintbrush. 5 cubes are there already: 10 − 5 = 5."
+            }
+          ],
+          "right": "5. The paintbrush is 10 cubes long; 5 are there, so 5 more: 5 + 5 = 10.",
+          "pic": {
+            "kind": "measure",
+            "t": "paintbrush",
+            "n": 10,
+            "unit": "cube",
+            "layout": "ok",
+            "upto": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes shorter is the paintbrush than the crayon?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Count again: the crayon is 7 cubes and the paintbrush is 3."
+            },
+            {
+              "option": "10",
+              "text": "That adds the two lengths. Find the difference: 7 − 3."
+            },
+            {
+              "option": "5",
+              "text": "Count again: the crayon is 7 cubes and the paintbrush is 3."
+            }
+          ],
+          "right": "4. The crayon is 7 cubes long and the paintbrush is 3: 7 − 3 = 4.",
+          "pic": {
+            "kind": "measure2",
+            "items": [
+              {
+                "t": "crayon",
+                "n": 7
+              },
+              {
+                "t": "paintbrush",
+                "n": 3
+              }
+            ],
+            "unit": "cube"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The chopstick is 10 cubes long. The ribbon is 5 cubes shorter. How many cubes long is the ribbon?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is the chopstick. The ribbon is 5 cubes shorter."
+            },
+            {
+              "option": "15",
+              "text": "Shorter means fewer cubes: 10 − 5."
+            },
+            {
+              "option": "6",
+              "text": "Work it out again: 10 − 5 = 5."
+            }
+          ],
+          "right": "5. 10 − 5 = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A crayon 8 cubes long and a pencil 8 cubes long lie end to end. How many cubes long is the train you need?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is the difference. End to end, add both: 8 + 8."
+            },
+            {
+              "option": "17",
+              "text": "Work it out again: 8 + 8 = 16."
+            },
+            {
+              "option": "8",
+              "text": "That is only the crayon. End to end, add both: 8 + 8."
+            }
+          ],
+          "right": "16. End to end the lengths add up: 8 + 8 = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The chopstick is 10 cubes long. The paintbrush is 4 cubes longer. How many cubes long is the paintbrush?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the difference. The paintbrush is 10 + 4."
+            },
+            {
+              "option": "15",
+              "text": "Work it out again: 10 + 4 = 14."
+            },
+            {
+              "option": "6",
+              "text": "Longer means more cubes: 10 + 4."
+            }
+          ],
+          "right": "14. 10 + 4 = 14."
+        }
+      ]
+    }
+  ]
+}

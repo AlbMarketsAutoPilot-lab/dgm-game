@@ -1,0 +1,164 @@
+{
+  "id": "g1-12.3.3",
+  "number": "12.3.3",
+  "name": "Build cube trains to measure height",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cube towers",
+      "text": "Stack cubes beside the thing from the ground to its top, and count them. A thing on a box: from the ground to its top, add the box; to find the thing alone, take the box away."
+    },
+    {
+      "heading": "Example",
+      "text": "A plant 15 cubes tall on a table 21 cubes tall: **36** cubes from the floor."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the cubes in the tower. How many cubes tall is the tree?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Count again: point to each one once, up to the end. The tree is 9 cubes tall."
+            },
+            {
+              "option": "10",
+              "text": "Count again: point to each one once. The tree is 9 cubes tall."
+            },
+            {
+              "option": "11",
+              "text": "Count again: point to each one once. The tree is 9 cubes tall."
+            }
+          ],
+          "right": "9. Count each one once: 9 cubes.",
+          "pic": {
+            "kind": "measure",
+            "t": "tree",
+            "n": 9,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The lamp is 10 cubes tall. The cube tower is too short. How many more cubes make it as tall as the lamp?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The lamp is 10 cubes tall and there are 6: 4 more."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many cubes there are now. The lamp is 10 cubes tall: 10 − 6."
+            },
+            {
+              "option": "5",
+              "text": "The lamp is 10 cubes tall and there are 6: 4 more."
+            }
+          ],
+          "right": "4. The lamp is 10 cubes tall; 6 are there, so 4 more: 6 + 4 = 10.",
+          "pic": {
+            "kind": "measure",
+            "t": "lamp",
+            "n": 10,
+            "unit": "cube",
+            "layout": "ok",
+            "upto": 6
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bottle is 10 cubes tall. The vase is 2 cubes shorter. How many cubes tall is the vase?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Work it out again: 10 − 2 = 8."
+            },
+            {
+              "option": "2",
+              "text": "2 is the difference. The vase is 10 − 2."
+            },
+            {
+              "option": "10",
+              "text": "10 is the bottle. The vase is 2 cubes shorter."
+            }
+          ],
+          "right": "8. 10 − 2 = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The vase is 8 cubes tall. The tree is 3 cubes taller. How many cubes tall is the tree?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the difference. The tree is 8 + 3."
+            },
+            {
+              "option": "12",
+              "text": "Work it out again: 8 + 3 = 11."
+            },
+            {
+              "option": "5",
+              "text": "Taller means more cubes: 8 + 3."
+            }
+          ],
+          "right": "11. 8 + 3 = 11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A candle 10 cubes tall stands on a box 6 cubes tall. How many cubes is it from the ground to the top of the candle?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is the candle alone. Add the box: 10 + 6."
+            },
+            {
+              "option": "15",
+              "text": "Work it out again: 10 + 6 = 16."
+            },
+            {
+              "option": "4",
+              "text": "That is the difference. From the ground, add the box and the candle: 10 + 6."
+            }
+          ],
+          "right": "16. The box and the candle: 6 + 10 = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A lamp stands on a box 3 cubes tall. The top of the lamp is 15 cubes above the ground. How many cubes tall is the lamp?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Take the box away, do not add it: 15 − 3."
+            },
+            {
+              "option": "13",
+              "text": "Work it out again: 15 − 3 = 12."
+            },
+            {
+              "option": "11",
+              "text": "Work it out again: 15 − 3 = 12."
+            }
+          ],
+          "right": "12. The box is 3 cubes, so the lamp is 15 − 3 = 12 cubes tall."
+        }
+      ]
+    }
+  ]
+}

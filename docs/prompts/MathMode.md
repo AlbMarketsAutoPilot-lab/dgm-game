@@ -691,7 +691,7 @@ rules for M9:
 - **Grade 1 word problems use generators, like Kindergarten** (owner, 1 Dec 2026). At the first Grade 1 Topic with
   geometry, measurement, time or other idea chapters, ask the owner once, before building it, whether they use
   generators too or the 5 hand-written blocks of "Content safety", and record the answer here. Each new grade asks
-  again.
+  again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
 
 
 ### Done in M9 (owner, 30 Nov 2026)
@@ -1079,6 +1079,18 @@ rules for M9:
   question mark). Answers like "50 + 50 = 100" go one per row on questions without a picture (`src/ui/quiz.ts`); with
   a picture the sentences stay at 12 characters, so the picture keeps its room. The Topic 11 forms sit first in
   `checkG1`, before Topic 10's.
+- **Grade 1, Topic 12 "Measure Lengths"** (owner's list, 7 chapters 12.1.1 to 12.4.1; 12.3.3 "Build cube
+  trains to measure height" is the lesson's "Also consider"; one created: 12.4.1 "Choose a tool to measure length",
+  for Lesson 12-4, which lists no chapter). Generators, like Kindergarten (the owner's answer above). Common Core 1.MD.A.1
+  and 1.MD.A.2, above Kindergarten's longest, shortest and "longer than the pencil": how many of the others are longer
+  or shorter, the one between two others, ordering A, B and C both ways, the second or third longest (also when the
+  things do not start together or one stands on a box), comparing through a third thing (and when you cannot tell),
+  units to 20 (counting clips or cubes past 8, how many units longer, gaps make the number too small and overlaps too
+  big, a bigger unit fits fewer times, steps heel to toe), trains and towers too short, shorter or longer by some
+  cubes, end to end, on a box, a piece cut off, and the right tool. Pictures: `lengths` and `heights` got `labels`
+  (the letters A, B, C, D beside or under the things, so ordering answers stay short and the picture keeps its room);
+  `measure` got `upto` (a train or tower too short); new `measure2` (two things, each with its clips or cubes under
+  it). The Topic 12 forms sit first in `checkG1`, before Topic 11's.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

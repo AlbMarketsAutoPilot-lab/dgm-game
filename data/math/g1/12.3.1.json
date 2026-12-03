@@ -1,0 +1,184 @@
+{
+  "id": "g1-12.3.1",
+  "number": "12.3.1",
+  "name": "Measure length with objects",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring with units",
+      "text": "Lay the units end to end, from one end to the other, with no gaps and no overlaps, and count them. Gaps make the number too small; overlaps make it too big. A bigger unit fits fewer times. To find how much longer, subtract the two measures in the same unit."
+    },
+    {
+      "heading": "Example",
+      "text": "A hall is 25 steps long and a room 18 steps: the hall is **7** steps longer."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The paper clips lie end to end under the pencil. How many paper clips long is it?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Count again: point to each one once. The pencil is 10 paper clips long."
+            },
+            {
+              "option": "9",
+              "text": "Count again: point to each one once, up to the end. The pencil is 10 paper clips long."
+            },
+            {
+              "option": "8",
+              "text": "Count again, up to the end of the pencil: 10 paper clips."
+            }
+          ],
+          "right": "10. Count each one once: 10 paper clips.",
+          "pic": {
+            "kind": "measure",
+            "t": "pencil",
+            "n": 10,
+            "unit": "clip",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many paper clips longer is the paintbrush than the pencil?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Count again: the paintbrush is 11 paper clips and the pencil is 5."
+            },
+            {
+              "option": "16",
+              "text": "That adds the two lengths. Find the difference: 11 − 5."
+            },
+            {
+              "option": "5",
+              "text": "Count again: the paintbrush is 11 paper clips and the pencil is 5."
+            }
+          ],
+          "right": "6. The paintbrush is 11 paper clips long and the pencil is 5: 11 − 5 = 6.",
+          "pic": {
+            "kind": "measure2",
+            "items": [
+              {
+                "t": "pencil",
+                "n": 5
+              },
+              {
+                "t": "paintbrush",
+                "n": 11
+              }
+            ],
+            "unit": "clip"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana measures the pencil with paper clips, but leaves gaps between them. Is Ana's number too big or too small?",
+          "answer": "Too small",
+          "wrong": [
+            {
+              "option": "Too big",
+              "text": "With gaps, fewer clips reach from one end to the other, so the number is too small."
+            },
+            {
+              "option": "Just right",
+              "text": "Units must lie end to end: no gaps. With gaps, fewer clips reach from one end to the other, so the number is too small."
+            },
+            {
+              "option": "It changes nothing",
+              "text": "With gaps, fewer clips reach from one end to the other, so the number is too small."
+            }
+          ],
+          "right": "Too small. With gaps, fewer clips reach from one end to the other, so the number is too small."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many paper clips shorter is the ribbon than the paintbrush?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That adds the two lengths. Find the difference: 8 − 4."
+            },
+            {
+              "option": "3",
+              "text": "Count again: the paintbrush is 8 paper clips and the ribbon is 4."
+            },
+            {
+              "option": "8",
+              "text": "8 is the length of the paintbrush. Take away the 4 paper clips of the ribbon."
+            }
+          ],
+          "right": "4. The paintbrush is 8 paper clips long and the ribbon is 4: 8 − 4 = 4.",
+          "pic": {
+            "kind": "measure2",
+            "items": [
+              {
+                "t": "paintbrush",
+                "n": 8
+              },
+              {
+                "t": "ribbon",
+                "n": 4
+              }
+            ],
+            "unit": "clip"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai measures the shelf with paper clips. Sam measures the same shelf with pencils. Who counts fewer?",
+          "answer": "Sam",
+          "wrong": [
+            {
+              "option": "Kai",
+              "text": "A paper clip is shorter than a pencil, so more paper clips fit along it; fewer pencils fit."
+            },
+            {
+              "option": "They count the same",
+              "text": "The units are not the same size. A paper clip is shorter than a pencil, so more paper clips fit along it; fewer pencils fit."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell from the units. A paper clip is shorter than a pencil, so more paper clips fit along it; fewer pencils fit."
+            }
+          ],
+          "right": "Sam. A paper clip is shorter than a pencil, so more paper clips fit along it; fewer pencils fit."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bed is 14 shoes long. The desk is 10 shoes long. How many shoes longer is the bed than the desk?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Work it out again: 14 − 10 = 4."
+            },
+            {
+              "option": "24",
+              "text": "That adds. How much longer is a difference: 14 − 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is the desk, the shorter one. 14 − 10 = 4."
+            }
+          ],
+          "right": "4. 14 − 10 = 4."
+        }
+      ]
+    }
+  ]
+}

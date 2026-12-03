@@ -54,24 +54,31 @@ export function hThing(t: HThing, x: number, y: number, h: number): string {
   }
 }
 
+/** The letters naming the things of a picture (Grade 1 Topic 12: answers such as "B, A, C"). */
+export const LETTERS = ["A", "B", "C", "D", "E"];
+const letter = (x: number, y: number, i: number) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">${LETTERS[i]}</text>`;
 const NAMES_L: Record<LenThing, string> = { pencil: "pencil", crayon: "crayon", ribbon: "ribbon", chopstick: "chopstick", paintbrush: "paintbrush" };
 /** Things lying in rows, each from its start (`off` units from the start line), `len` units long. */
-export function lengths(items: { t: LenThing; len: number; off: number }[]): string {
-  const x0 = 22, W = x0 + 11 * LU + 14, rh = 30, H = items.length * rh + 24;
+export function lengths(items: { t: LenThing; len: number; off: number }[], labels = false): string {
+  const x0 = labels ? 30 : 22, W = x0 + 11 * LU + 14, rh = 30, H = items.length * rh + 24;
   let s = card(W, H) + `<path d="M${x0} 8V${H - 8}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 4" opacity=".45"/>`;
-  items.forEach((it, i) => (s += lenThing(it.t, x0 + it.off * LU, 12 + i * rh + rh / 2, it.len * LU)));
-  return svg(W, H, `${items.map((i) => `a ${NAMES_L[i.t]}`).join(", ")}.`, s);
+  items.forEach((it, i) => {
+    if (labels) s += letter(14, 12 + i * rh + rh / 2 + 5, i);
+    s += lenThing(it.t, x0 + it.off * LU, 12 + i * rh + rh / 2, it.len * LU);
+  });
+  return svg(W, H, `${items.map((it, i) => `${labels ? `${LETTERS[i]}: ` : ""}a ${NAMES_L[it.t]}`).join(", ")}.`, s);
 }
 /** Things standing side by side on the ground (`lift`: standing on a box that many units high). */
-export function heights(items: { t: HThing; h: number; lift: number }[]): string {
-  const W = items.length * 62 + 24, H = 11 * HU + 46, ground = H - 14;
+export function heights(items: { t: HThing; h: number; lift: number }[], labels = false): string {
+  const W = items.length * 62 + 24, H = 11 * HU + 46 + (labels ? 16 : 0), ground = H - (labels ? 30 : 14);
   let s = card(W, H) + `<path d="M8 ${ground}H${W - 8}" stroke="#c9b48a" stroke-width="2" stroke-linecap="round"/>`;
   items.forEach((it, i) => {
     const x = 12 + i * 62 + 31, base = ground - it.lift * HU;
     if (it.lift) s += `<rect x="${x - 18}" y="${base}" width="36" height="${it.lift * HU}" rx="2" fill="#c46a4b" ${S2}/><path d="M${x - 14} ${base + 4}H${x + 14}" stroke="#e8a382" stroke-width="1.4"/>`;
     s += hThing(it.t, x, base, it.h * HU);
+    if (labels) s += letter(x, ground + 21, i);
   });
-  return svg(W, H, `${items.map((i) => `a ${i.t}`).join(", ")}${items.some((i) => i.lift) ? ", one of them on a box" : ""}.`, s);
+  return svg(W, H, `${items.map((it, i) => `${labels ? `${LETTERS[i]}: ` : ""}a ${it.t}`).join(", ")}${items.some((i) => i.lift) ? ", one of them on a box" : ""}.`, s);
 }
 
 /** A small cup of water (the unit of capacity). */
@@ -129,9 +136,10 @@ export function unitPlaces(n: number, layout: Layout): number[] {
   if (layout === "overlap") return Array.from({ length: n + 2 }, (_, i) => i * ((n - 1) / (n + 1)));
   return Array.from({ length: n }, (_, i) => i + 0.6);
 }
-/** A thing measured with units: lying, with paper clips or cubes under it; or standing, with a tower of cubes beside it. */
-export function measure(t: LenThing | HThing, n: number, unit: "clip" | "cube", layout: Layout): string {
-  const lying = ["pencil", "crayon", "ribbon", "chopstick", "paintbrush"].includes(t), places = unitPlaces(n, layout);
+/** A thing measured with units: lying, with paper clips or cubes under it; or standing, with a tower of cubes beside it.
+ * `upto` (Grade 1 Topic 12): only that many units, end to end from the start (a train or tower too short). */
+export function measure(t: LenThing | HThing, n: number, unit: "clip" | "cube", layout: Layout, upto?: number): string {
+  const lying = ["pencil", "crayon", "ribbon", "chopstick", "paintbrush"].includes(t), places = upto !== undefined ? unitPlaces(upto, "ok") : unitPlaces(n, layout);
   if (lying) {
     const x0 = 22, W = x0 + 11 * LU + 14, H = 96, u = LU;
     let s = card(W, H) + `<path d="M${x0} 10V${H - 10}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 4" opacity=".45"/>` + lenThing(t as LenThing, x0, 32, n * u);
@@ -142,4 +150,16 @@ export function measure(t: LenThing | HThing, n: number, unit: "clip" | "cube", 
   let s = card(W, H) + `<path d="M8 ${ground}H${W - 8}" stroke="#c9b48a" stroke-width="2" stroke-linecap="round"/>` + hThing(t as HThing, x, ground, n * HU);
   for (const p of places.map((q) => (layout === "offset" ? q + 0.6 : q))) s += `<rect x="${x + 26}" y="${f2(ground - (p + 1) * u + 0.5)}" width="${u - 1}" height="${u - 1}" rx="1.5" fill="#5aa845" ${S2} stroke-width="1.2"/>`;
   return svg(W, H, `A ${t} with ${places.length} cubes beside it.`, s);
+}
+/** Things lying one under the other from the same start line, each with its own paper clips or cubes end to end under
+ * it (Grade 1 Topic 12: comparing measures in the same unit). */
+export function measure2(items: { t: LenThing; n: number }[], unit: "clip" | "cube"): string {
+  const x0 = 22, W = x0 + 11 * LU + 14, rh = 62, H = items.length * rh + 14;
+  let s = card(W, H) + `<path d="M${x0} 8V${H - 8}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 4" opacity=".45"/>`;
+  items.forEach((it, i) => {
+    const y = 10 + i * rh;
+    s += lenThing(it.t, x0, y + 14, it.n * LU);
+    for (let k = 0; k < it.n; k++) s += unit === "clip" ? clip(x0 + k * LU, y + 40, LU) : ucube(x0 + k * LU, y + 40, LU);
+  });
+  return svg(W, H, items.map((it) => `a ${it.t} with ${it.n} ${unit === "clip" ? "paper clips" : "cubes"} under it`).join(", ") + ".", s);
 }
