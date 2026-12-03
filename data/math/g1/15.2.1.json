@@ -1,0 +1,798 @@
+{
+  "id": "g1-15.2.1",
+  "number": "15.2.1",
+  "name": "Identify halves and fourths",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal parts",
+      "text": "Equal parts are all the same size. A shape cut into 2 equal parts is cut into halves; into 4 equal parts, fourths (also called quarters). Parts of different sizes are not halves or fourths, even when there are 2 or 4 of them."
+    },
+    {
+      "heading": "Naming the shaded part",
+      "text": "Count the equal parts, then the shaded parts. 2 equal parts, 1 shaded: one half. 4 equal parts, 1 shaded: one fourth. All shaded: the whole. If the parts are not equal, the shaded part is not a half or a fourth."
+    },
+    {
+      "heading": "The whole",
+      "text": "2 halves make the whole shape; 4 fourths make the whole shape. The more equal parts a shape is cut into, the smaller each part: a fourth is smaller than a half of the same shape."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What part of the shape is shaded?",
+          "answer": "one fourth",
+          "wrong": [
+            {
+              "option": "one half",
+              "text": "The shape has 4 equal parts: each one is a fourth, not a half."
+            },
+            {
+              "option": "the whole",
+              "text": "Only 1 of the 4 parts is shaded, not all of them."
+            },
+            {
+              "option": "Parts unequal",
+              "text": "The 4 parts are all the same size, so the shaded part has a name."
+            }
+          ],
+          "right": "one fourth. 4 equal parts, 1 shaded: one fourth.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "shade": [
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has one half shaded?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "It has 4 equal parts: 1 shaded is one fourth, not one half."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Its 2 parts are not the same size: the shaded part is not a half."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Both halves are shaded: that is the whole shape."
+            }
+          ],
+          "right": "the purple shape. 2 equal parts, 1 shaded: one half.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  1
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "shade": [
+                  3
+                ],
+                "c": 4
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0
+                ],
+                "c": 0
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1
+                ],
+                "c": 2
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What part of the shape is shaded?",
+          "answer": "the whole",
+          "wrong": [
+            {
+              "option": "one half",
+              "text": "Every part is shaded: that is the whole shape, not one half."
+            },
+            {
+              "option": "one fourth",
+              "text": "Every part is shaded: that is the whole shape, not one fourth."
+            },
+            {
+              "option": "Parts unequal",
+              "text": "The 4 parts are all the same size, so the shaded part has a name."
+            }
+          ],
+          "right": "the whole. All 4 equal parts are shaded.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              ],
+              "shade": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape has one fourth shaded?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "2 of the 4 equal parts are shaded: 2 fourths, not one."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its 4 parts are not the same size: the shaded part is not a fourth."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 2 equal parts: 1 shaded is one half, not one fourth."
+            }
+          ],
+          "right": "the blue shape. 4 equal parts, 1 shaded: one fourth.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      1,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      8
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      3,
+                      8
+                    ]
+                  ]
+                ],
+                "shade": [
+                  3
+                ],
+                "c": 0
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    0,
+                    90
+                  ],
+                  [
+                    90,
+                    180
+                  ],
+                  [
+                    180,
+                    270
+                  ],
+                  [
+                    270,
+                    360
+                  ]
+                ],
+                "shade": [
+                  0,
+                  2
+                ],
+                "c": 4
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  1
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao eats one half of a pie. Sam eats one fourth of a pie of the same size. Who eats more?",
+          "answer": "Tao",
+          "wrong": [
+            {
+              "option": "Sam",
+              "text": "A pie cut into 4 equal parts has smaller parts than one cut into 2: one fourth is less than one half."
+            },
+            {
+              "option": "They eat the same",
+              "text": "One half and one fourth are not the same size: a half is bigger."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "The pies are the same size, so you can tell: one half is bigger than one fourth."
+            }
+          ],
+          "right": "Tao. One half is bigger than one fourth of the same pie: 2 equal parts are bigger than 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei eats one fourth of a pizza. Sam eats one half of a pizza of the same size. Who eats less?",
+          "answer": "Mei",
+          "wrong": [
+            {
+              "option": "Sam",
+              "text": "A pizza cut into 4 equal parts has smaller parts than one cut into 2: one fourth is more than one half."
+            },
+            {
+              "option": "They eat the same",
+              "text": "One half and one fourth are not the same size: a half is bigger."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "The pizzas are the same size, so you can tell: one half is bigger than one fourth."
+            }
+          ],
+          "right": "Mei. One half is bigger than one fourth of the same pizza: 2 equal parts are bigger than 4."
+        }
+      ]
+    }
+  ]
+}

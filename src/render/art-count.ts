@@ -6,6 +6,8 @@
 import { A, C, INK, S, S2 } from "./art-kit";
 import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
+import { share, shares, type Share } from "./art-share";
+export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
 import { clock, coins, digital, type Coin } from "./art-time";
@@ -84,6 +86,8 @@ export type CountPic =
   | { kind: "tiles"; pieces: Piece[]; apart?: boolean; gap?: number }
   | { kind: "stack"; items: SolidKind[]; side?: boolean }
   | { kind: "turned"; t: Turned; c: number }
+  | { kind: "share"; s: Share }
+  | { kind: "shares"; items: Share[] }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number };
 
@@ -673,6 +677,8 @@ export function countPic(p: CountPic): string {
     case "tiles": return tiles(p.pieces, p.apart, p.gap);
     case "stack": return stack(p.items, p.side);
     case "turned": return turned(p.t, p.c);
+    case "share": return share(p.s);
+    case "shares": return shares(p.items);
     case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
   }

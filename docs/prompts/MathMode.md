@@ -1118,6 +1118,17 @@ rules for M9:
   (Kindergarten's own list is unchanged). Every answer is worked out again in the test from the corners, the pieces, the
   solids and the rings. Quiz screen: answers too long for two columns under a picture are lower, upright, so the picture
   keeps its room (13.3.2's clock was small before). The Topic 14 forms sit first in `checkG1`.
+- **Grade 1, Topic 15 "Equal Shares of Circles and Rectangles"** (owner's list, 9 chapters 15.1.1 to 15.4.1, none
+  created: the four "Also consider" items of Lesson 15-2 are chapters 15.2.2 to 15.2.5). Generators, like
+  Kindergarten (the owner's answer above); Kindergarten has no equal shares. Common Core 1.G.A.3: circles and rectangles
+  cut into 2 or 4 parts, equal or not (a cut off to one side, from a corner, lines through the middle that do not
+  cross at a square corner), halves, fourths and quarters, the shaded part named, the whole as 2 halves or 4 fourths,
+  halves and fourths cut in different ways (strips, small squares, triangles) are the same size, more equal parts are
+  smaller, a half cut again gives a half and two fourths, and sharing stories (each friend's part, counting yourself,
+  the parts left). "Unit fractions" stay in words (one half, one fourth): no fraction numbers in Grade 1. New
+  `src/render/art-share.ts`: `share` (a rectangle's parts by their corners, a circle's by their angles; shaded or eaten
+  parts; plain, pizza, pie, toast or cake) and `shares` (several, marked A, B, C). Every answer is worked out again in
+  the test from the sizes of the parts. The Topic 15 forms sit first in `checkG1`.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

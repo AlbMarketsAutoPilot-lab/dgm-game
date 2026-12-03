@@ -33,6 +33,75 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 15: equal shares, every answer worked out again from the sizes of the parts drawn (areas, angles) ----
+  {
+    type Sh = Extract<CountPic, { kind: "share" }>["s"];
+    const p15 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
+    const sizes = (s: Sh) => (s.shape === "circle" ? s.parts.map(([a, b]) => b - a) : s.parts.map((p) => Math.abs(p.reduce((t, a, i) => t + a[0] * p[(i + 1) % p.length][1] - a[1] * p[(i + 1) % p.length][0], 0)) / 2));
+    const total = (s: Sh) => (s.shape === "circle" ? 360 : s.w * s.h);
+    const eq = (s: Sh) => { const z = sizes(s); expect(Math.abs(z.reduce((a, x) => a + x, 0) - total(s))).toBeLessThan(1e-6); return z.every((x) => Math.abs(x - z[0]) < 1e-6); };
+    const fair = (s: Sh, n: number) => s.parts.length === n && eq(s);
+    const one = () => { if (p15?.kind !== "share") throw new Error(`no share: ${q.question}`); return p15.s; };
+    const many = () => { if (p15?.kind !== "shares") throw new Error(`no shares: ${q.question}`); return p15.items; };
+    const OS = (o: string) => { const p = (q.optionPics ?? {})[o] as CountPic; if (p?.kind !== "share") throw new Error("no share answer"); return p.s; };
+    const nOf = (w: string) => (w === "halves" ? 2 : 4);
+    let k: RegExpExecArray | null;
+    if ((k = /^How many equal parts is this (.+) cut into\?$/.exec(q.question)) && p15?.kind === "share") { const s = one(); return exactlyOne((o) => o === (eq(s) ? `${s.parts.length} equal parts` : "Not equal")); }
+    if ((k = /^Which shape is cut into (?:(2|4) equal parts|(halves|fourths))\?$/.exec(q.question))) { const n = k[1] ? N0(k[1]) : nOf(k[2]); return exactlyOne((o) => fair(OS(o), n)); }
+    if (q.question === "Which shape is NOT cut into equal parts?") return exactlyOne((o) => !eq(OS(o)));
+    if ((k = /^This shape is cut into (\d) equal parts\. Then each part is cut into 2 equal parts\. How many equal parts are there now\?$/.exec(q.question))) { expect(fair(one(), N0(k[1]))).toBe(true); return is(2 * N0(k[1])); }
+    if (q.question === "What part of the shape is shaded?") {
+      const s = one(), sh = s.shade ?? [], n = s.parts.length;
+      return exactlyOne((o) => o === (!eq(s) ? "Parts unequal" : sh.length === n ? "the whole" : sh.length === 1 && n === 2 ? "one half" : sh.length === 1 && n === 4 ? "one fourth" : "?"));
+    }
+    if ((k = /^Which shape has (one half|one fourth) shaded\?$/.exec(q.question))) { const n = k[1] === "one half" ? 2 : 4; return exactlyOne((o) => fair(OS(o), n) && OS(o).shade!.length === 1); }
+    if ((k = /^(\w+) eats one (half|fourth) of an? (\w+)\. (\w+) eats one (half|fourth) of an? \w+ of the same size\. Who eats (more|less)\?$/.exec(q.question))) {
+      expect(k[2]).not.toBe(k[5]); const halfOne = k[2] === "half" ? k[1] : k[4], fourthOne = k[2] === "half" ? k[4] : k[1];
+      return exactlyOne((o) => o === (k![6] === "more" ? halfOne : fourthOne));
+    }
+    if ((k = /^Is the shaded part (one half|one fourth) of the shape\?$/.exec(q.question))) {
+      const s = one(), sh = s.shade ?? [], n = s.parts.length, want = k[1] === "one half" ? 2 : 4;
+      const truth = !eq(s) ? "No, unequal" : sh.length === n ? "No, the whole" : sh.length === 2 && n === 4 ? "No, 2 fourths" : sh.length === 1 && n === want ? "Yes" : sh.length === 1 && n === 2 ? "No, a half" : sh.length === 1 && n === 4 ? "No, a fourth" : "?";
+      return exactlyOne((o) => o === truth);
+    }
+    if ((k = /^How many (halves|fourths) of an? (\w+) make the whole \2\?$/.exec(q.question))) return is(nOf(k[1]));
+    if ((k = /^Which two shapes are cut into (halves|fourths)\?$/.exec(q.question))) {
+      const it = many(), n = nOf(k[1]), ok = it.map((s, i) => (fair(s, n) ? "ABCD"[i] : "")).filter(Boolean);
+      for (const s of it) expect(s.parts.length).toBe(n); // the others have as many parts, only not equal
+      return exactlyOne((o) => o === ok.join(" and "));
+    }
+    if ((k = /^Squares A and B are the same size\. Both are cut into (halves|fourths)\. Which \1 are bigger\?$/.exec(q.question))) {
+      const [a, b] = many(); for (const s of [a, b]) { expect(fair(s, nOf(k[1]))).toBe(true); expect(s.shape === "rect" && s.w === s.h && s.w === 4).toBe(true); }
+      return exactlyOne((o) => o === "Same size");
+    }
+    if ((k = /^How many of these (?:shapes|squares) are cut into (halves|fourths)\?$/.exec(q.question))) return is(many().filter((s) => fair(s, nOf(k![1]))).length);
+    if ((k = /^Each (circle|square|rectangle) is cut in a different way\. Which one is cut into (halves|fourths)\?$/.exec(q.question))) {
+      const ss = opts.map(OS); for (const s of ss) expect(s.shape === "circle" ? "circle" : s.w === s.h ? "square" : "rectangle").toBe(k[1]);
+      expect(new Set(ss.map((s) => JSON.stringify(s.parts))).size).toBe(4);
+      return exactlyOne((o) => fair(OS(o), nOf(k![2])));
+    }
+    if ((k = /^How many straight cuts through the middle make (halves|fourths) of a round \w+\?$/.exec(q.question))) return is(nOf(k[1]) / 2);
+    if ((k = /^(\w+) says this shape is cut into (halves|fourths)\. Is \1 right\?$/.exec(q.question))) { const s = one(), n = nOf(k[2]); return exactlyOne((o) => o === (fair(s, n) ? `Yes, ${n} equal` : s.parts.length === 3 ? "No, 3 parts" : "No, unequal")); }
+    if ((k = /^\w+ cuts an? (\w+) into halves, then cuts one half into halves again\. How many of the parts are fourths of the \1\?$/.exec(q.question))) { const s = one(); return is(sizes(s).filter((x) => Math.abs(x - total(s) / 4) < 1e-6).length); }
+    if (/^(\w+) cuts an? \w+ into halves, then cuts each half into halves\. What does \1 get\?$/.test(q.question)) return exactlyOne((o) => o === "4 fourths");
+    if ((k = /^These two (\w+) are the same size\. Which (\w+) has (more parts|smaller parts|bigger parts)\?$/.exec(q.question))) {
+      const [a, b] = many(); expect(total(a)).toBe(total(b)); expect(eq(a) && eq(b)).toBe(true);
+      const pa = a.parts.length, pb = b.parts.length, A = k[3] === "more parts" ? pa > pb : k[3] === "smaller parts" ? pa > pb : pa < pb;
+      return exactlyOne((o) => o === `${k![2]} ${A ? "A" : "B"}`);
+    }
+    if ((k = /^\w+ cuts (\d) \w+ into (halves|fourths)\. How many \2 are there\?$/.exec(q.question))) return is(N0(k[1]) * nOf(k[2]));
+    if ((k = /^The (more|fewer) equal parts you cut an? \w+ into, the ___ each part is\.$/.exec(q.question))) return exactlyOne((o) => o === (k![1] === "more" ? "smaller" : "bigger"));
+    if ((k = /^Here are 4 ways to cut a (square|rectangle)\. Which one does NOT make (halves|fourths)\?$/.exec(q.question))) {
+      const ss = opts.map(OS); for (const s of ss) expect(s.shape === "rect" && (s.w === s.h ? "square" : "rectangle")).toBe(k[1]);
+      expect(new Set(ss.map((s) => JSON.stringify(s.parts))).size).toBe(4);
+      return exactlyOne((o) => !fair(OS(o), nOf(k![2])));
+    }
+    if ((k = /^(\d) friends share an? (\w+) equally\. What part of the \2 does each friend get\?$/.exec(q.question))) return exactlyOne((o) => o === (k![1] === "2" ? "one half" : "one fourth"));
+    if ((k = /^(\w+) shares an? \w+ equally with (\d) friends?\. Into how many equal parts must \1 cut it\?$/.exec(q.question))) return is(N0(k[2]) + 1);
+    if ((k = /^\w+ cuts an? (.+) into fourths and eats (\d) parts?\. How many fourths are left\?$/.exec(q.question))) { const s = one(); expect(fair(s, 4)).toBe(true); expect(s.gone!.length).toBe(N0(k[2])); return is(4 - s.gone!.length); }
+    if ((k = /^An? (\w+) is cut into fourths\. \w+ eats (\d) fourths? and \w+ eats (\d) fourths?\. What part of the \1 is left\?$/.exec(q.question))) { const left = 4 - N0(k[2]) - N0(k[3]); return exactlyOne((o) => o === ["nothing", "one fourth", "one half"][left]); }
+    if ((k = /^\w+ has (\d) \w+, each cut into (halves|fourths)\. (\d+) children each eat one part\. How many \2 are left\?$/.exec(q.question))) return is(N0(k[1]) * nOf(k[2]) - N0(k[3]));
+  }
   // ---- Topic 14: shapes, every answer worked out again from the corners drawn, the pieces, the solids and the rings ----
   {
     type P = [number, number][];
@@ -1159,7 +1228,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(/^g1-1[0-4]\./.test(c.id), `a Topic 10 to 14 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[0-5]\./.test(c.id), `a Topic 10 to 15 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }
