@@ -1129,6 +1129,17 @@ rules for M9:
   `src/render/art-share.ts`: `share` (a rectangle's parts by their corners, a circle's by their angles; shaded or eaten
   parts; plain, pizza, pie, toast or cake) and `shares` (several, marked A, B, C). Every answer is worked out again in
   the test from the sizes of the parts. The Topic 15 forms sit first in `checkG1`.
+- **Grade 1, Topic 16 "Step Up to Grade 2"** (owner's list, 25 chapters 16.1.1 to 16.10.2, none created). Generators,
+  like Kindergarten (the owner's answer above); the last Topic of Grade 1, which now has 275 chapters. A first look at
+  Grade 2 work, above Topics 1 to 15: even and odd (pairs of shapes to 20, numbers to 100, number lines, the even or odd
+  number before or after), arrays as repeated addition, adding two-digit numbers with a new ten on a hundred chart and by
+  breaking apart, subtracting on a hundred chart (with and without regrouping, ones and tens), breaking apart a ones
+  number to subtract, all six coins (the half dollar and the dollar coin are new), counting mixed coins with quarters,
+  equal groups of coins, money stories and "enough money?", counting by hundreds to 1,000, hundreds, tens and ones
+  (models, value of a digit) and three-digit numbers in expanded form and in words. New `src/render/art-place.ts`:
+  `place` (flats of a hundred, rods of ten and single cubes; `tall` stacks them for a small answer button); `coins` got
+  the half dollar and the dollar coin. Every answer is worked out again in the test (parity, the chart, the coins, the
+  blocks, the digits, the words). The Topic 16 forms sit first in `checkG1`.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

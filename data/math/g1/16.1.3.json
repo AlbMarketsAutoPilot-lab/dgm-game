@@ -1,0 +1,155 @@
+{
+  "id": "g1-16.1.3",
+  "number": "16.1.3",
+  "name": "Identify even and odd numbers - up to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look at the ones digit",
+      "text": "A number is even when its ones digit is 0, 2, 4, 6 or 8, and odd when it is 1, 3, 5, 7 or 9. The tens digit does not matter. Even and odd numbers take turns: after an even number comes an odd one."
+    },
+    {
+      "heading": "Greatest and sums",
+      "text": "The greatest even number less than a number is the first even one counting back. Odd + odd and even + even make an even sum; odd + even makes an odd sum."
+    },
+    {
+      "heading": "Example",
+      "text": "135 ends in 5: it is **odd**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the ones digit. Is 45 even or odd?",
+          "answer": "Odd: it ends in 5",
+          "wrong": [
+            {
+              "option": "Even: it ends in 5",
+              "text": "5 is odd: numbers that end in 5 are odd."
+            },
+            {
+              "option": "Even: it ends in 4",
+              "text": "4 is the tens digit: 45 ends in 5, so it is odd."
+            },
+            {
+              "option": "Even: it ends in 8",
+              "text": "45 ends in 5, not 8: it is odd."
+            }
+          ],
+          "right": "Odd: it ends in 5. 45 ends in 5, so it is odd: only the ones digit tells."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is odd?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "26 ends in 6, so it is even."
+            },
+            {
+              "option": "56",
+              "text": "56 ends in 6, so it is even."
+            },
+            {
+              "option": "40",
+              "text": "40 ends in 0, so it is even."
+            }
+          ],
+          "right": "39. 39 ends in 9, so it is odd.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the ones digit. Is 69 even or odd?",
+          "answer": "Odd: it ends in 9",
+          "wrong": [
+            {
+              "option": "Even: it ends in 9",
+              "text": "9 is odd: numbers that end in 9 are odd."
+            },
+            {
+              "option": "Even: it ends in 6",
+              "text": "6 is the tens digit: 69 ends in 9, so it is odd."
+            },
+            {
+              "option": "Even: it ends in 2",
+              "text": "69 ends in 9, not 2: it is odd."
+            }
+          ],
+          "right": "Odd: it ends in 9. 69 ends in 9, so it is odd: only the ones digit tells."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the greatest odd number less than 81?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "81 is not less than 81."
+            },
+            {
+              "option": "80",
+              "text": "80 is less than 81, but it is even."
+            },
+            {
+              "option": "77",
+              "text": "77 is odd, but 79 is odd too and greater."
+            }
+          ],
+          "right": "79. 79 ends in 9, so it is odd, and it is the last odd number before 81."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is even?",
+          "answer": "46 + 22",
+          "wrong": [
+            {
+              "option": "23 + 12",
+              "text": "23 + 12 = 35, which is odd."
+            },
+            {
+              "option": "41 + 36",
+              "text": "41 + 36 = 77, which is odd."
+            },
+            {
+              "option": "22 + 39",
+              "text": "22 + 39 = 61, which is odd."
+            }
+          ],
+          "right": "46 + 22. 46 + 22 = 68, which ends in 8: it is even.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many even numbers are there from 71 to 81?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is how many odd numbers there are. The even ones: 72, 74, 76, 78, 80."
+            },
+            {
+              "option": "11",
+              "text": "11 is all the numbers from 71 to 81. Only the even ones: 72, 74, 76, 78, 80."
+            },
+            {
+              "option": "4",
+              "text": "Count again: 72, 74, 76, 78, 80."
+            }
+          ],
+          "right": "5. The even numbers are 72, 74, 76, 78, 80."
+        }
+      ]
+    }
+  ]
+}

@@ -33,6 +33,138 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 16: step up to Grade 2, every answer worked out again from the numbers, the pictures and the words ----
+  {
+    const p16 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t), even = (x: number) => x % 2 === 0;
+    const isP = (w: string) => (x: number) => even(x) === (w === "even"), td = (x: number) => Math.floor(x / 10), od = (x: number) => x % 10;
+    const cnt = () => { if (p16?.kind === "pair") { expect(p16.match).toBe(true); expect([0, 1]).toContain(p16.top.length - p16.bottom.length); return p16.top.length + p16.bottom.length; } if (p16?.kind === "group") return p16.rows.flat().length; throw new Error(`no shapes: ${q.question}`); };
+    const shapesOf = () => (p16?.kind === "pair" ? [...p16.top, ...p16.bottom] : p16?.kind === "group" ? p16.rows.flat() : []);
+    /** "Odd: 7 pairs and 1 left over" → 15 (each label checked: its word fits its number). */
+    const pairsV = (o: string) => { const k = /^(Even|Odd): (\d+) pairs?(, none left over| and 1 left over)$/.exec(o); if (!k) throw new Error(`pairs? ${o}`); const v = 2 * N0(k[2]) + (k[3].startsWith(" and") ? 1 : 0); expect(even(v)).toBe(k[1] === "Even"); return v; };
+    /** "Odd: 7 + 7 + 1" → 15 */
+    const dblV = (o: string) => { const k = /^(Even|Odd): (\d+) \+ (\d+)( \+ 1)?$/.exec(o); if (!k) throw new Error(`double? ${o}`); expect(k[2]).toBe(k[3]); const v = 2 * N0(k[2]) + (k[4] ? 1 : 0); expect(even(v)).toBe(k[1] === "Even"); return v; };
+    const numPar = (o: string) => { const k = /^(\d+), (even|odd)$/.exec(o); if (!k) throw new Error(`number, even or odd? ${o}`); return [N0(k[1]), k[2]] as const; };
+    const rightPar = (x: number) => exactlyOne((o) => { const [v, w] = numPar(o); return v === x && isP(w)(x); });
+    const ln = () => { if (p16?.kind !== "line") throw new Error(`no line: ${q.question}`); for (const v of p16.labels) expect(v >= p16.from && v <= p16.to).toBe(true); return p16; };
+    const rep = (k: number, times: number) => `${Array(times).fill(k).join(" + ")} = ${k * times}`;
+    const arr = () => { if (p16?.kind !== "group" || p16.scatter !== undefined) throw new Error(`no array: ${q.question}`); const c = p16.rows[0].length; for (const r of p16.rows) expect(r.length).toBe(c); return [p16.rows.length, c, p16.rows[0][0]] as const; };
+    const chartAt = (a: number) => { expect(p16?.kind === "chart" && p16.to === 100 && p16.mark.join()).toBe(String(a)); };
+    const sub = (e: string) => { const [x, y] = e.split(" − ").map(N0); return x - y; };
+    let k: RegExpExecArray | null;
+    // even and odd
+    if ((k = /^Pair up the (\w+)\. Is the number of \1 even or odd\?$/.exec(q.question))) { for (const t of shapesOf()) expect(NOUN[t as keyof typeof NOUN][1]).toBe(k[1]); const n = cnt(); return exactlyOne((o) => pairsV(o) === n); }
+    if ((k = /^How many pairs can you make with these (\w+)\?$/.exec(q.question))) { for (const t of shapesOf()) expect(NOUN[t as keyof typeof NOUN][1]).toBe(k[1]); return is(Math.floor(cnt() / 2)); }
+    if ((k = /^(\w+) has these (\w+)\. \1 gets 1 more\. Is the number of \2 even or odd now\?$/.exec(q.question))) { const n = cnt() + 1; return exactlyOne((o) => pairsV(o) === n); }
+    if ((k = /^Is (\d+) even or odd\?$/.exec(q.question))) return exactlyOne((o) => dblV(o) === N0(k![1]));
+    if ((k = /^Which number is (even|odd)\?$/.exec(q.question))) return exactlyOne((o) => isP(k![1])(N0(o)));
+    if ((k = /^Which list has only (even|odd) numbers\?$/.exec(q.question))) return exactlyOne((o) => o.split(", ").every((x) => isP(k![1])(N0(x))));
+    if ((k = /^How many (even|odd) numbers are there from (\d+) to (\d+)\?$/.exec(q.question))) { let c = 0; for (let x = N0(k[2]); x <= N0(k[3]); x++) if (isP(k[1])(x)) c++; return is(c); }
+    if ((k = /^Look at the ones digit\. Is (\d+) even or odd\?$/.exec(q.question))) { const n = N0(k[1]); return exactlyOne((o) => { const z = /^(Even|Odd): it ends in (\d)$/.exec(o)!; return N0(z[2]) === od(n) && (z[1] === "Even") === even(n); }); }
+    if ((k = /^What is the greatest (even|odd) number less than (\d+)\?$/.exec(q.question))) { let x = N0(k[2]) - 1; while (!isP(k[1])(x)) x--; return is(x); }
+    if ((k = /^Which sum is (even|odd)\?$/.exec(q.question))) return exactlyOne((o) => isP(k![1])(o.split(" + ").map(N0).reduce((a, b) => a + b)));
+    if (q.question === "Which number goes in the box, and is it even or odd?") { const l = ln(); expect(l.labels).not.toContain(l.box); expect(l.box > l.from && l.box < l.to).toBe(true); return rightPar(l.box); }
+    if ((k = /^How many (even|odd) numbers are on this number line\?$/.exec(q.question))) { const l = ln(); expect(l.labels.length).toBe(l.to - l.from + 1); return is(l.labels.filter(isP(k[1])).length); }
+    if (q.question === "Start at the dot. Jump on by 2 three times. Where do you land, and is it even or odd?") { const l = ln(); expect(l.labels).toContain(l.dot); return rightPar(l.dot! + 6); }
+    if ((k = /^Which (even|odd) number comes just (after|before) (\d+)\?$/.exec(q.question))) { const d = k[2] === "after" ? 1 : -1; let x = N0(k[3]) + d; while (!isP(k[1])(x)) x += d; return is(x); }
+    if ((k = /^Which (even|odd) number is between (\d+) and (\d+)\?$/.exec(q.question))) { const l: number[] = []; for (let x = N0(k[2]) + 1; x < N0(k[3]); x++) if (isP(k[1])(x)) l.push(x); expect(l.length).toBe(1); return is(l[0]); }
+    if ((k = /^What are the next two (even|odd) numbers after (\d+)\?$/.exec(q.question))) { let x = N0(k[2]) + 1; while (!isP(k[1])(x)) x++; return exactlyOne((o) => o === `${x}, ${x + 2}`); }
+    if ((k = /^Count back by twos: (\d+), (\d+), (\d+), ___$/.exec(q.question))) { expect([N0(k[1]) - N0(k[2]), N0(k[2]) - N0(k[3])]).toEqual([2, 2]); return is(N0(k[3]) - 2); }
+    // arrays
+    if ((k = /^Which addition sentence adds the (rows|columns) of this array\?$/.exec(q.question))) { const [r, c] = arr(); return exactlyOne((o) => o === (k![1] === "rows" ? rep(c, r) : rep(r, c))); }
+    if ((k = /^How many (\w+) are in this array\?$/.exec(q.question))) { const [r, c, t] = arr(); expect(NOUN[t as keyof typeof NOUN][1]).toBe(k[1]); return is(r * c); }
+    if ((k = /^An array has (\d+) rows with (\d+) (\w+) in each row\. Which addition sentence tells how many \3 there are\?$/.exec(q.question))) return exactlyOne((o) => o === rep(N0(k![2]), N0(k![1])));
+    if ((k = /^\w+ puts (\d+) (\w+) in (\d+) equal rows\. How many \2 are in each row\?$/.exec(q.question))) { expect(N0(k[1]) % N0(k[3])).toBe(0); return is(N0(k[1]) / N0(k[3])); }
+    // adding with a new ten, breaking apart to add
+    if ((k = /^Add (\d+) \+ (\d+) on the hundred chart\. First go down (\d+) rows? from \1\. Which number are you on\?$/.exec(q.question))) { const [a, b] = [N0(k[1]), N0(k[2])]; chartAt(a); expect([N0(k[3]), od(a) + od(b) >= 10]).toEqual([td(b), true]); return is(a + 10 * td(b)); }
+    if ((k = /^To add (\d+) on the hundred chart, go down (\d+) rows? and 1 box to the left\. What is (\d+) \+ \1\?$/.exec(q.question))) { chartAt(N0(k[3])); expect(10 * N0(k[2]) - 1).toBe(N0(k[1])); return is(N0(k[3]) + N0(k[1])); }
+    if ((k = /^Add (\d+) \+ (\d+) on the hundred chart\. Where do you land\?$/.exec(q.question))) { const [a, b] = [N0(k[1]), N0(k[2])]; chartAt(a); expect(od(a) + od(b) >= 10).toBe(true); return is(a + b); }
+    if (q.question === "Which addition makes a new ten from the ones?") return exactlyOne((o) => o.split(" + ").map(N0).reduce((a, b) => od(a) + od(b)) >= 10);
+    if ((k = /^\w+ (?:reads (\d+) pages on Monday and (\d+) pages on Tuesday\. How many pages does \w+ read|has (\d+) red beads and (\d+) blue beads\. How many beads does \w+ have|walks (\d+) steps, then (\d+) more steps\. How many steps does \w+ walk) in all\?$/.exec(q.question)))
+      return is(nums(q.question).reduce((a, b) => a + b));
+    if ((k = /^(\d+) \+ (\d+) = \1 \+ (\d+) \+ ___$/.exec(q.question))) return is(N0(k[2]) - N0(k[3]));
+    if ((k = /^Which shows (\d+) broken apart into tens and ones to add (\d+) \+ \1\?$/.exec(q.question))) { const b = N0(k[1]); return exactlyOne((o) => o === `${k![2]} + ${10 * td(b)} + ${od(b)}`); }
+    if ((k = /^(\d+) \+ (\d+): first add (\d+) to \1\. Which number do you get\?$/.exec(q.question))) { expect(N0(k[3])).toBe(10 * td(N0(k[2]))); return is(N0(k[1]) + N0(k[3])); }
+    if ((k = /^Which number goes in both blanks\? (\d+) \+ (\d+) = ___ and ___ \+ (\d+) = (\d+)$/.exec(q.question))) { const m2 = N0(k[1]) + N0(k[2]); expect(m2 + N0(k[3])).toBe(N0(k[4])); return is(m2); }
+    if ((k = /^Break apart (\d+) into tens and ones\. What is (\d+) \+ \1\?$/.exec(q.question))) return is(N0(k[2]) + N0(k[1]));
+    // subtracting
+    if ((k = /^Subtract (\d+) − (\d+) on the hundred chart\. First go up (\d+) rows? from \1\. Which number are you on\?$/.exec(q.question))) { const [a, b] = [N0(k[1]), N0(k[2])]; chartAt(a); expect([N0(k[3]), od(a) < od(b)]).toEqual([td(b), true]); return is(a - 10 * td(b)); }
+    if ((k = /^To subtract (\d+) on the hundred chart, go up (\d+) rows? and 1 box to the right\. What is (\d+) − \1\?$/.exec(q.question))) { chartAt(N0(k[3])); expect(10 * N0(k[2]) - 1).toBe(N0(k[1])); return is(N0(k[3]) - N0(k[1])); }
+    if ((k = /^Use the hundred chart: (\d+) − (\d+) = ___$/.exec(q.question))) { if (p16?.kind === "chart" && p16.mark.length) chartAt(N0(k[1])); return is(N0(k[1]) - N0(k[2])); }
+    if (q.question === "Which subtraction needs a ten broken apart?") return exactlyOne((o) => { const [x, y] = o.split(" − ").map(N0); return od(x) < od(y); });
+    if ((k = /^\w+ has (\d+) stickers\. \w+ gives (\d+) to \w+\. How many stickers does \w+ have left\?$|^A book has (\d+) pages\. \w+ has read (\d+) pages\. How many pages are left to read\?$|^There are (\d+) seats on a train\. (\d+) of them are taken\. How many seats are free\?$|^\w+ has (\d+) shells\. \w+ has (\d+) shells\. How many more shells does \w+ have than \w+\?$/.exec(q.question)))
+      { const [a, b] = nums(q.question); return is(a - b); }
+    if ((k = /^To find (\d+) − (\d+), take away the tens first: (\d+) − (\d+) = ___$/.exec(q.question))) { expect([N0(k[3]), N0(k[4])]).toEqual([10 * td(N0(k[1])), 10 * td(N0(k[2]))]); return is(N0(k[3]) - N0(k[4])); }
+    if ((k = /^Which subtraction has a difference of (\d+)\?$/.exec(q.question))) return exactlyOne((o) => sub(o) === N0(k![1]));
+    if ((k = /^(\d+) − ___ = (\d+)$/.exec(q.question))) return is(N0(k[1]) - N0(k[2]));
+    if ((k = /^___ − (\d+) = (\d+)$/.exec(q.question))) return is(N0(k[2]) + N0(k[1]));
+    if ((k = /^(\d+) − (\d+) = ___$/.exec(q.question))) return is(N0(k[1]) - N0(k[2]));
+    if ((k = /^(\d+) − (\d+) = \1 − (\d+) − ___$/.exec(q.question))) return is(N0(k[2]) - N0(k[3]));
+    if ((k = /^Subtract (\d+) − (\d+) by getting to a ten\. What do you take away from \1 first\?$/.exec(q.question))) { expect(N0(k[2])).toBeGreaterThan(od(N0(k[1]))); return is(od(N0(k[1]))); }
+    if ((k = /^Which shows (\d+) − (\d+) broken apart to get to a ten\?$/.exec(q.question))) { const [a, b] = [N0(k[1]), N0(k[2])]; return exactlyOne((o) => o === `${a} − ${od(a)} − ${b - od(a)}`); }
+    if ((k = /^Which number goes in both blanks\? (\d+) − (\d+) = ___ and ___ − (\d+) = (\d+)$/.exec(q.question))) { const m2 = N0(k[1]) - N0(k[2]); expect(m2 - N0(k[3])).toBe(N0(k[4])); return is(m2); }
+    if ((k = /^Break apart (\d+) to get to a ten\. What is (\d+) − \1\?$/.exec(q.question))) return is(N0(k[2]) - N0(k[1]));
+    if ((k = /^(\d+) − (\d+) = (\d+) − ___$/.exec(q.question))) return is(N0(k[3]) - (N0(k[1]) - N0(k[2])));
+    if (q.question === "Which subtraction sentence is true?") return exactlyOne(holds);
+    if ((k = /^What is (\d+) − (\d+)\? Use the jumps back on the number line\.$/.exec(q.question))) {
+      if (p16?.kind !== "jumps") throw new Error("no jumps"); expect([p16.start, p16.steps.length, p16.steps.every((s) => s === -1)]).toEqual([N0(k[1]), N0(k[2]), true]); return is(N0(k[1]) - N0(k[2]));
+    }
+    if ((k = /^To take (\d+) from (\d+), break a ten: \2 is (\d+) tens and ___ ones\.$/.exec(q.question))) { const a = N0(k[2]); expect(N0(k[3])).toBe(td(a) - 1); return is(a - 10 * (td(a) - 1)); }
+    // coins
+    const VAL: Record<string, number> = { penny: 1, pennies: 1, nickel: 5, nickels: 5, dime: 10, dimes: 10, quarter: 25, quarters: 25, "half dollar": 50, "half dollars": 50, "dollar coin": 100, "dollar coins": 100 };
+    const CV16: Record<string, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 }, cents = (o: string) => { const z = /^(\d+)¢$/.exec(o); return z ? N0(z[1]) : NaN; }, isC = (t: number) => exactlyOne((o) => cents(o) === t);
+    const coin = (o: string) => { const v = VAL[o.replace(/^an? /, "")]; if (!v) throw new Error(`coin? ${o}`); return v; };
+    const grp = (t: string) => t.split(/, | and /).reduce((a, part) => { const z = /^(\d+) (.+)$/.exec(part); if (!z || !VAL[z[2]]) throw new Error(`coins? ${t}`); return a + N0(z[1]) * VAL[z[2]]; }, 0);
+    const picC = () => { if (p16?.kind !== "coins") throw new Error(`no coins: ${q.question}`); return p16.list.reduce((a: number, c: string) => a + CV16[c], 0); };
+    const enough = (d: number) => (d > 0 ? `Yes, ${d}¢ left` : d < 0 ? `No, ${-d}¢ more` : "Just enough");
+    if (q.question === "Which coin is this?") { if (p16?.kind !== "coins" || p16.list.length !== 1) throw new Error("one coin"); const v = CV16[p16.list[0]]; return exactlyOne((o) => coin(o) === v); }
+    if ((k = /^How many cents is an? (.+) worth\?$/.exec(q.question))) return isC(VAL[k[1]]);
+    if ((k = /^How many (.+?) make an? (.+)\?$/.exec(q.question)) && VAL[k[1]] && VAL[k[2]]) return is(VAL[k[2]] / VAL[k[1]]);
+    if (q.question === "Which list goes from the least value to the greatest?") return exactlyOne((o) => o.split(", ").map((x) => VAL[x]).every((v, i, l) => (expect(v).toBeTruthy(), i === 0 || l[i - 1] < v)));
+    if ((k = /^Which two coins together are worth (\d+)¢\?$/.exec(q.question))) return exactlyOne((o) => o.split(" and ").map(coin).reduce((a, b) => a + b) === N0(k![1]));
+    if ((k = /^Which coin is worth the same as (\d+) (.+)\?$/.exec(q.question))) return exactlyOne((o) => coin(o) === N0(k![1]) * VAL[k![2]]);
+    if (q.question === "Count the coins. How many cents are there in all?") return isC(picC());
+    if ((k = /^(\w+) has ([^.]+)\. How much money does \1 have\?$/.exec(q.question))) return isC(grp(k[2]));
+    if (/^\w+ has these coins\. How many more cents make 100¢\?$/.test(q.question)) return isC(100 - picC());
+    if ((k = /^How many (\w+) are worth the same as (\d+) (\w+)\?$/.exec(q.question))) return is((N0(k[2]) * VAL[k[3]]) / VAL[k[1]]);
+    if ((k = /^Which group of coins is worth the same as (.+)\?$/.exec(q.question))) { const v = grp(k[1]); return exactlyOne((o) => grp(o) === v); }
+    if ((k = /^(\w+) has ([^.]+)\. (\w+) has ([^.]+)\. Who has more money\?$/.exec(q.question))) { const [va, vb] = [grp(k[2]), grp(k[4])]; return exactlyOne((o) => o === (va === vb ? "They have the same" : va > vb ? k![1] : k![3])); }
+    if ((k = /^Which group is NOT worth (\d+)¢\?$/.exec(q.question))) return exactlyOne((o) => grp(o) !== N0(k![1]));
+    if ((k = /^An? [\w -]+ costs (\d+)¢ and an? [\w -]+ costs (\d+)¢\. How much do both cost\?$|^\w+ has (\d+)¢\. \w+ has (\d+)¢ more than \w+\. How much money does \w+ have\?$/.exec(q.question))) { const [a, b] = nums(q.question); return isC(a + b); }
+    if ((k = /^\w+ wants an? [\w -]+ for (\d+)¢\. \w+ has (\d+)¢\. How much more money does \w+ need\?$|^\w+ has (\d+)¢ and \w+ has (\d+)¢\. How much more money does \w+ have than \w+\?$/.exec(q.question))) { const [a, b] = nums(q.question); return isC(a - b); }
+    if ((k = /^\w+ has ([^.]+)\. \w+ (?:buys an? [\w -]+ for|spends) (\d+)¢\. How much money is left\?$/.exec(q.question))) return isC(grp(k[1]) - N0(k[2]));
+    if ((k = /^You have these coins\. Can you buy an? [\w -]+ for (\d+)¢\?$/.exec(q.question))) return exactlyOne((o) => o === enough(picC() - N0(k![1])));
+    if ((k = /^(\w+) has ([^.]+)\. An? [\w -]+ costs (\d+)¢\. Does \1 have enough money\?$/.exec(q.question))) return exactlyOne((o) => o === enough(grp(k![2]) - N0(k![3])));
+    if ((k = /^An? (.+?) costs (\d+)¢, an? (.+?) (\d+)¢, an? (.+?) (\d+)¢ and an? (.+?) (\d+)¢\. You have (\d) quarters\. Which two can you buy together\?$/.exec(q.question))) {
+      const price: Record<string, number> = { [k[1]]: N0(k[2]), [k[3]]: N0(k[4]), [k[5]]: N0(k[6]), [k[7]]: N0(k[8])}, have = 25 * N0(k[9]);
+      return exactlyOne((o) => { const z = /^the (.+) and the (.+)$/.exec(o)!; expect(price[z[1]] && price[z[2]]).toBeTruthy(); return price[z[1]] + price[z[2]] <= have; });
+    }
+    if ((k = /^\w+ has (\d+)¢\. \w+ buys an? [\w -]+ for (\d+)¢\. Is there enough left for an? [\w -]+ for (\d+)¢\?$/.exec(q.question))) return exactlyOne((o) => o === enough(N0(k![1]) - N0(k![2]) - N0(k![3])));
+    // hundreds and three-digit numbers
+    const PL: Record<string, number> = { hundred: 100, hundreds: 100, ten: 10, tens: 10, one: 1, ones: 1 };
+    const parts = (t: string) => t.split(/, | and /).reduce((a, part) => { const z = /^(\d+) (\w+)$/.exec(part); if (!z || !PL[z[2]]) throw new Error(`parts? ${t}`); expect(N0(z[1])).toBeLessThan(10); return a + N0(z[1]) * PL[z[2]]; }, 0);
+    const blk = (p?: CountPic) => { if (p?.kind !== "place") throw new Error(`no blocks: ${q.question}`); return 100 * p.h + 10 * p.t + p.o; };
+    const ten = (n: number) => { const s = String(n); return [N0(s[0]), N0(s[1]), N0(s[2])]; };
+    const WN = new Map<string, number>(Array.from({ length: 99 }, (_, i) => [numberWord(i + 1), i + 1]));
+    const fromWords = (t: string) => { if (t === "one thousand") return 1000; const z = /^(\w+) hundred(?: (.+))?$/.exec(t); if (!z) throw new Error(`words? ${t}`); const h = WORD.indexOf(z[1]); expect(h).toBeGreaterThan(0); if (z[2] && !WN.has(z[2])) throw new Error(`words? ${t}`); return 100 * h + (z[2] ? WN.get(z[2])! : 0); };
+    if ((k = /^Which number is missing\? (\d+), (\d+), ___, (\d+)$/.exec(q.question))) { const d = N0(k[2]) - N0(k[1]); expect(N0(k[3]) - N0(k[2])).toBe(2 * d); return is(N0(k[2]) + d); }
+    if (q.question === "Count the flats. Each flat is 100. How many is that?") { expect(p16?.kind === "place" && p16.t + p16.o).toBe(0); return is(blk(p16)); }
+    if ((k = /^Count (back )?by hundreds: (\d+), (\d+), (\d+), ___$/.exec(q.question))) { const d = k[1] ? -100 : 100; expect([N0(k[3]) - N0(k[2]), N0(k[4]) - N0(k[3])]).toEqual([d, d]); return is(N0(k[4]) + d); }
+    if ((k = /^How many hundreds are in (\d+)\?$/.exec(q.question))) { expect(N0(k[1]) % 100).toBe(0); return is(N0(k[1]) / 100); }
+    if ((k = /^10 tens make 1 hundred\. How many tens make (\d+)\?$/.exec(q.question))) { expect(N0(k[1]) % 10).toBe(0); return is(N0(k[1]) / 10); }
+    if ((k = /^(.+) make which number\?$/.exec(q.question))) return is(parts(k[1].replace(/^./, (x) => x.toLowerCase())));
+    if ((k = /^How many hundreds, tens and ones are in (\d+)\?$/.exec(q.question))) return exactlyOne((o) => parts(o) === N0(k![1]));
+    if (q.question === "What number do the blocks show?") return is(blk(p16));
+    if ((k = /^Which blocks show (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const p = (q.optionPics ?? {})[o] as CountPic; const z = /^(\d+) flats?, (\d+) rods?, (\d+) cubes?$/.exec(o)!; expect(blk(p)).toBe(100 * N0(z[1]) + 10 * N0(z[2]) + N0(z[3])); return blk(p) === N0(k![1]); });
+    if ((k = /^Add 1 more (rod|flat) to these blocks\. Which number do they show now\?$/.exec(q.question))) return is(blk(p16) + (k[1] === "rod" ? 10 : 100));
+    if ((k = /^What is the value of the (first )?(\d) in (\d+)\?$/.exec(q.question))) { const d = ten(N0(k[3])), i = d.indexOf(N0(k[2])); if (!k[1]) expect(d.filter((x) => x === N0(k![2])).length).toBe(1); return is(d[i] * [100, 10, 1][i]); }
+    if ((k = /^Which digit is in the (hundreds|tens|ones) place of (\d+)\?$/.exec(q.question))) return is(ten(N0(k[2]))[["hundreds", "tens", "ones"].indexOf(k[1])]);
+    if ((k = /^In which number does the (\d) have a value of (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const d = ten(N0(o)), dg = N0(k![1]); expect(d.filter((x) => x === dg).length).toBe(1); const i = d.indexOf(dg); return dg * [100, 10, 1][i] === N0(k![2]); });
+    if ((k = /^(\d+(?: \+ \d+)+) = ___$/.exec(q.question))) return is(k[1].split(" + ").map(N0).reduce((a, b) => a + b));
+    if ((k = /^Which is (\d+) in expanded form\?$/.exec(q.question))) { const [h, t, o2] = ten(N0(k[1])); return exactlyOne((o) => o === [100 * h, 10 * t, o2].filter(Boolean).join(" + ")); }
+    if ((k = /^(\d+) = (\d+) \+ ___ \+ (\d+)$/.exec(q.question))) return is(N0(k[1]) - N0(k[2]) - N0(k[3]));
+    if ((k = /^How do you write (.+) with digits\?$/.exec(q.question))) return is(fromWords(k[1]));
+    if ((k = /^Which words name (\d+)\?$/.exec(q.question))) return exactlyOne((o) => fromWords(o) === N0(k![1]));
+  }
   // ---- Topic 15: equal shares, every answer worked out again from the sizes of the parts drawn (areas, angles) ----
   {
     type Sh = Extract<CountPic, { kind: "share" }>["s"];
@@ -1228,7 +1360,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(/^g1-1[0-5]\./.test(c.id), `a Topic 10 to 15 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[0-6]\./.test(c.id), `a Topic 10 to 16 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }

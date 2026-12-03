@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.4.1",
+  "number": "16.4.1",
+  "name": "Break apart a two-digit number to add - sums up to 100",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to add",
+      "text": "Break the second number into tens and ones. Add the tens first, then the ones. Or break it to make the next ten: take from it what the first number needs to reach the ten, then add the rest."
+    },
+    {
+      "heading": "Both ways",
+      "text": "Adding the tens first: add the tens of the second number, then its ones. Making a ten: if the first number has 8 ones, take 2 from the second number to reach the next ten."
+    },
+    {
+      "heading": "Example",
+      "text": "Make a ten with 118: take **2** from the second number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "11 + 52 = 11 + 50 + ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "You already added the 50 of 52: only its ones are left."
+            },
+            {
+              "option": "5",
+              "text": "5 is the tens digit: 52 is 50 and 2."
+            },
+            {
+              "option": "3",
+              "text": "50 and 3 make 53, not 52: 52 is 50 and 2."
+            }
+          ],
+          "right": "2. 52 is 50 and 2: 11 + 50 = 61, then 61 + 2 = 63."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows 23 broken apart into tens and ones to add 42 + 23?",
+          "answer": "42 + 20 + 3",
+          "wrong": [
+            {
+              "option": "42 + 2 + 3",
+              "text": "2 is the tens digit; the tens of 23 are 20."
+            },
+            {
+              "option": "42 + 30 + 2",
+              "text": "That swaps the tens and the ones: 23 is 20 and 3."
+            },
+            {
+              "option": "42 + 30 + 3",
+              "text": "30 and 3 make 33, not 23."
+            }
+          ],
+          "right": "42 + 20 + 3. 23 is 20 and 3: 42 + 20 = 62, and 62 + 3 = 65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "54 + 26: first add 20 to 54. Which number do you get?",
+          "answer": "74",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "20 is 2 tens, not 2: 54 + 20."
+            },
+            {
+              "option": "80",
+              "text": "80 is after the ones too. First only 54 + 20."
+            },
+            {
+              "option": "64",
+              "text": "54 + 20 is 74, not 64."
+            }
+          ],
+          "right": "74. 54 + 20 = 74; then 74 + 6 = 80."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number goes in both blanks? 29 + 20 = ___ and ___ + 3 = 52",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "52 is the sum at the end: 29 + 20 is 49."
+            },
+            {
+              "option": "31",
+              "text": "20 is 2 tens: 29 + 20 = 49."
+            },
+            {
+              "option": "39",
+              "text": "29 + 20 is 49, not 39."
+            }
+          ],
+          "right": "49. 29 + 20 = 49, and 49 + 3 = 52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Break apart 68 into tens and ones. What is 23 + 68?",
+          "answer": "91",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "83 is after adding the tens. Then add the 8 ones."
+            },
+            {
+              "option": "73",
+              "text": "23 has 2 tens: that adds 20, not 2. The tens 60 + 20 = 80; the ones 8 + 3 = 11, a new ten; 80 + 11 = 91."
+            },
+            {
+              "option": "71",
+              "text": "You left out the tens of 23. The tens 60 + 20 = 80; the ones 8 + 3 = 11, a new ten; 80 + 11 = 91."
+            }
+          ],
+          "right": "91. The tens 60 + 20 = 80; the ones 8 + 3 = 11, a new ten; 80 + 11 = 91."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "14 + 79 = 14 + 6 + ___",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "You already added 6 of the 79: 79 is 6 and 73."
+            },
+            {
+              "option": "85",
+              "text": "Take 6 away from 79, do not add it: 79 is 6 and 73."
+            },
+            {
+              "option": "83",
+              "text": "6 and 83 make 89, not 79."
+            }
+          ],
+          "right": "73. 79 is 6 and 73: 14 + 6 = 20, the next ten, then 20 + 73 = 93."
+        }
+      ]
+    }
+  ]
+}

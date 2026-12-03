@@ -1,0 +1,166 @@
+{
+  "id": "g1-16.6.3",
+  "number": "16.6.3",
+  "name": "Subtract a one-digit number from a two-digit number - with regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones",
+      "text": "Take away the tens from the tens and the ones from the ones. If there are too few ones, break a ten into 10 ones first. To check, add back what you took away: you get the number you started with."
+    },
+    {
+      "heading": "Breaking a ten",
+      "text": "When the ones are too few, one ten becomes 10 ones: 4 tens and 2 ones is also 3 tens and 12 ones. On a number line, count back one jump at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "114 is also 10 tens and **14** ones."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "36 − 9 = ___",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "The ten you broke apart comes out of the tens. Take away 6 to reach 30, then 3 more: 27."
+            },
+            {
+              "option": "33",
+              "text": "9 − 6 takes the ones the wrong way round: 36 has too few ones, so break a ten. Take away 6 to reach 30, then 3 more: 27."
+            },
+            {
+              "option": "45",
+              "text": "That adds 9: take it away. Take away 6 to reach 30, then 3 more: 27."
+            }
+          ],
+          "right": "27. Take away 6 to reach 30, then 3 more: 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 8 from 36, break a ten: 36 is 2 tens and ___ ones.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 ones are there before the ten is broken. The broken ten adds 10 ones: 6 + 10."
+            },
+            {
+              "option": "10",
+              "text": "The ten gives 10 ones, and 6 ones are there already."
+            },
+            {
+              "option": "15",
+              "text": "2 tens and 15 ones make 35, not 36."
+            }
+          ],
+          "right": "16. One ten of 36 is broken into 10 ones: 6 + 10 = 16 ones, and 2 tens are left. Now 16 − 8 = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 51 − 6? Use the jumps back on the number line.",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "The ten you broke apart comes out of the tens. Take away 1 to reach 50, then 5 more: 45."
+            },
+            {
+              "option": "57",
+              "text": "That adds 6: take it away. Take away 1 to reach 50, then 5 more: 45."
+            },
+            {
+              "option": "46",
+              "text": "That is one too many. Take away 1 to reach 50, then 5 more: 45."
+            }
+          ],
+          "right": "45. Take away 1 to reach 50, then 5 more: 45.",
+          "pic": {
+            "kind": "jumps",
+            "start": 51,
+            "steps": [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction needs a ten broken apart?",
+          "answer": "44 − 7",
+          "wrong": [
+            {
+              "option": "99 − 3",
+              "text": "99 has 9 ones: enough to take away 3 ones."
+            },
+            {
+              "option": "83 − 3",
+              "text": "83 has 3 ones: enough to take away 3 ones."
+            },
+            {
+              "option": "48 − 3",
+              "text": "48 has 8 ones: enough to take away 3 ones."
+            }
+          ],
+          "right": "44 − 7. 44 has 4 ones: too few to take away 7 ones, so break a ten.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 52 stickers. Lea gives 6 to Mei. How many stickers does Lea have left?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "6 − 2 takes the ones the wrong way round: 52 has too few ones, so break a ten. Take away 2 to reach 50, then 4 more: 46."
+            },
+            {
+              "option": "56",
+              "text": "The ten you broke apart comes out of the tens. Take away 2 to reach 50, then 4 more: 46."
+            },
+            {
+              "option": "58",
+              "text": "That adds 6: take it away. Take away 2 to reach 50, then 4 more: 46."
+            }
+          ],
+          "right": "46. Take away 2 to reach 50, then 4 more: 46."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "61 − 8 = ___",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "8 − 1 takes the ones the wrong way round: 61 has too few ones, so break a ten. Take away 1 to reach 60, then 7 more: 53."
+            },
+            {
+              "option": "69",
+              "text": "That adds 8: take it away. Take away 1 to reach 60, then 7 more: 53."
+            },
+            {
+              "option": "63",
+              "text": "The ten you broke apart comes out of the tens. Take away 1 to reach 60, then 7 more: 53."
+            }
+          ],
+          "right": "53. Take away 1 to reach 60, then 7 more: 53."
+        }
+      ]
+    }
+  ]
+}

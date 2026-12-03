@@ -1,0 +1,213 @@
+{
+  "id": "g1-16.9.2",
+  "number": "16.9.2",
+  "name": "Place value models - up to hundreds",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Hundreds",
+      "text": "10 ones make a ten and 10 tens make a hundred. A flat of blocks is 100, a rod is 10 and a cube is 1. Counting by hundreds changes only the hundreds digit. 10 hundreds make one thousand, 1000."
+    },
+    {
+      "heading": "Reading blocks",
+      "text": "Count the flats by hundreds, the rods by tens and the cubes by ones. 1 more rod is 10 more; 1 more flat is 100 more. 10 rods make a new flat."
+    },
+    {
+      "heading": "Example",
+      "text": "1 flat, 3 rods and 5 cubes show **135**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number do the blocks show?",
+          "answer": "215",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That counts every block as 1. A flat is 100 and a rod is 10."
+            },
+            {
+              "option": "251",
+              "text": "That swaps the tens and the ones: 2 hundreds, 1 ten and 5 ones."
+            },
+            {
+              "option": "225",
+              "text": "That is one ten too many: 2 hundreds, 1 ten and 5 ones."
+            }
+          ],
+          "right": "215. 2 hundreds (flats), 1 ten (rods) and 5 ones (cubes): 215.",
+          "pic": {
+            "kind": "place",
+            "h": 2,
+            "t": 1,
+            "o": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number do the blocks show?",
+          "answer": "250",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That counts every block as 1. A flat is 100 and a rod is 10."
+            },
+            {
+              "option": "150",
+              "text": "That is one hundred too few: 2 hundreds, 5 tens and 0 ones."
+            },
+            {
+              "option": "240",
+              "text": "That is one ten too few: 2 hundreds, 5 tens and 0 ones."
+            }
+          ],
+          "right": "250. 2 hundreds (flats), 5 tens (rods) and 0 ones (cubes): 250.",
+          "pic": {
+            "kind": "place",
+            "h": 2,
+            "t": 5,
+            "o": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show 273?",
+          "answer": "2 flats, 7 rods, 3 cubes",
+          "wrong": [
+            {
+              "option": "2 flats, 8 rods, 3 cubes",
+              "text": "These blocks show 283, not 273."
+            },
+            {
+              "option": "2 flats, 7 rods, 4 cubes",
+              "text": "These blocks show 274, not 273."
+            },
+            {
+              "option": "1 flat, 7 rods, 3 cubes",
+              "text": "These blocks show 173, not 273."
+            }
+          ],
+          "right": "2 flats, 7 rods, 3 cubes. 2 hundreds, 7 tens and 3 ones: 273.",
+          "optionPics": {
+            "2 flats, 7 rods, 3 cubes": {
+              "kind": "place",
+              "h": 2,
+              "t": 7,
+              "o": 3,
+              "tall": true
+            },
+            "2 flats, 8 rods, 3 cubes": {
+              "kind": "place",
+              "h": 2,
+              "t": 8,
+              "o": 3,
+              "tall": true
+            },
+            "2 flats, 7 rods, 4 cubes": {
+              "kind": "place",
+              "h": 2,
+              "t": 7,
+              "o": 4,
+              "tall": true
+            },
+            "1 flat, 7 rods, 3 cubes": {
+              "kind": "place",
+              "h": 1,
+              "t": 7,
+              "o": 3,
+              "tall": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add 1 more flat to these blocks. Which number do they show now?",
+          "answer": "472",
+          "wrong": [
+            {
+              "option": "372",
+              "text": "372 is before you add the flat."
+            },
+            {
+              "option": "373",
+              "text": "A flat is 100, not 1."
+            },
+            {
+              "option": "382",
+              "text": "A flat is 100, not 10."
+            }
+          ],
+          "right": "472. The blocks show 372; 1 more flat is 100 more: 472.",
+          "pic": {
+            "kind": "place",
+            "h": 3,
+            "t": 7,
+            "o": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number do the blocks show?",
+          "answer": "730",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That counts every block as 1. A flat is 100 and a rod is 10."
+            },
+            {
+              "option": "740",
+              "text": "That is one ten too many: 7 hundreds, 3 tens and 0 ones."
+            },
+            {
+              "option": "630",
+              "text": "That is one hundred too few: 7 hundreds, 3 tens and 0 ones."
+            }
+          ],
+          "right": "730. 7 hundreds (flats), 3 tens (rods) and 0 ones (cubes): 730.",
+          "pic": {
+            "kind": "place",
+            "h": 7,
+            "t": 3,
+            "o": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add 1 more rod to these blocks. Which number do they show now?",
+          "answer": "501",
+          "wrong": [
+            {
+              "option": "491",
+              "text": "491 is before you add the rod."
+            },
+            {
+              "option": "492",
+              "text": "A rod is 10, not 1."
+            },
+            {
+              "option": "591",
+              "text": "A rod is 10, not 100."
+            }
+          ],
+          "right": "501. The blocks show 491; 1 more rod is 10 more: 501. 10 rods make a new hundred.",
+          "pic": {
+            "kind": "place",
+            "h": 4,
+            "t": 9,
+            "o": 1
+          }
+        }
+      ]
+    }
+  ]
+}

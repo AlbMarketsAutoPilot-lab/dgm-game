@@ -42,20 +42,20 @@ export function digital(h: number, m: number): string {
   return svg(W, H, `A digital clock showing ${t}.`, s);
 }
 
-/** US coins: penny, nickel, dime, quarter. */
-export type Coin = "p" | "n" | "d" | "q";
-export const COIN_VALUE: Record<Coin, number> = { p: 1, n: 5, d: 10, q: 25 };
-const COIN_R: Record<Coin, number> = { p: 21, n: 23, d: 19, q: 26 };
+/** US coins: penny, nickel, dime, quarter; from Topic 16 also the half dollar (h) and the dollar coin (u). */
+export type Coin = "p" | "n" | "d" | "q" | "h" | "u";
+export const COIN_VALUE: Record<Coin, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 };
+const COIN_R: Record<Coin, number> = { p: 21, n: 23, d: 19, q: 26, h: 28.5, u: 27 };
 /** One coin centred at x, y: its size and colour as in life (the penny copper, the others silver), its value written. */
 function coin(c: Coin, x: number, y: number): string {
-  const r = COIN_R[c], copper = c === "p", fill = copper ? "#d98b55" : "#cfd6de", rim = copper ? "#b0673a" : "#9aa5b1", ink = copper ? "#6e2f1f" : "#3a2f45";
-  const ridges = c === "d" || c === "q" ? Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * 2 * Math.PI; return `M${f2(x + (r - 1) * Math.sin(a))} ${f2(y - (r - 1) * Math.cos(a))}L${f2(x + (r - 4) * Math.sin(a))} ${f2(y - (r - 4) * Math.cos(a))}`; }).join("") : "";
+  const r = COIN_R[c], copper = c === "p", gold = c === "u", fill = copper ? "#d98b55" : gold ? "#e9c45a" : "#cfd6de", rim = copper ? "#b0673a" : gold ? "#b48a22" : "#9aa5b1", ink = copper ? "#6e2f1f" : gold ? "#5a3d0a" : "#3a2f45";
+  const ridges = c === "d" || c === "q" || c === "h" ? Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * 2 * Math.PI; return `M${f2(x + (r - 1) * Math.sin(a))} ${f2(y - (r - 1) * Math.cos(a))}L${f2(x + (r - 4) * Math.sin(a))} ${f2(y - (r - 4) * Math.cos(a))}`; }).join("") : "";
   return `<circle cx="${x + 1.5}" cy="${y + 2.5}" r="${r}" fill="#2b124822"/><circle cx="${x}" cy="${y}" r="${r}" fill="${rim}" ${S2}/>`
     + (ridges ? `<path d="${ridges}" stroke="#ffffff" stroke-width="1" opacity=".6"/>` : "")
     + `<circle cx="${x}" cy="${y}" r="${r - 4}" fill="${fill}" stroke="${rim}" stroke-width="1.2"/><path d="M${f2(x - r * 0.55)} ${f2(y - r * 0.35)}A${r * 0.62} ${r * 0.62} 0 0 1 ${f2(x + r * 0.2)} ${f2(y - r * 0.62)}" stroke="#ffffff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`
-    + `<text x="${x}" y="${f2(y + 5.5)}" text-anchor="middle" font-size="${c === "q" ? 16 : 15}" font-weight="800" fill="${ink}">${COIN_VALUE[c]}¢</text>`;
+    + `<text x="${x}" y="${f2(y + 5.5)}" text-anchor="middle" font-size="${c === "q" || c === "h" || c === "u" ? 16 : 15}" font-weight="800" fill="${ink}">${c === "u" ? "$1" : `${COIN_VALUE[c]}¢`}</text>`;
 }
-const COIN_NAME: Record<Coin, string> = { p: "penny", n: "nickel", d: "dime", q: "quarter" };
+const COIN_NAME: Record<Coin, string> = { p: "penny", n: "nickel", d: "dime", q: "quarter", h: "half dollar", u: "dollar coin" };
 /** Coins in rows of up to 5, in the order given. */
 export function coins(list: Coin[]): string {
   const per = Math.min(5, Math.max(1, list.length)), rows = Math.ceil(list.length / per), cw = 58, rh = 60, W = per * cw + 20, H = rows * rh + 16;

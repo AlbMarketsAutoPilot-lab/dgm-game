@@ -1,0 +1,186 @@
+{
+  "id": "g1-16.5.1",
+  "number": "16.5.1",
+  "name": "Subtract two-digit numbers - with regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtracting on the hundred chart",
+      "text": "Each row up is 10 less and each box to the left is 1 less. Past the start of a row, go on at the end of the row above. To take away 9, go up 1 row and 1 box to the right; to take away 19, up 2 rows and 1 to the right."
+    },
+    {
+      "heading": "Tens and ones",
+      "text": "Take away the tens from the tens and the ones from the ones. If there are too few ones, break a ten into 10 ones first. To check, add back what you took away: you get the number you started with."
+    },
+    {
+      "heading": "Example",
+      "text": "From 110, 1 box back reaches **109**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract 58 − 49 on the hundred chart. First go up 4 rows from 58. Which number are you on?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is the end, after the boxes too. After the rows only: 58 − 40."
+            },
+            {
+              "option": "54",
+              "text": "Each row up is 10 less, not 1: 58 − 40."
+            },
+            {
+              "option": "28",
+              "text": "That is one row too few: 58 − 40 = 18."
+            }
+          ],
+          "right": "18. 4 rows up is 40 less: 58 − 40 = 18. Then 9 boxes back reach 9.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              58
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To subtract 9 on the hundred chart, go up 1 row and 1 box to the right. What is 44 − 9?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That goes 1 box to the left. 1 row up is 10 less, and 1 box to the right is 1 more: 44 − 10 + 1 = 35."
+            },
+            {
+              "option": "34",
+              "text": "You left out the box to the right. 1 row up is 10 less, and 1 box to the right is 1 more: 44 − 10 + 1 = 35."
+            },
+            {
+              "option": "25",
+              "text": "That is one row too many. 1 row up is 10 less, and 1 box to the right is 1 more: 44 − 10 + 1 = 35."
+            }
+          ],
+          "right": "35. 1 row up is 10 less, and 1 box to the right is 1 more: 44 − 10 + 1 = 35.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              44
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the hundred chart: 74 − 16 = ___",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "That adds 16: take it away. Break a ten: 74 is 6 tens and 14 ones; 14 − 6 = 8 ones, and 6 − 1 = 5 tens: 58."
+            },
+            {
+              "option": "64",
+              "text": "You left out the ones of 16. Break a ten: 74 is 6 tens and 14 ones; 14 − 6 = 8 ones, and 6 − 1 = 5 tens: 58."
+            },
+            {
+              "option": "62",
+              "text": "6 − 4 takes the ones the wrong way round: 74 has too few ones, so break a ten. Break a ten: 74 is 6 tens and 14 ones; 14 − 6 = 8 ones, and 6 − 1 = 5 tens: 58."
+            }
+          ],
+          "right": "58. Break a ten: 74 is 6 tens and 14 ones; 14 − 6 = 8 ones, and 6 − 1 = 5 tens: 58.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              74
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To subtract 19 on the hundred chart, go up 2 rows and 1 box to the right. What is 88 − 19?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "That goes 1 box to the left. 2 rows up is 20 less, and 1 box to the right is 1 more: 88 − 20 + 1 = 69."
+            },
+            {
+              "option": "68",
+              "text": "You left out the box to the right. 2 rows up is 20 less, and 1 box to the right is 1 more: 88 − 20 + 1 = 69."
+            },
+            {
+              "option": "70",
+              "text": "That is 2 boxes to the right. 2 rows up is 20 less, and 1 box to the right is 1 more: 88 − 20 + 1 = 69."
+            }
+          ],
+          "right": "69. 2 rows up is 20 less, and 1 box to the right is 1 more: 88 − 20 + 1 = 69.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              88
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction needs a ten broken apart?",
+          "answer": "80 − 46",
+          "wrong": [
+            {
+              "option": "47 − 23",
+              "text": "47 has 7 ones: enough to take away 3 ones."
+            },
+            {
+              "option": "53 − 43",
+              "text": "53 has 3 ones: enough to take away 3 ones."
+            },
+            {
+              "option": "48 − 23",
+              "text": "48 has 8 ones: enough to take away 3 ones."
+            }
+          ],
+          "right": "80 − 46. 80 has 0 ones: too few to take away 6 ones, so break a ten.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 72 seats on a train. 64 of them are taken. How many seats are free?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "The ten you broke apart comes out of the tens. Break a ten: 72 is 6 tens and 12 ones; 12 − 4 = 8 ones, and 6 − 6 = 0 tens: 8."
+            },
+            {
+              "option": "68",
+              "text": "You left out the tens of 64. Break a ten: 72 is 6 tens and 12 ones; 12 − 4 = 8 ones, and 6 − 6 = 0 tens: 8."
+            },
+            {
+              "option": "12",
+              "text": "You left out the ones of 64. Break a ten: 72 is 6 tens and 12 ones; 12 − 4 = 8 ones, and 6 − 6 = 0 tens: 8."
+            }
+          ],
+          "right": "8. Break a ten: 72 is 6 tens and 12 ones; 12 − 4 = 8 ones, and 6 − 6 = 0 tens: 8."
+        }
+      ]
+    }
+  ]
+}

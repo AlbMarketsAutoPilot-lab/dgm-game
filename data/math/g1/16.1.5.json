@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.1.5",
+  "number": "16.1.5",
+  "name": "Which even or odd number comes before or after?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look at the ones digit",
+      "text": "A number is even when its ones digit is 0, 2, 4, 6 or 8, and odd when it is 1, 3, 5, 7 or 9. The tens digit does not matter. Even and odd numbers take turns: after an even number comes an odd one."
+    },
+    {
+      "heading": "Before and after",
+      "text": "The next even number after an odd one is 1 more; after an even one, 2 more. Even numbers count by twos: 2, 4, 6. Odd numbers count by twos too: 1, 3, 5. Counting back by twos keeps them even or odd."
+    },
+    {
+      "heading": "Example",
+      "text": "The odd number just before 120 is **119**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which even number comes just after 13?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The question asks for a number after 13."
+            },
+            {
+              "option": "16",
+              "text": "16 is even, but 14 comes before it, nearer 13."
+            },
+            {
+              "option": "15",
+              "text": "15 is odd, not even."
+            }
+          ],
+          "right": "14. 14 = 7 + 7, so it is even, and it is the first even number after 13."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which odd number comes just before 12?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The question asks for a number before 12."
+            },
+            {
+              "option": "9",
+              "text": "9 is odd, but 11 comes after it, nearer 12."
+            },
+            {
+              "option": "10",
+              "text": "10 is even, not odd."
+            }
+          ],
+          "right": "11. 11 = 5 + 5 + 1, so it is odd, and it is the first odd number before 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which even number is between 59 and 62?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "61 is between them, but it is odd."
+            },
+            {
+              "option": "62",
+              "text": "62 is even, but it is an end, not between 59 and 62."
+            },
+            {
+              "option": "59",
+              "text": "59 is an end, and it is odd."
+            }
+          ],
+          "right": "60. Between 59 and 62 come 60 and 61; 60 ends in 0, so it is even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which odd number comes just after 53?",
+          "answer": "55",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "54 comes just after 53, but it is even."
+            },
+            {
+              "option": "53",
+              "text": "The question asks for a number after 53."
+            },
+            {
+              "option": "57",
+              "text": "57 is odd, but 55 comes before it, nearer 53."
+            }
+          ],
+          "right": "55. 55 ends in 5, so it is odd, and it is the first odd number after 53."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are the next two even numbers after 61?",
+          "answer": "62, 64",
+          "wrong": [
+            {
+              "option": "62, 63",
+              "text": "Those are the next two numbers, but one of them is odd."
+            },
+            {
+              "option": "60, 62",
+              "text": "60 is not after 61."
+            },
+            {
+              "option": "63, 65",
+              "text": "Those numbers are odd, not even."
+            }
+          ],
+          "right": "62, 64. Count on by twos from the first even number after 61: 62, 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count back by twos: 49, 47, 45, ___",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "That counts back by 1. Each number is 2 less: 45 − 2 = 43."
+            },
+            {
+              "option": "47",
+              "text": "That counts forward. Back by twos: 45 − 2 = 43."
+            },
+            {
+              "option": "35",
+              "text": "That counts back by 10. 45 − 2 = 43."
+            }
+          ],
+          "right": "43. 45 − 2 = 43; every number is odd, like 49."
+        }
+      ]
+    }
+  ]
+}
