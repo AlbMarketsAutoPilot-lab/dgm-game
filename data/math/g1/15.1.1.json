@@ -1,0 +1,949 @@
+{
+  "id": "g1-15.1.1",
+  "number": "15.1.1",
+  "name": "Equal parts - 2 and 4 equal parts",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal parts",
+      "text": "Equal parts are all the same size. A shape cut into 2 equal parts is cut into halves; into 4 equal parts, fourths (also called quarters). Parts of different sizes are not halves or fourths, even when there are 2 or 4 of them."
+    },
+    {
+      "heading": "Look and compare",
+      "text": "To check equal parts, compare the sizes of the parts: the lines must cut the shape through the middle the same way. A cut that is off to one side makes a bigger part and a smaller part. Cutting each equal part into 2 equal parts again doubles the number of parts."
+    },
+    {
+      "heading": "Example",
+      "text": "A window with 4 panes all the same size has **4 equal parts**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many equal parts is this slice of toast cut into?",
+          "answer": "Not equal",
+          "wrong": [
+            {
+              "option": "2 equal parts",
+              "text": "There are 2 parts, but they are not the same size: they are not equal parts."
+            },
+            {
+              "option": "3 equal parts",
+              "text": "There are 2 parts, but they are not the same size: they are not equal parts."
+            },
+            {
+              "option": "4 equal parts",
+              "text": "There are 2 parts, but they are not the same size: they are not equal parts."
+            }
+          ],
+          "right": "Not equal. Its 2 parts are not all the same size.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              ],
+              "look": "toast"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is cut into 2 equal parts?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "It has 3 equal parts, not 2."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 4 equal parts, not 2."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "Its 2 parts are not the same size: they are not equal parts."
+            }
+          ],
+          "right": "the blue shape. Its 2 parts are all the same size.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    90,
+                    210
+                  ],
+                  [
+                    210,
+                    330
+                  ],
+                  [
+                    330,
+                    450
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      8,
+                      1
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      8,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      8,
+                      3
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many equal parts is this shape cut into?",
+          "answer": "Not equal",
+          "wrong": [
+            {
+              "option": "2 equal parts",
+              "text": "There are 4 parts, but they are not the same size: they are not equal parts."
+            },
+            {
+              "option": "3 equal parts",
+              "text": "There are 4 parts, but they are not the same size: they are not equal parts."
+            },
+            {
+              "option": "4 equal parts",
+              "text": "There are 4 parts, but they are not the same size: they are not equal parts."
+            }
+          ],
+          "right": "Not equal. Its 4 parts are not all the same size.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  90,
+                  160
+                ],
+                [
+                  160,
+                  270
+                ],
+                [
+                  270,
+                  340
+                ],
+                [
+                  340,
+                  450
+                ]
+              ],
+              "look": "plain"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is NOT cut into equal parts?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "Its 2 parts are all the same size: they are equal parts."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its 4 parts are all the same size: they are equal parts."
+            },
+            {
+              "option": "the pink shape",
+              "text": "Its 4 parts are all the same size: they are equal parts."
+            }
+          ],
+          "right": "the yellow shape. Its 2 parts are not the same size: they are not equal parts.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      6,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    60,
+                    150
+                  ],
+                  [
+                    150,
+                    240
+                  ],
+                  [
+                    240,
+                    330
+                  ],
+                  [
+                    330,
+                    420
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is cut into 4 equal parts?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "Its 4 parts are not the same size: they are not equal parts."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its 4 parts are not the same size: they are not equal parts."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Its 3 parts are not the same size: one is bigger than the other two."
+            }
+          ],
+          "right": "the green shape. Its 4 parts are all the same size.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.2,
+                      0
+                    ],
+                    [
+                      1.2,
+                      2.6
+                    ],
+                    [
+                      0,
+                      2.6
+                    ]
+                  ],
+                  [
+                    [
+                      1.2,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2.6
+                    ],
+                    [
+                      1.2,
+                      2.6
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.6
+                    ],
+                    [
+                      1.2,
+                      2.6
+                    ],
+                    [
+                      1.2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1.2,
+                      2.6
+                    ],
+                    [
+                      4,
+                      2.6
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      1.2,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      8,
+                      2
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This shape is cut into 4 equal parts. Then each part is cut into 2 equal parts. How many equal parts are there now?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Each of the 4 parts is cut, not only one: each becomes 2."
+            },
+            {
+              "option": "4",
+              "text": "4 is before the new cuts; each part became 2."
+            },
+            {
+              "option": "10",
+              "text": "Each of the 4 parts becomes 2: 4 times 2 is 8."
+            }
+          ],
+          "right": "8. Each of the 4 parts becomes 2 parts: 2, 4, 6, 8.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  120,
+                  210
+                ],
+                [
+                  210,
+                  300
+                ],
+                [
+                  300,
+                  390
+                ],
+                [
+                  390,
+                  480
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

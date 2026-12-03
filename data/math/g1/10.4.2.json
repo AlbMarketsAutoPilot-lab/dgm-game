@@ -1,0 +1,167 @@
+{
+  "id": "g1-10.4.2",
+  "number": "10.4.2",
+  "name": "Addition sentences using number lines - multiples of 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "Start at the first number. A long jump adds 10 and a short jump adds 1: add up the jumps to know how much is added. To add a number like 24, make 2 jumps of 10 and 4 jumps of 1."
+    },
+    {
+      "heading": "Example",
+      "text": "From 75, 3 jumps of 10 reach **105**: 75 + 30 = 105."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence does the number line show?",
+          "answer": "35 + 20 = 55",
+          "wrong": [
+            {
+              "option": "35 + 2 = 37",
+              "text": "Each long jump is 10, not 1: from 35, 2 jumps of 10 add 20: 55."
+            },
+            {
+              "option": "35 + 20 = 65",
+              "text": "35 + 20 is 55, not 65."
+            },
+            {
+              "option": "35 + 20 = 54",
+              "text": "35 + 20 is 55, not 54."
+            }
+          ],
+          "right": "35 + 20 = 55. From 35, 2 jumps of 10 add 20: 55.",
+          "pic": {
+            "kind": "jumps",
+            "start": 35,
+            "steps": [
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 36 + 40? Use the jumps on the number line.",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "Each long jump is 10, not 1. The tens 40 + 30 = 70, and the 6 ones stay: 76."
+            },
+            {
+              "option": "70",
+              "text": "You left out the 6 ones of 36. The tens 40 + 30 = 70, and the 6 ones stay: 76."
+            },
+            {
+              "option": "46",
+              "text": "You left out the tens of 36. The tens 40 + 30 = 70, and the 6 ones stay: 76."
+            }
+          ],
+          "right": "76. The tens 40 + 30 = 70, and the 6 ones stay: 76.",
+          "pic": {
+            "kind": "jumps",
+            "start": 36,
+            "steps": [
+              10,
+              10,
+              10,
+              10
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many jumps of 10 add 50 on an open number line?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is the number to add. Each jump adds 10: count by tens to 50."
+            },
+            {
+              "option": "7",
+              "text": "7 jumps of 10 add 70, not 50."
+            },
+            {
+              "option": "1",
+              "text": "1 jump of 10 adds 10, not 50."
+            }
+          ],
+          "right": "5. 50 is 5 tens: one jump for each ten."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 58. Make 2 jumps of 10. Where do you end?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "A jump of 10 adds 10, not 1: 2 jumps of 10 add 20."
+            },
+            {
+              "option": "88",
+              "text": "That is one jump of 10 too many: 2 jumps of 10 add 20."
+            },
+            {
+              "option": "79",
+              "text": "That is one jump of 1 too many: 2 jumps of 10 add 20."
+            }
+          ],
+          "right": "78. From 58, 2 jumps of 10 add 20: 78."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An open number line starts at 44 and ends at 84. It has only jumps of 10. How many jumps of 10 are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 is how much the jumps add; each jump adds 10."
+            },
+            {
+              "option": "3",
+              "text": "3 jumps of 10 from 44 reach 74, not 84."
+            },
+            {
+              "option": "8",
+              "text": "8 jumps of 10 from 44 reach 124, not 84."
+            }
+          ],
+          "right": "4. Count by tens from 44: fifty-four, sixty-four, seventy-four, eighty-four: 4 jumps."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam starts at 43 on an open number line and makes jumps of 10 to reach 83. Which addition sentence did Sam show?",
+          "answer": "43 + 40 = 83",
+          "wrong": [
+            {
+              "option": "43 + 4 = 47",
+              "text": "Sam made 4 jumps of 10: that adds 40, not 4."
+            },
+            {
+              "option": "43 + 30 = 73",
+              "text": "43 + 30 ends at 73, not 83."
+            },
+            {
+              "option": "43 + 50 = 93",
+              "text": "43 + 50 ends at 93, not 83."
+            }
+          ],
+          "right": "43 + 40 = 83. 4 jumps of 10 add 40: from 43 to 83."
+        }
+      ]
+    }
+  ]
+}

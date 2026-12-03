@@ -548,6 +548,66 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
 The owner skips M8 completely: no transfer of math progress (no QR code, no short code) is built. Section 7 stays as the
 M1 design only, not part of version 2.0 unless the owner asks for it again.
 
+## Pedagogical rules for every exercise (owner, 2 Dec 2026, very important)
+
+> Owner, 2 Dec 2026: "we can't have same exercises for kindergarten, grade 1 or others … if there is same exercise in
+> kindergarten and grade 1 it means that you are creating wrong exercises: not appropriate for grade 1 (too easy) or
+> too hard for kindergarten … math exercises are not just text and numbers but also pedagogic logic … pedagogy is a
+> science … investigate best practices to create exercises for all grades … then continue setting rules, checking if
+> what we did till now complies … no need anymore for my approval since pedagogic rules are not something I can discuss
+> or judge." These rules hold for every grade, for every chapter already built (repaired to meet them) and for every
+> chapter to come. A chapter that breaks one is not finished. Sources (read 2 Dec 2026):
+> [S1] Common Core State Standards for Mathematics, Kindergarten and Grade 1 (thecorestandards.org: K.OA, 1.OA, 1.NBT,
+> Glossary Table 1). [S2] IES What Works Clearinghouse, *Teaching Math to Young Children* (2013): teach number and
+> operations through a developmental progression. [S3] IES WWC, *Assisting Students Struggling with Mathematics:
+> Intervention in the Elementary Grades* (2021): systematic instruction (worked examples, then fewer steps given), a
+> well-chosen set of concrete and semi-concrete representations (number lines, strip diagrams, arrays), word-problem
+> instruction. [S4] Concrete–representational–abstract (CRA) sequence (practice syntheses, e.g. Bouck, Satsangi & Park
+> 2018). [S5] Haladyna, Downing & Rodriguez (2002), multiple-choice item-writing guidelines: plausible distractors drawn
+> from common errors, homogeneous options, no clues to the answer, no absurd options. [S6] Rohrer & colleagues,
+> interleaved mathematics practice: mixing problem kinds so that consecutive problems need different steps improves
+> later performance.
+
+1. **Fit the grade's standards and the chapter's title [S1].** Numbers and thinking match the grade: Kindergarten adds
+   and subtracts within 10 with objects and drawings, fluent within 5, decomposes numbers to 10, finds the partner of a
+   number to make 10 (K.OA.1–5); Grade 1 works within 20 with unknowns in all positions (1.OA.1), adds three numbers to
+   20 (1.OA.2), uses strategies (counting on, making ten, decomposing to a ten, the relation of addition and subtraction,
+   easier known sums: 1.OA.6), is fluent within 10, knows the meaning of = and judges equations true or false (1.OA.7),
+   finds the unknown in any place of an equation (1.OA.8). The chapter's title gives the range ("up to 10", "to 20").
+2. **A developmental progression: never the same exercise in two grades [S2; owner].** A question of a grade never
+   repeats a question the grade below can produce (the same kind with the same numbers), and a kind of question of the
+   grade below comes back only with numbers past that grade's range. Where a chapter keeps the lower grade's range (a
+   Grade 1 chapter "up to 10"), it uses the higher grade's forms: the unknown in other places (change and start
+   unknown; "9 = 4 + ___", "___ + 4 = 9"), = as "the same as", true or false, strategies, models of a strategy.
+3. **Climb inside the chapter [S3].** Easy, medium and hard really differ: larger numbers, the unknown in a harder place
+   (result, then change, then start), fewer supports (model, then numbers only), or one more step. A hard question is
+   never only an easy one again.
+4. **Representations [S3, S4].** Kindergarten counts things in pictures (concrete); from Grade 1 on, pictures are
+   semi-concrete models of a strategy (number lines, ten frames, cube trains, two groups) and number sentences take
+   over; a picture appears where the chapter asks for one, never as decoration.
+5. **The introduction is a worked example [S3].** It shows the strategy step by step with an example past every
+   question's numbers, and never answers a question (a test checks every sum and difference in it).
+6. **Word problems by structure [S1 Table 1, S3].** Stories cover the situations of the chapter (add to, take from, put
+   together, take apart, compare) with the unknown where the chapter and grade put it; one story sentence set per grade:
+   Grade 1 never reuses Kindergarten's story sentences.
+7. **Distractors are real errors [S5].** The three wrong answers are mistakes children make (counting the start again,
+   adding instead of subtracting, a part for the whole, off by one, tens and ones swapped); options are alike in form
+   and length; none is absurd; nothing in the wording points to the answer; exactly one answer is defensible. Each
+   correction names the mistake and shows the strategy.
+8. **Mixed practice [S6].** Each quiz mixes at least two kinds of question of the chapter's idea, so neighbouring
+   questions need different steps; a quiz never asks the same question twice.
+9. **One idea per question, the chapter's idea.** Every question practises what the chapter's title says, and asks one
+   thing.
+10. **Plain words for the reader.** Kindergarten is read aloud by a parent; from Grade 1 on children read: short
+    sentences, one idea each, the same words in questions and corrections.
+
+**Checked by tests for every chapter** (`test/math-gk.test.ts`, `test/math-g1.test.ts`, `test/math-check.ts`): exactly
+one right answer, worked out again; no question repeated in a quiz; at least two kinds of question per quiz; no sum or
+difference of the introduction in a question or answer; the hard questions climb above the easy ones (larger numbers or
+a different form); **no Grade 1 question that Kindergarten can produce** (same kind and same numbers), and no
+Kindergarten kind in Grade 1 with numbers all within 10. Each new grade is checked against the grade before it in the
+same way.
+
 ## Step M9: the content, starting with Kindergarten (owner, 30 Nov 2026)
 
 The prompt for the session is `docs/prompts/MathMode_M9.md`. Everything above still counts; these are the owner's
@@ -568,6 +628,70 @@ rules for M9:
   new problems, no generator (Content safety).
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
 - **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+- **Browser checks once per grade (owner, 3 Dec 2026).** The full browser checks (35, about 40 minutes) test the game
+  itself (whole games, every screen at 22 sizes, the published build), not the chapters: they run once per grade,
+  before its merge. Per Topic: the unit tests (the long question check on the new Topic only), plus phone-size
+  screenshots of the affected questions when a Topic changes the quiz screen or adds a new kind of picture.
+- **A confusing chapter title: ask for examples (owner, 2 Dec 2026, very important).** If a session does not understand
+  what a chapter's title means, it never guesses by making up exercises: it asks the owner for examples of that
+  chapter's exercises (as the owner gave for a confusing Kindergarten title) and builds the other chapters meanwhile.
+  This is for rare cases only, when a title is really confusing; clear titles are built without asking.
+
+### Working rules for every M9 session (owner; collected here on 3 Dec 2026 at the owner's request)
+
+> Owner, 3 Dec 2026: "include in md all and i mean all recommendations like browser check only on end of grade,
+> pedagogy check, not similar kindergarden and grade check and so on. make sure all these rules are also in md". Each
+> rule below was given by the owner on the date shown; where one differs from an older line above, this one counts.
+
+**How to talk and decide**
+- **Short, plain answers** (30 Nov 2026): the owner is on a limited plan; no repeated research, no long logs.
+- **STOP means stop at once.** A yes/no question is answered with yes or no first.
+- **Technical decisions are Claude's**: never ask the owner to choose between technical options.
+- **Never guess**: verify in the code, the docs or what the owner sends (images included); when unsure, ask.
+- **A confusing chapter title** (2 Dec 2026): ask the owner for example exercises (the rule above); rare cases only.
+- **"memorize"** (29 Nov 2026): save it to memory AND write it into this file, with the Topic's commit.
+- **Nothing new goes into this file's rules before the owner approves the text** (2 Dec 2026: "never submit rules
+  without approval"): show a new rule in chat first, word for word, saying where it comes from. The Topic records in
+  "Done in M9" follow the owner's standing approval of the method; new rules never do.
+
+**How to work through a grade**
+- **Work independently for a whole Topic** (30 Nov 2026: "work independently for whole topic. I know now your methods
+  and approve. If you have any questions stop and ask. If not secure, stop and ask. Otherwise go ahead and finish the
+  topic."). This replaces the approval lines of the list above: no confirmation round for the transcription, the short
+  titles, a chapter, a text or a picture; stop and ask only when unsure.
+- **One commit and push per Topic, at its end, only after every check passed.** Never a commit in the middle of a
+  Topic; when a hook asks for one, answer in one line that it comes at the end of the Topic. Never a pull request or a
+  merge unless the owner asks. All of a grade stays on the M9 branch until the owner asks for its merge.
+- **A short report after each Topic** (what was built, created chapters and assumptions, what was fixed, what is
+  still open), then wait for the owner's next images.
+- **Check every 15 minutes whether something is blocked** (2 Dec 2026: "time is crucial … you have to check every 15
+  minutes if something is blocked in process"): while anything long runs (file writing, tests, browser checks), look
+  at least every 15 minutes for new output, CPU use and leftover processes, and act at once if it hangs; never chain a
+  step that could hang in front of long steps; look for leftover jobs before starting the browser checks; give the
+  browser checks a 2-hour limit; tell the owner at once when the timing is off.
+
+**Checks**
+- **Unit tests per Topic, the long check on the new Topic only** (2 Dec 2026: "check only the new topics, not grade 1
+  the whole thing every time"): the long test (thousands of quizzes per chapter) runs on the newest Topic of the grade;
+  `MATH_ALL=1` runs every chapter of every grade, once before a merge, or when shared question makers change.
+- **The full browser checks once per grade, before its merge** (3 Dec 2026; the rule above): never per Topic. Per
+  Topic, only when the quiz screen changes or a new kind of picture comes: screenshots of the affected questions at
+  390 × 844, 360 × 640 and 844 × 390, looked at before the commit.
+- **Pedagogy checks for every exercise** (2 Dec 2026): "Pedagogical rules for every exercise" above, all of them, for
+  every chapter; the tests enforce them, and a Topic is finished only when they pass.
+- **Never the same exercise in two grades** (2 Dec 2026: "we can't have same exercises for kindergarten, grade 1 or
+  others"): each grade is harder than the one below (harder forms, the unknown elsewhere, strategies, larger numbers);
+  every chapter is checked against the grade below by the tests (`repeatsBelow`), and the next grade will be checked
+  against Grade 1 in the same way.
+- **The introduction teaches all 6 questions and never answers one** (29 Nov 2026): the tests check it.
+
+**Content**
+- **No audio from Grade 1 on** (1 Dec 2026): no voice clips, no speaker, no "listen" questions; Kindergarten keeps its
+  voice.
+- **Grade 1 word problems use generators, like Kindergarten** (owner, 1 Dec 2026). At the first Grade 1 Topic with
+  geometry, measurement, time or other idea chapters, ask the owner once, before building it, whether they use
+  generators too or the 5 hand-written blocks of "Content safety", and record the answer here. Each new grade asks
+  again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
 
 
 ### Done in M9 (owner, 30 Nov 2026)
@@ -782,8 +906,251 @@ rules for M9:
   every technical note for it are in `docs/prompts/MathMode_M9_G1.md` (owner: "explaining exactly as we worked till
   now because was perfect"). From Grade 1 on the Content-safety rule applies as written: the new session asks the owner
   once, at the first Topic with word or idea chapters, whether the Kindergarten exception (generators) goes on.
+- **Grade 1: word problems use generators too** (owner, 1 Dec 2026, asked before Grade 1 Topic 1: "Generators, like K"):
+  Grade 1 word problems are built like Kindergarten's (fixed story sentences, written and checked once; only names,
+  things and numbers change; the test works every answer out again), not as 5 hand-written blocks. **No audio from Grade
+  1 on** (owner, 1 Dec 2026): no Grade 1 question has `say` or `speak` (dropped in one place in `src/math/g1.ts`, checked
+  by `test/math-g1.test.ts`).
+- **Grade 1, Topic 1 "Understand Addition and Subtraction"** (owner's list, 37 chapters 1.1.1 to 1.9.3, none created;
+  the "Also consider" items counted as chapters; the image of Lesson 1-3 ends at 1.3.3 and the image of Lesson 1-9 at
+  1.9.3, taken as their last chapters). Grade 1 code: `src/math/g1.ts` (reuses the Kindergarten question makers, which
+  `src/math/gk.ts` now exports; `G1` list; levels: sums easy 3–6, medium 5–8, hard 7–10), the files `data/math/g1/` by
+  `tools/math/make-gk.mjs`, the shared checks moved to `test/math-check.ts`, `quiz.html?pics=1.&grade=g1` for review. A
+  quiz never asks the same question twice (same words and answer). Question kinds: stories with pictures and their
+  addition or subtraction sentences; add-to, put-together and take-from stories (Grade 1 sentences added: "Tao gives Mei
+  3 more", "in a box", birds on a branch, big and small, on the table and on the shelf, loses, makes mooncakes and
+  someone eats some); cube trains (two children's red and blue cubes joined into one train); words into a sentence;
+  models; taking apart; both parts unknown ("Some are big and some are small. Which could be the number of big and small
+  shells?": only one offered pair makes the whole; the correction says other pairs could be right too); how many more /
+  fewer stories and pictures (to 10), "Tao has 3 more shells than Mei. How many shells does Tao have?" (and fewer);
+  comparing numbers to 100 in stories ("Which sentence is true?", "Four friends count shells … Who has the most / the
+  fewest?", the tens first, then the ones; 13 and 31 are the introduction's example and never used); change unknown
+  ("Mei gets some more. Now Mei has 9. How many did Mei get?"), one part unknown ("Mei and Tao have 9 shells in all"),
+  missing parts, related facts. No new kind of picture (sum pictures, things crossed out, cube trains, ten frames, two
+  rows to match or count, picture answers).
+- **Grade 1, Topic 2 "Fluently Add and Subtract Within 10"** (owner's list, 23 chapters 2.1.1 to 2.9.3, none created;
+  the image of Lesson 2-6 ends at 2.6.3, taken as its last chapter). New picture (`src/render/art-count.ts`, kind
+  `hops`): a number line from 0 to 10, every number written, a gold dot on the start and jumps forward or back as arcs
+  with arrows ("Which addition / subtraction sentence does the number line show?", "4 + 3 = ___" with its jumps, "Start
+  at 4 on the number line. Jump forward 3. Where do you land?" with only the start marked). Question kinds added:
+  counting on from the first number ("Count on to add 6 + 3. Start at 6. Which numbers do you say?": the slips are
+  saying the start again, one count too many or too few, a skipped number), counting on from the greater number ("To
+  add 2 + 7, start at 7 and count on 2"), counting back 1 or 2, doubles (models: equal groups, a ten frame with equal
+  rows, a train of two colours; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
+  doubles plus one ("3 + 3 = 6, so 3 + 4 = ___", "Which is a doubles-plus-one fact?"), ten frames (fill, empty boxes,
+  "Which ten frame shows 7 stars?", facts with 5), any order and related facts, think addition, take-from stories with
+  the change unknown ("Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?", "Some fly away", "loses
+  some"), ways to make a number with "Which is not a way to make 8?" and "Which subtraction does not make 4?". The
+  introductions never list the doubles facts the questions ask (their example is 6 + 6 = 12).
+- **Grade 1, Topic 3 "Addition Facts to 20: Use Strategies"** (owner's list, 18 chapters 3.1.1 to 3.9.2, none created;
+  the images of Lessons 3-3 and 3-7 end at 3.3.3 and 3.7.2, taken as their last chapters). Sums to 20: the shared
+  question makers of `src/math/gk.ts` and `src/math/g1.ts` got a range setting (`hi`, 10 by default, so no earlier
+  chapter changed); levels: sums easy 8–12, medium 11–15, hard 14–19, each part 2 to 10. Pictures: the number line with
+  jumps now also goes to 20; two ten frames one above the other show sums, doubles to 10 + 10 and stories. Question
+  kinds added: make 10 to add ("Move 2 coins to fill the top ten frame. 8 + 5 = 10 + ___", "To add 8 + 5, first make 10.
+  8 + ___ = 10", "Which shows how to make 10 to add 8 + 5?": only 10 + 3 has the same sum), doubles and doubles plus
+  one to 20, "Which number sentence is true?" (one true addition or subtraction to 20, three false by 1 or 2). The
+  introductions use examples past 20 (21 + 3, 9 + 12 = 21, 11 + 11) so they never answer a question.
+- **Grade 1, Topic 4 "Subtraction Facts to 20: Use Strategies"** (owner's list, 18 chapters, and 4.5.1 "Think addition
+  to subtract - up to 20" created for Lesson 4-5, which shares a card with 4-6 (its chapters go to 4-6, as in
+  Kindergarten); 19 chapters 4.1.1 to 4.9.4; the image of Lesson 4-7 ends at 4.7.2, taken as its last chapter).
+  Subtraction to 20: the subtraction makers got the range setting too (10 by default). Pictures: the number line to 20
+  with jumps back; two ten frames for a teen number (a full top frame); the crossed-out picture holds up to 20 (four
+  rows of 5 from 11 on; up to 10 it stays as it was). Question kinds added: make 10 to subtract ("To find 14 − 6, first
+  take away ___ to get to 10.", "14 − 4 = 10, so 14 − 6 = 10 − ___", "14 − 6 = ___. Take away 4 to get to 10, then take
+  away the rest."), counting on to subtract ("count on from 8 to 13", "From 8 to 10 is 2, and from 10 to 13 is 3. So 13 −
+  8 = ___"), fact families ("Which fact is in / not in the fact family of 6, 8 and 14?": the others are true facts with
+  other numbers), "Which addition fact helps you find 14 − 6?" and "6 + 8 = 14. Which subtraction fact is related?"
+  (only one of the two related facts is ever offered), "… Which number sentence matches the story?" (the wrong answers:
+  the other operation, a false sum, other numbers; never a related fact, which could also be defended).
+- **Introductions checked by the test** (2 Dec 2026, while building Grade 1 Topic 4): a check found that some
+  introductions named a sum that is also a question ("3 + 2 = 5" in the shared "Addition sentences" part, "like 2 + 2",
+  "a picture that shows 7 − 3", "6 − 1, 7 − 2 and 8 − 3 all leave 5"). Grade 1 now has its own parts with examples
+  past every question (20 + 3 = 23, 12 + 12, 12 − 3, 24 − 20); 30 Grade 1 chapter files of Topics 1–3 changed in their
+  introductions only (no question changed). `test/math-g1.test.ts` now fails if a sum or difference written in an
+  introduction is in a question or its right answer. The Kindergarten chapters have the same "3 + 2 = 5" example in
+  their shared part (not changed: Kindergarten is finished and merged; for the owner to decide).
+- **Grade 1, Topic 5 "Work with Addition and Subtraction Equations"** (owner's list, 17 chapters 5.1.1 to 5.7.1, none
+  created; Lesson 5-3 was missing from the first images and came on 2 Dec 2026, after Topic 6, and was built then; the
+  image of Lesson 5-6 ends at 5.6.4, taken as its last chapter). Equations
+  with the unknown in any place ("___ + 6 = 14", "14 = 6 + ___", "8 = 14 − ___", "6 = ___ − 3"), true or false ("Which
+  number sentence is false?", "… is true? Look at both sides of =": "7 + 2 = 4 + 5"), three numbers in Grade 1 forms
+  ("4 + ___ + 6 = 15", "7 + 5 + 3 = 10 + ___", "Which is the same as 7 + 6 + 3?": Kindergarten's Step Up Topic already
+  asks "2 + 3 + 4 = ___"), three-addend stories to 20 (and "the rest are tiny": a whole and two parts), stories with
+  models, comparison stories to 20 (how many more or fewer; more than / fewer than), which signs make a sentence true
+  ("8 ___ 5 ___ 13", "Which number sentence uses the right signs for 8, 5 and 13?").
+  Lesson 5-3 "Make True Equations": an operation on both sides of = ("Which number makes both sides the same? 4 + 9 =
+  6 + ___", "14 − 3 = 16 − ___", "8 + 8 = 17 − ___", "___ + 9 = 20 − 4"; the wrong answers include the total itself and
+  a number copied from the other side, the two classic mistakes with =) and "Which makes the equation true? 4 + 9 = ___"
+  with additions and subtractions as the answers (never two turn-arounds of each other, never 10 + a number).
+- **The pedagogical rules applied to everything built so far** (owner, 2 Dec 2026: "checking if what we did till now
+  complies with rules you will set"; section "Pedagogical rules for every exercise" above). A measurement found 72 of
+  the Grade 1 chapters asking questions Kindergarten can produce. Repaired:
+  - **Grade 1, Topics 1–2 (up to 10):** Grade 1 forms only: the total first ("Which number sentence matches the picture?
+    9 = 4 + 5"), the unknown in any place, change and start unknown ("Mei had some shells …: how many at first?", "Mei's
+    train has 4 cubes. Mei adds some cubes. Now the train has 9 cubes."), "How many jumps from 4 to 9 on the number
+    line?", related facts ("4 + 5 = 9. Which addition fact is related?", "___ + 4 = 4 + 6"), "What number makes both
+    true? 9 − 4 = ___ and 4 + ___ = 9", compare in pictures with a sentence ("Which number sentence tells how many more
+    stars there are than hearts?", "How many more hearts are needed to have as many …?"), "Which ten frame needs 3 more
+    to be full?", "Which ten frame shows 5 + 3?", "Which model shows 4 + 5 = 9?" (number lines, ten frames, cube trains
+    or two groups as the answers), "Nine is the same as four plus five"; sums a little higher than Kindergarten's (easy
+    4–7, medium 6–9, hard 8–10). Grade 1 story sentences only (Kindergarten's were mixed in before); a take-apart story
+    names both parts ("Mei has 9 shells: 4 are big and the others are small").
+  - **Grade 1, Topics 3–5:** sums always past 10 and never "10 + a number" (Kindergarten's teen-number Topic asks those):
+    parts 2 to 9, sums 11 to 18; doubles from 6 + 6.
+  - **Mixed practice and climbing levels** wherever a chapter asked one kind six times or its hard questions repeated
+    the easy kind (Grade 1: both parts unknown, models, make 10, which is true, three-addend stories, signs).
+  - **Kindergarten:** its introductions no longer name a sum a question asks ("12 + 3 = 15" replaces "3 + 2 = 5" in the
+    shared part, and the same for "3 + 2", "7 − 3", "10 + 4", "2 + 6", "4 + 4"); the arithmetic and story chapters that
+    asked one kind six times mix in a second kind without voice (a number sentence, the story's sentence); hard levels
+    that only repeated the easy ones now climb: three shelves with something above and below the thing asked about,
+    four pairs to compare front and back, solid shapes named among look-alikes, tracing from the cube and the cylinder
+    to the pyramid, the faces of a pyramid and a long box, "what do you measure" from "how long" to "does it fit", naming
+    a thing's solid shape. No new voice clip was needed (every new voiced question uses a text that already had one).
+  - **The tests** check every rule for every chapter of both grades (`test/math-check.ts`: `kindOf`, `questionKind`,
+    `repeatsBelow`, `climbs`). One chapter's climb is read in its generator, because it lies only in its answers:
+    Kindergarten 12.5.2 (`CLIMB_BY_ANSWERS` in `test/math-gk.test.ts`).
+- **Grade 1, Topic 6 "Represent and Interpret Data"** (owner's list, 8 chapters 6.1.1 to 6.5.1, none created). Above
+  Kindergarten's two-row picture graph: three kinds ("which thing each child chose": lanterns, coins, mooncakes, stars,
+  hearts), all different, easy 2–6, medium 3–8, hard 4–10, at most 20 in all (Common Core 1.MD.C.4: how many in each
+  kind, in all, how many more or fewer). New picture: the **tally chart** (`tally` in `src/render/art-count.ts`: four
+  marks and a fifth across for each 5; `numbers` makes it a table; `hide` rubs out one row). Questions: which tally
+  marks show a number, which tally chart or picture graph shows a card or a list, how many pictures go in a row,
+  reading a row, in all, one kind or another, how many more or fewer, did not choose, the most and the fewest, how many
+  more would make two rows the same, two steps ("Then 3 more children choose hearts. Which do the most children choose
+  now?", "… lanterns and coins together than stars?"), a rubbed-out row from the total, which sentence is true, the
+  same data in another way (tally chart, picture graph, table), and graphs from clues ("2 fewer chose coins than
+  lanterns", "the rest chose stars"). The wrong answers are the likely mistakes (another row, one row left out, the rows
+  added instead of compared, a clue read the wrong way round), shown shuffled.
+  - **Picture graphs as answers** are shown one per row upright (2 × 2 side by side), and a picture above picture
+    answers gets a fixed share of the room (`fitPicture` in `src/ui/quiz.ts`), so the answers stay countable on a phone.
+    No question has both a picture and four picture graphs as its answers (too small on a small phone): the graph's
+    data is then in words, or the question asks for one row.
+  - **Checks on the new Topic only** (owner, 2 Dec 2026: "check only the new topics, not the whole of Grade 1 every
+    time"): the long test (thousands of quizzes per chapter) runs on the newest Grade 1 Topic (`G1_TOPIC=<n>` for
+    another); Kindergarten's is skipped. `MATH_ALL=1` runs every chapter: once before a merge, or when the shared
+    question makers of `src/math/gk.ts` change.
+- **Grade 1, Topic 7 "Extend the Counting Sequence"** (owner's list, 15 chapters 7.1.1 to 7.7.1, none created; the
+  "Also consider" items are chapters numbered after their Lesson's). Kindergarten Topics 11 and 15 already count to 120
+  by ones and by tens from a ten, so Grade 1 goes further (Common Core 1.NBT.A.1, 1.NBT.C.5): skip-counting by tens
+  from any number (24, 34, 44: the ones stay), by fives and by twos, counting across 100 and 110, 10 to 12 tens and
+  ones, one or ten more and less across 100, ten more than ___, a part of the number chart (81 or 71 to 120) with counting
+  on, the steps to a box, or most numbers rubbed out (one number to find another by rows and columns), sequences whose
+  rule or step must be found (by 1 or 10, blanks anywhere), open number lines (jumps of 10 and 1), rows that are not
+  full (counted by tens, then the other rows), numbers written from their names (607, 10012 as the likely mistakes) and
+  what skip-counted numbers have in common (by tens from 7, every number ends in 7). New pictures in
+  `src/render/art-count.ts`: `chart` with `from` and `ask` (a part of the chart, a box with a red question mark),
+  `tenRows` with `counts` (rows that are not full anywhere), `skip` (groups of 2, 5 or 10 on cards) and `jumps` (an
+  open number line). Picture answers of 10 rods or more are shown one per row, like picture graphs.
+- **Grade 1, Topic 8 "Understand Place Value"** (owner's list, 13 chapters 8.1.1 to 8.7.1, none created).
+  Kindergarten already builds teens as 10 and some ones, so Grade 1 goes further (Common Core 1.NBT.B.2, 1.NBT.C.5):
+  teens as 1 ten and ones and their word names (likely misspellings: "twoteen", "forteen", "fourty"), tens as groups
+  (2 tens + ___ tens, bags of 10), two-digit numbers from blocks, rows and number sentences (40 + 7 = 47), the value
+  of a digit and the place it stands in, the nearest ten (never a number ending in 5), other names for one number
+  (3 tens and 14 ones), regrouping (4 tens and 13 ones, bags and loose things) and "which is NOT" questions. New in
+  the pictures: a gold dot on the number line (`line` with `dot`). Picture answers of 6 rods or more are now shown
+  one per row, so the rods stay countable on a phone.
+- **Grade 1, Topic 9 "Compare Two-Digit Numbers"** (owner's list, 9 chapters 9.1.1 to 9.6.1, none created; the
+  title of 9.4.2 was cut off in the image and was taken as "Symbols with models"). Grade 1 goes past Kindergarten's
+  numbers to 20 (Common Core 1.NBT.B.3, 1.NBT.C.5): 1 and 10 more or less (start unknown, stories, chains), moves and
+  columns on the hundred chart, comparing by tens first (traps: swapped digits, more ones but fewer tens), the
+  missing digit or number in a comparison, the words greater, less and equal, the symbols >, < and = read both ways,
+  "could" stories with a number line, numbers in order and "guess my number" from clues (each wrong answer breaks one
+  clue). New picture in `src/render/art-count.ts`: `blocks2` (two sets of rods and cubes with an empty box between).
+- **Grade 1, Topic 10 "Use Models and Strategies to Add Tens"** (owner's list, 24 chapters 10.1.1 to 10.9.1, none
+  created; every "Also consider" item became a chapter after its Lesson's own; Lesson 10-8 has 2 chapters as in the
+  image; "Hundred chart II" was taken as adding tens and ones on the chart). Common Core 1.NBT.C.4 and 1.NBT.C.5:
+  adding tens, 10 more, moves on the hundred chart (rows down, boxes right), open number lines with jumps of 10 and
+  of 1, blocks without and with a new ten, making a ten by breaking a one-digit number apart, place value (tens and
+  ones, the missing digit, "what did X forget?" = the new ten), sums to 40 and to 100, stories and their addition
+  sentences (the blank stands for the missing number; start and change unknown). The blocks picture `blocks2` got
+  `op: "+"` (a plus sign between the two sets). Answers like "___ + 2 = 88" now go one per row (`src/ui/quiz.ts`,
+  they broke over two lines in the 2 × 2 grid). In `test/math-g1.test.ts` the Topic 10 forms sit first in `checkG1`,
+  and a Topic 10 question that `checkG1` does not know fails the test.
+- **Grade 1, Topic 11 "Use Models and Strategies to Subtract Tens"** (owner's list, 8 chapters 11.1.1 to 11.7.1; one
+  created: 11.7.1 "Subtraction word problems - multiples of ten", for Lesson 11-7, which lists no chapter). Common Core
+  1.NBT.C.5 and 1.NBT.C.6: tens taken away (rods crossed out, "8 tens − 3 tens", missing part or start, "which
+  difference is NOT"), counting back by 10 (sequences, rules, the hundred chart one row up), open number lines jumping
+  back, counting up by tens to subtract and fact families, adding and subtracting tens (three numbers from left to
+  right), 10 less in the head (10 fewer, "20 less than the number", "10 less than 30 more than"), tens taken from any
+  two-digit number ("what did Tao do wrong?" = ones taken instead of tens) and stories (gives away, the rest, how many
+  more, the change or the start missing, and their sentences). Pictures: `blocks` got `away` (the last rods faded, a
+  red slash each); `jumps` got negative steps (jumps back, right to left, "−10") and `end` (the end number written, no
+  question mark). Answers like "50 + 50 = 100" go one per row on questions without a picture (`src/ui/quiz.ts`); with
+  a picture the sentences stay at 12 characters, so the picture keeps its room. The Topic 11 forms sit first in
+  `checkG1`, before Topic 10's.
+- **Grade 1, Topic 12 "Measure Lengths"** (owner's list, 7 chapters 12.1.1 to 12.4.1; 12.3.3 "Build cube
+  trains to measure height" is the lesson's "Also consider"; one created: 12.4.1 "Choose a tool to measure length",
+  for Lesson 12-4, which lists no chapter). Generators, like Kindergarten (the owner's answer above). Common Core 1.MD.A.1
+  and 1.MD.A.2, above Kindergarten's longest, shortest and "longer than the pencil": how many of the others are longer
+  or shorter, the one between two others, ordering A, B and C both ways, the second or third longest (also when the
+  things do not start together or one stands on a box), comparing through a third thing (and when you cannot tell),
+  units to 20 (counting clips or cubes past 8, how many units longer, gaps make the number too small and overlaps too
+  big, a bigger unit fits fewer times, steps heel to toe), trains and towers too short, shorter or longer by some
+  cubes, end to end, on a box, a piece cut off, and the right tool. Pictures: `lengths` and `heights` got `labels`
+  (the letters A, B, C, D beside or under the things, so ordering answers stay short and the picture keeps its room);
+  `measure` got `upto` (a train or tower too short); new `measure2` (two things, each with its clips or cubes under
+  it). The Topic 12 forms sit first in `checkG1`, before Topic 11's.
+- **Grade 1, Topic 13 "Time and Money"** (owner's list, 18 chapters 13.1.1 to 13.6.2, none created: every "Also
+  consider" is a chapter, so 13.3.1 and 13.4.1 share a title; 13.3.1 is about the two hands, 13.4.1 about times in
+  words). Generators (the owner's Grade 1 answer above; Kindergarten has no coins and no clocks). Common Core 1.MD.B.3
+  and the coins of the list: penny, nickel, dime and quarter (names, values, "the dime is smaller but worth more", coins
+  worth the same), counting groups to 99¢ (in order and mixed up), buying (enough or not, what is left, the dimes still
+  needed), the two hands (one missing, hands swapped), times of everyday events, telling and writing time to the hour
+  and half hour on clock faces (also with only 12, 3, 6, 9) and digital clocks, an hour or half an hour later or
+  earlier, early or late, comparing clocks, clues and time patterns. New `src/render/art-time.ts`: `clock` (where each
+  hand points, so wrong drawings like "short hand on the 7" at 7:30 can be answers), `digital`, `coins` (sizes and
+  colours as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
+  puts the question on the left and the answers 2 × 2 on the right (`qpic` in `src/ui/quiz.ts`; before, the answers
+  were cut off). The Topic 13 forms sit first in `checkG1`.
+- **Grade 1, Topic 14 "Reason with Shapes and Their Attributes"** (owner's list, 25 chapters 14.1.1 to 14.9.2, none
+  created: every "Also consider" is a chapter: 14.2.5, 14.6.2, 14.7.5). Generators, like Kindergarten (the owner's
+  answer above). Common Core 1.G.A.1 and 1.G.A.2, above Kindergarten's naming and counting sides: any shape on dot paper,
+  turned or slanted (sides and vertices to 8, a point on a straight side is no vertex), what every triangle, square,
+  rectangle or hexagon has, what two shapes share or only one has, open and closed, sorting rules and the odd one out,
+  square corners and equal sides (a square is a rectangle, a rectangle need not be a square), why a shape is or is not
+  one (open, unequal sides, the wrong count; colour, size and turning never matter), riddles, straws; composing with up
+  to 4 pieces (which pieces, the piece in the gap, the shape they make, pattern blocks, two steps: each rectangle of 2
+  squares); solids: faces, vertices and edges (more, the same, in all), naming solids turned, tracing faces, what rolls
+  or stacks, things around us, towers and prisms of small cubes, Venn diagrams of shapes and of solids. New
+  `src/render/art-geo.ts`: `geo` (a shape from its corners, open, curved or with a red side), `geoMany`, `venn2`,
+  `tiles` (pieces together, apart or with a gap), `stack`, `turned`; new objects book, cereal box, drum, traffic cone
+  (Kindergarten's own list is unchanged). Every answer is worked out again in the test from the corners, the pieces, the
+  solids and the rings. Quiz screen: answers too long for two columns under a picture are lower, upright, so the picture
+  keeps its room (13.3.2's clock was small before). The Topic 14 forms sit first in `checkG1`.
+- **Grade 1, Topic 15 "Equal Shares of Circles and Rectangles"** (owner's list, 9 chapters 15.1.1 to 15.4.1, none
+  created: the four "Also consider" items of Lesson 15-2 are chapters 15.2.2 to 15.2.5). Generators, like
+  Kindergarten (the owner's answer above); Kindergarten has no equal shares. Common Core 1.G.A.3: circles and rectangles
+  cut into 2 or 4 parts, equal or not (a cut off to one side, from a corner, lines through the middle that do not
+  cross at a square corner), halves, fourths and quarters, the shaded part named, the whole as 2 halves or 4 fourths,
+  halves and fourths cut in different ways (strips, small squares, triangles) are the same size, more equal parts are
+  smaller, a half cut again gives a half and two fourths, and sharing stories (each friend's part, counting yourself,
+  the parts left). "Unit fractions" stay in words (one half, one fourth): no fraction numbers in Grade 1. New
+  `src/render/art-share.ts`: `share` (a rectangle's parts by their corners, a circle's by their angles; shaded or eaten
+  parts; plain, pizza, pie, toast or cake) and `shares` (several, marked A, B, C). Every answer is worked out again in
+  the test from the sizes of the parts. The Topic 15 forms sit first in `checkG1`.
+- **Grade 1, Topic 16 "Step Up to Grade 2"** (owner's list, 25 chapters 16.1.1 to 16.10.2, none created). Generators,
+  like Kindergarten (the owner's answer above); the last Topic of Grade 1, which now has 275 chapters. A first look at
+  Grade 2 work, above Topics 1 to 15: even and odd (pairs of shapes to 20, numbers to 100, number lines, the even or odd
+  number before or after), arrays as repeated addition, adding two-digit numbers with a new ten on a hundred chart and by
+  breaking apart, subtracting on a hundred chart (with and without regrouping, ones and tens), breaking apart a ones
+  number to subtract, all six coins (the half dollar and the dollar coin are new), counting mixed coins with quarters,
+  equal groups of coins, money stories and "enough money?", counting by hundreds to 1,000, hundreds, tens and ones
+  (models, value of a digit) and three-digit numbers in expanded form and in words. New `src/render/art-place.ts`:
+  `place` (flats of a hundred, rods of ten and single cubes; `tall` stacks them for a small answer button); `coins` got
+  the half dollar and the dollar coin. Every answer is worked out again in the test (parity, the chart, the coins, the
+  blocks, the digits, the words). The Topic 16 forms sit first in `checkG1`.
+- **Grade 1 finished, end-of-grade checks (3 Dec 2026):** `MATH_ALL=1` unit tests on every chapter of every grade passed
+  with an empty rules log (they found one test clash: Topic 16's "Which blocks show …?" form now only takes questions
+  with hundreds blocks, so Topic 8's two-digit ones go to their own check); the full browser checks passed, 35 of 35
+  (1,100 screen / size combinations). Grade 1 is not merged; no PR (the owner decides).
+- **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
+  technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
+  session" above.
+- **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
+  (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
-  6–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed); the voice credit on the copyright and licences
+  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licences
   pages (wording for approval).

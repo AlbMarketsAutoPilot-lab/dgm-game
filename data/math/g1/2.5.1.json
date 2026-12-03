@@ -1,0 +1,155 @@
+{
+  "id": "g1-2.5.1",
+  "number": "2.5.1",
+  "name": "Add in any order",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Any order",
+      "text": "The same two numbers added in either order make the same sum: 20 + 3 = 3 + 20. One fact gives its related fact for free."
+    },
+    {
+      "heading": "True or false?",
+      "text": "A sentence is true when both sides of = are the same. Work out each side; if they differ, it is false."
+    },
+    {
+      "heading": "Example",
+      "text": "20 + 3 = 3 + 20: both make **23**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence is true? Look at both sides of =.",
+          "answer": "1 + 5 = 5 + 1",
+          "wrong": [
+            {
+              "option": "1 + 5 = 1 + 4",
+              "text": "1 + 5 makes 6, but 1 + 4 makes 5: the two sides are not the same."
+            },
+            {
+              "option": "1 + 5 = 5 + 2",
+              "text": "1 + 5 makes 6, but 5 + 2 makes 7: the two sides are not the same."
+            },
+            {
+              "option": "1 + 5 = 4 + 1",
+              "text": "1 + 5 makes 6, but 4 + 1 makes 5: the two sides are not the same."
+            }
+          ],
+          "right": "1 + 5 = 5 + 1. The same two numbers in the other order: both sides make 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ + 3 = 3 + 4",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 + 3 = 5, but 3 + 4 = 7."
+            },
+            {
+              "option": "3",
+              "text": "3 + 3 = 6, but 3 + 4 = 7."
+            },
+            {
+              "option": "5",
+              "text": "5 + 3 = 8, but 3 + 4 = 7."
+            }
+          ],
+          "right": "4. 4 + 3 and 3 + 4 use the same numbers, so both make 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1 + 5 = 6. Which addition fact is related?",
+          "answer": "5 + 1 = 6",
+          "wrong": [
+            {
+              "option": "1 + 1 = 2",
+              "text": "That is true, but it does not use 5 and 6."
+            },
+            {
+              "option": "5 + 1 = 7",
+              "text": "5 + 1 makes 6, not 7."
+            },
+            {
+              "option": "6 + 1 = 7",
+              "text": "That is true, but it adds 6: a related fact uses 1, 5 and 6 the same way."
+            }
+          ],
+          "right": "5 + 1 = 6. The same numbers in the other order make the same sum."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence is true? Look at both sides of =.",
+          "answer": "3 + 6 = 6 + 3",
+          "wrong": [
+            {
+              "option": "3 + 6 = 3 + 5",
+              "text": "3 + 6 makes 9, but 3 + 5 makes 8: the two sides are not the same."
+            },
+            {
+              "option": "3 + 6 = 3 + 7",
+              "text": "3 + 6 makes 9, but 3 + 7 makes 10: the two sides are not the same."
+            },
+            {
+              "option": "3 + 6 = 6 + 5",
+              "text": "3 + 6 makes 9, but 6 + 5 makes 11: the two sides are not the same."
+            }
+          ],
+          "right": "3 + 6 = 6 + 3. The same two numbers in the other order: both sides make 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 5 = 5 + 4",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 + 5 = 10, but 5 + 4 = 9."
+            },
+            {
+              "option": "6",
+              "text": "6 + 5 = 11, but 5 + 4 = 9."
+            },
+            {
+              "option": "7",
+              "text": "7 + 5 = 12, but 5 + 4 = 9."
+            }
+          ],
+          "right": "4. 4 + 5 and 5 + 4 use the same numbers, so both make 9.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 2 = 8. Which addition fact is related?",
+          "answer": "2 + 6 = 8",
+          "wrong": [
+            {
+              "option": "8 + 6 = 14",
+              "text": "That is true, but it adds 8: a related fact uses 6, 2 and 8 the same way."
+            },
+            {
+              "option": "6 + 6 = 12",
+              "text": "That is true, but it does not use 2 and 8."
+            },
+            {
+              "option": "2 + 6 = 9",
+              "text": "2 + 6 makes 8, not 9."
+            }
+          ],
+          "right": "2 + 6 = 8. The same numbers in the other order make the same sum."
+        }
+      ]
+    }
+  ]
+}

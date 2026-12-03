@@ -1,0 +1,261 @@
+{
+  "id": "g1-6.1.2",
+  "number": "6.1.2",
+  "name": "Interpret tally charts - how many?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tally marks",
+      "text": "A tally chart has one row for each kind, with its picture at the start. Each mark is one. Four marks stand up and the fifth goes across them: that bundle is 5. Count 5 for each bundle, then on by ones."
+    },
+    {
+      "heading": "Questions about data",
+      "text": "How many chose one kind: read its row. In all: add the three rows. How many more or fewer: take the smaller row from the bigger one. Did not choose a kind, or chose one of two kinds: add those rows."
+    },
+    {
+      "heading": "Example",
+      "text": "13 children chose apples, 11 chose pears and 6 chose plums. In all 13 + 11 + 6 = **30**; 13 − 11 = 2 more chose apples than pears."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows which thing each child chose. How many children chose coins?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 chose hearts. In the row that starts with a coin, count 5 for each bundle, then on by ones: 5."
+            },
+            {
+              "option": "3",
+              "text": "3 chose mooncakes. In the row that starts with a coin, count 5 for each bundle, then on by ones: 5."
+            },
+            {
+              "option": "4",
+              "text": "The mark across a bundle counts too: each bundle is 5. In the row that starts with a coin, count 5 for each bundle, then on by ones: 5."
+            }
+          ],
+          "right": "5. In the row that starts with a coin, count 5 for each bundle, then on by ones: 5.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "heart",
+                6
+              ],
+              [
+                "mooncake",
+                3
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows which thing each child chose. How many children chose hearts?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 chose stars. In the row that starts with a heart, count 5 for each bundle, then on by ones: 3."
+            },
+            {
+              "option": "2",
+              "text": "2 chose mooncakes. In the row that starts with a heart, count 5 for each bundle, then on by ones: 3."
+            },
+            {
+              "option": "1",
+              "text": "Not 1. In the row that starts with a heart, count 5 for each bundle, then on by ones: 3."
+            }
+          ],
+          "right": "3. In the row that starts with a heart, count 5 for each bundle, then on by ones: 3.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "mooncake",
+                2
+              ],
+              [
+                "heart",
+                3
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows which thing each child chose. How many children chose stars or coins?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the stars. Add the two rows: 4 + 7 = 11."
+            },
+            {
+              "option": "7",
+              "text": "7 is only the coins. Add the two rows: 4 + 7 = 11."
+            },
+            {
+              "option": "19",
+              "text": "19 is all three rows. Add the two rows: 4 + 7 = 11."
+            }
+          ],
+          "right": "11. Add the two rows: 4 + 7 = 11.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "heart",
+                8
+              ],
+              [
+                "star",
+                4
+              ],
+              [
+                "coin",
+                7
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows which thing each child chose. How many children are there in all?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 leaves out the coins. Add all three rows: 6 + 8 + 4 = 18."
+            },
+            {
+              "option": "10",
+              "text": "10 leaves out the hearts. Add all three rows: 6 + 8 + 4 = 18."
+            },
+            {
+              "option": "14",
+              "text": "14 leaves out the stars. Add all three rows: 6 + 8 + 4 = 18."
+            }
+          ],
+          "right": "18. Add all three rows: 6 + 8 + 4 = 18.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "coin",
+                6
+              ],
+              [
+                "heart",
+                8
+              ],
+              [
+                "star",
+                4
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The tally chart shows which thing each child chose. How many more children chose mooncakes than lanterns?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is all the mooncakes. 5 chose mooncakes and 4 chose lanterns: 5 − 4 = 1."
+            },
+            {
+              "option": "9",
+              "text": "9 adds the rows; compare them instead. 5 chose mooncakes and 4 chose lanterns: 5 − 4 = 1."
+            },
+            {
+              "option": "4",
+              "text": "4 is all the lanterns. 5 chose mooncakes and 4 chose lanterns: 5 − 4 = 1."
+            }
+          ],
+          "right": "1. 5 chose mooncakes and 4 chose lanterns: 5 − 4 = 1.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "mooncake",
+                5
+              ],
+              [
+                "coin",
+                6
+              ],
+              [
+                "lantern",
+                4
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The tally chart shows which thing each child chose. How many fewer children chose mooncakes than stars?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is all the mooncakes. 8 chose stars and 6 chose mooncakes: 8 − 6 = 2."
+            },
+            {
+              "option": "14",
+              "text": "14 adds the rows; compare them instead. 8 chose stars and 6 chose mooncakes: 8 − 6 = 2."
+            },
+            {
+              "option": "8",
+              "text": "8 is all the stars. 8 chose stars and 6 chose mooncakes: 8 − 6 = 2."
+            }
+          ],
+          "right": "2. 8 chose stars and 6 chose mooncakes: 8 − 6 = 2.",
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "heart",
+                5
+              ],
+              [
+                "star",
+                8
+              ]
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

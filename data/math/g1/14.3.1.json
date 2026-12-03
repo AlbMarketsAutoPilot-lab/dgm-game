@@ -1,0 +1,377 @@
+{
+  "id": "g1-14.3.1",
+  "number": "14.3.1",
+  "name": "Name the two-dimensional shape",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What makes a shape",
+      "text": "A shape is named by its sides and corners: a triangle has 3 straight sides, a pentagon 5, a hexagon 6, an octagon 8. A square has 4 equal sides and 4 square corners; a rectangle has 4 sides and 4 square corners. Colour, size and turning never change a shape."
+    },
+    {
+      "heading": "Riddles and straws",
+      "text": "A riddle tells what a shape has: find the shape that has all of it. A triangle has 3 sides, so a shape with 1 more side has 4. Each straw makes one side: count the sides of each shape to know the straws."
+    },
+    {
+      "heading": "Example",
+      "text": "A shape with twice as many sides as a triangle has 6: **a hexagon**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "I have 6 sides and 6 vertices. What shape am I?",
+          "answer": "a hexagon",
+          "wrong": [
+            {
+              "option": "a triangle",
+              "text": "A triangle has 3 sides."
+            },
+            {
+              "option": "an octagon",
+              "text": "An octagon has 8 sides."
+            },
+            {
+              "option": "a pentagon",
+              "text": "A pentagon has 5 sides."
+            }
+          ],
+          "right": "a hexagon. It has 6 sides and 6 vertices."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai draws a shape with 4 sides and 1 square corner. Which shape did Kai draw?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 4 sides and no square corner."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 4 sides and 4 square corners."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 4 sides and 4 square corners."
+            }
+          ],
+          "right": "the pink shape. It has 4 sides and 1 square corner.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai makes a hexagon and a rectangle with straws, one straw for each side. How many straws does Kai use?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is only the hexagon; add the 4 straws of the rectangle."
+            },
+            {
+              "option": "4",
+              "text": "4 is only the rectangle; add the 6 straws of the hexagon."
+            },
+            {
+              "option": "11",
+              "text": "A hexagon has 6 sides and a rectangle has 4."
+            }
+          ],
+          "right": "10. 6 straws for the hexagon and 4 for the rectangle."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "I have 4 equal sides and 4 square corners. What shape am I?",
+          "answer": "a square",
+          "wrong": [
+            {
+              "option": "a trapezoid",
+              "text": "A trapezoid's sides are not all equal."
+            },
+            {
+              "option": "a pentagon",
+              "text": "A pentagon has 5 sides."
+            },
+            {
+              "option": "a diamond",
+              "text": "A diamond has 4 equal sides, but no square corners."
+            }
+          ],
+          "right": "a square. It has 4 equal sides and 4 square corners."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea draws a shape with 6 sides and 2 square corners. Which shape did Lea draw?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 5 sides and 2 square corners."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has 6 sides and no square corner."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 6 sides and no square corner."
+            }
+          ],
+          "right": "the blue shape. It has 6 sides and 2 square corners.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 19 straws and makes a pentagon, one straw for each side. How many straws are left?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 straws make the pentagon; the question asks how many are left."
+            },
+            {
+              "option": "15",
+              "text": "A pentagon has 5 sides: take 5 away from 19."
+            },
+            {
+              "option": "13",
+              "text": "A pentagon has 5 sides: take 5 away from 19."
+            }
+          ],
+          "right": "14. A pentagon has 5 sides, so 5 of the 19 straws are used."
+        }
+      ]
+    }
+  ]
+}

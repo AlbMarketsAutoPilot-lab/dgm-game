@@ -1,0 +1,157 @@
+{
+  "id": "g1-1.8.3",
+  "number": "1.8.3",
+  "name": "Model and write subtraction sentences for word problems - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Word problems",
+      "text": "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 6 stickers. Ana loses 5. Which subtraction sentence matches the story?",
+          "answer": "6 − 5 = 1",
+          "wrong": [
+            {
+              "option": "6 − 5 = 0",
+              "text": "6 take away 5 leaves 1, not 0."
+            },
+            {
+              "option": "5 − 4 = 1",
+              "text": "5 − 4 = 1 is true, but the story has 6 take away 5."
+            },
+            {
+              "option": "7 − 5 = 1",
+              "text": "7 take away 5 leaves 2, not 1."
+            }
+          ],
+          "right": "6 − 5 = 1. The story has 6 take away 5, and that leaves 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai makes 4 mooncakes. Ana eats 2. How many mooncakes are left?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "4 take away 2 leaves 2, not 3: count back from 4, three, two."
+            },
+            {
+              "option": "4",
+              "text": "4 is the mooncakes Kai made. Take away 2: count back from 4, three, two."
+            },
+            {
+              "option": "5",
+              "text": "4 take away 2 leaves 2, not 5: count back from 4, three, two."
+            }
+          ],
+          "right": "2. 4 take away 2 leaves 2: count back from 4, three, two."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 7 birds on a branch. 5 fly away. Which subtraction sentence matches the story?",
+          "answer": "7 − 5 = 2",
+          "wrong": [
+            {
+              "option": "7 − 6 = 1",
+              "text": "7 − 6 = 1 is true, but the story has 7 take away 5."
+            },
+            {
+              "option": "8 − 5 = 3",
+              "text": "8 − 5 = 3 is true, but the story has 7 take away 5."
+            },
+            {
+              "option": "8 − 5 = 2",
+              "text": "8 take away 5 leaves 3, not 2."
+            }
+          ],
+          "right": "7 − 5 = 2. The story has 7 take away 5, and that leaves 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 8 coins. Sam loses 3. How many coins does Sam have left?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "8 take away 3 leaves 5, not 6: count back from 8, seven, six, five."
+            },
+            {
+              "option": "7",
+              "text": "8 take away 3 leaves 5, not 7: count back from 8, seven, six, five."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many Sam had. Take away 3: count back from 8, seven, six, five."
+            }
+          ],
+          "right": "5. 8 take away 3 leaves 5: count back from 8, seven, six, five."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 10 stickers: 6 are big and the others are small. Which subtraction sentence matches the story?",
+          "answer": "10 − 6 = 4",
+          "wrong": [
+            {
+              "option": "10 − 6 = 3",
+              "text": "10 take away 6 leaves 4, not 3."
+            },
+            {
+              "option": "10 − 7 = 3",
+              "text": "10 − 7 = 3 is true, but the story has 10 take away 6."
+            },
+            {
+              "option": "10 − 6 = 5",
+              "text": "10 take away 6 leaves 4, not 5."
+            }
+          ],
+          "right": "10 − 6 = 4. The story has 10 take away 6, and that leaves 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 8 birds on a branch. 1 flies away. Which subtraction sentence matches the story?",
+          "answer": "8 − 1 = 7",
+          "wrong": [
+            {
+              "option": "7 − 1 = 6",
+              "text": "7 − 1 = 6 is true, but the story has 8 take away 1."
+            },
+            {
+              "option": "8 − 2 = 6",
+              "text": "8 − 2 = 6 is true, but the story has 8 take away 1."
+            },
+            {
+              "option": "8 − 2 = 7",
+              "text": "8 take away 2 leaves 6, not 7."
+            }
+          ],
+          "right": "8 − 1 = 7. The story has 8 take away 1, and that leaves 7."
+        }
+      ]
+    }
+  ]
+}

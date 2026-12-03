@@ -1,0 +1,219 @@
+{
+  "id": "g1-1.1.3",
+  "number": "1.1.3",
+  "name": "Add with cubes - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cube trains",
+      "text": "One colour shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A train of 20 red cubes and some blue cubes has 23 cubes: count on from twenty, so there are **3** blue cubes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam's train has 1 cube. Sam snaps on 5 more cubes. How many cubes long is the train now?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is only the 5 more. Add the train at first too: count on from 5, six."
+            },
+            {
+              "option": "7",
+              "text": "1 and 5 make 6, not 7: count on from 1, two, three, four, five, six."
+            },
+            {
+              "option": "8",
+              "text": "1 and 5 make 6, not 8: count on from 1, two, three, four, five, six."
+            }
+          ],
+          "right": "6. 1 and 5 make 6: count on from 1, two, three, four, five, six.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "blue",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence matches the cubes?",
+          "answer": "6 = 3 + 3",
+          "wrong": [
+            {
+              "option": "5 = 3 + 3",
+              "text": "3 + 3 makes 6, not 5."
+            },
+            {
+              "option": "6 = 4 + 2",
+              "text": "That is true, but the picture shows 3 and 3."
+            },
+            {
+              "option": "6 = 3 + 2",
+              "text": "3 + 2 makes 5, not 6."
+            }
+          ],
+          "right": "6 = 3 + 3. The picture shows 3 and 3: 3 + 3 = 6, and 6 is the same as 3 + 3.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao's train has 3 cubes. Tao adds some cubes. Now the train has 9 cubes. How many cubes did Tao add?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how many cubes the train had. Count on from 3 to 9."
+            },
+            {
+              "option": "4",
+              "text": "3 + 4 = 7, not 9."
+            },
+            {
+              "option": "5",
+              "text": "3 + 5 = 8, not 9."
+            }
+          ],
+          "right": "6. From 3, count on to 9: four, five, six, seven, eight, nine. 3 + 6 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "red",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence matches the cubes?",
+          "answer": "7 = 2 + 5",
+          "wrong": [
+            {
+              "option": "7 = 3 + 4",
+              "text": "That is true, but the picture shows 2 and 5."
+            },
+            {
+              "option": "9 = 2 + 5",
+              "text": "2 + 5 makes 7, not 9."
+            },
+            {
+              "option": "7 = 2 + 6",
+              "text": "2 + 6 makes 8, not 7."
+            }
+          ],
+          "right": "7 = 2 + 5. The picture shows 2 and 5: 2 + 5 = 7, and 7 is the same as 2 + 5.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "red",
+                "green",
+                "green",
+                "green",
+                "green",
+                "green"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana's train has 3 cubes. Ana adds some cubes. Now the train has 8 cubes. How many cubes did Ana add?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "3 + 2 = 5, not 8."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many cubes the train had. Count on from 3 to 8."
+            },
+            {
+              "option": "4",
+              "text": "3 + 4 = 7, not 8."
+            }
+          ],
+          "right": "5. From 3, count on to 8: four, five, six, seven, eight. 3 + 5 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam's train has 6 cubes. Sam snaps on 2 more cubes. How many cubes long is the train now?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "6 and 2 make 8, not 5: count on from 6, seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "6 is only the train at first. Add the 2 more too: count on from 6, seven, eight."
+            },
+            {
+              "option": "7",
+              "text": "6 and 2 make 8, not 7: count on from 6, seven, eight."
+            }
+          ],
+          "right": "8. 6 and 2 make 8: count on from 6, seven, eight."
+        }
+      ]
+    }
+  ]
+}

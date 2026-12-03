@@ -1,0 +1,155 @@
+{
+  "id": "g1-13.1.1",
+  "number": "13.1.1",
+  "name": "Names and values of common coins",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Coins",
+      "text": "A penny is worth 1 cent (1¢), a nickel 5¢, a dime 10¢ and a quarter 25¢. The size does not tell the value: the dime is the smallest silver coin, but it is worth more than a nickel or a penny."
+    },
+    {
+      "heading": "Example",
+      "text": "A quarter and a dime together are worth **35¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is this coin called?",
+          "answer": "a dime",
+          "wrong": [
+            {
+              "option": "a penny",
+              "text": "A penny is worth 1¢. This coin is worth 10¢: it is a dime."
+            },
+            {
+              "option": "a nickel",
+              "text": "A nickel is worth 5¢. This coin is worth 10¢: it is a dime."
+            },
+            {
+              "option": "a quarter",
+              "text": "A quarter is worth 25¢. This coin is worth 10¢: it is a dime."
+            }
+          ],
+          "right": "a dime. A dime is worth 10¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cents is a penny worth?",
+          "answer": "1¢",
+          "wrong": [
+            {
+              "option": "5¢",
+              "text": "5¢ is a nickel. A penny is worth 1¢."
+            },
+            {
+              "option": "10¢",
+              "text": "10¢ is a dime. A penny is worth 1¢."
+            },
+            {
+              "option": "25¢",
+              "text": "25¢ is a quarter. A penny is worth 1¢."
+            }
+          ],
+          "right": "1¢. A penny is worth 1 cent."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is worth more, a penny or a nickel?",
+          "answer": "the nickel",
+          "wrong": [
+            {
+              "option": "the penny",
+              "text": "A penny is worth 1¢ and a nickel 5¢."
+            },
+            {
+              "option": "They are worth the same",
+              "text": "1¢ and 5¢ are not the same."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell from their values: 1¢ and 5¢."
+            }
+          ],
+          "right": "the nickel. Nickel: 5¢; penny: 1¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many pennies make a quarter?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the value of one penny. Count by 1s up to 25: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25."
+            },
+            {
+              "option": "26",
+              "text": "Count by 1s up to 25: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25."
+            },
+            {
+              "option": "24",
+              "text": "Count by 1s up to 25: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25."
+            }
+          ],
+          "right": "25. Count by 1s up to 25: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which coins are worth the same as a dime?",
+          "answer": "2 nickels",
+          "wrong": [
+            {
+              "option": "2 nickels and 4 pennies",
+              "text": "2 nickels and 4 pennies make 14¢, not 10¢. Biggest values first, then count on: 5, 10, 11, 12, 13, 14."
+            },
+            {
+              "option": "2 nickels and 9 pennies",
+              "text": "2 nickels and 9 pennies make 19¢, not 10¢. Biggest values first, then count on: 5, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19."
+            },
+            {
+              "option": "1 nickel and 3 pennies",
+              "text": "1 nickel and 3 pennies make 8¢, not 10¢. Biggest values first, then count on: 5, 6, 7, 8."
+            }
+          ],
+          "right": "2 nickels. Biggest values first, then count on: 5, 10. A dime is worth 10¢ too."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 4 dimes. Mei has 9 pennies. Who has more money?",
+          "answer": "Lea",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "More coins is not always more money. Lea: 4 dimes = 40¢. Mei: 9 pennies = 9¢."
+            },
+            {
+              "option": "They have the same",
+              "text": "40¢ and 9¢ are not the same. Lea: 4 dimes = 40¢. Mei: 9 pennies = 9¢."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell from the values of the coins. Lea: 4 dimes = 40¢. Mei: 9 pennies = 9¢."
+            }
+          ],
+          "right": "Lea. Lea: 4 dimes = 40¢. Mei: 9 pennies = 9¢."
+        }
+      ]
+    }
+  ]
+}

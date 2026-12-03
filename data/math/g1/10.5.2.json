@@ -1,0 +1,235 @@
+{
+  "id": "g1-10.5.2",
+  "number": "10.5.2",
+  "name": "Use models to add a multiple of ten and a two-digit number",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with blocks",
+      "text": "Rods are tens and cubes are ones. Put both sets together: count all the rods by tens, then count on all the single cubes. Adding cubes changes the ones; adding rods changes the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "9 rods and 6 cubes, and 2 more rods: 11 rods and 6 cubes, **116**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "51",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "You left out the 1 one of 11. The tens 40 + 10 = 50, and the 1 one stays: 51."
+            },
+            {
+              "option": "42",
+              "text": "11 has 1 ten: that adds 10, not 1. The tens 40 + 10 = 50, and the 1 one stays: 51."
+            },
+            {
+              "option": "41",
+              "text": "You left out the tens of 11. The tens 40 + 10 = 50, and the 1 one stays: 51."
+            }
+          ],
+          "right": "51. The tens 40 + 10 = 50, and the 1 one stays: 51.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              0
+            ],
+            "b": [
+              1,
+              1
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition do the blocks show?",
+          "answer": "49 + 10",
+          "wrong": [
+            {
+              "option": "94 + 10",
+              "text": "The rods are tens and the cubes are ones: the blocks on the left show 49."
+            },
+            {
+              "option": "49 + 1",
+              "text": "Each rod on the right is 10: they show 10, not 1."
+            },
+            {
+              "option": "50 + 10",
+              "text": "Count the blocks on the left again: they show 49."
+            }
+          ],
+          "right": "49 + 10. The left blocks show 49 and the right blocks show 10.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              9
+            ],
+            "b": [
+              1,
+              0
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show the sum of 49 and 10?",
+          "answer": "5 rods and 9 cubes",
+          "wrong": [
+            {
+              "option": "7 rods",
+              "text": "These blocks show 70, not 59. The tens 40 + 10 = 50, and the 9 ones stay: 59."
+            },
+            {
+              "option": "5 rods and 8 cubes",
+              "text": "These blocks show 58, not 59. The tens 40 + 10 = 50, and the 9 ones stay: 59."
+            },
+            {
+              "option": "6 rods",
+              "text": "These blocks show 60, not 59. The tens 40 + 10 = 50, and the 9 ones stay: 59."
+            }
+          ],
+          "right": "5 rods and 9 cubes. These blocks show 59. The tens 40 + 10 = 50, and the 9 ones stay: 59.",
+          "optionPics": {
+            "5 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 9,
+              "slots": 9
+            },
+            "7 rods": {
+              "kind": "blocks",
+              "tens": 7,
+              "ones": 0,
+              "slots": 9
+            },
+            "5 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 8,
+              "slots": 9
+            },
+            "6 rods": {
+              "kind": "blocks",
+              "tens": 6,
+              "ones": 0,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the blocks. How many tens and ones are there in all?",
+          "answer": "5 tens and 4 ones",
+          "wrong": [
+            {
+              "option": "4 tens and 4 ones",
+              "text": "That is 44, not 54. The tens 30 + 20 = 50, and the 4 ones stay: 54."
+            },
+            {
+              "option": "5 tens and 5 ones",
+              "text": "That is 55, not 54. The tens 30 + 20 = 50, and the 4 ones stay: 54."
+            },
+            {
+              "option": "6 tens and 4 ones",
+              "text": "That is 64, not 54. The tens 30 + 20 = 50, and the 4 ones stay: 54."
+            }
+          ],
+          "right": "5 tens and 4 ones. The tens 30 + 20 = 50, and the 4 ones stay: 54.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              0
+            ],
+            "b": [
+              3,
+              4
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the blocks. What is the sum?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "20 has 2 tens: that adds 20, not 2. The tens 40 + 20 = 60, and the 3 ones stay: 63."
+            },
+            {
+              "option": "53",
+              "text": "That is one ten too few. The tens 40 + 20 = 60, and the 3 ones stay: 63."
+            },
+            {
+              "option": "73",
+              "text": "That is one ten too many. The tens 40 + 20 = 60, and the 3 ones stay: 63."
+            }
+          ],
+          "right": "63. The tens 40 + 20 = 60, and the 3 ones stay: 63.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              3
+            ],
+            "b": [
+              2,
+              0
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition do the blocks show?",
+          "answer": "20 + 42",
+          "wrong": [
+            {
+              "option": "20 + 24",
+              "text": "The rods are tens and the cubes are ones: the blocks on the right show 42."
+            },
+            {
+              "option": "20 + 43",
+              "text": "Count the blocks on the right again: they show 42."
+            },
+            {
+              "option": "21 + 42",
+              "text": "Count the blocks on the left again: they show 20."
+            }
+          ],
+          "right": "20 + 42. The left blocks show 20 and the right blocks show 42.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              0
+            ],
+            "b": [
+              4,
+              2
+            ],
+            "op": "+"
+          }
+        }
+      ]
+    }
+  ]
+}

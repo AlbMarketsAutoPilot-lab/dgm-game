@@ -1,0 +1,149 @@
+{
+  "id": "g1-7.2.1",
+  "number": "7.2.1",
+  "name": "Count up to find the next number - up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Past 100",
+      "text": "After 99 comes 100, then 101, 102 … 109, then 110. One hundred one is written 101: a 1 for the hundred, a 0 for no tens, then the ones. After each 9, the tens go up by one."
+    },
+    {
+      "heading": "Example",
+      "text": "After 39 comes **40**: after a 9, the tens go up by one."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count up by one. Which number comes after 49?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "After 49 the tens go up: forty-nine, then fifty. 40 goes back."
+            },
+            {
+              "option": "59",
+              "text": "59 is ten more. Count up by one: right after 49 comes 50."
+            },
+            {
+              "option": "51",
+              "text": "You skipped 50: right after 49 comes 50."
+            }
+          ],
+          "right": "50. Counting up, fifty comes right after forty-nine."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number comes between 89 and 91?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "100 is ten more than 90: it comes after 91."
+            },
+            {
+              "option": "92",
+              "text": "92 comes after 91."
+            },
+            {
+              "option": "80",
+              "text": "80 is ten less: it comes before 89."
+            }
+          ],
+          "right": "90. Eighty-nine, ninety, ninety-one."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count up by one. Which number comes after 76?",
+          "answer": "77",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "75 comes before 76, not after it."
+            },
+            {
+              "option": "86",
+              "text": "86 is ten more. Count up by one: right after 76 comes 77."
+            },
+            {
+              "option": "78",
+              "text": "You skipped 77: right after 76 comes 77."
+            }
+          ],
+          "right": "77. Counting up, seventy-seven comes right after seventy-six."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count up by one. Which number comes after 99?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "After 99 the tens go up: ninety-nine, then one hundred. 90 goes back."
+            },
+            {
+              "option": "101",
+              "text": "You skipped 100: right after 99 comes 100."
+            },
+            {
+              "option": "109",
+              "text": "109 is ten more. Count up by one: right after 99 comes 100."
+            }
+          ],
+          "right": "100. Counting up, one hundred comes right after ninety-nine."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number comes 3 after 96? Count up by ones.",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "You went one too far. Say 3 numbers after 96: ninety-seven, ninety-eight, ninety-nine."
+            },
+            {
+              "option": "93",
+              "text": "93 comes before 96. Count up: ninety-seven, ninety-eight, ninety-nine."
+            },
+            {
+              "option": "98",
+              "text": "You counted 96 as a step. Start after it: ninety-seven, ninety-eight, ninety-nine."
+            }
+          ],
+          "right": "99. Count up 3 from 96: ninety-seven, ninety-eight, ninety-nine."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number comes 5 after 112? Count up by ones.",
+          "answer": "117",
+          "wrong": [
+            {
+              "option": "118",
+              "text": "You went one too far. Say 5 numbers after 112: one hundred thirteen, one hundred fourteen, one hundred fifteen, one hundred sixteen, one hundred seventeen."
+            },
+            {
+              "option": "107",
+              "text": "107 comes before 112. Count up: one hundred thirteen, one hundred fourteen, one hundred fifteen, one hundred sixteen, one hundred seventeen."
+            },
+            {
+              "option": "116",
+              "text": "You counted 112 as a step. Start after it: one hundred thirteen, one hundred fourteen, one hundred fifteen, one hundred sixteen, one hundred seventeen."
+            }
+          ],
+          "right": "117. Count up 5 from 112: one hundred thirteen, one hundred fourteen, one hundred fifteen, one hundred sixteen, one hundred seventeen."
+        }
+      ]
+    }
+  ]
+}

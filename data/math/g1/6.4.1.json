@@ -1,0 +1,262 @@
+{
+  "id": "g1-6.4.1",
+  "number": "6.4.1",
+  "name": "Interpret picture graphs II",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start tells the kind, and each picture in the row is one. The rows line up, so the longest row is the most and the shortest is the fewest."
+    },
+    {
+      "heading": "Questions about data",
+      "text": "How many chose one kind: read its row. In all: add the three rows. How many more or fewer: take the smaller row from the bigger one. Did not choose a kind, or chose one of two kinds: add those rows."
+    },
+    {
+      "heading": "Two steps",
+      "text": "Some questions need two steps. First add two rows, or add the new ones to a row; then compare. If a row is missing, take the rows you see away from the total."
+    },
+    {
+      "heading": "Example",
+      "text": "13 apples, 11 pears, 6 plums. Apples and plums together: 13 + 6 = 19, which is **8** more than the pears."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows which thing each child chose. How many children chose mooncakes or hearts?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is only the mooncakes. Add the two rows: 3 + 6 = 9."
+            },
+            {
+              "option": "6",
+              "text": "6 is only the hearts. Add the two rows: 3 + 6 = 9."
+            },
+            {
+              "option": "14",
+              "text": "14 is all three rows. Add the two rows: 3 + 6 = 9."
+            }
+          ],
+          "right": "9. Add the two rows: 3 + 6 = 9.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                6
+              ],
+              [
+                "mooncake",
+                3
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows which thing each child chose. Which did the fewest children choose?",
+          "answer": "Coins",
+          "wrong": [
+            {
+              "option": "Hearts",
+              "text": "3 chose hearts. 2 chose coins, 3 chose hearts and 5 chose stars: the fewest is 2, the coins."
+            },
+            {
+              "option": "Stars",
+              "text": "5 chose stars. 2 chose coins, 3 chose hearts and 5 chose stars: the fewest is 2, the coins."
+            },
+            {
+              "option": "All the same",
+              "text": "The rows are not the same. 2 chose coins, 3 chose hearts and 5 chose stars: the fewest is 2, the coins."
+            }
+          ],
+          "right": "Coins. 2 chose coins, 3 chose hearts and 5 chose stars: the fewest is 2, the coins.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "coin",
+                2
+              ],
+              [
+                "heart",
+                3
+              ],
+              [
+                "star",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence about the picture graph is true?",
+          "answer": "3 more children chose mooncakes than stars.",
+          "wrong": [
+            {
+              "option": "4 more children chose mooncakes than stars.",
+              "text": "7 − 4 = 3, not 4. 6 chose hearts, 7 chose mooncakes and 4 chose stars."
+            },
+            {
+              "option": "18 children chose in all.",
+              "text": "6 + 7 + 4 = 17. 6 chose hearts, 7 chose mooncakes and 4 chose stars."
+            },
+            {
+              "option": "The same number of children chose hearts and stars.",
+              "text": "No two rows are the same. 6 chose hearts, 7 chose mooncakes and 4 chose stars."
+            }
+          ],
+          "right": "3 more children chose mooncakes than stars. 7 − 4 = 3.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "heart",
+                6
+              ],
+              [
+                "mooncake",
+                7
+              ],
+              [
+                "star",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows which thing each child chose. How many more children would have to choose coins to make as many as lanterns?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is all the lanterns. Coins need to grow from 4 to 5: count on from 4 to 5, that is 1."
+            },
+            {
+              "option": "4",
+              "text": "4 is the coins now. Coins need to grow from 4 to 5: count on from 4 to 5, that is 1."
+            },
+            {
+              "option": "9",
+              "text": "9 adds the rows. Coins need to grow from 4 to 5: count on from 4 to 5, that is 1."
+            }
+          ],
+          "right": "1. Coins need to grow from 4 to 5: count on from 4 to 5, that is 1.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                3
+              ],
+              [
+                "coin",
+                4
+              ],
+              [
+                "lantern",
+                5
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows which thing each child chose. Then 1 more child chooses lanterns. Which do the most children choose now?",
+          "answer": "Mooncakes",
+          "wrong": [
+            {
+              "option": "Stars",
+              "text": "Stars have 6 now. Lanterns grow to 4 + 1 = 5. Now 7 chose mooncakes, 6 chose stars and 5 chose lanterns: the most is mooncakes."
+            },
+            {
+              "option": "Lanterns",
+              "text": "Lanterns have 5 now. Lanterns grow to 4 + 1 = 5. Now 7 chose mooncakes, 6 chose stars and 5 chose lanterns: the most is mooncakes."
+            },
+            {
+              "option": "All the same",
+              "text": "The rows are not the same. Lanterns grow to 4 + 1 = 5. Now 7 chose mooncakes, 6 chose stars and 5 chose lanterns: the most is mooncakes."
+            }
+          ],
+          "right": "Mooncakes. Lanterns grow to 4 + 1 = 5. Now 7 chose mooncakes, 6 chose stars and 5 chose lanterns: the most is mooncakes.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                7
+              ],
+              [
+                "star",
+                6
+              ],
+              [
+                "lantern",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows which thing each child chose. How many more children chose stars and mooncakes together than lanterns?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is the two rows together. First add: 6 + 4 = 10. Then compare: 10 − 5 = 5."
+            },
+            {
+              "option": "2",
+              "text": "That compares stars and mooncakes. First add: 6 + 4 = 10. Then compare: 10 − 5 = 5."
+            },
+            {
+              "option": "8",
+              "text": "Not 8. First add: 6 + 4 = 10. Then compare: 10 − 5 = 5."
+            }
+          ],
+          "right": "5. First add: 6 + 4 = 10. Then compare: 10 − 5 = 5.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                5
+              ],
+              [
+                "star",
+                6
+              ],
+              [
+                "mooncake",
+                4
+              ]
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

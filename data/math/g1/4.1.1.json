@@ -1,0 +1,199 @@
+{
+  "id": "g1-4.1.1",
+  "number": "4.1.1",
+  "name": "Subtraction sentences using number lines - up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting back on a number line",
+      "text": "Each jump back is one less. Start at the first number and jump back once for each number you take away: where you land is what is left."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-four take away three: count back twenty-three, twenty-two, twenty-one. 24 − 3 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "12 − 1 = 11",
+          "wrong": [
+            {
+              "option": "11 − 1 = 10",
+              "text": "11 − 1 = 10 is true, but the number line shows 12 take away 1."
+            },
+            {
+              "option": "12 − 1 = 12",
+              "text": "12 take away 1 leaves 11, not 12."
+            },
+            {
+              "option": "13 − 1 = 12",
+              "text": "13 − 1 = 12 is true, but the number line shows 12 take away 1."
+            }
+          ],
+          "right": "12 − 1 = 11. The number line shows 12 take away 1, and that leaves 11.",
+          "pic": {
+            "kind": "hops",
+            "start": 12,
+            "n": 1,
+            "back": true,
+            "to": 20
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "12 − 1 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "12 take away 1 leaves 11, not 9: count back from 12, eleven."
+            },
+            {
+              "option": "10",
+              "text": "12 take away 1 leaves 11, not 10: count back from 12, eleven."
+            },
+            {
+              "option": "12",
+              "text": "12 is the number you start with. Take away 1: count back from 12, eleven."
+            }
+          ],
+          "right": "11. 12 take away 1 leaves 11: count back from 12, eleven.",
+          "pic": {
+            "kind": "hops",
+            "start": 12,
+            "n": 1,
+            "back": true,
+            "to": 20
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 13 on the number line. Jump back 2. Where do you land?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "13 take away 2 leaves 11, not 9: count back from 13, twelve, eleven."
+            },
+            {
+              "option": "10",
+              "text": "13 take away 2 leaves 11, not 10: count back from 13, twelve, eleven."
+            },
+            {
+              "option": "12",
+              "text": "13 take away 2 leaves 11, not 12: count back from 13, twelve, eleven."
+            }
+          ],
+          "right": "11. 13 take away 2 leaves 11: count back from 13, twelve, eleven.",
+          "pic": {
+            "kind": "hops",
+            "start": 13,
+            "n": 0,
+            "to": 20
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "15 − 2 = 13",
+          "wrong": [
+            {
+              "option": "15 − 3 = 13",
+              "text": "15 take away 3 leaves 12, not 13."
+            },
+            {
+              "option": "16 − 2 = 14",
+              "text": "16 − 2 = 14 is true, but the number line shows 15 take away 2."
+            },
+            {
+              "option": "15 − 1 = 14",
+              "text": "15 − 1 = 14 is true, but the number line shows 15 take away 2."
+            }
+          ],
+          "right": "15 − 2 = 13. The number line shows 15 take away 2, and that leaves 13.",
+          "pic": {
+            "kind": "hops",
+            "start": 15,
+            "n": 2,
+            "back": true,
+            "to": 20
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "18 − 2 = ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "18 take away 2 leaves 16, not 15: count back from 18, seventeen, sixteen."
+            },
+            {
+              "option": "17",
+              "text": "18 take away 2 leaves 16, not 17: count back from 18, seventeen, sixteen."
+            },
+            {
+              "option": "18",
+              "text": "18 is the number you start with. Take away 2: count back from 18, seventeen, sixteen."
+            }
+          ],
+          "right": "16. 18 take away 2 leaves 16: count back from 18, seventeen, sixteen.",
+          "pic": {
+            "kind": "hops",
+            "start": 18,
+            "n": 2,
+            "back": true,
+            "to": 20
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 16 on the number line. Jump back 4. Where do you land?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "16 take away 4 leaves 12, not 13: count back from 16, fifteen, fourteen, thirteen, twelve."
+            },
+            {
+              "option": "14",
+              "text": "16 take away 4 leaves 12, not 14: count back from 16, fifteen, fourteen, thirteen, twelve."
+            },
+            {
+              "option": "15",
+              "text": "16 take away 4 leaves 12, not 15: count back from 16, fifteen, fourteen, thirteen, twelve."
+            }
+          ],
+          "right": "12. 16 take away 4 leaves 12: count back from 16, fifteen, fourteen, thirteen, twelve.",
+          "pic": {
+            "kind": "hops",
+            "start": 16,
+            "n": 0,
+            "to": 20
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

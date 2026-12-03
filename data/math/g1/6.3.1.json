@@ -1,0 +1,573 @@
+{
+  "id": "g1-6.3.1",
+  "number": "6.3.1",
+  "name": "Which picture graph is correct?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start tells the kind, and each picture in the row is one. The rows line up, so the longest row is the most and the shortest is the fewest."
+    },
+    {
+      "heading": "Clues",
+      "text": "\"3 more than\" means add 3; \"3 fewer than\" means take 3 away. \"The rest\" means the total take away the rows you know. Work out each row, then find the graph with those numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "11 chose pears, and 2 fewer chose plums than pears: 11 − 2 = **9** plums. 30 in all with 13 apples and 11 pears: the rest is 6."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea asked the class which thing each child likes best: 6 chose hearts, 3 chose mooncakes and 5 chose coins. Which picture graph is correct?",
+          "answer": "6 hearts, 3 mooncakes and 5 coins",
+          "wrong": [
+            {
+              "option": "6 hearts, 3 mooncakes and 6 coins",
+              "text": "This picture graph shows 6 coins, but there should be 5 coins. Read the numbers in the question again."
+            },
+            {
+              "option": "6 hearts, 3 mooncakes and 3 coins",
+              "text": "This picture graph shows 3 coins, but there should be 5 coins. Read the numbers in the question again."
+            },
+            {
+              "option": "6 hearts, 3 mooncakes and 4 coins",
+              "text": "This picture graph shows 4 coins, but there should be 5 coins. Read the numbers in the question again."
+            }
+          ],
+          "right": "6 hearts, 3 mooncakes and 5 coins. Every row matches. Read the numbers in the question again.",
+          "optionPics": {
+            "6 hearts, 3 mooncakes and 5 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ]
+            },
+            "6 hearts, 3 mooncakes and 6 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  6
+                ]
+              ]
+            },
+            "6 hearts, 3 mooncakes and 3 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  3
+                ]
+              ]
+            },
+            "6 hearts, 3 mooncakes and 4 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 children chose hearts and 5 chose coins. 3 fewer chose stars than hearts. Which picture graph is correct?",
+          "answer": "6 hearts, 3 stars and 5 coins",
+          "wrong": [
+            {
+              "option": "6 hearts, 4 stars and 5 coins",
+              "text": "This picture graph shows 4 stars, but there should be 3 stars. Stars: 6 − 3 = 3."
+            },
+            {
+              "option": "6 hearts, 9 stars and 5 coins",
+              "text": "This picture graph shows 9 stars, but there should be 3 stars. Stars: 6 − 3 = 3."
+            },
+            {
+              "option": "6 hearts, 3 stars and 3 coins",
+              "text": "This picture graph shows 3 coins, but there should be 5 coins. Stars: 6 − 3 = 3."
+            }
+          ],
+          "right": "6 hearts, 3 stars and 5 coins. Every row matches. Stars: 6 − 3 = 3.",
+          "optionPics": {
+            "6 hearts, 3 stars and 5 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ]
+            },
+            "6 hearts, 4 stars and 5 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ]
+            },
+            "6 hearts, 9 stars and 5 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  9
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ]
+            },
+            "6 hearts, 3 stars and 3 coins": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "coin",
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 children chose mooncakes and 6 chose stars. 4 more chose coins than mooncakes. Which picture graph is correct?",
+          "answer": "4 mooncakes, 8 coins and 6 stars",
+          "wrong": [
+            {
+              "option": "2 mooncakes, 8 coins and 6 stars",
+              "text": "This picture graph shows 2 mooncakes, but there should be 4 mooncakes. Coins: 4 + 4 = 8."
+            },
+            {
+              "option": "4 mooncakes, 9 coins and 6 stars",
+              "text": "This picture graph shows 9 coins, but there should be 8 coins. Coins: 4 + 4 = 8."
+            },
+            {
+              "option": "4 mooncakes, 7 coins and 6 stars",
+              "text": "This picture graph shows 7 coins, but there should be 8 coins. Coins: 4 + 4 = 8."
+            }
+          ],
+          "right": "4 mooncakes, 8 coins and 6 stars. Every row matches. Coins: 4 + 4 = 8.",
+          "optionPics": {
+            "4 mooncakes, 8 coins and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "2 mooncakes, 8 coins and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  2
+                ],
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "4 mooncakes, 9 coins and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "coin",
+                  9
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "4 mooncakes, 7 coins and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "15 children chose in all: 8 chose lanterns and 3 chose hearts; the rest chose mooncakes. Which picture graph is correct?",
+          "answer": "8 lanterns, 3 hearts and 4 mooncakes",
+          "wrong": [
+            {
+              "option": "8 lanterns, 1 heart and 4 mooncakes",
+              "text": "This picture graph shows 1 heart, but there should be 3 hearts. Mooncakes: 15 − 8 − 3 = 4."
+            },
+            {
+              "option": "8 lanterns, 3 hearts and 11 mooncakes",
+              "text": "This picture graph shows 11 mooncakes, but there should be 4 mooncakes. Mooncakes: 15 − 8 − 3 = 4."
+            },
+            {
+              "option": "8 lanterns, 3 hearts and 5 mooncakes",
+              "text": "This picture graph shows 5 mooncakes, but there should be 4 mooncakes. Mooncakes: 15 − 8 − 3 = 4."
+            }
+          ],
+          "right": "8 lanterns, 3 hearts and 4 mooncakes. Every row matches. Mooncakes: 15 − 8 − 3 = 4.",
+          "optionPics": {
+            "8 lanterns, 3 hearts and 4 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "mooncake",
+                  4
+                ]
+              ]
+            },
+            "8 lanterns, 1 heart and 4 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "heart",
+                  1
+                ],
+                [
+                  "mooncake",
+                  4
+                ]
+              ]
+            },
+            "8 lanterns, 3 hearts and 11 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "mooncake",
+                  11
+                ]
+              ]
+            },
+            "8 lanterns, 3 hearts and 5 mooncakes": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "mooncake",
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 children chose lanterns. 1 more chose hearts than lanterns. 3 more chose stars than hearts. Which picture graph is correct?",
+          "answer": "4 lanterns, 5 hearts and 8 stars",
+          "wrong": [
+            {
+              "option": "4 lanterns, 5 hearts and 2 stars",
+              "text": "This picture graph shows 2 stars, but there should be 8 stars. Hearts: 4 + 1 = 5. Stars: 5 + 3 = 8."
+            },
+            {
+              "option": "4 lanterns, 5 hearts and 6 stars",
+              "text": "This picture graph shows 6 stars, but there should be 8 stars. Hearts: 4 + 1 = 5. Stars: 5 + 3 = 8."
+            },
+            {
+              "option": "4 lanterns, 3 hearts and 8 stars",
+              "text": "This picture graph shows 3 hearts, but there should be 5 hearts. Hearts: 4 + 1 = 5. Stars: 5 + 3 = 8."
+            }
+          ],
+          "right": "4 lanterns, 5 hearts and 8 stars. Every row matches. Hearts: 4 + 1 = 5. Stars: 5 + 3 = 8.",
+          "optionPics": {
+            "4 lanterns, 5 hearts and 8 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "heart",
+                  5
+                ],
+                [
+                  "star",
+                  8
+                ]
+              ]
+            },
+            "4 lanterns, 5 hearts and 2 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "heart",
+                  5
+                ],
+                [
+                  "star",
+                  2
+                ]
+              ]
+            },
+            "4 lanterns, 5 hearts and 6 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "heart",
+                  5
+                ],
+                [
+                  "star",
+                  6
+                ]
+              ]
+            },
+            "4 lanterns, 3 hearts and 8 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "star",
+                  8
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "19 children chose in all: 8 chose coins and 4 chose mooncakes; the rest chose stars. Which picture graph is correct?",
+          "answer": "8 coins, 4 mooncakes and 7 stars",
+          "wrong": [
+            {
+              "option": "8 coins, 4 mooncakes and 8 stars",
+              "text": "This picture graph shows 8 stars, but there should be 7 stars. Stars: 19 − 8 − 4 = 7."
+            },
+            {
+              "option": "8 coins, 2 mooncakes and 7 stars",
+              "text": "This picture graph shows 2 mooncakes, but there should be 4 mooncakes. Stars: 19 − 8 − 4 = 7."
+            },
+            {
+              "option": "8 coins, 4 mooncakes and 12 stars",
+              "text": "This picture graph shows 12 stars, but there should be 7 stars. Stars: 19 − 8 − 4 = 7."
+            }
+          ],
+          "right": "8 coins, 4 mooncakes and 7 stars. Every row matches. Stars: 19 − 8 − 4 = 7.",
+          "optionPics": {
+            "8 coins, 4 mooncakes and 7 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "star",
+                  7
+                ]
+              ]
+            },
+            "8 coins, 4 mooncakes and 8 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "star",
+                  8
+                ]
+              ]
+            },
+            "8 coins, 2 mooncakes and 7 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "mooncake",
+                  2
+                ],
+                [
+                  "star",
+                  7
+                ]
+              ]
+            },
+            "8 coins, 4 mooncakes and 12 stars": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  8
+                ],
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "star",
+                  12
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

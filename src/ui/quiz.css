@@ -273,6 +273,9 @@
 .qz-ask.pic.cols > * { max-width: none; }
 .qz-ask.pic.cols .qz-opts { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .5em; }
 .qz-ask.pic.cols .qz-opt { min-height: 2.4em; }
+/* answers too long for two columns under a picture, upright (half past twelve, rectangular prism): lower, so the picture keeps its room */
+.qz-ask.pic:not(.cols) .qz-opts.one-col { gap: .375em; }
+.qz-ask.pic:not(.cols) .qz-opts.one-col .qz-opt { min-height: 2.2em; }
 /* the correction of a picture question shows its picture again, so the child can count once more (M9) */
 .qz-cpic .qz-count { width: min(100%, 22em); height: auto; max-height: min(26vh, 7em); display: block; margin: .5em auto 0; }
 .qz-mid.tight .qz-cpic .qz-count { max-height: min(24vh, 6em); margin-top: 0; }
@@ -283,6 +286,11 @@
 .qz-ask.pics.cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: center; }
 .qz-ask.pics.cols .qz-qwrap { padding-bottom: 1.75em; }
 .qz-ask.pics.cols .qz-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 64em; align-content: start; }
-.qz-optpic { min-height: 0 !important; padding: .375em; display: grid; place-items: center; background: #fffaf0; overflow: hidden; }
+.qz-ask.pics.qpic.cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: minmax(0, 1fr); align-items: center; }
+.qz-ask.pics.qpic.cols .qz-qwrap { padding-bottom: 1.5em; }
+.qz-ask.pics.qpic.cols .qz-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; }
+.qz-ask.pics.wide .qz-opts { grid-template-columns: minmax(0, 1fr); }
+.qz-ask.pics.wide.cols .qz-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qz-optpic { min-height: 0 !important; padding: .15em .375em; display: grid; place-items: center; background: #fffaf0; overflow: hidden; }
 .qz-optpic .qz-count { width: 100%; height: 100%; display: block; }
 .qz-optpic .bgc { display: none; }

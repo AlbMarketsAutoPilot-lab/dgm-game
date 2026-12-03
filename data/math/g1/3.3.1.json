@@ -1,0 +1,461 @@
+{
+  "id": "g1-3.3.1",
+  "number": "3.3.1",
+  "name": "Add doubles - with models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Doubles to 20",
+      "text": "A double adds a number to itself. On two ten frames, a double fills both frames the same way. Learn the doubles: they help with other facts."
+    },
+    {
+      "heading": "Models",
+      "text": "Two ten frames, one above the other: a double has the same number on each frame. Count one frame, then count on with the other."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Example",
+      "text": "11 + 11 is a double: **22**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 + 6 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "6 and 6 make 12, not 13: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "14",
+              "text": "6 and 6 make 12, not 14: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "15",
+              "text": "6 and 6 make 12, not 15: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            }
+          ],
+          "right": "12. 6 and 6 make 12: count on from 6, seven, eight, nine, ten, eleven, twelve.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the model show? Choose the addition sentence.",
+          "answer": "7 + 7 = 14",
+          "wrong": [
+            {
+              "option": "8 + 7 = 15",
+              "text": "8 + 7 = 15 is true, but the picture shows 7 and 7, not 8 and 7."
+            },
+            {
+              "option": "7 + 7 = 13",
+              "text": "7 + 7 makes 14, not 13."
+            },
+            {
+              "option": "6 + 7 = 13",
+              "text": "6 + 7 = 13 is true, but the picture shows 7 and 7, not 6 and 7."
+            }
+          ],
+          "right": "7 + 7 = 14. The picture shows 7 and 7, and 7 and 7 make 14.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows a double?",
+          "answer": "8 stars and 8 stars",
+          "wrong": [
+            {
+              "option": "9 stars and 7 stars",
+              "text": "It shows 9 and 7: not the same number, so it is not a double."
+            },
+            {
+              "option": "7 stars and 8 stars",
+              "text": "It shows 7 and 8: not the same number, so it is not a double."
+            },
+            {
+              "option": "8 stars and 7 stars",
+              "text": "It shows 8 and 7: not the same number, so it is not a double."
+            }
+          ],
+          "right": "8 stars and 8 stars. It shows 8 and 8: the same number twice, 8 + 8.",
+          "optionPics": {
+            "8 stars and 8 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null
+              ]
+            },
+            "9 stars and 7 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null
+              ]
+            },
+            "7 stars and 8 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null
+              ]
+            },
+            "8 stars and 7 stars": {
+              "kind": "frame",
+              "cells": [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 8 = ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "8 and 8 make 16, not 13: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "14",
+              "text": "8 and 8 make 16, not 14: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            },
+            {
+              "option": "15",
+              "text": "8 and 8 make 16, not 15: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen."
+            }
+          ],
+          "right": "16. 8 and 8 make 16: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the model show? Choose the addition sentence.",
+          "answer": "10 + 10 = 20",
+          "wrong": [
+            {
+              "option": "11 + 10 = 20",
+              "text": "11 + 10 makes 21, not 20."
+            },
+            {
+              "option": "9 + 10 = 19",
+              "text": "9 + 10 = 19 is true, but the picture shows 10 and 10, not 9 and 10."
+            },
+            {
+              "option": "10 + 11 = 20",
+              "text": "10 + 11 makes 21, not 20."
+            }
+          ],
+          "right": "10 + 10 = 20. The picture shows 10 and 10, and 10 and 10 make 20.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which picture shows a double?",
+          "answer": "8 coins and 8 coins",
+          "wrong": [
+            {
+              "option": "8 coins and 6 coins",
+              "text": "It shows 8 and 6: not the same number, so it is not a double."
+            },
+            {
+              "option": "9 coins and 8 coins",
+              "text": "It shows 9 and 8: not the same number, so it is not a double."
+            },
+            {
+              "option": "8 coins and 7 coins",
+              "text": "It shows 8 and 7: not the same number, so it is not a double."
+            }
+          ],
+          "right": "8 coins and 8 coins. It shows 8 and 8: the same number twice, 8 + 8.",
+          "optionPics": {
+            "8 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "8 coins and 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "9 coins and 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "8 coins and 7 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

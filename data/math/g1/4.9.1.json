@@ -1,0 +1,153 @@
+{
+  "id": "g1-4.9.1",
+  "number": "4.9.1",
+  "name": "Match word problems to addition and subtraction sentences - up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "A story that puts things together matches an addition sentence; a story that takes things away matches a subtraction sentence. The numbers must be the story's numbers, and the sentence must be true."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-four take away three: count back twenty-three, twenty-two, twenty-one. 24 − 3 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 3 stickers in a box. Ana puts in 9 more. Which number sentence matches the story?",
+          "answer": "3 + 9 = 12",
+          "wrong": [
+            {
+              "option": "3 + 9 = 11",
+              "text": "3 + 9 makes 12, not 11."
+            },
+            {
+              "option": "9 − 3 = 6",
+              "text": "The story puts things together: add, do not take away."
+            },
+            {
+              "option": "3 + 9 = 13",
+              "text": "3 + 9 makes 12, not 13."
+            }
+          ],
+          "right": "3 + 9 = 12. The story puts 3 and 9 together."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 11 stickers. Sam loses 6. Which number sentence matches the story?",
+          "answer": "11 − 6 = 5",
+          "wrong": [
+            {
+              "option": "11 − 6 = 6",
+              "text": "11 − 6 leaves 5, not 6."
+            },
+            {
+              "option": "11 − 6 = 4",
+              "text": "11 − 6 leaves 5, not 4."
+            },
+            {
+              "option": "11 − 7 = 4",
+              "text": "The story takes away 6, not 7."
+            }
+          ],
+          "right": "11 − 6 = 5. The story starts with 11 and takes away 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 coins are on the table and 6 are on the shelf. Which number sentence matches the story?",
+          "answer": "8 + 6 = 14",
+          "wrong": [
+            {
+              "option": "8 + 6 = 15",
+              "text": "8 + 6 makes 14, not 15."
+            },
+            {
+              "option": "8 − 6 = 2",
+              "text": "The story puts things together: add, do not take away."
+            },
+            {
+              "option": "9 + 6 = 15",
+              "text": "The story has 8 and 6, not 9 and 6."
+            }
+          ],
+          "right": "8 + 6 = 14. The story puts 8 and 6 together."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 15 shells: 8 are big and the others are small. Which number sentence matches the story?",
+          "answer": "15 − 8 = 7",
+          "wrong": [
+            {
+              "option": "15 − 8 = 8",
+              "text": "15 − 8 leaves 7, not 8."
+            },
+            {
+              "option": "15 − 9 = 6",
+              "text": "The story takes away 8, not 9."
+            },
+            {
+              "option": "15 − 8 = 6",
+              "text": "15 − 8 leaves 7, not 6."
+            }
+          ],
+          "right": "15 − 8 = 7. The story starts with 15 and takes away 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 7 coins. Lea gives Sam 8 more. Which number sentence matches the story?",
+          "answer": "7 + 8 = 15",
+          "wrong": [
+            {
+              "option": "7 + 8 = 16",
+              "text": "7 + 8 makes 15, not 16."
+            },
+            {
+              "option": "8 − 7 = 1",
+              "text": "The story puts things together: add, do not take away."
+            },
+            {
+              "option": "8 + 8 = 16",
+              "text": "The story has 7 and 8, not 8 and 8."
+            }
+          ],
+          "right": "7 + 8 = 15. The story puts 7 and 8 together."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 18 birds on a branch. 9 fly away. Which number sentence matches the story?",
+          "answer": "18 − 9 = 9",
+          "wrong": [
+            {
+              "option": "18 − 9 = 10",
+              "text": "18 − 9 leaves 9, not 10."
+            },
+            {
+              "option": "18 + 9 = 27",
+              "text": "The story takes things away: subtract, do not add."
+            },
+            {
+              "option": "18 − 9 = 8",
+              "text": "18 − 9 leaves 9, not 8."
+            }
+          ],
+          "right": "18 − 9 = 9. The story starts with 18 and takes away 9."
+        }
+      ]
+    }
+  ]
+}

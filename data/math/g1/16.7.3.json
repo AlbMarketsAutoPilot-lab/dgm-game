@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.7.3",
+  "number": "16.7.3",
+  "name": "Equivalent groups of coins",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "All the coins",
+      "text": "Penny 1¢, nickel 5¢, dime 10¢, quarter 25¢, half dollar 50¢, dollar coin 100¢ ($1). 2 quarters make a half dollar and 4 quarters make a dollar. Count the biggest coins first, then count on."
+    },
+    {
+      "heading": "Equal amounts",
+      "text": "Different coins can be worth the same: 1 quarter is 5 nickels, 1 dime is 2 nickels. Count each group's value, then compare. More coins is not always more money."
+    },
+    {
+      "heading": "Example",
+      "text": "A dollar coin and 10 dimes are both **100¢**: the same."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many nickels are worth the same as 5 dimes?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 nickels make 25¢. 5 dimes make 50¢; count by 5s up to 50."
+            },
+            {
+              "option": "50",
+              "text": "50 is the value in cents. 5 dimes make 50¢; count by 5s up to 50."
+            },
+            {
+              "option": "12",
+              "text": "5 dimes make 50¢; count by 5s up to 50."
+            }
+          ],
+          "right": "10. 5 dimes make 50¢; count by 5s up to 50."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which group of coins is worth the same as 1 quarter and 2 nickels?",
+          "answer": "3 dimes and 1 nickel",
+          "wrong": [
+            {
+              "option": "3 dimes and 3 nickels",
+              "text": "3 dimes and 3 nickels make 45¢, but 1 quarter and 2 nickels make 35¢."
+            },
+            {
+              "option": "4 dimes",
+              "text": "4 dimes make 40¢, but 1 quarter and 2 nickels make 35¢."
+            },
+            {
+              "option": "3 dimes",
+              "text": "3 dimes make 30¢, but 1 quarter and 2 nickels make 35¢."
+            }
+          ],
+          "right": "3 dimes and 1 nickel. Both make 35¢: Biggest values first, then count on: 10, 20, 30, 35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many pennies are worth the same as 2 quarters?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 pennies make 2¢. 2 quarters make 50¢; count by 1s up to 50."
+            },
+            {
+              "option": "49",
+              "text": "2 quarters make 50¢; count by 1s up to 50."
+            },
+            {
+              "option": "51",
+              "text": "2 quarters make 50¢; count by 1s up to 50."
+            }
+          ],
+          "right": "50. 2 quarters make 50¢; count by 1s up to 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 1 quarter. Kai has 2 nickels. Who has more money?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Kai",
+              "text": "Ana: 1 quarter = 25¢. Kai: 2 nickels = 10¢."
+            },
+            {
+              "option": "They have the same",
+              "text": "Ana: 1 quarter = 25¢. Kai: 2 nickels = 10¢."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell from the values of the coins. Ana: 1 quarter = 25¢. Kai: 2 nickels = 10¢."
+            }
+          ],
+          "right": "Ana. Ana: 1 quarter = 25¢. Kai: 2 nickels = 10¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which group of coins is worth the same as 1 quarter and 3 dimes?",
+          "answer": "5 dimes and 1 nickel",
+          "wrong": [
+            {
+              "option": "2 dimes and 5 nickels",
+              "text": "2 dimes and 5 nickels make 45¢, but 1 quarter and 3 dimes make 55¢."
+            },
+            {
+              "option": "1 dime and 7 nickels",
+              "text": "1 dime and 7 nickels make 45¢, but 1 quarter and 3 dimes make 55¢."
+            },
+            {
+              "option": "5 dimes",
+              "text": "5 dimes make 50¢, but 1 quarter and 3 dimes make 55¢."
+            }
+          ],
+          "right": "5 dimes and 1 nickel. Both make 55¢: Biggest values first, then count on: 10, 20, 30, 40, 50, 55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which group is NOT worth 75¢?",
+          "answer": "2 quarters and 2 dimes",
+          "wrong": [
+            {
+              "option": "1 quarter, 4 dimes and 2 nickels",
+              "text": "1 quarter, 4 dimes and 2 nickels make 75¢. Biggest values first, then count on: 25, 35, 45, 55, 65, 70, 75."
+            },
+            {
+              "option": "3 quarters",
+              "text": "3 quarters make 75¢. Biggest values first, then count on: 25, 50, 75."
+            },
+            {
+              "option": "1 quarter, 3 dimes and 4 nickels",
+              "text": "1 quarter, 3 dimes and 4 nickels make 75¢. Biggest values first, then count on: 25, 35, 45, 55, 60, 65, 70, 75."
+            }
+          ],
+          "right": "2 quarters and 2 dimes. 2 quarters and 2 dimes make 70¢. Biggest values first, then count on: 25, 50, 60, 70."
+        }
+      ]
+    }
+  ]
+}

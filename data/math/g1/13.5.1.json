@@ -1,0 +1,177 @@
+{
+  "id": "g1-13.5.1",
+  "number": "13.5.1",
+  "name": "Read clocks and write times",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half past",
+      "text": "Half an hour after o'clock, the long hand points to the 6 and the short hand is halfway to the next number. Half past is written :30. Read the hour from the number the short hand has passed."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand between 10 and 11, the long hand at the 6: **10:30**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is it? Write it.",
+          "answer": "8:30",
+          "wrong": [
+            {
+              "option": "9:30",
+              "text": "The short hand has not reached 9 yet. At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "8:00",
+              "text": "The long hand is at the 6, not the 12: it is half past."
+            },
+            {
+              "option": "8:06",
+              "text": "The long hand at the 6 means 30 minutes: 8:30."
+            }
+          ],
+          "right": "8:30. The long hand is at the 6, and the short hand has passed the 8.",
+          "pic": {
+            "kind": "clock",
+            "hour": 8.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is it? Write it.",
+          "answer": "7:30",
+          "wrong": [
+            {
+              "option": "8:30",
+              "text": "The short hand has not reached 8 yet. At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "7:00",
+              "text": "The long hand is at the 6, not the 12: it is half past."
+            },
+            {
+              "option": "7:06",
+              "text": "The long hand at the 6 means 30 minutes: 7:30."
+            }
+          ],
+          "right": "7:30. The long hand is at the 6, and the short hand has passed the 7.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same time as half past 12?",
+          "answer": "12:30",
+          "wrong": [
+            {
+              "option": "12:06",
+              "text": "Half past means 30 minutes: the long hand at the 6 is :30."
+            },
+            {
+              "option": "12:00",
+              "text": "12:00 is 12 o'clock. Half past adds 30 minutes."
+            },
+            {
+              "option": "12:50",
+              "text": "Half past means 30 minutes."
+            }
+          ],
+          "right": "12:30. Half past means 30 minutes after the hour."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The long hand is missing. The clock shows half past 5. Where does the long hand point?",
+          "answer": "to the 6",
+          "wrong": [
+            {
+              "option": "to the 5",
+              "text": "The short hand shows the hour. At half past 5, the long hand points to the 6."
+            },
+            {
+              "option": "to the 12",
+              "text": "At o'clock the long hand points to the 12. At half past 5, to the 6."
+            },
+            {
+              "option": "to the 9",
+              "text": "The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "to the 6. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past.",
+          "pic": {
+            "kind": "clock",
+            "hour": 5.5,
+            "minute": 30,
+            "hide": "minute"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The short hand is missing. The clock shows half past 11. Where does the short hand point?",
+          "answer": "between 11 and 12",
+          "wrong": [
+            {
+              "option": "between 10 and 11",
+              "text": "At half past, the short hand is halfway between two numbers: the hour is the number it has passed. At half past 11, between 11 and 12."
+            },
+            {
+              "option": "to the 11",
+              "text": "At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "to the 12",
+              "text": "The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past. At half past 11, between 11 and 12."
+            }
+          ],
+          "right": "between 11 and 12. At half past, the short hand is halfway between two numbers: the hour is the number it has passed.",
+          "pic": {
+            "kind": "clock",
+            "hour": 11.5,
+            "minute": 30,
+            "hide": "hour"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What time is it? Write it.",
+          "answer": "6:30",
+          "wrong": [
+            {
+              "option": "7:30",
+              "text": "The short hand has not reached 7 yet. At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "6:00",
+              "text": "The long hand is at the 6, not the 12: it is half past."
+            },
+            {
+              "option": "6:06",
+              "text": "The long hand at the 6 means 30 minutes: 6:30."
+            }
+          ],
+          "right": "6:30. The long hand is at the 6, and the short hand has passed the 6.",
+          "pic": {
+            "kind": "clock",
+            "hour": 6.5,
+            "minute": 30,
+            "nums": "quarter"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "g1-1.7.2",
+  "number": "1.7.2",
+  "name": "Complete the addition sentence with change unknown - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How many were added?",
+      "text": "When a story tells how many there were at first and how many there are at the end, count on from the first number to the end: how many numbers you count on is how many were added."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "How many jumps?",
+      "text": "To find how many jumps from one number to another, jump one at a time and count the jumps."
+    },
+    {
+      "heading": "Some more",
+      "text": "If a story says \"some more\", that number is missing: write ___ for it, as in 20 + ___ = 23."
+    },
+    {
+      "heading": "Example",
+      "text": "23 = 20 + ___: count on from twenty: **3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 = 1 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "1 + 4 = 5, not 6."
+            },
+            {
+              "option": "6",
+              "text": "6 is already on the left. Find the number that goes with 1 to make 6."
+            },
+            {
+              "option": "7",
+              "text": "1 + 7 = 8, not 6."
+            }
+          ],
+          "right": "5. 1 + 5 = 6, so 6 = 1 + 5: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many jumps forward from 6 to 7 on the number line?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "From 6, 0 jumps forward land on 6, not 7."
+            },
+            {
+              "option": "2",
+              "text": "From 6, 2 jumps forward land on 8, not 7."
+            },
+            {
+              "option": "3",
+              "text": "From 6, 3 jumps forward land on 9, not 7."
+            }
+          ],
+          "right": "1. From 6, jump forward one at a time until you reach 7: that is 1 jump. 6 + 1 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 6,
+            "n": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 6 shells. Ana gets some more. Now Ana has 8. Which number sentence matches the story?",
+          "answer": "6 + ___ = 8",
+          "wrong": [
+            {
+              "option": "6 + 8 = ___",
+              "text": "The story does not add 6 and 8: 8 is how many Ana has at the end."
+            },
+            {
+              "option": "8 + ___ = 6",
+              "text": "Ana starts with 6, not 8."
+            },
+            {
+              "option": "6 − ___ = 8",
+              "text": "Ana gets more: add, do not take away."
+            }
+          ],
+          "right": "6 + ___ = 8. Ana starts with 6, gets some more (the missing number), and ends with 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 = 3 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "3 + 1 = 4, not 7."
+            },
+            {
+              "option": "2",
+              "text": "3 + 2 = 5, not 7."
+            },
+            {
+              "option": "3",
+              "text": "3 + 3 = 6, not 7."
+            }
+          ],
+          "right": "4. 3 + 4 = 7, so 7 = 3 + 4: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many jumps forward from 2 to 9 on the number line?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "From 2, 4 jumps forward land on 6, not 9."
+            },
+            {
+              "option": "5",
+              "text": "From 2, 5 jumps forward land on 7, not 9."
+            },
+            {
+              "option": "6",
+              "text": "From 2, 6 jumps forward land on 8, not 9."
+            }
+          ],
+          "right": "7. From 2, jump forward one at a time until you reach 9: that is 7 jumps. 2 + 7 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 2,
+            "n": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 1 sticker. Ana gets some more. Now Ana has 9. Which number sentence matches the story?",
+          "answer": "1 + ___ = 9",
+          "wrong": [
+            {
+              "option": "1 + 9 = ___",
+              "text": "The story does not add 1 and 9: 9 is how many Ana has at the end."
+            },
+            {
+              "option": "9 + ___ = 1",
+              "text": "Ana starts with 1, not 9."
+            },
+            {
+              "option": "1 − ___ = 9",
+              "text": "Ana gets more: add, do not take away."
+            }
+          ],
+          "right": "1 + ___ = 9. Ana starts with 1, gets some more (the missing number), and ends with 9."
+        }
+      ]
+    }
+  ]
+}

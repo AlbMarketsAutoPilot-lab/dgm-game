@@ -1,0 +1,304 @@
+{
+  "id": "g1-14.4.2",
+  "number": "14.4.2",
+  "name": "Compose two-dimensional shapes: which shapes can you make?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pieces",
+      "text": "Small shapes put together make a bigger shape. Look at its outside edge to name it. Pattern blocks all have sides of the same length: 2 triangles make a rhombus (a diamond), 3 triangles a trapezoid, 6 triangles a hexagon."
+    },
+    {
+      "heading": "Which shape can you make",
+      "text": "Fit the pieces together in your mind. 2 squares side by side make a rectangle, 2 half circles a circle, 4 quarter circles a circle, 2 trapezoids a hexagon. Pattern blocks fit when they cover the same number of small triangles: a rhombus covers 2, a trapezoid 3, a hexagon 6."
+    },
+    {
+      "heading": "Example",
+      "text": "Two triangle sandwiches put back together make **a square** sandwich."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has these pieces. Which shape can Mei make with all of them?",
+          "answer": "a rectangle",
+          "wrong": [
+            {
+              "option": "a square",
+              "text": "2 squares cannot make a square: it has 4 equal sides and 4 square corners."
+            },
+            {
+              "option": "a triangle",
+              "text": "2 squares cannot make a triangle: it has 3 straight sides."
+            },
+            {
+              "option": "a circle",
+              "text": "2 squares cannot make a circle: try fitting them in your mind."
+            }
+          ],
+          "right": "a rectangle. Fitted together, the 2 squares make a rectangle.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "square",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              {
+                "name": "square",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ],
+            "apart": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pattern blocks can make a rhombus?",
+          "answer": "2 triangles",
+          "wrong": [
+            {
+              "option": "2 trapezoids",
+              "text": "2 trapezoids cover 6 small triangles; a rhombus covers 2."
+            },
+            {
+              "option": "3 triangles",
+              "text": "3 triangles cover 3 small triangles; a rhombus covers 2."
+            },
+            {
+              "option": "4 triangles",
+              "text": "4 triangles cover 4 small triangles; a rhombus covers 2."
+            }
+          ],
+          "right": "2 triangles. A rhombus covers 2 small triangles, and so do 2 triangles."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has these pieces. Which shape can Ana make with all of them?",
+          "answer": "a trapezoid",
+          "wrong": [
+            {
+              "option": "a rhombus",
+              "text": "3 triangles cannot make a rhombus: it has 4 equal sides and no square corners."
+            },
+            {
+              "option": "a square",
+              "text": "3 triangles cannot make a square: it has 4 equal sides and 4 square corners."
+            },
+            {
+              "option": "a circle",
+              "text": "3 triangles cannot make a circle: try fitting them in your mind."
+            }
+          ],
+          "right": "a trapezoid. Fitted together, the 3 triangles make a trapezoid.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ],
+                  [
+                    0.5,
+                    -0.866
+                  ]
+                ]
+              },
+              {
+                "name": "triangle",
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1.5,
+                    -0.866
+                  ]
+                ]
+              }
+            ],
+            "apart": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which pattern blocks can make a trapezoid?",
+          "answer": "3 triangles",
+          "wrong": [
+            {
+              "option": "2 trapezoids",
+              "text": "2 trapezoids cover 6 small triangles; a trapezoid covers 3."
+            },
+            {
+              "option": "1 rhombus",
+              "text": "1 rhombus covers 2 small triangles; a trapezoid covers 3."
+            },
+            {
+              "option": "2 rhombuses",
+              "text": "2 rhombuses cover 4 small triangles; a trapezoid covers 3."
+            }
+          ],
+          "right": "3 triangles. A trapezoid covers 3 small triangles, and so do 3 triangles."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has these pieces. Which shape can Lea make with all of them?",
+          "answer": "a circle",
+          "wrong": [
+            {
+              "option": "a rectangle",
+              "text": "4 quarter circles cannot make a rectangle: it has 4 sides and 4 square corners, 2 long and 2 short."
+            },
+            {
+              "option": "a square",
+              "text": "4 quarter circles cannot make a square: it has 4 equal sides and 4 square corners."
+            },
+            {
+              "option": "a triangle",
+              "text": "4 quarter circles cannot make a triangle: it has 3 straight sides."
+            }
+          ],
+          "right": "a circle. Fitted together, the 4 quarter circles make a circle.",
+          "pic": {
+            "kind": "tiles",
+            "pieces": [
+              {
+                "name": "quarter circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  0,
+                  90
+                ]
+              },
+              {
+                "name": "quarter circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  90,
+                  180
+                ]
+              },
+              {
+                "name": "quarter circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  180,
+                  270
+                ]
+              },
+              {
+                "name": "quarter circle",
+                "arc": [
+                  0,
+                  0,
+                  1.5,
+                  270,
+                  360
+                ]
+              }
+            ],
+            "apart": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pattern blocks can make a hexagon?",
+          "answer": "3 rhombuses",
+          "wrong": [
+            {
+              "option": "1 trapezoid",
+              "text": "1 trapezoid covers 3 small triangles; a hexagon covers 6."
+            },
+            {
+              "option": "2 rhombuses",
+              "text": "2 rhombuses cover 4 small triangles; a hexagon covers 6."
+            },
+            {
+              "option": "3 triangles",
+              "text": "3 triangles cover 3 small triangles; a hexagon covers 6."
+            }
+          ],
+          "right": "3 rhombuses. A hexagon covers 6 small triangles, and so do 3 rhombuses."
+        }
+      ]
+    }
+  ]
+}

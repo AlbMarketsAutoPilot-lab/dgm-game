@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.10.1",
+  "number": "16.10.1",
+  "name": "Convert between standard and expanded form",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three digits",
+      "text": "In a three-digit number, the first digit tells the hundreds, the next the tens and the last the ones. A 0 holds a place: 4 hundreds and 6 ones is written with a 0 tens. A digit is worth more the further left it is."
+    },
+    {
+      "heading": "Expanded form",
+      "text": "Expanded form writes each digit with its value: 135 is 100 + 30 + 5. A 0 digit has no part. In any order the parts make the same number."
+    },
+    {
+      "heading": "Example",
+      "text": "100 + 30 + 5 = **135**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "700 + 10 + 5 = ___",
+          "answer": "715",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "700 + 10 + 5 is not 7 + 1 + 5: each part has its own place."
+            },
+            {
+              "option": "751",
+              "text": "That swaps the tens and the ones: 7 hundreds, 1 ten and 5 ones."
+            },
+            {
+              "option": "725",
+              "text": "That is one ten too many: 7 hundreds, 1 ten and 5 ones."
+            }
+          ],
+          "right": "715. 700 + 10 + 5 is 7 hundreds, 1 ten and 5 ones: 715."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is 524 in expanded form?",
+          "answer": "500 + 20 + 4",
+          "wrong": [
+            {
+              "option": "500 + 20 + 40",
+              "text": "The 4 is in the ones place: it is worth 4."
+            },
+            {
+              "option": "500 + 40 + 2",
+              "text": "That swaps the tens and the ones: 500 + 20 + 4."
+            },
+            {
+              "option": "50 + 20 + 4",
+              "text": "The 5 is in the hundreds place: it is worth 500."
+            }
+          ],
+          "right": "500 + 20 + 4. 5 hundreds, 2 tens and 4 ones."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "832 = 800 + ___ + 2",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The 3 is in the tens place: it is worth 30."
+            },
+            {
+              "option": "300",
+              "text": "The 3 is in the tens place, not the hundreds: 30."
+            },
+            {
+              "option": "20",
+              "text": "That makes 822, not 832."
+            }
+          ],
+          "right": "30. 800 + 30 + 2 = 832."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is 580 in expanded form?",
+          "answer": "500 + 80",
+          "wrong": [
+            {
+              "option": "50 + 80",
+              "text": "The 5 is in the hundreds place: it is worth 500."
+            },
+            {
+              "option": "500 + 800",
+              "text": "The 8 is in the tens place: it is worth 80."
+            },
+            {
+              "option": "5 + 8 + 0",
+              "text": "Those are the digits. Each digit is worth its place: 500 + 80."
+            }
+          ],
+          "right": "500 + 80. 5 hundreds, 8 tens and 0 ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 800 + 20 = ___",
+          "answer": "827",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "7 + 800 + 20 is not 8 + 2 + 7: each part has its own place."
+            },
+            {
+              "option": "817",
+              "text": "That is one ten too few: 8 hundreds, 2 tens and 7 ones."
+            },
+            {
+              "option": "287",
+              "text": "That swaps the hundreds and the tens: 8 hundreds, 2 tens and 7 ones."
+            }
+          ],
+          "right": "827. 800 + 20 + 7 is 8 hundreds, 2 tens and 7 ones: 827."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "300 + 4 = ___",
+          "answer": "304",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "300 + 4 is not 3 + 0 + 4: each part has its own place."
+            },
+            {
+              "option": "294",
+              "text": "That is one ten too few: 3 hundreds, 0 tens and 4 ones."
+            },
+            {
+              "option": "204",
+              "text": "That is one hundred too few: 3 hundreds, 0 tens and 4 ones."
+            }
+          ],
+          "right": "304. 300 + 4 is 3 hundreds, 0 tens and 4 ones: 304."
+        }
+      ]
+    }
+  ]
+}

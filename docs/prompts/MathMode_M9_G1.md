@@ -58,7 +58,9 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
   with word problems, geometry, measurement or other word / idea chapters, ask the owner once, before building it**
   (as was done before Kindergarten Topics 12 and 14, with AskUserQuestion: "generators, like Kindergarten
   (recommended)" or "5 blocks as Content safety says"), and record the answer in `MathMode.md`. Do not decide alone.
-  Pure number chapters use generators as always.
+  Pure number chapters use generators as always. **Settled (owner, 1 Dec 2026, before Grade 1 Topic 1): "Generators,
+  like K"** for Grade 1 word problems (recorded in `MathMode.md`); ask again only for geometry, measurement or other idea
+  chapters if a later Topic has them.
 - **The stand-in rule** (still open): ages 6–9 get the Grade 5 sample lesson in games until their grade has chapters.
   Once Grade 1 has chapters, age 6 is served Grade 1. Raise the rule with the owner when it fits; do not change it
   alone.
@@ -101,6 +103,15 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
   lengths, heights, fill, scale, measure. Add new kinds in the same style when a chapter needs them.
 - **Screens are approved**: no screenshots to the owner unless a chapter needs a new kind of screen.
 
+## Pedagogical rules (owner, 2 Dec 2026)
+
+Every chapter follows "Pedagogical rules for every exercise" in `docs/prompts/MathMode.md` (with its sources): fit the
+grade's standards and the chapter's title, never an exercise of the grade below, climb inside the chapter, models of a
+strategy, worked-example introductions that never answer, Grade 1 story sentences only, real-error distractors, mixed
+kinds in every quiz. `test/math-g1.test.ts` checks them (including no question Kindergarten can produce); a Topic is
+finished only when they pass. Up-to-10 chapters use the Grade 1 forms of `src/math/g1.ts` (equations with the unknown
+anywhere, change and start unknown, models, true or false), never Kindergarten's makers.
+
 ## Building a Topic (the order that worked)
 
 1. **course.json**: add the Topic with its Lessons and chapters (a short Python script as before keeps each chapter on
@@ -130,9 +141,14 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
 8. **Record the Topic in docs/prompts/MathMode.md**, Step M9, "Done in M9", as a new bullet before "The next
    session": the Topic, its count, created chapters, assumptions, the kinds of question, new pictures, any decision of
    the owner.
-9. **All checks**: `npx tsc --noEmit`; `npx vitest run` (all tests, 230 so far, must pass); then the full browser
-   checks `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:browser` (about 15 minutes, in the background).
-   **Read the result before committing: it must say "35 of 35 browser checks passed."**
+9. **All checks**: `npx tsc --noEmit`; `npx vitest run` (all tests must pass; the long question check runs on the
+   newest Topic only, `G1_TOPIC=<n>` for another). **No full browser run per Topic** (owner, 3 Dec 2026): the 35 browser
+   checks (about 40 minutes) run **once per grade**, before its merge, with `MATH_ALL=1` unit tests too. Per Topic, only
+   when it changes the quiz screen (`src/ui/quiz.ts`, `quiz.css`) or adds a new kind of picture: screenshots of the
+   affected questions at phone sizes (390 × 844, 360 × 640, 844 × 390) through `quiz.html?fast&set1&grade=g1&gk=<chapter>`
+   (step 7's dev server). The full run: `CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:browser` in the
+   background with a timeout over 30 minutes (the session stops background jobs at 30 minutes by default); it must say
+   "35 of 35 browser checks passed."
 10. **Commit and push** (only now): one commit for the Topic, message like
     `Math mode M9: Grade 1 Topic 1 "<name>" (N chapters)` with a short list of what was built; end it with the
     attribution lines the session gives; never a model name in the repository. `git push origin claude/math-M9`.

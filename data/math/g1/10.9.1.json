@@ -1,0 +1,149 @@
+{
+  "id": "g1-10.9.1",
+  "number": "10.9.1",
+  "name": "Addition word problems - up to two-digit numbers",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition stories",
+      "text": "Gets more, in all, together and more than mean adding. Find the numbers you know and what you must find. When the start or the change is missing, the blank stands for it, and the total still comes after the =."
+    },
+    {
+      "heading": "Example",
+      "text": "Kai has 75 stamps and gets 41 more: 75 + 41 = **116**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 42 lanterns. Sam gets 23 more. How many lanterns does Sam have now?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "You left out the 3 ones of 23. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            },
+            {
+              "option": "45",
+              "text": "You left out the tens of 23. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            },
+            {
+              "option": "47",
+              "text": "23 has 2 tens: that adds 20, not 2. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+            }
+          ],
+          "right": "65. The tens 40 + 20 = 60; the ones 2 + 3 = 5; 60 + 5 = 65."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 31 mooncakes in a box and 14 mooncakes in a bag. How many mooncakes does Kai have in all?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "You left out the tens of 14. The tens 30 + 10 = 40; the ones 1 + 4 = 5; 40 + 5 = 45."
+            },
+            {
+              "option": "41",
+              "text": "You left out the 4 ones of 14. The tens 30 + 10 = 40; the ones 1 + 4 = 5; 40 + 5 = 45."
+            },
+            {
+              "option": "36",
+              "text": "14 has 1 ten: that adds 10, not 1. The tens 30 + 10 = 40; the ones 1 + 4 = 5; 40 + 5 = 45."
+            }
+          ],
+          "right": "45. The tens 30 + 10 = 40; the ones 1 + 4 = 5; 40 + 5 = 45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 34 more coins than Kai. Kai has 16 coins. How many coins does Ana have?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "You left out the 6 ones of 16. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+            },
+            {
+              "option": "41",
+              "text": "16 has 1 ten: that adds 10, not 1. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+            },
+            {
+              "option": "40",
+              "text": "The ones make 10: that is a new ten. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+            }
+          ],
+          "right": "50. The tens 30 + 10 = 40; the ones 4 + 6 = 10, a new ten; 40 + 10 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 11 lanterns, Sam has 52 and Ana has 10. How many lanterns do they have in all?",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "You left out the 10: add all three numbers."
+            },
+            {
+              "option": "83",
+              "text": "That is one ten too many: 11 + 52 = 63, and 63 + 10 = 73."
+            },
+            {
+              "option": "21",
+              "text": "You left out the 52: add all three numbers."
+            }
+          ],
+          "right": "73. 11 + 52 = 63, and 63 + 10 = 73."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana had some shells. Ana got 43 more. Now Ana has 65 shells. How many shells did Ana have at first?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 + 43 = 55, not 65."
+            },
+            {
+              "option": "32",
+              "text": "32 + 43 = 75, not 65."
+            },
+            {
+              "option": "21",
+              "text": "21 + 43 = 64, not 65."
+            }
+          ],
+          "right": "22. 22 + 43 = 65: the tens 40 + 20 = 60; the ones 3 + 2 = 5; 60 + 5 = 65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 35 lanterns. Kai gets some more. Now Kai has 62 lanterns. Which addition sentence matches the story?",
+          "answer": "35 + ___ = 62",
+          "wrong": [
+            {
+              "option": "35 − ___ = 62",
+              "text": "Some more came: that is adding, not taking away."
+            },
+            {
+              "option": "62 + ___ = 35",
+              "text": "The total, 62, comes after the =."
+            },
+            {
+              "option": "35 + 62 = ___",
+              "text": "62 is the total at the end; the blank is how many more."
+            }
+          ],
+          "right": "35 + ___ = 62. The blank is how many more; 35 and the blank make 62."
+        }
+      ]
+    }
+  ]
+}

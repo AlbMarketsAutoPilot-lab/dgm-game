@@ -1,0 +1,271 @@
+{
+  "id": "g1-1.5.2",
+  "number": "1.5.2",
+  "name": "Comparing: how many more?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Matching",
+      "text": "To compare two groups, match them in pairs, one with one. Things left over show which group has more; the other group has fewer. If nothing is left over, there are as many of one as of the other."
+    },
+    {
+      "heading": "Comparing",
+      "text": "Things with no partner show how many more one row has: the bigger number minus the smaller. To have as many, add that many to the smaller row."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 15 apples and Kai has 11. Count on from eleven: twelve, thirteen, fourteen, fifteen. Ana has **4** more apples, and Kai has 4 fewer: 15 − 11 = 4."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence tells how many more mooncakes there are than coins?",
+          "answer": "6 − 1 = 5",
+          "wrong": [
+            {
+              "option": "6 + 1 = 7",
+              "text": "That adds the two groups. To compare, find the difference: subtract."
+            },
+            {
+              "option": "6 − 1 = 6",
+              "text": "6 − 1 leaves 5, not 6."
+            },
+            {
+              "option": "6 − 1 = 4",
+              "text": "6 − 1 leaves 5, not 4."
+            }
+          ],
+          "right": "6 − 1 = 5. 6 mooncakes and 1 coin: 6 − 1 = 5 more mooncakes.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "bottom": [
+              "coin"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more hearts are needed to have as many hearts as stars?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "6 + 2 = 8, not 7."
+            },
+            {
+              "option": "3",
+              "text": "6 + 3 = 9, not 7."
+            },
+            {
+              "option": "4",
+              "text": "6 + 4 = 10, not 7."
+            }
+          ],
+          "right": "1. 6 + 1 = 7: with 1 more there are as many hearts as stars.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence tells how many more hearts there are than stars?",
+          "answer": "8 − 5 = 3",
+          "wrong": [
+            {
+              "option": "8 + 5 = 13",
+              "text": "That adds the two groups. To compare, find the difference: subtract."
+            },
+            {
+              "option": "8 − 5 = 4",
+              "text": "8 − 5 leaves 3, not 4."
+            },
+            {
+              "option": "8 − 5 = 2",
+              "text": "8 − 5 leaves 3, not 2."
+            }
+          ],
+          "right": "8 − 5 = 3. 8 hearts and 5 stars: 8 − 5 = 3 more hearts.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "bottom": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more mooncakes are needed to have as many mooncakes as coins?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "4 + 1 = 5, not 7."
+            },
+            {
+              "option": "2",
+              "text": "4 + 2 = 6, not 7."
+            },
+            {
+              "option": "4",
+              "text": "4 is how many mooncakes there are now. Find how many are missing: 7 − 4 = 3."
+            }
+          ],
+          "right": "3. 4 + 3 = 7: with 3 more there are as many mooncakes as coins.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ],
+            "bottom": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence tells how many more stars there are than hearts?",
+          "answer": "8 − 3 = 5",
+          "wrong": [
+            {
+              "option": "8 + 3 = 11",
+              "text": "That adds the two groups. To compare, find the difference: subtract."
+            },
+            {
+              "option": "8 − 3 = 6",
+              "text": "8 − 3 leaves 5, not 6."
+            },
+            {
+              "option": "8 − 3 = 4",
+              "text": "8 − 3 leaves 5, not 4."
+            }
+          ],
+          "right": "8 − 3 = 5. 8 stars and 3 hearts: 8 − 3 = 5 more stars.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "match": false
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more stars are needed to have as many stars as hearts?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "4 + 2 = 6, not 8."
+            },
+            {
+              "option": "3",
+              "text": "4 + 3 = 7, not 8."
+            },
+            {
+              "option": "5",
+              "text": "4 + 5 = 9, not 8."
+            }
+          ],
+          "right": "4. 4 + 4 = 8: with 4 more there are as many stars as hearts.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "bottom": [
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "match": true
+          }
+        }
+      ]
+    }
+  ]
+}

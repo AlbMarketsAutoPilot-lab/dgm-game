@@ -1,0 +1,211 @@
+{
+  "id": "g1-16.7.2",
+  "number": "16.7.2",
+  "name": "Count pennies, nickels, dimes, and quarters",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "All the coins",
+      "text": "Penny 1¢, nickel 5¢, dime 10¢, quarter 25¢, half dollar 50¢, dollar coin 100¢ ($1). 2 quarters make a half dollar and 4 quarters make a dollar. Count the biggest coins first, then count on."
+    },
+    {
+      "heading": "Counting on",
+      "text": "Count quarters by 25s: 25, 50, 75. Then count on the dimes by tens, the nickels by fives and the pennies by ones. To find how much more makes 100¢, count on from what you have to 100."
+    },
+    {
+      "heading": "Example",
+      "text": "4 quarters and 1 dime: 25, 50, 75, 100, **110¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the coins. How many cents are there in all?",
+          "answer": "51¢",
+          "wrong": [
+            {
+              "option": "3¢",
+              "text": "3 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 25, 50, 51."
+            },
+            {
+              "option": "41¢",
+              "text": "A quarter is worth 25¢, not 20¢. Biggest values first, then count on: 25, 50, 51."
+            },
+            {
+              "option": "21¢",
+              "text": "A quarter is worth 25¢, not 10¢. Biggest values first, then count on: 25, 50, 51."
+            }
+          ],
+          "right": "51¢. Biggest values first, then count on: 25, 50, 51.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "q",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the coins. How many cents are there in all?",
+          "answer": "65¢",
+          "wrong": [
+            {
+              "option": "5¢",
+              "text": "5 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 25, 50, 55, 60, 65."
+            },
+            {
+              "option": "55¢",
+              "text": "A quarter is worth 25¢, not 20¢. Biggest values first, then count on: 25, 50, 55, 60, 65."
+            },
+            {
+              "option": "35¢",
+              "text": "A quarter is worth 25¢, not 10¢. Biggest values first, then count on: 25, 50, 55, 60, 65."
+            }
+          ],
+          "right": "65¢. Biggest values first, then count on: 25, 50, 55, 60, 65.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "q",
+              "n",
+              "n",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the coins. How many cents are there in all?",
+          "answer": "99¢",
+          "wrong": [
+            {
+              "option": "9¢",
+              "text": "9 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 25, 50, 75, 85, 95, 96, 97, 98, 99."
+            },
+            {
+              "option": "84¢",
+              "text": "A quarter is worth 25¢, not 20¢. Biggest values first, then count on: 25, 50, 75, 85, 95, 96, 97, 98, 99."
+            },
+            {
+              "option": "54¢",
+              "text": "A quarter is worth 25¢, not 10¢. Biggest values first, then count on: 25, 50, 75, 85, 95, 96, 97, 98, 99."
+            }
+          ],
+          "right": "99¢. Biggest values first, then count on: 25, 50, 75, 85, 95, 96, 97, 98, 99.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "p",
+              "q",
+              "q",
+              "p",
+              "q",
+              "p",
+              "d",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 1 quarter, 2 dimes and 1 nickel. How much money does Ana have?",
+          "answer": "50¢",
+          "wrong": [
+            {
+              "option": "4¢",
+              "text": "4 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 25, 35, 45, 50."
+            },
+            {
+              "option": "45¢",
+              "text": "A quarter is worth 25¢, not 20¢. Biggest values first, then count on: 25, 35, 45, 50."
+            },
+            {
+              "option": "35¢",
+              "text": "A quarter is worth 25¢, not 10¢. Biggest values first, then count on: 25, 35, 45, 50."
+            }
+          ],
+          "right": "50¢. Biggest values first, then count on: 25, 35, 45, 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the coins. How many cents are there in all?",
+          "answer": "97¢",
+          "wrong": [
+            {
+              "option": "10¢",
+              "text": "10 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 25, 50, 60, 70, 80, 85, 90, 95, 96, 97."
+            },
+            {
+              "option": "87¢",
+              "text": "A quarter is worth 25¢, not 20¢. Biggest values first, then count on: 25, 50, 60, 70, 80, 85, 90, 95, 96, 97."
+            },
+            {
+              "option": "67¢",
+              "text": "A quarter is worth 25¢, not 10¢. Biggest values first, then count on: 25, 50, 60, 70, 80, 85, 90, 95, 96, 97."
+            }
+          ],
+          "right": "97¢. Biggest values first, then count on: 25, 50, 60, 70, 80, 85, 90, 95, 96, 97.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "n",
+              "p",
+              "n",
+              "d",
+              "q",
+              "p",
+              "d",
+              "n",
+              "d"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has these coins. How many more cents make 100¢?",
+          "answer": "30¢",
+          "wrong": [
+            {
+              "option": "70¢",
+              "text": "70¢ is how much Tao has. Tao has 70¢: count on from 70 to 100."
+            },
+            {
+              "option": "25¢",
+              "text": "Tao has 70¢: count on from 70 to 100."
+            },
+            {
+              "option": "35¢",
+              "text": "Tao has 70¢: count on from 70 to 100."
+            }
+          ],
+          "right": "30¢. Tao has 70¢: count on from 70 to 100. 70 + 30 = 100.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "d",
+              "d",
+              "d",
+              "d",
+              "n"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

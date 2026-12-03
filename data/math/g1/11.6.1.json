@@ -1,0 +1,157 @@
+{
+  "id": "g1-11.6.1",
+  "number": "11.6.1",
+  "name": "Subtract multiples of ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens from any number",
+      "text": "Take tens away from the tens only: the ones stay the same. On the hundred chart, move up one row for each ten. To check, add the tens back."
+    },
+    {
+      "heading": "Example",
+      "text": "117 − 30: take 3 tens from the 11 tens; the 7 ones stay, so **87**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "80 − 10 = ___",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "10 is 1 ten: take away 10, not 1. 8 tens take away 1 ten leave 7 tens: 70."
+            },
+            {
+              "option": "90",
+              "text": "That adds. Taking away makes less. 8 tens take away 1 ten leave 7 tens: 70."
+            },
+            {
+              "option": "7",
+              "text": "7 is the number of tens left: 7 tens is 70."
+            }
+          ],
+          "right": "70. 8 tens take away 1 ten leave 7 tens: 70."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Subtract 20 on the hundred chart. Where do you land?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "Subtracting 20 moves 2 rows up, not 2 boxes to the left."
+            },
+            {
+              "option": "86",
+              "text": "That moves down: subtracting moves up."
+            },
+            {
+              "option": "36",
+              "text": "That is one row too many: subtracting 20 is 2 rows up."
+            }
+          ],
+          "right": "46. From 66, subtracting 20 is 2 rows up: 46.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              66
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "89 − 70 = ___",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "82",
+              "text": "70 is 7 tens: take away 70, not 7. Take away 7 tens: 80 − 70 = 10, and the 9 ones stay: 19."
+            },
+            {
+              "option": "10",
+              "text": "You left out the 9 ones of 89: they stay. Take away 7 tens: 80 − 70 = 10, and the 9 ones stay: 19."
+            },
+            {
+              "option": "18",
+              "text": "That is one too few. Take away 7 tens: 80 − 70 = 10, and the 9 ones stay: 19."
+            }
+          ],
+          "right": "19. Take away 7 tens: 80 − 70 = 10, and the 9 ones stay: 19."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has a difference of 58?",
+          "answer": "88 − 30",
+          "wrong": [
+            {
+              "option": "87 − 30",
+              "text": "87 − 30 = 57, not 58."
+            },
+            {
+              "option": "89 − 30",
+              "text": "89 − 30 = 59, not 58."
+            },
+            {
+              "option": "78 − 30",
+              "text": "78 − 30 = 48, not 58."
+            }
+          ],
+          "right": "88 − 30. Take away 3 tens: 80 − 30 = 50, and the 8 ones stay: 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 30 = 31",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "31 − 30 = 1, not 31."
+            },
+            {
+              "option": "34",
+              "text": "34 − 30 = 4, not 31."
+            },
+            {
+              "option": "51",
+              "text": "51 − 30 = 21, not 31."
+            }
+          ],
+          "right": "61. Add back what was taken away: 31 + 30 = 61; and 61 − 30 = 31."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says 82 − 60 = 76. What did Tao do wrong?",
+          "answer": "Took away 6 ones, not 6 tens",
+          "wrong": [
+            {
+              "option": "Added 60",
+              "text": "82 + 60 is 142, not 76. Tao took away 6."
+            },
+            {
+              "option": "Nothing: the difference is right",
+              "text": "82 − 60 = 22, not 76. Take away 6 tens: 80 − 60 = 20, and the 2 ones stay: 22."
+            },
+            {
+              "option": "Took away 7 tens",
+              "text": "That would make 12. Tao took away 6: 82 − 6 = 76."
+            }
+          ],
+          "right": "Took away 6 ones, not 6 tens. Take away 6 tens: 80 − 60 = 20, and the 2 ones stay: 22."
+        }
+      ]
+    }
+  ]
+}

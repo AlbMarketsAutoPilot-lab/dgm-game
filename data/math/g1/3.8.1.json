@@ -1,0 +1,307 @@
+{
+  "id": "g1-3.8.1",
+  "number": "3.8.1",
+  "name": "Addition word problems with models - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Models",
+      "text": "Two ten frames show a story: the first group on the top frame, the second on the bottom one. Count the full frame as 10, then count on."
+    },
+    {
+      "heading": "Adding",
+      "text": "To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to 20."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has 3 mooncakes. Ana gives Mei 9 more. How many mooncakes does Mei have now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "3 and 9 make 12, not 13: count on from 3, four, five, six, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "14",
+              "text": "3 and 9 make 12, not 14: count on from 3, four, five, six, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "15",
+              "text": "3 and 9 make 12, not 15: count on from 3, four, five, six, seven, eight, nine, ten, eleven, twelve."
+            }
+          ],
+          "right": "12. 3 and 9 make 12: count on from 3, four, five, six, seven, eight, nine, ten, eleven, twelve.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 6 coins. Sam gives Kai 6 more. How many coins does Kai have now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "6 and 6 make 12, not 13: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "14",
+              "text": "6 and 6 make 12, not 14: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            },
+            {
+              "option": "15",
+              "text": "6 and 6 make 12, not 15: count on from 6, seven, eight, nine, ten, eleven, twelve."
+            }
+          ],
+          "right": "12. 6 and 6 make 12: count on from 6, seven, eight, nine, ten, eleven, twelve.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 5 coins in a box. Tao puts in 8 more. Which addition sentence matches the story?",
+          "answer": "5 + 8 = 13",
+          "wrong": [
+            {
+              "option": "5 + 9 = 13",
+              "text": "5 + 9 makes 14, not 13."
+            },
+            {
+              "option": "5 + 8 = 14",
+              "text": "5 + 8 makes 13, not 14."
+            },
+            {
+              "option": "5 + 7 = 12",
+              "text": "5 + 7 = 12 is true, but the story has 5 and 8, not 5 and 7."
+            }
+          ],
+          "right": "5 + 8 = 13. The story has 5 and 8, and 5 and 8 make 13.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 6 coins. Lea gives Sam 9 more. How many coins does Sam have now?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "6 and 9 make 15, not 13: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "14",
+              "text": "6 and 9 make 15, not 14: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            },
+            {
+              "option": "16",
+              "text": "6 and 9 make 15, not 16: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen."
+            }
+          ],
+          "right": "15. 6 and 9 make 15: count on from 6, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 8 lanterns in a box. Sam puts in 6 more. How many lanterns are in the box now?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "8 and 6 make 14, not 15: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "16",
+              "text": "8 and 6 make 14, not 16: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "17",
+              "text": "8 and 6 make 14, not 17: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 8 and 6 make 14: count on from 8, nine, ten, eleven, twelve, thirteen, fourteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 9 lanterns. Tao gives Ana 9 more. Which addition sentence matches the story?",
+          "answer": "9 + 9 = 18",
+          "wrong": [
+            {
+              "option": "9 + 9 = 17",
+              "text": "9 + 9 makes 18, not 17."
+            },
+            {
+              "option": "9 + 8 = 17",
+              "text": "9 + 8 = 17 is true, but the story has 9 and 9, not 9 and 8."
+            },
+            {
+              "option": "9 + 10 = 19",
+              "text": "9 + 10 = 19 is true, but the story has 9 and 9, not 9 and 10."
+            }
+          ],
+          "right": "9 + 9 = 18. The story has 9 and 9, and 9 and 9 make 18.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

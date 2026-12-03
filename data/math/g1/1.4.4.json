@@ -1,0 +1,157 @@
+{
+  "id": "g1-1.4.4",
+  "number": "1.4.4",
+  "name": "\"Take from\" word problems with result unknown - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Word problems",
+      "text": "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know."
+    },
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 6 stickers. Ana loses 5. How many stickers does Ana have left?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "6 take away 5 leaves 1, not 0: count back from 6, five, four, three, two, one."
+            },
+            {
+              "option": "2",
+              "text": "6 take away 5 leaves 1, not 2: count back from 6, five, four, three, two, one."
+            },
+            {
+              "option": "3",
+              "text": "6 take away 5 leaves 1, not 3: count back from 6, five, four, three, two, one."
+            }
+          ],
+          "right": "1. 6 take away 5 leaves 1: count back from 6, five, four, three, two, one."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam makes 7 mooncakes. Kai eats 4. How many mooncakes are left?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "7 take away 4 leaves 3, not 0: count back from 7, six, five, four, three."
+            },
+            {
+              "option": "1",
+              "text": "7 take away 4 leaves 3, not 1: count back from 7, six, five, four, three."
+            },
+            {
+              "option": "2",
+              "text": "7 take away 4 leaves 3, not 2: count back from 7, six, five, four, three."
+            }
+          ],
+          "right": "3. 7 take away 4 leaves 3: count back from 7, six, five, four, three."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 7 birds on a branch. 2 fly away. How many birds are on the branch now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "7 take away 2 leaves 5, not 3: count back from 7, six, five."
+            },
+            {
+              "option": "4",
+              "text": "7 take away 2 leaves 5, not 4: count back from 7, six, five."
+            },
+            {
+              "option": "6",
+              "text": "7 take away 2 leaves 5, not 6: count back from 7, six, five."
+            }
+          ],
+          "right": "5. 7 take away 2 leaves 5: count back from 7, six, five."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 6 stickers. Tao loses 2. How many stickers does Tao have left?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "6 take away 2 leaves 4, not 5: count back from 6, five, four."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many Tao had. Take away 2: count back from 6, five, four."
+            },
+            {
+              "option": "7",
+              "text": "6 take away 2 leaves 4, not 7: count back from 6, five, four."
+            }
+          ],
+          "right": "4. 6 take away 2 leaves 4: count back from 6, five, four."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam makes 8 mooncakes. Ana eats 2. How many mooncakes are left?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "8 take away 2 leaves 6, not 5: count back from 8, seven, six."
+            },
+            {
+              "option": "7",
+              "text": "8 take away 2 leaves 6, not 7: count back from 8, seven, six."
+            },
+            {
+              "option": "8",
+              "text": "8 is the mooncakes Sam made. Take away 2: count back from 8, seven, six."
+            }
+          ],
+          "right": "6. 8 take away 2 leaves 6: count back from 8, seven, six."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 8 birds on a branch. 6 fly away. How many birds are on the branch now?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "8 take away 6 leaves 2, not 1: count back from 8, seven, six, five, four, three, two."
+            },
+            {
+              "option": "3",
+              "text": "8 take away 6 leaves 2, not 3: count back from 8, seven, six, five, four, three, two."
+            },
+            {
+              "option": "4",
+              "text": "8 take away 6 leaves 2, not 4: count back from 8, seven, six, five, four, three, two."
+            }
+          ],
+          "right": "2. 8 take away 6 leaves 2: count back from 8, seven, six, five, four, three, two."
+        }
+      ]
+    }
+  ]
+}

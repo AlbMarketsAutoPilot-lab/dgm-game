@@ -1,0 +1,268 @@
+{
+  "id": "g1-14.7.2",
+  "number": "14.7.2",
+  "name": "Select three-dimensional shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A cube has 6 square faces. A rectangular prism, like a book or a cereal box, has 6 faces, some long rectangles. A pyramid has a square face and 4 triangle faces. A cylinder has 2 circle faces, a cone 1 circle face and a point, a sphere no flat face."
+    },
+    {
+      "heading": "Find them all",
+      "text": "Look at each solid's faces: two circles is a cylinder, one circle and a point is a cone, all squares is a cube. Turned or of another colour, it is the same shape. Things around us have these shapes too."
+    },
+    {
+      "heading": "Example",
+      "text": "A can lying down is **a cylinder**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these is a cylinder?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "It is a cube: it has 6 flat faces, all squares."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It is a sphere: it has no flat faces: it is round all over."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It is a pyramid: it has a square face at the bottom and 4 triangle faces meeting at a point."
+            }
+          ],
+          "right": "the green shape. It has 2 flat faces, both circles, and a curved side: a cylinder, however it is turned.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 1
+            },
+            "the yellow shape": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 3
+            },
+            "the purple shape": {
+              "kind": "solid",
+              "s": "sphere",
+              "c": 5
+            },
+            "the pink shape": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many spheres are on the shelf?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Check each one again. Look for no flat faces: it is round all over."
+            },
+            {
+              "option": "2",
+              "text": "Check each one again. Look for no flat faces: it is round all over."
+            },
+            {
+              "option": "6",
+              "text": "6 counts everything on the shelf. Look for no flat faces: it is round all over."
+            }
+          ],
+          "right": "3. Look for no flat faces: it is round all over.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "cube",
+                "sphere",
+                "box"
+              ],
+              [
+                "cone",
+                "sphere",
+                "sphere"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which of these is a cone?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "It is a rectangular prism: it has 6 flat faces, some of them long rectangles."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It is a cube: it has 6 flat faces, all squares."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It is a pyramid: it has a square face at the bottom and 4 triangle faces meeting at a point."
+            }
+          ],
+          "right": "the blue shape. It has 1 flat face, a circle, and a point: a cone, however it is turned.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "solid",
+              "s": "cone",
+              "c": 0
+            },
+            "the pink shape": {
+              "kind": "solid",
+              "s": "box",
+              "c": 4
+            },
+            "the orange shape": {
+              "kind": "solid",
+              "s": "cube",
+              "c": 2
+            },
+            "the yellow shape": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many cubes are on the shelf?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 are the other shapes. Look for 6 flat faces, all squares."
+            },
+            {
+              "option": "3",
+              "text": "Check each one again. Look for 6 flat faces, all squares."
+            },
+            {
+              "option": "1",
+              "text": "Check each one again. Look for 6 flat faces, all squares."
+            }
+          ],
+          "right": "2. Look for 6 flat faces, all squares.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "cube",
+                "sphere",
+                "cone",
+                "pyramid"
+              ],
+              [
+                "cube",
+                "sphere",
+                "box",
+                "cone"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is a rectangular prism?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "It is a cylinder: it has 2 flat faces, both circles, and a curved side."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It is a pyramid: it has a square face at the bottom and 4 triangle faces meeting at a point."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It is a cone: it has 1 flat face, a circle, and a point."
+            }
+          ],
+          "right": "the green shape. It has 6 flat faces, some of them long rectangles: a rectangular prism, however it is turned.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "solid",
+              "s": "box",
+              "c": 1
+            },
+            "the yellow shape": {
+              "kind": "solid",
+              "s": "cylinder",
+              "c": 3
+            },
+            "the orange shape": {
+              "kind": "solid",
+              "s": "pyramid",
+              "c": 2
+            },
+            "the blue shape": {
+              "kind": "turned",
+              "t": "cone",
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many things on the shelf have the shape of a rectangular prism?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 are the other things. Look for 6 flat faces, some of them long rectangles."
+            },
+            {
+              "option": "3",
+              "text": "Check each one again. Look for 6 flat faces, some of them long rectangles."
+            },
+            {
+              "option": "1",
+              "text": "Check each one again. Look for 6 flat faces, some of them long rectangles."
+            }
+          ],
+          "right": "2. Look for 6 flat faces, some of them long rectangles.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "orange",
+                "gift",
+                "candle",
+                "book"
+              ],
+              [
+                "die",
+                "can",
+                "cereal",
+                "gift"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "g1-2.4.1",
+  "number": "2.4.1",
+  "name": "Count to fill a ten frame",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has 10 boxes; the empty boxes show how many more make 10. A full top row is 5: 5 and the bottom row make the number."
+    },
+    {
+      "heading": "Which is not a way?",
+      "text": "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not."
+    },
+    {
+      "heading": "Example",
+      "text": "A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ten frame needs 2 more to be full?",
+          "answer": "a ten frame with 8 coins",
+          "wrong": [
+            {
+              "option": "a ten frame with 7 coins",
+              "text": "It has 7: it needs 3 more, not 2."
+            },
+            {
+              "option": "a ten frame with 5 coins",
+              "text": "It has 5: it needs 5 more, not 2."
+            },
+            {
+              "option": "a ten frame with 6 coins",
+              "text": "It has 6: it needs 4 more, not 2."
+            }
+          ],
+          "right": "a ten frame with 8 coins. It has 8, and 8 + 2 = 10.",
+          "optionPics": {
+            "a ten frame with 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "a ten frame with 7 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null
+              ]
+            },
+            "a ten frame with 5 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "a ten frame with 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10 = 8 + ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "8 + 1 = 9, not 10."
+            },
+            {
+              "option": "3",
+              "text": "8 + 3 = 11, not 10."
+            },
+            {
+              "option": "4",
+              "text": "8 + 4 = 12, not 10."
+            }
+          ],
+          "right": "2. 8 + 2 = 10, so 10 = 8 + 2: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ten frame needs 4 more to be full?",
+          "answer": "a ten frame with 6 coins",
+          "wrong": [
+            {
+              "option": "a ten frame with 3 coins",
+              "text": "It has 3: it needs 7 more, not 4."
+            },
+            {
+              "option": "a ten frame with 8 coins",
+              "text": "It has 8: it needs 2 more, not 4."
+            },
+            {
+              "option": "a ten frame with 5 coins",
+              "text": "It has 5: it needs 5 more, not 4."
+            }
+          ],
+          "right": "a ten frame with 6 coins. It has 6, and 6 + 4 = 10.",
+          "optionPics": {
+            "a ten frame with 6 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "a ten frame with 3 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "a ten frame with 8 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null
+              ]
+            },
+            "a ten frame with 5 coins": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10 = 4 + ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "4 + 7 = 11, not 10."
+            },
+            {
+              "option": "8",
+              "text": "4 + 8 = 12, not 10."
+            },
+            {
+              "option": "9",
+              "text": "4 + 9 = 13, not 10."
+            }
+          ],
+          "right": "6. 4 + 6 = 10, so 10 = 4 + 6: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              null,
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 6 = 10",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 + 6 = 8, not 10."
+            },
+            {
+              "option": "3",
+              "text": "3 + 6 = 9, not 10."
+            },
+            {
+              "option": "5",
+              "text": "5 + 6 = 11, not 10."
+            }
+          ],
+          "right": "4. 4 + 6 = 10: think 10 − 6 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is not a way to make 10?",
+          "answer": "2 + 7",
+          "wrong": [
+            {
+              "option": "5 + 5",
+              "text": "5 + 5 makes 10: it is a way to make 10."
+            },
+            {
+              "option": "6 + 4",
+              "text": "6 + 4 makes 10: it is a way to make 10."
+            },
+            {
+              "option": "4 + 6",
+              "text": "4 + 6 makes 10: it is a way to make 10."
+            }
+          ],
+          "right": "2 + 7. 2 + 7 makes 9, not 10. The others all make 10."
+        }
+      ]
+    }
+  ]
+}

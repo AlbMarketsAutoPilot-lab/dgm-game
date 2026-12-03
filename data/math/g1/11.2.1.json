@@ -1,0 +1,157 @@
+{
+  "id": "g1-11.2.1",
+  "number": "11.2.1",
+  "name": "Sequences up to 100 - subtract 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting back by 10",
+      "text": "Each step back takes away 10: the tens digit goes down by one and the ones stay the same. On the hundred chart, one row up is 10 less. A list that counts back by 10 never skips a ten."
+    },
+    {
+      "heading": "Example",
+      "text": "Count back by 10 from 117: 117, 107, **97**, 87."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count back by 10: 65, 55, 45, ___",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "That is 1 less. Each step is 10 less."
+            },
+            {
+              "option": "25",
+              "text": "That is two steps back from 45: take 10 once."
+            },
+            {
+              "option": "36",
+              "text": "Counting back by 10 keeps the ones, 5: 45 − 10 = 35."
+            }
+          ],
+          "right": "35. Each number is 10 less: the tens digit goes down by one and the ones stay 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Count back by 10 two times on the hundred chart. Where do you land?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "That moves 2 boxes to the left: 2 less. Each step back by 10 is one row up: seventy-eight, sixty-eight."
+            },
+            {
+              "option": "78",
+              "text": "That is one step too few. Each step back by 10 is one row up: seventy-eight, sixty-eight."
+            },
+            {
+              "option": "58",
+              "text": "That is one step too many. Each step back by 10 is one row up: seventy-eight, sixty-eight."
+            }
+          ],
+          "right": "68. Each step back by 10 is one row up: seventy-eight, sixty-eight.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              88
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back by 10: 86, 76, ___, 56, 46",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "That is 1 less than 76. Each step is 10 less."
+            },
+            {
+              "option": "56",
+              "text": "56 is the number after the blank."
+            },
+            {
+              "option": "67",
+              "text": "The ones stay 6: 10 less than 76 is 66."
+            }
+          ],
+          "right": "66. 10 less than 76 is 66, and 10 less than 66 is 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule makes the pattern? 71, 61, 51, 41",
+          "answer": "Subtract 10",
+          "wrong": [
+            {
+              "option": "Subtract 20",
+              "text": "71 − 20 = 51, not 61. Each number is 10 less than the one before it: 71, then 61."
+            },
+            {
+              "option": "Add 1",
+              "text": "The numbers go down. Each number is 10 less than the one before it: 71, then 61."
+            },
+            {
+              "option": "Subtract 1",
+              "text": "Only the tens digit changes. Each number is 10 less than the one before it: 71, then 61."
+            }
+          ],
+          "right": "Subtract 10. Each number is 10 less than the one before it: 71, then 61."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 67. Subtract 10 three times. Which number do you get?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That takes away 10 one time too many: fifty-seven, forty-seven, thirty-seven."
+            },
+            {
+              "option": "47",
+              "text": "That takes away 10 only two times: fifty-seven, forty-seven, thirty-seven."
+            },
+            {
+              "option": "57",
+              "text": "That takes away 10 only once: fifty-seven, forty-seven, thirty-seven."
+            }
+          ],
+          "right": "37. Take away 10 three times: fifty-seven, forty-seven, thirty-seven."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list counts back by 10?",
+          "answer": "72, 62, 52, 42",
+          "wrong": [
+            {
+              "option": "72, 71, 70, 69",
+              "text": "That list counts back by 1: only the ones change."
+            },
+            {
+              "option": "72, 62, 42, 32",
+              "text": "52 is missing: that list skips a ten."
+            },
+            {
+              "option": "72, 61, 50, 39",
+              "text": "That list takes away 11 each time: the ones change too."
+            }
+          ],
+          "right": "72, 62, 52, 42. Each number is 10 less: the tens digit goes down by one and the ones stay 2."
+        }
+      ]
+    }
+  ]
+}

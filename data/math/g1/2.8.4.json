@@ -1,0 +1,163 @@
+{
+  "id": "g1-2.8.4",
+  "number": "2.8.4",
+  "name": "\"Take from\" word problems with change unknown - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "How many were taken?",
+      "text": "When a story tells how many there were at first and how many are left, find how many were taken: count back from the first number to what is left, or think addition."
+    },
+    {
+      "heading": "How many at first?",
+      "text": "If a story tells what came and how many there are at the end, take away what came. If things went away, add them back to what is left."
+    },
+    {
+      "heading": "Example",
+      "text": "Kai has 15 apples, gives some away and has 11 left. 11 + 4 = 15, so Kai gave away **4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 6 stickers. Ana loses some. Now Ana has 1. How many stickers did Ana lose?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 3 make 4, not 6."
+            },
+            {
+              "option": "4",
+              "text": "1 and 4 make 5, not 6."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many there were at first. 1 and 5 make 6, so 6 − 1 = 5."
+            }
+          ],
+          "right": "5. 1 and 5 make 6, so 6 − 1 = 5: count back from 6 to 1.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 5 lanterns. Tao loses some. Now Tao has 2. How many lanterns did Tao lose?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "2 and 1 make 3, not 5."
+            },
+            {
+              "option": "2",
+              "text": "2 is how many are left. Find how many were taken: 2 and 3 make 5, so 5 − 2 = 3."
+            },
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 5."
+            }
+          ],
+          "right": "3. 2 and 3 make 5, so 5 − 2 = 3: count back from 5 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 7 birds on a branch. Some fly away. Now there are 2 birds. How many birds flew away?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 7."
+            },
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 7."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many there were at first. 2 and 5 make 7, so 7 − 2 = 5."
+            }
+          ],
+          "right": "5. 2 and 5 make 7, so 7 − 2 = 5: count back from 7 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 9 stickers. Tao gives some to Mei. Now Tao has 2. How many stickers did Tao give away?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 9."
+            },
+            {
+              "option": "5",
+              "text": "2 and 5 make 7, not 9."
+            },
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 9."
+            }
+          ],
+          "right": "7. 2 and 7 make 9, so 9 − 2 = 7: count back from 9 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 9 lanterns. Tao loses some. Now Tao has 2. How many lanterns did Tao lose?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 9."
+            },
+            {
+              "option": "8",
+              "text": "2 and 8 make 10, not 9."
+            },
+            {
+              "option": "9",
+              "text": "9 is how many there were at first. 2 and 7 make 9, so 9 − 2 = 7."
+            }
+          ],
+          "right": "7. 2 and 7 make 9, so 9 − 2 = 7: count back from 9 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei had some shells. Mei gave 1 to Sam. Now Mei has 7. How many shells did Mei have at first?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is how many Mei has now. Add back the 1 given away: 7 + 1 = 8."
+            },
+            {
+              "option": "9",
+              "text": "9 − 1 = 8, not 7."
+            },
+            {
+              "option": "10",
+              "text": "10 − 1 = 9, not 7."
+            }
+          ],
+          "right": "8. Mei has 7 left after giving 1 away, so at first Mei had 7 + 1 = 8.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

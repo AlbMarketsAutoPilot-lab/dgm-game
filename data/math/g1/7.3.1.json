@@ -1,0 +1,205 @@
+{
+  "id": "g1-7.3.1",
+  "number": "7.3.1",
+  "name": "Count on a number chart - up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A part of the number chart",
+      "text": "Each row counts on by one; at the end of a row, go on at the start of the next row. One box down is ten more and one box up is ten less, so any number you can see helps you find a rubbed-out one."
+    },
+    {
+      "heading": "Example",
+      "text": "From 98, count on 3: 99, 100, **101**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Count on 4. Which number do you land on?",
+          "answer": "89",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "You counted the shaded box as a step. Start after it: eighty-six, eighty-seven, eighty-eight, eighty-nine."
+            },
+            {
+              "option": "79",
+              "text": "79 is a row too high. At the end of a row, go on at the start of the next row."
+            },
+            {
+              "option": "99",
+              "text": "Counting on by ones goes along the row, not down the column."
+            }
+          ],
+          "right": "89. From 85, count on 4: eighty-six, eighty-seven, eighty-eight, eighty-nine.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              85
+            ],
+            "to": 120,
+            "from": 81
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at the shaded number. Count on by tens 2 times. Which number do you land on?",
+          "answer": "107",
+          "wrong": [
+            {
+              "option": "108",
+              "text": "Counting on by tens goes straight down the column: the ones stay the same."
+            },
+            {
+              "option": "89",
+              "text": "That counts on by ones. Each ten is one box down: ninety-seven, one hundred seven."
+            },
+            {
+              "option": "97",
+              "text": "You stopped one row too early: ninety-seven, one hundred seven."
+            }
+          ],
+          "right": "107. Each ten is the box right below: ninety-seven, one hundred seven.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              87
+            ],
+            "to": 120,
+            "from": 81
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at the shaded number. Count on 3. Which number do you land on?",
+          "answer": "91",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "81 is a row too high. At the end of a row, go on at the start of the next row."
+            },
+            {
+              "option": "118",
+              "text": "Counting on by ones goes along the row, not down the column."
+            },
+            {
+              "option": "92",
+              "text": "You went one box too far. Count on only 3: eighty-nine, ninety, ninety-one."
+            }
+          ],
+          "right": "91. From 88, count on 3: eighty-nine, ninety, ninety-one.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              88
+            ],
+            "to": 120,
+            "from": 81
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many do you count on from the shaded number to the box with the question mark?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "You left out a step. Count every box after 91, up to the question mark."
+            },
+            {
+              "option": "15",
+              "text": "That is a row too many. Count the boxes one by one."
+            },
+            {
+              "option": "6",
+              "text": "You counted the shaded box too. Count only the steps after 91."
+            }
+          ],
+          "right": "5. The box with the question mark is 96: from 91, count on 5: ninety-two, ninety-three, ninety-four, ninety-five, ninety-six.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              91
+            ],
+            "to": 120,
+            "from": 81,
+            "ask": 96
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at the shaded number. Count on 4. Which number do you land on?",
+          "answer": "107",
+          "wrong": [
+            {
+              "option": "106",
+              "text": "You counted the shaded box as a step. Start after it: one hundred four, one hundred five, one hundred six, one hundred seven."
+            },
+            {
+              "option": "97",
+              "text": "97 is a row too high. At the end of a row, go on at the start of the next row."
+            },
+            {
+              "option": "117",
+              "text": "Counting on by ones goes along the row, not down the column."
+            }
+          ],
+          "right": "107. From 103, count on 4: one hundred four, one hundred five, one hundred six, one hundred seven.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              103
+            ],
+            "to": 120,
+            "from": 81
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many do you count on from the shaded number to the box with the question mark?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "106",
+              "text": "106 is the number in the box, not how many steps."
+            },
+            {
+              "option": "20",
+              "text": "That is a row too many. Count the boxes one by one."
+            },
+            {
+              "option": "9",
+              "text": "You left out a step. Count every box after 96, up to the question mark."
+            }
+          ],
+          "right": "10. The box with the question mark is 106: from 96, count on 10: ninety-seven, ninety-eight, ninety-nine, one hundred, one hundred one, one hundred two, one hundred three, one hundred four, one hundred five, one hundred six.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              96
+            ],
+            "to": 120,
+            "from": 81,
+            "ask": 106
+          }
+        }
+      ]
+    }
+  ]
+}

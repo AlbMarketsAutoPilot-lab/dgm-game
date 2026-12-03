@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.6.1",
+  "number": "16.6.1",
+  "name": "Break apart a one-digit number to subtract",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to subtract",
+      "text": "Take away the ones of the first number to reach a ten, then take away the rest. Both sides of = must be the same amount: 111 − 6 = 105 and 110 − 5 = 105."
+    },
+    {
+      "heading": "Getting to a ten",
+      "text": "Break the number you take away into two parts: the ones of the first number, then the rest. Taking away the ones of the first number lands on a ten."
+    },
+    {
+      "heading": "Example",
+      "text": "From 112, take away 2 first to reach **110**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "36 − 9 = 36 − 6 − ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "You already took away 6 of the 9: 3 are left to take away."
+            },
+            {
+              "option": "6",
+              "text": "6 and 6 make 12, not 9."
+            },
+            {
+              "option": "2",
+              "text": "6 and 2 make 8, not 9."
+            }
+          ],
+          "right": "3. 9 is 6 and 3: 36 − 6 = 30, then 30 − 3 = 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract 41 − 5 by getting to a ten. What do you take away from 41 first?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Taking away all 5 goes past the ten 40. First take away 1."
+            },
+            {
+              "option": "4",
+              "text": "41 − 4 = 37, not a ten. Take away the ones of 41 first."
+            },
+            {
+              "option": "2",
+              "text": "41 − 2 = 39, not a ten. Take away the ones of 41 first."
+            }
+          ],
+          "right": "1. 41 − 1 = 40, a ten; then take away the 4 left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows 36 − 7 broken apart to get to a ten?",
+          "answer": "36 − 6 − 1",
+          "wrong": [
+            {
+              "option": "36 − 4 − 3",
+              "text": "36 − 4 = 32, not a ten: take away 6 first to reach 30."
+            },
+            {
+              "option": "36 − 3 − 4",
+              "text": "36 − 3 = 33, not a ten: take away 6 first to reach 30."
+            },
+            {
+              "option": "36 − 5 − 2",
+              "text": "36 − 5 = 31, not a ten: take away 6 first to reach 30."
+            }
+          ],
+          "right": "36 − 6 − 1. 36 − 6 = 30, a ten; then 30 − 1 = 29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number goes in both blanks? 51 − 1 = ___ and ___ − 5 = 45",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "45 is what is left at the end: 51 − 1 is 50."
+            },
+            {
+              "option": "49",
+              "text": "51 − 1 is 50, not 49."
+            },
+            {
+              "option": "40",
+              "text": "51 − 1 is 50: taking away 1 does not take away a ten."
+            }
+          ],
+          "right": "50. 51 − 1 = 50, and 50 − 5 = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Break apart 6 to get to a ten. What is 82 − 6?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "80 is the ten you reach first. Then take away the rest of 6."
+            },
+            {
+              "option": "22",
+              "text": "6 is 6 ones, not 6 tens. Take away 2 to reach 80, then 4 more: 76."
+            },
+            {
+              "option": "86",
+              "text": "The ten you broke apart comes out of the tens. Take away 2 to reach 80, then 4 more: 76."
+            }
+          ],
+          "right": "76. Take away 2 to reach 80, then 4 more: 76."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "61 − 8 = 61 − 1 − ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "You already took away 1 of the 8: 7 are left to take away."
+            },
+            {
+              "option": "6",
+              "text": "1 and 6 make 7, not 8."
+            },
+            {
+              "option": "1",
+              "text": "1 and 1 make 2, not 8."
+            }
+          ],
+          "right": "7. 8 is 1 and 7: 61 − 1 = 60, then 60 − 7 = 53."
+        }
+      ]
+    }
+  ]
+}

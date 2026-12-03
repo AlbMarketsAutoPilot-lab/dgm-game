@@ -1,0 +1,745 @@
+{
+  "id": "g1-14.1.5",
+  "number": "14.1.5",
+  "name": "Sort two-dimensional shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dot paper",
+      "text": "The shapes are drawn on dots. A side goes from one corner to the next; a vertex is a corner where two sides meet. A closed shape has as many vertices as sides. Count each one once: mark where you start."
+    },
+    {
+      "heading": "Sorting rules",
+      "text": "A sorting rule says what every shape of a group has: 3 sides, 4 sides, 5 sides, 6 sides, or equal sides (all its sides the same length). To find the shape that does not belong, find what the other three share."
+    },
+    {
+      "heading": "Example",
+      "text": "A ball, an orange and a marble are round; a book **does not belong**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This group is for shapes with 3 sides. Which shape belongs in it?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 8 sides, not 3."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 4 sides, not 3."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 8 sides, not 3."
+            }
+          ],
+          "right": "the orange shape. It has 3 sides.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the sorting rule for these shapes?",
+          "answer": "3 sides",
+          "wrong": [
+            {
+              "option": "equal sides",
+              "text": "Not every shape has equal sides: some have sides of different lengths."
+            },
+            {
+              "option": "4 sides",
+              "text": "Not every shape has 4 sides: count the sides of each one."
+            },
+            {
+              "option": "5 sides",
+              "text": "Not every shape has 5 sides: count the sides of each one."
+            }
+          ],
+          "right": "3 sides. Every shape in the group has 3 sides.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This group is for shapes with 6 sides. Which shape belongs in it?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 8 sides, not 6."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 3 sides, not 6."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has 5 sides, not 6."
+            }
+          ],
+          "right": "the yellow shape. It has 6 sides.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the sorting rule for these shapes?",
+          "answer": "equal sides",
+          "wrong": [
+            {
+              "option": "3 sides",
+              "text": "Not every shape has 3 sides: count the sides of each one."
+            },
+            {
+              "option": "5 sides",
+              "text": "Not every shape has 5 sides: count the sides of each one."
+            },
+            {
+              "option": "6 sides",
+              "text": "Not every shape has 6 sides: count the sides of each one."
+            }
+          ],
+          "right": "equal sides. Every shape in the group has equal sides.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape does not belong with the others?",
+          "answer": "D",
+          "wrong": [
+            {
+              "option": "A",
+              "text": "Shape A has 5 sides, like two of the others: find the shape that is different."
+            },
+            {
+              "option": "B",
+              "text": "Shape B has 5 sides, like two of the others: find the shape that is different."
+            },
+            {
+              "option": "C",
+              "text": "Shape C has 5 sides, like two of the others: find the shape that is different."
+            }
+          ],
+          "right": "D. The other shapes all have 5 sides; shape D has 4 sides.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape does not belong with the others?",
+          "answer": "A",
+          "wrong": [
+            {
+              "option": "B",
+              "text": "Shape B has 3 sides, like two of the others: find the shape that is different."
+            },
+            {
+              "option": "C",
+              "text": "Shape C has 3 sides, like two of the others: find the shape that is different."
+            },
+            {
+              "option": "D",
+              "text": "Shape D has 3 sides, like two of the others: find the shape that is different."
+            }
+          ],
+          "right": "A. The other shapes all have 3 sides; shape A has 4 sides.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        }
+      ]
+    }
+  ]
+}

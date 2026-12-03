@@ -1,0 +1,237 @@
+{
+  "id": "g1-1.4.6",
+  "number": "1.4.6",
+  "name": "Subtraction sentences up to 10: what does the model show?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Models",
+      "text": "A model of taking away: a number line (start at the dot and jump back), things crossed out, or cubes taken off a train. It starts with the first number and takes away the second."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence does the model show?",
+          "answer": "1 = 6 − 5",
+          "wrong": [
+            {
+              "option": "1 = 6 − 4",
+              "text": "6 − 4 leaves 2, not 1."
+            },
+            {
+              "option": "2 = 6 − 5",
+              "text": "6 − 5 leaves 1, not 2."
+            },
+            {
+              "option": "0 = 6 − 5",
+              "text": "6 − 5 leaves 1, not 0."
+            }
+          ],
+          "right": "1 = 6 − 5. The picture shows 6 take away 5: 6 − 5 = 1, and 1 is the same as 6 − 5.",
+          "pic": {
+            "kind": "away",
+            "t": "star",
+            "n": 6,
+            "k": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence does the model show?",
+          "answer": "2 = 5 − 3",
+          "wrong": [
+            {
+              "option": "4 = 5 − 3",
+              "text": "5 − 3 leaves 2, not 4."
+            },
+            {
+              "option": "2 = 5 − 2",
+              "text": "5 − 2 leaves 3, not 2."
+            },
+            {
+              "option": "2 = 6 − 4",
+              "text": "That is true, but the picture shows 5 take away 3."
+            }
+          ],
+          "right": "2 = 5 − 3. The picture shows 5 take away 3: 5 − 3 = 2, and 2 is the same as 5 − 3.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 5,
+            "k": 3,
+            "colour": "red"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence does the model show?",
+          "answer": "2 = 7 − 5",
+          "wrong": [
+            {
+              "option": "4 = 7 − 5",
+              "text": "7 − 5 leaves 2, not 4."
+            },
+            {
+              "option": "3 = 7 − 5",
+              "text": "7 − 5 leaves 2, not 3."
+            },
+            {
+              "option": "2 = 6 − 5",
+              "text": "6 − 5 leaves 1, not 2."
+            }
+          ],
+          "right": "2 = 7 − 5. The picture shows 7 take away 5: 7 − 5 = 2, and 2 is the same as 7 − 5.",
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 7,
+            "k": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence does the model show?",
+          "answer": "2 = 9 − 7",
+          "wrong": [
+            {
+              "option": "2 = 9 − 6",
+              "text": "9 − 6 leaves 3, not 2."
+            },
+            {
+              "option": "3 = 9 − 7",
+              "text": "9 − 7 leaves 2, not 3."
+            },
+            {
+              "option": "2 = 9 − 8",
+              "text": "9 − 8 leaves 1, not 2."
+            }
+          ],
+          "right": "2 = 9 − 7. The picture shows 9 take away 7: 9 − 7 = 2, and 2 is the same as 9 − 7.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 9,
+            "k": 7,
+            "colour": "yellow"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 9 − 7 = 2?",
+          "answer": "a train of 9 cubes with 7 taken off",
+          "wrong": [
+            {
+              "option": "a train of 9 cubes with 2 taken off",
+              "text": "It shows 9 take away 2: 9 − 2, not 9 − 7."
+            },
+            {
+              "option": "a train of 9 cubes with 5 taken off",
+              "text": "It shows 9 take away 5: 9 − 5, not 9 − 7."
+            },
+            {
+              "option": "a train of 8 cubes with 6 taken off",
+              "text": "It shows 8 take away 6: 8 − 6, not 9 − 7."
+            }
+          ],
+          "right": "a train of 9 cubes with 7 taken off. It shows 9 take away 7: 9 − 7 = 2.",
+          "optionPics": {
+            "a train of 9 cubes with 7 taken off": {
+              "kind": "trainAway",
+              "n": 9,
+              "k": 7,
+              "colour": "yellow"
+            },
+            "a train of 9 cubes with 2 taken off": {
+              "kind": "trainAway",
+              "n": 9,
+              "k": 2,
+              "colour": "yellow"
+            },
+            "a train of 9 cubes with 5 taken off": {
+              "kind": "trainAway",
+              "n": 9,
+              "k": 5,
+              "colour": "yellow"
+            },
+            "a train of 8 cubes with 6 taken off": {
+              "kind": "trainAway",
+              "n": 8,
+              "k": 6,
+              "colour": "yellow"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 10 − 1 = 9?",
+          "answer": "a number line: from 10, 1 jump back",
+          "wrong": [
+            {
+              "option": "a number line: from 9, 1 jump back",
+              "text": "It shows 9 take away 1: 9 − 1, not 10 − 1."
+            },
+            {
+              "option": "a number line: from 10, 2 jumps back",
+              "text": "It shows 10 take away 2: 10 − 2, not 10 − 1."
+            },
+            {
+              "option": "a number line: from 10, 9 jumps back",
+              "text": "It shows 10 take away 9: 10 − 9, not 10 − 1."
+            }
+          ],
+          "right": "a number line: from 10, 1 jump back. It shows 10 take away 1: 10 − 1 = 9.",
+          "optionPics": {
+            "a number line: from 10, 1 jump back": {
+              "kind": "hops",
+              "start": 10,
+              "n": 1,
+              "back": true
+            },
+            "a number line: from 9, 1 jump back": {
+              "kind": "hops",
+              "start": 9,
+              "n": 1,
+              "back": true
+            },
+            "a number line: from 10, 2 jumps back": {
+              "kind": "hops",
+              "start": 10,
+              "n": 2,
+              "back": true
+            },
+            "a number line: from 10, 9 jumps back": {
+              "kind": "hops",
+              "start": 10,
+              "n": 9,
+              "back": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

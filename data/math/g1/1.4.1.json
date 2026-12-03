@@ -1,0 +1,220 @@
+{
+  "id": "g1-1.4.1",
+  "number": "1.4.1",
+  "name": "Subtract with pictures - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "In the pictures",
+      "text": "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Models",
+      "text": "A model of taking away: a number line (start at the dot and jump back), things crossed out, or cubes taken off a train. It starts with the first number and takes away the second."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence matches the picture?",
+          "answer": "5 = 6 − 1",
+          "wrong": [
+            {
+              "option": "5 = 6 − 2",
+              "text": "6 − 2 leaves 4, not 5."
+            },
+            {
+              "option": "4 = 6 − 1",
+              "text": "6 − 1 leaves 5, not 4."
+            },
+            {
+              "option": "5 = 5 − 1",
+              "text": "5 − 1 leaves 4, not 5."
+            }
+          ],
+          "right": "5 = 6 − 1. The picture shows 6 take away 1: 6 − 1 = 5, and 5 is the same as 6 − 1.",
+          "pic": {
+            "kind": "away",
+            "t": "mooncake",
+            "n": 6,
+            "k": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 = 7 − ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "7 − 3 = 4, not 5."
+            },
+            {
+              "option": "4",
+              "text": "7 − 4 = 3, not 5."
+            },
+            {
+              "option": "5",
+              "text": "5 is what is left. Find what is taken away: 7 − 5 = 2."
+            }
+          ],
+          "right": "2. 7 − 2 = 5, so 5 = 7 − 2: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "away",
+            "t": "star",
+            "n": 7,
+            "k": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence matches the picture?",
+          "answer": "8 = 9 − 1",
+          "wrong": [
+            {
+              "option": "8 = 10 − 2",
+              "text": "That is true, but the picture shows 9 take away 1."
+            },
+            {
+              "option": "9 = 9 − 1",
+              "text": "9 − 1 leaves 8, not 9."
+            },
+            {
+              "option": "7 = 9 − 1",
+              "text": "9 − 1 leaves 8, not 7."
+            }
+          ],
+          "right": "8 = 9 − 1. The picture shows 9 take away 1: 9 − 1 = 8, and 8 is the same as 9 − 1.",
+          "pic": {
+            "kind": "away",
+            "t": "heart",
+            "n": 9,
+            "k": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 = 8 − ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "8 − 5 = 3, not 2."
+            },
+            {
+              "option": "7",
+              "text": "8 − 7 = 1, not 2."
+            },
+            {
+              "option": "8",
+              "text": "Taking away all 8 leaves 0, not 2."
+            }
+          ],
+          "right": "6. 8 − 6 = 2, so 2 = 8 − 6: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 8,
+            "k": 6
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 10 − 8 = 2?",
+          "answer": "10 hearts with 8 crossed out",
+          "wrong": [
+            {
+              "option": "9 hearts with 7 crossed out",
+              "text": "It shows 9 take away 7: 9 − 7, not 10 − 8."
+            },
+            {
+              "option": "10 hearts with 2 crossed out",
+              "text": "It shows 10 take away 2: 10 − 2, not 10 − 8."
+            },
+            {
+              "option": "9 hearts with 8 crossed out",
+              "text": "It shows 9 take away 8: 9 − 8, not 10 − 8."
+            }
+          ],
+          "right": "10 hearts with 8 crossed out. It shows 10 take away 8: 10 − 8 = 2.",
+          "optionPics": {
+            "10 hearts with 8 crossed out": {
+              "kind": "away",
+              "t": "heart",
+              "n": 10,
+              "k": 8
+            },
+            "9 hearts with 7 crossed out": {
+              "kind": "away",
+              "t": "heart",
+              "n": 9,
+              "k": 7
+            },
+            "10 hearts with 2 crossed out": {
+              "kind": "away",
+              "t": "heart",
+              "n": 10,
+              "k": 2
+            },
+            "9 hearts with 8 crossed out": {
+              "kind": "away",
+              "t": "heart",
+              "n": 9,
+              "k": 8
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 = 8 − ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "8 − 6 = 2, not 3."
+            },
+            {
+              "option": "7",
+              "text": "8 − 7 = 1, not 3."
+            },
+            {
+              "option": "8",
+              "text": "Taking away all 8 leaves 0, not 3."
+            }
+          ],
+          "right": "5. 8 − 5 = 3, so 3 = 8 − 5: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "away",
+            "t": "star",
+            "n": 8,
+            "k": 5
+          }
+        }
+      ]
+    }
+  ]
+}

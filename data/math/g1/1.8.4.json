@@ -1,0 +1,189 @@
+{
+  "id": "g1-1.8.4",
+  "number": "1.8.4",
+  "name": "Subtraction sentences up to 10: what does the cube train show?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away",
+      "text": "To subtract, start with all the things and take some away. Count back from the number you start with, once for each thing taken away: the last number you say is how many are left."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "The cubes after the arrow were taken off. The sentence starts with all the cubes, takes away the cubes set apart, and ends with the cubes left."
+    },
+    {
+      "heading": "How many came off?",
+      "text": "If you know the whole train and how many cubes are left, count on from what is left to the whole: that is how many came off."
+    },
+    {
+      "heading": "Example",
+      "text": "Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the cube train show? Choose the subtraction sentence.",
+          "answer": "6 − 5 = 1",
+          "wrong": [
+            {
+              "option": "6 − 4 = 2",
+              "text": "6 − 4 = 2 is true, but the cube train shows 6 take away 5."
+            },
+            {
+              "option": "6 − 5 = 2",
+              "text": "6 take away 5 leaves 1, not 2."
+            },
+            {
+              "option": "6 − 5 = 0",
+              "text": "6 take away 5 leaves 1, not 0."
+            }
+          ],
+          "right": "6 − 5 = 1. The cube train shows 6 take away 5, and that leaves 1.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 6,
+            "k": 5,
+            "colour": "yellow"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao's train has 4 cubes. Tao takes some off. Now the train has 2 cubes. How many cubes did Tao take off?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "4 − 0 = 4, not 2."
+            },
+            {
+              "option": "1",
+              "text": "4 − 1 = 3, not 2."
+            },
+            {
+              "option": "3",
+              "text": "4 − 3 = 1, not 2."
+            }
+          ],
+          "right": "2. 2 and 2 make 4, so 4 − 2 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "trainAway",
+            "n": 4,
+            "k": 2,
+            "colour": "blue"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the cube train show? Choose the subtraction sentence.",
+          "answer": "6 − 4 = 2",
+          "wrong": [
+            {
+              "option": "7 − 4 = 2",
+              "text": "7 take away 4 leaves 3, not 2."
+            },
+            {
+              "option": "5 − 4 = 1",
+              "text": "5 − 4 = 1 is true, but the cube train shows 6 take away 4."
+            },
+            {
+              "option": "6 − 5 = 2",
+              "text": "6 take away 5 leaves 1, not 2."
+            }
+          ],
+          "right": "6 − 4 = 2. The cube train shows 6 take away 4, and that leaves 2.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 6,
+            "k": 4,
+            "colour": "green"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao's train has 8 cubes. Tao takes some off. Now the train has 6 cubes. How many cubes did Tao take off?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "8 − 3 = 5, not 6."
+            },
+            {
+              "option": "4",
+              "text": "8 − 4 = 4, not 6."
+            },
+            {
+              "option": "5",
+              "text": "8 − 5 = 3, not 6."
+            }
+          ],
+          "right": "2. 6 and 2 make 8, so 8 − 6 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the cube train show? Choose the subtraction sentence.",
+          "answer": "9 − 2 = 7",
+          "wrong": [
+            {
+              "option": "9 − 3 = 6",
+              "text": "9 − 3 = 6 is true, but the cube train shows 9 take away 2."
+            },
+            {
+              "option": "8 − 2 = 6",
+              "text": "8 − 2 = 6 is true, but the cube train shows 9 take away 2."
+            },
+            {
+              "option": "9 − 1 = 8",
+              "text": "9 − 1 = 8 is true, but the cube train shows 9 take away 2."
+            }
+          ],
+          "right": "9 − 2 = 7. The cube train shows 9 take away 2, and that leaves 7.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 9,
+            "k": 2,
+            "colour": "green"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does the cube train show? Choose the subtraction sentence.",
+          "answer": "8 − 6 = 2",
+          "wrong": [
+            {
+              "option": "8 − 6 = 3",
+              "text": "8 take away 6 leaves 2, not 3."
+            },
+            {
+              "option": "8 − 7 = 1",
+              "text": "8 − 7 = 1 is true, but the cube train shows 8 take away 6."
+            },
+            {
+              "option": "8 − 5 = 3",
+              "text": "8 − 5 = 3 is true, but the cube train shows 8 take away 6."
+            }
+          ],
+          "right": "8 − 6 = 2. The cube train shows 8 take away 6, and that leaves 2.",
+          "pic": {
+            "kind": "trainAway",
+            "n": 8,
+            "k": 6,
+            "colour": "red"
+          }
+        }
+      ]
+    }
+  ]
+}

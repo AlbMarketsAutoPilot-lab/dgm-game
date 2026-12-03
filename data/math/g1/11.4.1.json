@@ -1,0 +1,170 @@
+{
+  "id": "g1-11.4.1",
+  "number": "11.4.1",
+  "name": "Addition and subtraction sentences using number lines - multiples of 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Think addition",
+      "text": "To subtract, count up: start at the number you take away and jump by tens to the greater number. The tens you jumped are the difference. Addition and subtraction with the same three numbers make a fact family."
+    },
+    {
+      "heading": "Example",
+      "text": "To find 110 − 60, count up from 60 by tens to 110: 5 jumps, so **50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps count up from 30 to 70. What is 70 − 30?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the number of jumps; each jump is 10: 40."
+            },
+            {
+              "option": "100",
+              "text": "That adds. Taking away makes less. 7 tens take away 3 tens leave 4 tens: 40."
+            },
+            {
+              "option": "67",
+              "text": "30 is 3 tens: take away 30, not 3. 7 tens take away 3 tens leave 4 tens: 40."
+            }
+          ],
+          "right": "40. 7 tens take away 3 tens leave 4 tens: 40.",
+          "pic": {
+            "kind": "jumps",
+            "start": 30,
+            "steps": [
+              10,
+              10,
+              10,
+              10
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 70 − 30, think 30 + ___ = 70. Which number goes in the blank?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "70 is the total. What do you add to 30 to make 70?"
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of tens: 4 tens is 40."
+            },
+            {
+              "option": "30",
+              "text": "30 + 30 = 60, not 70."
+            }
+          ],
+          "right": "40. 30 + 40 = 70, so 70 − 30 = 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "50 − 20 = 30",
+          "wrong": [
+            {
+              "option": "50 − 20 = 20",
+              "text": "50 − 20 is 30, not 20: the jumps count up 30 from 20 to 50: 20 + 30 = 50."
+            },
+            {
+              "option": "50 − 3 = 47",
+              "text": "Each jump is 10, not 1: the jumps count up 30 from 20 to 50: 20 + 30 = 50."
+            },
+            {
+              "option": "50 − 20 = 40",
+              "text": "50 − 20 is 30, not 40: the jumps count up 30 from 20 to 50: 20 + 30 = 50."
+            }
+          ],
+          "right": "50 − 20 = 30. The jumps count up 30 from 20 to 50: 20 + 30 = 50.",
+          "pic": {
+            "kind": "jumps",
+            "start": 20,
+            "steps": [
+              10,
+              10,
+              10
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition helps you find 90 − 40?",
+          "answer": "40 + 50 = 90",
+          "wrong": [
+            {
+              "option": "30 + 50 = 80",
+              "text": "That makes 80, not 90. 40 and 50 make 90, so 90 − 40 = 50."
+            },
+            {
+              "option": "40 + 10 = 50",
+              "text": "That makes 50, not 90. 40 and 50 make 90, so 90 − 40 = 50."
+            },
+            {
+              "option": "50 + 50 = 100",
+              "text": "That has no 40 in it. 40 and 50 make 90, so 90 − 40 = 50."
+            }
+          ],
+          "right": "40 + 50 = 90. 40 and 50 make 90, so 90 − 40 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number goes in both blanks? 90 − ___ = 60 and 60 + ___ = 90",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "90 is the whole. The blanks are the part taken away."
+            },
+            {
+              "option": "60",
+              "text": "60 is what is left. 90 − 60 = 30."
+            },
+            {
+              "option": "20",
+              "text": "60 + 20 = 80, not 90."
+            }
+          ],
+          "right": "30. 90 − 30 = 60, and 60 + 30 = 90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is NOT true?",
+          "answer": "40 + 40 = 70",
+          "wrong": [
+            {
+              "option": "40 + 30 = 70",
+              "text": "40 + 30 = 70: the three numbers make a fact family."
+            },
+            {
+              "option": "30 + 40 = 70",
+              "text": "30 + 40 = 70: the three numbers make a fact family."
+            },
+            {
+              "option": "70 − 30 = 40",
+              "text": "70 − 30 = 40: the three numbers make a fact family."
+            }
+          ],
+          "right": "40 + 40 = 70. 40, 30 and 70 make a fact family: 40 + 30 = 70 and 70 − 40 = 30."
+        }
+      ]
+    }
+  ]
+}

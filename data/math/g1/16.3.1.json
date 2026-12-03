@@ -1,0 +1,186 @@
+{
+  "id": "g1-16.3.1",
+  "number": "16.3.1",
+  "name": "Add two-digit numbers with regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding on the hundred chart",
+      "text": "Each row down is 10 more and each box to the right is 1 more. At the end of a row, go on at the start of the next row: that is a new ten. To add 9, go down 1 row and back 1 box; to add 19, down 2 rows and back 1."
+    },
+    {
+      "heading": "A new ten",
+      "text": "When the ones make 10 or more, the boxes go past the end of a row. Look at the ones to know: 10 or more means a new ten. Go down the rows for the tens first, then across for the ones."
+    },
+    {
+      "heading": "Example",
+      "text": "From 108, 2 boxes on reach **110**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add 49 + 21 on the hundred chart. First go down 2 rows from 49. Which number are you on?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "70 is the end, after the boxes too. After the rows only: 49 + 20."
+            },
+            {
+              "option": "51",
+              "text": "Each row down is 10 more, not 1: 49 + 20."
+            },
+            {
+              "option": "59",
+              "text": "That is one row too few: 49 + 20 = 69."
+            }
+          ],
+          "right": "69. 2 rows down is 20 more: 49 + 20 = 69. Then 1 boxes on reach 70.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              49
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 9 on the hundred chart, go down 1 row and 1 box to the left. What is 29 + 9?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That goes 1 box to the right. 1 row down is 10 more, and 1 box to the left is 1 less: 29 + 10 − 1 = 38."
+            },
+            {
+              "option": "39",
+              "text": "You left out the box to the left. 1 row down is 10 more, and 1 box to the left is 1 less: 29 + 10 − 1 = 38."
+            },
+            {
+              "option": "48",
+              "text": "That is one row too many. 1 row down is 10 more, and 1 box to the left is 1 less: 29 + 10 − 1 = 38."
+            }
+          ],
+          "right": "38. 1 row down is 10 more, and 1 box to the left is 1 less: 29 + 10 − 1 = 38.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              29
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add 54 + 26 on the hundred chart. Where do you land?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "At the end of a row, go on at the start of the next row: the ones make a new ten. The tens 50 + 20 = 70; the ones 4 + 6 = 10, a new ten; 70 + 10 = 80."
+            },
+            {
+              "option": "60",
+              "text": "You left out the tens of 26. The tens 50 + 20 = 70; the ones 4 + 6 = 10, a new ten; 70 + 10 = 80."
+            },
+            {
+              "option": "62",
+              "text": "26 has 2 tens: that adds 20, not 2. The tens 50 + 20 = 70; the ones 4 + 6 = 10, a new ten; 70 + 10 = 80."
+            }
+          ],
+          "right": "80. The tens 50 + 20 = 70; the ones 4 + 6 = 10, a new ten; 70 + 10 = 80.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              54
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 19 on the hundred chart, go down 2 rows and 1 box to the left. What is 19 + 19?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That goes 1 box to the right. 2 rows down is 20 more, and 1 box to the left is 1 less: 19 + 20 − 1 = 38."
+            },
+            {
+              "option": "39",
+              "text": "You left out the box to the left. 2 rows down is 20 more, and 1 box to the left is 1 less: 19 + 20 − 1 = 38."
+            },
+            {
+              "option": "37",
+              "text": "That is 2 boxes to the left. 2 rows down is 20 more, and 1 box to the left is 1 less: 19 + 20 − 1 = 38."
+            }
+          ],
+          "right": "38. 2 rows down is 20 more, and 1 box to the left is 1 less: 19 + 20 − 1 = 38.",
+          "pic": {
+            "kind": "chart",
+            "hide": [],
+            "mark": [
+              19
+            ],
+            "to": 100
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition makes a new ten from the ones?",
+          "answer": "23 + 68",
+          "wrong": [
+            {
+              "option": "56 + 21",
+              "text": "The ones 6 + 1 = 7: less than 10, no new ten."
+            },
+            {
+              "option": "31 + 14",
+              "text": "The ones 1 + 4 = 5: less than 10, no new ten."
+            },
+            {
+              "option": "42 + 34",
+              "text": "The ones 2 + 4 = 6: less than 10, no new ten."
+            }
+          ],
+          "right": "23 + 68. The ones 3 + 8 = 11: 10 or more, so they make a new ten.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea walks 66 steps, then 24 more steps. How many steps does Lea walk in all?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "24 has 2 tens: that adds 20, not 2. The tens 60 + 20 = 80; the ones 6 + 4 = 10, a new ten; 80 + 10 = 90."
+            },
+            {
+              "option": "70",
+              "text": "You left out the tens of 24. The tens 60 + 20 = 80; the ones 6 + 4 = 10, a new ten; 80 + 10 = 90."
+            },
+            {
+              "option": "86",
+              "text": "You left out the 4 ones of 24. The tens 60 + 20 = 80; the ones 6 + 4 = 10, a new ten; 80 + 10 = 90."
+            }
+          ],
+          "right": "90. The tens 60 + 20 = 80; the ones 6 + 4 = 10, a new ten; 80 + 10 = 90."
+        }
+      ]
+    }
+  ]
+}

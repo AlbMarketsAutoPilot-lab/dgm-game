@@ -1,0 +1,167 @@
+{
+  "id": "g1-1.8.1",
+  "number": "1.8.1",
+  "name": "Word problems with one addend unknown - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "How many were added?",
+      "text": "When a story tells how many there were at first and how many there are at the end, count on from the first number to the end: how many numbers you count on is how many were added."
+    },
+    {
+      "heading": "One part unknown",
+      "text": "If a story tells the whole and one part, find the other part: count on from the part to the whole."
+    },
+    {
+      "heading": "How many at first?",
+      "text": "If a story tells what came and how many there are at the end, take away what came. If things went away, add them back to what is left."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 11 shells and finds some more. Now Ana has 14. Count on from eleven: twelve, thirteen, fourteen. Ana found **3**: 11 + 3 = 14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There is 1 bird on a branch. Some more fly to the branch. Now there are 6 birds. How many birds flew to the branch?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 3 make 4, not 6. Count on from 1 to 6: two, three, four, five, six."
+            },
+            {
+              "option": "4",
+              "text": "1 and 4 make 5, not 6. Count on from 1 to 6: two, three, four, five, six."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many there are at the end. To find how many were added, count on from 1 to 6: two, three, four, five, six."
+            }
+          ],
+          "right": "5. Count on from 1 to 6: two, three, four, five, six: that is 5 numbers. 1 + 5 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao and Lea have 5 lanterns in all. Tao has 2. How many lanterns does Lea have?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "2 and 1 make 3, not 5."
+            },
+            {
+              "option": "2",
+              "text": "2 is how many Tao has. Find Lea's part: 2 and ___ make 5."
+            },
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 5."
+            }
+          ],
+          "right": "3. 2 and 3 make 5: count on from 2, three, four, five. 5 − 2 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some birds sat on a branch. 6 more birds flew to the branch. Now there are 9 birds. How many birds were there at first?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 + 6 = 6, not 9."
+            },
+            {
+              "option": "1",
+              "text": "1 + 6 = 7, not 9."
+            },
+            {
+              "option": "2",
+              "text": "2 + 6 = 8, not 9."
+            }
+          ],
+          "right": "3. 3 + 6 = 9, so at first there were 9 − 6 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 6 coins. Mei gets some more. Now Mei has 8. How many coins did Mei get?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 and 3 make 9, not 8. Count on from 6 to 8: seven, eight."
+            },
+            {
+              "option": "4",
+              "text": "6 and 4 make 10, not 8. Count on from 6 to 8: seven, eight."
+            },
+            {
+              "option": "5",
+              "text": "6 and 5 make 11, not 8. Count on from 6 to 8: seven, eight."
+            }
+          ],
+          "right": "2. Count on from 6 to 8: seven, eight: that is 2 numbers. 6 + 2 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam and Lea have 8 coins in all. Sam has 3. How many coins does Lea have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "3 and 2 make 5, not 8."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many Sam has. Find Lea's part: 3 and ___ make 8."
+            },
+            {
+              "option": "4",
+              "text": "3 and 4 make 7, not 8."
+            }
+          ],
+          "right": "5. 3 and 5 make 8: count on from 3, four, five, six, seven, eight. 8 − 3 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some birds sat on a branch. 2 more birds flew to the branch. Now there are 9 birds. How many birds were there at first?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 + 2 = 10, not 9."
+            },
+            {
+              "option": "9",
+              "text": "9 is how many there are now. Take away the 2 that came: 9 − 2 = 7."
+            },
+            {
+              "option": "10",
+              "text": "10 + 2 = 12, not 9."
+            }
+          ],
+          "right": "7. 7 + 2 = 9, so at first there were 9 − 2 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

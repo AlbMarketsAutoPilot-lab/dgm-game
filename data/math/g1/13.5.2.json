@@ -1,0 +1,303 @@
+{
+  "id": "g1-13.5.2",
+  "number": "13.5.2",
+  "name": "Match analog and digital clocks: to the half hour",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half past",
+      "text": "Half an hour after o'clock, the long hand points to the 6 and the short hand is halfway to the next number. Half past is written :30. Read the hour from the number the short hand has passed."
+    },
+    {
+      "heading": "Writing the time",
+      "text": "Write the hour, two dots, then the minutes: o'clock is :00 and half past is :30. A digital clock shows the time this way. One hour later, the short hand moves on one number and the long hand goes all the way round."
+    },
+    {
+      "heading": "Example",
+      "text": "A digital clock showing 10:30: the clock face has the long hand at the **6**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows the same time as this digital clock?",
+          "answer": "8:30",
+          "wrong": [
+            {
+              "option": "short hand on the 8",
+              "text": "The long hand is right, but at half past eight the short hand is halfway between 8 and 9."
+            },
+            {
+              "option": "9:00",
+              "text": "That shows 9:00, nine o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "8:00",
+              "text": "That shows 8:00, eight o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "8:30. The long hand is at the 6 and the short hand between 8 and 9.",
+          "optionPics": {
+            "8:30": {
+              "kind": "clock",
+              "hour": 8.5,
+              "minute": 30
+            },
+            "short hand on the 8": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 30
+            },
+            "9:00": {
+              "kind": "clock",
+              "hour": 9,
+              "minute": 0
+            },
+            "8:00": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 0
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "digital",
+            "h": 8,
+            "m": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digital clock shows the same time as this clock?",
+          "answer": "12:30",
+          "wrong": [
+            {
+              "option": "1:30",
+              "text": "That shows 1:30, half past one."
+            },
+            {
+              "option": "12:00",
+              "text": "That shows 12:00, twelve o'clock."
+            },
+            {
+              "option": "1:00",
+              "text": "That shows 1:00, one o'clock."
+            }
+          ],
+          "right": "12:30. It reads half past twelve.",
+          "optionPics": {
+            "12:30": {
+              "kind": "digital",
+              "h": 12,
+              "m": 30
+            },
+            "1:30": {
+              "kind": "digital",
+              "h": 1,
+              "m": 30
+            },
+            "12:00": {
+              "kind": "digital",
+              "h": 12,
+              "m": 0
+            },
+            "1:00": {
+              "kind": "digital",
+              "h": 1,
+              "m": 0
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 12.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What time does this digital clock show?",
+          "answer": "half past six",
+          "wrong": [
+            {
+              "option": "half past five",
+              "text": "The hour is the number before the dots: 6."
+            },
+            {
+              "option": "six o'clock",
+              "text": ":30 means half past."
+            },
+            {
+              "option": "half past seven",
+              "text": "The hour is the number before the dots: 6."
+            }
+          ],
+          "right": "half past six. The number before the dots is the hour; :30 is half past.",
+          "pic": {
+            "kind": "digital",
+            "h": 6,
+            "m": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows the same time as this digital clock?",
+          "answer": "5:30",
+          "wrong": [
+            {
+              "option": "short hand on the 5",
+              "text": "The long hand is right, but at half past five the short hand is halfway between 5 and 6."
+            },
+            {
+              "option": "4:30",
+              "text": "That shows 4:30, half past four. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "5:00",
+              "text": "That shows 5:00, five o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "5:30. The long hand is at the 6 and the short hand between 5 and 6.",
+          "optionPics": {
+            "5:30": {
+              "kind": "clock",
+              "hour": 5.5,
+              "minute": 30
+            },
+            "short hand on the 5": {
+              "kind": "clock",
+              "hour": 5,
+              "minute": 30
+            },
+            "4:30": {
+              "kind": "clock",
+              "hour": 4.5,
+              "minute": 30
+            },
+            "5:00": {
+              "kind": "clock",
+              "hour": 5,
+              "minute": 0
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "digital",
+            "h": 5,
+            "m": 30
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which clock shows the same time as this digital clock?",
+          "answer": "1:30",
+          "wrong": [
+            {
+              "option": "short hand on the 1",
+              "text": "The long hand is right, but at half past one the short hand is halfway between 1 and 2."
+            },
+            {
+              "option": "2:00",
+              "text": "That shows 2:00, two o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "2:30",
+              "text": "That shows 2:30, half past two. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "1:30. The long hand is at the 6 and the short hand between 1 and 2.",
+          "optionPics": {
+            "1:30": {
+              "kind": "clock",
+              "hour": 1.5,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "short hand on the 1": {
+              "kind": "clock",
+              "hour": 1,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "2:00": {
+              "kind": "clock",
+              "hour": 2,
+              "minute": 0,
+              "nums": "quarter"
+            },
+            "2:30": {
+              "kind": "clock",
+              "hour": 2.5,
+              "minute": 30,
+              "nums": "quarter"
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "digital",
+            "h": 1,
+            "m": 30
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digital clock shows the same time as this clock?",
+          "answer": "3:30",
+          "wrong": [
+            {
+              "option": "4:00",
+              "text": "That shows 4:00, four o'clock."
+            },
+            {
+              "option": "3:00",
+              "text": "That shows 3:00, three o'clock."
+            },
+            {
+              "option": "2:30",
+              "text": "That shows 2:30, half past two."
+            }
+          ],
+          "right": "3:30. It reads half past three.",
+          "optionPics": {
+            "3:30": {
+              "kind": "digital",
+              "h": 3,
+              "m": 30
+            },
+            "4:00": {
+              "kind": "digital",
+              "h": 4,
+              "m": 0
+            },
+            "3:00": {
+              "kind": "digital",
+              "h": 3,
+              "m": 0
+            },
+            "2:30": {
+              "kind": "digital",
+              "h": 2,
+              "m": 30
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 3.5,
+            "minute": 30,
+            "nums": "quarter"
+          }
+        }
+      ]
+    }
+  ]
+}

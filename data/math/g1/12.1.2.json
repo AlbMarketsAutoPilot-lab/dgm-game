@@ -1,0 +1,283 @@
+{
+  "id": "g1-12.1.2",
+  "number": "12.1.2",
+  "name": "Order objects: length and height",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Putting in order",
+      "text": "Find the longest (or tallest) and the shortest first; the other one goes in the middle. From the shortest to the longest is the other way round from the longest to the shortest."
+    },
+    {
+      "heading": "Example",
+      "text": "A giraffe, a horse and a dog: from the tallest, **giraffe, horse, dog**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put A, B and C in order from the shortest to the longest.",
+          "answer": "B, C, A",
+          "wrong": [
+            {
+              "option": "A, C, B",
+              "text": "A comes before C there, but the paintbrush is longer than the crayon. They all start at the line: look where each one ends."
+            },
+            {
+              "option": "A, B, C",
+              "text": "A comes before B there, but the paintbrush is longer than the ribbon. They all start at the line: look where each one ends."
+            },
+            {
+              "option": "C, B, A",
+              "text": "C comes before B there, but the crayon is longer than the ribbon. They all start at the line: look where each one ends."
+            }
+          ],
+          "right": "B, C, A: the ribbon, the crayon, the paintbrush. They all start at the line: look where each one ends.",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "paintbrush",
+                "len": 7,
+                "off": 0
+              },
+              {
+                "t": "ribbon",
+                "len": 3,
+                "off": 0
+              },
+              {
+                "t": "crayon",
+                "len": 5,
+                "off": 0
+              }
+            ],
+            "labels": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put A, B and C in order from the tallest to the shortest.",
+          "answer": "B, A, C",
+          "wrong": [
+            {
+              "option": "C, B, A",
+              "text": "C comes before B there, but the vase is shorter than the tree. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "A, C, B",
+              "text": "C comes before B there, but the vase is shorter than the tree. They all stand on the ground: look where each one ends at the top."
+            },
+            {
+              "option": "C, A, B",
+              "text": "C comes before A there, but the vase is shorter than the lamp. They all stand on the ground: look where each one ends at the top."
+            }
+          ],
+          "right": "B, A, C: the tree, the lamp, the vase. They all stand on the ground: look where each one ends at the top.",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "lamp",
+                "h": 7,
+                "lift": 0
+              },
+              {
+                "t": "tree",
+                "h": 10,
+                "lift": 0
+              },
+              {
+                "t": "vase",
+                "h": 6,
+                "lift": 0
+              }
+            ],
+            "labels": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put A, B and C in order from the longest to the shortest.",
+          "answer": "C, A, B",
+          "wrong": [
+            {
+              "option": "C, B, A",
+              "text": "B comes before A there, but the paintbrush is shorter than the crayon. They do not start at the same place: compare each one from its own start to its own end."
+            },
+            {
+              "option": "A, C, B",
+              "text": "A comes before C there, but the crayon is shorter than the ribbon. They do not start at the same place: compare each one from its own start to its own end."
+            },
+            {
+              "option": "A, B, C",
+              "text": "B comes before C there, but the paintbrush is shorter than the ribbon. They do not start at the same place: compare each one from its own start to its own end."
+            }
+          ],
+          "right": "C, A, B: the ribbon, the crayon, the paintbrush. They do not start at the same place: compare each one from its own start to its own end.",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "crayon",
+                "len": 6,
+                "off": 4
+              },
+              {
+                "t": "paintbrush",
+                "len": 3,
+                "off": 8
+              },
+              {
+                "t": "ribbon",
+                "len": 8,
+                "off": 3
+              }
+            ],
+            "labels": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the second longest?",
+          "answer": "the ribbon",
+          "wrong": [
+            {
+              "option": "the crayon",
+              "text": "The crayon is the longest. They all start at the line: look where each one ends."
+            },
+            {
+              "option": "the chopstick",
+              "text": "The chopstick is the third longest. They all start at the line: look where each one ends."
+            },
+            {
+              "option": "the paintbrush",
+              "text": "The paintbrush is the shortest. They all start at the line: look where each one ends."
+            }
+          ],
+          "right": "the ribbon. In order from the longest: crayon, ribbon, chopstick, paintbrush. They all start at the line: look where each one ends.",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "crayon",
+                "len": 7,
+                "off": 0
+              },
+              {
+                "t": "chopstick",
+                "len": 4,
+                "off": 0
+              },
+              {
+                "t": "ribbon",
+                "len": 5,
+                "off": 0
+              },
+              {
+                "t": "paintbrush",
+                "len": 3,
+                "off": 0
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Put A, B and C in order from the shortest to the tallest.",
+          "answer": "B, A, C",
+          "wrong": [
+            {
+              "option": "A, B, C",
+              "text": "A comes before B there, but the bottle is taller than the tree. One stands on a box: measure each from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "A, C, B",
+              "text": "C comes before B there, but the candle is taller than the tree. One stands on a box: measure each from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "C, A, B",
+              "text": "C comes before A there, but the candle is taller than the bottle. One stands on a box: measure each from its own bottom to its own top, not the box."
+            }
+          ],
+          "right": "B, A, C: the tree, the bottle, the candle. One stands on a box: measure each from its own bottom to its own top, not the box.",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "bottle",
+                "h": 8,
+                "lift": 0
+              },
+              {
+                "t": "tree",
+                "h": 5,
+                "lift": 4
+              },
+              {
+                "t": "candle",
+                "h": 10,
+                "lift": 0
+              }
+            ],
+            "labels": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the second tallest?",
+          "answer": "the lamp",
+          "wrong": [
+            {
+              "option": "the tree",
+              "text": "The tree is the tallest. One stands on a box: measure each from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the vase",
+              "text": "The vase is the third tallest. One stands on a box: measure each from its own bottom to its own top, not the box."
+            },
+            {
+              "option": "the bottle",
+              "text": "The bottle is the shortest. One stands on a box: measure each from its own bottom to its own top, not the box."
+            }
+          ],
+          "right": "the lamp. In order from the tallest: tree, lamp, vase, bottle. One stands on a box: measure each from its own bottom to its own top, not the box.",
+          "pic": {
+            "kind": "heights",
+            "items": [
+              {
+                "t": "vase",
+                "h": 5,
+                "lift": 0
+              },
+              {
+                "t": "tree",
+                "h": 9,
+                "lift": 0
+              },
+              {
+                "t": "lamp",
+                "h": 7,
+                "lift": 4
+              },
+              {
+                "t": "bottle",
+                "h": 3,
+                "lift": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

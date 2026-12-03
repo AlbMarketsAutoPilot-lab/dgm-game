@@ -1,0 +1,655 @@
+{
+  "id": "g1-15.3.1",
+  "number": "15.3.1",
+  "name": "Make halves and fourths",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal parts",
+      "text": "Equal parts are all the same size. A shape cut into 2 equal parts is cut into halves; into 4 equal parts, fourths (also called quarters). Parts of different sizes are not halves or fourths, even when there are 2 or 4 of them."
+    },
+    {
+      "heading": "The whole",
+      "text": "2 halves make the whole shape; 4 fourths make the whole shape. The more equal parts a shape is cut into, the smaller each part: a fourth is smaller than a half of the same shape."
+    },
+    {
+      "heading": "Example",
+      "text": "3 waffles each cut into halves: 2, 4, 6, so **6** halves."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is cut into halves?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 4 equal parts, not 2."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 3 equal parts, not 2."
+            },
+            {
+              "option": "the green shape",
+              "text": "Its 2 parts are not the same size: they are not equal parts."
+            }
+          ],
+          "right": "the purple shape. Its 2 parts are all the same size: they are halves.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    120,
+                    210
+                  ],
+                  [
+                    210,
+                    300
+                  ],
+                  [
+                    300,
+                    390
+                  ],
+                  [
+                    390,
+                    480
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2.6666666666666665
+                    ],
+                    [
+                      0,
+                      2.6666666666666665
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.6666666666666665
+                    ],
+                    [
+                      4,
+                      2.6666666666666665
+                    ],
+                    [
+                      4,
+                      5.333333333333333
+                    ],
+                    [
+                      0,
+                      5.333333333333333
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      5.333333333333333
+                    ],
+                    [
+                      4,
+                      5.333333333333333
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    135,
+                    275
+                  ],
+                  [
+                    275,
+                    495
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "These two pizzas are the same size. Which pizza has more parts?",
+          "answer": "pizza B",
+          "wrong": [
+            {
+              "option": "pizza A",
+              "text": "pizza A has 2 parts and pizza B has 4."
+            },
+            {
+              "option": "the same",
+              "text": "One is cut into 2 equal parts, the other into 4: they are not the same."
+            },
+            {
+              "option": "Cannot tell",
+              "text": "The pizzas are the same size, so you can compare their parts."
+            }
+          ],
+          "right": "pizza B. 4 equal parts are more than 2.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    135,
+                    315
+                  ],
+                  [
+                    315,
+                    495
+                  ]
+                ],
+                "look": "pizza"
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    135,
+                    225
+                  ],
+                  [
+                    225,
+                    315
+                  ],
+                  [
+                    315,
+                    405
+                  ],
+                  [
+                    405,
+                    495
+                  ]
+                ],
+                "look": "pizza"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is cut into fourths?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 3 equal parts, not 4."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has 2 equal parts, not 4."
+            },
+            {
+              "option": "the green shape",
+              "text": "Its 4 parts are not the same size: they are not equal parts."
+            }
+          ],
+          "right": "the pink shape. Its 4 parts are all the same size: they are fourths.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      1,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      8
+                    ],
+                    [
+                      2,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      3,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2.6666666666666665
+                    ],
+                    [
+                      0,
+                      2.6666666666666665
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.6666666666666665
+                    ],
+                    [
+                      4,
+                      2.6666666666666665
+                    ],
+                    [
+                      4,
+                      5.333333333333333
+                    ],
+                    [
+                      0,
+                      5.333333333333333
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      5.333333333333333
+                    ],
+                    [
+                      4,
+                      5.333333333333333
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 8,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1.5,
+                      0
+                    ],
+                    [
+                      1.5,
+                      8
+                    ],
+                    [
+                      1,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      1.5,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      8
+                    ],
+                    [
+                      1.5,
+                      8
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      3,
+                      8
+                    ]
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These two pizzas are the same size. Which pizza has smaller parts?",
+          "answer": "pizza B",
+          "wrong": [
+            {
+              "option": "pizza A",
+              "text": "pizza A is cut into halves: they are bigger than fourths."
+            },
+            {
+              "option": "the same",
+              "text": "One is cut into 2 equal parts, the other into 4: they are not the same."
+            },
+            {
+              "option": "Cannot tell",
+              "text": "The pizzas are the same size, so you can compare their parts."
+            }
+          ],
+          "right": "pizza B. The more equal parts a whole is cut into, the smaller each part: fourths are smaller than halves.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    90,
+                    270
+                  ],
+                  [
+                    270,
+                    450
+                  ]
+                ],
+                "look": "pizza"
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    45,
+                    135
+                  ],
+                  [
+                    135,
+                    225
+                  ],
+                  [
+                    225,
+                    315
+                  ],
+                  [
+                    315,
+                    405
+                  ]
+                ],
+                "look": "pizza"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam cuts 3 pies into halves. How many halves are there?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is for one pie; there are 3."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of pies; each one makes 2 halves."
+            },
+            {
+              "option": "8",
+              "text": "Each pie makes 2: count 2 for each of the 3."
+            }
+          ],
+          "right": "6. Each pie makes 2 halves: 2, 4, 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The fewer equal parts you cut a shape into, the ___ each part is.",
+          "answer": "bigger",
+          "wrong": [
+            {
+              "option": "smaller",
+              "text": "Halves are bigger than fourths of the same whole: fewer parts, bigger parts."
+            },
+            {
+              "option": "the same",
+              "text": "Cut into more equal parts, each part gets smaller."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "For the same whole you can tell: 4 equal parts are smaller than 2."
+            }
+          ],
+          "right": "bigger. 2 equal parts of a whole are bigger than 4."
+        }
+      ]
+    }
+  ]
+}

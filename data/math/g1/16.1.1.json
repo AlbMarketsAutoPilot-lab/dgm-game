@@ -1,0 +1,275 @@
+{
+  "id": "g1-16.1.1",
+  "number": "16.1.1",
+  "name": "Even or odd number of shapes - up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Even and odd",
+      "text": "Pair things up. If every thing has a partner, the number is even; if one is left over, it is odd. Even numbers are doubles, like 9 + 9 = 18; odd numbers are a double and 1 more, like 9 + 9 + 1 = 19."
+    },
+    {
+      "heading": "Pairs",
+      "text": "Things already in pairs show it at once: is one left without a partner? Spread out, circle two at a time, or count them and look at the number. One more changes even to odd and odd to even."
+    },
+    {
+      "heading": "Example",
+      "text": "11 buttons make 5 pairs and 1 left over: **odd**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Pair up the circles. Is the number of circles even or odd?",
+          "answer": "Odd: 4 pairs and 1 left over",
+          "wrong": [
+            {
+              "option": "Even: 5 pairs, none left over",
+              "text": "That would be 10 circles, but there are 9: 9 makes 4 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "Even: 4 pairs, none left over",
+              "text": "That would be 8 circles, but there are 9: 9 makes 4 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "Odd: 5 pairs and 1 left over",
+              "text": "That would be 11 circles, but there are 9: 9 makes 4 pairs and 1 left over, so it is odd."
+            }
+          ],
+          "right": "Odd: 4 pairs and 1 left over. 9 makes 4 pairs and 1 left over, so it is odd.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "circle",
+              "circle",
+              "circle",
+              "circle",
+              "circle"
+            ],
+            "bottom": [
+              "circle",
+              "circle",
+              "circle",
+              "circle"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many pairs can you make with these stars?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is how many stars there are. A pair is 2. 7 makes 3 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "4",
+              "text": "4 pairs need 8 stars. 7 makes 3 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "5",
+              "text": "5 pairs need 10 stars. 7 makes 3 pairs and 1 left over, so it is odd."
+            }
+          ],
+          "right": "3. 7 makes 3 pairs and 1 left over, so it is odd.",
+          "pic": {
+            "kind": "pair",
+            "top": [
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "bottom": [
+              "star",
+              "star",
+              "star"
+            ],
+            "match": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pair up the triangles. Is the number of triangles even or odd?",
+          "answer": "Even: 6 pairs, none left over",
+          "wrong": [
+            {
+              "option": "Even: 5 pairs, none left over",
+              "text": "That would be 10 triangles, but there are 12: 12 makes 6 pairs with none left over, so it is even."
+            },
+            {
+              "option": "Even: 7 pairs, none left over",
+              "text": "That would be 14 triangles, but there are 12: 12 makes 6 pairs with none left over, so it is even."
+            },
+            {
+              "option": "Odd: 5 pairs and 1 left over",
+              "text": "That would be 11 triangles, but there are 12: 12 makes 6 pairs with none left over, so it is even."
+            }
+          ],
+          "right": "Even: 6 pairs, none left over. 12 makes 6 pairs with none left over, so it is even.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 154493
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has these circles. Ana gets 1 more. Is the number of circles even or odd now?",
+          "answer": "Even: 6 pairs, none left over",
+          "wrong": [
+            {
+              "option": "Odd: 5 pairs and 1 left over",
+              "text": "That is before Ana gets 1 more: now there are 12."
+            },
+            {
+              "option": "Even: 5 pairs, none left over",
+              "text": "That would be 10 circles. Ana has 11 and 1 more: 12 makes 6 pairs with none left over, so it is even."
+            },
+            {
+              "option": "Odd: 6 pairs and 1 left over",
+              "text": "That would be 13 circles. Ana has 11 and 1 more: 12 makes 6 pairs with none left over, so it is even."
+            }
+          ],
+          "right": "Even: 6 pairs, none left over. 11 and 1 more is 12: 12 makes 6 pairs with none left over, so it is even.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle",
+                "circle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 190874
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pair up the triangles. Is the number of triangles even or odd?",
+          "answer": "Odd: 6 pairs and 1 left over",
+          "wrong": [
+            {
+              "option": "Even: 6 pairs, none left over",
+              "text": "That would be 12 triangles, but there are 13: 13 makes 6 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "Even: 7 pairs, none left over",
+              "text": "That would be 14 triangles, but there are 13: 13 makes 6 pairs and 1 left over, so it is odd."
+            },
+            {
+              "option": "Odd: 7 pairs and 1 left over",
+              "text": "That would be 15 triangles, but there are 13: 13 makes 6 pairs and 1 left over, so it is odd."
+            }
+          ],
+          "right": "Odd: 6 pairs and 1 left over. 13 makes 6 pairs and 1 left over, so it is odd.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 205470
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many pairs can you make with these triangles?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is how many triangles there are. A pair is 2. 18 makes 9 pairs with none left over, so it is even."
+            },
+            {
+              "option": "2",
+              "text": "2 triangles make one pair. 18 makes 9 pairs with none left over, so it is even."
+            },
+            {
+              "option": "8",
+              "text": "There are more triangles. 18 makes 9 pairs with none left over, so it is even."
+            }
+          ],
+          "right": "9. 18 makes 9 pairs with none left over, so it is even.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle",
+                "triangle"
+              ]
+            ],
+            "bg": "card",
+            "scatter": 454136
+          }
+        }
+      ]
+    }
+  ]
+}

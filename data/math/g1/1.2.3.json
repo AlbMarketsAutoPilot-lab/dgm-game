@@ -1,0 +1,207 @@
+{
+  "id": "g1-1.2.3",
+  "number": "1.2.3",
+  "name": "Put together cubes - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cube trains",
+      "text": "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes."
+    },
+    {
+      "heading": "Cube trains",
+      "text": "One colour shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A train of 20 red cubes and some blue cubes has 23 cubes: count on from twenty, so there are **3** blue cubes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 1 red cube. Tao has 5 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is only Tao's blue cubes. Add Ana's red cubes too: count on from 5, six."
+            },
+            {
+              "option": "7",
+              "text": "1 and 5 make 6, not 7: count on from 1, two, three, four, five, six."
+            },
+            {
+              "option": "8",
+              "text": "1 and 5 make 6, not 8: count on from 1, two, three, four, five, six."
+            }
+          ],
+          "right": "6. 1 and 5 make 6: count on from 1, two, three, four, five, six.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "red",
+                "blue",
+                "blue",
+                "blue",
+                "blue",
+                "blue"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence matches the cubes?",
+          "answer": "5 = 4 + 1",
+          "wrong": [
+            {
+              "option": "7 = 4 + 1",
+              "text": "4 + 1 makes 5, not 7."
+            },
+            {
+              "option": "5 = 3 + 1",
+              "text": "3 + 1 makes 4, not 5."
+            },
+            {
+              "option": "6 = 4 + 1",
+              "text": "4 + 1 makes 5, not 6."
+            }
+          ],
+          "right": "5 = 4 + 1. The picture shows 4 and 1: 4 + 1 = 5, and 5 is the same as 4 + 1.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "yellow",
+                "yellow",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao and Kai have 7 coins in all. Tao has 2. How many coins does Kai have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 7."
+            },
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 7."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many they have together. Take away Tao's 2 to find Kai's."
+            }
+          ],
+          "right": "5. 2 and 5 make 7: count on from 2, three, four, five, six, seven. 7 − 2 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 6 red cubes. Lea has 2 blue cubes. They join them into one train. How many cubes are in the train?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "6 and 2 make 8, not 5: count on from 6, seven, eight."
+            },
+            {
+              "option": "6",
+              "text": "6 is only Mei's red cubes. Add Lea's blue cubes too: count on from 6, seven, eight."
+            },
+            {
+              "option": "7",
+              "text": "6 and 2 make 8, not 7: count on from 6, seven, eight."
+            }
+          ],
+          "right": "8. 6 and 2 make 8: count on from 6, seven, eight."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence matches the cubes?",
+          "answer": "10 = 2 + 8",
+          "wrong": [
+            {
+              "option": "11 = 2 + 8",
+              "text": "2 + 8 makes 10, not 11."
+            },
+            {
+              "option": "10 = 3 + 7",
+              "text": "That is true, but the picture shows 2 and 8."
+            },
+            {
+              "option": "10 = 2 + 7",
+              "text": "2 + 7 makes 9, not 10."
+            }
+          ],
+          "right": "10 = 2 + 8. The picture shows 2 and 8: 2 + 8 = 10, and 10 is the same as 2 + 8.",
+          "pic": {
+            "kind": "cubes",
+            "towers": [
+              [
+                "yellow",
+                "yellow",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red",
+                "red"
+              ]
+            ],
+            "across": true,
+            "slots": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana and Lea have 10 shells in all. Ana has 3. How many shells does Lea have?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "3 and 8 make 11, not 10."
+            },
+            {
+              "option": "9",
+              "text": "3 and 9 make 12, not 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is how many they have together. Take away Ana's 3 to find Lea's."
+            }
+          ],
+          "right": "7. 3 and 7 make 10: count on from 3, four, five, six, seven, eight, nine, ten. 10 − 3 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

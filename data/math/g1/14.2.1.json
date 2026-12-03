@@ -1,0 +1,560 @@
+{
+  "id": "g1-14.2.1",
+  "number": "14.2.1",
+  "name": "Square corners",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Square corners",
+      "text": "A square corner fits the corner of a page exactly. Some corners are wider, some narrower: they are not square corners. A corner pushed inward does not count."
+    },
+    {
+      "heading": "Dot paper",
+      "text": "The shapes are drawn on dots. A side goes from one corner to the next; a vertex is a corner where two sides meet. A closed shape has as many vertices as sides. Count each one once: mark where you start."
+    },
+    {
+      "heading": "Example",
+      "text": "A sheet of paper has **4** square corners; a slice of pizza has none."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the square corners in this shape.",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 counts every vertex; only the corners like the corner of a page are square corners."
+            },
+            {
+              "option": "1",
+              "text": "One of those corners is wider or narrower than the corner of a page: check each one."
+            },
+            {
+              "option": "2",
+              "text": "Check every corner with the corner of a page: only some are square corners."
+            }
+          ],
+          "right": "0. None of its corners fits the corner of a page exactly.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has exactly 1 square corner?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "It has 2 square corners, not 1."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 2 square corners, not 1."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 4 square corners, not 1."
+            }
+          ],
+          "right": "the green shape. It has 1 square corner.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the square corners in this shape.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Check every corner with the corner of a page: only some are square corners."
+            },
+            {
+              "option": "4",
+              "text": "One of those corners is wider or narrower than the corner of a page: check each one."
+            },
+            {
+              "option": "2",
+              "text": "One square corner is missed: check every corner with the corner of a page."
+            }
+          ],
+          "right": "3. 3 square corners fit the corner of a page exactly.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape has exactly 3 square corners?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "It has 1 square corner, not 3."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has no square corner, not 3."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has no square corner, not 3."
+            }
+          ],
+          "right": "the pink shape. It has 3 square corners.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many square corners do shapes A and B have in all?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is only shape A's; add shape B's 2."
+            },
+            {
+              "option": "8",
+              "text": "That counts every vertex: only some are square corners."
+            },
+            {
+              "option": "5",
+              "text": "Check each corner with the corner of a page, in both shapes."
+            }
+          ],
+          "right": "4. Shape A has 2 square corners and shape B has 2 square corners.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these shapes has no square corner at all?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 4 square corners."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has 1 square corner."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 3 square corners."
+            }
+          ],
+          "right": "the pink shape. None of its corners fits the corner of a page.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 5
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

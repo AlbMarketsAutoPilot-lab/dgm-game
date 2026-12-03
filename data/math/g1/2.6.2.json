@@ -1,0 +1,173 @@
+{
+  "id": "g1-2.6.2",
+  "number": "2.6.2",
+  "name": "Subtract 1 or 2 by counting back - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting back",
+      "text": "To take away 1 or 2, start at the first number and count back: say the number just before it, then the one before that. The last number you say is what is left."
+    },
+    {
+      "heading": "Jumping back",
+      "text": "Each jump back on a number line is one less. Start at the first number and jump back once for each number you take away: where you land is what is left."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Example",
+      "text": "12 − 2: start at twelve and count back eleven, ten. 12 − 2 = **10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 6. Count back 1. Where do you stop?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "6 take away 1 leaves 5, not 2: count back from 6, five."
+            },
+            {
+              "option": "3",
+              "text": "6 take away 1 leaves 5, not 3: count back from 6, five."
+            },
+            {
+              "option": "4",
+              "text": "6 take away 1 leaves 5, not 4: count back from 6, five."
+            }
+          ],
+          "right": "5. 6 take away 1 leaves 5: count back from 6, five.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 6. Count back 2. Where do you stop?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "6 take away 2 leaves 4, not 5: count back from 6, five, four."
+            },
+            {
+              "option": "6",
+              "text": "6 is where you start. Take away 2: count back from 6, five, four."
+            },
+            {
+              "option": "7",
+              "text": "6 take away 2 leaves 4, not 7: count back from 6, five, four."
+            }
+          ],
+          "right": "4. 6 take away 2 leaves 4: count back from 6, five, four.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 = 9 − ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "9 − 0 = 9, not 8."
+            },
+            {
+              "option": "2",
+              "text": "9 − 2 = 7, not 8."
+            },
+            {
+              "option": "3",
+              "text": "9 − 3 = 6, not 8."
+            }
+          ],
+          "right": "1. 9 − 1 = 8, so 8 = 9 − 1: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 = 8 − ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "8 − 3 = 5, not 6."
+            },
+            {
+              "option": "4",
+              "text": "8 − 4 = 4, not 6."
+            },
+            {
+              "option": "5",
+              "text": "8 − 5 = 3, not 6."
+            }
+          ],
+          "right": "2. 8 − 2 = 6, so 6 = 8 − 2: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction sentence does the number line show?",
+          "answer": "9 − 1 = 8",
+          "wrong": [
+            {
+              "option": "9 − 2 = 8",
+              "text": "9 take away 2 leaves 7, not 8."
+            },
+            {
+              "option": "9 − 8 = 1",
+              "text": "9 − 8 = 1 is true, but the number line shows 9 take away 1."
+            },
+            {
+              "option": "10 − 1 = 8",
+              "text": "10 take away 1 leaves 9, not 8."
+            }
+          ],
+          "right": "9 − 1 = 8. The number line shows 9 take away 1, and that leaves 8.",
+          "pic": {
+            "kind": "hops",
+            "start": 9,
+            "n": 1,
+            "back": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 9 on the number line. Jump back 2. Where do you land?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "9 take away 2 leaves 7, not 8: count back from 9, eight, seven."
+            },
+            {
+              "option": "9",
+              "text": "9 is where you start. Take away 2: count back from 9, eight, seven."
+            },
+            {
+              "option": "10",
+              "text": "9 take away 2 leaves 7, not 10: count back from 9, eight, seven."
+            }
+          ],
+          "right": "7. 9 take away 2 leaves 7: count back from 9, eight, seven.",
+          "pic": {
+            "kind": "hops",
+            "start": 9,
+            "n": 0
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "g1-7.1.1",
+  "number": "7.1.1",
+  "name": "Count groups of ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Groups of ten",
+      "text": "Ten ones make a ten. Count groups of ten by tens: ten, twenty, thirty … one hundred, one hundred ten, one hundred twenty. How many groups there are is how many tens."
+    },
+    {
+      "heading": "Example",
+      "text": "Three bags of 10 marbles: ten, twenty, **thirty** marbles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each row has 10 stars. How many tens, and how many stars in all?",
+          "answer": "6 tens, 60",
+          "wrong": [
+            {
+              "option": "6 tens, 6",
+              "text": "There are 6 tens, but each ten is 10 stars, not 1. Count by tens: ten, twenty, thirty, forty, fifty, sixty."
+            },
+            {
+              "option": "5 tens, 50",
+              "text": "You left out a row. Count every row by tens: ten, twenty, thirty, forty, fifty, sixty."
+            },
+            {
+              "option": "7 tens, 70",
+              "text": "There are only 6 rows. Count each row once, by tens: ten, twenty, thirty, forty, fifty, sixty."
+            }
+          ],
+          "right": "6 tens, 60. Count the rows by tens: ten, twenty, thirty, forty, fifty, sixty.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "star",
+            "n": 60
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 8 bags. Each bag holds 10 hearts. How many hearts does Tao have?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the number of bags. Each bag holds 10 hearts: count by tens."
+            },
+            {
+              "option": "90",
+              "text": "That is 9 tens: one bag too many. Count 8 tens."
+            },
+            {
+              "option": "18",
+              "text": "That adds 10 to 8. There are 8 bags of ten: count 8 tens."
+            }
+          ],
+          "right": "80. 8 bags of ten: count by tens, ten, twenty, thirty, forty, fifty, sixty, seventy, eighty."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each rod has 10 cubes. How many tens, and how many cubes in all?",
+          "answer": "9 tens, 90",
+          "wrong": [
+            {
+              "option": "8 tens, 80",
+              "text": "You left out a rod. Count every rod by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety."
+            },
+            {
+              "option": "9 tens, 9",
+              "text": "There are 9 tens, but each ten is 10 cubes, not 1. Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety."
+            },
+            {
+              "option": "10 tens, 100",
+              "text": "There are only 9 rods. Count each rod once, by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety."
+            }
+          ],
+          "right": "9 tens, 90. Count the rods by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 9,
+            "ones": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens make 70?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 tens make 60, not 70."
+            },
+            {
+              "option": "8",
+              "text": "8 tens make 80, not 70."
+            },
+            {
+              "option": "1",
+              "text": "One ten is 10, not 70."
+            }
+          ],
+          "right": "7. Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy. That is 7 tens."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 10 bags. Each bag holds 10 cubes. How many cubes does Ana have?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "That is 11 tens: one bag too many. Count 10 tens."
+            },
+            {
+              "option": "90",
+              "text": "That is 9 tens: one bag is left out. Count 10 tens."
+            },
+            {
+              "option": "10",
+              "text": "10 is the number of bags. Each bag holds 10 cubes: count by tens."
+            }
+          ],
+          "right": "100. 10 bags of ten: count by tens, ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many tens make 110?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 tens make 100, not 110."
+            },
+            {
+              "option": "110",
+              "text": "110 is the number itself. Count by tens up to 110 and count how many tens you say."
+            },
+            {
+              "option": "1",
+              "text": "One ten is 10, not 110."
+            }
+          ],
+          "right": "11. Count by tens: ten, twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety, one hundred, one hundred ten. That is 11 tens."
+        }
+      ]
+    }
+  ]
+}

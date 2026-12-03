@@ -1,0 +1,298 @@
+{
+  "id": "g1-1.2.6",
+  "number": "1.2.6",
+  "name": "Addition sentences up to 10: what does the model show?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Models",
+      "text": "A model shows a sentence: a number line (start at the dot, one jump for each number added), a ten frame or cube train (one colour for each part), or two groups. Its two parts are the sentence's numbers, in the same order."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence does the model show?",
+          "answer": "6 = 1 + 5",
+          "wrong": [
+            {
+              "option": "6 = 1 + 6",
+              "text": "1 + 6 makes 7, not 6."
+            },
+            {
+              "option": "6 = 2 + 5",
+              "text": "2 + 5 makes 7, not 6."
+            },
+            {
+              "option": "5 = 1 + 5",
+              "text": "1 + 5 makes 6, not 5."
+            }
+          ],
+          "right": "6 = 1 + 5. The picture shows 1 and 5: 1 + 5 = 6, and 6 is the same as 1 + 5.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "coin"
+            ],
+            "b": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence does the model show?",
+          "answer": "4 = 2 + 2",
+          "wrong": [
+            {
+              "option": "4 = 1 + 2",
+              "text": "1 + 2 makes 3, not 4."
+            },
+            {
+              "option": "4 = 3 + 1",
+              "text": "That is true, but the picture shows 2 and 2."
+            },
+            {
+              "option": "3 = 2 + 2",
+              "text": "2 + 2 makes 4, not 3."
+            }
+          ],
+          "right": "4 = 2 + 2. The picture shows 2 and 2: 2 + 2 = 4, and 4 is the same as 2 + 2.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence does the model show?",
+          "answer": "7 = 2 + 5",
+          "wrong": [
+            {
+              "option": "7 = 3 + 4",
+              "text": "That is true, but the picture shows 2 and 5."
+            },
+            {
+              "option": "9 = 2 + 5",
+              "text": "2 + 5 makes 7, not 9."
+            },
+            {
+              "option": "7 = 2 + 6",
+              "text": "2 + 6 makes 8, not 7."
+            }
+          ],
+          "right": "7 = 2 + 5. The picture shows 2 and 5: 2 + 5 = 7, and 7 is the same as 2 + 5.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "coin",
+              "coin"
+            ],
+            "b": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence does the model show?",
+          "answer": "6 = 2 + 4",
+          "wrong": [
+            {
+              "option": "5 = 2 + 4",
+              "text": "2 + 4 makes 6, not 5."
+            },
+            {
+              "option": "7 = 2 + 4",
+              "text": "2 + 4 makes 6, not 7."
+            },
+            {
+              "option": "6 = 3 + 3",
+              "text": "That is true, but the picture shows 2 and 4."
+            }
+          ],
+          "right": "6 = 2 + 4. The picture shows 2 and 4: 2 + 4 = 6, and 6 is the same as 2 + 4.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 5 + 3 = 8?",
+          "answer": "a ten frame: 5 and 3",
+          "wrong": [
+            {
+              "option": "a ten frame: 3 and 3",
+              "text": "It shows 3 and 3: 3 + 3, not 5 + 3."
+            },
+            {
+              "option": "a ten frame: 5 and 4",
+              "text": "It shows 5 and 4: 5 + 4, not 5 + 3."
+            },
+            {
+              "option": "a ten frame: 6 and 2",
+              "text": "It shows 6 and 2: 6 + 2, not 5 + 3."
+            }
+          ],
+          "right": "a ten frame: 5 and 3. It shows 5 and 3: 5 + 3 = 8.",
+          "optionPics": {
+            "a ten frame: 5 and 3": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null
+              ]
+            },
+            "a ten frame: 3 and 3": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            "a ten frame: 5 and 4": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                null
+              ]
+            },
+            "a ten frame: 6 and 2": {
+              "kind": "frame",
+              "cells": [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "mooncake",
+                "mooncake",
+                null,
+                null
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 3 + 5 = 8?",
+          "answer": "a number line: from 3, 5 jumps",
+          "wrong": [
+            {
+              "option": "a number line: from 5, 5 jumps",
+              "text": "It shows 5 and 5: 5 + 5, not 3 + 5."
+            },
+            {
+              "option": "a number line: from 4, 4 jumps",
+              "text": "It shows 4 and 4: 4 + 4, not 3 + 5."
+            },
+            {
+              "option": "a number line: from 3, 4 jumps",
+              "text": "It shows 3 and 4: 3 + 4, not 3 + 5."
+            }
+          ],
+          "right": "a number line: from 3, 5 jumps. It shows 3 and 5: 3 + 5 = 8.",
+          "optionPics": {
+            "a number line: from 3, 5 jumps": {
+              "kind": "hops",
+              "start": 3,
+              "n": 5
+            },
+            "a number line: from 5, 5 jumps": {
+              "kind": "hops",
+              "start": 5,
+              "n": 5
+            },
+            "a number line: from 4, 4 jumps": {
+              "kind": "hops",
+              "start": 4,
+              "n": 4
+            },
+            "a number line: from 3, 4 jumps": {
+              "kind": "hops",
+              "start": 3,
+              "n": 4
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

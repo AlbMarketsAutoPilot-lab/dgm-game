@@ -1,0 +1,163 @@
+{
+  "id": "g1-2.8.3",
+  "number": "2.8.3",
+  "name": "Word problems with change unknown - up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "How many were added?",
+      "text": "When a story tells how many there were at first and how many there are at the end, count on from the first number to the end: how many numbers you count on is how many were added."
+    },
+    {
+      "heading": "How many were taken?",
+      "text": "When a story tells how many there were at first and how many are left, find how many were taken: count back from the first number to what is left, or think addition."
+    },
+    {
+      "heading": "Example",
+      "text": "Ana has 11 shells and finds some more. Now Ana has 14. Count on from eleven: twelve, thirteen, fourteen. Ana found **3**: 11 + 3 = 14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There is 1 bird on a branch. Some more fly to the branch. Now there are 6 birds. How many birds flew to the branch?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1 and 3 make 4, not 6. Count on from 1 to 6: two, three, four, five, six."
+            },
+            {
+              "option": "4",
+              "text": "1 and 4 make 5, not 6. Count on from 1 to 6: two, three, four, five, six."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many there are at the end. To find how many were added, count on from 1 to 6: two, three, four, five, six."
+            }
+          ],
+          "right": "5. Count on from 1 to 6: two, three, four, five, six: that is 5 numbers. 1 + 5 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 5 lanterns. Tao loses some. Now Tao has 2. How many lanterns did Tao lose?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "2 and 1 make 3, not 5."
+            },
+            {
+              "option": "2",
+              "text": "2 is how many are left. Find how many were taken: 2 and 3 make 5, so 5 − 2 = 3."
+            },
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 5."
+            }
+          ],
+          "right": "3. 2 and 3 make 5, so 5 − 2 = 3: count back from 5 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 2 coins in a box. Tao puts in some more. Now there are 7. How many coins did Tao put in?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 7. Count on from 2 to 7: three, four, five, six, seven."
+            },
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 7. Count on from 2 to 7: three, four, five, six, seven."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many there are at the end. To find how many were added, count on from 2 to 7: three, four, five, six, seven."
+            }
+          ],
+          "right": "5. Count on from 2 to 7: three, four, five, six, seven: that is 5 numbers. 2 + 5 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 9 stickers. Tao gives some to Mei. Now Tao has 2. How many stickers did Tao give away?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 4 make 6, not 9."
+            },
+            {
+              "option": "5",
+              "text": "2 and 5 make 7, not 9."
+            },
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 9."
+            }
+          ],
+          "right": "7. 2 and 7 make 9, so 9 − 2 = 7: count back from 9 to 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao and Lea have 9 lanterns in all. Tao has 2. How many lanterns does Lea have?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "2 and 6 make 8, not 9."
+            },
+            {
+              "option": "8",
+              "text": "2 and 8 make 10, not 9."
+            },
+            {
+              "option": "9",
+              "text": "9 is how many they have together. Take away Tao's 2 to find Lea's."
+            }
+          ],
+          "right": "7. 2 and 7 make 9: count on from 2, three, four, five, six, seven, eight, nine. 9 − 2 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 10 shells. Ana loses some. Now Ana has 3. How many shells did Ana lose?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "3 and 8 make 11, not 10."
+            },
+            {
+              "option": "9",
+              "text": "3 and 9 make 12, not 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is how many there were at first. 3 and 7 make 10, so 10 − 3 = 7."
+            }
+          ],
+          "right": "7. 3 and 7 make 10, so 10 − 3 = 7: count back from 10 to 3.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

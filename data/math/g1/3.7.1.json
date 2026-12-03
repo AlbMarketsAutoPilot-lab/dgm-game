@@ -1,0 +1,153 @@
+{
+  "id": "g1-3.7.1",
+  "number": "3.7.1",
+  "name": "Sort addition facts - sums up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Kinds of facts",
+      "text": "A doubles fact adds a number to itself, like 11 + 11. A doubles-plus-one fact adds two numbers next to each other, like 11 + 12. A way to make a number is any pair that adds up to it."
+    },
+    {
+      "heading": "Which is not a way?",
+      "text": "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not."
+    },
+    {
+      "heading": "Example",
+      "text": "13 + 13 is a doubles fact, 13 + 14 is a doubles-plus-one fact, and 20 + 6 is a way to make **26**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is a doubles fact?",
+          "answer": "7 + 7 = 14",
+          "wrong": [
+            {
+              "option": "8 + 3 = 11",
+              "text": "8 + 3 = 11 is true, but 8 and 3 are not the same number: it is not a double."
+            },
+            {
+              "option": "10 + 4 = 14",
+              "text": "10 + 4 = 14 is true, but 10 and 4 are not the same number: it is not a double."
+            },
+            {
+              "option": "8 + 9 = 17",
+              "text": "8 + 9 = 17 is true, but 8 and 9 are not the same number: it is not a double."
+            }
+          ],
+          "right": "7 + 7 = 14. 7 is added to itself: that is a double."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is a doubles-plus-one fact?",
+          "answer": "6 + 7 = 13",
+          "wrong": [
+            {
+              "option": "7 + 10 = 17",
+              "text": "7 and 10 are 3 apart, not next to each other: it is not a double plus one."
+            },
+            {
+              "option": "5 + 7 = 12",
+              "text": "5 and 7 are 2 apart, not next to each other: it is not a double plus one."
+            },
+            {
+              "option": "8 + 11 = 19",
+              "text": "8 and 11 are 3 apart, not next to each other: it is not a double plus one."
+            }
+          ],
+          "right": "6 + 7 = 13. 6 + 6 = 12, and 6 + 7 is 1 more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is a way to make 15?",
+          "answer": "7 + 8",
+          "wrong": [
+            {
+              "option": "3 + 10",
+              "text": "3 + 10 makes 13, not 15."
+            },
+            {
+              "option": "10 + 2",
+              "text": "10 + 2 makes 12, not 15."
+            },
+            {
+              "option": "4 + 9",
+              "text": "4 + 9 makes 13, not 15."
+            }
+          ],
+          "right": "7 + 8. 7 + 8 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is a doubles fact?",
+          "answer": "8 + 8 = 16",
+          "wrong": [
+            {
+              "option": "6 + 8 = 14",
+              "text": "6 + 8 = 14 is true, but 6 and 8 are not the same number: it is not a double."
+            },
+            {
+              "option": "9 + 7 = 16",
+              "text": "9 + 7 = 16 is true, but 9 and 7 are not the same number: it is not a double."
+            },
+            {
+              "option": "10 + 6 = 16",
+              "text": "10 + 6 = 16 is true, but 10 and 6 are not the same number: it is not a double."
+            }
+          ],
+          "right": "8 + 8 = 16. 8 is added to itself: that is a double."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is a doubles-plus-one fact?",
+          "answer": "9 + 10 = 19",
+          "wrong": [
+            {
+              "option": "6 + 9 = 15",
+              "text": "6 and 9 are 3 apart, not next to each other: it is not a double plus one."
+            },
+            {
+              "option": "10 + 10 = 20",
+              "text": "That is a double, not a double plus one."
+            },
+            {
+              "option": "9 + 11 = 20",
+              "text": "9 and 11 are 2 apart, not next to each other: it is not a double plus one."
+            }
+          ],
+          "right": "9 + 10 = 19. 9 + 9 = 18, and 9 + 10 is 1 more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is a way to make 16?",
+          "answer": "6 + 10",
+          "wrong": [
+            {
+              "option": "3 + 10",
+              "text": "3 + 10 makes 13, not 16."
+            },
+            {
+              "option": "7 + 6",
+              "text": "7 + 6 makes 13, not 16."
+            },
+            {
+              "option": "7 + 8",
+              "text": "7 + 8 makes 15, not 16."
+            }
+          ],
+          "right": "6 + 10. 6 + 10 = 16."
+        }
+      ]
+    }
+  ]
+}

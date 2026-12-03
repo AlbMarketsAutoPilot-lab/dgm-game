@@ -1,0 +1,149 @@
+{
+  "id": "g1-10.3.3",
+  "number": "10.3.3",
+  "name": "Add a two-digit and a one-digit number - without regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with place value",
+      "text": "Add the tens, then the ones, then put them together. If the ones make 10 or more, add that new ten to the tens. To find a missing number or digit, try an answer and check the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "110 and 5 more: the ones make 5 and the tens stay, so **115**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "45 + 2 = ___",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "2 is 2 ones, not 2 tens. The ones 5 + 2 = 7, and the 4 tens stay: 47."
+            },
+            {
+              "option": "46",
+              "text": "That is one too few. The ones 5 + 2 = 7, and the 4 tens stay: 47."
+            },
+            {
+              "option": "57",
+              "text": "That is one ten too many. The ones 5 + 2 = 7, and the 4 tens stay: 47."
+            }
+          ],
+          "right": "47. The ones 5 + 2 = 7, and the 4 tens stay: 47."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 + 51 = ___",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "That is one ten too few. The ones 1 + 7 = 8, and the 5 tens stay: 58."
+            },
+            {
+              "option": "59",
+              "text": "That is one too many. The ones 1 + 7 = 8, and the 5 tens stay: 58."
+            },
+            {
+              "option": "57",
+              "text": "That is one too few. The ones 1 + 7 = 8, and the 5 tens stay: 58."
+            }
+          ],
+          "right": "58. The ones 1 + 7 = 8, and the 5 tens stay: 58."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "53 + ___ = 58",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "53 + 6 = 59, not 58."
+            },
+            {
+              "option": "15",
+              "text": "53 + 15 = 68, not 58."
+            },
+            {
+              "option": "4",
+              "text": "53 + 4 = 57, not 58."
+            }
+          ],
+          "right": "5. 53 + 5 = 58: the ones 3 + 5 = 8, and the 5 tens stay: 58."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition has a sum of 48?",
+          "answer": "45 + 3",
+          "wrong": [
+            {
+              "option": "46 + 3",
+              "text": "46 + 3 = 49, not 48."
+            },
+            {
+              "option": "35 + 3",
+              "text": "35 + 3 = 38, not 48."
+            },
+            {
+              "option": "44 + 3",
+              "text": "44 + 3 = 47, not 48."
+            }
+          ],
+          "right": "45 + 3. The ones 5 + 3 = 8, and the 4 tens stay: 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 2 = 66",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "63 + 2 = 65, not 66."
+            },
+            {
+              "option": "54",
+              "text": "54 + 2 = 56, not 66."
+            },
+            {
+              "option": "65",
+              "text": "65 + 2 = 67, not 66."
+            }
+          ],
+          "right": "64. 64 + 2 = 66: the ones 4 + 2 = 6, and the 6 tens stay: 66."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 4___ + 5 = 48",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "42 + 5 = 47, not 48."
+            },
+            {
+              "option": "8",
+              "text": "48 + 5 = 53, not 48."
+            },
+            {
+              "option": "5",
+              "text": "45 + 5 = 50, not 48."
+            }
+          ],
+          "right": "3. 43 + 5 = 48: the ones 3 + 5 = 8, and the 4 tens stay: 48."
+        }
+      ]
+    }
+  ]
+}

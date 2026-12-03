@@ -1,0 +1,149 @@
+{
+  "id": "g1-7.5.1",
+  "number": "7.5.1",
+  "name": "More sequences up to 120 - count up by 1 and 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sequences",
+      "text": "Find the step: look at two numbers side by side. Counting up by 1, each number is one more; by 10, ten more, and the ones stay the same. A missing number is one step more than the number before it."
+    },
+    {
+      "heading": "Example",
+      "text": "1, 2, ___, 4: the step is 1, so the missing number is **3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The numbers count up by the same step. Which numbers are missing? 61, 62, ___, 64, ___",
+          "answer": "63, 65",
+          "wrong": [
+            {
+              "option": "81, 101",
+              "text": "The step is 1, not 10: look at two numbers side by side."
+            },
+            {
+              "option": "64, 66",
+              "text": "Each missing number is 1 more than the one before it."
+            },
+            {
+              "option": "65, 67",
+              "text": "Count up 1 at a time from 61."
+            }
+          ],
+          "right": "63, 65. The step is 1: sixty-one, sixty-two, sixty-three, sixty-four, sixty-five."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list counts up by 10?",
+          "answer": "41, 51, 61, 71",
+          "wrong": [
+            {
+              "option": "41, 42, 43, 44",
+              "text": "This list counts up by 1."
+            },
+            {
+              "option": "41, 61, 71, 81",
+              "text": "This list skips 51."
+            },
+            {
+              "option": "41, 51, 62, 72",
+              "text": "After 51 this list jumps 11."
+            }
+          ],
+          "right": "41, 51, 61, 71. Each number is 10 more than the one before."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The numbers count up by the same step. Which numbers are missing? 37, ___, 57, 67, ___",
+          "answer": "47, 77",
+          "wrong": [
+            {
+              "option": "46, 76",
+              "text": "Each missing number is 10 more than the one before it."
+            },
+            {
+              "option": "38, 41",
+              "text": "The step is 10, not 1: look at two numbers side by side."
+            },
+            {
+              "option": "57, 87",
+              "text": "Count up 10 at a time from 37."
+            }
+          ],
+          "right": "47, 77. The step is 10: thirty-seven, forty-seven, fifty-seven, sixty-seven, seventy-seven."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list counts up by 1?",
+          "answer": "101, 102, 103, 104",
+          "wrong": [
+            {
+              "option": "101, 102, 104, 105",
+              "text": "After 102 this list jumps 2."
+            },
+            {
+              "option": "101, 103, 104, 105",
+              "text": "This list skips 102."
+            },
+            {
+              "option": "101, 111, 121, 131",
+              "text": "This list counts up by 10."
+            }
+          ],
+          "right": "101, 102, 103, 104. Each number is 1 more than the one before."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The numbers count up by the same step. Which numbers are missing? 52, 62, ___, 82, ___, ___",
+          "answer": "72, 92, 102",
+          "wrong": [
+            {
+              "option": "73, 93, 103",
+              "text": "Each missing number is 10 more than the one before it."
+            },
+            {
+              "option": "71, 91, 101",
+              "text": "Each missing number is 10 more than the one before it."
+            },
+            {
+              "option": "54, 56, 57",
+              "text": "The step is 10, not 1: look at two numbers side by side."
+            }
+          ],
+          "right": "72, 92, 102. The step is 10: fifty-two, sixty-two, seventy-two, eighty-two, ninety-two, one hundred two."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The numbers count up by the same step. Which numbers are missing? 98, 99, ___, 101, ___, ___",
+          "answer": "100, 102, 103",
+          "wrong": [
+            {
+              "option": "101, 103, 104",
+              "text": "Each missing number is 1 more than the one before it."
+            },
+            {
+              "option": "118, 138, 148",
+              "text": "The step is 1, not 10: look at two numbers side by side."
+            },
+            {
+              "option": "102, 104, 105",
+              "text": "Count up 1 at a time from 98."
+            }
+          ],
+          "right": "100, 102, 103. The step is 1: ninety-eight, ninety-nine, one hundred, one hundred one, one hundred two, one hundred three."
+        }
+      ]
+    }
+  ]
+}

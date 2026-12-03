@@ -1,0 +1,260 @@
+{
+  "id": "g1-16.2.1",
+  "number": "16.2.1",
+  "name": "Write addition sentences for arrays",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has equal rows and equal columns. Add the number in a row once for each row, or the number in a column once for each column. Both ways give the same total: 2 rows of 6 make 6 + 6 = 12, and the 6 columns of 2 make 12 too."
+    },
+    {
+      "heading": "How many in each row",
+      "text": "When a number of things is put in equal rows, find the number for each row that adds up to the total, once for every row."
+    },
+    {
+      "heading": "Example",
+      "text": "6 rows of 2 shells: **12** shells."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence adds the rows of this array?",
+          "answer": "3 + 3 + 3 = 9",
+          "wrong": [
+            {
+              "option": "3 + 3 = 6",
+              "text": "That leaves out a row: 3 rows of 3."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "That is one row too many: 3 rows of 3."
+            },
+            {
+              "option": "4 + 4 + 4 = 12",
+              "text": "Each row has 3, not 4: 3 rows of 3."
+            }
+          ],
+          "right": "3 + 3 + 3 = 9. There are 3 rows of 3: add 3 three times.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many coins are in this array?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is one row too many. 3 rows of 4: 4 + 4 + 4 = 12."
+            },
+            {
+              "option": "7",
+              "text": "3 + 4 adds one row and one column. 3 rows of 4: 4 + 4 + 4 = 12."
+            },
+            {
+              "option": "13",
+              "text": "Count again. 3 rows of 4: 4 + 4 + 4 = 12."
+            }
+          ],
+          "right": "12. 3 rows of 4: 4 + 4 + 4 = 12.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence adds the columns of this array?",
+          "answer": "3 + 3 + 3 = 9",
+          "wrong": [
+            {
+              "option": "2 + 2 + 2 = 6",
+              "text": "Each column has 3, not 2: 3 columns of 3."
+            },
+            {
+              "option": "4 + 4 + 4 = 12",
+              "text": "Each column has 3, not 4: 3 columns of 3."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "That is one column too many: 3 columns of 3."
+            }
+          ],
+          "right": "3 + 3 + 3 = 9. There are 3 columns of 3: add 3 three times.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An array has 5 rows with 3 hearts in each row. Which addition sentence tells how many hearts there are?",
+          "answer": "3 + 3 + 3 + 3 + 3 = 15",
+          "wrong": [
+            {
+              "option": "5 + 3 = 8",
+              "text": "That adds one row and one column. Add 3 for each of the 5 rows."
+            },
+            {
+              "option": "4 + 4 + 4 + 4 + 4 = 20",
+              "text": "Each row has 3, not 4."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "That is 4 rows. There are 5."
+            }
+          ],
+          "right": "3 + 3 + 3 + 3 + 3 = 15. Add 3 once for each of the 5 rows."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many hearts are in this array?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "5 + 5 adds one row and one column. 5 rows of 5: 5 + 5 + 5 + 5 + 5 = 25."
+            },
+            {
+              "option": "26",
+              "text": "Count again. 5 rows of 5: 5 + 5 + 5 + 5 + 5 = 25."
+            },
+            {
+              "option": "24",
+              "text": "Count again. 5 rows of 5: 5 + 5 + 5 + 5 + 5 = 25."
+            }
+          ],
+          "right": "25. 5 rows of 5: 5 + 5 + 5 + 5 + 5 = 25.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana puts 10 circles in 2 equal rows. How many circles are in each row?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number of rows. 5 + 5 = 10."
+            },
+            {
+              "option": "8",
+              "text": "Find the number for each row: 5 + 5 = 10."
+            },
+            {
+              "option": "4",
+              "text": "2 rows of 4 make 4 + 4 = 8, not 10."
+            }
+          ],
+          "right": "5. 5 + 5 = 10: 2 rows of 5."
+        }
+      ]
+    }
+  ]
+}

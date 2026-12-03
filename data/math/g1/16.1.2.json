@@ -1,0 +1,155 @@
+{
+  "id": "g1-16.1.2",
+  "number": "16.1.2",
+  "name": "Identify even and odd numbers - up to 20",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Even and odd",
+      "text": "Pair things up. If every thing has a partner, the number is even; if one is left over, it is odd. Even numbers are doubles, like 9 + 9 = 18; odd numbers are a double and 1 more, like 9 + 9 + 1 = 19."
+    },
+    {
+      "heading": "Lists and counts",
+      "text": "To find the even or odd numbers in a list, check each number. To count the even numbers from one number to another, say them all, then count only the even ones."
+    },
+    {
+      "heading": "Example",
+      "text": "From 21 to 25: 22 and 24 are even, so **2** even numbers."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is 9 even or odd?",
+          "answer": "Odd: 4 + 4 + 1",
+          "wrong": [
+            {
+              "option": "Odd: 3 + 3 + 1",
+              "text": "3 + 3 + 1 is 7, not 9. 9 = 4 + 4 + 1, so it is odd."
+            },
+            {
+              "option": "Odd: 5 + 5 + 1",
+              "text": "5 + 5 + 1 is 11, not 9. 9 = 4 + 4 + 1, so it is odd."
+            },
+            {
+              "option": "Even: 4 + 4",
+              "text": "4 + 4 is 8, not 9. 9 = 4 + 4 + 1, so it is odd."
+            }
+          ],
+          "right": "Odd: 4 + 4 + 1. 9 = 4 + 4 + 1, so it is odd."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is odd?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 = 3 + 3, so it is even."
+            },
+            {
+              "option": "2",
+              "text": "2 = 1 + 1, so it is even."
+            },
+            {
+              "option": "4",
+              "text": "4 = 2 + 2, so it is even."
+            }
+          ],
+          "right": "9. 9 = 4 + 4 + 1, so it is odd.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is 14 even or odd?",
+          "answer": "Even: 7 + 7",
+          "wrong": [
+            {
+              "option": "Even: 6 + 6",
+              "text": "6 + 6 is 12, not 14. 14 = 7 + 7, so it is even."
+            },
+            {
+              "option": "Even: 8 + 8",
+              "text": "8 + 8 is 16, not 14. 14 = 7 + 7, so it is even."
+            },
+            {
+              "option": "Odd: 7 + 7 + 1",
+              "text": "7 + 7 + 1 is 15, not 14. 14 = 7 + 7, so it is even."
+            }
+          ],
+          "right": "Even: 7 + 7. 14 = 7 + 7, so it is even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is odd?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 = 9 + 9, so it is even."
+            },
+            {
+              "option": "16",
+              "text": "16 = 8 + 8, so it is even."
+            },
+            {
+              "option": "14",
+              "text": "14 = 7 + 7, so it is even."
+            }
+          ],
+          "right": "17. 17 = 8 + 8 + 1, so it is odd.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list has only odd numbers?",
+          "answer": "5, 13, 17",
+          "wrong": [
+            {
+              "option": "5, 13, 14",
+              "text": "14 = 7 + 7, so it is even: this list has an even number."
+            },
+            {
+              "option": "5, 12, 17",
+              "text": "12 = 6 + 6, so it is even: this list has an even number."
+            },
+            {
+              "option": "13, 17, 18",
+              "text": "18 = 9 + 9, so it is even: this list has an even number."
+            }
+          ],
+          "right": "5, 13, 17. 17 = 8 + 8 + 1, so it is odd. 13 = 6 + 6 + 1, so it is odd. 5 = 2 + 2 + 1, so it is odd."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many odd numbers are there from 10 to 15?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is all the numbers from 10 to 15. Only the odd ones: 11, 13, 15."
+            },
+            {
+              "option": "4",
+              "text": "Count again: 11, 13, 15."
+            },
+            {
+              "option": "2",
+              "text": "Count again: 11, 13, 15."
+            }
+          ],
+          "right": "3. The odd numbers are 11, 13, 15."
+        }
+      ]
+    }
+  ]
+}

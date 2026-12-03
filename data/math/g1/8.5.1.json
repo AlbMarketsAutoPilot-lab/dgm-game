@@ -1,0 +1,149 @@
+{
+  "id": "g1-8.5.1",
+  "number": "8.5.1",
+  "name": "Build and break apart two-digit numbers - without models",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones",
+      "text": "A two-digit number is tens and ones: the first digit tells the tens, the second the ones. 30 and 6 more is written 36, never 306. The 3 is worth 30; the 6 is worth 6."
+    },
+    {
+      "heading": "Example",
+      "text": "10 and 9 more: **19**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "39 = ___ tens and 9 ones",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 tens and 9 ones is 29."
+            },
+            {
+              "option": "4",
+              "text": "4 tens and 9 ones is 49."
+            },
+            {
+              "option": "9",
+              "text": "9 is the ones digit; the tens digit of 39 is 3."
+            }
+          ],
+          "right": "3. 39 is 3 tens and 9 ones."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "40 + 9 = ___",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "40 is 4 tens, not 4."
+            },
+            {
+              "option": "94",
+              "text": "That swaps the tens and the ones."
+            },
+            {
+              "option": "59",
+              "text": "40 + 9 is 4 tens and 9 ones."
+            }
+          ],
+          "right": "49. 4 tens and 9 ones: 49."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "57 = 50 + ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "50 + 8 = 58, not 57."
+            },
+            {
+              "option": "5",
+              "text": "5 is the tens digit. 50 and how many more make 57?"
+            },
+            {
+              "option": "57",
+              "text": "50 + 57 is far more than 57."
+            }
+          ],
+          "right": "7. 57 is 50 and 7 more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same as 4 tens and 4 ones?",
+          "answer": "40 + 4",
+          "wrong": [
+            {
+              "option": "40 + 40",
+              "text": "4 ones are 4, not 40."
+            },
+            {
+              "option": "50 + 4",
+              "text": "That is 5 tens and 4 ones."
+            },
+            {
+              "option": "4 + 4",
+              "text": "4 tens is 40, not 4."
+            }
+          ],
+          "right": "40 + 4. 4 tens and 4 ones is 44."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 3 = 63",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 + 3 = 53, not 63."
+            },
+            {
+              "option": "6",
+              "text": "6 + 3 = 9, not 63: the blank is the tens, 60."
+            },
+            {
+              "option": "70",
+              "text": "70 + 3 = 73, not 63."
+            }
+          ],
+          "right": "60. 60 + 3 = 63: 6 tens and 3 ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the same as 7 tens and 1 one?",
+          "answer": "70 + 1",
+          "wrong": [
+            {
+              "option": "7 + 1",
+              "text": "7 tens is 70, not 7."
+            },
+            {
+              "option": "70 + 10",
+              "text": "1 ones are 1, not 10."
+            },
+            {
+              "option": "80 + 1",
+              "text": "That is 8 tens and 1 one."
+            }
+          ],
+          "right": "70 + 1. 7 tens and 1 one is 71."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "g1-7.2.3",
+  "number": "7.2.3",
+  "name": "Place value models up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones to 120",
+      "text": "10 tens are 100, 11 tens are 110 and 12 tens are 120. Rods and cubes: count the rods by tens, then the cubes by ones. One more changes the ones; ten more changes the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "4 rods and 6 cubes show **46**: forty, then 6 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number do the rods and cubes show?",
+          "answer": "106",
+          "wrong": [
+            {
+              "option": "107",
+              "text": "You counted a cube two times. 10 rods are 100, and 6 cubes more make 106."
+            },
+            {
+              "option": "105",
+              "text": "You left out a cube. 10 rods are 100, and 6 cubes more make 106."
+            },
+            {
+              "option": "116",
+              "text": "You counted a rod two times. 10 rods are 100, and 6 cubes more make 106."
+            }
+          ],
+          "right": "106. Count the rods by tens, then the cubes by ones: 10 rods are 100, and 6 cubes more make 106.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 10,
+            "ones": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number has 10 tens and 9 ones?",
+          "answer": "109",
+          "wrong": [
+            {
+              "option": "1009",
+              "text": "100 and 9 are not written side by side: 10 tens is 100, and 9 more is 109."
+            },
+            {
+              "option": "119",
+              "text": "That is 11 tens and 9 ones."
+            },
+            {
+              "option": "99",
+              "text": "That is 9 tens and 9 ones."
+            }
+          ],
+          "right": "109. 10 tens is 100; 9 more make 109."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens and ones are in 114?",
+          "answer": "11 tens and 4 ones",
+          "wrong": [
+            {
+              "option": "12 tens and 4 ones",
+              "text": "12 tens and 4 ones is 124, not 114."
+            },
+            {
+              "option": "4 tens and 11 ones",
+              "text": "That swaps them: 4 tens and 11 ones is 51."
+            },
+            {
+              "option": "11 tens and 5 ones",
+              "text": "11 tens and 5 ones is 115, not 114."
+            }
+          ],
+          "right": "11 tens and 4 ones. Count by tens to 110: that is 11 tens; then 4 more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks show 108?",
+          "answer": "10 rods and 8 cubes",
+          "wrong": [
+            {
+              "option": "10 rods and 7 cubes",
+              "text": "These blocks show 107: 10 rods are 100, and 7 more make 107."
+            },
+            {
+              "option": "10 rods and 9 cubes",
+              "text": "These blocks show 109: 10 rods are 100, and 9 more make 109."
+            },
+            {
+              "option": "11 rods and 8 cubes",
+              "text": "These blocks show 118: 11 rods are 110, and 8 more make 118."
+            }
+          ],
+          "right": "10 rods and 8 cubes. 10 rods are 100, and 8 more make 108.",
+          "optionPics": {
+            "10 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 10,
+              "ones": 8,
+              "slots": 12
+            },
+            "10 rods and 7 cubes": {
+              "kind": "blocks",
+              "tens": 10,
+              "ones": 7,
+              "slots": 12
+            },
+            "10 rods and 9 cubes": {
+              "kind": "blocks",
+              "tens": 10,
+              "ones": 9,
+              "slots": 12
+            },
+            "11 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 11,
+              "ones": 8,
+              "slots": 12
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number do the rods and cubes show?",
+          "answer": "118",
+          "wrong": [
+            {
+              "option": "119",
+              "text": "You counted a cube two times. 11 rods are 110, and 8 cubes more make 118."
+            },
+            {
+              "option": "117",
+              "text": "You left out a cube. 11 rods are 110, and 8 cubes more make 118."
+            },
+            {
+              "option": "108",
+              "text": "You left out a rod. 11 rods are 110, and 8 cubes more make 118."
+            }
+          ],
+          "right": "118. Count the rods by tens, then the cubes by ones: 11 rods are 110, and 8 cubes more make 118.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 11,
+            "ones": 8
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number has 11 tens and 4 ones?",
+          "answer": "114",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "11 tens is 110, not 11."
+            },
+            {
+              "option": "1104",
+              "text": "110 and 4 are not written side by side: 11 tens is 110, and 4 more is 114."
+            },
+            {
+              "option": "104",
+              "text": "That is 10 tens and 4 ones."
+            }
+          ],
+          "right": "114. 11 tens is 110; 4 more make 114."
+        }
+      ]
+    }
+  ]
+}

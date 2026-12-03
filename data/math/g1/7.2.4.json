@@ -1,0 +1,153 @@
+{
+  "id": "g1-7.2.4",
+  "number": "7.2.4",
+  "name": "One or ten more - up to 120",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones to 120",
+      "text": "10 tens are 100, 11 tens are 110 and 12 tens are 120. Rods and cubes: count the rods by tens, then the cubes by ones. One more changes the ones; ten more changes the tens."
+    },
+    {
+      "heading": "Past 100",
+      "text": "After 99 comes 100, then 101, 102 … 109, then 110. One hundred one is written 101: a 1 for the hundred, a 0 for no tens, then the ones. After each 9, the tens go up by one."
+    },
+    {
+      "heading": "Example",
+      "text": "One more than 119 is **120**; ten more than 80 is **90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is one more than 100?",
+          "answer": "101",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "That is ten more, not one more."
+            },
+            {
+              "option": "100",
+              "text": "100 is the number itself."
+            },
+            {
+              "option": "99",
+              "text": "That is one less."
+            }
+          ],
+          "right": "101. Counting up, one hundred one comes right after one hundred."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is ten more than 99?",
+          "answer": "109",
+          "wrong": [
+            {
+              "option": "99",
+              "text": "99 is the number itself."
+            },
+            {
+              "option": "89",
+              "text": "That is ten less."
+            },
+            {
+              "option": "100",
+              "text": "That is one more, not ten more."
+            }
+          ],
+          "right": "109. Ten more: the tens go up by one and the ones stay the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is one less than 109?",
+          "answer": "108",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "That is one more."
+            },
+            {
+              "option": "99",
+              "text": "That is ten less, not one less."
+            },
+            {
+              "option": "109",
+              "text": "109 is the number itself."
+            }
+          ],
+          "right": "108. Counting up, one hundred nine comes right after one hundred eight."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is ten less than 110?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That is ten more."
+            },
+            {
+              "option": "110",
+              "text": "110 is the number itself."
+            },
+            {
+              "option": "109",
+              "text": "That is one less, not ten less."
+            }
+          ],
+          "right": "100. Ten less: the tens go down by one and the ones stay the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ten more than ___ is 105.",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "96",
+              "text": "Ten more than 96 is 106, not 105."
+            },
+            {
+              "option": "94",
+              "text": "Ten more than 94 is 104, not 105."
+            },
+            {
+              "option": "115",
+              "text": "115 is ten more than 105. Find the number that is ten less."
+            }
+          ],
+          "right": "95. Ten more than 95 is 105: the tens go up by one and the ones stay the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 97. Find ten more, then one more. Which number do you get?",
+          "answer": "108",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "98 is only one more. First find ten more."
+            },
+            {
+              "option": "117",
+              "text": "That is ten more two times. Find ten more, then one more."
+            },
+            {
+              "option": "107",
+              "text": "107 is only ten more. Then find one more."
+            }
+          ],
+          "right": "108. Ten more than 97 is 107; one more is 108."
+        }
+      ]
+    }
+  ]
+}

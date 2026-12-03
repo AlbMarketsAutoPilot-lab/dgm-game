@@ -1,0 +1,153 @@
+{
+  "id": "g1-1.1.6",
+  "number": "1.1.6",
+  "name": "Turn words into an addition sentence - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Words and numbers",
+      "text": "Plus is +; equals and \"is the same as\" are =. \"Twenty-three is the same as twenty plus three\" is 23 = 20 + 3; \"Twenty plus what number makes twenty-three?\" is 20 + ___ = 23."
+    },
+    {
+      "heading": "Example",
+      "text": "Twenty-four is the same as twenty plus four: **24 = 20 + 4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence says this? Six is the same as one plus five.",
+          "answer": "6 = 1 + 5",
+          "wrong": [
+            {
+              "option": "6 = 1 + 6",
+              "text": "The words say five, not six."
+            },
+            {
+              "option": "7 = 1 + 5",
+              "text": "The words start with six, not seven."
+            },
+            {
+              "option": "6 = 1 − 5",
+              "text": "The words say plus: use +."
+            }
+          ],
+          "right": "6 = 1 + 5. Six is the same as one plus five: 6 = 1 + 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence says this? Three plus what number makes five?",
+          "answer": "3 + ___ = 5",
+          "wrong": [
+            {
+              "option": "3 + 5 = ___",
+              "text": "The words ask what goes with three to make five, not three plus five."
+            },
+            {
+              "option": "5 + ___ = 3",
+              "text": "The words start with three, not five."
+            },
+            {
+              "option": "3 − ___ = 5",
+              "text": "The words say plus: use +."
+            }
+          ],
+          "right": "3 + ___ = 5. Three plus what number makes five: 3 + ___ = 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence says this? Eight is the same as three plus five.",
+          "answer": "8 = 3 + 5",
+          "wrong": [
+            {
+              "option": "8 = 4 + 5",
+              "text": "The words say three, not four."
+            },
+            {
+              "option": "8 = 3 + 6",
+              "text": "The words say five, not six."
+            },
+            {
+              "option": "9 = 3 + 5",
+              "text": "The words start with eight, not nine."
+            }
+          ],
+          "right": "8 = 3 + 5. Eight is the same as three plus five: 8 = 3 + 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence says this? Three plus what number makes six?",
+          "answer": "3 + ___ = 6",
+          "wrong": [
+            {
+              "option": "3 + 6 = ___",
+              "text": "The words ask what goes with three to make six, not three plus six."
+            },
+            {
+              "option": "6 + ___ = 3",
+              "text": "The words start with three, not six."
+            },
+            {
+              "option": "3 − ___ = 6",
+              "text": "The words say plus: use +."
+            }
+          ],
+          "right": "3 + ___ = 6. Three plus what number makes six: 3 + ___ = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence says this? Eight is the same as two plus six.",
+          "answer": "8 = 2 + 6",
+          "wrong": [
+            {
+              "option": "8 = 2 − 6",
+              "text": "The words say plus: use +."
+            },
+            {
+              "option": "8 = 3 + 6",
+              "text": "The words say two, not three."
+            },
+            {
+              "option": "8 = 2 + 7",
+              "text": "The words say six, not seven."
+            }
+          ],
+          "right": "8 = 2 + 6. Eight is the same as two plus six: 8 = 2 + 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence says this? Three plus what number makes ten?",
+          "answer": "3 + ___ = 10",
+          "wrong": [
+            {
+              "option": "3 + 10 = ___",
+              "text": "The words ask what goes with three to make ten, not three plus ten."
+            },
+            {
+              "option": "10 + ___ = 3",
+              "text": "The words start with three, not ten."
+            },
+            {
+              "option": "3 − ___ = 10",
+              "text": "The words say plus: use +."
+            }
+          ],
+          "right": "3 + ___ = 10. Three plus what number makes ten: 3 + ___ = 10."
+        }
+      ]
+    }
+  ]
+}

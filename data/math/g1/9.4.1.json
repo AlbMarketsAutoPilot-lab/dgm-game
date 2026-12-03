@@ -1,0 +1,156 @@
+{
+  "id": "g1-9.4.1",
+  "number": "9.4.1",
+  "name": "Compare numbers up to 100 using symbols",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The symbols >, < and =",
+      "text": "> means is greater than; < means is less than; = means is equal to. The open side always faces the greater number. Read from left to right."
+    },
+    {
+      "heading": "Compare the tens first",
+      "text": "The number with more tens is greater, even when the other has more ones. When the tens are the same, the number with more ones is greater. A number with the same digits the other way round is not equal."
+    },
+    {
+      "heading": "Example",
+      "text": "100 > 9 means 100 is greater than 9; 9 **<** 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does 60 > 59 mean?",
+          "answer": "60 is greater than 59.",
+          "wrong": [
+            {
+              "option": "60 is equal to 59.",
+              "text": "= means \"equal to\"; > means \"greater than\"."
+            },
+            {
+              "option": "60 is less than 59.",
+              "text": "> means \"greater than\", not \"less than\"."
+            },
+            {
+              "option": "59 is greater than 60.",
+              "text": "The sentence starts with 60, not 59: 60 is greater than 59."
+            }
+          ],
+          "right": "60 is greater than 59. > means \"greater than\"; the open side faces the greater number."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number makes it true? 37 > ___",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "73",
+              "text": "37 is not greater than 73. 73 has 7 tens and 37 has 3 tens, so 73 is greater."
+            },
+            {
+              "option": "37",
+              "text": "37 is equal to 37, not greater than it."
+            },
+            {
+              "option": "47",
+              "text": "37 is not greater than 47. 47 has 4 tens and 37 has 3 tens, so 47 is greater."
+            }
+          ],
+          "right": "22. 37 is greater than 22. 37 has 3 tens and 22 has 2 tens, so 37 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which comparison is true?",
+          "answer": "28 < 82",
+          "wrong": [
+            {
+              "option": "82 < 28",
+              "text": "Not true: 82 < 28 says 82 is less than 28. 82 has 8 tens and 28 has 2 tens, so 82 is greater."
+            },
+            {
+              "option": "28 > 82",
+              "text": "Not true: 28 > 82 says 28 is greater than 82. 82 has 8 tens and 28 has 2 tens, so 82 is greater."
+            },
+            {
+              "option": "28 = 82",
+              "text": "Not true: 28 = 82 says 28 is equal to 82. 82 has 8 tens and 28 has 2 tens, so 82 is greater."
+            }
+          ],
+          "right": "28 < 82. 82 has 8 tens and 28 has 2 tens, so 82 is greater. The open side of > or < faces the greater number."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows: sixty-six is greater than sixty?",
+          "answer": "66 > 60",
+          "wrong": [
+            {
+              "option": "66 < 60",
+              "text": "< means \"less than\", not \"greater than\"."
+            },
+            {
+              "option": "66 = 60",
+              "text": "= means \"equal to\", not \"greater than\"."
+            },
+            {
+              "option": "60 > 66",
+              "text": "That starts with 60: it says 60 is greater than 66."
+            }
+          ],
+          "right": "66 > 60. > means \"greater than\"; the open side faces the greater number."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number makes both true? ___ > 60 and ___ < 65",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "46 is less than 60. 60 has 6 tens and 46 has 4 tens, so 60 is greater."
+            },
+            {
+              "option": "60",
+              "text": "60 is not greater than 60: it is the same number."
+            },
+            {
+              "option": "66",
+              "text": "66 is greater than 65. 66 and 65 both have 6 tens, and 6 ones is more than 5, so 66 is greater."
+            }
+          ],
+          "right": "64. 64 is greater than 60 and less than 65.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit makes this true? 5___ < 57",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "57 is equal to 57, not less than it."
+            },
+            {
+              "option": "8",
+              "text": "58 is greater than 57. 58 and 57 both have 5 tens, and 8 ones is more than 7, so 58 is greater."
+            },
+            {
+              "option": "9",
+              "text": "59 is greater than 57. 59 and 57 both have 5 tens, and 9 ones is more than 7, so 59 is greater."
+            }
+          ],
+          "right": "3. 53 is less than 57. 57 and 53 both have 5 tens, and 7 ones is more than 3, so 57 is greater.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

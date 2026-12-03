@@ -1,0 +1,191 @@
+{
+  "id": "g1-2.1.1",
+  "number": "2.1.1",
+  "name": "Addition sentences using number lines - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number lines",
+      "text": "On a number line, each jump forward is one more. Put your finger on the first number and make one jump for each number you add: where you land is the sum."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order."
+    },
+    {
+      "heading": "How many jumps?",
+      "text": "To find how many jumps from one number to another, jump one at a time and count the jumps."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 12 and jump forward 3: thirteen, fourteen, fifteen. 12 + 3 = **15**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence does the number line show?",
+          "answer": "1 + 5 = 6",
+          "wrong": [
+            {
+              "option": "1 + 5 = 7",
+              "text": "1 + 5 makes 6, not 7."
+            },
+            {
+              "option": "0 + 6 = 6",
+              "text": "0 + 6 = 6 is true, but the picture shows 1 and 5, not 0 and 6."
+            },
+            {
+              "option": "1 + 4 = 5",
+              "text": "1 + 4 = 5 is true, but the picture shows 1 and 5, not 1 and 4."
+            }
+          ],
+          "right": "1 + 5 = 6. The picture shows 1 and 5, and 1 and 5 make 6.",
+          "pic": {
+            "kind": "hops",
+            "start": 1,
+            "n": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many jumps forward from 2 to 5 on the number line?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "From 2, 0 jumps forward land on 2, not 5."
+            },
+            {
+              "option": "1",
+              "text": "From 2, 1 jump forward land on 3, not 5."
+            },
+            {
+              "option": "2",
+              "text": "2 is where you start, not how many jumps."
+            }
+          ],
+          "right": "3. From 2, jump forward one at a time until you reach 5: that is 3 jumps. 2 + 3 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 2,
+            "n": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 2 on the number line. Jump forward 5. Where do you land?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "2 and 5 make 7, not 4: count on from 2, three, four, five, six, seven."
+            },
+            {
+              "option": "5",
+              "text": "5 is only how many jumps. Add where you start too: count on from 5, six, seven."
+            },
+            {
+              "option": "6",
+              "text": "2 and 5 make 7, not 6: count on from 2, three, four, five, six, seven."
+            }
+          ],
+          "right": "7. 2 and 5 make 7: count on from 2, three, four, five, six, seven.",
+          "pic": {
+            "kind": "hops",
+            "start": 2,
+            "n": 0
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence does the number line show?",
+          "answer": "1 + 6 = 7",
+          "wrong": [
+            {
+              "option": "0 + 6 = 6",
+              "text": "0 + 6 = 6 is true, but the picture shows 1 and 6, not 0 and 6."
+            },
+            {
+              "option": "1 + 7 = 7",
+              "text": "1 + 7 makes 8, not 7."
+            },
+            {
+              "option": "0 + 7 = 7",
+              "text": "0 + 7 = 7 is true, but the picture shows 1 and 6, not 0 and 7."
+            }
+          ],
+          "right": "1 + 6 = 7. The picture shows 1 and 6, and 1 and 6 make 7.",
+          "pic": {
+            "kind": "hops",
+            "start": 1,
+            "n": 6
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many jumps forward from 2 to 8 on the number line?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "From 2, 5 jumps forward land on 7, not 8."
+            },
+            {
+              "option": "7",
+              "text": "From 2, 7 jumps forward land on 9, not 8."
+            },
+            {
+              "option": "8",
+              "text": "8 is where you land, not how many jumps."
+            }
+          ],
+          "right": "6. From 2, jump forward one at a time until you reach 8: that is 6 jumps. 2 + 6 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 2,
+            "n": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 7 on the number line. Jump forward 2. Where do you land?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "7 and 2 make 9, not 6: count on from 7, eight, nine."
+            },
+            {
+              "option": "7",
+              "text": "7 is only where you start. Add how many jumps too: count on from 7, eight, nine."
+            },
+            {
+              "option": "8",
+              "text": "7 and 2 make 9, not 8: count on from 7, eight, nine."
+            }
+          ],
+          "right": "9. 7 and 2 make 9: count on from 7, eight, nine.",
+          "pic": {
+            "kind": "hops",
+            "start": 7,
+            "n": 0
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

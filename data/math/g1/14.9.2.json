@@ -1,0 +1,240 @@
+{
+  "id": "g1-14.9.2",
+  "number": "14.9.2",
+  "name": "Three-dimensional shapes in the real world II",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Things around us",
+      "text": "A ball and an orange are spheres; a dice and a gift box are cubes; a book and a cereal box are rectangular prisms; a can, a candle and a drum are cylinders; a party hat and a traffic cone are cones."
+    },
+    {
+      "heading": "Roll and stack",
+      "text": "A shape with a curved side can roll: a sphere, a cylinder, a cone. A shape with flat faces top and bottom can be stacked: a cube, a rectangular prism, a cylinder. A pyramid does neither."
+    },
+    {
+      "heading": "Flat faces",
+      "text": "A cube or a rectangular prism has 6 flat faces, a cylinder 2, a cone 1, a sphere none: add them for several things."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam needs a thing that can roll and can be stacked. Which thing?",
+          "answer": "the candle",
+          "wrong": [
+            {
+              "option": "the dice",
+              "text": "The dice is shaped like a cube: it cannot roll and can be stacked."
+            },
+            {
+              "option": "the traffic cone",
+              "text": "The traffic cone is shaped like a cone: it can roll and cannot be stacked."
+            },
+            {
+              "option": "the orange",
+              "text": "The orange is shaped like a sphere: it can roll and cannot be stacked."
+            }
+          ],
+          "right": "the candle. The candle is shaped like a cylinder: it can roll and can be stacked.",
+          "optionPics": {
+            "the candle": {
+              "kind": "object",
+              "o": "candle"
+            },
+            "the dice": {
+              "kind": "object",
+              "o": "die"
+            },
+            "the traffic cone": {
+              "kind": "object",
+              "o": "trafficcone"
+            },
+            "the orange": {
+              "kind": "object",
+              "o": "orange"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many things on the shelf can roll?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 are the other things. Spheres, cylinders and cones roll."
+            },
+            {
+              "option": "3",
+              "text": "Check each one again. Spheres, cylinders and cones roll."
+            },
+            {
+              "option": "1",
+              "text": "Check each one again. Spheres, cylinders and cones roll."
+            }
+          ],
+          "right": "2. Spheres, cylinders and cones roll.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "gift",
+                "die",
+                "gift"
+              ],
+              [
+                "can",
+                "orange",
+                "die"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many flat faces do the party hat and the drum have in all?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count each thing's flat faces: the party hat 1, the drum 2."
+            },
+            {
+              "option": "2",
+              "text": "Count each thing's flat faces: the party hat 1, the drum 2."
+            },
+            {
+              "option": "5",
+              "text": "Count each thing's flat faces: the party hat 1, the drum 2."
+            }
+          ],
+          "right": "3. Flat faces: the party hat 1, the drum 2.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "partyhat",
+                "drum"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai needs a thing that can roll but cannot be stacked. Which thing?",
+          "answer": "the ball",
+          "wrong": [
+            {
+              "option": "the book",
+              "text": "The book is shaped like a rectangular prism: it cannot roll and can be stacked."
+            },
+            {
+              "option": "the candle",
+              "text": "The candle is shaped like a cylinder: it can roll and can be stacked."
+            },
+            {
+              "option": "the dice",
+              "text": "The dice is shaped like a cube: it cannot roll and can be stacked."
+            }
+          ],
+          "right": "the ball. The ball is shaped like a sphere: it can roll and cannot be stacked.",
+          "optionPics": {
+            "the ball": {
+              "kind": "object",
+              "o": "ball"
+            },
+            "the book": {
+              "kind": "object",
+              "o": "book"
+            },
+            "the candle": {
+              "kind": "object",
+              "o": "candle"
+            },
+            "the dice": {
+              "kind": "object",
+              "o": "die"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many things on the shelf can be stacked?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 are the other things. Cubes, rectangular prisms and cylinders can be stacked."
+            },
+            {
+              "option": "4",
+              "text": "Check each one again. Cubes, rectangular prisms and cylinders can be stacked."
+            },
+            {
+              "option": "2",
+              "text": "Check each one again. Cubes, rectangular prisms and cylinders can be stacked."
+            }
+          ],
+          "right": "3. Cubes, rectangular prisms and cylinders can be stacked.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "die",
+                "can",
+                "drum",
+                "trafficcone"
+              ],
+              [
+                "ball",
+                "orange",
+                "orange",
+                "partyhat"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many flat faces do the cereal box, the traffic cone and the drum have in all?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Count each thing's flat faces: the cereal box 6, the traffic cone 1, the drum 2."
+            },
+            {
+              "option": "8",
+              "text": "Count each thing's flat faces: the cereal box 6, the traffic cone 1, the drum 2."
+            },
+            {
+              "option": "11",
+              "text": "Count each thing's flat faces: the cereal box 6, the traffic cone 1, the drum 2."
+            }
+          ],
+          "right": "9. Flat faces: the cereal box 6, the traffic cone 1, the drum 2.",
+          "pic": {
+            "kind": "shelf",
+            "rows": [
+              [
+                "cereal",
+                "trafficcone",
+                "drum"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

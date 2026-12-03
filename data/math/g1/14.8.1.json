@@ -1,0 +1,253 @@
+{
+  "id": "g1-14.8.1",
+  "number": "14.8.1",
+  "name": "Compose three-dimensional shapes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A cube has 6 square faces. A rectangular prism, like a book or a cereal box, has 6 faces, some long rectangles. A pyramid has a square face and 4 triangle faces. A cylinder has 2 circle faces, a cone 1 circle face and a point, a sphere no flat face."
+    },
+    {
+      "heading": "Building with solids",
+      "text": "Solid shapes put together make new shapes: a cone on a cylinder makes a rocket, a pyramid on a cube a house. Cubes side by side make a rectangular prism. Count the small cubes row by row; a cube hidden at the back counts too."
+    },
+    {
+      "heading": "Example",
+      "text": "A snowman is 2 spheres, one on the other: **2** solid shapes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This shape is made of a sphere and one more solid shape. Which one?",
+          "answer": "a cylinder",
+          "wrong": [
+            {
+              "option": "a cube",
+              "text": "There is no cube in it: look for the shape with 2 flat faces, both circles, and a curved side."
+            },
+            {
+              "option": "a cone",
+              "text": "There is no cone in it: look for the shape with 2 flat faces, both circles, and a curved side."
+            },
+            {
+              "option": "a pyramid",
+              "text": "There is no pyramid in it: look for the shape with 2 flat faces, both circles, and a curved side."
+            }
+          ],
+          "right": "a cylinder. It has 2 flat faces, both circles, and a curved side.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "cylinder",
+              "sphere"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many solid shapes make this tower?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Count each solid shape once, from the bottom up."
+            },
+            {
+              "option": "1",
+              "text": "Count each solid shape once, from the bottom up."
+            },
+            {
+              "option": "4",
+              "text": "Count each solid shape once, from the bottom up."
+            }
+          ],
+          "right": "2. From the bottom up: rectangular prism, sphere.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "box",
+              "sphere"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What solid shape do these 2 cubes make together?",
+          "answer": "a rectangular prism",
+          "wrong": [
+            {
+              "option": "a cylinder",
+              "text": "There are no circle faces and nothing curved."
+            },
+            {
+              "option": "a cube",
+              "text": "Side by side they are 2 times as long as they are tall: not a cube."
+            },
+            {
+              "option": "a pyramid",
+              "text": "There is no point at the top: its faces are rectangles and squares."
+            }
+          ],
+          "right": "a rectangular prism. Together they have 6 flat faces, some long rectangles.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "cube",
+              "cube"
+            ],
+            "side": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many small cubes make this rectangular prism?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Count row by row, and the cubes at the back too."
+            },
+            {
+              "option": "3",
+              "text": "Count row by row, and the cubes at the back too."
+            },
+            {
+              "option": "6",
+              "text": "Count row by row, and the cubes at the back too."
+            }
+          ],
+          "right": "4. Count each row: every cube once.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This shape is made of a cylinder and a cone, and one more solid shape. Which one?",
+          "answer": "a cube",
+          "wrong": [
+            {
+              "option": "a pyramid",
+              "text": "There is no pyramid in it: look for the shape with 6 flat faces, all squares."
+            },
+            {
+              "option": "a sphere",
+              "text": "There is no sphere in it: look for the shape with 6 flat faces, all squares."
+            },
+            {
+              "option": "a cylinder",
+              "text": "The cylinder is already named: look for the other shape, with 6 flat faces, all squares."
+            }
+          ],
+          "right": "a cube. It has 6 flat faces, all squares.",
+          "pic": {
+            "kind": "stack",
+            "items": [
+              "cube",
+              "cylinder",
+              "cone"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many small cubes make this big cube? One is hidden at the back.",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 are the cubes you can see; one more is hidden at the back, under the top."
+            },
+            {
+              "option": "9",
+              "text": "Count row by row, and the cubes at the back too."
+            },
+            {
+              "option": "10",
+              "text": "Count row by row, and the cubes at the back too."
+            }
+          ],
+          "right": "8. 2 rows of 2 at the bottom and 2 rows of 2 on top.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

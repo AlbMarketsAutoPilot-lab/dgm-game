@@ -1,0 +1,246 @@
+{
+  "id": "g1-8.4.1",
+  "number": "8.4.1",
+  "name": "Place value models for two-digit numbers",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rods and cubes",
+      "text": "A rod is a ten: 10 cubes joined together. A single cube is one. Each rod you add is ten more; each cube you add is one more."
+    },
+    {
+      "heading": "Tens and ones",
+      "text": "A two-digit number is tens and ones: the first digit tells the tens, the second the ones. 30 and 6 more is written 36, never 306. The 3 is worth 30; the 6 is worth 6."
+    },
+    {
+      "heading": "Example",
+      "text": "1 rod and 9 cubes show 19; 1 more cube makes the next ten, **20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which model shows 2 tens and 5 ones?",
+          "answer": "2 rods and 5 cubes",
+          "wrong": [
+            {
+              "option": "3 rods and 5 cubes",
+              "text": "These blocks show 3 tens and 5 ones: 35."
+            },
+            {
+              "option": "1 rod and 5 cubes",
+              "text": "These blocks show 1 ten and 5 ones: 15."
+            },
+            {
+              "option": "5 rods and 2 cubes",
+              "text": "These blocks show 5 tens and 2 ones: 52."
+            }
+          ],
+          "right": "2 rods and 5 cubes. 2 rods are 2 tens, and 5 cubes are 5 ones: 25.",
+          "optionPics": {
+            "2 rods and 5 cubes": {
+              "kind": "blocks",
+              "tens": 2,
+              "ones": 5,
+              "slots": 9
+            },
+            "3 rods and 5 cubes": {
+              "kind": "blocks",
+              "tens": 3,
+              "ones": 5,
+              "slots": 9
+            },
+            "1 rod and 5 cubes": {
+              "kind": "blocks",
+              "tens": 1,
+              "ones": 5,
+              "slots": 9
+            },
+            "5 rods and 2 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 2,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each full row is a ten. What number does the model show?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "The last row has 9, not 10."
+            },
+            {
+              "option": "39",
+              "text": "You left out a full row: count every full row as a ten."
+            },
+            {
+              "option": "94",
+              "text": "That swaps the tens and the ones: the full rows are the tens."
+            }
+          ],
+          "right": "49. 4 full rows are 40; 9 more make 49.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "heart",
+            "n": 49
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more cubes make the next ten?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 is the next ten itself. How many more cubes reach it?"
+            },
+            {
+              "option": "9",
+              "text": "52 and 9 more make 61."
+            },
+            {
+              "option": "7",
+              "text": "52 and 7 more make 59."
+            }
+          ],
+          "right": "8. The blocks show 52; 8 more make 60, the next ten.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which model shows 5 tens and 4 ones?",
+          "answer": "5 rods and 4 cubes",
+          "wrong": [
+            {
+              "option": "5 rods and 3 cubes",
+              "text": "These blocks show 5 tens and 3 ones: 53."
+            },
+            {
+              "option": "4 rods and 5 cubes",
+              "text": "These blocks show 4 tens and 5 ones: 45."
+            },
+            {
+              "option": "4 rods and 4 cubes",
+              "text": "These blocks show 4 tens and 4 ones: 44."
+            }
+          ],
+          "right": "5 rods and 4 cubes. 5 rods are 5 tens, and 4 cubes are 4 ones: 54.",
+          "optionPics": {
+            "5 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 4,
+              "slots": 9
+            },
+            "5 rods and 3 cubes": {
+              "kind": "blocks",
+              "tens": 5,
+              "ones": 3,
+              "slots": 9
+            },
+            "4 rods and 5 cubes": {
+              "kind": "blocks",
+              "tens": 4,
+              "ones": 5,
+              "slots": 9
+            },
+            "4 rods and 4 cubes": {
+              "kind": "blocks",
+              "tens": 4,
+              "ones": 4,
+              "slots": 9
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each full row is a ten. What number does the model show?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "The last row has 4, not 5."
+            },
+            {
+              "option": "48",
+              "text": "That swaps the tens and the ones: the full rows are the tens."
+            },
+            {
+              "option": "74",
+              "text": "You left out a full row: count every full row as a ten."
+            }
+          ],
+          "right": "84. 8 full rows are 80; 4 more make 84.",
+          "pic": {
+            "kind": "tenRows",
+            "t": "heart",
+            "n": 84
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 8 tens and 7 ones?",
+          "answer": "8 rods and 7 cubes",
+          "wrong": [
+            {
+              "option": "8 rods and 8 cubes",
+              "text": "These blocks show 8 tens and 8 ones: 88."
+            },
+            {
+              "option": "8 rods and 6 cubes",
+              "text": "These blocks show 8 tens and 6 ones: 86."
+            },
+            {
+              "option": "9 rods and 7 cubes",
+              "text": "These blocks show 9 tens and 7 ones: 97."
+            }
+          ],
+          "right": "8 rods and 7 cubes. 8 rods are 8 tens, and 7 cubes are 7 ones: 87.",
+          "optionPics": {
+            "8 rods and 7 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 7,
+              "slots": 9
+            },
+            "8 rods and 8 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 8,
+              "slots": 9
+            },
+            "8 rods and 6 cubes": {
+              "kind": "blocks",
+              "tens": 8,
+              "ones": 6,
+              "slots": 9
+            },
+            "9 rods and 7 cubes": {
+              "kind": "blocks",
+              "tens": 9,
+              "ones": 7,
+              "slots": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

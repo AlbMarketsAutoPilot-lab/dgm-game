@@ -1,0 +1,306 @@
+{
+  "id": "g1-3.5.1",
+  "number": "3.5.1",
+  "name": "Use ten frames to add",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ten frames",
+      "text": "A ten frame has two rows of 5 boxes: 10 boxes in all. A full top row is 5, so count on from five along the bottom row. Count only the boxes that hold the thing asked for."
+    },
+    {
+      "heading": "Make 10 to add",
+      "text": "Fill a ten first: find how many the first number needs to make 10, and take them from the second number. Add what is left to 10: adding to 10 is easy."
+    },
+    {
+      "heading": "Example",
+      "text": "9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "8 + 3 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "8 and 3 make 11, not 12: count on from 8, nine, ten, eleven."
+            },
+            {
+              "option": "13",
+              "text": "8 and 3 make 11, not 13: count on from 8, nine, ten, eleven."
+            },
+            {
+              "option": "14",
+              "text": "8 and 3 make 11, not 14: count on from 8, nine, ten, eleven."
+            }
+          ],
+          "right": "11. 8 and 3 make 11: count on from 8, nine, ten, eleven.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Move 1 star to fill the top ten frame. 9 + 2 = 10 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "10 + 0 = 10, but 9 + 2 = 11. 9 + 1 = 10, and 2 − 1 = 1 is left."
+            },
+            {
+              "option": "2",
+              "text": "2 is all of the second number, but 1 of it went to make 10. 9 + 1 = 10, and 2 − 1 = 1 is left."
+            },
+            {
+              "option": "3",
+              "text": "10 + 3 = 13, but 9 + 2 = 11. 9 + 1 = 10, and 2 − 1 = 1 is left."
+            }
+          ],
+          "right": "1. 9 + 1 = 10, and 2 − 1 = 1 is left: 9 + 2 = 10 + 1 = 11.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 + 4 = ___",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "9 and 4 make 13, not 10: count on from 9, ten, eleven, twelve, thirteen."
+            },
+            {
+              "option": "11",
+              "text": "9 and 4 make 13, not 11: count on from 9, ten, eleven, twelve, thirteen."
+            },
+            {
+              "option": "12",
+              "text": "9 and 4 make 13, not 12: count on from 9, ten, eleven, twelve, thirteen."
+            }
+          ],
+          "right": "13. 9 and 4 make 13: count on from 9, ten, eleven, twelve, thirteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Move 3 mooncakes to fill the top ten frame. 7 + 5 = 10 + ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "10 + 0 = 10, but 7 + 5 = 12. 7 + 3 = 10, and 5 − 3 = 2 are left."
+            },
+            {
+              "option": "1",
+              "text": "10 + 1 = 11, but 7 + 5 = 12. 7 + 3 = 10, and 5 − 3 = 2 are left."
+            },
+            {
+              "option": "3",
+              "text": "3 is the part that makes 10. 7 + 3 = 10, and 5 − 3 = 2 are left."
+            }
+          ],
+          "right": "2. 7 + 3 = 10, and 5 − 3 = 2 are left: 7 + 5 = 10 + 2 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 7 = ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "7 and 7 make 14, not 12: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "13",
+              "text": "7 and 7 make 14, not 13: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            },
+            {
+              "option": "15",
+              "text": "7 and 7 make 14, not 15: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen."
+            }
+          ],
+          "right": "14. 7 and 7 make 14: count on from 7, eight, nine, ten, eleven, twelve, thirteen, fourteen.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Move 2 coins to fill the top ten frame. 8 + 9 = 10 + ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "10 + 6 = 16, but 8 + 9 = 17. 8 + 2 = 10, and 9 − 2 = 7 are left."
+            },
+            {
+              "option": "8",
+              "text": "10 + 8 = 18, but 8 + 9 = 17. 8 + 2 = 10, and 9 − 2 = 7 are left."
+            },
+            {
+              "option": "9",
+              "text": "9 is all of the second number, but 2 of it went to make 10. 8 + 2 = 10, and 9 − 2 = 7 are left."
+            }
+          ],
+          "right": "7. 8 + 2 = 10, and 9 − 2 = 7 are left: 8 + 9 = 10 + 7 = 17.",
+          "shuffle": true,
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

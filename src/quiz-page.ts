@@ -38,14 +38,15 @@ if (new URLSearchParams(location.search).has("count")) {
       wrong: [{ option: "1", text: "TEST" }, { option: "3", text: "TEST" }, { option: "4", text: "TEST" }],
       pic: { kind: "strings", rows: [["red", "green"], ["yellow", "red"]] } });
 }
-// ?pics (M9): every picture of the Kindergarten chapters' set 1 (?pics=1.2 for one lesson), for review
+// ?pics (M9): every picture of the Kindergarten chapters' set 1 (?pics=1.2 for one lesson; &grade=g1 for Grade 1), for review
 if (new URLSearchParams(location.search).has("pics")) {
   const st = document.createElement("style");
   st.textContent = artCss() + ".pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:1em;padding:1em;font-family:'Patrick Hand';color:#4b2377;background:#f7f1e3}.pics h3{margin:.25em 0;font-weight:normal;font-size:1em}.pics svg{width:100%;height:auto;max-height:12em}.pics .o{display:grid;grid-template-columns:1fr 1fr;gap:.25em}";
   document.head.append(st);
   const want = new URLSearchParams(location.search).get("pics") ?? "";
   let html = "";
-  for (const e of COURSE.filter((x) => x.grade.id === "gk" && x.number.startsWith(want))) {
+  const grade = new URLSearchParams(location.search).get("grade") ?? "gk";
+  for (const e of COURSE.filter((x) => x.grade.id === grade && x.number.startsWith(want))) {
     for (const q of loadChapter(e)?.sets[0].questions ?? []) {
       if (q.pic) html += `<div><h3>${e.number} · ${q.question} (${q.answer})</h3>${countPic(q.pic as CountPic)}</div>`;
       if (q.optionPics) html += `<div><h3>${e.number} · ${q.question} (${q.answer})</h3><div class="o">${Object.values(q.optionPics).map((p) => countPic(p as CountPic)).join("")}</div></div>`;
@@ -55,7 +56,7 @@ if (new URLSearchParams(location.search).has("pics")) {
   throw new Error("pictures only");
 }
 const sp = new URLSearchParams(location.search), set1 = sp.has("set1") || sp.has("long") || sp.has("count");
-// ?gk (M9): the first 4 Kindergarten chapters instead of Grade 5's lesson 1.1 (?gk=1.3: from lesson 1.3)
-const offered = COURSE.filter((e) => e.grade.id === (sp.has("gk") ? "gk" : "g5") && e.number.startsWith(sp.get("gk") ?? "")).slice(0, 4);
+// ?gk (M9): the first 4 Kindergarten chapters instead of Grade 5's lesson 1.1 (?gk=1.3: from lesson 1.3; &grade=g1 for Grade 1)
+const offered = COURSE.filter((e) => e.grade.id === (sp.get("grade") ?? (sp.has("gk") ? "gk" : "g5")) && e.number.startsWith(sp.get("gk") ?? "")).slice(0, 4);
 const run = (): void => void showQuiz(document.body, offered, { now, set1 }).then(run);
 document.fonts.load('100px "Patrick Hand"').finally(run);

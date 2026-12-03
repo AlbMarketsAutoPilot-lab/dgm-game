@@ -1,0 +1,165 @@
+{
+  "id": "g1-7.7.1",
+  "number": "7.7.1",
+  "name": "Skip-count by twos, fives, and tens",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Skip-counting",
+      "text": "Skip-counting by tens can start at any number: the tens go up by one each time and the ones stay the same. Counting by fives, each number is 5 more; counting by twos, 2 more."
+    },
+    {
+      "heading": "Looking for a pattern",
+      "text": "Counting by tens from 3, every number ends in 3. Counting by fives from 5, every number ends in 5 or 0. Counting by twos from 2, every number ends in 0, 2, 4, 6 or 8."
+    },
+    {
+      "heading": "Example",
+      "text": "Socks come in pairs: 3 pairs are 2, 4, **6** socks."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the hearts by twos. How many hearts are there?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "You left out a group. Count every group: two, four, six, eight, ten, twelve."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number of groups. Each group has 2: count by twos."
+            },
+            {
+              "option": "14",
+              "text": "You counted a group two times. Count each group once: two, four, six, eight, ten, twelve."
+            }
+          ],
+          "right": "12. 6 groups of 2: two, four, six, eight, ten, twelve.",
+          "pic": {
+            "kind": "skip",
+            "t": "heart",
+            "size": 2,
+            "n": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Skip-count by twos: 44, 46, 48, ___",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "49 counts on by one. Skip-counting by twos, each number is 2 more: after 48 comes 50."
+            },
+            {
+              "option": "52",
+              "text": "You skipped a number: right after 48 comes 50."
+            },
+            {
+              "option": "48",
+              "text": "48 is already in the line. The next number is 2 more than 48."
+            }
+          ],
+          "right": "50. Each number is 2 more than the one before: forty-six, forty-eight, fifty."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the coins by fives. How many coins are there?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "You counted a group two times. Count each group once: five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five."
+            },
+            {
+              "option": "9",
+              "text": "9 is the number of groups. Each group has 5: count by fives."
+            },
+            {
+              "option": "46",
+              "text": "Count by fives, 5 for each group: five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five."
+            }
+          ],
+          "right": "45. 9 groups of 5: five, ten, fifteen, twenty, twenty-five, thirty, thirty-five, forty, forty-five.",
+          "pic": {
+            "kind": "skip",
+            "t": "coin",
+            "size": 5,
+            "n": 9
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao skip-counts by fives, starting at 5: 5, 10, 15, … Which of these numbers will Tao say?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "Tao never says 67: counting by fives from 5, every number ends in 5 or 0."
+            },
+            {
+              "option": "61",
+              "text": "Tao never says 61: counting by fives from 5, every number ends in 5 or 0."
+            },
+            {
+              "option": "71",
+              "text": "Tao never says 71: counting by fives from 5, every number ends in 5 or 0."
+            }
+          ],
+          "right": "65. Counting by fives from 5, every number ends in 5 or 0, and 65 does."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao skip-counts by tens, starting at 6: 6, 16, 26, … Which of these numbers will Tao say?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "82",
+              "text": "Tao never says 82: counting by tens from 6, every number ends in 6."
+            },
+            {
+              "option": "83",
+              "text": "Tao never says 83: counting by tens from 6, every number ends in 6."
+            },
+            {
+              "option": "75",
+              "text": "Tao never says 75: counting by tens from 6, every number ends in 6."
+            }
+          ],
+          "right": "76. Counting by tens from 6, every number ends in 6, and 76 does."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana skip-counts by twos, starting at 2: 2, 4, 6, … Which of these numbers will Ana say?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "71",
+              "text": "Ana never says 71: counting by twos from 2, every number ends in 0, 2, 4, 6 or 8."
+            },
+            {
+              "option": "79",
+              "text": "Ana never says 79: counting by twos from 2, every number ends in 0, 2, 4, 6 or 8."
+            },
+            {
+              "option": "75",
+              "text": "Ana never says 75: counting by twos from 2, every number ends in 0, 2, 4, 6 or 8."
+            }
+          ],
+          "right": "78. Counting by twos from 2, every number ends in 0, 2, 4, 6 or 8, and 78 does."
+        }
+      ]
+    }
+  ]
+}

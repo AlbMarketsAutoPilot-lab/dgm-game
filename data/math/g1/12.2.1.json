@@ -1,0 +1,149 @@
+{
+  "id": "g1-12.2.1",
+  "number": "12.2.1",
+  "name": "Indirect comparison",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Comparing through a third thing",
+      "text": "If the rope is longer than the belt and the belt is longer than the scarf, the rope is longer than the scarf. A thing as long as a string is just as long as the string. If two things are both longer than the same thing, you cannot tell which of them is longer."
+    },
+    {
+      "heading": "Example",
+      "text": "The bridge is longer than the boat, and the boat is longer than the car: the bridge is **longer** than the car."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The belt is shorter than the scarf. The belt is longer than the stick. Which is longer, the stick or the scarf?",
+          "answer": "the scarf",
+          "wrong": [
+            {
+              "option": "the stick",
+              "text": "The scarf is longer than the belt, and the belt is longer than the stick: the scarf is longer than the stick."
+            },
+            {
+              "option": "They are the same length",
+              "text": "The scarf is longer than the belt, and the belt is longer than the stick: they are not the same."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell through the belt: the scarf is longer than the belt, and the belt is longer than the stick."
+            }
+          ],
+          "right": "the scarf. The scarf is longer than the belt, and the belt is longer than the stick, so the scarf is longer than the stick."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The wall is taller than the tree. The wall is shorter than the lamp. Which is taller, the tree or the lamp?",
+          "answer": "the lamp",
+          "wrong": [
+            {
+              "option": "the tree",
+              "text": "The lamp is taller than the wall, and the wall is taller than the tree: the lamp is taller than the tree."
+            },
+            {
+              "option": "They are the same height",
+              "text": "The lamp is taller than the wall, and the wall is taller than the tree: they are not the same."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell through the wall: the lamp is taller than the wall, and the wall is taller than the tree."
+            }
+          ],
+          "right": "the lamp. The lamp is taller than the wall, and the wall is taller than the tree, so the lamp is taller than the tree."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The fence is shorter than the pole. The fence is taller than the tree. Which is the shortest?",
+          "answer": "the tree",
+          "wrong": [
+            {
+              "option": "the pole",
+              "text": "In order: the pole is taller than the fence, and the fence is taller than the tree. The pole is not the shortest."
+            },
+            {
+              "option": "the fence",
+              "text": "In order: the pole is taller than the fence, and the fence is taller than the tree. The fence is not the shortest."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell: the pole is taller than the fence, and the fence is taller than the tree."
+            }
+          ],
+          "right": "the tree. In order: the pole is taller than the fence, and the fence is taller than the tree."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A string is as long as the shelf. The string is longer than the desk. Which is longer, the desk or the shelf?",
+          "answer": "the shelf",
+          "wrong": [
+            {
+              "option": "the desk",
+              "text": "The shelf is as long as the string, and the string is longer than the desk: so the shelf is longer."
+            },
+            {
+              "option": "They are the same length",
+              "text": "Only the shelf and the string are the same length. The shelf is as long as the string, and the string is longer than the desk."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell with the string: the shelf is as long as the string, and the string is longer than the desk."
+            }
+          ],
+          "right": "the shelf. The shelf is as long as the string, and the string is longer than the desk, so the shelf is longer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The box is shorter than the pole. The box is shorter than the lamp. Which is taller, the lamp or the pole?",
+          "answer": "You cannot tell",
+          "wrong": [
+            {
+              "option": "the lamp",
+              "text": "Both are taller than the box: that does not tell which of them is taller."
+            },
+            {
+              "option": "the pole",
+              "text": "Both are taller than the box: that does not tell which of them is taller."
+            },
+            {
+              "option": "They are the same height",
+              "text": "Nothing says they are the same: both are only taller than the box."
+            }
+          ],
+          "right": "You cannot tell. The pole and the lamp are both taller than the box, but nothing compares the pole with the lamp."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao is taller than Ana. Tao is shorter than Mei. Who is the shortest?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "In order: Mei is taller than Tao, and Tao is taller than Ana. Mei is not the shortest."
+            },
+            {
+              "option": "Tao",
+              "text": "In order: Mei is taller than Tao, and Tao is taller than Ana. Tao is not the shortest."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell: Mei is taller than Tao, and Tao is taller than Ana."
+            }
+          ],
+          "right": "Ana. Mei is taller than Tao, and Tao is taller than Ana."
+        }
+      ]
+    }
+  ]
+}

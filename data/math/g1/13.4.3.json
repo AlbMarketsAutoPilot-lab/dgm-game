@@ -1,0 +1,232 @@
+{
+  "id": "g1-13.4.3",
+  "number": "13.4.3",
+  "name": "Match analog clocks and times: to the hour",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The two hands",
+      "text": "The short hand shows the hour. The long hand shows the minutes. When the long hand points to the 12, it is o'clock: the hour is the number the short hand points to."
+    },
+    {
+      "heading": "Writing the time",
+      "text": "Write the hour, two dots, then the minutes: o'clock is :00 and half past is :30. A digital clock shows the time this way. One hour later, the short hand moves on one number and the long hand goes all the way round."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand at 10 and the long hand at the 12 shows **10:00**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows 7:00?",
+          "answer": "7:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 7: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "6:30",
+              "text": "That shows 6:30, half past six. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "7:30",
+              "text": "That shows 7:30, half past seven. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "7:00. The long hand is at the 12 and the short hand at the 7.",
+          "optionPics": {
+            "7:00": {
+              "kind": "clock",
+              "hour": 7,
+              "minute": 0
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 35
+            },
+            "6:30": {
+              "kind": "clock",
+              "hour": 6.5,
+              "minute": 30
+            },
+            "7:30": {
+              "kind": "clock",
+              "hour": 7.5,
+              "minute": 30
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows 11:00?",
+          "answer": "11:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 11: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "12:00",
+              "text": "That shows 12:00, twelve o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "11:30",
+              "text": "That shows 11:30, half past eleven. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "11:00. The long hand is at the 12 and the short hand at the 11.",
+          "optionPics": {
+            "11:00": {
+              "kind": "clock",
+              "hour": 11,
+              "minute": 0
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 55
+            },
+            "12:00": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 0
+            },
+            "11:30": {
+              "kind": "clock",
+              "hour": 11.5,
+              "minute": 30
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows 5:00?",
+          "answer": "5:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 5: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "5:30",
+              "text": "That shows 5:30, half past five. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "6:00",
+              "text": "That shows 6:00, six o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "5:00. The long hand is at the 12 and the short hand at the 5.",
+          "optionPics": {
+            "5:00": {
+              "kind": "clock",
+              "hour": 5,
+              "minute": 0,
+              "nums": "quarter"
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 25,
+              "nums": "quarter"
+            },
+            "5:30": {
+              "kind": "clock",
+              "hour": 5.5,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "6:00": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 0,
+              "nums": "quarter"
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What time is it? Write it.",
+          "answer": "2:00",
+          "wrong": [
+            {
+              "option": "12:00",
+              "text": "12 is where the long hand points. The short hand shows the hour: 2."
+            },
+            {
+              "option": "2:30",
+              "text": "The long hand is at the 12, not the 6: it is o'clock."
+            },
+            {
+              "option": "2:12",
+              "text": "The long hand at the 12 means :00 minutes."
+            }
+          ],
+          "right": "2:00. The long hand is at the 12, and the short hand at the 2.",
+          "pic": {
+            "kind": "clock",
+            "hour": 2,
+            "minute": 0,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is 3:00. What time will it be 1 hour later?",
+          "answer": "4:00",
+          "wrong": [
+            {
+              "option": "2:00",
+              "text": "That is 1 hour the other way. 1 hour later: 4:00."
+            },
+            {
+              "option": "3:30",
+              "text": "1 hour: the short hand moves on one number, and the long hand goes all the way round."
+            },
+            {
+              "option": "5:00",
+              "text": "That is twice as much. 1 hour later: 4:00."
+            }
+          ],
+          "right": "4:00. 1 hour after 3:00."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is 2:00. What time was it 1 hour before?",
+          "answer": "1:00",
+          "wrong": [
+            {
+              "option": "3:00",
+              "text": "That is 1 hour the other way. 1 hour earlier: 1:00."
+            },
+            {
+              "option": "1:30",
+              "text": "1 hour: the short hand moves on one number, and the long hand goes all the way round."
+            },
+            {
+              "option": "12:00",
+              "text": "That is twice as much. 1 hour earlier: 1:00."
+            }
+          ],
+          "right": "1:00. 1 hour before 2:00."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "g1-1.8.2",
+  "number": "1.8.2",
+  "name": "Addition sentences for word problems - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The two numbers before = must be the two groups, and the number after = must be what they make together. A sentence can be true and still not match."
+    },
+    {
+      "heading": "Some more",
+      "text": "If a story says \"some more\", that number is missing: write ___ for it, as in 20 + ___ = 23."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 1 sticker. Tao gives Ana 5 more. Which addition sentence matches the story?",
+          "answer": "1 + 5 = 6",
+          "wrong": [
+            {
+              "option": "2 + 5 = 6",
+              "text": "2 + 5 makes 7, not 6."
+            },
+            {
+              "option": "1 + 4 = 5",
+              "text": "1 + 4 = 5 is true, but the story has 1 and 5, not 1 and 4."
+            },
+            {
+              "option": "0 + 5 = 5",
+              "text": "0 + 5 = 5 is true, but the story has 1 and 5, not 0 and 5."
+            }
+          ],
+          "right": "1 + 5 = 6. The story has 1 and 5, and 1 and 5 make 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 sticker is on the table and 4 are on the shelf. Which addition sentence matches the story?",
+          "answer": "1 + 4 = 5",
+          "wrong": [
+            {
+              "option": "1 + 5 = 5",
+              "text": "1 + 5 makes 6, not 5."
+            },
+            {
+              "option": "0 + 4 = 4",
+              "text": "0 + 4 = 4 is true, but the story has 1 and 4, not 0 and 4."
+            },
+            {
+              "option": "2 + 4 = 5",
+              "text": "2 + 4 makes 6, not 5."
+            }
+          ],
+          "right": "1 + 4 = 5. The story has 1 and 4, and 1 and 4 make 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 4 birds on a branch. 4 more birds fly to the branch. Which addition sentence matches the story?",
+          "answer": "4 + 4 = 8",
+          "wrong": [
+            {
+              "option": "3 + 4 = 7",
+              "text": "3 + 4 = 7 is true, but the story has 4 and 4, not 3 and 4."
+            },
+            {
+              "option": "4 + 3 = 7",
+              "text": "4 + 3 = 7 is true, but the story has 4 and 4, not 4 and 3."
+            },
+            {
+              "option": "4 + 5 = 9",
+              "text": "4 + 5 = 9 is true, but the story has 4 and 4, not 4 and 5."
+            }
+          ],
+          "right": "4 + 4 = 8. The story has 4 and 4, and 4 and 4 make 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 1 big lantern and 7 small lanterns. Which addition sentence matches the story?",
+          "answer": "1 + 7 = 8",
+          "wrong": [
+            {
+              "option": "2 + 7 = 9",
+              "text": "2 + 7 = 9 is true, but the story has 1 and 7, not 2 and 7."
+            },
+            {
+              "option": "0 + 7 = 7",
+              "text": "0 + 7 = 7 is true, but the story has 1 and 7, not 0 and 7."
+            },
+            {
+              "option": "1 + 7 = 9",
+              "text": "1 + 7 makes 8, not 9."
+            }
+          ],
+          "right": "1 + 7 = 8. The story has 1 and 7, and 1 and 7 make 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 9 lanterns in a box. Tao puts in 1 more. Which addition sentence matches the story?",
+          "answer": "9 + 1 = 10",
+          "wrong": [
+            {
+              "option": "9 + 0 = 9",
+              "text": "9 + 0 = 9 is true, but the story has 9 and 1, not 9 and 0."
+            },
+            {
+              "option": "9 + 1 = 9",
+              "text": "9 + 1 makes 10, not 9."
+            },
+            {
+              "option": "8 + 2 = 10",
+              "text": "8 + 2 = 10 is true, but the story has 9 and 1, not 8 and 2."
+            }
+          ],
+          "right": "9 + 1 = 10. The story has 9 and 1, and 9 and 1 make 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 2 lanterns. Kai gets some more. Now Kai has 10. Which number sentence matches the story?",
+          "answer": "2 + ___ = 10",
+          "wrong": [
+            {
+              "option": "2 + 10 = ___",
+              "text": "The story does not add 2 and 10: 10 is how many Kai has at the end."
+            },
+            {
+              "option": "10 + ___ = 2",
+              "text": "Kai starts with 2, not 10."
+            },
+            {
+              "option": "2 − ___ = 10",
+              "text": "Kai gets more: add, do not take away."
+            }
+          ],
+          "right": "2 + ___ = 10. Kai starts with 2, gets some more (the missing number), and ends with 10."
+        }
+      ]
+    }
+  ]
+}

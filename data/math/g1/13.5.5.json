@@ -1,0 +1,191 @@
+{
+  "id": "g1-13.5.5",
+  "number": "13.5.5",
+  "name": "Match digital clocks and times",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half past",
+      "text": "Half an hour after o'clock, the long hand points to the 6 and the short hand is halfway to the next number. Half past is written :30. Read the hour from the number the short hand has passed."
+    },
+    {
+      "heading": "Writing the time",
+      "text": "Write the hour, two dots, then the minutes: o'clock is :00 and half past is :30. A digital clock shows the time this way. One hour later, the short hand moves on one number and the long hand goes all the way round."
+    },
+    {
+      "heading": "Example",
+      "text": "A digital clock showing 10:00 says **ten o'clock**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time does this digital clock show?",
+          "answer": "half past eight",
+          "wrong": [
+            {
+              "option": "thirty past nine",
+              "text": "The hour is 8: half past eight."
+            },
+            {
+              "option": "half past seven",
+              "text": "The hour is the number before the dots: 8."
+            },
+            {
+              "option": "half past nine",
+              "text": "The hour is the number before the dots: 8."
+            }
+          ],
+          "right": "half past eight. The number before the dots is the hour; :30 is half past.",
+          "pic": {
+            "kind": "digital",
+            "h": 8,
+            "m": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time does this digital clock show?",
+          "answer": "twelve o'clock",
+          "wrong": [
+            {
+              "option": "eleven o'clock",
+              "text": "The hour is the number before the dots: 12."
+            },
+            {
+              "option": "one o'clock",
+              "text": "The hour is the number before the dots: 12."
+            },
+            {
+              "option": "half past twelve",
+              "text": ":00 means o'clock."
+            }
+          ],
+          "right": "twelve o'clock. The number before the dots is the hour; :00 is o'clock.",
+          "pic": {
+            "kind": "digital",
+            "h": 12,
+            "m": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digital clock shows the same time as this clock?",
+          "answer": "9:30",
+          "wrong": [
+            {
+              "option": "10:00",
+              "text": "That shows 10:00, ten o'clock."
+            },
+            {
+              "option": "10:30",
+              "text": "That shows 10:30, half past ten."
+            },
+            {
+              "option": "9:00",
+              "text": "That shows 9:00, nine o'clock."
+            }
+          ],
+          "right": "9:30. It reads half past nine.",
+          "optionPics": {
+            "9:30": {
+              "kind": "digital",
+              "h": 9,
+              "m": 30
+            },
+            "10:00": {
+              "kind": "digital",
+              "h": 10,
+              "m": 0
+            },
+            "10:30": {
+              "kind": "digital",
+              "h": 10,
+              "m": 30
+            },
+            "9:00": {
+              "kind": "digital",
+              "h": 9,
+              "m": 0
+            }
+          },
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 9.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same time as half past 6?",
+          "answer": "6:30",
+          "wrong": [
+            {
+              "option": "6:00",
+              "text": "6:00 is 6 o'clock. Half past adds 30 minutes."
+            },
+            {
+              "option": "6:50",
+              "text": "Half past means 30 minutes."
+            },
+            {
+              "option": "7:30",
+              "text": "Half past 6 is after 6:00 and before 7:00."
+            }
+          ],
+          "right": "6:30. Half past means 30 minutes after the hour."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What time is missing? 2:30, 3:00, 3:30, ___",
+          "answer": "4:00",
+          "wrong": [
+            {
+              "option": "4:30",
+              "text": "Each time is half an hour later than the one before."
+            },
+            {
+              "option": "3:30",
+              "text": "Each time is half an hour later than the one before."
+            },
+            {
+              "option": "5:00",
+              "text": "Each time is half an hour later than the one before."
+            }
+          ],
+          "right": "4:00. Each time is half an hour later than the one before."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is 1:30. What time was it half an hour before?",
+          "answer": "1:00",
+          "wrong": [
+            {
+              "option": "2:00",
+              "text": "That is half an hour the other way. Half an hour earlier: 1:00."
+            },
+            {
+              "option": "12:30",
+              "text": "Half an hour: the long hand goes halfway round."
+            },
+            {
+              "option": "1:30",
+              "text": "That is the time now. Half an hour earlier: 1:00."
+            }
+          ],
+          "right": "1:00. Half an hour before 1:30."
+        }
+      ]
+    }
+  ]
+}

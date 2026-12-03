@@ -1,0 +1,239 @@
+{
+  "id": "g1-1.2.1",
+  "number": "1.2.1",
+  "name": "Write addition sentences for pictures - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "An addition sentence shows adding with numbers: 20 + 3 = 23 says that 20 and 3 make 23. The + means put together; the = means makes."
+    },
+    {
+      "heading": "The equal sign",
+      "text": "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same."
+    },
+    {
+      "heading": "Matching a sentence",
+      "text": "The two numbers before = must be the two groups, and the number after = must be what they make together. A sentence can be true and still not match."
+    },
+    {
+      "heading": "Example",
+      "text": "Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence matches the picture?",
+          "answer": "5 = 3 + 2",
+          "wrong": [
+            {
+              "option": "4 = 3 + 2",
+              "text": "3 + 2 makes 5, not 4."
+            },
+            {
+              "option": "5 = 3 + 1",
+              "text": "3 + 1 makes 4, not 5."
+            },
+            {
+              "option": "5 = 3 + 3",
+              "text": "3 + 3 makes 6, not 5."
+            }
+          ],
+          "right": "5 = 3 + 2. The picture shows 3 and 2: 3 + 2 = 5, and 5 is the same as 3 + 2.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "b": [
+              "heart",
+              "heart"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 = 1 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 + 1 = 2, not 4."
+            },
+            {
+              "option": "2",
+              "text": "1 + 2 = 3, not 4."
+            },
+            {
+              "option": "4",
+              "text": "4 is already on the left. Find the number that goes with 1 to make 4."
+            }
+          ],
+          "right": "3. 1 + 3 = 4, so 4 = 1 + 3: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "mooncake"
+            ],
+            "b": [
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence matches the picture?",
+          "answer": "6 = 2 + 4",
+          "wrong": [
+            {
+              "option": "6 = 2 + 3",
+              "text": "2 + 3 makes 5, not 6."
+            },
+            {
+              "option": "8 = 2 + 4",
+              "text": "2 + 4 makes 6, not 8."
+            },
+            {
+              "option": "5 = 2 + 4",
+              "text": "2 + 4 makes 6, not 5."
+            }
+          ],
+          "right": "6 = 2 + 4. The picture shows 2 and 4: 2 + 4 = 6, and 6 is the same as 2 + 4.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "coin",
+              "coin"
+            ],
+            "b": [
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence matches the picture?",
+          "answer": "7 = 2 + 5",
+          "wrong": [
+            {
+              "option": "9 = 2 + 5",
+              "text": "2 + 5 makes 7, not 9."
+            },
+            {
+              "option": "7 = 3 + 4",
+              "text": "That is true, but the picture shows 2 and 5."
+            },
+            {
+              "option": "7 = 3 + 5",
+              "text": "3 + 5 makes 8, not 7."
+            }
+          ],
+          "right": "7 = 2 + 5. The picture shows 2 and 5: 2 + 5 = 7, and 7 is the same as 2 + 5.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "star",
+              "star"
+            ],
+            "b": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 = 3 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "3 + 2 = 5, not 8."
+            },
+            {
+              "option": "3",
+              "text": "3 + 3 = 6, not 8."
+            },
+            {
+              "option": "4",
+              "text": "3 + 4 = 7, not 8."
+            }
+          ],
+          "right": "5. 3 + 5 = 8, so 8 = 3 + 5: both sides are the same.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "heart",
+              "heart",
+              "heart"
+            ],
+            "b": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence matches the picture?",
+          "answer": "8 = 5 + 3",
+          "wrong": [
+            {
+              "option": "8 = 6 + 3",
+              "text": "6 + 3 makes 9, not 8."
+            },
+            {
+              "option": "8 = 5 + 4",
+              "text": "5 + 4 makes 9, not 8."
+            },
+            {
+              "option": "9 = 5 + 3",
+              "text": "5 + 3 makes 8, not 9."
+            }
+          ],
+          "right": "8 = 5 + 3. The picture shows 5 and 3: 5 + 3 = 8, and 8 is the same as 5 + 3.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ],
+            "b": [
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

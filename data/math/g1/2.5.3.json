@@ -1,0 +1,169 @@
+{
+  "id": "g1-2.5.3",
+  "number": "2.5.3",
+  "name": "Add by counting on - sums up to 10",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting on",
+      "text": "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum."
+    },
+    {
+      "heading": "Start with the greater number",
+      "text": "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count."
+    },
+    {
+      "heading": "How many jumps?",
+      "text": "To find how many jumps from one number to another, jump one at a time and count the jumps."
+    },
+    {
+      "heading": "Example",
+      "text": "2 + 11: start at eleven and count on two, twelve, thirteen. 2 + 11 = **13**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 1 + 4, start at 4 and count on 1. What is 1 + 4?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 1 too: count on from 4, five."
+            },
+            {
+              "option": "6",
+              "text": "4 and 1 make 5, not 6: count on from 4, five."
+            },
+            {
+              "option": "7",
+              "text": "4 and 1 make 5, not 7: count on from 4, five."
+            }
+          ],
+          "right": "5. 4 and 1 make 5: count on from 4, five."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count on to add 4 + 2. Start at 4. Which numbers do you say?",
+          "answer": "5, 6",
+          "wrong": [
+            {
+              "option": "4, 5",
+              "text": "You said 4 again. Start at 4 and say only the next numbers."
+            },
+            {
+              "option": "6, 7",
+              "text": "You skipped 5. Say every number after 4."
+            },
+            {
+              "option": "5",
+              "text": "You counted on only 1 time. Count on 2."
+            }
+          ],
+          "right": "5, 6. Start at 4 and count on 2: five, six. 4 + 2 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many jumps forward from 3 to 6 on the number line?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "From 3, 1 jump forward land on 4, not 6."
+            },
+            {
+              "option": "2",
+              "text": "From 3, 2 jumps forward land on 5, not 6."
+            },
+            {
+              "option": "4",
+              "text": "From 3, 4 jumps forward land on 7, not 6."
+            }
+          ],
+          "right": "3. From 3, jump forward one at a time until you reach 6: that is 3 jumps. 3 + 3 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 3,
+            "n": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 2 + 4, start at 4 and count on 2. What is 2 + 4?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the 4. Add the 2 too: count on from 4, five, six."
+            },
+            {
+              "option": "5",
+              "text": "4 and 2 make 6, not 5: count on from 4, five, six."
+            },
+            {
+              "option": "7",
+              "text": "4 and 2 make 6, not 7: count on from 4, five, six."
+            }
+          ],
+          "right": "6. 4 and 2 make 6: count on from 4, five, six."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count on to add 5 + 2. Start at 5. Which numbers do you say?",
+          "answer": "6, 7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "You counted on only 1 time. Count on 2."
+            },
+            {
+              "option": "7, 8",
+              "text": "You skipped 6. Say every number after 5."
+            },
+            {
+              "option": "5, 6",
+              "text": "You said 5 again. Start at 5 and say only the next numbers."
+            }
+          ],
+          "right": "6, 7. Start at 5 and count on 2: six, seven. 5 + 2 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many jumps forward from 8 to 10 on the number line?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "From 8, 0 jumps forward land on 8, not 10."
+            },
+            {
+              "option": "1",
+              "text": "From 8, 1 jump forward land on 9, not 10."
+            },
+            {
+              "option": "3",
+              "text": "From 8, 3 jumps forward land on 11, not 10."
+            }
+          ],
+          "right": "2. From 8, jump forward one at a time until you reach 10: that is 2 jumps. 8 + 2 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "hops",
+            "start": 8,
+            "n": 0
+          }
+        }
+      ]
+    }
+  ]
+}

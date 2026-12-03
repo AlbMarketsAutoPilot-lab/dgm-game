@@ -1,0 +1,695 @@
+{
+  "id": "g1-6.2.2",
+  "number": "6.2.2",
+  "name": "Show data in different ways",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Different ways",
+      "text": "The same data can be shown with tally marks, with pictures in a graph, or with numbers in a table. Two of them match when every kind has the same number in both."
+    },
+    {
+      "heading": "Tally marks",
+      "text": "A tally chart has one row for each kind, with its picture at the start. Each mark is one. Four marks stand up and the fifth goes across them: that bundle is 5. Count 5 for each bundle, then on by ones."
+    },
+    {
+      "heading": "Picture graphs",
+      "text": "A picture graph has one row for each kind: the picture at the start tells the kind, and each picture in the row is one. The rows line up, so the longest row is the most and the shortest is the fewest."
+    },
+    {
+      "heading": "Example",
+      "text": "A tally chart with two bundles and 3 marks for shells, a graph with 13 shell pictures and a table with **13** for shells all match."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which table shows the same numbers as the tally chart?",
+          "answer": "6 hearts, 3 mooncakes and 5 coins",
+          "wrong": [
+            {
+              "option": "6 hearts, 4 mooncakes and 5 coins",
+              "text": "This table shows 4 mooncakes, but there should be 3 mooncakes. Compare each row with the tally chart."
+            },
+            {
+              "option": "5 hearts, 3 mooncakes and 6 coins",
+              "text": "This table shows 5 hearts, but there should be 6 hearts. Compare each row with the tally chart."
+            },
+            {
+              "option": "6 hearts, 3 mooncakes and 6 coins",
+              "text": "This table shows 6 coins, but there should be 5 coins. Compare each row with the tally chart."
+            }
+          ],
+          "right": "6 hearts, 3 mooncakes and 5 coins. Every row matches. Compare each row with the tally chart.",
+          "optionPics": {
+            "6 hearts, 3 mooncakes and 5 coins": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ],
+              "numbers": true
+            },
+            "6 hearts, 4 mooncakes and 5 coins": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  4
+                ],
+                [
+                  "coin",
+                  5
+                ]
+              ],
+              "numbers": true
+            },
+            "5 hearts, 3 mooncakes and 6 coins": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  5
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  6
+                ]
+              ],
+              "numbers": true
+            },
+            "6 hearts, 3 mooncakes and 6 coins": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "heart",
+                  6
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "coin",
+                  6
+                ]
+              ],
+              "numbers": true
+            }
+          },
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "heart",
+                6
+              ],
+              [
+                "mooncake",
+                3
+              ],
+              [
+                "coin",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which tally chart shows the same data as the picture graph?",
+          "answer": "3 coins, 5 lanterns and 4 stars",
+          "wrong": [
+            {
+              "option": "1 coin, 5 lanterns and 4 stars",
+              "text": "This tally chart shows 1 coin, but there should be 3 coins. Compare each row with the picture graph."
+            },
+            {
+              "option": "3 coins, 6 lanterns and 4 stars",
+              "text": "This tally chart shows 6 lanterns, but there should be 5 lanterns. Compare each row with the picture graph."
+            },
+            {
+              "option": "4 coins, 5 lanterns and 3 stars",
+              "text": "This tally chart shows 4 coins, but there should be 3 coins. Compare each row with the picture graph."
+            }
+          ],
+          "right": "3 coins, 5 lanterns and 4 stars. Every row matches. Compare each row with the picture graph.",
+          "optionPics": {
+            "3 coins, 5 lanterns and 4 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  4
+                ]
+              ]
+            },
+            "1 coin, 5 lanterns and 4 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  1
+                ],
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  4
+                ]
+              ]
+            },
+            "3 coins, 6 lanterns and 4 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "lantern",
+                  6
+                ],
+                [
+                  "star",
+                  4
+                ]
+              ]
+            },
+            "4 coins, 5 lanterns and 3 stars": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  4
+                ],
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  3
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "coin",
+                3
+              ],
+              [
+                "lantern",
+                5
+              ],
+              [
+                "star",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which table shows the same numbers as the picture graph?",
+          "answer": "4 stars, 8 mooncakes and 7 hearts",
+          "wrong": [
+            {
+              "option": "6 stars, 8 mooncakes and 7 hearts",
+              "text": "This table shows 6 stars, but there should be 4 stars. Compare each row with the picture graph."
+            },
+            {
+              "option": "4 stars, 7 mooncakes and 8 hearts",
+              "text": "This table shows 7 mooncakes, but there should be 8 mooncakes. Compare each row with the picture graph."
+            },
+            {
+              "option": "3 stars, 8 mooncakes and 7 hearts",
+              "text": "This table shows 3 stars, but there should be 4 stars. Compare each row with the picture graph."
+            }
+          ],
+          "right": "4 stars, 8 mooncakes and 7 hearts. Every row matches. Compare each row with the picture graph.",
+          "optionPics": {
+            "4 stars, 8 mooncakes and 7 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "heart",
+                  7
+                ]
+              ],
+              "numbers": true
+            },
+            "6 stars, 8 mooncakes and 7 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  6
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "heart",
+                  7
+                ]
+              ],
+              "numbers": true
+            },
+            "4 stars, 7 mooncakes and 8 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "heart",
+                  8
+                ]
+              ],
+              "numbers": true
+            },
+            "3 stars, 8 mooncakes and 7 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "heart",
+                  7
+                ]
+              ],
+              "numbers": true
+            }
+          },
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "star",
+                4
+              ],
+              [
+                "mooncake",
+                8
+              ],
+              [
+                "heart",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which table shows the same numbers as the tally chart?",
+          "answer": "3 coins, 4 hearts and 8 mooncakes",
+          "wrong": [
+            {
+              "option": "4 coins, 3 hearts and 8 mooncakes",
+              "text": "This table shows 4 coins, but there should be 3 coins. Compare each row with the tally chart."
+            },
+            {
+              "option": "3 coins, 4 hearts and 6 mooncakes",
+              "text": "This table shows 6 mooncakes, but there should be 8 mooncakes. Compare each row with the tally chart."
+            },
+            {
+              "option": "3 coins, 3 hearts and 8 mooncakes",
+              "text": "This table shows 3 hearts, but there should be 4 hearts. Compare each row with the tally chart."
+            }
+          ],
+          "right": "3 coins, 4 hearts and 8 mooncakes. Every row matches. Compare each row with the tally chart.",
+          "optionPics": {
+            "3 coins, 4 hearts and 8 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  8
+                ]
+              ],
+              "numbers": true
+            },
+            "4 coins, 3 hearts and 8 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  4
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "mooncake",
+                  8
+                ]
+              ],
+              "numbers": true
+            },
+            "3 coins, 4 hearts and 6 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "heart",
+                  4
+                ],
+                [
+                  "mooncake",
+                  6
+                ]
+              ],
+              "numbers": true
+            },
+            "3 coins, 3 hearts and 8 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "coin",
+                  3
+                ],
+                [
+                  "heart",
+                  3
+                ],
+                [
+                  "mooncake",
+                  8
+                ]
+              ],
+              "numbers": true
+            }
+          },
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "coin",
+                3
+              ],
+              [
+                "heart",
+                4
+              ],
+              [
+                "mooncake",
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which tally chart shows the same data as the picture graph?",
+          "answer": "4 lanterns, 5 stars and 10 mooncakes",
+          "wrong": [
+            {
+              "option": "4 lanterns, 3 stars and 10 mooncakes",
+              "text": "This tally chart shows 3 stars, but there should be 5 stars. Compare each row with the picture graph."
+            },
+            {
+              "option": "4 lanterns, 4 stars and 10 mooncakes",
+              "text": "This tally chart shows 4 stars, but there should be 5 stars. Compare each row with the picture graph."
+            },
+            {
+              "option": "5 lanterns, 5 stars and 10 mooncakes",
+              "text": "This tally chart shows 5 lanterns, but there should be 4 lanterns. Compare each row with the picture graph."
+            }
+          ],
+          "right": "4 lanterns, 5 stars and 10 mooncakes. Every row matches. Compare each row with the picture graph.",
+          "optionPics": {
+            "4 lanterns, 5 stars and 10 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "star",
+                  5
+                ],
+                [
+                  "mooncake",
+                  10
+                ]
+              ]
+            },
+            "4 lanterns, 3 stars and 10 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "mooncake",
+                  10
+                ]
+              ]
+            },
+            "4 lanterns, 4 stars and 10 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "mooncake",
+                  10
+                ]
+              ]
+            },
+            "5 lanterns, 5 stars and 10 mooncakes": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "lantern",
+                  5
+                ],
+                [
+                  "star",
+                  5
+                ],
+                [
+                  "mooncake",
+                  10
+                ]
+              ]
+            }
+          },
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                4
+              ],
+              [
+                "star",
+                5
+              ],
+              [
+                "mooncake",
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which table shows the same numbers as the picture graph?",
+          "answer": "8 mooncakes, 6 lanterns and 5 hearts",
+          "wrong": [
+            {
+              "option": "7 mooncakes, 6 lanterns and 5 hearts",
+              "text": "This table shows 7 mooncakes, but there should be 8 mooncakes. Compare each row with the picture graph."
+            },
+            {
+              "option": "6 mooncakes, 6 lanterns and 5 hearts",
+              "text": "This table shows 6 mooncakes, but there should be 8 mooncakes. Compare each row with the picture graph."
+            },
+            {
+              "option": "8 mooncakes, 4 lanterns and 5 hearts",
+              "text": "This table shows 4 lanterns, but there should be 6 lanterns. Compare each row with the picture graph."
+            }
+          ],
+          "right": "8 mooncakes, 6 lanterns and 5 hearts. Every row matches. Compare each row with the picture graph.",
+          "optionPics": {
+            "8 mooncakes, 6 lanterns and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "lantern",
+                  6
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ],
+              "numbers": true
+            },
+            "7 mooncakes, 6 lanterns and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "lantern",
+                  6
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ],
+              "numbers": true
+            },
+            "6 mooncakes, 6 lanterns and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  6
+                ],
+                [
+                  "lantern",
+                  6
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ],
+              "numbers": true
+            },
+            "8 mooncakes, 4 lanterns and 5 hearts": {
+              "kind": "tally",
+              "rows": [
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ],
+              "numbers": true
+            }
+          },
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "mooncake",
+                8
+              ],
+              [
+                "lantern",
+                6
+              ],
+              [
+                "heart",
+                5
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

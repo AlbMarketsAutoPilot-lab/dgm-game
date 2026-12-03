@@ -1,0 +1,159 @@
+{
+  "id": "g1-16.8.1",
+  "number": "16.8.1",
+  "name": "Count by hundreds",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Hundreds",
+      "text": "10 ones make a ten and 10 tens make a hundred. A flat of blocks is 100, a rod is 10 and a cube is 1. Counting by hundreds changes only the hundreds digit. 10 hundreds make one thousand, 1000."
+    },
+    {
+      "heading": "Counting by hundreds",
+      "text": "Count by hundreds: 100, 200, 300. Back by hundreds: 300, 200, 100. From any number, add 100 each time: only the hundreds digit goes up."
+    },
+    {
+      "heading": "Example",
+      "text": "Count by hundreds from 101: 101, 201, **301**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing? 400, 500, ___, 700",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "510",
+              "text": "That adds 10. Count by hundreds."
+            },
+            {
+              "option": "601",
+              "text": "Count by hundreds: only the hundreds digit changes."
+            },
+            {
+              "option": "650",
+              "text": "Count by hundreds."
+            }
+          ],
+          "right": "600. 500 + 100 = 600, and 600 + 100 = 700."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the flats. Each flat is 100. How many is that?",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many flats there are. Each is 100: count by hundreds."
+            },
+            {
+              "option": "60",
+              "text": "Each flat is 100, not 10: count by hundreds."
+            },
+            {
+              "option": "700",
+              "text": "Count the flats again."
+            }
+          ],
+          "right": "600. Count by hundreds: 100, 200, 300, 400, 500, 600.",
+          "pic": {
+            "kind": "place",
+            "h": 6,
+            "t": 0,
+            "o": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back by hundreds: 900, 800, 700, ___",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "690",
+              "text": "That takes away 10. By hundreds: 700 − 100 = 600."
+            },
+            {
+              "option": "699",
+              "text": "That counts by 1. 700 − 100 = 600."
+            },
+            {
+              "option": "800",
+              "text": "800 is already in the list."
+            }
+          ],
+          "right": "600. Each number is 100 less: only the hundreds digit changes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many hundreds are in 600?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 is how many tens. 10 tens make 1 hundred: 600 is 6 hundreds."
+            },
+            {
+              "option": "600",
+              "text": "600 is the number. Count by hundreds to it."
+            },
+            {
+              "option": "7",
+              "text": "7 hundreds is 700."
+            }
+          ],
+          "right": "6. Count by hundreds: 100, 200, 300, 400, 500, 600: 6 hundreds."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count by hundreds: 348, 448, 548, ___",
+          "answer": "648",
+          "wrong": [
+            {
+              "option": "558",
+              "text": "That adds 10. By hundreds: 548 + 100 = 648."
+            },
+            {
+              "option": "549",
+              "text": "That counts by 1. 548 + 100 = 648."
+            },
+            {
+              "option": "448",
+              "text": "448 is already in the list."
+            }
+          ],
+          "right": "648. Each number is 100 more: only the hundreds digit changes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "10 tens make 1 hundred. How many tens make 500?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the number of hundreds. Each hundred is 10 tens: 5 hundreds is 50 tens."
+            },
+            {
+              "option": "500",
+              "text": "500 is the number. How many tens is it?"
+            },
+            {
+              "option": "40",
+              "text": "40 tens make 400, not 500."
+            }
+          ],
+          "right": "50. 5 hundreds is 50 tens: 50 tens is 500."
+        }
+      ]
+    }
+  ]
+}

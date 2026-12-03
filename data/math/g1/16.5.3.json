@@ -1,0 +1,153 @@
+{
+  "id": "g1-16.5.3",
+  "number": "16.5.3",
+  "name": "Subtract two-digit numbers - without regrouping",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tens and ones",
+      "text": "Take away the tens from the tens and the ones from the ones. If there are too few ones, break a ten into 10 ones first. To check, add back what you took away: you get the number you started with."
+    },
+    {
+      "heading": "More than",
+      "text": "How many more one has than another is the difference: take the smaller number from the bigger one. A blank at the start is found by adding back what was taken away."
+    },
+    {
+      "heading": "Example",
+      "text": "119 take away 7 tens and 6 ones is **43**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "55 − 11 = ___",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "You left out the ones of 11. The tens 50 − 10 = 40, the ones 5 − 1 = 4: 44."
+            },
+            {
+              "option": "66",
+              "text": "That adds 11: take it away. The tens 50 − 10 = 40, the ones 5 − 1 = 4: 44."
+            },
+            {
+              "option": "54",
+              "text": "You left out the tens of 11. The tens 50 − 10 = 40, the ones 5 − 1 = 4: 44."
+            }
+          ],
+          "right": "44. The tens 50 − 10 = 40, the ones 5 − 1 = 4: 44."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 58 − 44, take away the tens first: 50 − 40 = ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the number of tens: 1 ten is 10."
+            },
+            {
+              "option": "14",
+              "text": "14 is the whole difference. First take away only the tens."
+            },
+            {
+              "option": "0",
+              "text": "50 − 40 is 10, not 0."
+            }
+          ],
+          "right": "10. 5 tens take away 4 tens is 1 ten: 10. Then take away the ones."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "64 − ___ = 43",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "64 − 43 = 21, not 43. 43 is what is left; the blank is what is taken away."
+            },
+            {
+              "option": "11",
+              "text": "64 − 11 = 53, not 43."
+            },
+            {
+              "option": "31",
+              "text": "64 − 31 = 33, not 43."
+            }
+          ],
+          "right": "21. 64 − 21 = 43: the tens 60 − 20 = 40, the ones 4 − 1 = 3: 43."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has a difference of 51?",
+          "answer": "77 − 26",
+          "wrong": [
+            {
+              "option": "77 − 25",
+              "text": "77 − 25 = 52, not 51."
+            },
+            {
+              "option": "77 − 16",
+              "text": "77 − 16 = 61, not 51."
+            },
+            {
+              "option": "78 − 26",
+              "text": "78 − 26 = 52, not 51."
+            }
+          ],
+          "right": "77 − 26. The tens 70 − 20 = 50, the ones 7 − 6 = 1: 51."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 69 shells. Kai has 23 shells. How many more shells does Tao have than Kai?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "You left out the ones of 23. The tens 60 − 20 = 40, the ones 9 − 3 = 6: 46."
+            },
+            {
+              "option": "92",
+              "text": "That adds 23: take it away. The tens 60 − 20 = 40, the ones 9 − 3 = 6: 46."
+            },
+            {
+              "option": "66",
+              "text": "You left out the tens of 23. The tens 60 − 20 = 40, the ones 9 − 3 = 6: 46."
+            }
+          ],
+          "right": "46. The tens 60 − 20 = 40, the ones 9 − 3 = 6: 46."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 34 = 42",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "86 − 34 = 52, not 42."
+            },
+            {
+              "option": "66",
+              "text": "66 − 34 = 32, not 42."
+            },
+            {
+              "option": "75",
+              "text": "75 − 34 = 41, not 42."
+            }
+          ],
+          "right": "76. Add back what was taken away: 42 + 34 = 76."
+        }
+      ]
+    }
+  ]
+}

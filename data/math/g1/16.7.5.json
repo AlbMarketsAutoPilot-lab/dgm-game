@@ -1,0 +1,185 @@
+{
+  "id": "g1-16.7.5",
+  "number": "16.7.5",
+  "name": "Purchases: do you have enough money?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Money problems",
+      "text": "Both together, or more than: add. What is left, how much more you need, or how much more one has: subtract. To buy, your money must be the price or more; what is over is left."
+    },
+    {
+      "heading": "Enough or not",
+      "text": "Count your coins first. If you have more than the price, you can buy it and some is left. If you have less, you need more. To buy two things, add their prices first."
+    },
+    {
+      "heading": "Example",
+      "text": "You have 110¢ and a toy costs 108¢: yes, **2¢** left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You have these coins. Can you buy a yo-yo for 82¢?",
+          "answer": "Yes, 10¢ left",
+          "wrong": [
+            {
+              "option": "No, 10¢ more",
+              "text": "You have 92¢. Biggest values first, then count on: 25, 50, 75, 80, 85, 90, 91, 92. 92¢ is more than 82¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 92¢. Biggest values first, then count on: 25, 50, 75, 80, 85, 90, 91, 92. That is not 82¢."
+            },
+            {
+              "option": "Yes, 15¢ left",
+              "text": "You have 92¢. Biggest values first, then count on: 25, 50, 75, 80, 85, 90, 91, 92. Count on from 82¢ to 92¢."
+            }
+          ],
+          "right": "Yes, 10¢ left. You have 92¢. Biggest values first, then count on: 25, 50, 75, 80, 85, 90, 91, 92. 82¢ + 10¢ = 92¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "q",
+              "q",
+              "n",
+              "n",
+              "n",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You have these coins. Can you buy a puzzle for 56¢?",
+          "answer": "No, 10¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 10¢ left",
+              "text": "You have 46¢. Biggest values first, then count on: 25, 35, 40, 45, 46. 46¢ is less than 56¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 46¢. Biggest values first, then count on: 25, 35, 40, 45, 46. That is not 56¢."
+            },
+            {
+              "option": "No, 5¢ more",
+              "text": "You have 46¢. Biggest values first, then count on: 25, 35, 40, 45, 46. Count on from 46¢ to 56¢."
+            }
+          ],
+          "right": "No, 10¢ more. You have 46¢. Biggest values first, then count on: 25, 35, 40, 45, 46. 46¢ + 10¢ = 56¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "d",
+              "n",
+              "n",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You have these coins. Can you buy a puzzle for 43¢?",
+          "answer": "Yes, 2¢ left",
+          "wrong": [
+            {
+              "option": "No, 2¢ more",
+              "text": "You have 45¢. Biggest values first, then count on: 25, 35, 40, 45. 45¢ is more than 43¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 45¢. Biggest values first, then count on: 25, 35, 40, 45. That is not 43¢."
+            },
+            {
+              "option": "Yes, 12¢ left",
+              "text": "You have 45¢. Biggest values first, then count on: 25, 35, 40, 45. Count on from 43¢ to 45¢."
+            }
+          ],
+          "right": "Yes, 2¢ left. You have 45¢. Biggest values first, then count on: 25, 35, 40, 45. 43¢ + 2¢ = 45¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "d",
+              "n",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 1 quarter and 1 nickel. A ball costs 32¢. Does Mei have enough money?",
+          "answer": "No, 2¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 2¢ left",
+              "text": "Mei has 30¢. Biggest values first, then count on: 25, 30. 30¢ is less than 32¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "Mei has 30¢. Biggest values first, then count on: 25, 30. That is not 32¢."
+            },
+            {
+              "option": "No, 7¢ more",
+              "text": "Mei has 30¢. Biggest values first, then count on: 25, 30. Count on from 30¢ to 32¢."
+            }
+          ],
+          "right": "No, 2¢ more. Mei has 30¢. Biggest values first, then count on: 25, 30. 30¢ + 2¢ = 32¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A toy car costs 27¢, a ball 51¢, a book 35¢ and a kite 53¢. You have 3 quarters. Which two can you buy together?",
+          "answer": "the toy car and the book",
+          "wrong": [
+            {
+              "option": "the toy car and the ball",
+              "text": "27¢ + 51¢ = 78¢: more than your 75¢."
+            },
+            {
+              "option": "the toy car and the kite",
+              "text": "27¢ + 53¢ = 80¢: more than your 75¢."
+            },
+            {
+              "option": "the ball and the book",
+              "text": "51¢ + 35¢ = 86¢: more than your 75¢."
+            }
+          ],
+          "right": "the toy car and the book. 27¢ + 35¢ = 62¢, and you have 75¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 76¢. Mei buys a toy car for 26¢. Is there enough left for a book for 48¢?",
+          "answer": "Yes, 2¢ left",
+          "wrong": [
+            {
+              "option": "No, 2¢ more",
+              "text": "76¢ − 26¢ = 50¢ left. 50¢ is more than 48¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "76¢ − 26¢ = 50¢ left. That is not 48¢."
+            },
+            {
+              "option": "Yes, 12¢ left",
+              "text": "76¢ − 26¢ = 50¢ left. Compare it with 48¢."
+            }
+          ],
+          "right": "Yes, 2¢ left. 76¢ − 26¢ = 50¢ left. 50¢ − 48¢ = 2¢."
+        }
+      ]
+    }
+  ]
+}
