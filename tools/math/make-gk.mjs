@@ -1,4 +1,4 @@
-// Math mode M9: writes the Kindergarten and Grade 1 chapter files (data/math/gk|g1/<number>.json) from src/math/gk.ts and g1.ts: the introduction,
+// Math mode M9: writes the Kindergarten, Grade 1 and Grade 2 chapter files (data/math/gk|g1|g2/<number>.json) from src/math/gk.ts, g1.ts and g2.ts: the introduction,
 // and set 1 = the chapter's generator with seed 1; marks each chapter's file in data/math/course.json.
 //   node tools/math/make-gk.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,14 +9,15 @@ const server = await createServer({ root: root.pathname, server: { middlewareMod
 try {
   const { GK, seeded } = await server.ssrLoadModule("/src/math/gk.ts");
   const { G1 } = await server.ssrLoadModule("/src/math/g1.ts");
+  const { G2 } = await server.ssrLoadModule("/src/math/g2.ts");
   const coursePath = new URL("data/math/course.json", root), course = JSON.parse(readFileSync(coursePath, "utf8"));
   const entries = new Map(course.grades.flatMap((g) => g.topics.flatMap((t) => t.lessons.flatMap((l) => l.chapters))).map((c) => [c.id, c]));
-  for (const ch of [...GK, ...G1]) {
+  for (const ch of [...GK, ...G1, ...G2]) {
     const e = entries.get(ch.id);
     if (!e) throw new Error(`not in the course: ${ch.id}`);
     const file = {
       id: ch.id, number: e.number, name: e.name,
-      description: ch.id.startsWith("g1-") ? "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again." : "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
+      description: ch.id.startsWith("g2-") ? "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again." : ch.id.startsWith("g1-") ? "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again." : "Kindergarten, Topic 1 (docs/prompts/MathMode.md, Step M9; the owner asked on 30 Nov 2026 for the whole Topic to be written without a round of approval per chapter). A number chapter: its pictures are drawn from its numbers; set 1 is its generator (src/math/gk.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/gk.ts, then run it again.",
       kind: "number", intro: ch.intro, sets: [{ questions: ch.quiz(seeded(1)) }],
     };
     const grade = ch.id.split("-")[0];
@@ -29,7 +30,7 @@ try {
     (_, id, number, name, short, __, file) => `{ "id": "${id}", "number": "${number}", "name": "${name}", "short": "${short}"${file ? `, "file": "${file}"` : ""} }`)
     .replace(/"name": "((?:[^"\\]|\\.)+)",\n\s+"short": "((?:[^"\\]|\\.)+)"/g, '"name": "$1", "short": "$2"');
   writeFileSync(coursePath, s + "\n");
-  console.log(`${GK.length + G1.length} chapters written`);
+  console.log(`${GK.length + G1.length + G2.length} chapters written`);
 } finally {
   await server.close();
 }

@@ -1,0 +1,156 @@
+{
+  "id": "g2-1.3.3",
+  "number": "1.3.3",
+  "name": "Add one-digit numbers - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding to 20",
+      "text": "Use the strategy that fits: make 10, a double or a near double. To compare sums, work each one out. More than 15 and less than 17 means 16."
+    },
+    {
+      "heading": "Many numbers",
+      "text": "With four numbers or with + and − together, work two at a time from left to right."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 8 is more than 28 and less than 30: **29**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum is the greatest?",
+          "answer": "5 + 9",
+          "wrong": [
+            {
+              "option": "5 + 8",
+              "text": "5 + 8 = 13, and 5 + 9 = 14: 13 is less."
+            },
+            {
+              "option": "7 + 4",
+              "text": "7 + 4 = 11, and 5 + 9 = 14: 11 is less."
+            },
+            {
+              "option": "3 + 9",
+              "text": "3 + 9 = 12, and 5 + 9 = 14: 12 is less."
+            }
+          ],
+          "right": "5 + 9. It makes 14; the others make 13, 11, 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two sums are the same?",
+          "answer": "8 + 6 and 9 + 5",
+          "wrong": [
+            {
+              "option": "9 + 4 and 5 + 6",
+              "text": "9 + 4 = 13, but 5 + 6 = 11."
+            },
+            {
+              "option": "3 + 9 and 7 + 7",
+              "text": "3 + 9 = 12, but 7 + 7 = 14."
+            },
+            {
+              "option": "7 + 8 and 8 + 6",
+              "text": "7 + 8 = 15, but 8 + 6 = 14."
+            }
+          ],
+          "right": "8 + 6 and 9 + 5. Both make 14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 + 7 − 5 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "Take the 5 away, do not add it. 9 + 7 − 5 = 11, not 21."
+            },
+            {
+              "option": "16",
+              "text": "Then take away 5. 9 + 7 − 5 = 11, not 16."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 9 + 7 − 5 = 11, not 12."
+            }
+          ],
+          "right": "11. 9 + 7 = 16, then take away 5. 9 + 7 − 5 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + ___ is more than 14 and less than 16. What is the missing number?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "8 + 6 = 14: it is not more than 14."
+            },
+            {
+              "option": "8",
+              "text": "8 + 8 = 16: it is not less than 16."
+            },
+            {
+              "option": "15",
+              "text": "15 is the only number between 14 and 16; 8 + 15 = 23."
+            }
+          ],
+          "right": "7. The only number more than 14 and less than 16 is 15, and 8 + 7 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 + 3 + 6 + 5 = ___",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Add the 5 too. 3 + 3 + 6 + 5 = 17, not 12."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 3 + 3 + 6 + 5 = 17, not 15."
+            },
+            {
+              "option": "20",
+              "text": "With 20: 3 + 3 + 6 + 5 = 17, not 20."
+            }
+          ],
+          "right": "17. Add two at a time; look for 10 or a double. 3 + 3 + 6 + 5 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is the least?",
+          "answer": "4 + 9",
+          "wrong": [
+            {
+              "option": "7 + 7",
+              "text": "7 + 7 = 14, and 4 + 9 = 13: 14 is more."
+            },
+            {
+              "option": "8 + 7",
+              "text": "8 + 7 = 15, and 4 + 9 = 13: 15 is more."
+            },
+            {
+              "option": "9 + 9",
+              "text": "9 + 9 = 18, and 4 + 9 = 13: 18 is more."
+            }
+          ],
+          "right": "4 + 9. It makes 13; the others make 14, 15, 18."
+        }
+      ]
+    }
+  ]
+}

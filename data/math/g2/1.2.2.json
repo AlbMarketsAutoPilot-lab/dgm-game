@@ -1,0 +1,159 @@
+{
+  "id": "g2-1.2.2",
+  "number": "1.2.2",
+  "name": "Add doubles - complete the sentence",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Doubles",
+      "text": "A double adds a number to itself. Doubles are even numbers: an odd number is never a double. When each number grows by 1, a double grows by 2."
+    },
+    {
+      "heading": "Doubles in equations",
+      "text": "Work out the double first. A double is 10 and some more when it is past 10. Two blanks that are the same number: take away what is added, then halve."
+    },
+    {
+      "heading": "Example",
+      "text": "12 + 12 = 20 + **4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 + 7 + 2 = 10 + ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "7 + 7 = 14 = 10 + 4, and the 2 is still to add. 7 + 7 + 2 = 16, but 10 + 4 = 14."
+            },
+            {
+              "option": "9",
+              "text": "7 + 7 = 14: that is 10 and 4 more, then 2 more. 7 + 7 + 2 = 16, but 10 + 9 = 19."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 7 + 7 + 2 = 16, but 10 + 8 = 18."
+            }
+          ],
+          "right": "6. 7 + 7 = 14, and 14 + 2 = 16 = 10 + 6. 7 + 7 + 2 = 16 and 10 + 6 = 16: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 + 7 + ___ = 20",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Both 7s are already added. 7 + 7 + 13 = 27, not 20."
+            },
+            {
+              "option": "14",
+              "text": "14 is the double, not what is missing. 7 + 7 + 14 = 28, not 20."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 7 + 7 + 3 = 17, not 20."
+            }
+          ],
+          "right": "6. 7 + 7 = 14, and 14 + 6 = 20. 7 + 7 + 6 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 + 7 = 8 + ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "8 is 1 more than 7, so the other number is 1 less. 7 + 7 = 14, but 8 + 7 = 15."
+            },
+            {
+              "option": "8",
+              "text": "8 + 8 is more than 7 + 7. 7 + 7 = 14, but 8 + 8 = 16."
+            },
+            {
+              "option": "4",
+              "text": "With 4: 7 + 7 = 14, but 8 + 4 = 12."
+            }
+          ],
+          "right": "6. 8 is 1 more than 7, so the other number is 1 less. 7 + 7 = 14 and 8 + 6 = 14: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Both blanks are the same number. ___ + ___ + 2 = 18",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Take away the 2 first: 16. 10 + 10 + 2 = 22, not 18."
+            },
+            {
+              "option": "11",
+              "text": "With 11: 11 + 11 + 2 = 24, not 18."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 6 + 6 + 2 = 14, not 18."
+            }
+          ],
+          "right": "8. Take away 2: 16 is left, and 8 + 8 = 16. 8 + 8 + 2 = 18.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 7 = 20 − ___",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 + 7 = 14; find what takes 20 down to 14. 7 + 7 = 14, but 20 − 7 = 13."
+            },
+            {
+              "option": "14",
+              "text": "14 is the double; take away 6 from 20 to get it. 7 + 7 = 14, but 20 − 14 = 6."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 7 + 7 = 14, but 20 − 3 = 17."
+            }
+          ],
+          "right": "6. 7 + 7 = 14, and 20 − 6 = 14. 7 + 7 = 14 and 20 − 6 = 14: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9 + 9 = 7 + 7 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Each number is 2 less, so 2 twice is missing. 9 + 9 = 18, but 7 + 7 + 2 = 16."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 9 + 9 = 18, but 7 + 7 + 3 = 17."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 9 + 9 = 18, but 7 + 7 + 6 = 20."
+            }
+          ],
+          "right": "4. 9 + 9 = 18 and 7 + 7 = 14: 18 − 14 = 4. 9 + 9 = 18 and 7 + 7 + 4 = 18: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

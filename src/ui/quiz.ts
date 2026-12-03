@@ -239,7 +239,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
         <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div><p class="qz-note" role="status" hidden></p></div>
         <div class="qz-opts${!pics && s.options.some((o) => o.length > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && o.includes(" = ") && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
-        `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && s.q.pic ? " qpic" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
+        `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && s.q.pic ? " qpic" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || p.kind === "bar" || p.kind === "barCmp" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}${pics && !s.q.pic && Object.values(pics).every((p) => p.kind === "bar" || p.kind === "barCmp") ? " side" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
       on(".qz-say", () => say(s.q.say!));
       on(".qz-opt", (b) => {
@@ -287,12 +287,13 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       if (!wrap || !opts) return;
       if (body.classList.contains("pics")) { // picture answers: the answers' grid takes the room the question leaves
         const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-        // wide pictures (picture graphs, blocks of 6 rods or more, M9): one answer per row upright, 2 × 2 side by side, so their pictures stay countable
+        // wide pictures (picture graphs, bar diagrams, blocks of 6 rods or more, M9): one answer per row upright, 2 × 2 side by side, so their pictures stay countable
         body.style.setProperty("--opth", "1px"); // the question measured on its own, not squeezed by the answers of before
         const wide = body.classList.contains("wide");
         // a picture question with picture answers, wider than tall (Grade 1 clocks): the question and its picture on the left,
         // the answers 2 × 2 on the right, each as large as half the height allows
-        if (cols && body.classList.contains("qpic")) {
+        // (Grade 2 bar diagrams as answers, after a long story, are laid out the same way: "side")
+        if (cols && (body.classList.contains("qpic") || body.classList.contains("side"))) {
           const h2 = wrap.querySelector<HTMLElement>(".qz-q"), gap = parseFloat(getComputedStyle(opts).rowGap || "0");
           body.style.setProperty("--pich", `${Math.max(60, body.clientHeight - pad - (h2?.offsetHeight ?? 0) - 40)}px`);
           body.style.setProperty("--opth", `${Math.max(56, (body.clientHeight - pad - gap) / 2)}px`);

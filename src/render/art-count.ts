@@ -8,6 +8,7 @@ import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, t
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
 import { place } from "./art-place";
+import { bar, barCmp, open } from "./art-g2";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -91,7 +92,10 @@ export type CountPic =
   | { kind: "shares"; items: Share[] }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
-  | { kind: "hops"; start: number; n: number; back?: boolean; to?: number };
+  | { kind: "hops"; start: number; n: number; back?: boolean; to?: number }
+  | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
+  | { kind: "bar"; parts: number[]; ask: number }
+  | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -684,5 +688,8 @@ export function countPic(p: CountPic): string {
     case "place": return place(p.h, p.t, p.o, p.tall);
     case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
+    case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
+    case "bar": return bar(p.parts, p.ask);
+    case "barCmp": return barCmp(p.big, p.small, p.ask, p.names);
   }
 }

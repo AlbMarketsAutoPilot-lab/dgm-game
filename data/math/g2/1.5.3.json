@@ -1,0 +1,211 @@
+{
+  "id": "g2-1.5.3",
+  "number": "1.5.3",
+  "name": "Addition sentences using number lines - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "An open number line shows only the stops. Jump to 10 first, then jump the rest. The jumps together are the number you add or take away; the last stop is the answer."
+    },
+    {
+      "heading": "More jumps",
+      "text": "Each jump is one number added. Read the start, then every jump; the stops show where each jump lands."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 21, jump +3, +5: 21 + 3 + 5 = **29**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does the open number line show?",
+          "answer": "9 + 3 = 12",
+          "wrong": [
+            {
+              "option": "9 + 4 = 13",
+              "text": "It is true, but the jumps are 1 and 2: 3 in all."
+            },
+            {
+              "option": "9 + 3 = 13",
+              "text": "It is false: 9 + 1 + 2 = 12."
+            },
+            {
+              "option": "9 + 1 = 10",
+              "text": "That is only the first jump; the line goes on to 12."
+            }
+          ],
+          "right": "9 + 3 = 12. It starts at 9 and jumps 1, then 2.",
+          "pic": {
+            "kind": "open",
+            "start": 9,
+            "steps": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line shows 6 + 5. How long is the second jump?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is both jumps together."
+            },
+            {
+              "option": "4",
+              "text": "4 is the first jump."
+            },
+            {
+              "option": "11",
+              "text": "11 is where the line ends, not a jump."
+            }
+          ],
+          "right": "1. 5 − 4 = 1.",
+          "pic": {
+            "kind": "open",
+            "start": 6,
+            "steps": [
+              4,
+              1
+            ],
+            "askStep": 1,
+            "end": true
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the open number line show?",
+          "answer": "6 + 5 + 5 = 16",
+          "wrong": [
+            {
+              "option": "6 + 5 + 5 = 15",
+              "text": "It is false: 6 + 5 + 5 = 16."
+            },
+            {
+              "option": "6 + 5 = 11",
+              "text": "That is only the first jump; the line goes on to 16."
+            },
+            {
+              "option": "6 + 5 + 5 = 17",
+              "text": "It is false: 6 + 5 + 5 = 16."
+            }
+          ],
+          "right": "6 + 5 + 5 = 16. It starts at 6 and jumps 5, then 5.",
+          "pic": {
+            "kind": "open",
+            "start": 6,
+            "steps": [
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Where does the last jump land?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is where the second jump lands."
+            },
+            {
+              "option": "11",
+              "text": "Start at 2, not at 0."
+            },
+            {
+              "option": "14",
+              "text": "2 + 3 + 5 + 3 = 13."
+            }
+          ],
+          "right": "13. 2 + 3 + 5 + 3 = 13.",
+          "pic": {
+            "kind": "open",
+            "start": 2,
+            "steps": [
+              3,
+              5,
+              3
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation does the open number line show?",
+          "answer": "5 + 4 + 4 + 4 = 17",
+          "wrong": [
+            {
+              "option": "5 + 4 + 4 + 4 = 18",
+              "text": "It is false: 5 + 4 + 4 + 4 = 17."
+            },
+            {
+              "option": "5 + 4 + 4 + 4 = 16",
+              "text": "It is false: 5 + 4 + 4 + 4 = 17."
+            },
+            {
+              "option": "5 + 5 + 4 + 4 = 18",
+              "text": "It is true, but the jumps are 4 and 4 and 4: 12 in all."
+            }
+          ],
+          "right": "5 + 4 + 4 + 4 = 17. It starts at 5 and jumps 4, then 4, then 4.",
+          "pic": {
+            "kind": "open",
+            "start": 5,
+            "steps": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The open number line shows 5 + 2 + 5 + 4 = 16. How long is the second jump?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the first jump."
+            },
+            {
+              "option": "4",
+              "text": "4 is the third jump."
+            },
+            {
+              "option": "11",
+              "text": "11 is all three jumps together."
+            }
+          ],
+          "right": "5. The jumps are 2, 5, 4.",
+          "pic": {
+            "kind": "open",
+            "start": 5,
+            "steps": [
+              2,
+              5,
+              4
+            ],
+            "askStep": 1,
+            "end": true
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

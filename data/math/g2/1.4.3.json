@@ -1,0 +1,155 @@
+{
+  "id": "g2-1.4.3",
+  "number": "1.4.3",
+  "name": "Complete the addition sentence - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Both sides",
+      "text": "Work out the side with no blank. Then find the number that makes the other side the same. Add the numbers you know first."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + ___ = 20 + 3 + 4: the right side is 27, so **6**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 + 7 + ___ + 3 = 14",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "With 0: 2 + 7 + 0 + 3 = 12, not 14."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 2 + 7 + 5 + 3 = 17, not 14."
+            },
+            {
+              "option": "4",
+              "text": "With 4: 2 + 7 + 4 + 3 = 16, not 14."
+            }
+          ],
+          "right": "2. Add the numbers you know: 12; 12 + 2 = 14. 2 + 7 + 2 + 3 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "8 + ___ = 4 + 2 + 6",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the right side's sum; 8 is already there. 8 + 12 = 20, but 4 + 2 + 6 = 12."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 8 + 2 = 10, but 4 + 2 + 6 = 12."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 8 + 5 = 13, but 4 + 2 + 6 = 12."
+            }
+          ],
+          "right": "4. The right side makes 12. 8 + 4 = 12 and 4 + 2 + 6 = 12: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ + 6 = 4 + 7 + 6",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Take the 6 away from 17, do not add it. 23 + 6 = 29, but 4 + 7 + 6 = 17."
+            },
+            {
+              "option": "10",
+              "text": "With 10: 10 + 6 = 16, but 4 + 7 + 6 = 17."
+            },
+            {
+              "option": "13",
+              "text": "With 13: 13 + 6 = 19, but 4 + 7 + 6 = 17."
+            }
+          ],
+          "right": "11. The right side makes 17. 11 + 6 = 17 and 4 + 7 + 6 = 17: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 + 7 + ___ = 3 + 7 + 6",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is the right side; 4 + 7 is already there. 4 + 7 + 16 = 27, but 3 + 7 + 6 = 16."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 4 + 7 + 2 = 13, but 3 + 7 + 6 = 16."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 4 + 7 + 8 = 19, but 3 + 7 + 6 = 16."
+            }
+          ],
+          "right": "5. The right side makes 16, and 4 + 7 = 11. 4 + 7 + 5 = 16 and 3 + 7 + 6 = 16: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 + ___ + 4 = 9 + 8 + 2",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Take away the 4 too. 8 + 11 + 4 = 23, but 9 + 8 + 2 = 19."
+            },
+            {
+              "option": "9",
+              "text": "With 9: 8 + 9 + 4 = 21, but 9 + 8 + 2 = 19."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 8 + 6 + 4 = 18, but 9 + 8 + 2 = 19."
+            }
+          ],
+          "right": "7. The right side makes 19; 8 + 4 = 12. 8 + 7 + 4 = 19 and 9 + 8 + 2 = 19: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 + ___ + 3 = 20 − 5",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is the right side; 8 + 3 are already there. 8 + 15 + 3 = 26, but 20 − 5 = 15."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 8 + 6 + 3 = 17, but 20 − 5 = 15."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 8 + 7 + 3 = 18, but 20 − 5 = 15."
+            }
+          ],
+          "right": "4. 20 − 5 = 15, and 8 + 3 = 11. 8 + 4 + 3 = 15 and 20 − 5 = 15: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

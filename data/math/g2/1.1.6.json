@@ -1,0 +1,149 @@
+{
+  "id": "g2-1.1.6",
+  "number": "1.1.6",
+  "name": "Which addition sentence is true? - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or not?",
+      "text": "Work out each side of = from left to right. The equation is true only if both sides make the same number. With four numbers, add two at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 3 + 4 = 28 is true; 21 + 3 + 4 = 29 is **not**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "7 + 2 + 6 = 15",
+          "wrong": [
+            {
+              "option": "6 + 7 + 5 = 20",
+              "text": "This one is false: 6 + 7 + 5 = 18, not 20."
+            },
+            {
+              "option": "3 + 5 + 3 = 13",
+              "text": "This one is false: 3 + 5 + 3 = 11, not 13."
+            },
+            {
+              "option": "5 + 8 + 4 = 16",
+              "text": "This one is false: 5 + 8 + 4 = 17, not 16."
+            }
+          ],
+          "right": "7 + 2 + 6 = 15. It is true: 7 + 2 + 6 = 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "4 + 7 = 2 + 2 + 7",
+          "wrong": [
+            {
+              "option": "6 + 6 = 3 + 3 + 7",
+              "text": "This one is false: 6 + 6 = 12, but 3 + 3 + 7 = 13."
+            },
+            {
+              "option": "8 + 9 = 6 + 2 + 8",
+              "text": "This one is false: 8 + 9 = 17, but 6 + 2 + 8 = 16."
+            },
+            {
+              "option": "9 + 6 = 4 + 2 + 8",
+              "text": "This one is false: 9 + 6 = 15, but 4 + 2 + 8 = 14."
+            }
+          ],
+          "right": "4 + 7 = 2 + 2 + 7. It is true: 4 + 7 = 11 and 2 + 2 + 7 = 11: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is NOT true?",
+          "answer": "3 + 4 + 4 = 12",
+          "wrong": [
+            {
+              "option": "5 + 4 + 7 = 16",
+              "text": "This one is true: 5 + 4 + 7 = 16."
+            },
+            {
+              "option": "7 + 9 + 2 = 18",
+              "text": "This one is true: 7 + 9 + 2 = 18."
+            },
+            {
+              "option": "9 + 4 + 2 = 15",
+              "text": "This one is true: 9 + 4 + 2 = 15."
+            }
+          ],
+          "right": "3 + 4 + 4 = 12. It is false: 3 + 4 + 4 = 11, not 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is true?",
+          "answer": "7 + 3 + 2 + 7 = 19",
+          "wrong": [
+            {
+              "option": "5 + 6 + 7 + 2 = 18",
+              "text": "This one is false: 5 + 6 + 7 + 2 = 20, not 18."
+            },
+            {
+              "option": "7 + 2 + 3 + 8 = 19",
+              "text": "This one is false: 7 + 2 + 3 + 8 = 20, not 19."
+            },
+            {
+              "option": "7 + 6 + 2 + 3 = 17",
+              "text": "This one is false: 7 + 6 + 2 + 3 = 18, not 17."
+            }
+          ],
+          "right": "7 + 3 + 2 + 7 = 19. It is true: 7 + 3 + 2 + 7 = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is true?",
+          "answer": "3 + 8 + 6 = 8 + 9",
+          "wrong": [
+            {
+              "option": "9 + 7 + 2 = 8 + 5 + 4",
+              "text": "This one is false: 9 + 7 + 2 = 18, but 8 + 5 + 4 = 17."
+            },
+            {
+              "option": "7 + 4 + 7 = 8 + 9",
+              "text": "This one is false: 7 + 4 + 7 = 18, but 8 + 9 = 17."
+            },
+            {
+              "option": "7 + 8 + 5 = 10 + 4 + 7",
+              "text": "This one is false: 7 + 8 + 5 = 20, but 10 + 4 + 7 = 21."
+            }
+          ],
+          "right": "3 + 8 + 6 = 8 + 9. It is true: 3 + 8 + 6 = 17 and 8 + 9 = 17: both sides are the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is NOT true?",
+          "answer": "6 + 8 + 2 = 8 + 9",
+          "wrong": [
+            {
+              "option": "7 + 3 + 7 = 7 + 5 + 5",
+              "text": "This one is true: 7 + 3 + 7 = 17 and 7 + 5 + 5 = 17: both sides are the same."
+            },
+            {
+              "option": "7 + 3 + 4 = 8 + 6",
+              "text": "This one is true: 7 + 3 + 4 = 14 and 8 + 6 = 14: both sides are the same."
+            },
+            {
+              "option": "4 + 9 + 6 = 8 + 8 + 3",
+              "text": "This one is true: 4 + 9 + 6 = 19 and 8 + 8 + 3 = 19: both sides are the same."
+            }
+          ],
+          "right": "6 + 8 + 2 = 8 + 9. It is false: 6 + 8 + 2 = 16, but 8 + 9 = 17."
+        }
+      ]
+    }
+  ]
+}

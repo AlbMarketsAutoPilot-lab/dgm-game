@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.8.2",
+  "number": "1.8.2",
+  "name": "Which addition or subtraction sentence is true? - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or not?",
+      "text": "Work out each side of = from left to right. The equation is true only if both sides make the same number. With four numbers, add two at a time."
+    },
+    {
+      "heading": "Signs",
+      "text": "Try the signs in order and check both sides each time: only one way is true."
+    },
+    {
+      "heading": "Example",
+      "text": "26 − 4 = 20 + 2 uses the right signs: **22** = **22**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "17 − 6 + 9 = 20",
+          "wrong": [
+            {
+              "option": "13 + 2 − 8 = 8",
+              "text": "This one is false: 13 + 2 − 8 = 7, not 8."
+            },
+            {
+              "option": "13 − 5 + 8 = 17",
+              "text": "This one is false: 13 − 5 + 8 = 16, not 17."
+            },
+            {
+              "option": "18 − 8 + 3 = 15",
+              "text": "This one is false: 18 − 8 + 3 = 13, not 15."
+            }
+          ],
+          "right": "17 − 6 + 9 = 20. It is true: 17 − 6 + 9 = 20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "12 + 4 = 14 + 2",
+          "wrong": [
+            {
+              "option": "13 + 4 = 14 + 7 − 3",
+              "text": "This one is false: 13 + 4 = 17, but 14 + 7 − 3 = 18."
+            },
+            {
+              "option": "14 + 4 = 15 + 6 − 2",
+              "text": "This one is false: 14 + 4 = 18, but 15 + 6 − 2 = 19."
+            },
+            {
+              "option": "13 + 7 = 18 + 3",
+              "text": "This one is false: 13 + 7 = 20, but 18 + 3 = 21."
+            }
+          ],
+          "right": "12 + 4 = 14 + 2. It is true: 12 + 4 = 16 and 14 + 2 = 16: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is NOT true?",
+          "answer": "13 + 6 − 3 = 17",
+          "wrong": [
+            {
+              "option": "12 + 3 − 7 = 8",
+              "text": "This one is true: 12 + 3 − 7 = 8."
+            },
+            {
+              "option": "14 + 2 − 9 = 7",
+              "text": "This one is true: 14 + 2 − 9 = 7."
+            },
+            {
+              "option": "15 − 7 + 4 = 12",
+              "text": "This one is true: 15 − 7 + 4 = 12."
+            }
+          ],
+          "right": "13 + 6 − 3 = 17. It is false: 13 + 6 − 3 = 16, not 17."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation uses the right signs?",
+          "answer": "14 − 9 = 4 + 1",
+          "wrong": [
+            {
+              "option": "14 + 9 = 4 + 1",
+              "text": "It is false: 14 + 9 = 23, but 4 + 1 = 5."
+            },
+            {
+              "option": "14 − 9 = 4 − 1",
+              "text": "It is false: 14 − 9 = 5, but 4 − 1 = 3."
+            },
+            {
+              "option": "14 + 9 = 4 − 1",
+              "text": "It is false: 14 + 9 = 23, but 4 − 1 = 3."
+            }
+          ],
+          "right": "14 − 9 = 4 + 1. 14 − 9 = 5 and 4 + 1 = 5: both sides are the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is true?",
+          "answer": "15 − 5 + 2 − 5 = 7",
+          "wrong": [
+            {
+              "option": "19 − 4 − 5 + 7 = 18",
+              "text": "This one is false: 19 − 4 − 5 + 7 = 17, not 18."
+            },
+            {
+              "option": "17 − 9 + 8 + 4 = 19",
+              "text": "This one is false: 17 − 9 + 8 + 4 = 20, not 19."
+            },
+            {
+              "option": "18 − 9 + 3 + 3 = 16",
+              "text": "This one is false: 18 − 9 + 3 + 3 = 15, not 16."
+            }
+          ],
+          "right": "15 − 5 + 2 − 5 = 7. It is true: 15 − 5 + 2 − 5 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is NOT true?",
+          "answer": "14 + 6 − 3 = 12 + 4",
+          "wrong": [
+            {
+              "option": "15 + 5 − 3 = 19 − 5 + 3",
+              "text": "This one is true: 15 + 5 − 3 = 17 and 19 − 5 + 3 = 17: both sides are the same."
+            },
+            {
+              "option": "16 − 5 + 4 = 12 + 8 − 5",
+              "text": "This one is true: 16 − 5 + 4 = 15 and 12 + 8 − 5 = 15: both sides are the same."
+            },
+            {
+              "option": "14 + 4 − 9 = 12 − 8 + 5",
+              "text": "This one is true: 14 + 4 − 9 = 9 and 12 − 8 + 5 = 9: both sides are the same."
+            }
+          ],
+          "right": "14 + 6 − 3 = 12 + 4. It is false: 14 + 6 − 3 = 17, but 12 + 4 = 16."
+        }
+      ]
+    }
+  ]
+}

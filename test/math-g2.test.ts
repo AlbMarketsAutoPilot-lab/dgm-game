@@ -1,0 +1,283 @@
+// Math mode M9: every Grade 2 chapter of src/math/g2.ts. Set 1 in its file is the generator with seed 1; thousands of
+// quizzes per chapter are checked: 2 easy, 2 medium, 2 hard; 4 different answers, exactly one right, worked out here
+// again from the question's numbers, words and picture; no voice at all (Grade 2: children read); nothing Grade 1 asks
+// with the same numbers (pedagogical rule 2).
+import { appendFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
+import { seeded } from "../src/math/gk";
+import { G1 } from "../src/math/g1";
+import { G2 } from "../src/math/g2";
+import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
+import type { CountPic } from "../src/render/art-count";
+
+const N = (x: string) => Number(x);
+const sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
+/** "8 + 5 − 3" → [8, 5, −3] (a lone number → [8]). */
+const terms = (s: string): number[] => { const t = s.trim().split(" "); const l = [N(t[0])]; for (let i = 1; i < t.length; i += 2) { expect(["+", "−"]).toContain(t[i]); l.push((t[i] === "+" ? 1 : -1) * N(t[i + 1])); } return l; };
+const val = (s: string) => { const l = terms(s); let v = 0; for (const x of l) { v += x; } return v; };
+const holds = (eq: string) => { const p = eq.split(" = "); return p.length === 2 && val(p[0]) === val(p[1]); };
+const fill = (eq: string, x: number) => eq.split("___").join(String(x));
+/** The side of an equation that is worked out (the other one is one number). */
+const exprOf = (eq: string) => { const [l, r] = eq.split(" = "); return terms(l).length > 1 ? l : r; };
+const same = (a: number[], b: number[]) => a.join() === b.join();
+const bag = (l: number[]) => [...l].sort((x, y) => x - y).join();
+const numsIn = (s: string) => (s.match(/\d+/g) ?? []).map(N);
+const pairOf = (o: string, sep = " and ") => o.split(sep);
+
+/** What a picture shows, from its data. */
+const rowsOf = (p: CountPic | undefined): number[] => { if (p?.kind !== "group") throw new Error("no rows"); return p.rows.map((r) => r.length); };
+const trainOf = (p: CountPic | undefined): number[] => { if (p?.kind !== "cubes") throw new Error("no cube train"); const l = p.towers.flat(), out: number[] = []; l.forEach((c, i) => (i && c === l[i - 1] ? out[out.length - 1]++ : out.push(1))); return out; };
+const framesOf = (p: CountPic | undefined): [number, number] => { if (p?.kind !== "frame" || p.cells.length !== 20) throw new Error("no ten frames"); const top = p.cells.slice(0, 10), bot = p.cells.slice(10); for (const h of [top, bot]) expect(h.findIndex((c) => !c) === -1 || h.slice(h.findIndex((c) => !c)).every((c) => !c)).toBe(true); return [top.filter(Boolean).length, bot.filter(Boolean).length]; };
+const lineOf = (p: CountPic | undefined) => { if (p?.kind !== "open") throw new Error("no open number line"); return { start: p.start, steps: p.steps, end: p.start + sum(p.steps), ask: p.askStep, shown: !!p.end }; };
+const twoOf = (p: CountPic | undefined): [number, number] => { if (p?.kind === "sum") return [p.a.length, p.b.length]; const r = rowsOf(p); expect(r.length).toBe(2); return [r[0], r[1]]; };
+const awayOf = (p: CountPic | undefined): [number, number] => { if (p?.kind !== "away") throw new Error("nothing crossed out"); return [p.n, p.k]; };
+/** The numbers an equation fits a picture with: true, and the picture's numbers exactly. */
+const fits = (o: string, ns: number[]) => holds(o) && bag(numsIn(o)) === bag(ns);
+
+/** The answer of a Grade 2 story, worked out from its words (null: not a story). */
+function storyAnswer(q: string): number | null {
+  const s: [RegExp, (n: number[]) => number][] = [
+    [/^There are (\d+) [\w ]+ on the shelf\. \w+ brings (\d+) more\. How many [\w ]+ are on the shelf now\?/, ([a, b]) => a + b],
+    [/^(\w+) finds (\d+) [\w ]+ on Monday and (\d+) on Tuesday\. How many [\w ]+ does \1 find in all\?/, ([a, b]) => a + b],
+    [/^(\w+) had (\d+) [\w ]+\. After the fair, \1 has (\d+)\. How many [\w ]+ did \1 win at the fair\?/, ([a, c]) => c - a],
+    [/^(\w+) buys (\d+) [\w ]+ at the market\. Now \1 has (\d+)\. How many [\w ]+ did \1 have before\?/, ([b, c]) => c - b],
+    [/^A box holds (\d+) [\w ]+\. (\d+) are red and the rest are blue\. How many [\w ]+ are blue\?/, ([s, a]) => s - a],
+    [/^There are (\d+) [\w ]+ in a jar\. \w+ takes out (\d+)\. How many [\w ]+ are still in the jar\?/, ([n, k]) => n - k],
+    [/^There were (\d+) [\w ]+ on the table\. Some fell on the floor\. (\d+) are still on the table\. How many [\w ]+ fell\?/, ([n, r]) => n - r],
+    [/^Some [\w ]+ were in a basket\. \w+ took (\d+) of them\. Now (\d+) are left in the basket\. How many [\w ]+ were in the basket at first\?/, ([k, r]) => k + r],
+    [/^(\w+) has (\d+) [\w ]+\. (\w+) has (\d+) [\w ]+\. How many fewer [\w ]+ does \3 have than \1\?/, ([a, b]) => a - b],
+    [/^(\w+) has (\d+) [\w ]+\. \1 has (\d+) fewer [\w ]+ than (\w+)\. How many [\w ]+ does \4 have\?/, ([a, d]) => a + d],
+    [/^(\w+) has (\d+) [\w ]+\. \1 has (\d+) more [\w ]+ than (\w+)\. How many [\w ]+ does \4 have\?/, ([a, d]) => a - d],
+    [/^(\w+) has (\d+) [\w ]+\. \1 gets (\d+) more, then gives (\d+) to \w+\. How many [\w ]+ does \1 have now\?/, ([a, b, c]) => a + b - c],
+    [/^There are (\d+) [\w ]+ in a bag\. \w+ takes out (\d+), then puts back (\d+)\. How many [\w ]+ are in the bag now\?/, ([n, k, j]) => n - k + j],
+    [/^(\w+) has (\d+) red [\w ]+ and (\d+) blue [\w ]+\. (\w+) has (\d+) [\w ]+\. How many more [\w ]+ does \1 have than \4\?/, ([a, b, c]) => a + b - c],
+    [/^(\w+) has (\d+) [\w ]+\. \1 gives (\d+) to \w+ and (\d+) to \w+\. How many [\w ]+ does \1 have left\?/, ([n, k, j]) => n - k - j],
+    [/^(\w+) has (\d+) [\w ]+\. (\w+) has (\d+) more [\w ]+ than \1\. How many [\w ]+ do they have in all\?/, ([a, d]) => a + a + d],
+    [/^(\w+) reads (\d+) pages on Monday, (\d+) on Tuesday and (\d+) on Wednesday\. How many pages does \1 read in all\?/, ([a, b, c]) => a + b + c],
+    [/^(\w+) has (\d+) ([\w ]+)\. How many more \3 does \1 need to have (\d+)\?$/, ([k, n]) => n - k],
+  ];
+  for (const [re, f] of s) { const m = re.exec(q); if (m) { const v = f(numsIn(m[0])); expect(v, q).toBeGreaterThanOrEqual(0); return v; } }
+  return null;
+}
+/** The bar diagram a story needs (the parts and what is asked). */
+function storyBar(q: string): CountPic {
+  let m: RegExpExecArray | null;
+  if ((m = /^\w+ finds (\d+) [\w ]+ on Monday and (\d+) on Tuesday\./.exec(q))) return { kind: "bar", parts: [N(m[1]), N(m[2])], ask: -1 };
+  if ((m = /^(\w+) has (\d+) [\w ]+\. \1 has (\d+) more [\w ]+ than (\w+)\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
+  throw new Error(`a story with no bar diagram in this test: ${q}`);
+}
+
+/** Grade 2 question kinds: true when checked here. */
+function checkG2(q: Question): boolean {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => exactlyOne((o) => N(o) === n);
+  let m: RegExpExecArray | null;
+
+  // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
+  const story = storyAnswer(Q);
+  if (story !== null) {
+    if (/ Which equation (?:can you use to solve|matches) the story\?$/.test(Q)) return exactlyOne((o) => (o.match(/___/g) ?? []).length === 1 && holds(fill(o, story)));
+    if (/ Which bar diagram shows the story\?$/.test(Q)) {
+      const want = storyBar(Q), pics = q.optionPics as Record<string, CountPic>;
+      return exactlyOne((o) => JSON.stringify(pics[o]) === JSON.stringify(want));
+    }
+    if (p?.kind === "bar") { const v = sum(p.parts); expect(p.ask === -1 ? v : p.parts[p.ask], Q).toBe(story); for (const x of p.parts.filter((_, j) => j !== p.ask)) expect(numsIn(Q)).toContain(x); if (p.ask !== -1) expect(numsIn(Q)).toContain(v); }
+    if (p?.kind === "barCmp") { const v = p.ask === "big" ? p.big : p.ask === "small" ? p.small : p.big - p.small; expect(v, Q).toBe(story); for (const n of [p.big, p.small, p.big - p.small].filter((x) => x !== v)) expect(numsIn(Q)).toContain(n); for (const w of p.names) expect(Q).toContain(w); }
+    return is(story);
+  }
+  if (Q === "Which equation matches the bar diagram?") {
+    if (p?.kind !== "bar") throw new Error("no bar diagram");
+    const hidden = p.ask === -1 ? sum(p.parts) : p.parts[p.ask];
+    return exactlyOne((o) => holds(fill(o, hidden)));
+  }
+
+  // ---- a missing number in an equation (the facts before it are true; equal blanks are one number) ----
+  if ((m = /^(.*?)((?:\d+|___)(?: [+−] (?:\d+|___))* = (?:\d+|___)(?: [+−] (?:\d+|___))*)$/.exec(Q)) && m[2].includes("___")) {
+    for (const f of m[1].matchAll(/(\d+(?: [+−] \d+)+) = (\d+)/g)) expect(holds(f[0]), Q).toBe(true);
+    if (/same/.test(m[1])) expect(m[1]).toMatch(/^(Both numbers are the same\.|Both blanks are the same number\.) $/);
+    const u = /^Use (\d+) \+ \1 = (\d+) to find (\d+) \+ (\d+)\. $/.exec(m[1]); if (u) expect(m[2].startsWith(`${u[3]} + ${u[4]} =`)).toBe(true);
+    return exactlyOne((o) => holds(fill(m![2], N(o))));
+  }
+
+  // ---- true or not ----
+  if ((m = /^Which (subtraction )?equation is (NOT )?true\?$/.exec(Q))) { if (m[1]) for (const o of opts) expect(o).not.toContain("+"); return exactlyOne((o) => holds(o) === !m![2]); }
+  if (Q === "Which equation uses the right signs?") { for (const o of opts) expect(numsIn(o)).toEqual(numsIn(q.answer)); return exactlyOne(holds); }
+
+  // ---- adding in any order, facts to 10 and 20 ----
+  if ((m = /^Which is equal to (.+)\?$/.exec(Q))) { const t = terms(m[1]); expect(bag(terms(q.answer))).toBe(bag(t)); return exactlyOne((o) => val(o) === val(m![1])); }
+  if ((m = /^Which is NOT equal to (.+)\?$/.exec(Q))) { for (const o of opts.slice(1)) expect(bag(terms(o))).toBe(bag(terms(m[1]))); return exactlyOne((o) => val(o) !== val(m![1])); }
+  if ((m = /^Which two numbers make (\d+)\? (.+)$/.exec(Q))) { const l = m[2].split(", ").map(N); return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); expect(l).toContain(x); expect(l).toContain(y); return x + y === N(m![1]); }); }
+  if ((m = /^Which two sums both make (\d+)\?$/.exec(Q))) return exactlyOne((o) => pairOf(o).every((e) => val(e) === N(m![1])));
+  if ((m = /^Two numbers make (\d+)\. One is (\d+) more than the other\. Which are they\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); return x + y === N(m![1]) && x - y === N(m![2]); });
+  if (Q === "Which three numbers make 10?") return exactlyOne((o) => { const l = o.split(", ").map(N); expect(l.length).toBe(3); return sum(l) === 10; });
+  if ((m = /^Which is a way to make (\d+)( with three numbers)?\?$/.exec(Q))) return exactlyOne((o) => val(o) === N(m![1]) && (!m![2] || terms(o).length === 3));
+  if ((m = /^Which is NOT a way to make (\d+)\?$/.exec(Q))) return exactlyOne((o) => val(o) !== N(m![1]));
+  if ((m = /^(\d+) \+ (\d+) = (\d+)\. Which sum is also \3\?$/.exec(Q))) { expect(N(m[1]) + N(m[2])).toBe(N(m[3])); return exactlyOne((o) => val(o) === N(m![3])); }
+  if ((m = /^Which (sum|difference|one) is the (greatest|least)\?$/.exec(Q))) { const v = opts.map(val); expect(new Set(v).size).toBe(4); const best = m[2] === "greatest" ? Math.max(...v) : Math.min(...v); return exactlyOne((o) => val(o) === best); }
+  if (/^Which two (?:sums are the same|subtractions have the same answer|make the same number)\?$/.test(Q)) return exactlyOne((o) => { const [x, y] = pairOf(o); return val(x) === val(y); });
+  if ((m = /^(\d+) ([+−]) ___ is more than (\d+) and less than (\d+)\. What is the missing number\?$/.exec(Q))) return exactlyOne((o) => { const v = val(`${m![1]} ${m![2]} ${o}`); return v > N(m![3]) && v < N(m![4]); });
+  if ((m = /^Which subtraction makes (\d+)\?$/.exec(Q))) return exactlyOne((o) => terms(o).length === 2 && val(o) === N(m![1]));
+  if ((m = /^Which subtraction has the same answer as (.+)\?$/.exec(Q))) return exactlyOne((o) => val(o) === val(m![1]));
+  if ((m = /^What number is (\d+) more than (.+)\?$/.exec(Q))) return is(val(m[2]) + N(m[1]));
+  if ((m = /^(\w+) thinks of a number\. \1 takes away (\d+) and gets (\d+)\. What is the number\?$/.exec(Q))) return is(N(m[2]) + N(m[3]));
+
+  // ---- patterns and ways ----
+  if ((m = /^Ways to make (\d+): (.+)\. What is missing\?$/.exec(Q))) {
+    const l = m[2].split(", "), at = l.indexOf("___"), firsts = l.map((x) => (x === "___" ? null : terms(x)));
+    for (const f of firsts) if (f) expect(sum(f)).toBe(N(m[1]));
+    const known = firsts.map((f, j) => [j, f?.[0]] as const).filter(([, v]) => v !== undefined), step = (known[1][1]! - known[0][1]!) / (known[1][0] - known[0][0]);
+    expect(Math.abs(step)).toBe(1); for (const [j, v] of known) expect(v).toBe(known[0][1]! + step * (j - known[0][0]));
+    const x = known[0][1]! + step * (at - known[0][0]);
+    return exactlyOne((o) => o === `${x} + ${N(m![1]) - x}`);
+  }
+  if ((m = /^How many ways can you make (\d+) by adding two numbers from 0 to \1\? 0 \+ \1 and \1 \+ 0 are two ways\.$/.exec(Q))) return is(N(m[1]) + 1);
+  if ((m = /^How many ways can you make (\d+) by adding two one-digit numbers\? (\d+) \+ 9 and 9 \+ \2 are two ways\.$/.exec(Q))) { const n = N(m[1]); let c = 0; for (let a = 0; a <= 9; a++) if (n - a >= 0 && n - a <= 9) c++; expect(N(m[2])).toBe(n - 9); return is(c); }
+  if ((m = /^Here are ways to make (\d+) with two one-digit numbers: (.+)\. Which way is missing\?$/.exec(Q))) {
+    const n = N(m[1]), shown = new Set(m[2].split(", ")), all = Array.from({ length: 10 }, (_, a) => a).filter((a) => n - a <= 9).map((a) => `${a} + ${n - a}`).filter((x) => !shown.has(x));
+    expect(all.length).toBe(1); return exactlyOne((o) => o === all[0]);
+  }
+  if ((m = /^(\w+) says (.+) and (.+) make the same number\. Is \1 right\?$/.exec(Q))) { const [a, b] = [val(m[2]), val(m[3])]; return exactlyOne((o) => o === (a === b ? `Right: both make ${a}` : `Wrong: ${a} and ${b}`)); }
+
+  // ---- models: rows, cube trains, open number lines, ten frames, crossed-out pictures ----
+  if (/^Which equation (?:matches the model|describes the picture|matches the cube train)\?$/.test(Q)) {
+    const parts = p?.kind === "cubes" ? trainOf(p) : rowsOf(p);
+    return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), parts));
+  }
+  if (Q === "Which equation does the open number line show?") { const l = lineOf(p); return exactlyOne((o) => holds(o) && (same(terms(exprOf(o)), [l.start, ...l.steps]) || same(terms(exprOf(o)), [l.start, sum(l.steps)])) && val(exprOf(o)) === l.end); }
+  if (Q === "Which equation does NOT match the picture?") { const [a, b] = twoOf(p); return exactlyOne((o) => !fits(o, [a, b, a + b])); }
+  if ((m = /^Then (\d+) more (\w+) come\. Which equation tells how many there are now\?$/.exec(Q))) return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), [...rowsOf(p), N(m![1])]));
+  if ((m = /^Then (\d+) (more are crossed out|of them come back)\. Which equation tells how many there are now\?$/.exec(Q))) { const [n, k] = awayOf(p), j = N(m[1]) * (m[2].startsWith("more") ? -1 : 1); return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), [n, -k, j])); }
+  if (Q === "Which equation does NOT describe the picture?") { const [n, k] = awayOf(p); return exactlyOne((o) => !fits(o, [n, k, n - k])); }
+  if (Q === "Which two subtraction equations describe the picture?") { const [a, b] = twoOf(p), s = a + b; return exactlyOne((o) => { const [x, y] = pairOf(o); return x !== y && [x, y].every((e) => !e.includes("+") && terms(exprOf(e))[0] === s && fits(e, [a, b, s])); }); }
+  if ((m = /^(\w+) writes (.+) for the picture\. (\w+) writes (.+)\. Who is right\?$/.exec(Q))) {
+    const ns = p?.kind === "away" ? ((x) => [x[0], x[1], x[0] - x[1]])(awayOf(p)) : ((x) => [x[0], x[1], x[0] + x[1]])(twoOf(p)), a = fits(m[2], ns), b = fits(m[4], ns);
+    return exactlyOne((o) => o === (a && b ? "Both are right" : a ? `Only ${m![1]}` : b ? `Only ${m![3]}` : "Neither is right"));
+  }
+  if ((m = /^The open number line shows (.+?)(?: = (\d+))?\. How long is the second jump\?$/.exec(Q))) {
+    const l = lineOf(p), t = terms(m[1]); expect(l.ask).toBe(1); expect(l.start).toBe(t[0]);
+    if (t.length === 2) expect(sum(l.steps)).toBe(t[1]); else expect(same(t, [l.start, ...l.steps])).toBe(true);
+    if (m[2]) expect(l.end).toBe(N(m[2]));
+    expect(l.steps[0]).toBe(l.steps.length === 2 ? 10 - l.start : l.steps[0]);
+    return is(Math.abs(l.steps[1]));
+  }
+  if ((m = /^The open number line shows (\d+) − (\d+)\. Where does it land\?$/.exec(Q))) { const l = lineOf(p); expect([l.start, -sum(l.steps)]).toEqual([N(m[1]), N(m[2])]); return is(l.end); }
+  if (Q === "Where does the last jump land?") return is(lineOf(p).end);
+  if ((m = /^The jumps go from (\d+) to (\d+)\. What is \2 − \1\?$/.exec(Q))) { const l = lineOf(p); expect([l.start, l.end, l.shown]).toEqual([N(m[1]), N(m[2]), true]); return is(sum(l.steps)); }
+  if (Q === "The open number line counts on. Which subtraction does it solve?") { const l = lineOf(p); expect(l.steps.every((s) => s > 0)).toBe(true); return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), [l.end, -l.start])); }
+  if ((m = /^To add (\d+) \+ (\d+), count on to 10 first\. Which jumps\?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const [x, y] = numsIn(o); return a + x === 10 && x + y === b; }); }
+  if ((m = /^To find (\d+) − (\d+), count on from \2 to \1\. Which jumps\?$/.exec(Q))) { const [n, k] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const [x, y] = numsIn(o); return k + x === 10 && 10 + y === n; }); }
+  if ((m = /^Which jumps show (\d+) − (\d+) by counting back to 10 first\?$/.exec(Q))) { const [n, k] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const [x, y] = numsIn(o); expect(o.startsWith("−")).toBe(true); return n - x === 10 && x + y === k; }); }
+  if ((m = /^Start at (\d+)\. Count on (\d+), then count on (\d+)\. Where do you land\?$/.exec(Q))) return is(N(m[1]) + N(m[2]) + N(m[3]));
+  if ((m = /^Start at (\d+)\. Count back (\d+), then count back (\d+)\. Where do you land\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]));
+  if ((m = /^Start at (\d+)\. Count back (\d+), then (\d+), then (\d+)\. Where do you land\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]) - N(m[4]));
+  if ((m = /^(\w+) counts (on to add (\d+) \+ (\d+)|back (\d+) from (\d+)): \1 says (.+) and gets (\d+)\. What went wrong\?$/.exec(Q))) {
+    const back = !!m[5], [a, b] = back ? [N(m[6]), N(m[5])] : [N(m[3]), N(m[4])], said = m[7].split(", ").map(N);
+    expect(said).toEqual(Array.from({ length: b }, (_, j) => (back ? a - j : a + j))); expect(N(m[8])).toBe(said[b - 1]); expect(N(m[8])).not.toBe(back ? a - b : a + b);
+    return exactlyOne((o) => o === `${m![1]} said ${a} as a count`);
+  }
+  if ((m = /^(\w+) counts on from (\d+) to (\d+) to find \3 − \2: \1 says (.+) and gets (\d+)\. What went wrong\?$/.exec(Q))) {
+    const [k, n] = [N(m[2]), N(m[3])]; expect(m[4].split(", ").map(N)).toEqual(Array.from({ length: n - k + 1 }, (_, j) => k + j)); expect(N(m[5])).toBe(n - k + 1);
+    return exactlyOne((o) => o === `${m![1]} counted ${k} too`);
+  }
+
+  // ---- doubles ----
+  if ((m = /^Double (\d+), then double the answer\. What do you get\?$/.exec(Q))) return is(4 * N(m[1]));
+  if (Q === "Which number is NOT a double?") return exactlyOne((o) => N(o) % 2 === 1);
+  if ((m = /^A double plus (\d+) makes (\d+)\. Which double\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = terms(o); return x === y && x + y + N(m![1]) === N(m![2]); });
+  if ((m = /^Which near double makes (\d+)\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = terms(o); return Math.abs(x - y) === 1 && x + y === N(m![1]); });
+  if ((m = /^(\w+) uses (\d+) \+ \2 = (\d+) to find \2 \+ (\d+)\. What does \1 do next\?$/.exec(Q))) { expect(2 * N(m[2])).toBe(N(m[3])); return exactlyOne((o) => terms(o)[0] === N(m![3]) && Math.abs(terms(o)[1]) === 1 && val(o) === N(m![2]) + N(m![4])); }
+  if (Q === "Which double and 1 more does the model show?") { const [t, b] = framesOf(p); expect(Math.abs(t - b)).toBe(1); return exactlyOne((o) => { const [x, y, z] = terms(o); return x === y && z === 1 && x === Math.min(t, b); }); }
+  if (Q === "The ten frames show a double. If 1 more goes in each ten frame, how many are there in all?") { const [t, b] = framesOf(p); expect(t).toBe(b); return is(t + b + 2); }
+  if ((m = /^The ten frames show a double\. Take (\d+) from each ten frame\. How many are left in all\?$/.exec(Q))) { const [t, b] = framesOf(p); expect(t).toBe(b); return is(t + b - 2 * N(m[1])); }
+  if (Q === "Move 1 counter from the bottom ten frame to the top one. Which double do you get?") { const [t, b] = framesOf(p); expect(b - t).toBe(2); return exactlyOne((o) => o === `${t + 1} + ${t + 1}`); }
+  if (Q === "How many more counters would fill both ten frames?") { const [t, b] = framesOf(p); return is(20 - t - b); }
+
+  // ---- ten frames ----
+  const fr = /^The ten frames show (\d+)(?: \+ (\d+))?\. (.+)$/.exec(Q);
+  if (fr) {
+    const [t, b] = framesOf(p), a = N(fr[1]), rest = fr[3];
+    if (fr[2]) expect([t, b]).toEqual([a, N(fr[2])]); else expect([t, t + b]).toEqual([10, a]);
+    if (rest === "Fill the top frame first. Which equation shows it?") return exactlyOne((o) => o === `10 + ${t + b - 10} = ${t + b}`);
+    if (rest === "Which equation fills the top frame first?") return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), [t, 10 - t, b - (10 - t)]));
+    if ((m = /^Then (\d+) more \w+ come\. How many are there now\?$/.exec(rest))) return is(t + b + N(m[1]));
+    if ((m = /^Take away (\d+)\. Which equation takes away to 10 first\?$/.exec(rest))) return exactlyOne((o) => holds(o) && same(terms(exprOf(o)), [a, -b, -(N(m![1]) - b)]));
+    if ((m = /^Take away (\d+), then put back (\d+)\. How many are there now\?$/.exec(rest))) return is(a - N(m[1]) + N(m[2]));
+    if ((m = /^Take away (\d+), then (\d+) more\. How many are left\?$/.exec(rest))) return is(a - N(m[1]) - N(m[2]));
+    if ((m = /^(\w+) takes away (\d+)\. (\w+) takes away (\d+)\. How many more are left for \3 than for \1\?$/.exec(rest))) return is((a - N(m[4])) - (a - N(m[2])));
+    throw new Error(`a ten-frame question this test does not know: ${Q}`);
+  }
+
+  // ---- make ten, use ten ----
+  if ((m = /^Which shows a way to make 10 to add (\d+) \+ (\d+)\?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const [x, y, z] = terms(o); return x + y === 10 && ((x === a && y + z === b) || (x === b && y + z === a)); }); }
+  if ((m = /^To add (\d+) \+ (\d+), (\w+) makes 10 with the (\d+)\. (\w+) makes 10 with the (\d+)\. Which equation is \3's\?$/.exec(Q))) {
+    const [a, b, w] = [N(m[1]), N(m[2]), N(m[4])], other = w === b ? a : b; expect([a, b]).toContain(w);
+    return exactlyOne((o) => { const [x, y, z] = terms(exprOf(o)); return holds(o) && x === w && x + y === 10 && y + z === other; });
+  }
+  if ((m = /^Which shows a way to use 10 to find (\d+) − (\d+)\?$/.exec(Q))) { const [n, k] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const [x, y, z] = terms(o); return x === n && x + y === 10 && -(y + z) === k; }); }
+  if ((m = /^To find (\d+) − (\d+), take \2 from the 10, then add the (\d+) ones?\. Which equation shows it\?$/.exec(Q))) { const [n, k, x] = [N(m[1]), N(m[2]), N(m[3])]; expect(x).toBe(n - 10); return exactlyOne((o) => o === `${10 - k} + ${x} = ${n - k}`); }
+
+  // ---- fact families ----
+  if ((m = /^A fact family has the numbers (\d+) and (\d+)\. \2 is the greatest\. What is the third number\?$/.exec(Q))) return is(N(m[2]) - N(m[1]));
+  if ((m = /^A fact family has the numbers (\d+) and (\d+), and one number greater than both\. What is it\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if (Q === "Which fact family has only two facts?") return exactlyOne((o) => { const [x, y, z] = o.split(", ").map(N); expect(x + y).toBe(z); return x === y; });
+  if ((m = /^Three facts of a fact family: (.+)\. Which fact is missing\?$/.exec(Q))) {
+    const facts = m[1].split(", "), ns = [...new Set(facts.flatMap(numsIn))].sort((x, y) => x - y); expect(ns.length).toBe(3); for (const f of facts) expect(holds(f)).toBe(true);
+    const [a, b, s] = ns, all = [`${a} + ${b} = ${s}`, `${b} + ${a} = ${s}`, `${s} − ${a} = ${b}`, `${s} − ${b} = ${a}`].filter((f) => !facts.includes(f));
+    expect(all.length).toBe(1); return exactlyOne((o) => o === all[0]);
+  }
+  if ((m = /^Which addition checks (\d+) − (\d+) = (\d+)\?$/.exec(Q))) { const [n, k, r] = [N(m[1]), N(m[2]), N(m[3])]; expect(n - k).toBe(r); return exactlyOne((o) => !o.includes("−") && holds(o) && o.endsWith(`= ${n}`) && bag(terms(exprOf(o))) === bag([r, k])); }
+  return false;
+}
+
+/** The heavy check runs on the newest Grade 2 Topic only; G2_TOPIC=<n> another, MATH_ALL=1 every chapter. */
+const NEWEST = String(Math.max(...G2.map((c) => Number(c.id.slice(3).split(".")[0]))));
+const TOPIC = process.env.MATH_ALL ? "" : (process.env.G2_TOPIC ?? NEWEST);
+const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`));
+
+describe("Grade 2 chapters", () => {
+  it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
+    const g2 = COURSE.filter((e) => e.grade.id === "g2");
+    expect(g2.map((e) => e.id)).toEqual(G2.map((c) => c.id));
+    for (const c of G2) {
+      const e = g2.find((x) => x.id === c.id)!, ch = loadChapter(e)!;
+      expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
+      expect(ch.intro).toEqual(c.intro);
+      expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
+      expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
+    }
+  });
+
+  it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), no voice", () => {
+    const below = kindsOfGrade(G1, seeded), repeats = new Set<string>(), rules = new Set<string>();
+    for (const c of CHECKED) {
+      const all: Question[][] = [];
+      const rnd = seeded(2026);
+      // the introduction never answers a question: no sum or difference written in it is in a question or an answer
+      const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
+      for (let k = 0; k < 2000; k++) {
+        const qs = c.quiz(rnd);
+        expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
+        expect(new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size, c.id).toBe(6);
+        // pedagogical rules: mixed practice (two kinds at least), nothing Grade 1 asks with the same numbers
+        if (new Set(qs.map(questionKind)).size < 2) rules.add(`${c.id}: one kind of question only`);
+        if (all.length < 300) all.push(qs);
+        for (const q of qs) if (repeatsBelow(q, below, 10)) repeats.add(`${c.id}: ${kindOf(q.question)}`);
+        for (const q of qs) {
+          expect([q.say, q.speak], q.question).toEqual([undefined, undefined]);
+          expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
+          expect(q.right.startsWith(q.answer), q.right).toBe(true);
+          for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
+          for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
+          expect(checkG2(q), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
+          for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
+        }
+      }
+      if (!climbs(all)) rules.add(`${c.id}: the hard questions do not climb above the easy ones`);
+    }
+    const kinds = [...repeats];
+    if (process.env.RULES_LOG && (rules.size || kinds.length)) appendFileSync(process.env.RULES_LOG, [...rules, ...kinds].join("\n") + "\n");
+    expect([...rules, ...kinds].slice(0, 80), "pedagogical rules broken").toEqual([]);
+  }, 1_200_000);
+});

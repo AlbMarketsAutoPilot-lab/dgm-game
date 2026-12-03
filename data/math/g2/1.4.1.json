@@ -1,0 +1,151 @@
+{
+  "id": "g2-1.4.1",
+  "number": "1.4.1",
+  "name": "Ways to make a number - addition sentences up to 10",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ways to make a number",
+      "text": "List the ways in order: the first number goes up by 1 and the second down by 1, so the sum stays the same. From 0 + a number to the number + 0, there is one way more than the number."
+    },
+    {
+      "heading": "Example",
+      "text": "Ways to make 21: 0 + 21, 1 + 20, 2 + 19 … that is **22** ways."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ways to make 7: 0 + 7, 1 + 6, ___, 3 + 4, 4 + 3. What is missing?",
+          "answer": "2 + 5",
+          "wrong": [
+            {
+              "option": "5 + 2",
+              "text": "It makes 7, but the first number goes up by 1 each time: 2 comes first."
+            },
+            {
+              "option": "2 + 6",
+              "text": "2 + 6 = 8, not 7."
+            },
+            {
+              "option": "1 + 4",
+              "text": "1 + 4 = 5, not 7."
+            }
+          ],
+          "right": "2 + 5. The first number goes up by 1 and the second down by 1, so the sum stays 7."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many ways can you make 6 by adding two numbers from 0 to 6? 0 + 6 and 6 + 0 are two ways.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count 6 + 0 too: the first number goes from 0 to 6."
+            },
+            {
+              "option": "4",
+              "text": "0 + 6 and 6 + 0 are two ways: count both orders."
+            },
+            {
+              "option": "8",
+              "text": "The first number goes from 0 to 6: that is 7 numbers."
+            }
+          ],
+          "right": "7. The first number can be 0, 1, … up to 6: 7 ways.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ways to make 9: 2 + 7, 3 + 6, 4 + 5, ___. What is missing?",
+          "answer": "5 + 4",
+          "wrong": [
+            {
+              "option": "5 + 3",
+              "text": "5 + 3 = 8, not 9."
+            },
+            {
+              "option": "5 + 5",
+              "text": "5 + 5 = 10, not 9."
+            },
+            {
+              "option": "6 + 5",
+              "text": "6 + 5 = 11, not 9."
+            }
+          ],
+          "right": "5 + 4. The first number goes up by 1 and the second down by 1, so the sum stays 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ways to make 9: 9 + 0, ___, 7 + 2, 6 + 3, 5 + 4. What is missing?",
+          "answer": "8 + 1",
+          "wrong": [
+            {
+              "option": "9 + 2",
+              "text": "9 + 2 = 11, not 9."
+            },
+            {
+              "option": "1 + 8",
+              "text": "It makes 9, but the first number goes down by 1 each time: 8 comes first."
+            },
+            {
+              "option": "8 + 2",
+              "text": "8 + 2 = 10, not 9."
+            }
+          ],
+          "right": "8 + 1. The first number goes down by 1 and the second up by 1, so the sum stays 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many ways can you make 10 by adding two numbers from 0 to 10? 0 + 10 and 10 + 0 are two ways.",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Count 10 + 0 too: the first number goes from 0 to 10."
+            },
+            {
+              "option": "6",
+              "text": "0 + 10 and 10 + 0 are two ways: count both orders."
+            },
+            {
+              "option": "12",
+              "text": "The first number goes from 0 to 10: that is 11 numbers."
+            }
+          ],
+          "right": "11. The first number can be 0, 1, … up to 10: 11 ways.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two numbers make 8. One is 2 more than the other. Which are they?",
+          "answer": "5 and 3",
+          "wrong": [
+            {
+              "option": "7 and 1",
+              "text": "7 + 1 = 8, but 7 is 6 more than 1, not 2."
+            },
+            {
+              "option": "6 and 2",
+              "text": "6 + 2 = 8, but 6 is 4 more than 2, not 2."
+            },
+            {
+              "option": "6 and 4",
+              "text": "6 is 2 more than 4, but 6 + 4 = 10, not 8."
+            }
+          ],
+          "right": "5 and 3. 5 + 3 = 8, and 5 is 2 more than 3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.1.1",
+  "number": "1.1.1",
+  "name": "Add in any order",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Any order",
+      "text": "Numbers can be added in any order: the sum stays the same. With three or four numbers, add two that are easy first, like two that make 10 or a double, then add the rest."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 6 + 9 = 21 + 9 + 6: 21 + 9 = 30, and 30 + 6 = **36**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is equal to 4 + 5 + 3?",
+          "answer": "3 + 4 + 5",
+          "wrong": [
+            {
+              "option": "5 + 3 + 5",
+              "text": "5 + 3 + 5 makes 13, not 12: 5 is not one of the numbers."
+            },
+            {
+              "option": "3 + 6 + 4",
+              "text": "3 + 6 + 4 makes 13, not 12: 6 is not one of the numbers."
+            },
+            {
+              "option": "5 + 2 + 4",
+              "text": "5 + 2 + 4 makes 11, not 12: 2 is not one of the numbers."
+            }
+          ],
+          "right": "3 + 4 + 5. The same numbers in another order make the same sum, 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 + 3 + 7 = 4 + 7 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is already on the right side. 4 + 3 + 7 = 14, but 4 + 7 + 7 = 18."
+            },
+            {
+              "option": "4",
+              "text": "4 is already on the right side. 4 + 3 + 7 = 14, but 4 + 7 + 4 = 15."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 4 + 3 + 7 = 14, but 4 + 7 + 6 = 17."
+            }
+          ],
+          "right": "3. The same numbers make the same sum. 4 + 3 + 7 = 14 and 4 + 7 + 3 = 14: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 2 + 2 + 3 = 10 + ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "8 + 2 make the 10, but 2 and 3 are both left. 8 + 2 + 2 + 3 = 15, but 10 + 2 = 12."
+            },
+            {
+              "option": "3",
+              "text": "8 + 2 make the 10, but 2 and 3 are both left. 8 + 2 + 2 + 3 = 15, but 10 + 3 = 13."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 8 + 2 + 2 + 3 = 15, but 10 + 7 = 17."
+            }
+          ],
+          "right": "5. 8 + 2 = 10, so 2 + 3 = 5 is left to add. 8 + 2 + 2 + 3 = 15 and 10 + 5 = 15: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is NOT equal to 2 + 4 + 8?",
+          "answer": "7 + 4 + 2",
+          "wrong": [
+            {
+              "option": "4 + 2 + 8",
+              "text": "4 + 2 + 8 has the same numbers in another order: it makes 14 too."
+            },
+            {
+              "option": "4 + 8 + 2",
+              "text": "4 + 8 + 2 has the same numbers in another order: it makes 14 too."
+            },
+            {
+              "option": "2 + 8 + 4",
+              "text": "2 + 8 + 4 has the same numbers in another order: it makes 14 too."
+            }
+          ],
+          "right": "7 + 4 + 2. It makes 13, not 14: 7 is not one of the numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5 + 7 + 7 + 1 = ___",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Add all four numbers, the 1 too. 5 + 7 + 7 + 1 = 20, not 19."
+            },
+            {
+              "option": "17",
+              "text": "With 17: 5 + 7 + 7 + 1 = 20, not 17."
+            },
+            {
+              "option": "23",
+              "text": "With 23: 5 + 7 + 7 + 1 = 20, not 23."
+            }
+          ],
+          "right": "20. Look for two that make 10 or a double, then add the rest. 5 + 7 + 7 + 1 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 + 6 + 2 + 5 = 2 + 3 + ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Both 6 and 5 are still to add. 3 + 6 + 2 + 5 = 16, but 2 + 3 + 6 = 11."
+            },
+            {
+              "option": "5",
+              "text": "Both 6 and 5 are still to add. 3 + 6 + 2 + 5 = 16, but 2 + 3 + 5 = 10."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 3 + 6 + 2 + 5 = 16, but 2 + 3 + 8 = 13."
+            }
+          ],
+          "right": "11. 6 and 5 are the numbers not yet on the right: 6 + 5 = 11. 3 + 6 + 2 + 5 = 16 and 2 + 3 + 11 = 16: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { countLanternsQuiz } from "./gen-count-lanterns";
 import type { CountPic } from "../render/art-count";
 import { GK } from "./gk";
 import { G1 } from "./g1";
+import { G2 } from "./g2";
 
 export type Level = "easy" | "medium" | "hard";
 
@@ -92,7 +93,7 @@ export function loadChapter(e: ChapterEntry): Chapter | null {
 const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
   "g5-1.1.3": powerOfTenQuiz,
   "gk-1.1.1": countLanternsQuiz,
-  ...Object.fromEntries([...GK, ...G1].map((c) => [c.id, c.quiz])),
+  ...Object.fromEntries([...GK, ...G1, ...G2].map((c) => [c.id, c.quiz])),
 };
 
 /** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter

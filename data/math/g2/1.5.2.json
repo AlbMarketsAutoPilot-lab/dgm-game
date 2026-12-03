@@ -1,0 +1,172 @@
+{
+  "id": "g2-1.5.2",
+  "number": "1.5.2",
+  "name": "Subtract by counting back - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count back to subtract",
+      "text": "Jump back to 10 first, then jump back the rest. Count back one step at a time and never say the start number as a count. Two jumps back in a row take away both numbers."
+    },
+    {
+      "heading": "Open number lines",
+      "text": "An open number line shows only the stops. Jump to 10 first, then jump the rest. The jumps together are the number you add or take away; the last stop is the answer."
+    },
+    {
+      "heading": "Example",
+      "text": "33 − 5: jump back 3 to 30, then 2 more to **28**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line shows 12 − 3. Where does it land?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is where the first jump lands."
+            },
+            {
+              "option": "8",
+              "text": "2 + 1 = 3: jump back 3 in all."
+            },
+            {
+              "option": "15",
+              "text": "The jumps go back: take away, do not add."
+            }
+          ],
+          "right": "9. 12 − 2 = 10, and 10 − 1 = 9.",
+          "pic": {
+            "kind": "open",
+            "start": 12,
+            "steps": [
+              -2,
+              -1
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which jumps show 12 − 9 by counting back to 10 first?",
+          "answer": "−2, then −7",
+          "wrong": [
+            {
+              "option": "−2, then −8",
+              "text": "2 + 8 = 10: one jump too many."
+            },
+            {
+              "option": "−2, then −9",
+              "text": "2 of the 9 is used to reach 10: only 7 is left for the second jump."
+            },
+            {
+              "option": "−7, then −2",
+              "text": "12 − 7 = 5: the first jump must reach 10."
+            }
+          ],
+          "right": "−2, then −7. 12 − 2 = 10, then 7 more: 2 + 7 = 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 16. Count back 2, then count back 3. Where do you land?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Count back the 3 too."
+            },
+            {
+              "option": "13",
+              "text": "Count back the 2 too."
+            },
+            {
+              "option": "12",
+              "text": "You said 16 as a count. Start with the number before it."
+            }
+          ],
+          "right": "11. 16 − 2 = 14, then 14 − 3 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the open number line show?",
+          "answer": "13 − 4 = 9",
+          "wrong": [
+            {
+              "option": "13 − 3 = 10",
+              "text": "That is only the first jump; the line goes on to 9."
+            },
+            {
+              "option": "13 − 4 = 8",
+              "text": "It is false: 13 − 3 − 1 = 9."
+            },
+            {
+              "option": "13 − 5 = 8",
+              "text": "It is true, but the jumps are 3 and 1: 4 in all."
+            }
+          ],
+          "right": "13 − 4 = 9. It starts at 13 and jumps back 3, then back 1.",
+          "pic": {
+            "kind": "open",
+            "start": 13,
+            "steps": [
+              -3,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao counts back 9 from 18: Tao says 18, 17, 16, 15, 14, 13, 12, 11, 10 and gets 10. What went wrong?",
+          "answer": "Tao said 18 as a count",
+          "wrong": [
+            {
+              "option": "Tao should start at 9",
+              "text": "Starting at 18 is fine. Say the next number first: 17."
+            },
+            {
+              "option": "Tao counted 10 numbers",
+              "text": "Tao said 9 numbers, but the first was 18 itself."
+            },
+            {
+              "option": "Nothing: 10 is right",
+              "text": "18 − 9 = 9, not 10."
+            }
+          ],
+          "right": "Tao said 18 as a count. Start at 18 and say the next number first: the last number is 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 20. Count back 4, then 6, then 3. Where do you land?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Count back the 3 too."
+            },
+            {
+              "option": "8",
+              "text": "Work it out again: 20 − 4 − 6 − 3 = 7."
+            },
+            {
+              "option": "6",
+              "text": "Work it out again: 20 − 4 − 6 − 3 = 7."
+            }
+          ],
+          "right": "7. 20 − 4 = 16, 16 − 6 = 10, 10 − 3 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

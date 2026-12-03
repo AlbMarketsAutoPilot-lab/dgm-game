@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.2.3",
+  "number": "1.2.3",
+  "name": "Add near doubles",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Near doubles",
+      "text": "Use a double you know. A number 1 more than the double's number adds 1; 1 less takes 1 away; 2 more adds 2. If one number is 1 less and the other 1 more, the sum does not change."
+    },
+    {
+      "heading": "Example",
+      "text": "Use 12 + 12 = 24 to find 12 + 13: 24 + 1 = **25**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use 7 + 7 = 14 to find 7 + 6. 7 + 6 = ___",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is 7 + 7. 6 is 1 less than 7. 7 + 6 = 13, not 14."
+            },
+            {
+              "option": "15",
+              "text": "6 is 1 less than 7: take 1 away, do not add. 7 + 6 = 13, not 15."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 7 + 6 = 13, not 12."
+            }
+          ],
+          "right": "13. 6 is 1 less than 7, so the sum is 1 less. 7 + 6 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use 7 + 7 = 14 to find 7 + 9. 7 + 9 = ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "9 is 2 more than 7, not 1 more. 7 + 9 = 16, not 15."
+            },
+            {
+              "option": "14",
+              "text": "That is 7 + 7. 9 is 2 more than 7. 7 + 9 = 16, not 14."
+            },
+            {
+              "option": "13",
+              "text": "With 13: 7 + 9 = 16, not 13."
+            }
+          ],
+          "right": "16. 9 is 2 more than 7, so the sum is 2 more. 7 + 9 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 6 + 6 = 12 to find 5 + 7. 5 + 7 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "One number is 1 less and the other 1 more: the sum stays the same. 5 + 7 = 12, not 13."
+            },
+            {
+              "option": "11",
+              "text": "One number is 1 less and the other 1 more: the sum stays the same. 5 + 7 = 12, not 11."
+            },
+            {
+              "option": "9",
+              "text": "With 9: 5 + 7 = 12, not 9."
+            }
+          ],
+          "right": "12. 5 is 1 less and 7 is 1 more than 6: the sum stays 12. 5 + 7 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao uses 9 + 9 = 18 to find 9 + 10. What does Tao do next?",
+          "answer": "18 + 1",
+          "wrong": [
+            {
+              "option": "18 + 10",
+              "text": "Tao already added 9; only the 1 more is left to change."
+            },
+            {
+              "option": "18 + 2",
+              "text": "10 is only 1 more than 9."
+            },
+            {
+              "option": "18 − 1",
+              "text": "10 is 1 more than 9, so the sum is 1 more."
+            }
+          ],
+          "right": "18 + 1. 10 is 1 more than 9: 9 + 10 = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which near double makes 19?",
+          "answer": "9 + 10",
+          "wrong": [
+            {
+              "option": "10 + 11",
+              "text": "It is a near double, but it makes 21."
+            },
+            {
+              "option": "8 + 9",
+              "text": "It is a near double, but it makes 17."
+            },
+            {
+              "option": "8 + 11",
+              "text": "It makes 19, but 8 and 11 are not next to each other."
+            }
+          ],
+          "right": "9 + 10. 9 and 10 are next to each other: 9 + 9 = 18, and 1 more is 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use 7 + 7 = 14 to find 6 + 9. 6 + 9 = ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "6 is 1 less and 9 is 2 more: 1 more in all. 6 + 9 = 15, not 14."
+            },
+            {
+              "option": "16",
+              "text": "6 is 1 less, so take 1 back. 6 + 9 = 15, not 16."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 6 + 9 = 15, not 12."
+            }
+          ],
+          "right": "15. 6 is 1 less and 9 is 2 more than 7: the sum is 1 more than 14. 6 + 9 = 15.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

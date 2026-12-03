@@ -79,7 +79,7 @@ export function countIn(p: CountPic, what: string): number {
     case "tenRows": if (p.counts) expect(p.counts.reduce((a, k) => a + k, 0)).toBe(p.n); return is(p.t) ? p.n : 0;
     case "skip": return is(p.t) ? p.size * p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "blocks2": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "measure2": case "clock": case "digital": case "coins": case "hops": case "jumps": case "geo": case "geoMany": case "venn2": case "tiles": case "stack": case "turned": case "share": case "shares": case "place": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "blocks2": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "measure2": case "clock": case "digital": case "coins": case "hops": case "jumps": case "geo": case "geoMany": case "venn2": case "tiles": case "stack": case "turned": case "share": case "shares": case "place": case "open": case "bar": case "barCmp": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 

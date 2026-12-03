@@ -1,0 +1,306 @@
+{
+  "id": "g2-1.2.4",
+  "number": "1.2.4",
+  "name": "Add doubles using models",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Doubles",
+      "text": "A double adds a number to itself. Doubles are even numbers: an odd number is never a double. When each number grows by 1, a double grows by 2."
+    },
+    {
+      "heading": "Two ten frames",
+      "text": "Two full ten frames hold 20. Fill the top frame first: move counters up from the bottom frame. Then 10 and what is left below is the total. Count the empty boxes to find how many more fill both."
+    },
+    {
+      "heading": "Example",
+      "text": "Frames with 21 and 22 show 21 + 21 + **1**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which double and 1 more does the model show?",
+          "answer": "7 + 7 + 1",
+          "wrong": [
+            {
+              "option": "6 + 6 + 1",
+              "text": "6 + 6 + 1 = 13, but the model shows 15."
+            },
+            {
+              "option": "7 + 8 + 1",
+              "text": "7 and 8 are not a double, and that makes 16."
+            },
+            {
+              "option": "8 + 8 + 1",
+              "text": "8 + 8 + 1 = 17, but the model shows 15."
+            }
+          ],
+          "right": "7 + 7 + 1. One frame has 7, the other 8: 7 + 7 and 1 more is 15.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The ten frames show a double. If 1 more goes in each ten frame, how many are there in all?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "1 more goes in EACH frame: that is 2 more."
+            },
+            {
+              "option": "14",
+              "text": "That is before; 1 more goes in each frame."
+            },
+            {
+              "option": "8",
+              "text": "Count both frames."
+            }
+          ],
+          "right": "16. 7 + 7 = 14, and 1 more in each makes 8 + 8 = 16.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more counters would fill both ten frames?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 fills only the top frame."
+            },
+            {
+              "option": "16",
+              "text": "16 are already there. Count the empty boxes."
+            },
+            {
+              "option": "5",
+              "text": "Count the empty boxes again: there is one fewer."
+            }
+          ],
+          "right": "4. Two full ten frames hold 20: 16 + 4 = 20.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which double and 1 more does the model show?",
+          "answer": "8 + 8 + 1",
+          "wrong": [
+            {
+              "option": "9 + 9 + 1",
+              "text": "9 + 9 + 1 = 19, but the model shows 17."
+            },
+            {
+              "option": "8 + 9 + 1",
+              "text": "8 and 9 are not a double, and that makes 18."
+            },
+            {
+              "option": "7 + 7 + 1",
+              "text": "7 + 7 + 1 = 15, but the model shows 17."
+            }
+          ],
+          "right": "8 + 8 + 1. One frame has 8, the other 9: 8 + 8 and 1 more is 17.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ten frames show a double. Take 3 from each ten frame. How many are left in all?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "3 go from EACH frame: 6 in all."
+            },
+            {
+              "option": "4",
+              "text": "Count both frames."
+            },
+            {
+              "option": "9",
+              "text": "Each frame has 4 left: 4 + 4 = 8."
+            }
+          ],
+          "right": "8. Each frame has 7 − 3 = 4 left: 4 + 4 = 8.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Move 1 counter from the bottom ten frame to the top one. Which double do you get?",
+          "answer": "8 + 8",
+          "wrong": [
+            {
+              "option": "9 + 9",
+              "text": "The bottom gives 1 away: it has 9 − 1 = 8."
+            },
+            {
+              "option": "8 + 9",
+              "text": "That is before; after the move, both frames have the same number."
+            },
+            {
+              "option": "7 + 7",
+              "text": "The top gets 1 more: 8."
+            }
+          ],
+          "right": "8 + 8. The top has 7 + 1 = 8 and the bottom 9 − 1 = 8.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null,
+              null,
+              null,
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

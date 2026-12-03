@@ -692,6 +692,8 @@ rules for M9:
   geometry, measurement, time or other idea chapters, ask the owner once, before building it, whether they use
   generators too or the 5 hand-written blocks of "Content safety", and record the answer here. Each new grade asks
   again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
+  Grade 2 answer (owner, 3 Dec 2026, at Topic 1): word problems and the other idea chapters use generators, like
+  Kindergarten and Grade 1 (Grade 2's own story sentences; only names, things and numbers change).
 
 
 ### Done in M9 (owner, 30 Nov 2026)
@@ -1144,6 +1146,19 @@ rules for M9:
   with an empty rules log (they found one test clash: Topic 16's "Which blocks show …?" form now only takes questions
   with hundreds blocks, so Topic 8's two-digit ones go to their own check); the full browser checks passed, 35 of 35
   (1,100 screen / size combinations). Grade 1 is not merged; no PR (the owner decides).
+- **Grade 2 set up, and Topic 1 "Fluently Add and Subtract Within 20"** (owner's list, 40 chapters 1.1.1 to 1.10.3,
+  none created; Grade 1 was merged to main before it, PR #70). Set-up: `src/math/g2.ts` (list `G2`), the grade in
+  `course.json` between `g1` and `g5`, `GENERATORS`, `tools/math/make-gk.mjs` (with its Grade 2 description) and
+  `test/math-g2.test.ts` (`checkG2` works out every answer again; repeats checked against Grade 1). No audio;
+  generators (the owner's answer above). Assumed: the cut title of 1.6.5 ends "up to 20". Grade 1 Topics 2 to 5
+  already add and subtract within 20 with every strategy, so Grade 2 goes further (Common Core 2.OA.A.1, 2.OA.B.2,
+  2.NBT.B.6): three and four numbers, two steps, equations with numbers on both sides, the steps of a strategy chosen
+  and checked (make ten, use ten, doubles), mistakes explained (counting the start number), patterns and counts of
+  ways, fact families reasoned about, open number lines with jumps of any size, bar diagrams, and story problems with
+  Grade 2's own sentences (one and two steps, "fewer than" and "more than" both ways). New `src/render/art-g2.ts`:
+  `open` (an open number line, stops placed by value), `bar` (a part-whole bar diagram) and `barCmp` (two bars to
+  compare); bar diagrams as answers are one per row upright and beside the question side by side (`wide` and `side`
+  in `src/ui/quiz.ts`), checked at 390×844, 360×640 and 844×390.
 - **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
   session" above.

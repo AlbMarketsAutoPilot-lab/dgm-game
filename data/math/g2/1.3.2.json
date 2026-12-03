@@ -1,0 +1,151 @@
+{
+  "id": "g2-1.3.2",
+  "number": "1.3.2",
+  "name": "Make ten to add",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make 10 to add",
+      "text": "Break one number so the other one becomes 10. You can make 10 with either number. The two pieces of the broken number must add up to it."
+    },
+    {
+      "heading": "Example",
+      "text": "29 + 6: 29 + 1 + 5 = 30 + 5 = **35**. Or 26 + 4 + 5, making 30 with the 26."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows a way to make 10 to add 3 + 9?",
+          "answer": "9 + 1 + 2",
+          "wrong": [
+            {
+              "option": "9 + 2 + 1",
+              "text": "9 + 2 = 11, not 10."
+            },
+            {
+              "option": "3 + 7 + 1",
+              "text": "3 + 7 = 10, but then 7 + 1 must be 9: the sum is 11."
+            },
+            {
+              "option": "9 + 1 + 1",
+              "text": "1 + 1 = 2: the sum is 11."
+            }
+          ],
+          "right": "9 + 1 + 2. 9 + 1 = 10, and 1 + 2 = 3: 10 + 2 = 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "9 + 3 = 3 + 7 + ___",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "7 of the 9 went to make 10 with 3. 9 + 3 = 12, but 3 + 7 + 9 = 19."
+            },
+            {
+              "option": "7",
+              "text": "7 is already there. 9 + 3 = 12, but 3 + 7 + 7 = 17."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 9 + 3 = 12, but 3 + 7 + 5 = 15."
+            }
+          ],
+          "right": "2. 3 + 7 = 10, and 9 − 7 = 2 is left. 9 + 3 = 12 and 3 + 7 + 2 = 12: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To add 7 + 6, Lea makes 10 with the 6. Ana makes 10 with the 7. Which equation is Lea's?",
+          "answer": "6 + 4 + 3 = 13",
+          "wrong": [
+            {
+              "option": "6 + 4 + 4 = 14",
+              "text": "It makes 10, but 4 + 4 = 8, not 7."
+            },
+            {
+              "option": "6 + 3 + 4 = 13",
+              "text": "6 + 3 = 9, not 10."
+            },
+            {
+              "option": "7 + 3 + 3 = 13",
+              "text": "That is Ana's: it makes 10 with the 7."
+            }
+          ],
+          "right": "6 + 4 + 3 = 13. 6 + 4 = 10, and 4 + 3 = 7: 13 in all."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows a way to make 10 to add 9 + 6?",
+          "answer": "6 + 4 + 5",
+          "wrong": [
+            {
+              "option": "6 + 5 + 4",
+              "text": "6 + 5 = 11, not 10: add 4 first."
+            },
+            {
+              "option": "6 + 4 + 9",
+              "text": "4 of the 9 already made 10: only 5 of it is left to add."
+            },
+            {
+              "option": "6 + 4 + 4",
+              "text": "4 + 4 = 8: the sum is 14."
+            }
+          ],
+          "right": "6 + 4 + 5. 6 + 4 = 10, and 4 + 5 = 9: 10 + 5 = 15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 + 9 + 3 = 10 + ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "8 + 9 + 3 = 20: 10 more than 10. 8 + 9 + 3 = 20, but 10 + 11 = 21."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 8 + 9 + 3 = 20, but 10 + 12 = 22."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 8 + 9 + 3 = 20, but 10 + 7 = 17."
+            }
+          ],
+          "right": "10. 8 + 2 = 10; then 9 − 2 = 7 and 3 are left: 10. 8 + 9 + 3 = 20 and 10 + 10 = 20: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 8 + 7, Ana makes 10 with the 7. Kai makes 10 with the 8. Which equation is Ana's?",
+          "answer": "7 + 3 + 5 = 15",
+          "wrong": [
+            {
+              "option": "7 + 3 + 6 = 16",
+              "text": "It makes 10, but 3 + 6 = 9, not 8."
+            },
+            {
+              "option": "8 + 2 + 5 = 15",
+              "text": "That is Kai's: it makes 10 with the 8."
+            },
+            {
+              "option": "7 + 2 + 6 = 15",
+              "text": "7 + 2 = 9, not 10."
+            }
+          ],
+          "right": "7 + 3 + 5 = 15. 7 + 3 = 10, and 3 + 5 = 8: 15 in all."
+        }
+      ]
+    }
+  ]
+}

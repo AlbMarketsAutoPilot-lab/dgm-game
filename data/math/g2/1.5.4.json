@@ -1,0 +1,211 @@
+{
+  "id": "g2-1.5.4",
+  "number": "1.5.4",
+  "name": "Subtraction sentences using number lines - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "An open number line shows only the stops. Jump to 10 first, then jump the rest. The jumps together are the number you add or take away; the last stop is the answer."
+    },
+    {
+      "heading": "Count back to subtract",
+      "text": "Jump back to 10 first, then jump back the rest. Count back one step at a time and never say the start number as a count. Two jumps back in a row take away both numbers."
+    },
+    {
+      "heading": "Counting on",
+      "text": "Jumps forward from the smaller number to the bigger one also solve a subtraction: the jumps together are the difference."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 33, jump back 3, then 4: 33 − 3 − 4 = **26**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does the open number line show?",
+          "answer": "12 − 3 = 9",
+          "wrong": [
+            {
+              "option": "12 − 4 = 8",
+              "text": "It is true, but the jumps are 2 and 1: 3 in all."
+            },
+            {
+              "option": "12 − 3 = 10",
+              "text": "It is false: 12 − 2 − 1 = 9."
+            },
+            {
+              "option": "12 − 2 = 10",
+              "text": "That is only the first jump; the line goes on to 9."
+            }
+          ],
+          "right": "12 − 3 = 9. It starts at 12 and jumps back 2, then back 1.",
+          "pic": {
+            "kind": "open",
+            "start": 12,
+            "steps": [
+              -2,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does the last jump land?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is where the first jump lands."
+            },
+            {
+              "option": "5",
+              "text": "Jump back 7 in all: 1 + 6."
+            },
+            {
+              "option": "3",
+              "text": "Jump back 7 in all: 1 + 6."
+            }
+          ],
+          "right": "4. 11 − 1 = 10, and 10 − 6 = 4.",
+          "pic": {
+            "kind": "open",
+            "start": 11,
+            "steps": [
+              -1,
+              -6
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the open number line show?",
+          "answer": "19 − 3 − 3 = 13",
+          "wrong": [
+            {
+              "option": "19 − 3 − 3 = 12",
+              "text": "It is false: 19 − 3 − 3 = 13."
+            },
+            {
+              "option": "19 − 3 = 16",
+              "text": "That is only the first jump; the line goes on to 13."
+            },
+            {
+              "option": "19 − 3 − 3 = 14",
+              "text": "It is false: 19 − 3 − 3 = 13."
+            }
+          ],
+          "right": "19 − 3 − 3 = 13. It starts at 19 and jumps back 3, then back 3.",
+          "pic": {
+            "kind": "open",
+            "start": 19,
+            "steps": [
+              -3,
+              -3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line counts on. Which subtraction does it solve?",
+          "answer": "13 − 6 = 7",
+          "wrong": [
+            {
+              "option": "13 − 6 = 6",
+              "text": "It is false: 13 − 6 = 7."
+            },
+            {
+              "option": "13 − 6 = 19",
+              "text": "The jumps are the difference: do not add 13 and 6."
+            },
+            {
+              "option": "13 − 6 = 3",
+              "text": "3 is only the second jump; add the first."
+            }
+          ],
+          "right": "13 − 6 = 7. From 6 to 13 is 4 + 3 = 7.",
+          "pic": {
+            "kind": "open",
+            "start": 6,
+            "steps": [
+              4,
+              3
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation does the open number line show?",
+          "answer": "20 − 4 − 4 − 5 = 7",
+          "wrong": [
+            {
+              "option": "20 − 4 − 4 − 5 = 6",
+              "text": "It is false: 20 − 4 − 4 − 5 = 7."
+            },
+            {
+              "option": "20 − 4 = 16",
+              "text": "That is only the first jump; the line goes on to 7."
+            },
+            {
+              "option": "20 − 5 − 4 − 5 = 6",
+              "text": "It is true, but the jumps are 4 and 4 and 5: 13 in all."
+            }
+          ],
+          "right": "20 − 4 − 4 − 5 = 7. It starts at 20 and jumps back 4, then back 4, then back 5.",
+          "pic": {
+            "kind": "open",
+            "start": 20,
+            "steps": [
+              -4,
+              -4,
+              -5
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The open number line shows 17 − 9. How long is the second jump?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is both jumps together."
+            },
+            {
+              "option": "7",
+              "text": "7 is the first jump, to 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is where the first jump lands, not a jump."
+            }
+          ],
+          "right": "2. The first jump is 7, to 10; 9 − 7 = 2.",
+          "pic": {
+            "kind": "open",
+            "start": 17,
+            "steps": [
+              -7,
+              -2
+            ],
+            "askStep": 1,
+            "end": true
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

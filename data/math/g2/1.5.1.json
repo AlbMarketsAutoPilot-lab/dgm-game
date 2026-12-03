@@ -1,0 +1,161 @@
+{
+  "id": "g2-1.5.1",
+  "number": "1.5.1",
+  "name": "Subtract by counting on - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count on to subtract",
+      "text": "To take away, you can count on from the smaller number to the bigger one: jump to 10, then to the number. The jumps together are the difference. Never say the start number as a count."
+    },
+    {
+      "heading": "Example",
+      "text": "From 26 to 30 is 4 and from 30 to 33 is 3: 33 − 26 = **7**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps go from 3 to 12. What is 12 − 3?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is only the first jump."
+            },
+            {
+              "option": "2",
+              "text": "2 is only the second jump."
+            },
+            {
+              "option": "10",
+              "text": "Add the two jumps: 7 + 2 = 9."
+            }
+          ],
+          "right": "9. 7 + 2 = 9.",
+          "pic": {
+            "kind": "open",
+            "start": 3,
+            "steps": [
+              7,
+              2
+            ],
+            "end": true
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 12 − 9, count on from 9 to 12. Which jumps?",
+          "answer": "+1, then +2",
+          "wrong": [
+            {
+              "option": "+1, then +3",
+              "text": "The jumps together are 3: the second jump is only from 10 to 12."
+            },
+            {
+              "option": "+2, then +2",
+              "text": "9 + 2 = 11: that jumps past 10."
+            },
+            {
+              "option": "+3, then +2",
+              "text": "9 + 3 = 12: that jumps past 10."
+            }
+          ],
+          "right": "+1, then +2. From 9 to 10 is 1, from 10 to 12 is 2: 12 − 9 = 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao counts on from 6 to 13 to find 13 − 6: Tao says 6, 7, 8, 9, 10, 11, 12, 13 and gets 8. What went wrong?",
+          "answer": "Tao counted 6 too",
+          "wrong": [
+            {
+              "option": "Tao should count back",
+              "text": "Counting on from 6 to 13 works too; just do not count 6."
+            },
+            {
+              "option": "Tao should stop at 12",
+              "text": "Stop at 13, but start counting at 7."
+            },
+            {
+              "option": "Nothing: 8 is right",
+              "text": "13 − 6 = 7, not 8."
+            }
+          ],
+          "right": "Tao counted 6 too. Start at 6 and count 7, 8 … up to 13: that is 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 6 beads. How many more beads does Mei need to have 13?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "13 is how many Mei wants. Count on from 6 to 13."
+            },
+            {
+              "option": "8",
+              "text": "Do not count the 6 itself. Count on from 6 to 13."
+            },
+            {
+              "option": "19",
+              "text": "Do not add. Count on from 6 to 13."
+            }
+          ],
+          "right": "7. From 6 to 10 is 4, and from 10 to 13 is 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To find 18 − 9, count on from 9 to 18. Which jumps?",
+          "answer": "+1, then +8",
+          "wrong": [
+            {
+              "option": "+1, then +10",
+              "text": "From 10, +10 lands on 20, not 18."
+            },
+            {
+              "option": "+8, then +1",
+              "text": "9 + 8 = 17: the first jump must reach 10."
+            },
+            {
+              "option": "+3, then +8",
+              "text": "9 + 3 = 12: that jumps past 10."
+            }
+          ],
+          "right": "+1, then +8. From 9 to 10 is 1, from 10 to 18 is 8: 18 − 9 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 9 paper boats. How many more paper boats does Tao need to have 17?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "17 is how many Tao wants. Count on from 9 to 17."
+            },
+            {
+              "option": "9",
+              "text": "Do not count the 9 itself."
+            },
+            {
+              "option": "26",
+              "text": "Do not add. Count on from 9 to 17."
+            }
+          ],
+          "right": "8. From 9 to 10 is 1, and from 10 to 17 is 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

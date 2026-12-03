@@ -1,0 +1,156 @@
+{
+  "id": "g2-1.6.1",
+  "number": "1.6.1",
+  "name": "Relate addition and subtraction sentences",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fact families",
+      "text": "Two parts and their whole make a fact family: two additions and two subtractions. The whole is the greatest number. A double has only two facts, because its two parts are the same."
+    },
+    {
+      "heading": "Facts that help to subtract",
+      "text": "If both numbers go up or down by the same amount, the difference stays the same. Taking away 1 more leaves 1 less. To check a subtraction, add what is left and what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "The family of 21, 5 and 26: 26 − 5 = 21, checked by 21 + 5 = **26**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A fact family has the numbers 3 and 12. 12 is the greatest. What is the third number?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "12 is the greatest, so it is the whole: take 3 away, do not add."
+            },
+            {
+              "option": "10",
+              "text": "3 + 10 = 13, not 12."
+            },
+            {
+              "option": "8",
+              "text": "3 + 8 = 11, not 12."
+            }
+          ],
+          "right": "9. 3 + 9 = 12, so the family is 3, 9 and 12.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition checks 12 − 8 = 4?",
+          "answer": "4 + 8 = 12",
+          "wrong": [
+            {
+              "option": "12 + 8 = 20",
+              "text": "It is true, but it does not give back 12: add what is left and what was taken."
+            },
+            {
+              "option": "12 + 4 = 16",
+              "text": "It is true, but it does not give back 12: add what is left and what was taken."
+            },
+            {
+              "option": "4 + 8 = 13",
+              "text": "It is false: 4 + 8 = 12."
+            }
+          ],
+          "right": "4 + 8 = 12. What is left and what was taken make what you started with."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A fact family has the numbers 6 and 7, and one number greater than both. What is it?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is less than 6 and 7: the greatest number is the whole."
+            },
+            {
+              "option": "14",
+              "text": "6 + 7 = 13, not 14."
+            },
+            {
+              "option": "12",
+              "text": "6 + 7 = 13, not 12."
+            }
+          ],
+          "right": "13. The greatest number of a fact family is the whole: 6 + 7 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition checks 14 − 8 = 6?",
+          "answer": "6 + 8 = 14",
+          "wrong": [
+            {
+              "option": "6 + 8 = 15",
+              "text": "It is false: 6 + 8 = 14."
+            },
+            {
+              "option": "14 + 6 = 20",
+              "text": "It is true, but it does not give back 14: add what is left and what was taken."
+            },
+            {
+              "option": "14 + 8 = 22",
+              "text": "It is true, but it does not give back 14: add what is left and what was taken."
+            }
+          ],
+          "right": "6 + 8 = 14. What is left and what was taken make what you started with."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 + 8 = 15. So 15 − 8 − 3 = ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "15 − 8 = 7; then take away 3 more. 15 − 8 − 3 = 4, not 7."
+            },
+            {
+              "option": "10",
+              "text": "Take away the 3, do not add. 15 − 8 − 3 = 4, not 10."
+            },
+            {
+              "option": "1",
+              "text": "With 1: 15 − 8 − 3 = 4, not 1."
+            }
+          ],
+          "right": "4. 15 − 8 = 7 (from 7 + 8 = 15), then 7 − 3. 15 − 8 − 3 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fact family has only two facts?",
+          "answer": "6, 6, 12",
+          "wrong": [
+            {
+              "option": "4, 8, 12",
+              "text": "4 and 8 are different, so there are four facts: 4 + 8, 8 + 4, 12 − 4 and 12 − 8."
+            },
+            {
+              "option": "5, 7, 12",
+              "text": "5 and 7 are different, so there are four facts: 5 + 7, 7 + 5, 12 − 5 and 12 − 7."
+            },
+            {
+              "option": "5, 8, 13",
+              "text": "5 and 8 are different, so there are four facts: 5 + 8, 8 + 5, 13 − 5 and 13 − 8."
+            }
+          ],
+          "right": "6, 6, 12. 6 + 6 = 12 and 12 − 6 = 6: turning them around gives the same facts."
+        }
+      ]
+    }
+  ]
+}

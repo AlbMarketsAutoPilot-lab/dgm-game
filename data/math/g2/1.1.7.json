@@ -1,0 +1,182 @@
+{
+  "id": "g2-1.1.7",
+  "number": "1.1.7",
+  "name": "Add by counting on - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "An open number line shows only the stops. Jump to 10 first, then jump the rest. The jumps together are the number you add or take away; the last stop is the answer."
+    },
+    {
+      "heading": "Count on to subtract",
+      "text": "To take away, you can count on from the smaller number to the bigger one: jump to 10, then to the number. The jumps together are the difference. Never say the start number as a count."
+    },
+    {
+      "heading": "Example",
+      "text": "28 + 5: jump +2 to 30, then +3 to **33**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 9 + 3, count on to 10 first. Which jumps?",
+          "answer": "+1, then +2",
+          "wrong": [
+            {
+              "option": "+1, then +3",
+              "text": "9 + 1 = 10, but 1 + 3 = 4: one jump too many."
+            },
+            {
+              "option": "+1, then +1",
+              "text": "1 + 1 = 2, not 3."
+            },
+            {
+              "option": "+2, then +1",
+              "text": "9 + 2 = 11: that jumps past 10."
+            }
+          ],
+          "right": "+1, then +2. 9 + 1 = 10, then 2 more: 1 + 2 = 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line shows 9 + 3. How long is the second jump?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The whole 3 is both jumps together: 1 of it is the first jump."
+            },
+            {
+              "option": "1",
+              "text": "1 is the first jump, to 10."
+            },
+            {
+              "option": "10",
+              "text": "10 is where the first jump lands, not a jump."
+            }
+          ],
+          "right": "2. The first jump is 1 to reach 10; 3 − 1 = 2 is left.",
+          "pic": {
+            "kind": "open",
+            "start": 9,
+            "steps": [
+              1,
+              2
+            ],
+            "askStep": 1,
+            "end": true
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 3. Count on 5, then count on 7. Where do you land?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is after the first count; count on 7 more."
+            },
+            {
+              "option": "10",
+              "text": "Count on the 5 too."
+            },
+            {
+              "option": "14",
+              "text": "You said 3 as a count. Start with the next number."
+            }
+          ],
+          "right": "15. 3 + 5 = 8, then 8 + 7 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the open number line show?",
+          "answer": "9 + 5 = 14",
+          "wrong": [
+            {
+              "option": "9 + 1 = 10",
+              "text": "That is only the first jump; the line goes on to 14."
+            },
+            {
+              "option": "9 + 5 = 13",
+              "text": "It is false: 9 + 1 + 4 = 14."
+            },
+            {
+              "option": "9 + 5 = 15",
+              "text": "It is false: 9 + 1 + 4 = 14."
+            }
+          ],
+          "right": "9 + 5 = 14. It starts at 9 and jumps 1, then 4.",
+          "pic": {
+            "kind": "open",
+            "start": 9,
+            "steps": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation does the open number line show?",
+          "answer": "4 + 6 + 3 + 5 = 18",
+          "wrong": [
+            {
+              "option": "4 + 7 + 3 + 5 = 19",
+              "text": "It is true, but the jumps are 6 and 3 and 5: 14 in all."
+            },
+            {
+              "option": "4 + 6 = 10",
+              "text": "That is only the first jump; the line goes on to 18."
+            },
+            {
+              "option": "4 + 6 + 3 + 5 = 17",
+              "text": "It is false: 4 + 6 + 3 + 5 = 18."
+            }
+          ],
+          "right": "4 + 6 + 3 + 5 = 18. It starts at 4 and jumps 6, then 3, then 5.",
+          "pic": {
+            "kind": "open",
+            "start": 4,
+            "steps": [
+              6,
+              3,
+              5
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei counts on to add 9 + 6: Mei says 9, 10, 11, 12, 13, 14 and gets 14. What went wrong?",
+          "answer": "Mei said 9 as a count",
+          "wrong": [
+            {
+              "option": "Mei should start at 6",
+              "text": "Starting at 9 is fine. Say the next number first: 10."
+            },
+            {
+              "option": "Mei counted 7 numbers",
+              "text": "Mei said 6 numbers, but the first was 9 itself."
+            },
+            {
+              "option": "Nothing: 14 is right",
+              "text": "9 + 6 = 15, not 14."
+            }
+          ],
+          "right": "Mei said 9 as a count. Start at 9 and say the next number first: the last number is 15."
+        }
+      ]
+    }
+  ]
+}
