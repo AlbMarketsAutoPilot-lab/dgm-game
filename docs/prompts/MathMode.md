@@ -1140,8 +1140,15 @@ rules for M9:
   `place` (flats of a hundred, rods of ten and single cubes; `tall` stacks them for a small answer button); `coins` got
   the half dollar and the dollar coin. Every answer is worked out again in the test (parity, the chart, the coins, the
   blocks, the digits, the words). The Topic 16 forms sit first in `checkG1`.
-- **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
-  `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
+- **Grade 1 finished, end-of-grade checks (3 Dec 2026):** `MATH_ALL=1` unit tests on every chapter of every grade passed
+  with an empty rules log (they found one test clash: Topic 16's "Which blocks show …?" form now only takes questions
+  with hundreds blocks, so Topic 8's two-digit ones go to their own check); the full browser checks passed, 35 of 35
+  (1,100 screen / size combinations). Grade 1 is not merged; no PR (the owner decides).
+- **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
+  technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
+  session" above.
+- **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
+  (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages

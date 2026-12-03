@@ -154,7 +154,7 @@ function checkG1(q: Question): boolean {
     if ((k = /^(.+) make which number\?$/.exec(q.question))) return is(parts(k[1].replace(/^./, (x) => x.toLowerCase())));
     if ((k = /^How many hundreds, tens and ones are in (\d+)\?$/.exec(q.question))) return exactlyOne((o) => parts(o) === N0(k![1]));
     if (q.question === "What number do the blocks show?") return is(blk(p16));
-    if ((k = /^Which blocks show (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const p = (q.optionPics ?? {})[o] as CountPic; const z = /^(\d+) flats?, (\d+) rods?, (\d+) cubes?$/.exec(o)!; expect(blk(p)).toBe(100 * N0(z[1]) + 10 * N0(z[2]) + N0(z[3])); return blk(p) === N0(k![1]); });
+    if ((k = /^Which blocks show (\d+)\?$/.exec(q.question)) && (Object.values(q.optionPics ?? {})[0] as CountPic | undefined)?.kind === "place") return exactlyOne((o) => { const p = (q.optionPics ?? {})[o] as CountPic; const z = /^(\d+) flats?, (\d+) rods?, (\d+) cubes?$/.exec(o)!; expect(blk(p)).toBe(100 * N0(z[1]) + 10 * N0(z[2]) + N0(z[3])); return blk(p) === N0(k![1]); });
     if ((k = /^Add 1 more (rod|flat) to these blocks\. Which number do they show now\?$/.exec(q.question))) return is(blk(p16) + (k[1] === "rod" ? 10 : 100));
     if ((k = /^What is the value of the (first )?(\d) in (\d+)\?$/.exec(q.question))) { const d = ten(N0(k[3])), i = d.indexOf(N0(k[2])); if (!k[1]) expect(d.filter((x) => x === N0(k![2])).length).toBe(1); return is(d[i] * [100, 10, 1][i]); }
     if ((k = /^Which digit is in the (hundreds|tens|ones) place of (\d+)\?$/.exec(q.question))) return is(ten(N0(k[2]))[["hundreds", "tens", "ones"].indexOf(k[1])]);
