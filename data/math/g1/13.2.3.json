@@ -1,0 +1,192 @@
+{
+  "id": "g1-13.2.3",
+  "number": "13.2.3",
+  "name": "Purchases - do you have enough dimes and pennies?",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Buying",
+      "text": "Count your money first. If it is more than the price, you can buy and some is left; if it is less, you need more. Count on from the smaller amount to the bigger one to find how much."
+    },
+    {
+      "heading": "Example",
+      "text": "You have a quarter and 2 nickels (35¢). A pen costs 40¢: you need **5¢** more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A whistle costs 41¢. Do you have enough money?",
+          "answer": "Yes, 10¢ left",
+          "wrong": [
+            {
+              "option": "No, 10¢ more",
+              "text": "You have 51¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 51. 51¢ is more than 41¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 51¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 51. That is not 41¢."
+            },
+            {
+              "option": "Yes, 20¢ left",
+              "text": "You have 51¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 51. Count on from 41¢ to 51¢."
+            }
+          ],
+          "right": "Yes, 10¢ left. You have 51¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 51. 41¢ + 10¢ = 51¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A yo-yo costs 63¢. Do you have enough money?",
+          "answer": "Yes, 10¢ left",
+          "wrong": [
+            {
+              "option": "No, 10¢ more",
+              "text": "You have 73¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 70, 71, 72, 73. 73¢ is more than 63¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 73¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 70, 71, 72, 73. That is not 63¢."
+            },
+            {
+              "option": "Yes, 20¢ left",
+              "text": "You have 73¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 70, 71, 72, 73. Count on from 63¢ to 73¢."
+            }
+          ],
+          "right": "Yes, 10¢ left. You have 73¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 70, 71, 72, 73. 63¢ + 10¢ = 73¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "d",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A book costs 41¢. Do you have enough money?",
+          "answer": "No, 2¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 2¢ left",
+              "text": "You have 39¢. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39. 39¢ is less than 41¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "You have 39¢. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39. That is not 41¢."
+            },
+            {
+              "option": "No, 12¢ more",
+              "text": "You have 39¢. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39. Count on from 39¢ to 41¢."
+            }
+          ],
+          "right": "No, 2¢ more. You have 39¢. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39. 39¢ + 2¢ = 41¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "d",
+              "d",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You have 4 dimes and 1 penny. Which can you buy?",
+          "answer": "a whistle for 34¢",
+          "wrong": [
+            {
+              "option": "a toy car for 43¢",
+              "text": "You have 41¢: 43¢ is more."
+            },
+            {
+              "option": "a puzzle for 53¢",
+              "text": "You have 41¢: 53¢ is more."
+            },
+            {
+              "option": "a top for 51¢",
+              "text": "You have 41¢: 51¢ is more."
+            }
+          ],
+          "right": "a whistle for 34¢. You have 41¢: Biggest values first, then count on: 10, 20, 30, 40, 41."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You have 5 dimes and 2 pennies. A book costs 82¢. How many more dimes do you need?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the cents you need. Each dime is 10¢."
+            },
+            {
+              "option": "8",
+              "text": "8 dimes is the whole price: you have 5 already."
+            },
+            {
+              "option": "4",
+              "text": "Count on by tens from 52¢: 62, 72, 82."
+            }
+          ],
+          "right": "3. You have 52¢; count on by tens: 62, 72, 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You have 7 dimes and 9 pennies. You buy a puzzle for 72¢. How much money is left?",
+          "answer": "7¢",
+          "wrong": [
+            {
+              "option": "17¢",
+              "text": "You spend all 7 dimes: only pennies are left. 79¢ − 72¢."
+            },
+            {
+              "option": "72¢",
+              "text": "72¢ is the price. What is left: 79¢ − 72¢."
+            },
+            {
+              "option": "9¢",
+              "text": "9 pennies is before you pay. 79¢ − 72¢."
+            }
+          ],
+          "right": "7¢. Count on from 72¢ to 79¢: 7 more."
+        }
+      ]
+    }
+  ]
+}

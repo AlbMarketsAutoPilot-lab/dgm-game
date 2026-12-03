@@ -1,0 +1,189 @@
+{
+  "id": "g1-13.3.1",
+  "number": "13.3.1",
+  "name": "Match analog clocks and times with words: to the hour",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The two hands",
+      "text": "The short hand shows the hour. The long hand shows the minutes. When the long hand points to the 12, it is o'clock: the hour is the number the short hand points to."
+    },
+    {
+      "heading": "Example",
+      "text": "At midnight both hands point **up**, to the 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is it?",
+          "answer": "7 o'clock",
+          "wrong": [
+            {
+              "option": "12 o'clock",
+              "text": "12 is where the long hand points. The short hand shows the hour: 7."
+            },
+            {
+              "option": "half past 7",
+              "text": "The long hand is at the 12, not the 6: it is o'clock."
+            },
+            {
+              "option": "8 o'clock",
+              "text": "The short hand points at 7, not 8. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "7 o'clock. The long hand is at the 12, and the short hand at the 7.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7,
+            "minute": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "At 6 o'clock, which hand points to the 6?",
+          "answer": "the short hand",
+          "wrong": [
+            {
+              "option": "the long hand",
+              "text": "The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "both hands",
+              "text": "The hands point to different numbers at 6 o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "no hand",
+              "text": "One hand points there. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "the short hand. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The long hand is missing. The clock shows 11 o'clock. Where does the long hand point?",
+          "answer": "to the 12",
+          "wrong": [
+            {
+              "option": "to the 11",
+              "text": "The short hand shows the hour. At 11 o'clock, the long hand points to the 12."
+            },
+            {
+              "option": "to the 6",
+              "text": "At half past the long hand points to the 6. At 11 o'clock, to the 12."
+            },
+            {
+              "option": "to the 3",
+              "text": "The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "to the 12. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past.",
+          "pic": {
+            "kind": "clock",
+            "hour": 11,
+            "minute": 0,
+            "hide": "minute"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The short hand is missing. The clock shows 4 o'clock. Where does the short hand point?",
+          "answer": "to the 4",
+          "wrong": [
+            {
+              "option": "to the 5",
+              "text": "The short hand points to the hour: at 4 o'clock, to the 4."
+            },
+            {
+              "option": "to the 12",
+              "text": "The long hand points to the 12. The short hand shows the hour: 4."
+            },
+            {
+              "option": "to the 3",
+              "text": "The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past. At 4 o'clock, to the 4."
+            }
+          ],
+          "right": "to the 4. The short hand shows the hour: 4.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4,
+            "minute": 0,
+            "hide": "hour"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which clock shows 7 o'clock?",
+          "answer": "7:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 7: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "8:00",
+              "text": "That shows 8:00, eight o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "6:30",
+              "text": "That shows 6:30, half past six. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "7:00. The long hand is at the 12 and the short hand at the 7.",
+          "optionPics": {
+            "7:00": {
+              "kind": "clock",
+              "hour": 7,
+              "minute": 0
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 35
+            },
+            "8:00": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 0
+            },
+            "6:30": {
+              "kind": "clock",
+              "hour": 6.5,
+              "minute": 30
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The short hand points to 6 and the long hand points to 12. What time is it?",
+          "answer": "6 o'clock",
+          "wrong": [
+            {
+              "option": "12 o'clock",
+              "text": "12 is where the long hand points. The short hand shows the hour."
+            },
+            {
+              "option": "half past 6",
+              "text": "At half past, the long hand points to 6, not 12."
+            },
+            {
+              "option": "7 o'clock",
+              "text": "The short hand points to 6: it is 6 o'clock."
+            }
+          ],
+          "right": "6 o'clock. The short hand shows the hour."
+        }
+      ]
+    }
+  ]
+}

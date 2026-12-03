@@ -33,6 +33,98 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 13: time and money, every answer worked out again from the coins, the clock's hands or the times said ----
+  {
+    const p13 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
+    const VAL: Record<string, number> = { penny: 1, pennies: 1, nickel: 5, nickels: 5, dime: 10, dimes: 10, quarter: 25, quarters: 25 }, CVAL = { p: 1, n: 5, d: 10, q: 25 } as Record<string, number>;
+    const cents = (o: string) => { const k = /^(\d+)¢$/.exec(o); return k ? N0(k[1]) : NaN; }, isC = (t: number) => exactlyOne((o) => cents(o) === t);
+    /** "3 dimes, 1 nickel and 2 pennies" → 37 */
+    const group = (t: string) => t.split(/, | and /).reduce((a, part) => { const k = /^(\d+) (\w+)$/.exec(part); if (!k || !VAL[k[2]]) throw new Error(`coins? ${t}`); return a + N0(k[1]) * VAL[k[2]]; }, 0);
+    const picCents = () => { if (p13?.kind !== "coins") throw new Error(`no coins: ${q.question}`); return p13.list.reduce((a: number, c: string) => a + CVAL[c], 0); };
+    // money
+    if (q.question === "What is this coin called?") { if (p13?.kind !== "coins" || p13.list.length !== 1) throw new Error("one coin"); const v = CVAL[p13.list[0]]; return exactlyOne((o) => VAL[o.replace(/^a /, "")] === v); }
+    if ((m = /^How many cents is a (\w+) worth\?$/.exec(q.question))) return isC(VAL[m[1]]);
+    if ((m = /^Which is worth more, a (\w+) or a (\w+)\?$/.exec(q.question))) return exactlyOne((o) => o === `the ${VAL[m![1]] > VAL[m![2]] ? m![1] : m![2]}`);
+    if ((m = /^How many (\w+) make a (\w+)\?$/.exec(q.question)) && VAL[m[1]]) return is(VAL[m[2]] / VAL[m[1]]);
+    if ((m = /^Which coins are worth the same as a (\w+)\?$/.exec(q.question))) return exactlyOne((o) => group(o) === VAL[m![1]]);
+    if ((m = /^(\w+) has (\d+) (\w+)\. (\w+) has (\d+) (\w+)\. Who has more money\?$/.exec(q.question))) {
+      const [a, b] = [N0(m[2]) * VAL[m[3]], N0(m[5]) * VAL[m[6]]]; expect(a !== b).toBe(true); return exactlyOne((o) => o === (a > b ? m![1] : m![4]));
+    }
+    if (q.question === "How much money is this?") return isC(picCents());
+    if ((m = /^(.+): how many cents is that\?$/.exec(q.question))) return isC(group(m[1].charAt(0).toLowerCase() + m[1].slice(1)));
+    if ((m = /^Which coins make (\d+)¢\?$/.exec(q.question))) return exactlyOne((o) => group(o) === N0(m![1]));
+    if ((m = /^\w+ has (\d+)¢ in dimes and pennies\. There are (\d+) dimes\. How many pennies are there\?$/.exec(q.question))) return is(N0(m[1]) - 10 * N0(m[2]));
+    if ((m = /^\w+ has (\d+) dimes\. How many more dimes make (\d+)¢\?$/.exec(q.question))) return is(N0(m[2]) / 10 - N0(m[1]));
+    if ((m = /^A [\w -]+ costs (\d+)¢\. Do you have enough money\?$/.exec(q.question))) {
+      const d = picCents() - N0(m[1]); return exactlyOne((o) => o === (d > 0 ? `Yes, ${d}¢ left` : d < 0 ? `No, ${-d}¢ more` : "Just enough"));
+    }
+    if ((m = /^You have (.+)\. Which can you buy\?$/.exec(q.question))) { const have = group(m[1]); return exactlyOne((o) => { const k = /^a [\w -]+ for (\d+)¢$/.exec(o); if (!k) throw new Error(o); return N0(k[1]) <= have; }); }
+    if ((m = /^You have (\d+) dimes and (\d+) (?:penny|pennies)\. A [\w -]+ costs (\d+)¢\. How many more dimes do you need\?$/.exec(q.question))) return is(Math.ceil((N0(m[3]) - 10 * N0(m[1]) - N0(m[2])) / 10));
+    if ((m = /^You have (\d+) dimes and (\d+) (?:penny|pennies)\. You buy a [\w -]+ for (\d+)¢\. How much money is left\?$/.exec(q.question))) return isC(10 * N0(m[1]) + N0(m[2]) - N0(m[3]));
+    // time: a time is [hour, minute]; "7:30", "7 o'clock", "half past 7", "seven o'clock", "half past seven"
+    const WORDS = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], hr = (x: string) => (/^\d+$/.test(x) ? N0(x) : WORDS.indexOf(x));
+    const tm = (o: string): [number, number] | null => {
+      let k: RegExpExecArray | null;
+      if ((k = /^(\d+):(\d\d)$/.exec(o))) return [N0(k[1]), N0(k[2])];
+      if ((k = /^(\w+) o'clock$/.exec(o))) return [hr(k[1]), 0];
+      if ((k = /^half past (\w+)$/.exec(o))) return [hr(k[1]), 30];
+      return null;
+    };
+    const same = (a: [number, number] | null, b: [number, number] | null) => !!a && !!b && a[0] === b[0] && a[1] === b[1] && a[0] >= 1 && a[0] <= 12;
+    const add = ([h, mm]: [number, number], k: number): [number, number] => { const t = ((((h % 12) * 2 + mm / 30 + k) % 24) + 24) % 24, hh = Math.floor(t / 2); return [hh === 0 ? 12 : hh, (t % 2) * 30]; };
+    const idx = ([h, mm]: [number, number]) => (h % 12) * 2 + mm / 30;
+    /** the time a picture shows (a clock whose hands make a real time, or a digital clock); null for a wrong drawing */
+    const shows = (p: CountPic | undefined): [number, number] | null => {
+      if (p?.kind === "digital") return [p.h, p.m];
+      if (p?.kind !== "clock" || (p.minute !== 0 && p.minute !== 30)) return null;
+      const h = Math.floor(p.hour); return h >= 1 && h <= 12 && p.hour === h + p.minute / 60 ? [h, p.minute] : null;
+    };
+    const opPic = (o: string) => q.optionPics?.[o] as CountPic | undefined;
+    if (/What time is it\?( Write it\.)?$/.test(q.question) && p13?.kind === "clock") { const t = shows(p13); expect(t, q.question).not.toBeNull(); return exactlyOne((o) => same(tm(o), t)); }
+    if (q.question === "What time does this digital clock show?") return exactlyOne((o) => same(tm(o), shows(p13)));
+    if ((m = /^At (\d+) o'clock, which hand points to the (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o === (m![2] === "12" ? "the long hand" : "the short hand"));
+    if ((m = /^The (long|short) hand is missing\. The clock shows (.+)\. Where does the \1 hand point\?$/.exec(q.question))) {
+      const t = tm(m[2])!; expect([p13?.kind, (p13 as { hide?: string }).hide]).toEqual(["clock", m[1] === "long" ? "minute" : "hour"]);
+      const r = m[1] === "long" ? (t[1] ? "to the 6" : "to the 12") : t[1] ? `between ${t[0]} and ${(t[0] % 12) + 1}` : `to the ${t[0]}`; return exactlyOne((o) => o === r);
+    }
+    if ((m = /^The short hand points to (\d+) and the long hand points to 12\. What time is it\?$/.exec(q.question))) return exactlyOne((o) => same(tm(o), [N0(m![1]), 0]));
+    if ((m = /^Which clock shows (?!the)(.+)\?$/.exec(q.question)) || /^Which (digital )?clock shows the same time as this (digital )?clock\?$/.test(q.question)) {
+      const t = m ? tm(m[1]) : shows(p13); expect(t, q.question).not.toBeNull(); expect(q.optionPics, q.question).toBeDefined(); return exactlyOne((o) => same(shows(opPic(o)), t));
+    }
+    if ((m = /^Which clock shows the (latest|earliest) time\?$/.exec(q.question))) {
+      const ts = opts.map((o) => idx(shows(opPic(o))!)), best = m[1] === "latest" ? Math.max(...ts) : Math.min(...ts); return exactlyOne((o) => idx(shows(opPic(o))!) === best);
+    }
+    const EVT: Record<string, number> = { "eat breakfast": 7, "go to school": 8, "eat lunch": 12, "come home from school": 15, "eat dinner": 18, "go to bed": 20 };
+    const day = (t: string) => { const k = /^(\d+) o'clock (in the morning|in the middle of the day|in the afternoon|in the evening|at night)$/.exec(t); if (!k) throw new Error(t); return k[2] === "at night" && k[1] === "12" ? 24 : (N0(k[1]) % 12) + (/afternoon|evening|night|middle/.test(k[2]) ? 12 : 0); };
+    if ((m = /^What do you most likely do at (.+)\?$/.exec(q.question))) return exactlyOne((o) => EVT[o] === day(m![1]));
+    if ((m = /^When do most children (.+)\?$/.exec(q.question))) return exactlyOne((o) => day(o) === EVT[m![1]]);
+    if ((m = /^\w+ does these: (.+)\. What does \w+ do (first|last) in the day\?$/.exec(q.question))) {
+      const l = m[1].split("; ").map((x) => { const k = /^(.+?) at (\d.+)$/.exec(x)!; expect(day(k[2])).toBe(EVT[k[1]]); return EVT[k[1]]; }), t = m[2] === "first" ? Math.min(...l) : Math.max(...l); return exactlyOne((o) => EVT[o] === t);
+    }
+    if ((m = /^\w+ does these in a day: (.+?) at (\d.+?), and (.+?) at (\d.+)\. What does \w+ most likely do in between\?$/.exec(q.question))) {
+      const [a, b] = [day(m[2]), day(m[4])]; return exactlyOne((o) => EVT[o] > a && EVT[o] < b);
+    }
+    if ((m = /^(?:It is (.+)\.|Look at the clock\.) What time (will it be|was it) (1 hour|half an hour) (later|before)\?$/.exec(q.question))) {
+      const t0 = m[1] ? tm(m[1]) : shows(p13), k = (m[3] === "1 hour" ? 2 : 1) * (m[4] === "later" ? 1 : -1); expect(t0, q.question).not.toBeNull(); return exactlyOne((o) => same(tm(o), add(t0!, k)));
+    }
+    if ((m = /^Which is the same time as (.+)\?$/.exec(q.question))) return exactlyOne((o) => same(tm(o), tm(m![1])));
+    if ((m = /^What time is missing\? (.+)$/.exec(q.question))) {
+      const l = m[1].split(", ").map((x) => (x === "___" ? null : tm(x))), at = l.indexOf(null), i = l.findIndex((x, j) => x && l[j + 1]);
+      const step = ((idx(l[i + 1]!) - idx(l[i]!) + 36) % 24) - 12; expect([1, 2, -1, -2]).toContain(step);
+      l.forEach((x, j) => { if (x) expect(same(x, add(l[i]!, step * (j - i))), q.question).toBe(true); });
+      return exactlyOne((o) => same(tm(o), add(l[i]!, step * (at - i))));
+    }
+    if ((m = /^The short hand is between (\d+) and (\d+)\. The long hand points to the 6\. What time is it\?$/.exec(q.question))) { expect(N0(m[2])).toBe((N0(m[1]) % 12) + 1); return exactlyOne((o) => same(tm(o), [N0(m![1]), 30])); }
+    if ((m = /^It is after (\S+) and before (\S+)\. The long hand points to the 6\. What time is it\?$/.exec(q.question))) { const a = tm(m[1])!; expect(same(add(a, 2), tm(m[2]))).toBe(true); return exactlyOne((o) => same(tm(o), [a[0], 30])); }
+    const span = (a: string, b: string) => (idx(tm(b)!) - idx(tm(a)!) + 24) % 24, said = (k: number) => (k === 1 ? "half an hour" : k === 2 ? "1 hour" : `${k / 2} hours`);
+    if ((m = /^\w+ starts reading at (\S+) and stops at (\S+)\. How long does \w+ read\?$/.exec(q.question)) || (m = /^\w+'s clock shows (\S+)\. \w+'s clock shows (\S+)\. How much later is \w+'s clock\?$/.exec(q.question))) {
+      const k = span(m[1], m[2]); return exactlyOne((o) => o === said(k));
+    }
+    if ((m = /^The \w+ starts at (\S+)\. \w+ gets there at (\S+)\. Is \w+ early or late\?$/.exec(q.question))) {
+      const late = span(m[1], m[2]), early = span(m[2], m[1]), r = late <= 2 ? `late by ${said(late)}` : `early by ${said(early)}`; return exactlyOne((o) => o === r);
+    }
+    if ((m = /^The \w+ starts at (\S+)\. It lasts (1 hour|half an hour)\. When does it end\?$/.exec(q.question))) return exactlyOne((o) => same(tm(o), add(tm(m![1])!, m![2] === "1 hour" ? 2 : 1)));
+  }
   // ---- Topic 12: measuring lengths, every answer worked out again from the picture's sizes or the sentences' order ----
   {
     const p12 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t);
@@ -851,7 +943,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(/^g1-1[012]\./.test(c.id), `a Topic 10, 11 or 12 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[0-3]\./.test(c.id), `a Topic 10 to 13 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }

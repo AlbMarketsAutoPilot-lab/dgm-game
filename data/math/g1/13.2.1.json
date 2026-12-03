@@ -1,0 +1,190 @@
+{
+  "id": "g1-13.2.1",
+  "number": "13.2.1",
+  "name": "Count pennies and dimes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting coins",
+      "text": "Put the coins with the biggest values first. Count the dimes by tens, then the nickels by fives, then the pennies by ones, and write ¢ after the number. Dimes are like tens and pennies like ones."
+    },
+    {
+      "heading": "Example",
+      "text": "A quarter and 2 dimes: 25, 35, 45. That is **45¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much money is this?",
+          "answer": "39¢",
+          "wrong": [
+            {
+              "option": "93¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39."
+            },
+            {
+              "option": "12¢",
+              "text": "12 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39."
+            },
+            {
+              "option": "49¢",
+              "text": "Count again. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39."
+            }
+          ],
+          "right": "39¢. Biggest values first, then count on: 10, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "d",
+              "d",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much money is this?",
+          "answer": "45¢",
+          "wrong": [
+            {
+              "option": "54¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 30, 40, 41, 42, 43, 44, 45."
+            },
+            {
+              "option": "9¢",
+              "text": "9 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 20, 30, 40, 41, 42, 43, 44, 45."
+            },
+            {
+              "option": "55¢",
+              "text": "Count again. Biggest values first, then count on: 10, 20, 30, 40, 41, 42, 43, 44, 45."
+            }
+          ],
+          "right": "45¢. Biggest values first, then count on: 10, 20, 30, 40, 41, 42, 43, 44, 45.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "d",
+              "d",
+              "d",
+              "p",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much money is this?",
+          "answer": "41¢",
+          "wrong": [
+            {
+              "option": "14¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 30, 40, 41."
+            },
+            {
+              "option": "5¢",
+              "text": "5 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 20, 30, 40, 41."
+            },
+            {
+              "option": "51¢",
+              "text": "Count again. Biggest values first, then count on: 10, 20, 30, 40, 41."
+            }
+          ],
+          "right": "41¢. Biggest values first, then count on: 10, 20, 30, 40, 41.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "p",
+              "d",
+              "d",
+              "d",
+              "d"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 dimes and 2 pennies: how many cents is that?",
+          "answer": "32¢",
+          "wrong": [
+            {
+              "option": "5¢",
+              "text": "5 is how many coins there are. Biggest values first, then count on: 10, 20, 30, 31, 32."
+            },
+            {
+              "option": "23¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 30, 31, 32."
+            },
+            {
+              "option": "42¢",
+              "text": "Count again. Biggest values first, then count on: 10, 20, 30, 31, 32."
+            }
+          ],
+          "right": "32¢. Biggest values first, then count on: 10, 20, 30, 31, 32."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which coins make 55¢?",
+          "answer": "5 dimes and 5 pennies",
+          "wrong": [
+            {
+              "option": "5 dimes and 3 pennies",
+              "text": "5 dimes and 3 pennies make 53¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 51, 52, 53."
+            },
+            {
+              "option": "6 dimes and 5 pennies",
+              "text": "6 dimes and 5 pennies make 65¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 61, 62, 63, 64, 65."
+            },
+            {
+              "option": "6 dimes and 2 pennies",
+              "text": "6 dimes and 2 pennies make 62¢. Biggest values first, then count on: 10, 20, 30, 40, 50, 60, 61, 62."
+            }
+          ],
+          "right": "5 dimes and 5 pennies. Biggest values first, then count on: 10, 20, 30, 40, 50, 51, 52, 53, 54, 55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 5 dimes. How many more dimes make 90¢?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "90¢ is 9 dimes, but Tao has 5 already: 9 − 5."
+            },
+            {
+              "option": "40",
+              "text": "That is how many cents more. Each dime is 10¢: 40¢ is 4 dimes."
+            },
+            {
+              "option": "5",
+              "text": "Count on by tens from 50 to 90."
+            }
+          ],
+          "right": "4. Count on by tens from 50: 60, 70, 80, 90."
+        }
+      ]
+    }
+  ]
+}

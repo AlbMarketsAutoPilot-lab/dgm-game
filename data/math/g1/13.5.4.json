@@ -1,0 +1,220 @@
+{
+  "id": "g1-13.5.4",
+  "number": "13.5.4",
+  "name": "Match analog clocks and times with words: to the half hour",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half past",
+      "text": "Half an hour after o'clock, the long hand points to the 6 and the short hand is halfway to the next number. Half past is written :30. Read the hour from the number the short hand has passed."
+    },
+    {
+      "heading": "Example",
+      "text": "10:30 is said **half past ten**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is it?",
+          "answer": "half past three",
+          "wrong": [
+            {
+              "option": "half past four",
+              "text": "The short hand has not reached 4 yet. At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "three o'clock",
+              "text": "The long hand is at the 6, not the 12: it is half past."
+            },
+            {
+              "option": "half past two",
+              "text": "The short hand points past 3, not 2. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "half past three. The long hand is at the 6, and the short hand has passed the 3.",
+          "pic": {
+            "kind": "clock",
+            "hour": 3.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows half past six?",
+          "answer": "6:30",
+          "wrong": [
+            {
+              "option": "short hand on the 6",
+              "text": "The long hand is right, but at half past six the short hand is halfway between 6 and 7."
+            },
+            {
+              "option": "7:00",
+              "text": "That shows 7:00, seven o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "6:00",
+              "text": "That shows 6:00, six o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "6:30. The long hand is at the 6 and the short hand between 6 and 7.",
+          "optionPics": {
+            "6:30": {
+              "kind": "clock",
+              "hour": 6.5,
+              "minute": 30
+            },
+            "short hand on the 6": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 30
+            },
+            "7:00": {
+              "kind": "clock",
+              "hour": 7,
+              "minute": 0
+            },
+            "6:00": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 0
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What time is it?",
+          "answer": "half past four",
+          "wrong": [
+            {
+              "option": "half past five",
+              "text": "The short hand has not reached 5 yet. At half past, the short hand is halfway between two numbers: the hour is the number it has passed."
+            },
+            {
+              "option": "four o'clock",
+              "text": "The long hand is at the 6, not the 12: it is half past."
+            },
+            {
+              "option": "half past three",
+              "text": "The short hand points past 4, not 3. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "half past four. The long hand is at the 6, and the short hand has passed the 4.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4.5,
+            "minute": 30,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows half past one?",
+          "answer": "1:30",
+          "wrong": [
+            {
+              "option": "short hand on the 1",
+              "text": "The long hand is right, but at half past one the short hand is halfway between 1 and 2."
+            },
+            {
+              "option": "2:30",
+              "text": "That shows 2:30, half past two. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "1:00",
+              "text": "That shows 1:00, one o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "1:30. The long hand is at the 6 and the short hand between 1 and 2.",
+          "optionPics": {
+            "1:30": {
+              "kind": "clock",
+              "hour": 1.5,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "short hand on the 1": {
+              "kind": "clock",
+              "hour": 1,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "2:30": {
+              "kind": "clock",
+              "hour": 2.5,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "1:00": {
+              "kind": "clock",
+              "hour": 1,
+              "minute": 0,
+              "nums": "quarter"
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the clock. What time will it be half an hour later?",
+          "answer": "five o'clock",
+          "wrong": [
+            {
+              "option": "four o'clock",
+              "text": "That is half an hour the other way. Half an hour later: five o'clock."
+            },
+            {
+              "option": "half past five",
+              "text": "Half an hour: the long hand goes halfway round."
+            },
+            {
+              "option": "half past four",
+              "text": "That is the time now. Half an hour later: five o'clock."
+            }
+          ],
+          "right": "five o'clock. Half an hour after half past four.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4.5,
+            "minute": 30
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the clock. What time was it half an hour before?",
+          "answer": "half past two",
+          "wrong": [
+            {
+              "option": "half past three",
+              "text": "That is half an hour the other way. Half an hour earlier: half past two."
+            },
+            {
+              "option": "two o'clock",
+              "text": "Half an hour: the long hand goes halfway round."
+            },
+            {
+              "option": "three o'clock",
+              "text": "That is the time now. Half an hour earlier: half past two."
+            }
+          ],
+          "right": "half past two. Half an hour before three o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 3,
+            "minute": 0
+          }
+        }
+      ]
+    }
+  ]
+}

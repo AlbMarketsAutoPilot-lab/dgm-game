@@ -6,6 +6,7 @@
 import { A, C, INK, S, S2 } from "./art-kit";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
+import { clock, coins, digital, type Coin } from "./art-time";
 import { fill, heights, lengths, measure, measure2, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
 export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
@@ -72,6 +73,9 @@ export type CountPic =
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
+  | { kind: "clock"; hour: number; minute: number; nums?: "quarter"; hide?: "hour" | "minute" }
+  | { kind: "digital"; h: number; m: number }
+  | { kind: "coins"; list: Coin[] }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number };
 
@@ -652,6 +656,9 @@ export function countPic(p: CountPic): string {
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout, p.upto);
     case "measure2": return measure2(p.items, p.unit);
+    case "clock": return clock(p.hour, p.minute, p.nums, p.hide);
+    case "digital": return digital(p.h, p.m);
+    case "coins": return coins(p.list);
     case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
   }

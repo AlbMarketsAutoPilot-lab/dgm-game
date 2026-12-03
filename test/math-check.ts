@@ -79,7 +79,7 @@ export function countIn(p: CountPic, what: string): number {
     case "tenRows": if (p.counts) expect(p.counts.reduce((a, k) => a + k, 0)).toBe(p.n); return is(p.t) ? p.n : 0;
     case "skip": return is(p.t) ? p.size * p.n : 0;
     case "shapes": return p.items.filter((x) => (what === "solid shapes" ? x.s in SOL : what === "flat shapes" ? x.s in F : famIs(x.s, what.replace(/s$/, "")))).length;
-    case "chart": case "blocks2": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "measure2": case "hops": case "jumps": throw new Error(`nothing to count in a ${p.kind}`);
+    case "chart": case "blocks2": case "line": case "flat": case "solid": case "object": case "shelf": case "depth": case "compose": case "sticks": case "build": case "lengths": case "heights": case "fill": case "scale": case "measure": case "measure2": case "clock": case "digital": case "coins": case "hops": case "jumps": throw new Error(`nothing to count in a ${p.kind}`);
   }
 }
 
@@ -575,6 +575,8 @@ function modelOf(p: CountPic): string {
   if (p.kind === "chart") return `chart:${p.from ? "part" : "whole"}${p.ask ? ":ask" : ""}`;
   if (p.kind === "tenRows") return `tenRows:${p.counts ? "uneven" : "full rows"}`;
   if (p.kind === "skip") return `skip:${p.size}`;
+  if (p.kind === "clock") return `clock:${p.nums === "quarter" ? "12, 3, 6, 9 only" : "all numbers"}${p.hide ? `:no ${p.hide} hand` : ""}`;
+  if (p.kind === "coins") return `coins:${p.list.every((c, i) => i === 0 || "qdnp".indexOf(p.list[i - 1]) <= "qdnp".indexOf(c)) ? "in order" : "mixed"}`;
   if (p.kind === "heights") return `heights:${p.items.every((x) => x.lift === 0) ? "on the ground" : "one lifted"}`;
   return p.kind;
 }

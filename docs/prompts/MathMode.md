@@ -1091,6 +1091,18 @@ rules for M9:
   (the letters A, B, C, D beside or under the things, so ordering answers stay short and the picture keeps its room);
   `measure` got `upto` (a train or tower too short); new `measure2` (two things, each with its clips or cubes under
   it). The Topic 12 forms sit first in `checkG1`, before Topic 11's.
+- **Grade 1, Topic 13 "Time and Money"** (owner's list, 18 chapters 13.1.1 to 13.6.2, none created: every "Also
+  consider" is a chapter, so 13.3.1 and 13.4.1 share a title; 13.3.1 is about the two hands, 13.4.1 about times in
+  words). Generators (the owner's Grade 1 answer above; Kindergarten has no coins and no clocks). Common Core 1.MD.B.3
+  and the coins of the list: penny, nickel, dime and quarter (names, values, "the dime is smaller but worth more", coins
+  worth the same), counting groups to 99¢ (in order and mixed up), buying (enough or not, what is left, the dimes still
+  needed), the two hands (one missing, hands swapped), times of everyday events, telling and writing time to the hour
+  and half hour on clock faces (also with only 12, 3, 6, 9) and digital clocks, an hour or half an hour later or
+  earlier, early or late, comparing clocks, clues and time patterns. New `src/render/art-time.ts`: `clock` (where each
+  hand points, so wrong drawings like "short hand on the 7" at 7:30 can be answers), `digital`, `coins` (sizes and
+  colours as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
+  puts the question on the left and the answers 2 × 2 on the right (`qpic` in `src/ui/quiz.ts`; before, the answers
+  were cut off). The Topic 13 forms sit first in `checkG1`.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

@@ -1,0 +1,196 @@
+{
+  "id": "g1-13.2.2",
+  "number": "13.2.2",
+  "name": "Count pennies, nickels, and dimes",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting coins",
+      "text": "Put the coins with the biggest values first. Count the dimes by tens, then the nickels by fives, then the pennies by ones, and write ¢ after the number. Dimes are like tens and pennies like ones."
+    },
+    {
+      "heading": "Example",
+      "text": "A quarter, 2 nickels and a penny: 25, 30, 35, 36. That is **36¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much money is this?",
+          "answer": "30¢",
+          "wrong": [
+            {
+              "option": "60¢",
+              "text": "A nickel is worth 5¢, not 10¢. Biggest values first, then count on: 5, 10, 15, 20, 25, 30."
+            },
+            {
+              "option": "6¢",
+              "text": "6 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 5, 10, 15, 20, 25, 30."
+            },
+            {
+              "option": "40¢",
+              "text": "Count again. Biggest values first, then count on: 5, 10, 15, 20, 25, 30."
+            }
+          ],
+          "right": "30¢. Biggest values first, then count on: 5, 10, 15, 20, 25, 30.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "n",
+              "n",
+              "n",
+              "n",
+              "n",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much money is this?",
+          "answer": "25¢",
+          "wrong": [
+            {
+              "option": "40¢",
+              "text": "A nickel is worth 5¢, not 10¢. Biggest values first, then count on: 10, 15, 20, 25."
+            },
+            {
+              "option": "4¢",
+              "text": "4 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 15, 20, 25."
+            },
+            {
+              "option": "35¢",
+              "text": "Count again. Biggest values first, then count on: 10, 15, 20, 25."
+            }
+          ],
+          "right": "25¢. Biggest values first, then count on: 10, 15, 20, 25.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "n",
+              "n",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much money is this?",
+          "answer": "28¢",
+          "wrong": [
+            {
+              "option": "31¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 15, 20, 25, 26, 27, 28."
+            },
+            {
+              "option": "43¢",
+              "text": "A nickel is worth 5¢, not 10¢. Biggest values first, then count on: 10, 15, 20, 25, 26, 27, 28."
+            },
+            {
+              "option": "7¢",
+              "text": "7 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 15, 20, 25, 26, 27, 28."
+            }
+          ],
+          "right": "28¢. Biggest values first, then count on: 10, 15, 20, 25, 26, 27, 28.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "n",
+              "n",
+              "n",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 dimes, 3 nickels and 1 penny: how many cents is that?",
+          "answer": "36¢",
+          "wrong": [
+            {
+              "option": "6¢",
+              "text": "6 is how many coins there are. Biggest values first, then count on: 10, 20, 25, 30, 35, 36."
+            },
+            {
+              "option": "27¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 25, 30, 35, 36."
+            },
+            {
+              "option": "46¢",
+              "text": "Count again. Biggest values first, then count on: 10, 20, 25, 30, 35, 36."
+            }
+          ],
+          "right": "36¢. Biggest values first, then count on: 10, 20, 25, 30, 35, 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much money is this?",
+          "answer": "53¢",
+          "wrong": [
+            {
+              "option": "33¢",
+              "text": "The dimes are the tens and the pennies the ones. Biggest values first, then count on: 10, 20, 30, 35, 40, 45, 50, 51, 52, 53."
+            },
+            {
+              "option": "73¢",
+              "text": "A nickel is worth 5¢, not 10¢. Biggest values first, then count on: 10, 20, 30, 35, 40, 45, 50, 51, 52, 53."
+            },
+            {
+              "option": "10¢",
+              "text": "10 is how many coins there are. Each coin has its own value. Biggest values first, then count on: 10, 20, 30, 35, 40, 45, 50, 51, 52, 53."
+            }
+          ],
+          "right": "53¢. Biggest values first, then count on: 10, 20, 30, 35, 40, 45, 50, 51, 52, 53.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "p",
+              "d",
+              "n",
+              "p",
+              "p",
+              "n",
+              "n",
+              "n",
+              "d",
+              "d"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which coins make 42¢?",
+          "answer": "3 dimes, 2 nickels and 2 pennies",
+          "wrong": [
+            {
+              "option": "1 dime, 4 nickels and 3 pennies",
+              "text": "1 dime, 4 nickels and 3 pennies make 33¢. Biggest values first, then count on: 10, 15, 20, 25, 30, 31, 32, 33."
+            },
+            {
+              "option": "4 dimes, 2 nickels and 1 penny",
+              "text": "4 dimes, 2 nickels and 1 penny make 51¢. Biggest values first, then count on: 10, 20, 30, 40, 45, 50, 51."
+            },
+            {
+              "option": "9 nickels",
+              "text": "9 nickels make 45¢. Biggest values first, then count on: 5, 10, 15, 20, 25, 30, 35, 40, 45."
+            }
+          ],
+          "right": "3 dimes, 2 nickels and 2 pennies. Biggest values first, then count on: 10, 20, 30, 35, 40, 41, 42."
+        }
+      ]
+    }
+  ]
+}

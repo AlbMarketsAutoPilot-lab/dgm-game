@@ -1,0 +1,224 @@
+{
+  "id": "g1-13.4.1",
+  "number": "13.4.1",
+  "name": "Match analog clocks and times with words: to the hour",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The two hands",
+      "text": "The short hand shows the hour. The long hand shows the minutes. When the long hand points to the 12, it is o'clock: the hour is the number the short hand points to."
+    },
+    {
+      "heading": "Writing the time",
+      "text": "Write the hour, two dots, then the minutes: o'clock is :00 and half past is :30. A digital clock shows the time this way. One hour later, the short hand moves on one number and the long hand goes all the way round."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand at 2 and the long hand at the 12: **two o'clock**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is it?",
+          "answer": "seven o'clock",
+          "wrong": [
+            {
+              "option": "twelve o'clock",
+              "text": "12 is where the long hand points. The short hand shows the hour: 7."
+            },
+            {
+              "option": "half past seven",
+              "text": "The long hand is at the 12, not the 6: it is o'clock."
+            },
+            {
+              "option": "eight o'clock",
+              "text": "The short hand points at 7, not 8. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "seven o'clock. The long hand is at the 12, and the short hand at the 7.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7,
+            "minute": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows six o'clock?",
+          "answer": "6:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 6: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "5:00",
+              "text": "That shows 5:00, five o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "7:00",
+              "text": "That shows 7:00, seven o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "6:00. The long hand is at the 12 and the short hand at the 6.",
+          "optionPics": {
+            "6:00": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 0
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 30
+            },
+            "5:00": {
+              "kind": "clock",
+              "hour": 5,
+              "minute": 0
+            },
+            "7:00": {
+              "kind": "clock",
+              "hour": 7,
+              "minute": 0
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What time is it?",
+          "answer": "eight o'clock",
+          "wrong": [
+            {
+              "option": "twelve o'clock",
+              "text": "12 is where the long hand points. The short hand shows the hour: 8."
+            },
+            {
+              "option": "half past eight",
+              "text": "The long hand is at the 12, not the 6: it is o'clock."
+            },
+            {
+              "option": "seven o'clock",
+              "text": "The short hand points at 8, not 7. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "eight o'clock. The long hand is at the 12, and the short hand at the 8.",
+          "pic": {
+            "kind": "clock",
+            "hour": 8,
+            "minute": 0,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows five o'clock?",
+          "answer": "5:00",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand is at 12 and the long hand at 5: the hands are swapped. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "5:30",
+              "text": "That shows 5:30, half past five. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            },
+            {
+              "option": "6:00",
+              "text": "That shows 6:00, six o'clock. The short hand shows the hour; the long hand shows the minutes: at the 12 it is o'clock, at the 6 it is half past."
+            }
+          ],
+          "right": "5:00. The long hand is at the 12 and the short hand at the 5.",
+          "optionPics": {
+            "5:00": {
+              "kind": "clock",
+              "hour": 5,
+              "minute": 0,
+              "nums": "quarter"
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 12,
+              "minute": 25,
+              "nums": "quarter"
+            },
+            "5:30": {
+              "kind": "clock",
+              "hour": 5.5,
+              "minute": 30,
+              "nums": "quarter"
+            },
+            "6:00": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 0,
+              "nums": "quarter"
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the clock. What time will it be 1 hour later?",
+          "answer": "three o'clock",
+          "wrong": [
+            {
+              "option": "one o'clock",
+              "text": "That is 1 hour the other way. 1 hour later: three o'clock."
+            },
+            {
+              "option": "half past two",
+              "text": "1 hour: the short hand moves on one number, and the long hand goes all the way round."
+            },
+            {
+              "option": "four o'clock",
+              "text": "That is twice as much. 1 hour later: three o'clock."
+            }
+          ],
+          "right": "three o'clock. 1 hour after two o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 2,
+            "minute": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the clock. What time was it 1 hour before?",
+          "answer": "four o'clock",
+          "wrong": [
+            {
+              "option": "six o'clock",
+              "text": "That is 1 hour the other way. 1 hour earlier: four o'clock."
+            },
+            {
+              "option": "half past four",
+              "text": "1 hour: the short hand moves on one number, and the long hand goes all the way round."
+            },
+            {
+              "option": "three o'clock",
+              "text": "That is twice as much. 1 hour earlier: four o'clock."
+            }
+          ],
+          "right": "four o'clock. 1 hour before five o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 5,
+            "minute": 0
+          }
+        }
+      ]
+    }
+  ]
+}
