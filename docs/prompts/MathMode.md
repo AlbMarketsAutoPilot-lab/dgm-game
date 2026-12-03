@@ -1067,6 +1067,18 @@ rules for M9:
   `op: "+"` (a plus sign between the two sets). Answers like "___ + 2 = 88" now go one per row (`src/ui/quiz.ts`,
   they broke over two lines in the 2 × 2 grid). In `test/math-g1.test.ts` the Topic 10 forms sit first in `checkG1`,
   and a Topic 10 question that `checkG1` does not know fails the test.
+- **Grade 1, Topic 11 "Use Models and Strategies to Subtract Tens"** (owner's list, 8 chapters 11.1.1 to 11.7.1; one
+  created: 11.7.1 "Subtraction word problems - multiples of ten", for Lesson 11-7, which lists no chapter). Common Core
+  1.NBT.C.5 and 1.NBT.C.6: tens taken away (rods crossed out, "8 tens − 3 tens", missing part or start, "which
+  difference is NOT"), counting back by 10 (sequences, rules, the hundred chart one row up), open number lines jumping
+  back, counting up by tens to subtract and fact families, adding and subtracting tens (three numbers from left to
+  right), 10 less in the head (10 fewer, "20 less than the number", "10 less than 30 more than"), tens taken from any
+  two-digit number ("what did Tao do wrong?" = ones taken instead of tens) and stories (gives away, the rest, how many
+  more, the change or the start missing, and their sentences). Pictures: `blocks` got `away` (the last rods faded, a
+  red slash each); `jumps` got negative steps (jumps back, right to left, "−10") and `end` (the end number written, no
+  question mark). Answers like "50 + 50 = 100" go one per row on questions without a picture (`src/ui/quiz.ts`); with
+  a picture the sentences stay at 12 characters, so the picture keeps its room. The Topic 11 forms sit first in
+  `checkG1`, before Topic 10's.
 - **The next session** (Grade 1 from Topic 9 on): its prompt, with every technical note, is
   `docs/prompts/MathMode_M9_G1b.md`; the owner's working rules are in "Working rules for every M9 session" above.
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

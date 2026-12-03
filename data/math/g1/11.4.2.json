@@ -1,0 +1,150 @@
+{
+  "id": "g1-11.4.2",
+  "number": "11.4.2",
+  "name": "Add and subtract two multiples of ten",
+  "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add or subtract tens",
+      "text": "Look at the sign first: + puts tens together and − takes tens away. With three numbers, work from left to right, one step at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "110 − 40 = **70**; check it: 40 and 70 make 110."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "50 + 10 = ___",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "10 has 1 ten: that adds 10, not 1. 5 tens and 1 ten make 6 tens: 60."
+            },
+            {
+              "option": "61",
+              "text": "That is one too many. 5 tens and 1 ten make 6 tens: 60."
+            },
+            {
+              "option": "50",
+              "text": "That is one ten too few. 5 tens and 1 ten make 6 tens: 60."
+            }
+          ],
+          "right": "60. 5 tens and 1 ten make 6 tens: 60."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "70 − 60 = ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "60 is 6 tens: take away 60, not 6. 7 tens take away 6 tens leave 1 ten: 10."
+            },
+            {
+              "option": "1",
+              "text": "1 is the number of tens left: 1 ten is 10."
+            },
+            {
+              "option": "9",
+              "text": "That is one too few. 7 tens take away 6 tens leave 1 ten: 10."
+            }
+          ],
+          "right": "10. 7 tens take away 6 tens leave 1 ten: 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "30 + ___ = 90",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "30 + 59 = 89, not 90."
+            },
+            {
+              "option": "61",
+              "text": "30 + 61 = 91, not 90."
+            },
+            {
+              "option": "70",
+              "text": "30 + 70 = 100, not 90."
+            }
+          ],
+          "right": "60. 30 + 60 = 90: 6 tens and 3 tens make 9 tens: 90."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "80 − ___ = 50",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is what is left. 80 − 50 = 30, not 50."
+            },
+            {
+              "option": "40",
+              "text": "80 − 40 = 40, not 50."
+            },
+            {
+              "option": "3",
+              "text": "80 − 3 = 77, not 50."
+            }
+          ],
+          "right": "30. 80 − 30 = 50: 8 tens take away 3 tens leave 5 tens: 50. Check: 50 + 30 = 80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "60 + 20 − 30 = ___",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "Check each step: 60 + 20 = 80, then 80 − 30 = 50."
+            },
+            {
+              "option": "10",
+              "text": "Look at the signs: 60 + 20 = 80, then 80 − 30 = 50."
+            },
+            {
+              "option": "80",
+              "text": "You stopped after the first step: 60 + 20 = 80, then 80 − 30 = 50."
+            }
+          ],
+          "right": "50. From left to right: 60 + 20 = 80, then 80 − 30 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the greatest answer?",
+          "answer": "60 + 40",
+          "wrong": [
+            {
+              "option": "90 − 10",
+              "text": "90 − 10 = 80, and 60 + 40 = 100: 80 is less."
+            },
+            {
+              "option": "30 + 40",
+              "text": "30 + 40 = 70, and 60 + 40 = 100: 70 is less."
+            },
+            {
+              "option": "50 − 40",
+              "text": "50 − 40 = 10, and 60 + 40 = 100: 10 is less."
+            }
+          ],
+          "right": "60 + 40. 60 + 40 = 100, the greatest of the four.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

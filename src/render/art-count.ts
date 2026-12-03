@@ -52,11 +52,11 @@ export type CountPic =
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
   | { kind: "chart"; hide: number[]; mark: number[]; to?: number; from?: number; ask?: number }
-  | { kind: "blocks"; tens: number; ones: number; slots?: number }
+  | { kind: "blocks"; tens: number; ones: number; slots?: number; away?: number }
   | { kind: "blocks2"; a: [number, number]; b: [number, number]; op?: "+" }
   | { kind: "tenRows"; t: Thing; n: number; rows?: number; counts?: number[] }
   | { kind: "skip"; t: Thing; size: 2 | 5 | 10; n: number }
-  | { kind: "jumps"; start: number; steps: (1 | 10)[] }
+  | { kind: "jumps"; start: number; steps: (1 | 10 | -1 | -10)[]; end?: boolean }
   | { kind: "flat"; s: FlatKind; c: number; rot: number }
   | { kind: "solid"; s: SolidKind; c: number }
   | { kind: "object"; o: ObjectKind }
@@ -456,19 +456,24 @@ function chart(hide: number[], mark: number[], to = 20, from = 1, ask?: number):
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${from > 1 ? `Part of a number chart, from ${from} to ${to}` : `A number chart from 1 to ${to}`}${said ? `: ${said}` : ""}.">${s}</svg>`;
 }
 
-/** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. */
-function blocks(tens: number, ones: number, slots?: number): string {
+/** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. `away` (Grade 1
+ * Topic 11: taking away tens): the last rods are faded and crossed out with a red slash each. */
+function blocks(tens: number, ones: number, slots?: number, away = 0): string {
   const c = 12, d = 4, rw = 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + (ones || slots !== undefined ? 70 : 24) + 16;
   const [f, hi, lo] = CUBE.blue;
   const small = (x: number, y: number, top: boolean) => (top ? `<path d="M${x} ${y}l${d} ${-d}h${c}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.2"/>` : "")
     + `<path d="M${x + c} ${y}l${d} ${-d}v${c}l${-d} ${d}z" fill="${lo}" ${S2} stroke-width="1.2"/><rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${f}" ${S2} stroke-width="1.2"/>`;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   for (let r = 0; r < tens; r++) for (let i = 9; i >= 0; i--) s += small(16 + r * rw, 22 + i * c, i === 0);
+  for (let r = tens - away; r < tens; r++) {
+    const x0 = 16 + r * rw - 2, x1 = x0 + c + d + 4, y0 = 22 - d - 2, y1 = 22 + 10 * c + 2;
+    s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3.6" stroke-linecap="round"/>`;
+  }
   const ox = 16 + Math.max(room, tens) * rw + 16;
   // the single cubes apart from each other (two columns, from the bottom), so they never look like a rod
   for (let i = 0; i < ones; i++) s += small(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13), true);
   s += `<path d="M10 ${H - 11}H${W - 10}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>`;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}${away ? `, ${away} ${away === 1 ? "rod" : "rods"} crossed out` : ""}.">${s}</svg>`;
 }
 
 /** Two sets of base-ten blocks side by side (Grade 1: comparing with >, < and =), an empty box between them for the
@@ -558,25 +563,29 @@ function hops(start: number, n: number, back: boolean, to: number): string {
 }
 
 /** An open number line (Grade 1): no ticks but the stops, a gold dot on `start` with its number, then one jump for each
- * step (a long arc for +10, a short one for +1, the step written above it), and a box with a red question mark at the end. */
-function jumps(start: number, steps: (1 | 10)[]): string {
-  const len = (k: number) => (k === 10 ? 64 : 30), W = steps.reduce((a, k) => a + len(k), 0) + 92, H = 116, y = 70;
+ * step (a long arc for 10, a short one for 1, the step written above it), and a box with a red question mark at the end.
+ * Negative steps (Topic 11: taking away) jump back, from the right to the left; `end` writes the end number instead of
+ * the question mark (counting up to subtract). */
+function jumps(start: number, steps: (1 | 10 | -1 | -10)[], end = false): string {
+  const len = (k: number) => (Math.abs(k) === 10 ? 64 : 30), W = steps.reduce((a, k) => a + len(k), 0) + 92, H = 116, y = 70, dir = steps[0] < 0 ? -1 : 1, x0 = dir > 0 ? 46 : W - 46;
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
-  let x = 46;
+  let x = x0;
   s += `<path d="M${x} ${y - 8}V${y + 8}" ${S2}/><text x="${x}" y="${y + 30}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${start}</text>`;
   for (const k of steps) {
-    const a = x, b = x + len(k), m = (a + b) / 2, top = k === 10 ? 40 : 24;
+    const a = x, b = x + dir * len(k), m = (a + b) / 2, ten = Math.abs(k) === 10, top = ten ? 40 : 24;
     s += `<path d="M${a} ${y - 6}Q${m} ${y - top - 8} ${b} ${y - 7}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
-      + `<path d="M${b - 7} ${y - 15}L${b} ${y - 7}L${b - 1} ${y - 17}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
-      + `<text x="${m}" y="${y - top / 2 - 14}" text-anchor="middle" font-size="${k === 10 ? 13 : 11.5}" font-weight="700" fill="${k === 10 ? "#2f5a9e" : "#a8322b"}">+${k}</text>`
+      + `<path d="M${b - dir * 7} ${y - 15}L${b} ${y - 7}L${b - dir} ${y - 17}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<text x="${m}" y="${y - top / 2 - 14}" text-anchor="middle" font-size="${ten ? 13 : 11.5}" font-weight="700" fill="${ten ? "#2f5a9e" : "#a8322b"}">${k > 0 ? "+" : "\u2212"}${Math.abs(k)}</text>`
       + `<path d="M${b} ${y - 6}V${y + 6}" ${S2}/>`;
     x = b;
   }
-  s += `<circle cx="46" cy="${y}" r="6" fill="${C.gold}" ${S2} stroke-width="1.6"/>`
-    + `<rect x="${x - 17}" y="${y + 13}" width="34" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2"/><text x="${x}" y="${y + 32}" text-anchor="middle" font-size="17" font-weight="800" fill="${C.red}">?</text>`;
-  const tens = steps.filter((k) => k === 10).length, ones = steps.length - tens;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An open number line: it starts at ${start}, then ${tens} ${tens === 1 ? "jump" : "jumps"} of 10 and ${ones} ${ones === 1 ? "jump" : "jumps"} of 1; the end is a question mark.">${s}</svg>`;
+  const last = start + steps.reduce((a: number, k) => a + k, 0);
+  s += `<circle cx="${x0}" cy="${y}" r="6" fill="${C.gold}" ${S2} stroke-width="1.6"/>`
+    + (end ? `<text x="${x}" y="${y + 30}" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${last}</text>`
+      : `<rect x="${x - 17}" y="${y + 13}" width="34" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2"/><text x="${x}" y="${y + 32}" text-anchor="middle" font-size="17" font-weight="800" fill="${C.red}">?</text>`);
+  const tens = steps.filter((k) => Math.abs(k) === 10).length, ones = steps.length - tens, back = dir < 0 ? " back" : "";
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An open number line: it starts at ${start}, then ${tens} ${tens === 1 ? "jump" : "jumps"}${back} of 10 and ${ones} ${ones === 1 ? "jump" : "jumps"}${back} of 1; ${end ? `it ends at ${last}` : "the end is a question mark"}.">${s}</svg>`;
 }
 
 /** A wooden pole with a gold top. */
@@ -622,11 +631,11 @@ export function countPic(p: CountPic): string {
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
     case "chart": return chart(p.hide, p.mark, p.to, p.from, p.ask);
-    case "blocks": return blocks(p.tens, p.ones, p.slots);
+    case "blocks": return blocks(p.tens, p.ones, p.slots, p.away);
     case "blocks2": return blocks2(p.a, p.b, p.op === "+");
     case "tenRows": return tenRows(p.t, p.n, p.rows, p.counts);
     case "skip": return skipGroups(p.t, p.size, p.n);
-    case "jumps": return jumps(p.start, p.steps);
+    case "jumps": return jumps(p.start, p.steps, !!p.end);
     case "flat": return oneFlat(p.s, p.c, p.rot);
     case "solid": return oneSolid(p.s, p.c);
     case "object": return oneObject(p.o);

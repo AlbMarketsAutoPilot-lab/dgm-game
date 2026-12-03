@@ -33,6 +33,94 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- Topic 11: subtracting tens, every answer worked out again from the question's numbers and its picture ----
+  {
+    const p11 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), ns = (t: string) => (t.match(/\d+/g) ?? []).map(N0), is = (t: number) => exactlyOne((o) => N0(o) === t);
+    const times = (w: string) => ({ two: 2, three: 3, four: 4 })[w]!, dif = (o: string) => { const k = /^(\d+) − (\d+)$/.exec(o); if (!k) throw new Error(o); return N0(k[1]) - N0(k[2]); };
+    const blk = () => { if (p11?.kind !== "blocks") throw new Error(`no blocks: ${q.question}`); return p11; };
+    const jmp = () => { if (p11?.kind !== "jumps") throw new Error(`no number line: ${q.question}`); return [p11.start, p11.steps.reduce((a: number, b: number) => a + b, 0)]; };
+    const hc = () => { if (p11?.kind !== "chart" || p11.to !== 100 || p11.mark.length !== 1) throw new Error(`no hundred chart: ${q.question}`); return p11.mark[0]; };
+    const val = (o: string) => { const k = /^(\d+) tens?$|^(\d+) ones?$/.exec(o); if (!k) throw new Error(o); return k[1] ? 10 * N0(k[1]) : N0(k[2]); };
+    const backBy10 = (l: number[]) => l.every((x, i) => i === 0 || l[i - 1] - x === 10);
+    // 11-1: tens with models
+    if ((m = /^Count the rods that are not crossed out\. What is (\d+) − (\d+)\?$/.exec(q.question))) {
+      const b = blk(); expect([10 * b.tens + b.ones, 10 * (b.away ?? 0)]).toEqual([N0(m[1]), N0(m[2])]); return is(N0(m[1]) - N0(m[2]));
+    }
+    if ((m = /^(\d+) tens? − (\d+) tens? = ___ tens$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
+    if ((m = /^Which is the same as (\d+) − (\d+)\?$/.exec(q.question))) return exactlyOne((o) => val(o) === N0(m![1]) - N0(m![2]));
+    if ((m = /^(\d+) − (\d+) = ___$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
+    if ((m = /^(\d+) − ___ = (\d+)$/.exec(q.question))) return exactlyOne((o) => N0(m![1]) - N0(o) === N0(m![2]));
+    if ((m = /^___ − (\d+) = (\d+)$/.exec(q.question))) return exactlyOne((o) => N0(o) - N0(m![1]) === N0(m![2]));
+    if ((m = /^Which difference is NOT (\d+)\?$/.exec(q.question))) return exactlyOne((o) => dif(o) !== N0(m![1]));
+    // 11-2: counting back by 10
+    if ((m = /^Count back by 10: (\d+), (\d+), (\d+), ___$/.exec(q.question))) { expect(backBy10([N0(m[1]), N0(m[2]), N0(m[3])])).toBe(true); return is(N0(m[3]) - 10); }
+    if ((m = /^Count back by 10: (\d+), (\d+), ___, (\d+), (\d+)$/.exec(q.question))) { expect(backBy10([N0(m[1]), N0(m[2]), N0(m[2]) - 10, N0(m[3]), N0(m[4])])).toBe(true); return is(N0(m[2]) - 10); }
+    if ((m = /^Start at the shaded number\. Count back by 10 (two|three|four) times on the hundred chart\. Where do you land\?$/.exec(q.question))) {
+      const n = hc() - 10 * times(m[1]); expect(n >= 1).toBe(true); return is(n);
+    }
+    if ((m = /^Which rule makes the pattern\? ([\d, ]+)$/.exec(q.question))) {
+      const l = ns(m[1]);
+      return exactlyOne((o) => { const k = /^(Add|Subtract) (\d+)$/.exec(o)!; const st = (k[1] === "Add" ? 1 : -1) * N0(k[2]); return l.every((x, i) => i === 0 || x - l[i - 1] === st); });
+    }
+    if ((m = /^Start at (\d+)\. Subtract 10 (two|three|four) times\. Which number do you get\?$/.exec(q.question))) return is(N0(m[1]) - 10 * times(m[2]));
+    if (q.question === "Which list counts back by 10?") return exactlyOne((o) => backBy10(ns(o)) && ns(o).length === 4);
+    // 11-3 and 11-4: open number lines (jumps back, or counting up with both ends written)
+    if (q.question === "Which subtraction sentence does the number line show?" && p11?.kind === "jumps") {
+      const [s, t] = jmp();
+      if (t < 0) return exactlyOne((o) => o.includes("−") && holds(o) && ns(o)[0] === s && ns(o)[1] === -t);
+      expect(p11.end).toBe(true); return exactlyOne((o) => o.includes("−") && holds(o) && ns(o)[0] === s + t && ns(o)[1] === s);
+    }
+    if ((m = /^What is (\d+) − (\d+)\? Use the jumps on the number line\.$/.exec(q.question))) { expect(jmp()).toEqual([N0(m[1]), -N0(m[2])]); return is(N0(m[1]) - N0(m[2])); }
+    if ((m = /^Start at (\d+)\. Make (\d+) jumps? of 10 back\. Where do you end\?$/.exec(q.question))) return is(N0(m[1]) - 10 * N0(m[2]));
+    if ((m = /^An open number line starts at (\d+) and jumps back by 10 to (\d+)\. How many jumps of 10 are there\?$/.exec(q.question))) return is((N0(m[1]) - N0(m[2])) / 10);
+    if ((m = /^(\w+) starts at (\d+) on an open number line and jumps back by 10 to (\d+)\. Which subtraction sentence did \1 show\?$/.exec(q.question)))
+      return exactlyOne((o) => o.includes("−") && holds(o) && ns(o)[0] === N0(m![2]) && ns(o)[2] === N0(m![3]));
+    if ((m = /^On an open number line, (\w+) makes (\d+) jumps of 10 back and ends at (\d+)\. Where did \1 start\?$/.exec(q.question))) return is(N0(m[3]) + 10 * N0(m[2]));
+    if ((m = /^The jumps count up from (\d+) to (\d+)\. What is (\d+) − (\d+)\?$/.exec(q.question))) {
+      const [s, t] = jmp(); expect([s, s + t, N0(m[3]), N0(m[4]), p11!.kind === "jumps" && p11.end]).toEqual([N0(m[1]), N0(m[2]), N0(m[2]), N0(m[1]), true]); return is(t);
+    }
+    if ((m = /^To find (\d+) − (\d+), think \2 \+ ___ = \1\. Which number goes in the blank\?$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
+    if ((m = /^Which addition helps you find (\d+) − (\d+)\?$/.exec(q.question))) return exactlyOne((o) => o.includes("+") && holds(o) && ns(o)[0] === N0(m![2]) && ns(o)[2] === N0(m![1]));
+    if ((m = /^Which number goes in both blanks\? (\d+) − ___ = (\d+) and \2 \+ ___ = \1$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
+    if (q.question === "Which number sentence is NOT true?" && opts.every((o) => /^\d+ [+−] \d+ = \d+$/.test(o))) return exactlyOne((o) => !holds(o));
+    if ((m = /^(\d+) \+ (\d+) − (\d+) = ___$/.exec(q.question))) return is(N0(m[1]) + N0(m[2]) - N0(m[3]));
+    if ((m = /^(\d+) − (\d+) \+ (\d+) = ___$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]) + N0(m[3]));
+    if (q.question === "Which has the greatest answer?") { const top = Math.max(...opts.map(evalSide)); return exactlyOne((o) => evalSide(o) === top); }
+    // 11-5: 10 less
+    if (q.question === "The blocks show a number. One rod is crossed out. Which number is left?") { const b = blk(); expect(b.away).toBe(1); return is(10 * b.tens + b.ones - 10); }
+    if ((m = /^In your head: what is 10 less than (\d+)\?$/.exec(q.question))) return is(N0(m[1]) - 10);
+    if ((m = /^What is 10 less than (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return is(10 * N0(m[1]) + N0(m[2]) - 10);
+    if ((m = /^(\w+) has (\d+) (\w+)\. (\w+) has 10 fewer \3 than \1\. How many \3 does \4 have\?$/.exec(q.question))) return is(N0(m[2]) - 10);
+    if ((m = /^10 less than a number is (\d+)\. What is 20 less than the number\?$/.exec(q.question))) return is(N0(m[1]) + 10 - 20);
+    if ((m = /^What is 10 less than (\d+) more than (\d+)\?$/.exec(q.question))) return is(N0(m[2]) + N0(m[1]) - 10);
+    // 11-6: tens from any two-digit number
+    if ((m = /^Start at the shaded number\. Subtract (\d+) on the hundred chart\. Where do you land\?$/.exec(q.question))) {
+      const s = hc(), b = N0(m[1]); expect(b % 10).toBe(0); expect(s - b >= 1).toBe(true); return is(s - b);
+    }
+    if ((m = /^Which subtraction has a difference of (\d+)\?$/.exec(q.question))) return exactlyOne((o) => dif(o) === N0(m![1]));
+    if ((m = /^(\w+) says (\d+) − (\d+) = (\d+)\. What did \1 do wrong\?$/.exec(q.question))) {
+      const k = N0(m[3]) / 10; expect(N0(m[2]) - k).toBe(N0(m[4]));
+      return exactlyOne((o) => o === `Took away ${k} ${k === 1 ? "one" : "ones"}, not ${k} ${k === 1 ? "ten" : "tens"}`);
+    }
+    // 11-7: stories, and the number sentence of a story (the blank stands for the missing number)
+    if ((m = /^(\w+) has (\d+) (\w+)\. \1 gives (\d+) to (\w+)\. How many \3 does \1 have now\?$/.exec(q.question))) return is(N0(m[2]) - N0(m[4]));
+    if ((m = /^There are (\d+) (\w+) in a box\. (\d+) are big and the rest are small\. How many \2 are small\?$/.exec(q.question))) return is(N0(m[1]) - N0(m[3]));
+    if ((m = /^(\w+) has (\d+) (\w+)\. (\w+) has (\d+) \3\. How many more \3 does \1 have than \4\?$/.exec(q.question))) return is(N0(m[2]) - N0(m[5]));
+    if ((m = /^(\w+) had (\d+) (\w+)\. \1 gave some away\. Now \1 has (\d+) \3\. How many \3 did \1 give away\?$/.exec(q.question))) return is(N0(m[2]) - N0(m[4]));
+    if ((m = /^(\w+) had some (\w+)\. \1 gave (\d+) away\. Now \1 has (\d+) \2\. How many \2 did \1 have at first\?$/.exec(q.question))) return is(N0(m[3]) + N0(m[4]));
+    if ((m = /^(.+) Which number sentence matches the story\?$/.exec(q.question))) {
+      const st = m[1]; let known: number[] = [], u = 0;
+      if (/^(\w+) has (\d+) (\w+)\. \1 gives (\d+) to (\w+)\.$/.test(st) || /^There are (\d+) (\w+) in a box\. (\d+) are big and the rest are small\.$/.test(st) || /^(\w+) has (\d+) (\w+)\. (\w+) has (\d+) \3\.$/.test(st)) {
+        known = ns(st); u = known[0] - known[1];
+      } else if (/^(\w+) had (\d+) (\w+)\. \1 gave some away\. Now \1 has (\d+) \3\.$/.test(st)) { known = ns(st); u = known[0] - known[1]; }
+      else if (/^(\w+) had some (\w+)\. \1 gave (\d+) away\. Now \1 has (\d+) \2\.$/.test(st)) { known = ns(st); u = known[0] + known[1]; }
+      // a story of an older Topic falls through to its own forms; the main loop flags a Topic 11 one
+      if (known.length) {
+        const same = (l: number[]) => [...l].sort((a, b) => a - b).join() === [...known].sort((a, b) => a - b).join();
+        return exactlyOne((o) => o.includes("___") && o.includes("−") && holds(o.replace("___", String(u))) && same(ns(o)));
+      }
+    }
+  }
   // ---- Topic 10: adding tens and ones, every answer worked out again from the question's numbers and its picture ----
   {
     const p10 = q.pic as CountPic | undefined, pics10 = (q.optionPics ?? {}) as Record<string, CountPic>, N0 = (x: string) => Number(x), ns = (t: string) => (t.match(/\d+/g) ?? []).map(N0);
@@ -688,7 +776,7 @@ describe("Grade 1 chapters", () => {
           expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) expect(w.text.length, q.question).toBeGreaterThan(15);
-          if (!checkG1(q)) { expect(c.id.startsWith("g1-10."), `a Topic 10 question this test does not know: ${q.question}`).toBe(false); check(q); }
+          if (!checkG1(q)) { expect(/^g1-1[01]\./.test(c.id), `a Topic 10 or 11 question this test does not know: ${q.question}`).toBe(false); check(q); }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
         }
       }
