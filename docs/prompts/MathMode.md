@@ -1225,11 +1225,11 @@ rules for M9:
   cubes in a dashed outline; crossed-out ones come from the single cubes first); `col` takes `op: "−"` and `trade`
   (the new tens and ones over the first number, its digits slashed, or a red box to fill). Checked at 390×844,
   360×640 and 844×390.
-- **The next session** (Grade 2 from Topic 6): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2c.md`; the owner's working rules are in "Working rules for every M9
+- **The next session** (Grade 2 from Topic 7): its prompt, with every working rule, the owner's decisions and every
+  technical note, is `docs/prompts/MathMode_M9_G2d.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
-  `docs/prompts/MathMode_M9_G2b.md` (Topic 5).
+  `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
