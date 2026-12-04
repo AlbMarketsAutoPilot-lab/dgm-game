@@ -83,6 +83,15 @@ function storyAnswer(q: string): number | null {
     [/^(\w+) has (\d+) ([\w ]+)\. \1 gives away (\d+) bags? of 10 \3, then (\d+) more bags? of 10\. How many \3 does \1 have now\?/, ([a, k1, , k2]) => a - 10 * (k1 + k2)],
     [/^(\w+) has (\d+) ([\w ]+)\. (\w+) has (\d+) fewer \3 than \1\. (\w+) has (\d+) fewer \3 than \4\. How many \3 does \6 have\?/, ([x, y, z]) => x - y - z],
     [/^(\w+) has ((?:(?:\d+|some) (?:red|blue|green) [\w ]+, ){2}(?:\d+|some) green [\w ]+ and (?:\d+|some) yellow [\w ]+), (\d+) [\w ]+ in all\. How many (red|blue|green|yellow) [\w ]+ does \1 have\?/, (l) => l[l.length - 1] - sum(l.slice(0, -1))],
+    // Topic 6
+    [/^A shop has (\d+) ([\w ]+)\. It sells (\d+) of them\. How many \2 does the shop have left\?/, ([x, y]) => x - y],
+    [/^(\w+) jumps rope (\d+) times\. (\w+) jumps rope (\d+) times\. How many more times does \1 jump than \3\?/, ([a, b]) => a - b],
+    [/^A tub holds (\d+) crayons\. (\d+) of them are broken\. How many crayons are not broken\?/, ([x, y]) => x - y],
+    [/^(\w+) gave (\d+) stickers to friends\. Now \1 has (\d+) stickers\. How many stickers did \1 have at first\?/, ([y, x]) => x + y],
+    [/^A bus has (\d+) seats\. (\d+) children and (\d+) grown-ups sit down\. How many seats are empty\?/, ([x, y, z]) => x - y - z],
+    [/^(\w+) has (\d+) ([\w ]+)\. (\w+) has (\d+) fewer \3 than \1\. How many \3 do they have in all\?/, ([x, y]) => x + x - y],
+    [/^(\w+) has (\d+) ([\w ]+)\. That is (\d+) more than (\w+) has\. How many \3 does \5 have\?/, ([x, y]) => x - y],
+    [/^(\w+) has (\d+)¢\. \1 buys a pen for (\d+)¢ and a ruler for (\d+)¢\. How many cents does \1 have left\?/, ([x, y, z]) => x - y - z],
   ];
   for (const [re, f] of s) { const m = re.exec(q); if (m) { const v = f(numsIn(m[0])); expect(v, q).toBeGreaterThanOrEqual(0); return v; } }
   return null;
@@ -94,6 +103,7 @@ function storyBar(q: string): CountPic {
   if ((m = /^(\w+) has (\d+) [\w ]+\. \1 has (\d+) more [\w ]+ than (\w+)\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
   if ((m = /^There are (\d+) [\w ]+ on the shelf\. \w+ brings (\d+) more\./.exec(q))) return { kind: "bar", parts: [N(m[1]), N(m[2])], ask: -1 };
   if ((m = /^(\w+) has (\d+) [\w ]+\. \1 has (\d+) fewer [\w ]+ than (\w+)\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
+  if ((m = /^A tub holds (\d+) crayons\. (\d+) of them are broken\./.exec(q))) return { kind: "bar", parts: [N(m[2]), N(m[1]) - N(m[2])], ask: 1 };
   throw new Error(`a story with no bar diagram in this test: ${q}`);
 }
 
@@ -393,7 +403,7 @@ function checkG2(q: Question): boolean {
   const fixes2 = (x: number, y: number, tot: number) => { expect(x).not.toBe(y); return exactlyOne((o) => { if (o === "Both jumps are right") return x + y === tot; const f = /^The ([+−])(\d+): it should be ([+−])(\d+)$/.exec(o); expect(f, o).not.toBeNull(); const sg = (c: string) => (c === "+" ? 1 : -1), was = sg(f![1]) * N(f![2]), v = sg(f![3]) * N(f![4]); expect([x, y]).toContain(was); return (was === x ? v + y : x + v) === tot; }); };
   const stopsOf = (a: number, l: number[]) => l.reduce((z, k) => [...z, z[z.length - 1] + k], [a]);
   /** The blocks of a subtraction: [all, crossed out]. */
-  const blkS = (): [number, number] => { if (p?.kind !== "blocks") throw new Error("no blocks"); expect(p.slots).toBeUndefined(); const t = p.away ?? 0, o = p.awayOnes ?? 0; expect(t <= p.tens && o <= p.ones).toBe(true); return [10 * p.tens + p.ones, 10 * t + o]; };
+  const blkS = (): [number, number] => { if (p?.kind !== "blocks") throw new Error("no blocks"); expect(p.slots).toBeUndefined(); const t = p.away ?? 0, o = p.awayOnes ?? 0, br = p.broke ?? 0; expect(t <= p.tens && o <= p.ones + 10 * br).toBe(true); return [10 * (p.tens + br) + p.ones, 10 * t + o]; };
   if ((m = /^Start at (\d+) and count back: (.+)\. Which subtraction did you do\?$/.exec(Q))) {
     const a = N(m[1]), l = [a, ...m[2].split(", ").map(N)], d = l.slice(1).map((x, j) => l[j] - x), t = d.filter((x) => x === 10).length;
     expect(d.every((x, j) => (j < t ? x === 10 : x === 1))).toBe(true); return exactlyOne((o) => o === `${a} − ${a - l[l.length - 1]}`);
@@ -493,6 +503,117 @@ function checkG2(q: Question): boolean {
     const [x, y] = blkS(), ns = [x, y, x - y], a = fits(m[2], ns) && !m[2].includes("+"), b = fits(m[4], ns) && !m[4].includes("+");
     return exactlyOne((o) => o === (a && b ? "Both are right" : a ? `Only ${m![1]}` : b ? `Only ${m![3]}` : "Neither is right"));
   }
+
+
+  // ---- Topic 6: subtracting within 100 (blocks with a rod broken, columns, place value, partial differences) ----
+  const tD = (x: number) => Math.floor(x / 10), oD = (x: number) => x % 10;
+  /** "3 rods and 1 cube" → [3, 1] (rod/cube for 1, rods/cubes otherwise). */
+  const rcOf = (o: string): [number, number] => { const f = /^(\d+) (rods?) and (\d+) (cubes?)$/.exec(o); expect(f, o).not.toBeNull(); expect([f![2], f![4]]).toEqual([N(f![1]) === 1 ? "rod" : "rods", N(f![3]) === 1 ? "cube" : "cubes"]); return [N(f![1]), N(f![3])]; };
+  const toOf = (o: string): [number, number] => { const f = /^(\d+) (tens?) and (\d+) (ones?)$/.exec(o); expect(f, o).not.toBeNull(); expect([f![2], f![4]]).toEqual([N(f![1]) === 1 ? "ten" : "tens", N(f![3]) === 1 ? "one" : "ones"]); return [N(f![1]), N(f![3])]; };
+  const rcIs = (n: number) => exactlyOne((o) => same(rcOf(o), [tD(n), oD(n)]));
+  const toIs = (n: number) => exactlyOne((o) => same(toOf(o), [tD(n), oD(n)]));
+  /** The column subtraction: [a, b]; the broken ten over a (when shown) is right. */
+  const colS = (): [number, number] => {
+    if (p?.kind !== "col") throw new Error("no column subtraction"); expect([p.op, p.carry, p.nums.length]).toEqual(["−", undefined, 2]);
+    const [a, b] = p.nums; expect(a >= 10 && a <= 99 && b >= 1 && b < a).toBe(true);
+    if (p.trade) { expect(oD(a) < oD(b)).toBe(true); p.trade.forEach((x, j) => { if (x !== "?") expect(x).toBe([tD(a) - 1, oD(a) + 10][j]); }); }
+    return [a, b];
+  };
+  const listOf = (t: string) => t.split(/, | and /);
+  if ((m = /^The blocks show (\d+) − (\d+)\. How many rods and cubes are left\?$/.exec(Q))) { const [a, b] = blkS(); expect([a, b, (p as { broke?: number }).broke]).toEqual([N(m[1]), N(m[2]), undefined]); return rcIs(a - b); }
+  if ((m = /^Which number of cubes can you take away from (\d+) without breaking a rod\?$/.exec(Q))) { const a = N(m[1]); return exactlyOne((o) => N(o) >= 1 && N(o) <= oD(a)); }
+  if ((m = /^(\w+) has the blocks for (\d+)\. \1 crosses out some (cubes|rods and cubes)\. Now (\d+) rods? and (\d+) cubes? are left\. (?:How many cubes did \1 cross out|Which number did \1 take away)\?$/.exec(Q))) {
+    const a = N(m[2]), n = 10 * N(m[4]) + N(m[5]); expect(n < a && oD(n) <= oD(a)).toBe(true); if (m[3] === "cubes") expect(tD(n)).toBe(tD(a)); return is(a - n);
+  }
+  if ((m = /^Which subtraction leaves (\d+) rods? and (\d+) cubes?\?$/.exec(Q))) { const n = 10 * N(m[1]) + N(m[2]); return exactlyOne((o) => terms(o).length === 2 && val(o) === n); }
+  if ((m = /^The blocks show (\d+)\. Cross out (\d+) cubes?, then (\d+) more cubes?\. How many are left\?$/.exec(Q))) { const [a, x] = blkS(); expect([a, x]).toEqual([N(m[1]), 0]); return is(a - N(m[2]) - N(m[3])); }
+  if ((m = /^The blocks show (\d+)\. Cross out (\d+) rods? and (\d+) cubes?, then (\d+) more rods?\. How many are left\?$/.exec(Q))) { const [a, x] = blkS(); expect([a, x]).toEqual([N(m[1]), 0]); return is(a - 10 * N(m[2]) - N(m[3]) - 10 * N(m[4])); }
+  if ((m = /^How many of these can you do without breaking a rod: (.+)\?$/.exec(Q))) {
+    const l = listOf(m[1]).map(terms), a = l[0][0]; for (const t of l) { expect(t[0]).toBe(a); expect(t.length).toBe(2); } return is(l.filter((t) => -t[1] <= oD(a)).length);
+  }
+  if ((m = /^(\w+) has the blocks for (\d+)\. To take away (\d+)(?: cubes?)?, \1 breaks 1 rod into 10 cubes\. How many rods and cubes does \1 have now, before taking any away\?$/.exec(Q))) {
+    const a = N(m[2]), b = N(m[3]); expect(oD(a) < oD(b) && b < a).toBe(true); return exactlyOne((o) => same(rcOf(o), [tD(a) - 1, oD(a) + 10]));
+  }
+  if ((m = /^The blocks show (\d+) − (\d+): a rod was broken into 10 cubes, and (.+) are crossed out\. How many are left\?$/.exec(Q))) {
+    const [a, b] = blkS(); expect([a, b, (p as { broke?: number }).broke, oD(a) < oD(b)]).toEqual([N(m[1]), N(m[2]), 1, true]);
+    expect(m[3]).toBe(b >= 10 ? `${tD(b)} ${tD(b) === 1 ? "rod" : "rods"} and ${oD(b)} ${oD(b) === 1 ? "cube" : "cubes"}` : `${b} cubes`); return is(a - b);
+  }
+  if ((m = /^Which subtraction needs (a|no) broken rod\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = terms(o); expect(x + y).toBeGreaterThan(0); return (oD(x) < oD(-y)) === (m![1] === "a"); });
+  if ((m = /^After breaking a rod, (\w+) has (\d+) rods? and (\d+) cubes?\. \1 crosses out (\d+) cubes?\. How many are left\?$/.exec(Q))) { const c = N(m[3]), k = N(m[4]); expect(c >= 10 && c <= 19 && k > c - 10 && k <= c).toBe(true); return is(10 * N(m[2]) + c - k); }
+  if ((m = /^(\w+) takes (\d+) away from (\d+) and gets (\d+)\. What did \1 do\?$/.exec(Q))) {
+    const b = N(m[2]), a = N(m[3]), w = N(m[4]), n = a - b; expect(oD(a) < oD(b)).toBe(true);
+    return exactlyOne((o) => {
+      let f: RegExpExecArray | null;
+      if ((f = /^Took (\d) from (\d), no (rod|ten) broken$/.exec(o))) { expect([N(f[1]), N(f[2])]).toEqual([oD(a), oD(b)]); return 10 * (tD(a) - tD(b)) + oD(b) - oD(a) === w; }
+      if (o === "Broke a rod, then lost its 10 cubes" || o === "Broke a ten, then took one ten too many") return n - 10 === w;
+      if (o === "Crossed out 1 cube too few" || o === "Took away 1 one too few") return n + 1 === w;
+      f = /^Nothing: (\d+) is right$/.exec(o); expect(f, o).not.toBeNull(); expect(N(f![1])).toBe(n); return n === w;
+    });
+  }
+  if ((m = /^(\w+) works out (\d+) − (\d+) and gets (\d+)\. What did \1 do\?$/.exec(Q))) {
+    const a = N(m[2]), b = N(m[3]), w = N(m[4]), v: Record<string, number> = { "Added instead of subtracting": a + b, "Took away only the tens": a - 10 * tD(b), "Took away only the ones": a - oD(b), [`Nothing: ${a - b} is right`]: a - b };
+    return exactlyOne((o) => { expect(v[o], o).toBeDefined(); return v[o] === w; });
+  }
+  if ((m = /^(\w+) has the blocks for (\d+)\. \1 takes away (\d+)(?: cubes?)?, then (\d+) more(?: cubes?)?\. How many are left\?$/.exec(Q))) return is(N(m[2]) - N(m[3]) - N(m[4]));
+  if ((m = /^To take (\d+) away from (\d+) with blocks, what do you cross out\?$/.exec(Q))) { const b = N(m[1]); return exactlyOne((o) => same(rcOf(o), [tD(b), oD(b)])); }
+  if ((m = /^(\w+)'s blocks show (\d+) − (\d+)\. (\w+)'s blocks show (\d+) − (\d+)\. Whose blocks have more left, and how many more\?$/.exec(Q))) {
+    const x = N(m[2]) - N(m[3]), y = N(m[5]) - N(m[6]); return exactlyOne((o) => o === (x === y ? "The same number is left" : `${x > y ? m![1] : m![4]}'s, ${Math.abs(x - y)} more`));
+  }
+  if ((m = /^To take (\d+) from (\d+) with blocks, (\w+) breaks 1 rod into 10 cubes\. How many single cubes does \3 have then\?$/.exec(Q))) { const b = N(m[1]), a = N(m[2]); expect(oD(a) < oD(b)).toBe(true); return is(oD(a) + 10); }
+  if ((m = /^(\w+) has (\d+) rods? and (\d+) cubes?\. \1 gives away (\d+) rods? and (\d+) cubes?\. How many rods and cubes does \1 have left\?$/.exec(Q))) {
+    const a = 10 * N(m[2]) + N(m[3]), b = 10 * N(m[4]) + N(m[5]); expect(N(m[3]) <= 9 && N(m[5]) <= 9 && b < a).toBe(true); return rcIs(a - b);
+  }
+  if ((m = /^(Subtract the ones, then write the tens\. |A ten was broken\. Subtract the ones, then the tens\. |Subtract the ones, then the tens\. |Break a ten if you need to\. Subtract the ones, then the tens\. )What number goes in the box\?$/.exec(Q))) {
+    const [a, b] = colS(), c = p as Extract<CountPic, { kind: "col" }>; expect(c.below).toEqual(["?"]);
+    if (m[1].startsWith("A ten")) expect(c.trade).toEqual([tD(a) - 1, oD(a) + 10]); else expect(c.trade).toBeUndefined();
+    if (m[1].includes("write the tens")) expect(b < 10 && oD(b) <= oD(a)).toBe(true); else if (!m[1].includes("ten")) expect(oD(b) <= oD(a)).toBe(true);
+    return is(a - b);
+  }
+  if ((m = /^To take (\d+) from (\d+), a ten is broken\. Which number goes in the small box over the (ones|tens)\?$/.exec(Q))) {
+    const [a, b] = colS(), c = p as Extract<CountPic, { kind: "col" }>, j = m[3] === "tens" ? 0 : 1; expect([a, b, c.below, c.trade?.[j], oD(a) < oD(b)]).toEqual([N(m[2]), N(m[1]), [], "?", true]);
+    return is([tD(a) - 1, oD(a) + 10][j]);
+  }
+  if ((m = /^Which digit is missing\? ((?:\d|\?)+) − ((?:\d|\?)+) = ((?:\d|\?)+)$/.exec(Q))) {
+    const eq = `${m[1]} − ${m[2]} = ${m[3]}`; expect(eq.split("?").length).toBe(2);
+    return exactlyOne((o) => { expect(/^\d$/.test(o)).toBe(true); const e = eq.replace("?", o); return !/(^| )0\d/.test(e) && holds(e); });
+  }
+  if ((m = /^Which is the same as (\d+) − (\d+)\?$/.exec(Q))) { const v = N(m[1]) - N(m[2]); return exactlyOne((o) => val(o) === v); }
+  if ((m = /^(\w+) takes the same one-digit number away from (\d+) and from (\d+)\. The first difference is (\d+)\. What is the second difference\?$/.exec(Q))) { const k = N(m[2]) - N(m[4]); expect(k >= 1 && k <= 9).toBe(true); return is(N(m[3]) - k); }
+  if ((m = /^Start at (\d+)\. Take away (.+)\. Where do you end\?$/.exec(Q))) return is(N(m[1]) - sum(m[2].split(", then ").map(N)));
+  if ((m = /^How many of the numbers 2, 3, 4, 5, 6, 7, 8, 9 need a broken ten to be taken away from (\d+)\?$/.exec(Q))) { const a = N(m[1]); return is([2, 3, 4, 5, 6, 7, 8, 9].filter((k) => k > oD(a)).length); }
+  if ((m = /^To subtract (\d+) − (\d+), write \1 as (\d+) tens? and some ones\. How many ones\?$/.exec(Q))) { const a = N(m[1]); expect(N(m[3])).toBe(tD(a) - 1); expect(oD(a) < oD(N(m[2]))).toBe(true); return is(a - 10 * N(m[3])); }
+  if ((m = /^(\d+) − (\d+): (\d+) tens? take away (\d+) tens?, and (\d+) ones? take away (\d+) ones?\. How many tens and ones are left\?$/.exec(Q))) {
+    const a = N(m[1]), b = N(m[2]); expect([N(m[3]), N(m[4]), N(m[5]), N(m[6])]).toEqual([tD(a), tD(b), oD(a), oD(b)]); expect(oD(a) >= oD(b)).toBe(true); return toIs(a - b);
+  }
+  if ((m = /^Write (\d+) as (\d+) tens? and (\d+) ones?\. Take away (\d+) tens? and (\d+) ones?\. How many tens and ones are left\?$/.exec(Q))) {
+    const a = N(m[1]); expect(10 * N(m[2]) + N(m[3])).toBe(a); expect(N(m[3]) >= 10 && N(m[5]) <= 9).toBe(true); return toIs(a - 10 * N(m[4]) - N(m[5]));
+  }
+  if ((m = /^Which subtraction has a difference of (\d+) and needs no broken ten\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = terms(o); return terms(o).length === 2 && val(o) === N(m![1]) && oD(x) >= oD(-y); });
+  if ((m = /^To take (\d+) from (\d+), (\w+) first takes away (\d+) to get to (\d+)\. How much more must \3 take away\?$/.exec(Q))) {
+    const [k, a, u, t] = [1, 2, 4, 5].map((j) => N(m![j])); expect([a - u, t % 10, u < k, k <= 9]).toEqual([t, 0, true, true]); return is(k - u);
+  }
+  if ((m = /^To take (\d+) away from (\d+), (\w+) first takes away (\d+)\. How much must \3 take away next\?$/.exec(Q))) { const b = N(m[1]), T = N(m[4]); expect(T).toBe(10 * tD(b)); return is(b - T); }
+  if ((m = /^(\w+) finds (\d+) − (\d+) in steps: \2 − (\d+) = (\d+), \5 − (\d+) = (\d+), \7 − (\d+) = (\d+)\. Which step is wrong\?$/.exec(Q))) {
+    const [a, b, T, X, u, Y, r, Z] = [2, 3, 4, 5, 6, 7, 8, 9].map((j) => N(m![j])), bad = [a - T !== X, X - u !== Y, Y - r !== Z || T + u + r !== b];
+    expect(bad.filter(Boolean).length).toBeLessThanOrEqual(1); if (!bad.some(Boolean)) expect(Z).toBe(a - b);
+    const A = ["The first step", "The second step", "The third step"]; return exactlyOne((o) => (o === "No step is wrong" ? !bad.some(Boolean) : bad[A.indexOf(o)] === true));
+  }
+  if ((m = /^(\w+) breaks apart (\d+) as (.+)\. (\w+) breaks it apart as (.+)\. Do they get the same answer for (\d+) − \2\?$/.exec(Q))) {
+    const a = N(m[6]), p1 = listOf(m[3]).map(N), p2 = listOf(m[5]).map(N), v1 = a - sum(p1), v2 = a - sum(p2); expect(sum(p1)).toBe(N(m[2]));
+    return exactlyOne((o) => o === (v1 === v2 ? `Yes: both get ${v1}` : `No: ${m![1]} gets ${v1}, ${m![4]} gets ${v2}`));
+  }
+  if ((m = /^Break apart (\d+) into (\d+) and (\d+): (\d+) − \2 = (\d+), then \5 − \3 = ___$/.exec(Q))) { expect([N(m[2]) + N(m[3]), N(m[2]) % 10, N(m[4]) - N(m[2])]).toEqual([N(m[1]), 0, N(m[5])]); return is(N(m[5]) - N(m[3])); }
+  if ((m = /^(\d+) − (\d+): \1 − (\d+) = (\d+), then \4 − (\d+) = ___$/.exec(Q))) { const [a, b, T, X, o] = [1, 2, 3, 4, 5].map((j) => N(m![j])); expect([T + o, T % 10, a - T]).toEqual([b, 0, X]); return is(X - o); }
+  if ((m = /^(\d+) − (\d+): \1 − (\d+) = (\d+), \4 − (\d+) = (\d+), then \6 − ___ = (\d+)$/.exec(Q))) {
+    const [a, b, T, X, u, Y, n] = [1, 2, 3, 4, 5, 6, 7].map((j) => N(m![j])); expect([T % 10, a - T, X - u, Y % 10, n]).toEqual([0, X, Y, 0, a - b]); return is(b - T - u);
+  }
+  if ((m = /^What is (\d+) − (\d+)\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^Which difference is between (\d+) and (\d+)\?$/.exec(Q))) return exactlyOne((o) => { expect(terms(o).length).toBe(2); return val(o) > N(m![1]) && val(o) < N(m![2]); });
+  if ((m = /^The difference of two numbers is (\d+)\. The (bigger|smaller) number is (\d+)\. What is the (smaller|bigger) number\?$/.exec(Q))) { expect(m[2]).not.toBe(m[4]); const d = N(m[1]), x = N(m[3]); return is(m[2] === "bigger" ? x - d : x + d); }
+  if ((m = /^Which is greater, (\d+ − \d+) or (\d+ − \d+), and by how much\?$/.exec(Q))) {
+    const x = val(m[1]), y = val(m[2]); return exactlyOne((o) => o === (x === y ? "They are the same" : `${x > y ? m![1] : m![2]}, by ${Math.abs(x - y)}`));
+  }
+  if ((m = /^(\w+) takes a number away from (\d+) and gets (\d+)\. Which number did \1 take away\?$/.exec(Q))) return is(N(m[2]) - N(m[3]));
 
   if (Q === "Which equation matches the bar diagram?") {
     if (p?.kind !== "bar") throw new Error("no bar diagram");

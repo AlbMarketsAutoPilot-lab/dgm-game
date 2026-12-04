@@ -1,0 +1,152 @@
+{
+  "id": "g2-6.4.3",
+  "number": "6.4.3",
+  "name": "Break apart a two-digit number to subtract",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart the number you take",
+      "text": "Break the number you take away into tens and ones, and take them one at a time: 112 take away 24 is 112 take away 20, 92, then 4 more, 88. If the ones cross a ten, stop on the ten: 92 take away 7 is 2 to get to 90, then 5 more, 85. Any parts work if they make the number."
+    },
+    {
+      "heading": "Checking the steps",
+      "text": "Check each step: is the subtraction right, and do the parts make the number taken? A step that takes the wrong part gives a wrong answer even when its subtraction is right. Two ways give the same answer only if their parts make the same number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Break apart 25 into 20 and 5: 69 − 20 = 49, then 49 − 5 = ___",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "That is after the first step; take 5 more. 49 − 5 = 44, not 49."
+            },
+            {
+              "option": "54",
+              "text": "Take away, do not add. 49 − 5 = 44, not 54."
+            },
+            {
+              "option": "47",
+              "text": "With 47: 49 − 5 = 44, not 47."
+            }
+          ],
+          "right": "44. 49 − 5 = 44.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 16 away from 57, Ana first takes away 10. How much must Ana take away next?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "10 + 7 = 17, not 16."
+            },
+            {
+              "option": "10",
+              "text": "10 is already taken; 16 is 10 and 6."
+            },
+            {
+              "option": "5",
+              "text": "10 + 5 = 15, not 16."
+            }
+          ],
+          "right": "6. 16 is 10 and 6: 57 − 10 = 47, then 47 − 6 = 41."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "81 − 28: 81 − 20 = 61, 61 − 1 = 60, then 60 − ___ = 53",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is all the ones of 28; 1 is already taken. 60 − 8 = 52, not 53."
+            },
+            {
+              "option": "1",
+              "text": "1 took 61 to 60; the rest of 8 is 7. 60 − 1 = 59, not 53."
+            },
+            {
+              "option": "17",
+              "text": "17 is a ten too many. 60 − 17 = 43, not 53."
+            }
+          ],
+          "right": "7. 20 + 1 + 7 = 28: 60 − 7 = 53.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "81 − 23: 81 − 20 = 61, then 61 − 3 = ___",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "1 one is fewer than 3: stop on the ten, 61 − 1 = 60, then 2 more. 61 − 3 = 58, not 62."
+            },
+            {
+              "option": "61",
+              "text": "That is after the first step; take 3 more. 61 − 3 = 58, not 61."
+            },
+            {
+              "option": "57",
+              "text": "With 57: 61 − 3 = 58, not 57."
+            }
+          ],
+          "right": "58. 61 − 1 = 60, then − 2: 61 − 3 = 58.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao finds 91 − 22 in steps: 91 − 20 = 71, 71 − 1 = 60, 60 − 1 = 59. Which step is wrong?",
+          "answer": "The second step",
+          "wrong": [
+            {
+              "option": "The first step",
+              "text": "Check each step: 91 − 20 = 71; 71 − 1 = 70; 20 + 1 + 1 = 22."
+            },
+            {
+              "option": "The third step",
+              "text": "Check each step: 91 − 20 = 71; 71 − 1 = 70; 20 + 1 + 1 = 22."
+            },
+            {
+              "option": "No step is wrong",
+              "text": "Check each step: 91 − 20 = 71; 71 − 1 = 70; 20 + 1 + 1 = 22."
+            }
+          ],
+          "right": "The second step. 91 − 20 = 71; 71 − 1 = 70; 20 + 1 + 1 = 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao breaks apart 19 as 10, 3 and 6. Kai breaks it apart as 10 and 8. Do they get the same answer for 73 − 19?",
+          "answer": "No: Tao gets 54, Kai gets 55",
+          "wrong": [
+            {
+              "option": "Yes: both get 54",
+              "text": "10 and 8 make 18, not 19: Kai gets 55."
+            },
+            {
+              "option": "No: Tao gets 55, Kai gets 54",
+              "text": "Tao's parts make 19: Tao gets 54, and Kai gets 55."
+            },
+            {
+              "option": "Yes: both get 55",
+              "text": "10, 3 and 6 make 19: Tao gets 54."
+            }
+          ],
+          "right": "No: Tao gets 54, Kai gets 55. 10 and 8 make 18, not 19: 73 − 18 = 55."
+        }
+      ]
+    }
+  ]
+}

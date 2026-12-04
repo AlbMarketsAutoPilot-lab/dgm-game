@@ -36,6 +36,7 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - chart: the numbers 1 to 20 (or to `to`: 30, 50, 100) in rows of 10, `hide` shown as empty boxes, `mark` shaded (Topic 9, 11);
  * - frame with 30 cells: three ten frames (Topic 11);
  * - blocks: base-ten blocks, `tens` rods of 10 cubes and `ones` single cubes (`slots`: room for that many rods) (Topic 11);
+ *   `broke` (Grade 2 Topic 6): that many more rods, each broken into 10 single cubes inside a dashed outline;
  * - tenRows: n things in rows of ten, each row on its own strip (`rows`: room for that many rows) (Topic 11);
  * - flat, solid, object, shapes, shelf, depth: the shapes of Topic 12 (art-shapes.ts): one flat shape, one solid shape,
  *   one thing from the real world, flat and solid shapes mixed, a shelf (rows from the top), pairs on a table (front, back);
@@ -63,7 +64,7 @@ export type CountPic =
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
   | { kind: "chart"; hide: number[]; mark: number[]; to?: number; from?: number; ask?: number }
-  | { kind: "blocks"; tens: number; ones: number; slots?: number; away?: number; awayOnes?: number }
+  | { kind: "blocks"; tens: number; ones: number; slots?: number; away?: number; awayOnes?: number; broke?: number }
   | { kind: "blocks2"; a: [number, number]; b: [number, number]; op?: "+" }
   | { kind: "tenRows"; t: Thing; n: number; rows?: number; counts?: number[] }
   | { kind: "skip"; t: Thing; size: 2 | 5 | 10; n: number }
@@ -101,7 +102,7 @@ export type CountPic =
   | { kind: "bar"; parts: number[]; ask: number }
   | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
   | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" }
-  | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[] }
+  | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"] }
   | { kind: "pairs"; t: Thing; n: number }
   | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number };
 
@@ -489,27 +490,34 @@ function chart(hide: number[], mark: number[], to = 20, from = 1, ask?: number):
 
 /** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. `away` (Grade 1
  * Topic 11: taking away tens): the last rods are faded and crossed out with a red slash each; `awayOnes` (Grade 2 Topic 5:
- * taking away tens and ones) the last single cubes too. */
-function blocks(tens: number, ones: number, slots?: number, away = 0, awayOnes = 0): string {
-  const c = 12, d = 4, rw = 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + (ones || slots !== undefined ? 70 : 24) + 16;
+ * taking away tens and ones) the last single cubes too. `broke` (Grade 2 Topic 6: regrouping): that many rods more, each
+ * broken into 10 single cubes (two columns of 5 inside a dashed outline, between the rods and the single cubes); cubes
+ * taken away come from the single cubes first, then from the broken rod. */
+function blocks(tens: number, ones: number, slots?: number, away = 0, awayOnes = 0, broke = 0): string {
+  const c = 12, d = 4, rw = 22, gw = 2 * c + d + 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + broke * gw + (ones || slots !== undefined ? 70 : 24) + 16;
   const [f, hi, lo] = CUBE.blue;
   const small = (x: number, y: number, top: boolean) => (top ? `<path d="M${x} ${y}l${d} ${-d}h${c}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.2"/>` : "")
     + `<path d="M${x + c} ${y}l${d} ${-d}v${c}l${-d} ${d}z" fill="${lo}" ${S2} stroke-width="1.2"/><rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${f}" ${S2} stroke-width="1.2"/>`;
+  const cross = (x: number, y: number) => { const x0 = x - 3, y0 = y - d - 3, x1 = x0 + c + d + 6, y1 = y0 + c + d + 6; return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>`; };
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   for (let r = 0; r < tens; r++) for (let i = 9; i >= 0; i--) s += small(16 + r * rw, 22 + i * c, i === 0);
   for (let r = tens - away; r < tens; r++) {
     const x0 = 16 + r * rw - 2, x1 = x0 + c + d + 4, y0 = 22 - d - 2, y1 = 22 + 10 * c + 2;
     s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3.6" stroke-linecap="round"/>`;
   }
-  const ox = 16 + Math.max(room, tens) * rw + 16;
+  const bx = 16 + Math.max(room, tens) * rw + 6, ox = bx + broke * gw + 10, fromBroke = Math.max(0, awayOnes - ones);
+  // each broken rod: its 10 cubes in two columns of 5, apart, inside a dashed outline (they were one ten)
+  for (let g = 0; g < broke; g++) {
+    const x = bx + g * gw;
+    s += `<rect x="${x}" y="${22 - d - 7}" width="${gw - 2}" height="${10 * c + d + 14}" rx="7" fill="none" stroke="#8a7bb0" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+    for (let i = 0; i < 10; i++) s += small(x + 6 + (i % 2) * (c + 8), 22 + 10 * c - c - Math.floor(i / 2) * (2 * c + 1), true);
+    if (g === broke - 1) for (let i = 10 - Math.min(10, fromBroke); i < 10; i++) s += cross(x + 6 + (i % 2) * (c + 8), 22 + 10 * c - c - Math.floor(i / 2) * (2 * c + 1));
+  }
   // the single cubes apart from each other (two columns, from the bottom), so they never look like a rod
   for (let i = 0; i < ones; i++) s += small(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13), true);
-  for (let i = ones - awayOnes; i < ones; i++) {
-    const x0 = ox + (i % 2) * (c + 14) - 3, y0 = 22 + 10 * c - c - Math.floor(i / 2) * (c + 13) - d - 3, x1 = x0 + c + d + 6, y1 = y0 + c + d + 6;
-    s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>`;
-  }
+  for (let i = ones - Math.min(ones, awayOnes); i < ones; i++) s += cross(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13));
   s += `<path d="M10 ${H - 11}H${W - 10}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>`;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}${away ? `, ${away} ${away === 1 ? "rod" : "rods"} crossed out` : ""}${awayOnes ? `, ${awayOnes} ${awayOnes === 1 ? "cube" : "cubes"} crossed out` : ""}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes${broke ? `, ${broke === 1 ? "1 rod" : `${broke} rods`} broken into 10 cubes` : ""} and ${ones} ${ones === 1 ? "cube" : "cubes"}${away ? `, ${away} ${away === 1 ? "rod" : "rods"} crossed out` : ""}${awayOnes ? `, ${awayOnes} ${awayOnes === 1 ? "cube" : "cubes"} crossed out` : ""}.">${s}</svg>`;
 }
 
 /** Two sets of base-ten blocks side by side (Grade 1: comparing with >, < and =), an empty box between them for the
@@ -698,7 +706,7 @@ export function countPic(p: CountPic): string {
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
     case "chart": return chart(p.hide, p.mark, p.to, p.from, p.ask);
-    case "blocks": return blocks(p.tens, p.ones, p.slots, p.away, p.awayOnes);
+    case "blocks": return blocks(p.tens, p.ones, p.slots, p.away, p.awayOnes, p.broke);
     case "blocks2": return blocks2(p.a, p.b, p.op === "+");
     case "tenRows": return tenRows(p.t, p.n, p.rows, p.counts);
     case "skip": return skipGroups(p.t, p.size, p.n);
@@ -736,7 +744,7 @@ export function countPic(p: CountPic): string {
     case "bar": return bar(p.parts, p.ask);
     case "barCmp": return barCmp(p.big, p.small, p.ask, p.names);
     case "io": return io(p.rule, p.ins, p.outs, p.ask, p.op);
-    case "col": return col(p.nums, p.carry, p.below);
+    case "col": return col(p.nums, p.carry, p.below, p.op, p.trade);
     case "pairs": return pairs(p.t, p.n);
     case "array": return array(p.t, p.rows, p.cols, p.cover);
   }

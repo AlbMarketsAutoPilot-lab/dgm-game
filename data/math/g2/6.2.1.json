@@ -1,0 +1,165 @@
+{
+  "id": "g2-6.2.1",
+  "number": "6.2.1",
+  "name": "Use models to subtract two-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away with blocks",
+      "text": "Rods are tens and cubes are ones. To take away ones, cross out single cubes; to take away tens, cross out rods. Then count what is left: the rods by tens, then the cubes. 10 rods and 8 cubes take away 3 rods and 5 cubes leaves 7 rods and 3 cubes."
+    },
+    {
+      "heading": "Enough single cubes?",
+      "text": "If there are enough single cubes, no rod is broken: from 10 rods and 6 cubes you can take 2 to 6 cubes, but 7, 8 or 9 need a broken rod. To find what was crossed out, compare the start with what is left. Two steps: take the first number away, then the next from what is left."
+    },
+    {
+      "heading": "Compare, and take away twice",
+      "text": "To compare two pictures, work out what each one leaves, then take the smaller from the bigger. To take away twice, take the first number, then the second from what is left, and break a rod each time the cubes are too few."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blocks show 69 − 25. How many rods and cubes are left?",
+          "answer": "4 rods and 4 cubes",
+          "wrong": [
+            {
+              "option": "4 rods and 9 cubes",
+              "text": "The 5 crossed-out cubes are gone too: 69 − 25 = 44: 4 rods and 4 cubes."
+            },
+            {
+              "option": "4 rods and 3 cubes",
+              "text": "Count the cubes left again: 69 − 25 = 44: 4 rods and 4 cubes."
+            },
+            {
+              "option": "6 rods and 4 cubes",
+              "text": "The 2 crossed-out rods are gone too: 69 − 25 = 44: 4 rods and 4 cubes."
+            }
+          ],
+          "right": "4 rods and 4 cubes. Cross out 2 rods and 5 cubes: 69 − 25 = 44: 4 rods and 4 cubes.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 6,
+            "ones": 9,
+            "away": 2,
+            "awayOnes": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 22 away from 48 with blocks, what do you cross out?",
+          "answer": "2 rods and 2 cubes",
+          "wrong": [
+            {
+              "option": "4 rods and 8 cubes",
+              "text": "That is all the blocks for 48."
+            },
+            {
+              "option": "3 rods and 2 cubes",
+              "text": "22 is 2 tens and 2 ones: 2 rods."
+            },
+            {
+              "option": "2 rods and 3 cubes",
+              "text": "22 is 2 tens and 2 ones: 2 cubes."
+            }
+          ],
+          "right": "2 rods and 2 cubes. 22 is 2 tens and 2 ones: cross out 2 rods and 2 cubes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has the blocks for 57. Lea crosses out some rods and cubes. Now 3 rods and 2 cubes are left. Which number did Lea take away?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "32 + 35 = 67, not 57."
+            },
+            {
+              "option": "24",
+              "text": "32 + 24 = 56, not 57."
+            },
+            {
+              "option": "52",
+              "text": "That swaps the rods and the cubes: 57 − 32 = 25."
+            }
+          ],
+          "right": "25. 3 rods and 2 cubes is 32, and 57 − 32 = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction needs no broken rod?",
+          "answer": "74 − 51",
+          "wrong": [
+            {
+              "option": "63 − 18",
+              "text": "63 has 3 single cubes and 18 has 8: too few, so a rod is broken."
+            },
+            {
+              "option": "85 − 27",
+              "text": "85 has 5 single cubes and 27 has 7: too few, so a rod is broken."
+            },
+            {
+              "option": "87 − 19",
+              "text": "87 has 7 single cubes and 19 has 9: too few, so a rod is broken."
+            }
+          ],
+          "right": "74 − 51. 74 has 4 single cubes and 51 has 1: enough, so no rod is broken."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea's blocks show 89 − 23. Ana's blocks show 94 − 31. Whose blocks have more left, and how many more?",
+          "answer": "Lea's, 3 more",
+          "wrong": [
+            {
+              "option": "Lea's, 4 more",
+              "text": "Lea's leave 89 − 23 = 66 and Ana's leave 94 − 31 = 63: 66 − 63 = 3."
+            },
+            {
+              "option": "Ana's, 3 more",
+              "text": "Lea's leave 89 − 23 = 66 and Ana's leave 94 − 31 = 63: Lea's have more."
+            },
+            {
+              "option": "Lea's, 13 more",
+              "text": "Lea's leave 89 − 23 = 66 and Ana's leave 94 − 31 = 63: 66 − 63 = 3."
+            }
+          ],
+          "right": "Lea's, 3 more. Lea's leave 89 − 23 = 66 and Ana's leave 94 − 31 = 63: 66 − 63 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blocks show 88. Cross out 2 rods and 5 cubes, then 3 more rods. How many are left?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "That is only the first step; then 3 more rods go."
+            },
+            {
+              "option": "34",
+              "text": "63 − 30 = 33, not 34."
+            },
+            {
+              "option": "43",
+              "text": "88 − 25 = 63, then 63 − 30 = 33."
+            }
+          ],
+          "right": "33. 88 − 25 = 63, then 63 − 30 = 33.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 8,
+            "ones": 8
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1211,6 +1211,20 @@ rules for M9:
   takes `op: "−"` ("Rule: subtract 23"; a rule to be found is a blank alone, so it does not tell add or take away);
   `blocks` takes `awayOnes` (the last single cubes crossed out like the rods). Checked at 390×844, 360×640 and
   844×390.
+- **Grade 2 Topic 6 "Fluently Subtract Within 100"** (owner's list, 7 lessons 6-1 to 6-7, 15 chapters 6.1.1 to
+  6.7.1, none created). The title of 6.3.2 was partly hidden by a button in the owner's image; Claude completed it as
+  "... from a two-digit number - with regrouping". The two "also consider" titles of Lesson 6-4 became 6.4.4 and
+  6.4.5. Grade 1 Topics 8, 11 and 16 already break a ten into 10 ones, take away tens with rods and subtract on the
+  hundred chart, and Grade 2 Topic 5 subtracts with strategies, so Topic 6 goes further (Common Core 2.NBT.B.5,
+  2.NBT.B.9, 2.OA.A.1): when a rod or a ten must be broken and why, the blocks after the break, what was crossed out,
+  children's mistakes named (the small ones taken from the big ones, the broken ten kept or lost, only the tens or
+  only the ones taken), column subtractions with the broken ten written over the number, tens and ones by place
+  value, missing digits, partial differences (a two-digit number broken apart, stopping on a ten, the wrong step, two
+  ways compared), differences compared, missing numbers anywhere in a subtraction sentence, and one- and two-step
+  stories with Grade 2's own sentences, solved with bar diagrams. Pictures: `blocks` takes `broke` (a rod drawn as 10
+  cubes in a dashed outline; crossed-out ones come from the single cubes first); `col` takes `op: "−"` and `trade`
+  (the new tens and ones over the first number, its digits slashed, or a red box to fill). Checked at 390×844,
+  360×640 and 844×390.
 - **The next session** (Grade 2 from Topic 6): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2c.md`; the owner's working rules are in "Working rules for every M9
   session" above.

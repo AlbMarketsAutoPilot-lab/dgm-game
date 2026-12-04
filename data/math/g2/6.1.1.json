@@ -1,0 +1,165 @@
+{
+  "id": "g2-6.1.1",
+  "number": "6.1.1",
+  "name": "Use models to subtract a one-digit number from a two-digit number - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away with blocks",
+      "text": "Rods are tens and cubes are ones. To take away ones, cross out single cubes; to take away tens, cross out rods. Then count what is left: the rods by tens, then the cubes. 10 rods and 8 cubes take away 3 rods and 5 cubes leaves 7 rods and 3 cubes."
+    },
+    {
+      "heading": "Enough single cubes?",
+      "text": "If there are enough single cubes, no rod is broken: from 10 rods and 6 cubes you can take 2 to 6 cubes, but 7, 8 or 9 need a broken rod. To find what was crossed out, compare the start with what is left. Two steps: take the first number away, then the next from what is left."
+    },
+    {
+      "heading": "Example",
+      "text": "10 rods and 6 cubes take away 4 cubes: **10 rods and 2 cubes**, 102."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blocks show 49 − 2. How many rods and cubes are left?",
+          "answer": "4 rods and 7 cubes",
+          "wrong": [
+            {
+              "option": "2 rods and 9 cubes",
+              "text": "2 cubes are crossed out, not 2 rods. 49 − 2 = 47: 4 rods and 7 cubes."
+            },
+            {
+              "option": "3 rods and 7 cubes",
+              "text": "Only cubes are crossed out; all 4 rods stay. 49 − 2 = 47: 4 rods and 7 cubes."
+            },
+            {
+              "option": "4 rods and 9 cubes",
+              "text": "That is before taking away: 2 cubes are crossed out. 49 − 2 = 47: 4 rods and 7 cubes."
+            }
+          ],
+          "right": "4 rods and 7 cubes. 49 − 2 = 47: 4 rods and 7 cubes.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 9,
+            "away": 0,
+            "awayOnes": 2
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number of cubes can you take away from 36 without breaking a rod?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "36 has only 6 single cubes, and 8 is more: a rod must be broken."
+            },
+            {
+              "option": "9",
+              "text": "36 has only 6 single cubes, and 9 is more: a rod must be broken."
+            },
+            {
+              "option": "7",
+              "text": "36 has only 6 single cubes, and 7 is more: a rod must be broken."
+            }
+          ],
+          "right": "4. 36 has 6 single cubes, enough to take 4: 36 − 4 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has the blocks for 65. Ana crosses out some cubes. Now 6 rods and 3 cubes are left. How many cubes did Ana cross out?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 cubes are left; count the ones crossed out."
+            },
+            {
+              "option": "1",
+              "text": "63 + 1 = 64, not 65."
+            },
+            {
+              "option": "63",
+              "text": "63 is what is left; Ana crossed out the rest: 65 − 63 = 2."
+            }
+          ],
+          "right": "2. 6 rods and 3 cubes is 63, and 65 − 63 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction leaves 7 rods and 6 cubes?",
+          "answer": "79 − 3",
+          "wrong": [
+            {
+              "option": "79 − 4",
+              "text": "79 − 4 = 75, which is 7 rods and 5 cubes."
+            },
+            {
+              "option": "78 − 3",
+              "text": "78 − 3 = 75, which is 7 rods and 5 cubes."
+            },
+            {
+              "option": "79 − 2",
+              "text": "79 − 2 = 77, which is 7 rods and 7 cubes."
+            }
+          ],
+          "right": "79 − 3. 79 − 3 = 76: 7 rods and 6 cubes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blocks show 89. Cross out 4 cubes, then 2 more cubes. How many are left?",
+          "answer": "83",
+          "wrong": [
+            {
+              "option": "84",
+              "text": "89 − 4 − 2 = 83, not 84."
+            },
+            {
+              "option": "85",
+              "text": "That is only the first step; then 2 more go."
+            },
+            {
+              "option": "87",
+              "text": "The 2 are crossed out too: take them away."
+            }
+          ],
+          "right": "83. 89 − 4 = 85, then 85 − 2 = 83.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 8,
+            "ones": 9
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these can you do without breaking a rod: 97 − 7, 97 − 3, 97 − 2 and 97 − 9?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "97 has 7 single cubes: 7, 3 and 2 are not more than 7."
+            },
+            {
+              "option": "2",
+              "text": "97 has 7 single cubes: 7, 3 and 2 are not more than 7."
+            },
+            {
+              "option": "1",
+              "text": "That counts the ones that need a broken rod. 97 has 7 single cubes: 7, 3 and 2 are not more than 7."
+            }
+          ],
+          "right": "3. 97 has 7 single cubes: 7, 3 and 2 are not more than 7."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "g2-6.4.1",
+  "number": "6.4.1",
+  "name": "Use place value to subtract two-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Tens from tens, ones from ones",
+      "text": "Take tens from tens and ones from ones: 10 tens and 8 ones take away 4 tens and 5 ones leaves 6 tens and 3 ones. Too few ones? First write the number with one ten less and 10 more ones: 10 tens and 3 ones is 9 tens and 13 ones."
+    },
+    {
+      "heading": "Missing digits and mistakes",
+      "text": "A missing digit: try digits in the sentence, or work backwards: what is left and what was taken make the start. Mistakes: adding, taking only the tens or only the ones, taking the small ones from the big ones, or breaking a ten and taking one too many."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract the ones, then the tens. What number goes in the box?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "Subtract, do not add."
+            },
+            {
+              "option": "49",
+              "text": "Take away the ones too: 9 − 5 = 4."
+            },
+            {
+              "option": "64",
+              "text": "Take away the tens too: 6 − 2 = 4."
+            }
+          ],
+          "right": "44. Ones: 9 − 5 = 4. Tens: 6 − 2 = 4.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              69,
+              25
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "48 − 22: 4 tens take away 2 tens, and 8 ones take away 2 ones. How many tens and ones are left?",
+          "answer": "2 tens and 6 ones",
+          "wrong": [
+            {
+              "option": "6 tens and 10 ones",
+              "text": "That adds; take away."
+            },
+            {
+              "option": "2 tens and 7 ones",
+              "text": "The ones: 8 − 2 = 6 ones."
+            },
+            {
+              "option": "3 tens and 6 ones",
+              "text": "The tens: 4 − 2 = 2 tens."
+            }
+          ],
+          "right": "2 tens and 6 ones. 4 − 2 = 2 tens and 8 − 2 = 6 ones: 26."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digit is missing? 57 − ?5 = 32",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "57 − 45 = 32 is not true: 57 − 45 = 12, not 32."
+            },
+            {
+              "option": "5",
+              "text": "57 − 55 = 32 is not true: 57 − 55 = 2, not 32."
+            },
+            {
+              "option": "3",
+              "text": "57 − 35 = 32 is not true: 57 − 35 = 22, not 32."
+            }
+          ],
+          "right": "2. 57 − 25 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has a difference of 52 and needs no broken ten?",
+          "answer": "74 − 22",
+          "wrong": [
+            {
+              "option": "80 − 28",
+              "text": "80 − 28 = 52 too, but 80 has no ones to take 8 from: a ten is broken."
+            },
+            {
+              "option": "84 − 22",
+              "text": "84 − 22 = 62, not 52."
+            },
+            {
+              "option": "74 − 21",
+              "text": "74 − 21 = 53, not 52."
+            }
+          ],
+          "right": "74 − 22. Tens: 7 − 2 = 5; ones: 4 − 2 = 2: 52, and no ten is broken."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei works out 79 − 26 and gets 73. What did Mei do?",
+          "answer": "Took away only the ones",
+          "wrong": [
+            {
+              "option": "Added instead of subtracting",
+              "text": "That would give 105, not 73."
+            },
+            {
+              "option": "Took away only the tens",
+              "text": "That would give 59, not 73."
+            },
+            {
+              "option": "Nothing: 53 is right",
+              "text": "That would give 53, not 73."
+            }
+          ],
+          "right": "Took away only the ones. 79 − 26 = 53: take away 2 tens and 6 ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "97 − 31 − 34 = ___",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "That is only the first step: then take away 34. 97 − 31 − 34 = 32, not 66."
+            },
+            {
+              "option": "100",
+              "text": "34 is taken away too. 97 − 31 − 34 = 32, not 100."
+            },
+            {
+              "option": "42",
+              "text": "97 − 31 = 66, then 66 − 34 = 32. 97 − 31 − 34 = 32, not 42."
+            }
+          ],
+          "right": "32. 97 − 31 = 66, then 66 − 34: 97 − 31 − 34 = 32.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

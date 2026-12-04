@@ -1,0 +1,224 @@
+{
+  "id": "g2-6.7.1",
+  "number": "6.7.1",
+  "name": "Use models to solve word problems involving subtraction situations - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar diagrams",
+      "text": "A bar diagram shows a whole and its parts: the whole on top, the parts below, and a question mark on what the story asks. A part is missing: the whole take away the other parts. Two bars compare: the difference is the bigger take away the smaller."
+    },
+    {
+      "heading": "Subtraction stories",
+      "text": "Sells, broken, how many more, \"that is 12 more than\": subtract. Given away and you know what is left: add back to find the start. Two steps: take away one part, then the other; or find the second person's number, then add both. Break a ten when the ones are too few."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop has 59 lanterns. It sells 12 of them. How many lanterns does the shop have left?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "71",
+              "text": "Some are taken away: adding does not fit this story."
+            },
+            {
+              "option": "57",
+              "text": "Check it in the equation: 59 − 12 = 47, not 57."
+            },
+            {
+              "option": "37",
+              "text": "Check it in the equation: 59 − 12 = 47, not 37."
+            }
+          ],
+          "right": "47. Take away the 12 sold: 59 − 12 = 47.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              12,
+              47
+            ],
+            "ask": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tub holds 55 crayons. 16 of them are broken. How many crayons are not broken? Which bar diagram shows the story?",
+          "answer": "16 and ? make 55",
+          "wrong": [
+            {
+              "option": "16 and ? make 65",
+              "text": "Its numbers do not fit the story: the whole is 55, and 16 is a part."
+            },
+            {
+              "option": "55 and ? make 94",
+              "text": "Its numbers do not fit the story: the whole is 55, and 16 is a part."
+            },
+            {
+              "option": "16 and 55 make ?",
+              "text": "Its numbers do not fit the story: the whole is 55, and 16 is a part."
+            }
+          ],
+          "right": "16 and ? make 55. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "16 and ? make 55": {
+              "kind": "bar",
+              "parts": [
+                16,
+                39
+              ],
+              "ask": 1
+            },
+            "16 and ? make 65": {
+              "kind": "bar",
+              "parts": [
+                16,
+                49
+              ],
+              "ask": 1
+            },
+            "55 and ? make 94": {
+              "kind": "bar",
+              "parts": [
+                55,
+                39
+              ],
+              "ask": 1
+            },
+            "16 and 55 make ?": {
+              "kind": "bar",
+              "parts": [
+                16,
+                55
+              ],
+              "ask": -1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao jumps rope 81 times. Mei jumps rope 23 times. How many more times does Tao jump than Mei?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "104",
+              "text": "To compare, take the smaller number from the bigger one."
+            },
+            {
+              "option": "68",
+              "text": "A ten is broken for the ones, so one ten fewer is left. Check it in the equation: 81 − 23 = 58, not 68."
+            },
+            {
+              "option": "48",
+              "text": "Check it in the equation: 81 − 23 = 58, not 48."
+            }
+          ],
+          "right": "58. Compare: take the smaller number from the bigger one: 81 − 23 = 58.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 81,
+            "small": 23,
+            "ask": "diff",
+            "names": [
+              "Tao",
+              "Mei"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 63 kites. That is 18 more than Kai has. How many kites does Kai have?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "\"More\" is about Tao: the other has 18 fewer, so take away."
+            },
+            {
+              "option": "55",
+              "text": "A ten is broken for the ones, so one ten fewer is left. Check it in the equation: 63 − 18 = 45, not 55."
+            },
+            {
+              "option": "35",
+              "text": "Check it in the equation: 63 − 18 = 45, not 35."
+            }
+          ],
+          "right": "45. Kai has 18 fewer than Tao: 63 − 18 = 45.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 63,
+            "small": 45,
+            "ask": "small",
+            "names": [
+              "Tao",
+              "Kai"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei gave 38 stickers to friends. Now Mei has 37 stickers. How many stickers did Mei have at first? Which equation matches the story?",
+          "answer": "___ − 38 = 37",
+          "wrong": [
+            {
+              "option": "38 − 37 = ___",
+              "text": "With this equation the blank would be 1, and that does not fit the story. Put back the 38 given away: 37 + 38 = 75."
+            },
+            {
+              "option": "38 − ___ = 37",
+              "text": "With this equation the blank would be 1, and that does not fit the story. Put back the 38 given away: 37 + 38 = 75."
+            },
+            {
+              "option": "___ = 38 − 37",
+              "text": "With this equation the blank would be 1, and that does not fit the story. Put back the 38 given away: 37 + 38 = 75."
+            }
+          ],
+          "right": "___ − 38 = 37. Put back the 38 given away: 37 + 38 = 75. 75 − 38 = 37."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 93¢. Mei buys a pen for 14¢ and a ruler for 12¢. How many cents does Mei have left?",
+          "answer": "67",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "That is only the first step: take away both."
+            },
+            {
+              "option": "91",
+              "text": "Both are taken away: 93 − 14 − 12."
+            },
+            {
+              "option": "81",
+              "text": "That leaves out the 14."
+            }
+          ],
+          "right": "67. Two steps: take away the pen, then the ruler: 93 − 14 − 12 = 67.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              14,
+              12,
+              67
+            ],
+            "ask": 2
+          }
+        }
+      ]
+    }
+  ]
+}

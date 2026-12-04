@@ -1,0 +1,165 @@
+{
+  "id": "g2-6.4.5",
+  "number": "6.4.5",
+  "name": "Subtract two-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Missing digits and mistakes",
+      "text": "A missing digit: try digits in the sentence, or work backwards: what is left and what was taken make the start. Mistakes: adding, taking only the tens or only the ones, taking the small ones from the big ones, or breaking a ten and taking one too many."
+    },
+    {
+      "heading": "Comparing differences",
+      "text": "To find the greatest or least difference, or one between two tens, work out each one. A sentence is true only if both sides are the same. The difference and the smaller number make the bigger number; the bigger number take away the difference is the smaller one."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 52 − 35?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "2 ones are fewer than 5: break a ten, do not take 2 from 5."
+            },
+            {
+              "option": "27",
+              "text": "A ten was broken: 4 tens are left, not 5."
+            },
+            {
+              "option": "18",
+              "text": "Break a ten: 12 − 5 = 7 ones, 4 − 3 = 1 ten."
+            }
+          ],
+          "right": "17. Break a ten: 12 − 5 = 7 ones, 4 − 3 = 1 ten."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Break a ten if you need to. Subtract the ones, then the tens. What number goes in the box?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "The ones on top are fewer: break a ten, do not take 2 from 9."
+            },
+            {
+              "option": "53",
+              "text": "A ten was broken: 5 tens are left on top, not 6."
+            },
+            {
+              "option": "33",
+              "text": "Break a ten: 12 − 9 = 3 ones, and 5 − 1 = 4 tens."
+            }
+          ],
+          "right": "43. Break a ten: 12 − 9 = 3 ones, and 5 − 1 = 4 tens.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              62,
+              19
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which difference is the least?",
+          "answer": "82 − 35",
+          "wrong": [
+            {
+              "option": "82 − 27",
+              "text": "82 − 27 = 55, more than 82 − 35 = 47."
+            },
+            {
+              "option": "61 − 13",
+              "text": "61 − 13 = 48, more than 82 − 35 = 47."
+            },
+            {
+              "option": "82 − 25",
+              "text": "82 − 25 = 57, more than 82 − 35 = 47."
+            }
+          ],
+          "right": "82 − 35. 82 − 35 = 47; 82 − 27 = 55, 61 − 13 = 48, 82 − 25 = 57."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "63 − ___ = 45",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "45 is the difference; the blank is what is taken. 63 − 45 = 18, not 45."
+            },
+            {
+              "option": "22",
+              "text": "3 ones are fewer than 5: break a ten. 63 − 22 = 41, not 45."
+            },
+            {
+              "option": "20",
+              "text": "With 20: 63 − 20 = 43, not 45."
+            }
+          ],
+          "right": "18. 63 − 45 = 18, so 63 − 18 = 45.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction equation is true?",
+          "answer": "73 − 39 = 34",
+          "wrong": [
+            {
+              "option": "73 − 39 = 44",
+              "text": "This one is false: 73 − 39 = 34, not 44."
+            },
+            {
+              "option": "73 − 39 = 46",
+              "text": "This one is false: 73 − 39 = 34, not 46."
+            },
+            {
+              "option": "73 − 39 = 33",
+              "text": "This one is false: 73 − 39 = 34, not 33."
+            }
+          ],
+          "right": "73 − 39 = 34. It is true: 73 − 39 = 34."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The difference of two numbers is 39. The smaller number is 29. What is the bigger number?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "9 + 9 = 18 ones, a new ten: 29 + 39 = 68."
+            },
+            {
+              "option": "78",
+              "text": "29 + 39 = 68, not 78."
+            },
+            {
+              "option": "67",
+              "text": "29 + 39 = 68, not 67."
+            }
+          ],
+          "right": "68. 29 + 39 = 68; check: 68 − 29 = 39."
+        }
+      ]
+    }
+  ]
+}

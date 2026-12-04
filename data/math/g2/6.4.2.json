@@ -1,0 +1,181 @@
+{
+  "id": "g2-6.4.2",
+  "number": "6.4.2",
+  "name": "Use place value to subtract two-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Tens from tens, ones from ones",
+      "text": "Take tens from tens and ones from ones: 10 tens and 8 ones take away 4 tens and 5 ones leaves 6 tens and 3 ones. Too few ones? First write the number with one ten less and 10 more ones: 10 tens and 3 ones is 9 tens and 13 ones."
+    },
+    {
+      "heading": "Missing digits and mistakes",
+      "text": "A missing digit: try digits in the sentence, or work backwards: what is left and what was taken make the start. Mistakes: adding, taking only the tens or only the ones, taking the small ones from the big ones, or breaking a ten and taking one too many."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ten was broken. Subtract the ones, then the tens. What number goes in the box?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "The ones on top are fewer: break a ten, do not take 2 from 5."
+            },
+            {
+              "option": "27",
+              "text": "A ten was broken: 4 tens are left on top, not 5."
+            },
+            {
+              "option": "71",
+              "text": "The tens digit is on the left and the ones digit on the right."
+            }
+          ],
+          "right": "17. Break a ten: 12 − 5 = 7 ones, and 4 − 3 = 1 ten.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              52,
+              35
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−",
+            "trade": [
+              4,
+              12
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To subtract 46 − 27, write 46 as 3 tens and some ones. How many ones?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "3 tens and 15 ones make 45, not 46."
+            },
+            {
+              "option": "10",
+              "text": "The 6 ones are still there: 10 + 6 = 16."
+            },
+            {
+              "option": "6",
+              "text": "With 3 tens and 6 ones you have only 36: the broken ten adds 10 ones."
+            }
+          ],
+          "right": "16. One ten is broken into 10 ones: 3 tens and 16 ones is still 46."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To take 18 from 63, a ten is broken. Which number goes in the small box over the tens?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Only one ten is broken: 6 − 1 = 5."
+            },
+            {
+              "option": "10",
+              "text": "The box shows the tens left, 5; the 10 went to the ones."
+            },
+            {
+              "option": "6",
+              "text": "One ten was broken: 6 − 1 = 5."
+            }
+          ],
+          "right": "5. One ten is broken: 6 − 1 = 5 tens.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              63,
+              18
+            ],
+            "below": [],
+            "op": "−",
+            "trade": [
+              "?",
+              13
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 85 as 7 tens and 15 ones. Take away 2 tens and 7 ones. How many tens and ones are left?",
+          "answer": "5 tens and 8 ones",
+          "wrong": [
+            {
+              "option": "6 tens and 8 ones",
+              "text": "A ten was broken: 7 tens take away 2 is 5."
+            },
+            {
+              "option": "6 tens and 2 ones",
+              "text": "Take 7 from 15 ones, not 5 from 7."
+            },
+            {
+              "option": "5 tens and 9 ones",
+              "text": "The ones: 15 − 7 = 8 ones."
+            }
+          ],
+          "right": "5 tens and 8 ones. 15 − 7 = 8 ones and 7 − 2 = 5 tens: 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai takes 47 away from 75 and gets 28. What did Kai do?",
+          "answer": "Nothing: 28 is right",
+          "wrong": [
+            {
+              "option": "Took 5 from 7, no ten broken",
+              "text": "That would give 32, not 28."
+            },
+            {
+              "option": "Broke a ten, then took one ten too many",
+              "text": "That would give 18, not 28."
+            },
+            {
+              "option": "Took away 1 one too few",
+              "text": "That would give 29, not 28."
+            }
+          ],
+          "right": "Nothing: 28 is right. 75 − 47 = 28: break a ten, then 15 − 7 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 9? − 79 = 15",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "91 − 79 = 15 is not true: 91 − 79 = 12, not 15."
+            },
+            {
+              "option": "2",
+              "text": "92 − 79 = 15 is not true: 92 − 79 = 13, not 15."
+            },
+            {
+              "option": "6",
+              "text": "96 − 79 = 15 is not true: 96 − 79 = 17, not 15."
+            }
+          ],
+          "right": "4. 94 − 79 = 15."
+        }
+      ]
+    }
+  ]
+}

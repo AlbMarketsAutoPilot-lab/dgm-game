@@ -1,0 +1,161 @@
+{
+  "id": "g2-6.2.2",
+  "number": "6.2.2",
+  "name": "Use models to subtract two-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break a rod",
+      "text": "Too few single cubes? Break 1 rod into 10 cubes: the number stays the same. 10 rods and 3 cubes, 103, is 9 rods and 13 cubes. Take away 8: 13 cubes take away 8 leaves 5, so 9 rods and 5 cubes are left, 95."
+    },
+    {
+      "heading": "Mistakes to avoid",
+      "text": "Never take the small ones from the big ones (3 from 8) instead of breaking a rod. The broken rod is not a rod any more, and its 10 cubes are not lost. Check: what is left and what was taken make the start."
+    },
+    {
+      "heading": "Compare, and take away twice",
+      "text": "To compare two pictures, work out what each one leaves, then take the smaller from the bigger. To take away twice, take the first number, then the second from what is left, and break a rod each time the cubes are too few."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blocks show 52 − 35: a rod was broken into 10 cubes, and 3 rods and 5 cubes are crossed out. How many are left?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "12 − 5 = 7: 17, not 16."
+            },
+            {
+              "option": "7",
+              "text": "Only 1 rod was broken: 1 rod and 7 cubes are left."
+            },
+            {
+              "option": "18",
+              "text": "12 − 5 = 7: 17, not 18."
+            }
+          ],
+          "right": "17. 12 cubes take away 5 leaves 7, and 1 rod is left: 17.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 4,
+            "ones": 2,
+            "broke": 1,
+            "away": 3,
+            "awayOnes": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 19 from 62 with blocks, Lea breaks 1 rod into 10 cubes. How many single cubes does Lea have then?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "The 2 cubes are still there too: 10 + 2 = 12."
+            },
+            {
+              "option": "2",
+              "text": "That is before breaking the rod: 10 more cubes come."
+            },
+            {
+              "option": "11",
+              "text": "10 + 2 = 12, not 11."
+            }
+          ],
+          "right": "12. The 2 cubes and the 10 cubes of the broken rod: 2 + 10 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction needs a broken rod?",
+          "answer": "63 − 18",
+          "wrong": [
+            {
+              "option": "59 − 21",
+              "text": "59 has 9 single cubes and 21 has 1: enough, so no rod is broken."
+            },
+            {
+              "option": "56 − 33",
+              "text": "56 has 6 single cubes and 33 has 3: enough, so no rod is broken."
+            },
+            {
+              "option": "69 − 26",
+              "text": "69 has 9 single cubes and 26 has 6: enough, so no rod is broken."
+            }
+          ],
+          "right": "63 − 18. 63 has 3 single cubes and 18 has 8: too few, so a rod is broken."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei takes 19 away from 87 and gets 68. What did Mei do?",
+          "answer": "Nothing: 68 is right",
+          "wrong": [
+            {
+              "option": "Took 7 from 9, no rod broken",
+              "text": "That would give 72, not 68."
+            },
+            {
+              "option": "Broke a rod, then lost its 10 cubes",
+              "text": "That would give 58, not 68."
+            },
+            {
+              "option": "Crossed out 1 cube too few",
+              "text": "That would give 69, not 68."
+            }
+          ],
+          "right": "Nothing: 68 is right. 87 − 19 = 68: break a rod, then 17 − 9 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 7 rods and 5 cubes. Sam gives away 5 rods and 8 cubes. How many rods and cubes does Sam have left?",
+          "answer": "1 rod and 7 cubes",
+          "wrong": [
+            {
+              "option": "1 rod and 15 cubes",
+              "text": "After the break there are 15 cubes; 8 of them are given away."
+            },
+            {
+              "option": "2 rods and 3 cubes",
+              "text": "5 cubes are fewer than 8: break a rod, do not take 5 from 8."
+            },
+            {
+              "option": "2 rods and 7 cubes",
+              "text": "One rod was broken into cubes: 1 rod is left."
+            }
+          ],
+          "right": "1 rod and 7 cubes. Break a rod: 6 rods and 15 cubes. Take away 5 rods and 8 cubes: 1 rod and 7 cubes, 17."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has the blocks for 82. Kai takes away 24, then 19 more. How many are left?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "When a rod is broken, one rod fewer is left: 82 − 24 = 58, then 58 − 19 = 39."
+            },
+            {
+              "option": "29",
+              "text": "82 − 24 = 58, then 58 − 19 = 39, not 29."
+            },
+            {
+              "option": "40",
+              "text": "58 − 19 = 39, not 40."
+            }
+          ],
+          "right": "39. 82 − 24 = 58, then 58 − 19 = 39."
+        }
+      ]
+    }
+  ]
+}

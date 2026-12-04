@@ -4,7 +4,8 @@
 // - bar: a bar diagram (a tape diagram) of parts and a whole, one of them asked with a red question mark;
 // - barCmp: two bars to compare, the bigger one on top, the difference marked beside the smaller one;
 // - io: an input/output table (Topic 3): the rule on top, then a row of In numbers and a row of Out numbers;
-// - col: a column addition (Topic 4), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it.
+// - col: a column addition (Topic 4), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it;
+//   with op "−" a column subtraction (Topic 6), a broken ten shown over the first number (its digits crossed out).
 // The game's own style: paper card, purple ink outline, soft festival colours.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -102,19 +103,27 @@ export function io(rule: number | undefined, ins: number[], outs: number[], ask?
 /** A column addition (Topic 4): the numbers one under another, tens under tens and ones under ones (T and O on top, H
  * too when a number has 3 digits), + before the last one, a line, then the rows under it. `below`: the sum alone, or the
  * partial sums (the tens, the ones, then their total after a second line, labelled); an empty list leaves the answer row
- * blank. `carry`: the small number over the tens (the new tens), or "?". Every "?" is a red box. */
-export function col(nums: number[], carry?: number | "?", below: (number | "?")[] = ["?"]): string {
+ * blank. `carry`: the small number over the tens (the new tens), or "?". Every "?" is a red box. `op` "−" (Topic 6): a
+ * column subtraction of two numbers; `trade`: a ten broken, the first number's tens and ones digits crossed out and the
+ * new tens and the new ones (13) written over them, either one "?". */
+export function col(nums: number[], carry?: number | "?", below: (number | "?")[] = ["?"], op?: "−", trade?: [number | "?", number | "?"]): string {
   const cw = 34, xs = 30, xO = 112, xT = xO - cw, xH = xT - cw, rh = nums.length > 3 ? 36 : 42, part = below.length === 3;
   const wide = [...nums, ...below].some((v) => typeof v === "number" && v >= 100), W = part ? (wide ? 336 : 300) : 150;
   let y = 32;
   let s = num(xT, y, "T", 18, "#7a5a3a") + num(xO, y, "O", 18, "#7a5a3a") + (wide ? num(xH, y, "H", 18, "#7a5a3a") : "");
-  y += carry === undefined ? 8 : 34;
+  y += carry === undefined && !trade ? 8 : 34;
+  if (trade) {
+    const [t, o] = trade, sm = (x: number, w: number) => `<rect x="${x - w / 2}" y="${y - 31}" width="${w}" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(x, y - 11, "?", 20, C.red)}`;
+    s += t === "?" ? sm(xT, 26) : num(xT, y - 8, t, 24, "#2f5a9e");
+    s += o === "?" ? sm(xO + 2, 32) : num(xO + 2, y - 8, o, 24, "#2f5a9e");
+  }
   if (carry === "?") s += `<rect x="${xT - 13}" y="${y - 31}" width="26" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(xT, y - 11, "?", 20, C.red)}`;
   else if (carry !== undefined) s += num(xT, y - 10, carry, 20, "#2f5a9e");
   /** A number written digit by digit, its ones at x. */
   const write = (v: number, yy: number, fill = INK, x = xO) => String(v).split("").reverse().map((d, i) => num(x - i * cw, yy, d, 30, fill)).join("");
   const box = (yy: number, n: number, x = xO) => { const w = 18 + n * cw, l = x + 17 - w; return `<rect x="${l}" y="${yy - 31}" width="${w}" height="38" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${num(l + w / 2, yy - 3, "?", 26, C.red)}`; };
-  nums.forEach((v, i) => { y += rh; s += write(v, y) + (i === nums.length - 1 ? num(xs, y, "+", 30) : ""); });
+  const slash = (x: number, yy: number) => `<path d="M${x - 11} ${yy + 3}L${x + 11} ${yy - 25}" stroke="${C.red}" stroke-width="2.6" stroke-linecap="round"/>`;
+  nums.forEach((v, i) => { y += rh; s += write(v, y) + (i === nums.length - 1 ? num(xs, y, op ?? "+", 30) : "") + (i === 0 && trade ? slash(xT, y) + slash(xO, y) : ""); });
   const line = (yy: number, a = xs - 14, b = xO + 22) => `<path d="M${a} ${yy}H${b}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
   y += 14; s += line(y);
   const labels = ["tens", "ones", "sum"];
@@ -136,5 +145,6 @@ export function col(nums: number[], carry?: number | "?", below: (number | "?")[
   }
   const H = y + 16;
   const said = below.map((v, i) => `${part ? `${labels[i]} ` : ""}${v === "?" ? "a question mark" : v}`).join(", ");
-  return svg(W, H, `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}; ${part ? "beside it" : "under the line"}: ${said || "nothing yet"}.`, card(W, H) + s);
+  const what = op ? `A column subtraction: ${nums.join(" minus ")}${trade ? `, a ten broken: over the tens ${trade[0] === "?" ? "a question mark" : trade[0]}, over the ones ${trade[1] === "?" ? "a question mark" : trade[1]}` : ""}` : `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}`;
+  return svg(W, H, `${what}; ${part ? "beside it" : "under the line"}: ${said || "nothing yet"}.`, card(W, H) + s);
 }

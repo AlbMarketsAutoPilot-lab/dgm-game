@@ -1,0 +1,151 @@
+{
+  "id": "g2-6.5.1",
+  "number": "6.5.1",
+  "name": "Subtract from two-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a ten, and more steps",
+      "text": "A number like 100 or 90 has no ones: break a ten to take ones away. 100 take away 6: 10 take away 6 leaves 4, and 9 tens stay: 94. To compare two differences, work out both. The number taken is the start take away what is left. Numbers on both sides: work out one side first."
+    },
+    {
+      "heading": "Missing digits and mistakes",
+      "text": "A missing digit: try digits in the sentence, or work backwards: what is left and what was taken make the start. Mistakes: adding, taking only the tens or only the ones, taking the small ones from the big ones, or breaking a ten and taking one too many."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 60 − 2?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "68",
+              "text": "A ten was broken: 5 tens are left, not 6."
+            },
+            {
+              "option": "62",
+              "text": "0 take away 2 is not 2: break a ten, 10 − 2 = 8."
+            },
+            {
+              "option": "57",
+              "text": "10 − 2 = 8, not 7."
+            }
+          ],
+          "right": "58. Break a ten: 10 − 2 = 8 ones, and 5 tens are left."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 80 − 53?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "10 − 3 = 7, not 6."
+            },
+            {
+              "option": "33",
+              "text": "0 take away 3 is not 3: break a ten, 10 − 3 = 7."
+            },
+            {
+              "option": "37",
+              "text": "A ten was broken: 2 tens are left, not 3."
+            }
+          ],
+          "right": "27. Break a ten: 10 − 3 = 7 ones, and 2 tens are left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is greater, 63 − 18 or 72 − 15, and by how much?",
+          "answer": "72 − 15, by 12",
+          "wrong": [
+            {
+              "option": "72 − 15, by 13",
+              "text": "63 − 18 = 45 and 72 − 15 = 57: 57 − 45 = 12."
+            },
+            {
+              "option": "63 − 18, by 12",
+              "text": "63 − 18 = 45 and 72 − 15 = 57: 72 − 15 is greater."
+            },
+            {
+              "option": "They are the same",
+              "text": "63 − 18 = 45 and 72 − 15 = 57."
+            }
+          ],
+          "right": "72 − 15, by 12. 63 − 18 = 45 and 72 − 15 = 57: 57 − 45 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "83 − 19 − 16 = ___",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "That is only the first step: then take away 16. 83 − 19 − 16 = 48, not 64."
+            },
+            {
+              "option": "60",
+              "text": "3 ones are fewer than 9: break a ten. 83 − 19 = 64. 83 − 19 − 16 = 48, not 60."
+            },
+            {
+              "option": "50",
+              "text": "With 50: 83 − 19 − 16 = 48, not 50."
+            }
+          ],
+          "right": "48. 83 − 19 = 64, then 64 − 16: 83 − 19 − 16 = 48.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "75 − 47 = 97 − ___",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "47 is taken from 75; 97 needs a different number to leave 28. 75 − 47 = 28, but 97 − 47 = 50."
+            },
+            {
+              "option": "28",
+              "text": "28 is the difference; the blank is what is taken from 97. 75 − 47 = 28, but 97 − 28 = 69."
+            },
+            {
+              "option": "70",
+              "text": "With 70: 75 − 47 = 28, but 97 − 70 = 27."
+            }
+          ],
+          "right": "69. 75 − 47 = 28 and 97 − 69 = 28: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai takes a number away from 95 and gets 46. Which number did Kai take away?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "95 − 50 = 45, not 46."
+            },
+            {
+              "option": "46",
+              "text": "46 is what is left; what was taken is 95 − 46 = 49."
+            },
+            {
+              "option": "59",
+              "text": "95 − 59 = 36, not 46."
+            }
+          ],
+          "right": "49. 95 − 46 = 49; check: 46 + 49 = 95."
+        }
+      ]
+    }
+  ]
+}
