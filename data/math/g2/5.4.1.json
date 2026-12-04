@@ -1,0 +1,160 @@
+{
+  "id": "g2-5.4.1",
+  "number": "5.4.1",
+  "name": "Break apart a one-digit number to subtract",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to get to a ten",
+      "text": "To take away a one-digit number, take away the ones first to get to a ten, then the rest. 103 take away 8: 3 to get to 100, then 5 more: 95. The parts are taken away in that order, and they make the number."
+    },
+    {
+      "heading": "Example",
+      "text": "103 take away 8 by getting to a ten: **3, then 5**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To subtract 46 − 9, Kai breaks apart 9 to get to a ten first. Which parts does Kai take away, in order?",
+          "answer": "6, then 3",
+          "wrong": [
+            {
+              "option": "6, then 2",
+              "text": "6 and 2 make 8, not 9."
+            },
+            {
+              "option": "3, then 6",
+              "text": "46 − 3 = 43: that is not a ten."
+            },
+            {
+              "option": "6, then 4",
+              "text": "6 and 4 make 10, not 9."
+            }
+          ],
+          "right": "6, then 3. 46 − 6 = 40, the ten; then 40 − 3 = 37."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line takes 6 from 42 by getting to a ten first. How big is the jump with the question mark?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "The rest of 6 is 4, not 14."
+            },
+            {
+              "option": "5",
+              "text": "2 + 5 = 7, not 6."
+            },
+            {
+              "option": "6",
+              "text": "2 + 6 = 8, not 6."
+            }
+          ],
+          "right": "4. 42 − 2 = 40, then 4 more: 2 + 4 = 6.",
+          "pic": {
+            "kind": "open",
+            "start": 42,
+            "steps": [
+              -2,
+              -4
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction can you do by breaking apart 7 into 3 first, then 4, to get to a ten?",
+          "answer": "63 − 7",
+          "wrong": [
+            {
+              "option": "61 − 7",
+              "text": "61 − 3 = 58: not a ten. 61 needs 1 taken away first."
+            },
+            {
+              "option": "66 − 7",
+              "text": "66 − 3 = 63: not a ten. 66 needs 6 taken away first."
+            },
+            {
+              "option": "62 − 7",
+              "text": "62 − 3 = 59: not a ten. 62 needs 2 taken away first."
+            }
+          ],
+          "right": "63 − 7. 63 − 3 = 60, a ten; then 60 − 4 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "66 − 8 = ___ − 2",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "66 − 2 takes away only part of 8: take the 6 first. 66 − 8 = 58, but 66 − 2 = 64."
+            },
+            {
+              "option": "70",
+              "text": "Taking 6 from 66 goes down to 60, not up to 70. 66 − 8 = 58, but 70 − 2 = 68."
+            },
+            {
+              "option": "58",
+              "text": "58 is the difference; the blank is the ten on the way. 66 − 8 = 58, but 58 − 2 = 56."
+            }
+          ],
+          "right": "60. 8 is 6 and 2, and 66 − 6 = 60: 66 − 8 = 58 and 60 − 2 = 58: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam takes 8 away from a number in the 60s by breaking 8 into 6 and 2 to get to a ten. What is the difference?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "The number is not 60: taking 6 reaches 60, so it is 66."
+            },
+            {
+              "option": "68",
+              "text": "60 − 2 = 58, not 68."
+            },
+            {
+              "option": "59",
+              "text": "60 − 2 = 58, not 59."
+            }
+          ],
+          "right": "58. Taking 6 reaches 60, so the number is 66; 60 − 2 = 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai takes 6 from 94: 94 − 4 = 90, then 90 − 2 = 87. What is the right difference?",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "90 − 2 = 88, not 87."
+            },
+            {
+              "option": "89",
+              "text": "90 − 2 = 88, not 89."
+            },
+            {
+              "option": "78",
+              "text": "Taking 2 from 90 does not take a ten: 88."
+            }
+          ],
+          "right": "88. The first step is right; 90 − 2 = 88."
+        }
+      ]
+    }
+  ]
+}

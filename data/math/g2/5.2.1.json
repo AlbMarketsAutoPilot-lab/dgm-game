@@ -1,0 +1,194 @@
+{
+  "id": "g2-5.2.1",
+  "number": "5.2.1",
+  "name": "Use number lines to subtract two-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Back on an open number line",
+      "text": "Start at the first number and jump back: the tens, then the ones. Or stop on a ten on the way: back the tens, back to the ten, then the rest. All the jumps together are the number taken away; the last stop is the answer."
+    },
+    {
+      "heading": "Missing stops and jumps",
+      "text": "A missing stop: from the stop before it, make the jump. A missing jump: the number taken away, less the other jumps. A wrong jump: the jumps must be the tens and the ones of the number taken away."
+    },
+    {
+      "heading": "Example",
+      "text": "112 take away 27, stopping on a ten: back 20 to 92, back 2 to 90, back 5 to **85**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line subtracts 64 − 12. Where does the last jump land?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "The first jump is 1 ten: −10, not −1."
+            },
+            {
+              "option": "54",
+              "text": "That is where the jump of −10 lands; then jump back 2 more."
+            },
+            {
+              "option": "51",
+              "text": "54 − 2 = 52, not 51."
+            }
+          ],
+          "right": "52. 64 − 10 = 54, then 54 − 2 = 52.",
+          "pic": {
+            "kind": "open",
+            "start": 64,
+            "steps": [
+              -10,
+              -2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number was taken away from 66 on the open number line?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "40 + 3 = 43, not 44."
+            },
+            {
+              "option": "40",
+              "text": "That is only the first jump; take all the jumps: 40 + 3 = 43."
+            },
+            {
+              "option": "53",
+              "text": "40 + 3 = 43, not 53."
+            }
+          ],
+          "right": "43. The jumps back are 40 + 3 = 43: 66 − 43 = 23.",
+          "pic": {
+            "kind": "open",
+            "start": 66,
+            "steps": [
+              -40,
+              -3
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One stop on the open number line has no number. Which number goes there?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "61 − 1 = 60, not 59."
+            },
+            {
+              "option": "61",
+              "text": "61 − 1 = 60, not 61."
+            },
+            {
+              "option": "50",
+              "text": "61 − 1 = 60, not 50."
+            }
+          ],
+          "right": "60. 61 − 1 = 60.",
+          "pic": {
+            "kind": "open",
+            "start": 81,
+            "steps": [
+              -20,
+              -1,
+              -7
+            ],
+            "end": true,
+            "hide": [
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line takes 29 away from 82. How big is the jump with the question mark?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "9 + 30 = 39, not 29."
+            },
+            {
+              "option": "29",
+              "text": "29 is all the jumps together; the others are 2 + 7 = 9."
+            },
+            {
+              "option": "22",
+              "text": "9 + 22 = 31, not 29."
+            }
+          ],
+          "right": "20. All the jumps take away 29: 29 − 9 = 20.",
+          "pic": {
+            "kind": "open",
+            "start": 82,
+            "steps": [
+              -20,
+              -2,
+              -7
+            ],
+            "end": true,
+            "askStep": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which jumps take 67 away from 86 and stop on a ten on the way?",
+          "answer": "−60, −6, −1",
+          "wrong": [
+            {
+              "option": "−60, −1, −6",
+              "text": "86 − 60 = 26, then − 1 = 25: no stop is a ten."
+            },
+            {
+              "option": "−50, −6, −1",
+              "text": "50 + 6 + 1 = 57, not 67."
+            },
+            {
+              "option": "−70, −6, −1",
+              "text": "70 + 6 + 1 = 77, not 67."
+            }
+          ],
+          "right": "−60, −6, −1. 86 − 60 = 26, − 6 = 20, a ten, − 1 = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai subtracts 97 − 61 on an open number line with a jump of −60 and a jump of −1. Is one of the jumps wrong?",
+          "answer": "Both jumps are right",
+          "wrong": [
+            {
+              "option": "The −60: it should be −70",
+              "text": "With −70 the line ends at 26, not 36."
+            },
+            {
+              "option": "The −60: it should be −80",
+              "text": "With −80 the line ends at 16, not 36."
+            },
+            {
+              "option": "The −60: it should be −50",
+              "text": "With −50 the line ends at 46, not 36."
+            }
+          ],
+          "right": "Both jumps are right. 61 is 6 tens and 1 one: jumps of −60 and −1 end at 36."
+        }
+      ]
+    }
+  ]
+}

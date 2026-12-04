@@ -1197,7 +1197,21 @@ rules for M9:
   `src/render/art-g2.ts`: T and O headers, a carry digit or a red box over the tens, the sum under the line, or the
   partial sums (tens, ones, sum) in a panel beside the column so the picture stays wide and readable. Checked at
   390×844, 360×640 and 844×390.
-- **The next session** (Grade 2 from Topic 5): its prompt, with every working rule, the owner's decisions and every
+- **Grade 2 Topic 5 "Subtract Within 100 Using Strategies"** (owner's list, 8 lessons 5-1 to 5-8, 13 chapters 5.1.1 to
+  5.8.2, none created). The title of 5.3.2 was partly hidden in the owner's image; Claude took it to end "- up to two
+  digits". Grade 1 Topics 11 and 16 already take away tens, use the hundred chart (rows up, −9, −19), break apart a
+  one-digit number to get to a ten ("43 − 7 = 40 − ___"), find a missing part or start and solve one-step stories, so
+  Grade 2 goes further (Common Core 2.NBT.B.5, 2.NBT.B.8, 2.NBT.B.9, 2.OA.A.1): counting back read as a subtraction,
+  paths on the hundred chart, patterns that go down and their rules, open number lines back (through a ten, a hidden
+  stop, a jump to find, a wrong jump), a multiple of 10 in one jump and the same difference, counting on to subtract,
+  addition checks and fact families with two-digit numbers, breaking apart read backwards ("63 − 8 = ___ − 5"),
+  compensation (a ten back, then ahead; both numbers moved), ways to make a number with subtraction, subtraction
+  tables, one- and two-step stories, and subtraction sentences for stories and pictures, critiqued. The test's pattern
+  rules read "10 less and 1 less each time" too, and its input/output check takes a subtraction rule. Pictures: `io`
+  takes `op: "−"` ("Rule: subtract 23"; a rule to be found is a blank alone, so it does not tell add or take away);
+  `blocks` takes `awayOnes` (the last single cubes crossed out like the rods). Checked at 390×844, 360×640 and
+  844×390.
+- **The next session** (Grade 2 from Topic 6): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2b.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 session before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4).

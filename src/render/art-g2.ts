@@ -81,11 +81,12 @@ export function barCmp(big: number, small: number, ask_: "big" | "small" | "diff
 }
 
 /** An input/output table: "Rule: add 23" on top (a blank when the rule is to be found), then the In row and the Out row;
- * `ask`: the cell with a red question mark (row and column). */
-export function io(rule: number | undefined, ins: number[], outs: number[], ask?: ["in" | "out", number]): string {
+ * `ask`: the cell with a red question mark (row and column). `op` "−" (Topic 5): "Rule: subtract 23", and a rule to be
+ * found is a blank alone, so the picture does not tell whether to add or take away. */
+export function io(rule: number | undefined, ins: number[], outs: number[], ask?: ["in" | "out", number], op?: "−"): string {
   const k = ins.length, lw = 64, cw = 60, rh = 48, top = 52, W = lw + k * cw + 24, H = top + 2 * rh + 14, x0 = 12;
-  let s = card(W, H) + `<text x="${x0 + 4}" y="34" font-size="22" font-weight="700" fill="${INK}">Rule: add ${rule ?? ""}</text>`;
-  if (rule === undefined) s += `<path d="M${x0 + 118} 38h44" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+  let s = card(W, H) + `<text x="${x0 + 4}" y="34" font-size="22" font-weight="700" fill="${INK}">Rule:${op && rule === undefined ? "" : op ? ` subtract ${rule}` : ` add ${rule ?? ""}`}</text>`;
+  if (rule === undefined) s += `<path d="M${x0 + (op ? 72 : 118)} 38h44" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
   (["in", "out"] as const).forEach((row, r) => {
     const y = top + r * rh, l = row === "in" ? ins : outs;
     s += `<rect x="${x0}" y="${y}" width="${lw}" height="${rh}" fill="#efe2c4" ${S2}/>` + num(x0 + lw / 2, y + rh / 2 + 8, row === "in" ? "In" : "Out", 21);
@@ -95,7 +96,7 @@ export function io(rule: number | undefined, ins: number[], outs: number[], ask?
     });
   });
   const said = ins.map((v, c) => `in ${ask && ask[0] === "in" && ask[1] === c ? "a question mark" : v}, out ${ask && ask[0] === "out" && ask[1] === c ? "a question mark" : outs[c]}`).join("; ");
-  return svg(W, H, `An input and output table, the rule: add ${rule ?? "an unknown number"}; ${said}.`, s);
+  return svg(W, H, `An input and output table, the rule: ${op ? (rule === undefined ? "not shown" : `subtract ${rule}`) : `add ${rule ?? "an unknown number"}`}; ${said}.`, s);
 }
 
 /** A column addition (Topic 4): the numbers one under another, tens under tens and ones under ones (T and O on top, H

@@ -1,0 +1,151 @@
+{
+  "id": "g2-5.5.2",
+  "number": "5.5.2",
+  "name": "Use compensation to subtract - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compensation",
+      "text": "To take away a number just under a ten, take away the ten, then add back the extra. 100 take away 29: back 30 to 70, then ahead 1 to 71. On an open number line: a jump back, then a jump ahead, never two jumps back."
+    },
+    {
+      "heading": "Same difference",
+      "text": "Add the same number to both numbers and the difference stays the same: 100 take away 29 is like 101 take away 30, both 71. Add only to the number taken away, and the answer changes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam subtracts 66 − 17 by taking away 20 instead: 66 − 20 = 46. What must Sam do next?",
+          "answer": "Add 3: 49",
+          "wrong": [
+            {
+              "option": "Take away 3: 43",
+              "text": "20 is 3 more than 17, so Sam took away 3 too many: add 3 back."
+            },
+            {
+              "option": "Nothing: 46",
+              "text": "Sam took away 20, 3 more than 17: add 3 back."
+            },
+            {
+              "option": "Add 7: 53",
+              "text": "20 is 3 more than 17, not 7 more."
+            }
+          ],
+          "right": "Add 3: 49. 20 is 3 more than 17: 46 + 3 = 49."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "62 − 27 = 62 − 30 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "30 is 3 more than 27, not 7 more. 62 − 27 = 35, but 62 − 30 + 7 = 39."
+            },
+            {
+              "option": "27",
+              "text": "Only the extra taken away comes back: 30 − 27 = 3. 62 − 27 = 35, but 62 − 30 + 27 = 59."
+            },
+            {
+              "option": "13",
+              "text": "30 is 3 more than 27, not 13 more. 62 − 27 = 35, but 62 − 30 + 13 = 45."
+            }
+          ],
+          "right": "3. 30 takes away 3 too many, so add 3 back: 62 − 27 = 35 and 62 − 30 + 3 = 35: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has the same answer as 59 − 19, and takes away a ten?",
+          "answer": "60 − 20",
+          "wrong": [
+            {
+              "option": "58 − 20",
+              "text": "58 − 20 = 38, not 40: add the same number to both."
+            },
+            {
+              "option": "61 − 20",
+              "text": "61 − 20 = 41, not 40: add the same number to both."
+            },
+            {
+              "option": "60 − 30",
+              "text": "60 − 30 = 30, not 40: add the same number to both."
+            }
+          ],
+          "right": "60 − 20. Both numbers are 1 more, so the difference stays 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "87 − 68 = ___ − 70",
+          "answer": "89",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "68 became 70, 2 more: the first number must be 2 more too, not less. 87 − 68 = 19, but 85 − 70 = 15."
+            },
+            {
+              "option": "87",
+              "text": "87 − 70 takes away 2 too many. 87 − 68 = 19, but 87 − 70 = 17."
+            },
+            {
+              "option": "91",
+              "text": "With 91: 87 − 68 = 19, but 91 − 70 = 21."
+            }
+          ],
+          "right": "89. 68 gets 2 more, so 87 gets 2 more: 87 − 68 = 19 and 89 − 70 = 19: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says 93 − 38 = 91 − 40. Is Mei right?",
+          "answer": "No: 93 − 38 = 95 − 40",
+          "wrong": [
+            {
+              "option": "Yes: both sides make 55",
+              "text": "91 − 40 = 51, but 93 − 38 = 55."
+            },
+            {
+              "option": "No: 93 − 38 = 91 − 40",
+              "text": "91 − 40 = 51, not 55."
+            },
+            {
+              "option": "No: 93 − 38 = 93 − 40",
+              "text": "93 − 40 = 53, not 55."
+            }
+          ],
+          "right": "No: 93 − 38 = 95 − 40. 38 got 2 more, so 93 must get 2 more: 95 − 40 = 55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To subtract 68 − 27, Mei adds 3 to both numbers. Which subtraction does Mei do, and what is the difference?",
+          "answer": "71 − 30 = 41",
+          "wrong": [
+            {
+              "option": "65 − 30 = 35",
+              "text": "Mei adds 3 to 68 too: 71, not 65."
+            },
+            {
+              "option": "71 − 30 = 31",
+              "text": "71 − 30 = 41, not 31."
+            },
+            {
+              "option": "71 − 30 = 51",
+              "text": "71 − 30 = 41, not 51."
+            }
+          ],
+          "right": "71 − 30 = 41. When both numbers get the same more, the difference stays 41."
+        }
+      ]
+    }
+  ]
+}

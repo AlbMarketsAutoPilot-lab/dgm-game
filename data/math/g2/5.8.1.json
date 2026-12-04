@@ -1,0 +1,149 @@
+{
+  "id": "g2-5.8.1",
+  "number": "5.8.1",
+  "name": "Write the subtraction sentence - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtraction sentences",
+      "text": "Write what there was, take away, then = and what is left. If the start is unknown, the start is the answer, written first. Use the story's numbers and the answer, and check that it is true. An addition is not a subtraction sentence."
+    },
+    {
+      "heading": "Subtraction stories",
+      "text": "Taken away, given away, fell, what is left or how many fewer: subtract. \"Has 12 more than\" says the other has 12 fewer: take away. Two steps: take away the first, then do the second; putting back adds. Break a ten when the ones are too few."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 59 paper boats in a jar. Ana takes out 12. How many paper boats are still in the jar? Which subtraction sentence tells the story?",
+          "answer": "59 − 12 = 47",
+          "wrong": [
+            {
+              "option": "59 − 12 = 48",
+              "text": "59 − 12 = 47, not 48."
+            },
+            {
+              "option": "59 − 12 = 57",
+              "text": "59 − 12 = 47, not 57."
+            },
+            {
+              "option": "59 − 12 = 37",
+              "text": "59 − 12 = 47, not 37."
+            }
+          ],
+          "right": "59 − 12 = 47. Take away the 12: 59 − 12 = 47."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 49 paper boats. Ana has 22 paper boats. How many fewer paper boats does Ana have than Sam? Which subtraction sentence tells the story?",
+          "answer": "49 − 22 = 27",
+          "wrong": [
+            {
+              "option": "49 − 22 = 17",
+              "text": "49 − 22 = 27, not 17."
+            },
+            {
+              "option": "49 − 22 = 28",
+              "text": "49 − 22 = 27, not 28."
+            },
+            {
+              "option": "27 + 22 = 49",
+              "text": "That is an addition sentence; the question asks for a subtraction sentence."
+            }
+          ],
+          "right": "49 − 22 = 27. Compare: 49 − 22 = 27."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There were 81 paper boats on the table. Some fell on the floor. 58 are still on the table. How many paper boats fell? Which subtraction sentence tells the story?",
+          "answer": "81 − 23 = 58",
+          "wrong": [
+            {
+              "option": "81 − 23 = 59",
+              "text": "81 − 23 = 58, not 59."
+            },
+            {
+              "option": "81 − 23 = 68",
+              "text": "81 − 23 = 58, not 68."
+            },
+            {
+              "option": "23 + 58 = 81",
+              "text": "That is an addition sentence; the question asks for a subtraction sentence."
+            }
+          ],
+          "right": "81 − 23 = 58. What fell and what is still there make 81: 81 − 23 = 58."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 75 books. Kai has 18 more books than Lea. How many books does Lea have? Ana writes 75 + 18 = 93. Which subtraction sentence is right?",
+          "answer": "75 − 18 = 57",
+          "wrong": [
+            {
+              "option": "75 − 18 = 58",
+              "text": "75 − 18 = 57, not 58."
+            },
+            {
+              "option": "57 + 18 = 75",
+              "text": "That is an addition sentence; the question asks for a subtraction sentence."
+            },
+            {
+              "option": "75 − 18 = 67",
+              "text": "75 − 18 = 57, not 67."
+            }
+          ],
+          "right": "75 − 18 = 57. Lea has 18 fewer than Kai: 75 − 18 = 57."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some marbles were in a basket. Tao took 36 of them. Now 59 are left in the basket. How many marbles were in the basket at first? Which subtraction sentence tells the story?",
+          "answer": "95 − 36 = 59",
+          "wrong": [
+            {
+              "option": "95 − 36 = 69",
+              "text": "95 − 36 = 59, not 69."
+            },
+            {
+              "option": "95 − 36 = 60",
+              "text": "95 − 36 = 59, not 60."
+            },
+            {
+              "option": "59 − 36 = 23",
+              "text": "That takes the numbers you see away; the story asks how many there were at first: 95."
+            }
+          ],
+          "right": "95 − 36 = 59. Put back the 36 taken: 95 − 36 = 59."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 91 marbles. Tao gives 15 to Ana and 28 to Lea. How many marbles does Tao have left? Which subtraction sentence tells the story?",
+          "answer": "91 − 15 − 28 = 48",
+          "wrong": [
+            {
+              "option": "91 − 15 − 28 = 58",
+              "text": "91 − 15 − 28 = 48, not 58."
+            },
+            {
+              "option": "48 + 15 + 28 = 91",
+              "text": "That is an addition sentence; the question asks for a subtraction sentence."
+            },
+            {
+              "option": "91 − 15 = 76",
+              "text": "That leaves out the 28 given to the second friend."
+            }
+          ],
+          "right": "91 − 15 − 28 = 48. Take away both: 91 − 15 − 28 = 48."
+        }
+      ]
+    }
+  ]
+}

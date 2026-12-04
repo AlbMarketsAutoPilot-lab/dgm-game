@@ -1,0 +1,157 @@
+{
+  "id": "g2-5.2.2",
+  "number": "5.2.2",
+  "name": "Subtract a multiple of 10 from a two-digit number",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Take away tens",
+      "text": "Taking away tens changes only the tens digit; the ones stay. 110 take away 40 is 70 in one jump. When both numbers get 10 more or 10 less, the difference stays the same. \"Fewer than\" twice: take away one, then the other."
+    },
+    {
+      "heading": "Example",
+      "text": "110 take away 30, then 20 more: 80, then **60**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line takes 20 away from 66 in one jump. Where does it land?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "6 tens take away 2 tens is 4 tens: 46, not 56."
+            },
+            {
+              "option": "64",
+              "text": "20 is 2 tens, not 2 ones: 66 − 20 = 46."
+            },
+            {
+              "option": "86",
+              "text": "The jump goes back: take 20 away, do not add it."
+            }
+          ],
+          "right": "46. 6 tens take away 2 tens is 4 tens, and the 6 ones stay: 46.",
+          "pic": {
+            "kind": "open",
+            "start": 66,
+            "steps": [
+              -20
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the tens digit of 66 − 40?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 tens take away 4 tens is 2 tens: 66 − 40 = 26."
+            },
+            {
+              "option": "6",
+              "text": "Taking away tens changes the tens digit: 66 − 40 = 26."
+            },
+            {
+              "option": "1",
+              "text": "6 tens take away 4 tens is 2 tens: 66 − 40 = 26."
+            }
+          ],
+          "right": "2. 66 − 40 = 26: 6 tens take away 4 tens is 2 tens."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has the same answer as 67 − 20?",
+          "answer": "77 − 30",
+          "wrong": [
+            {
+              "option": "67 − 10",
+              "text": "67 − 10 = 57, not 47: both numbers must be 10 more."
+            },
+            {
+              "option": "77 − 10",
+              "text": "77 − 10 = 67, not 47: both numbers must be 10 more."
+            },
+            {
+              "option": "57 − 30",
+              "text": "57 − 30 = 27, not 47: both numbers must be 10 more."
+            }
+          ],
+          "right": "77 − 30. Both numbers are 10 more, so the difference stays 47."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 66 paper boats. Sam gives away 1 bag of 10 paper boats, then 1 more bag of 10. How many paper boats does Sam have now?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "2 bags of 10 are 20: 46, not 36."
+            },
+            {
+              "option": "56",
+              "text": "2 bags of 10 are 20: 46, not 56."
+            },
+            {
+              "option": "47",
+              "text": "66 − 20 = 46, not 47."
+            }
+          ],
+          "right": "46. 2 bags of 10 are 2 tens: 66 − 20 = 46."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "69 − 30 = ___ − 40",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "40 is 10 more than 30, so the first number must be 10 more too, not less. 69 − 30 = 39, but 59 − 40 = 19."
+            },
+            {
+              "option": "69",
+              "text": "69 − 40 takes away 10 too many. 69 − 30 = 39, but 69 − 40 = 29."
+            },
+            {
+              "option": "78",
+              "text": "With 78: 69 − 30 = 39, but 78 − 40 = 38."
+            }
+          ],
+          "right": "79. 69 − 30 = 39, and 39 + 40 = 79: 69 − 30 = 39 and 79 − 40 = 39: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 89 books. Lea has 40 fewer books than Ana. Mei has 10 fewer books than Lea. How many books does Mei have?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "49 is how many Lea has; Mei has 10 fewer."
+            },
+            {
+              "option": "79",
+              "text": "Mei has 10 fewer than Lea, not than Ana: Lea has 49."
+            },
+            {
+              "option": "84",
+              "text": "40 and 10 are tens: take away 5 tens."
+            }
+          ],
+          "right": "39. Two steps: Lea has 89 − 40 = 49, and Mei has 49 − 10 = 39."
+        }
+      ]
+    }
+  ]
+}

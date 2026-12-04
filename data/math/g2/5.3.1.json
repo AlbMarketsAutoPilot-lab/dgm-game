@@ -1,0 +1,183 @@
+{
+  "id": "g2-5.3.1",
+  "number": "5.3.1",
+  "name": "Count on to subtract two-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count on to subtract",
+      "text": "To subtract, start at the smaller number and count on to the bigger one: to the next ten first, then the tens, then the ones. From 64 to 100: 6 to 70, then 30: 36. The jumps together are the difference, and how many more are needed."
+    },
+    {
+      "heading": "Example",
+      "text": "From 64 to 100: **+6, +30**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps go from 12 to 64. What is 64 − 12?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That leaves out the jump of 40: 8 + 40 + 4 = 52."
+            },
+            {
+              "option": "40",
+              "text": "That is only the jump of 40; add all the jumps: 8 + 40 + 4 = 52."
+            },
+            {
+              "option": "64",
+              "text": "64 is where the jumps end; the difference is the jumps: 8 + 40 + 4 = 52."
+            }
+          ],
+          "right": "52. Add the jumps: 8 + 40 + 4 = 52.",
+          "pic": {
+            "kind": "open",
+            "start": 12,
+            "steps": [
+              8,
+              40,
+              4
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 79 − 37, Ana counts on from 37 to the next ten first. How big is that first jump?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "37 + 2 = 39: not yet the ten."
+            },
+            {
+              "option": "4",
+              "text": "37 + 4 = 41: past the ten."
+            },
+            {
+              "option": "10",
+              "text": "37 + 10 = 47: not a ten."
+            }
+          ],
+          "right": "3. 37 + 3 = 40, the next ten; then jump on to 79."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line counts on from 15 to 72. How big is the jump with the question mark?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "5 + 2 + 49 = 56, not 57."
+            },
+            {
+              "option": "40",
+              "text": "5 + 2 + 40 = 47, not 57."
+            },
+            {
+              "option": "57",
+              "text": "57 is all the jumps together; this is one of them."
+            }
+          ],
+          "right": "50. From 15 to 72 is 57: 57 − 7 = 50.",
+          "pic": {
+            "kind": "open",
+            "start": 15,
+            "steps": [
+              5,
+              50,
+              2
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which jumps count on from 39 to 69 and stop on tens?",
+          "answer": "+1, +20, +9",
+          "wrong": [
+            {
+              "option": "+3, +20, +7",
+              "text": "39 + 3 = 42: not a ten."
+            },
+            {
+              "option": "+1, +20, +8",
+              "text": "1 + 20 + 8 = 29: they do not reach 69."
+            },
+            {
+              "option": "+1, +20, +11",
+              "text": "1 + 20 + 11 = 32: they do not reach 69."
+            }
+          ],
+          "right": "+1, +20, +9. 39 + 1 = 40, + 20 = 60, + 9 = 69: 69 − 39 = 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One stop on the open number line has no number. Which number goes there?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "30 − 4 = 26, not 25."
+            },
+            {
+              "option": "34",
+              "text": "The first jump starts at the missing stop: go from 30 the other way, 30 − 4 = 26."
+            },
+            {
+              "option": "16",
+              "text": "30 − 4 = 26, not 16."
+            }
+          ],
+          "right": "26. 30 − 4 = 26; from 26 the jumps reach 79.",
+          "pic": {
+            "kind": "open",
+            "start": 26,
+            "steps": [
+              4,
+              40,
+              9
+            ],
+            "end": true,
+            "hide": [
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 14 books. How many more books does Sam need to have 74?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "Do not count the 14 itself: 6 + 50 + 4 = 60."
+            },
+            {
+              "option": "74",
+              "text": "74 is how many Sam wants. Count on from 14 to 74."
+            },
+            {
+              "option": "70",
+              "text": "Count on from 14: 6 + 50 + 4 = 60, not 70."
+            }
+          ],
+          "right": "60. Count on from 14 to 74: 6 + 50 + 4 = 60."
+        }
+      ]
+    }
+  ]
+}

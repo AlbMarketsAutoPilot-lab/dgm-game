@@ -1,0 +1,188 @@
+{
+  "id": "g2-5.5.1",
+  "number": "5.5.1",
+  "name": "Use compensation to subtract on a number line - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compensation",
+      "text": "To take away a number just under a ten, take away the ten, then add back the extra. 100 take away 29: back 30 to 70, then ahead 1 to 71. On an open number line: a jump back, then a jump ahead, never two jumps back."
+    },
+    {
+      "heading": "Example",
+      "text": "100 take away 29 on an open number line: **back 30, ahead 1**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line subtracts 66 − 17: back 20, then ahead 3. Where does the last jump land?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "The last jump goes ahead, not back: 46 + 3 = 49."
+            },
+            {
+              "option": "46",
+              "text": "That is where the jump back of 20 lands; 20 is 3 more than 17, so jump ahead 3."
+            },
+            {
+              "option": "50",
+              "text": "46 + 3 = 49, not 50."
+            }
+          ],
+          "right": "49. 66 − 20 = 46, then ahead 3: 49.",
+          "pic": {
+            "kind": "open",
+            "start": 66,
+            "steps": [
+              -20,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line jumps back, then ahead. Which number was taken away from 53?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "30 − 2 = 28, not 18."
+            },
+            {
+              "option": "38",
+              "text": "30 − 2 = 28, not 38."
+            },
+            {
+              "option": "32",
+              "text": "The jump of 2 goes ahead, so it gives back 2: 30 − 2 = 28."
+            }
+          ],
+          "right": "28. Back 30, ahead 2: 30 − 2 = 28, so 53 − 28 = 25.",
+          "pic": {
+            "kind": "open",
+            "start": 53,
+            "steps": [
+              -30,
+              2
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai subtracts 59 − 19 with a jump of −20. How far ahead is the jump with the question mark?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "20 − 9 = 11, not 19."
+            },
+            {
+              "option": "11",
+              "text": "20 − 11 = 9, not 19."
+            },
+            {
+              "option": "3",
+              "text": "20 − 3 = 17, not 19."
+            }
+          ],
+          "right": "1. 20 is 1 more than 19, so jump ahead 1: 39 + 1 = 40.",
+          "pic": {
+            "kind": "open",
+            "start": 59,
+            "steps": [
+              -20,
+              1
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One stop on the open number line has no number. Which number goes there?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "87 − 70 = 17, not 7."
+            },
+            {
+              "option": "16",
+              "text": "87 − 70 = 17, not 16."
+            },
+            {
+              "option": "18",
+              "text": "87 − 70 = 17, not 18."
+            }
+          ],
+          "right": "17. 87 − 70 = 17.",
+          "pic": {
+            "kind": "open",
+            "start": 87,
+            "steps": [
+              -70,
+              2
+            ],
+            "end": true,
+            "hide": [
+              1
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which jumps take 28 away from 99 with a jump of tens back, then a jump ahead?",
+          "answer": "−30, +2",
+          "wrong": [
+            {
+              "option": "−30, +8",
+              "text": "30 − 8 = 22, not 28."
+            },
+            {
+              "option": "−40, +2",
+              "text": "40 − 2 = 38, not 28."
+            },
+            {
+              "option": "−30, −2",
+              "text": "30 + 2 = 32, not 28: the second jump goes ahead."
+            }
+          ],
+          "right": "−30, +2. 28 is 2 less than 30: 99 − 30 = 69, ahead 2 is 71."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei subtracts 96 − 38 with a jump of −40, then a jump of −2. Which jump is wrong?",
+          "answer": "The −2: it should be +2",
+          "wrong": [
+            {
+              "option": "The −40: it should be −50",
+              "text": "96 − 50 − 2 = 44, not 58."
+            },
+            {
+              "option": "The −40: it should be −30",
+              "text": "96 − 30 − 2 = 64, not 58."
+            },
+            {
+              "option": "The −2: it should be −8",
+              "text": "96 − 40 − 8 = 48, not 58."
+            }
+          ],
+          "right": "The −2: it should be +2. −40 takes away 2 too many, so the next jump gives 2 back: 56 + 2 = 58."
+        }
+      ]
+    }
+  ]
+}

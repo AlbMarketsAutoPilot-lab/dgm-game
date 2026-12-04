@@ -1,0 +1,150 @@
+{
+  "id": "g2-5.3.2",
+  "number": "5.3.2",
+  "name": "Relate addition and subtraction sentences - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition checks subtraction",
+      "text": "What is left and what was taken make what there was: 36 and 64 make 100, so 100 take away 36 leaves 64. Two parts and their whole make a fact family: two additions and two subtractions. The difference of the two parts does not belong."
+    },
+    {
+      "heading": "Example",
+      "text": "100 take away 36 is 64; check: 64 and 36 make **100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition checks 63 − 36 = 27?",
+          "answer": "27 + 36 = 63",
+          "wrong": [
+            {
+              "option": "27 + 36 = 62",
+              "text": "It is false: 27 + 36 = 63."
+            },
+            {
+              "option": "27 + 36 = 73",
+              "text": "It is false: 27 + 36 = 63."
+            },
+            {
+              "option": "27 + 26 = 53",
+              "text": "It uses 26: what was taken is 36."
+            }
+          ],
+          "right": "27 + 36 = 63. What is left and what was taken make what there was at the start."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three facts of a fact family: 62 − 17 = 45, 62 − 45 = 17, 45 + 17 = 62. Which fact is missing?",
+          "answer": "17 + 45 = 62",
+          "wrong": [
+            {
+              "option": "17 + 45 = 61",
+              "text": "It is false: 17 + 45 = 62, not 61."
+            },
+            {
+              "option": "45 − 17 = 28",
+              "text": "It is true, but it uses 28: the family's numbers are 45, 17 and 62."
+            },
+            {
+              "option": "17 + 45 = 72",
+              "text": "It is false: 17 + 45 = 62, not 72."
+            }
+          ],
+          "right": "17 + 45 = 62. A fact family of 45, 17 and 62 has two additions and two subtractions; this one is not in the list."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "58 + 23 = 81. Use it: 81 − 23 = ___",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "81 take away 23 leaves the other part, not 23. 81 − 23 = 58, not 23."
+            },
+            {
+              "option": "68",
+              "text": "58 + 23 = 81, so the part left is 58. 81 − 23 = 58, not 68."
+            },
+            {
+              "option": "57",
+              "text": "With 57: 81 − 23 = 58, not 57."
+            }
+          ],
+          "right": "58. 58 + 23 = 81, so 81 − 23 = 58.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction fact goes with 45 + 18 = 63?",
+          "answer": "63 − 18 = 45",
+          "wrong": [
+            {
+              "option": "63 − 18 = 55",
+              "text": "It is false: 63 − 18 = 45."
+            },
+            {
+              "option": "63 − 18 = 44",
+              "text": "It is false: 63 − 18 = 45."
+            },
+            {
+              "option": "45 − 18 = 27",
+              "text": "It is true, but it uses 27: the facts use 45, 18 and 63."
+            }
+          ],
+          "right": "63 − 18 = 45. 45 + 18 = 63, so 63 take away one part leaves the other."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai says 66 − 39 = 27. Check with addition: is Kai right?",
+          "answer": "Yes: 39 + 27 = 66",
+          "wrong": [
+            {
+              "option": "No: 39 + 27 = 76",
+              "text": "39 + 27 = 66, not 76: Kai is right."
+            },
+            {
+              "option": "No: 39 + 27 = 65",
+              "text": "39 + 27 = 66, not 65: Kai is right."
+            },
+            {
+              "option": "No: 39 + 27 = 67",
+              "text": "39 + 27 = 66, not 67: Kai is right."
+            }
+          ],
+          "right": "Yes: 39 + 27 = 66. What is left and what was taken must make 66: they do."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which does NOT belong to the fact family of 17, 58 and 75?",
+          "answer": "58 − 17 = 41",
+          "wrong": [
+            {
+              "option": "17 + 58 = 75",
+              "text": "It belongs: it is true and uses 17, 58 and 75."
+            },
+            {
+              "option": "58 + 17 = 75",
+              "text": "It belongs: it is true and uses 17, 58 and 75."
+            },
+            {
+              "option": "75 − 58 = 17",
+              "text": "It belongs: it is true and uses 17, 58 and 75."
+            }
+          ],
+          "right": "58 − 17 = 41. It is true, but it uses 41, not 75."
+        }
+      ]
+    }
+  ]
+}

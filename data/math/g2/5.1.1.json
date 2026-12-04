@@ -1,0 +1,193 @@
+{
+  "id": "g2-5.1.1",
+  "number": "5.1.1",
+  "name": "One less or ten less",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Back on the hundred chart",
+      "text": "One box to the left is 1 less; one row up is 10 less. From a number to a box higher up, count the rows (tens) and the boxes to the left (ones): together they are what is taken away. A box to the right gives 1 back."
+    },
+    {
+      "heading": "Count back",
+      "text": "Back by 10 three times and by 1 twice takes away 3 tens and 2 ones, 32: 100, 90, 80, 70, 69, 68. 10 less changes the tens digit, 1 less the ones digit. A blank at the start: add back all that was taken."
+    },
+    {
+      "heading": "Patterns that go down",
+      "text": "Find what is taken from one number to the next, then keep taking it. 10 less and 1 less takes 11 each time; 10 less and 1 more takes 9. 1 more and 10 more go up, not down."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 66 and count back: 56, 55, 54. Which subtraction did you do?",
+          "answer": "66 − 12",
+          "wrong": [
+            {
+              "option": "66 − 22",
+              "text": "It counts back by 10 only once: 1 ten and 2 ones make 12."
+            },
+            {
+              "option": "66 − 3",
+              "text": "From 66 to 56 is 10 less, not 1 less: 1 ten and 2 ones make 12."
+            },
+            {
+              "option": "66 − 21",
+              "text": "The jumps of 10 are the tens: 1 ten and 2 ones make 12, not 21."
+            }
+          ],
+          "right": "66 − 12. 1 ten and 2 ones less: 66 − 12 = 54."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai says 1 less than 70 is 71. What did Kai do?",
+          "answer": "Kai found 1 more, not 1 less",
+          "wrong": [
+            {
+              "option": "Kai found 10 less, not 1 less",
+              "text": "10 less than 70 is 60, not 71."
+            },
+            {
+              "option": "Kai found 10 more, not 1 less",
+              "text": "10 more than 70 is 80, not 71."
+            },
+            {
+              "option": "Kai found 11 less, not 1 less",
+              "text": "11 less than 70 is 59, not 71."
+            }
+          ],
+          "right": "Kai found 1 more, not 1 less: 1 more than 70 is 71. 1 less than 70 is 69."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction goes from the number shown to the box with the question mark?",
+          "answer": "43 − 11",
+          "wrong": [
+            {
+              "option": "43 − 12",
+              "text": "That lands on 31. 1 row up is 10 less, and 1 box to the left is 1 less: take away 11."
+            },
+            {
+              "option": "43 − 10",
+              "text": "That lands on 33. 1 row up is 10 less, and 1 box to the left is 1 less: take away 11."
+            },
+            {
+              "option": "43 − 21",
+              "text": "That lands on 22. 1 row up is 10 less, and 1 box to the left is 1 less: take away 11."
+            }
+          ],
+          "right": "43 − 11. 1 row up is 10 less, and 1 box to the left is 1 less: 43 − 11 = 32.",
+          "pic": {
+            "kind": "chart",
+            "hide": [
+              31,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60
+            ],
+            "mark": [
+              43
+            ],
+            "to": 60,
+            "from": 31,
+            "ask": 32
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What comes next? 64, 53, 42, 31, ___",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "31 − 1 = 30: the rule is 10 less and 1 less."
+            },
+            {
+              "option": "19",
+              "text": "31 − 11 = 20, not 19."
+            },
+            {
+              "option": "21",
+              "text": "31 − 11 = 20, not 21."
+            }
+          ],
+          "right": "20. Each number is 10 less and 1 less than the one before: 31 − 11 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rule makes the pattern 91, 70, 49, 28?",
+          "answer": "20 less and 1 less each time",
+          "wrong": [
+            {
+              "option": "10 less and 2 less each time",
+              "text": "10 less and 2 less than 91 is 79, not 70."
+            },
+            {
+              "option": "1 less each time",
+              "text": "1 less than 91 is 90, not 70."
+            },
+            {
+              "option": "10 less and 1 more each time",
+              "text": "10 less and 1 more than 91 is 82, not 70."
+            }
+          ],
+          "right": "20 less and 1 less each time. 91 − 21 = 70, 70 − 21 = 49, 49 − 21 = 28."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 10 − 10 − 10 − 1 − 1 − 1 = 32",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "That adds back only the tens; add back 3 ones too. 62 − 10 − 10 − 10 − 1 − 1 − 1 = 29, not 32."
+            },
+            {
+              "option": "38",
+              "text": "The jumps of 10 are tens: add back 3 tens and 3 ones. 38 − 10 − 10 − 10 − 1 − 1 − 1 = 5, not 32."
+            },
+            {
+              "option": "67",
+              "text": "With 67: 67 − 10 − 10 − 10 − 1 − 1 − 1 = 34, not 32."
+            }
+          ],
+          "right": "65. 32 + 33 = 65: 65 − 10 − 10 − 10 − 1 − 1 − 1 = 32.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
