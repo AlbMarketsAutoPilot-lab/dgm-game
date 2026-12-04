@@ -1197,9 +1197,10 @@ rules for M9:
   `src/render/art-g2.ts`: T and O headers, a carry digit or a red box over the tens, the sum under the line, or the
   partial sums (tens, ones, sum) in a panel beside the column so the picture stays wide and readable. Checked at
   390×844, 360×640 and 844×390.
-- **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
+- **The next session** (Grade 2 from Topic 5): its prompt, with every working rule, the owner's decisions and every
+  technical note, is `docs/prompts/MathMode_M9_G2b.md`; the owner's working rules are in "Working rules for every M9
   session" above.
+- **The Grade 2 session before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
