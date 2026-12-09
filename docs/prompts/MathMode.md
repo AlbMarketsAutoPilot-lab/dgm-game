@@ -1276,12 +1276,12 @@ rules for M9:
   blocks were too small beside four long answers and are now drawn in one row. New test check: no **bold** result of
   an introduction is ever an answer.
 - **The next session** (Grade 2 from Topic 10): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2f.md`; the owner's working rules are in "Working rules for every M9
+  technical note, is `docs/prompts/MathMode_M9_G2g.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
-  `docs/prompts/MathMode_M9_G2f.md` (Topic 9, brought up to date as the next session's prompt).
+  `docs/prompts/MathMode_M9_G2f.md` (Topic 9).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
