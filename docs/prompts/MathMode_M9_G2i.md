@@ -1,7 +1,7 @@
-# Math mode, step M9 continued: Grade 2 from Topic 13, prompt for a new session
+# Math mode, step M9 continued: Grade 2 from Topic 12, prompt for a new session
 
-> Prepared on 9 Dec 2026 at the end of the session that built Grade 2 Topic 11 (Topics 1-11: 187 chapters; commit
-> 75b8cf9); updated on 9 Dec 2026 with Grade 2 Topic 12 (Topics 1-12: 204 chapters; its commit is the Topic 12 one)
+> Prepared on 9 Dec 2026 at the end of the session that built Grade 2 Topic 11 (Topics 1-11: 187 chapters; last Topic
+> commit 75b8cf9)
 > on branch `claude/math-M9`. Grade 1 is merged to main (PR #70); Grade 2 is NOT merged and has no PR. The owner's
 > working rules are all in `docs/prompts/MathMode.md` (Step M9, "Working rules for every M9 session", "Pedagogical
 > rules for every exercise"); the block below repeats every one, with the owner's decisions kept in Claude's memory.
@@ -9,8 +9,8 @@
 
 ```text
 Math mode, step M9 of docs/prompts/MathMode.md for "Don't Get Mad!" (repository AlbMarketsAutoPilot-lab/dgm-game):
-GRADE 2, one Topic at a time, from Topic 13 on. Kindergarten (15 Topics, 290 chapters) and Grade 1 (16 Topics,
-275 chapters) are done and merged; Grade 2 Topics 1-12 (204 chapters) are done on claude/math-M9, not merged.
+GRADE 2, one Topic at a time, from Topic 12 on. Kindergarten (15 Topics, 290 chapters) and Grade 1 (16 Topics,
+275 chapters) are done and merged; Grade 2 Topics 1-11 (187 chapters) are done on claude/math-M9, not merged.
 Work on the existing branch claude/math-M9: fetch it from origin and check it out; do not start a new branch from
 main unless I say so. Push only with: git push -u origin claude/math-M9
 NO AUDIO in Grade 2 (no voice clips, no speaker, no "listen" questions; only Kindergarten has a voice).
@@ -20,7 +20,7 @@ READ FIRST, before anything else:
   session", and "Done in M9" (above all the Grade 1 Topics and Grade 2 Topics 1-11, so each new Topic goes further
   than what is there; Grade 1 Topic 16 "Step Up to Grade 2" already previews Grade 2 work).
 - docs/prompts/MathMode_M9_G2i.md (the technical notes, "Building a Topic", the scratchpad scripts, pitfalls).
-- src/math/g2.ts (Topic 12 is the newest pattern), test/math-g2.test.ts, test/math-check.ts, test/math-quiz.test.ts,
+- src/math/g2.ts (Topic 11 is the newest pattern), test/math-g2.test.ts, test/math-check.ts, test/math-quiz.test.ts,
   src/render/art-g2.ts, src/render/art-time.ts, src/render/art-count.ts, src/render/art-place.ts, src/math/g1.ts (what Grade 1 already asks), tools/math/make-gk.mjs.
 - Your memory notes for this repository (memory_list, then read those about Math mode and the owner's feedback).
 
@@ -97,7 +97,7 @@ titles' meaning and say so in the report (Topic 4: "without regrouping" to 4-1, 
 the models to 7-1, the word problems to 7-2, and 7-3 left with none got a created chapter; Topic 10: "without
 regrouping" to 10-3, "with regrouping" to 10-4, and 10-1 left with none got a created chapter). If an image may go on
 below its last chapter, take what is shown as the whole Lesson and say so in the report (Topic 7: 7.8.2; Topic 8:
-8.8.2; Topic 9: 9.6.2, 9.10.1; Topic 10: 10.7.2; Topic 11: 11.6.2; Topic 12: 12.3.1, 12.7.2). If a title is partly hidden in an image and its end is clear from the other titles, complete it and say so in
+8.8.2; Topic 9: 9.6.2, 9.10.1; Topic 10: 10.7.2; Topic 11: 11.6.2). If a title is partly hidden in an image and its end is clear from the other titles, complete it and say so in
 the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
 ```
 
@@ -110,7 +110,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   Within 100" (17, 76898a9), Topic 5 "Subtract Within 100 Using Strategies" (13, 08c31eb), Topic 6 "Fluently Subtract
   Within 100" (15, f93acc7), Topic 7 "More Solving Problems Involving Addition and Subtraction" (12, 7e1e8f5), Topic
   8 "Work with Time and Money" (22, 2387d4a), Topic 9 "Numbers to 1,000" (18, 6af85a4), Topic 10 "Add Within 1,000
-  Using Models and Strategies" (12, c0c8f82), Topic 11 "Subtract Within 1,000 Using Models and Strategies" (12, 75b8cf9), Topic 12 "Measuring Length" (17). Each
+  Using Models and Strategies" (12, c0c8f82), Topic 11 "Subtract Within 1,000 Using Models and Strategies" (12, 75b8cf9). Each
   is recorded in MathMode.md "Done in M9" with what Grade 1 already had.
 - **Settled for Grade 2:** generators for every chapter, word problems and idea chapters too (owner, Topic 1). No audio.
 - **Still open (do not decide alone):** the stand-in rule and the voice credit wording (MathMode.md, "Still to
@@ -157,13 +157,6 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   `steps10`, `countOn10`, `absDig10` (the "smaller digit from the bigger" slip), `story10` (kinds add, join, more,
   three, both: new Grade 2 sentences; the test reads them with `STORY10`), `storyQ10`, `sentQ10`, `missPart10`,
   `balance10` (forms 0-5, sides to 1,000).
-  Topic 12 (measuring length): the `OB12` table (things with their customary and metric units and values), `unit12`,
-  `fit12`, `some12`, `L12(n, u)` ("5 inches"), `rPic12(rnd, u, items)` (a ruler only as long as the things need, 6-10
-  inches or 8-12 centimeters), `rWhy12` (count the spaces from the start), makers per idea: units (`inWhich12`,
-  `unitFor12`, `order12`), estimates (`about12`, `bench12`, `nearOne12`), units and number of units (`rep12`, `conv12`,
-  `bigger12`), rulers (`readR12`, `plusR12`, `wrongR12`, `twoR12` diff/which/sum, `precise12`, `lineUp12`), tools
-  (`toolWhich12`, `toolFor12`, `toolPick12`), comparing (`howMuch12`, `twoStep12`, `lineCmp12`); the `T12` object
-  maps each chapter to its six makers and `T12I` holds the intros.
   Topic 11 (subtract within 1,000): `reg11(a, b)` (`ten` a broken ten, `hund` a broken hundred), `pair11(rnd, ten,
   hund, aH = [3, 8], bH = [1, 3], min = 100)` (two numbers with the breaks asked; digits 1-9, a difference of `min` or
   more with tens and ones not 0), `why11`, `absDig11` (the "smaller digit from the bigger" slip), `difMist11` /
@@ -188,9 +181,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   away, brk)` (src/render/art-place.ts: one number in blocks on the mat, the blocks taken away crossed out; `brk`
   [flat, rod] draws a broken flat as 10 rods and a broken rod as 10 cubes in a dashed outline; 3-4 flats in rows of 2,
   more in rows of 3, so the cubes stay readable on a phone; a case in art-count.ts and "nothing to count" in
-  math-check.ts). Since Topic 12: `ruler` (src/render/art-measure.ts `ruler(unit, to, items)`: an inch or centimeter
-  ruler with whole and half ticks, things above it with dashed lines down from their ends; a case in art-count.ts and
-  "nothing to count" in math-check.ts). `src/render/art-time.ts` (Topic 8): `clock` (face; `hour` must be h + m/60 so the short hand moves),
+  math-check.ts). `src/render/art-time.ts` (Topic 8): `clock` (face; `hour` must be h + m/60 so the short hand moves),
   `digital`, `coins`, and the new `cash` (bills in rows of up to 3, coins under them).
 - `src/ui/quiz.ts`: a question picture above picture answers, upright, takes 32% of the room; a digital clock (`flat`,
   Topic 8) takes 20%, so the clock faces under it stay readable on a 360x640 phone.
@@ -205,9 +196,8 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
 - Since Topic 8, a Topic's checks can be one function (`checkT8(q)`: returns true when it knows the question and
   checked it, null otherwise) called at the top of `checkG2`, before the story branch; Topic 10's is `checkT10`,
   Topic 11's `checkT11` (with `checkG2`'s id test for `g2-11.`: it must return non-null; it also checks that a
-  `placeSub` picture's breaks match the numbers and that the crossed-out blocks exist); Topic 12's `checkT12` (id test `g2-12.`;
-  its `REAL12` table holds real lengths, so every estimate and unit is checked); write Topic 13's the same way
-  (`checkT13`, with an id test for `g2-13.`), with patterns specific enough to match no older question. The heavy test also checks, from Topic 8 on,
+  `placeSub` picture's breaks match the numbers and that the crossed-out blocks exist); write Topic 12's the same way
+  (`checkT12`, with an id test for `g2-12.`), with patterns specific enough to match no older question. The heavy test also checks, from Topic 8 on,
   that an intro's amounts of money (other than a coin's or bill's own value) are in no question or answer, and that
   an intro's times are never both in a question and its answer (whole matches: "$2" is not in "$20").
 - Topic 9: `checkG2(q, id)` takes the chapter id; for `g2-9.` chapters `checkT9(q)` must know every question (not
@@ -323,10 +313,6 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   taken (`2 * b === a`): guard such cases and give one extra candidate ("That is every block").
 - Topic 11: an intro made of two long parts passed 880 letters (933): merge the parts into one and shorten.
 - Topic 11: a mat with 5-9 flats in one row left the cubes tiny on a 390x844 phone; flats in rows of 2 or 3 fixed it.
-- Topic 12: an answer longer than 14 letters puts the 4 answers in one column (`src/ui/quiz.ts`), and the picture above
-  shrinks on a 360x640 phone: keep answers with a picture short ("Pencil, by 4", "Read the end"). A ruler drawn to
-  15 every time left the things thin: draw it only as long as the question needs.
-- Topic 12: "foot" and "feet" (one and many): compare unit codes in the test, not the words.
 
 ## Scratchpad scripts (rewrite them in the new session's scratchpad; they import from /home/user/dgm-game)
 
