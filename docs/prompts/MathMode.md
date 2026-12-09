@@ -1313,12 +1313,13 @@ rules for M9:
   blocks taken away crossed out; a broken flat is drawn as 10 rods and a broken rod as 10 cubes in a dashed outline.
   Seen at 390x844, 360x640 and 844x390: on an upright phone the cubes were small beside 5 to 9 flats in one row, so 3
   or 4 flats now stand in rows of 2 and more in rows of 3.
-- **The next session** (Grade 2 from Topic 11): its prompt is `docs/prompts/MathMode_M9_G2h.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **The next session** (Grade 2 from Topic 12): its prompt is `docs/prompts/MathMode_M9_G2i.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
-  `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10).
+  `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10),
+  `docs/prompts/MathMode_M9_G2h.md` (Topic 11).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
