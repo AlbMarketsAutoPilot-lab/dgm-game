@@ -97,7 +97,7 @@ export type CountPic =
   | { kind: "share"; s: Share }
   | { kind: "shares"; items: Share[] }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
-  | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
+  | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number; by?: number }
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number }
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
   | { kind: "bar"; parts: number[]; ask: number }
@@ -606,16 +606,18 @@ function array(t: Thing, rows: number, cols: number, cover = 0): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An array of ${NAME[t][1]}: ${rows} ${rows === 1 ? "row" : "rows"} of ${cols}${cover ? `, the last ${cover === 1 ? "row" : `${cover} rows`} under a card` : ""}.">${s}</svg>`;
 }
 
-/** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
- * empty box under the tick of `box` (none when it is off the line), a gold dot on `dot` (Grade 1: the nearest ten). */
-function line(from: number, to: number, labels: number[], box: number, dot?: number): string {
-  const step = 34, W = (to - from) * step + 76, H = 92, y = 34, x = (n: number) => 38 + (n - from) * step;
+/** A number line from `from` to `to`: a tick for each number (Grade 2 Topic 9: each `by`, 5, 10 or 100), the numbers of
+ * `labels` written under their ticks, an empty box under the tick of `box` (none when it is off the line), a gold dot on
+ * `dot` (Grade 1: the nearest ten). */
+function line(from: number, to: number, labels: number[], box: number, dot?: number, by = 1): string {
+  const step = by > 1 ? 40 : 34, W = ((to - from) / by) * step + 76, H = 92, y = 34, x = (n: number) => 38 + ((n - from) / by) * step;
+  const fs = by > 1 ? Math.max(16, Math.round(W / 20)) : 16; // a long line shrinks on a phone: its labels grow with it
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
-  for (let n = from; n <= to; n++) {
+  for (let n = from; n <= to; n += by) {
     s += `<path d="M${x(n)} ${y - 8}V${y + 8}" ${S2}/>`;
     if (n === box) s += `<circle cx="${x(n)}" cy="${y}" r="5" fill="${C.gold}" ${S2} stroke-width="1.4"/><rect x="${x(n) - 14}" y="${y + 16}" width="28" height="26" rx="4" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
-    else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${n}</text>`;
+    else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
     if (n === dot) s += `<circle cx="${x(n)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   }
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")}${dot !== undefined ? ` and a dot on ${dot}` : ""}${box >= from && box <= to ? " and an empty box" : ""}.">${s}</svg>`;
@@ -740,7 +742,7 @@ export function countPic(p: CountPic): string {
     case "share": return share(p.s);
     case "shares": return shares(p.items);
     case "place": return place(p.h, p.t, p.o, p.tall);
-    case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
+    case "line": return line(p.from, p.to, p.labels, p.box, p.dot, p.by);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
     case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
     case "bar": return bar(p.parts, p.ask);

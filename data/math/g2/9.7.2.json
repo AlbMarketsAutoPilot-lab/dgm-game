@@ -1,0 +1,155 @@
+{
+  "id": "g2-9.7.2",
+  "number": "9.7.2",
+  "name": "Count forward and backward by fives, tens, and hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting back",
+      "text": "Counting back takes away the same amount each time: 5, 10 or 100. Back by tens, only the tens digit goes down, until 0 tens: then the hundreds digit goes down and the tens become 9. Back by fives from a hundred: 200, 195. Back, then on: do one part at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 185. Count back 4 tens: 175, 165, 155, 145. **Each jump back takes 10 away.** By fives from 120: 125, 130."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by fives: 675, 680, 685, ___",
+          "answer": "690",
+          "wrong": [
+            {
+              "option": "790",
+              "text": "That adds 100. 685 + 5 = 690."
+            },
+            {
+              "option": "700",
+              "text": "That skips two numbers. 685 + 5 = 690."
+            },
+            {
+              "option": "695",
+              "text": "That skips a number. 685 + 5 = 690."
+            }
+          ],
+          "right": "690. 685 + 5 = 690.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count back by tens: 787, 777, 767, ___",
+          "answer": "757",
+          "wrong": [
+            {
+              "option": "766",
+              "text": "That counts by 1. 767 − 10 = 757."
+            },
+            {
+              "option": "747",
+              "text": "That skips a number. 767 − 10 = 757."
+            },
+            {
+              "option": "657",
+              "text": "That takes away 100. 767 − 10 = 757."
+            }
+          ],
+          "right": "757. 767 − 10 = 757.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back by hundreds: 648, 548, 448, ___",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "248",
+              "text": "That skips a number. 448 − 100 = 348."
+            },
+            {
+              "option": "148",
+              "text": "That skips two numbers. 448 − 100 = 348."
+            },
+            {
+              "option": "447",
+              "text": "That counts by 1. 448 − 100 = 348."
+            }
+          ],
+          "right": "348. 448 − 100 = 348.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count back by fives: 510, 505, 500, ___",
+          "answer": "495",
+          "wrong": [
+            {
+              "option": "595",
+              "text": "The hundreds digit goes down too. 500 − 5 = 495."
+            },
+            {
+              "option": "490",
+              "text": "That counts by 10. 500 − 5 = 495."
+            },
+            {
+              "option": "499",
+              "text": "That counts by 1. 500 − 5 = 495."
+            }
+          ],
+          "right": "495. 500 − 5 = 495.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count back by tens: 728, 718, 708, ___",
+          "answer": "698",
+          "wrong": [
+            {
+              "option": "798",
+              "text": "The hundreds digit goes down too. 708 − 10 = 698."
+            },
+            {
+              "option": "678",
+              "text": "That skips two numbers. 708 − 10 = 698."
+            },
+            {
+              "option": "688",
+              "text": "That skips a number. 708 − 10 = 698."
+            }
+          ],
+          "right": "698. 708 − 10 = 698.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 856. Count back 3 hundreds, then forward 2 fives. Where do you stop?",
+          "answer": "566",
+          "wrong": [
+            {
+              "option": "546",
+              "text": "After the hundreds, count forward, not back. Back by hundreds: 756, 656, 556. Then on by fives: 561, 566."
+            },
+            {
+              "option": "558",
+              "text": "Each five is 5, not 1. Back by hundreds: 756, 656, 556. Then on by fives: 561, 566."
+            },
+            {
+              "option": "836",
+              "text": "Each hundred is 100, not 10. Back by hundreds: 756, 656, 556. Then on by fives: 561, 566."
+            }
+          ],
+          "right": "566. Back by hundreds: 756, 656, 556. Then on by fives: 561, 566.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

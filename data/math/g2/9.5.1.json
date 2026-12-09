@@ -1,0 +1,158 @@
+{
+  "id": "g2-9.5.1",
+  "number": "9.5.1",
+  "name": "Regroup hundreds, tens, and ones - ways to make a number",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ways to make a number",
+      "text": "Take 1 hundred apart into 10 tens, or 1 ten apart into 10 ones: the number stays the same. 2 hundreds taken apart are 20 tens. A way is wrong if a hundred becomes only 1 ten, or a ten only 1 one. 10 rods traded for a flat: 1 flat more and 10 rods fewer."
+    },
+    {
+      "heading": "Example",
+      "text": "175 is 1 hundred, 7 tens and 5 ones. Take the hundred apart: it is also **17 tens and 5 ones**. Take a ten apart: 1 hundred, 6 tens and 15 ones."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "212 is 2 hundreds, 1 ten and 2 ones. It is also 1 hundred, ___ tens and 2 ones.",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 hundred was taken apart, so there are 10 more tens. 1 hundred is 10 tens: 1 hundred and 11 tens make 212."
+            },
+            {
+              "option": "2",
+              "text": "1 hundred is 10 tens, not 1 ten. 1 hundred is 10 tens: 1 hundred and 11 tens make 212."
+            },
+            {
+              "option": "21",
+              "text": "Only 1 hundred was taken apart. 1 hundred is 10 tens: 1 hundred and 11 tens make 212."
+            }
+          ],
+          "right": "11. 1 hundred is 10 tens: 1 hundred and 11 tens make 212.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "626 is 6 hundreds, 2 tens and 6 ones. It is also 6 hundreds, 1 ten and ___ ones.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "1 ten was taken apart, so there are 10 more ones. 1 ten is 10 ones: 1 ten and 16 ones make 26, so it is still 626."
+            },
+            {
+              "option": "7",
+              "text": "1 ten is 10 ones, not 1 one. 1 ten is 10 ones: 1 ten and 16 ones make 26, so it is still 626."
+            },
+            {
+              "option": "26",
+              "text": "Only 1 ten was taken apart. 1 ten is 10 ones: 1 ten and 16 ones make 26, so it is still 626."
+            }
+          ],
+          "right": "16. 1 ten is 10 ones: 1 ten and 16 ones make 26, so it is still 626.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is another way to make 886?",
+          "answer": "7 hundreds, 18 tens and 6 ones",
+          "wrong": [
+            {
+              "option": "8 hundreds, 18 tens and 6 ones",
+              "text": "The hundred was not taken away: this makes 986."
+            },
+            {
+              "option": "7 hundreds, 9 tens and 6 ones",
+              "text": "1 hundred is 10 tens, not 1 ten: this makes 796."
+            },
+            {
+              "option": "7 hundreds, 8 tens and 16 ones",
+              "text": "1 hundred is 100 ones, not 10 ones: this makes 796."
+            }
+          ],
+          "right": "7 hundreds, 18 tens and 6 ones. 1 hundred was traded for 10 tens: 700 + 180 + 6 = 886."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Trade 10 rods for 1 flat. How many flats, rods and cubes are there then?",
+          "answer": "3 flats, 3 rods and 4 cubes",
+          "wrong": [
+            {
+              "option": "3 flats, 12 rods and 4 cubes",
+              "text": "Trade 10 rods, not 1 rod. 10 of the 13 rods become 1 flat: 3 flats, 3 rods and the same 4 cubes, 334."
+            },
+            {
+              "option": "3 flats, 13 rods and 4 cubes",
+              "text": "The 10 rods are traded away. 10 of the 13 rods become 1 flat: 3 flats, 3 rods and the same 4 cubes, 334."
+            },
+            {
+              "option": "2 flats, 3 rods and 4 cubes",
+              "text": "The 10 rods become a new flat. 10 of the 13 rods become 1 flat: 3 flats, 3 rods and the same 4 cubes, 334."
+            }
+          ],
+          "right": "3 flats, 3 rods and 4 cubes. 10 of the 13 rods become 1 flat: 3 flats, 3 rods and the same 4 cubes, 334.",
+          "pic": {
+            "kind": "place",
+            "h": 2,
+            "t": 13,
+            "o": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "588 = 3 hundreds + ___ tens + 8 ones",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "2 hundreds are missing, not 1: 20 more tens. 2 hundreds are 20 tens: 300 + 280 + 8 = 588."
+            },
+            {
+              "option": "10",
+              "text": "Each hundred is 10 tens, not 1 ten. 2 hundreds are 20 tens: 300 + 280 + 8 = 588."
+            },
+            {
+              "option": "8",
+              "text": "2 hundreds were taken apart into tens. 2 hundreds are 20 tens: 300 + 280 + 8 = 588."
+            }
+          ],
+          "right": "28. 2 hundreds are 20 tens: 300 + 280 + 8 = 588.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT a way to make 591?",
+          "answer": "4 hundreds, 10 tens and 1 one",
+          "wrong": [
+            {
+              "option": "4 hundreds, 18 tens and 11 ones",
+              "text": "This one makes 591."
+            },
+            {
+              "option": "5 hundreds, 9 tens and 1 one",
+              "text": "This one makes 591."
+            },
+            {
+              "option": "5 hundreds, 8 tens and 11 ones",
+              "text": "This one makes 591."
+            }
+          ],
+          "right": "4 hundreds, 10 tens and 1 one. It makes 501: 1 hundred is 10 tens, not 1 ten."
+        }
+      ]
+    }
+  ]
+}

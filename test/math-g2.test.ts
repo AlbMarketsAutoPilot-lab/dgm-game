@@ -339,13 +339,155 @@ function checkT8(q: Question): boolean | null {
   return null;
 }
 
-function checkG2(q: Question): boolean {
+// ---- Topic 9 (numbers to 1,000): every answer worked out again from the words, the numbers and the picture ----
+const UNIT9: Record<string, number> = { hundred: 100, hundreds: 100, ten: 10, tens: 10, one: 1, ones: 1, flat: 100, flats: 100, rod: 10, rods: 10, cube: 1, cubes: 1, fives: 5 };
+/** The value of "3 hundreds, 12 tens and 4 ones", "1 flat, 2 rods and 3 cubes", "300 + 40 + 5" or "47". */
+const val9 = (s: string) => { let v = 0; for (const m of s.matchAll(/(\d+)(?: (hundreds?|tens?|ones?|flats?|rods?|cubes?|fives))?/g)) v += N(m[1]) * (m[2] ? UNIT9[m[2]] : 1); return v; };
+const ONES9 = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS9 = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+/** Number words to 1,000, strictly ("seventy hundred" is no number: NaN). */
+function words9(s: string): number {
+  if (s === "one thousand") return 1000;
+  const small = (w: string): number => { if (!w) return 0; const i = ONES9.indexOf(w); if (i > 0) return i; const j = TENS9.indexOf(w); if (j >= 2) return 10 * j; const m = /^(\w+)-(\w+)$/.exec(w); if (m && TENS9.indexOf(m[1]) >= 2 && ONES9.indexOf(m[2]) >= 1 && ONES9.indexOf(m[2]) <= 9) return 10 * TENS9.indexOf(m[1]) + ONES9.indexOf(m[2]); return NaN; };
+  const m = /^(\w+) hundred(?: (.+))?$/.exec(s);
+  if (!m) return small(s);
+  const h = ONES9.indexOf(m[1]);
+  return h >= 1 && h <= 9 ? 100 * h + small(m[2] ?? "") : NaN;
+}
+const PL9: Record<string, number> = { hundreds: 0, tens: 1, ones: 2 };
+const dig9 = (n: number | string, place: string) => N(String(n)[PL9[place]]);
+const placeOf9 = (p: CountPic | undefined) => { if (p?.kind !== "place") throw new Error("no blocks"); return 100 * p.h + 10 * p.t + p.o; };
+/** What "___ tens" stands for in "588 = 3 hundreds + ___ tens + 8 ones": the whole less the other parts, in that unit. */
+const blank9 = (whole: number, parts: string) => { const u = /___(?: (\w+))?/.exec(parts)!, U = u[1] ? UNIT9[u[1]] : 1, rest = whole - val9(parts.replace(/___(?: \w+)?/, "")); expect(rest % U, parts).toBe(0); return rest / U; };
+const RULE9: Record<string, number> = { "Count by fives": 5, "Count by tens": 10, "Count by hundreds": 100, "Count back by fives": -5, "Count back by tens": -10, "Count back by hundreds": -100 };
+const STEP9: Record<string, number> = { ones: 1, fives: 5, tens: 10, hundreds: 100 };
+const cmp9 = (o: string) => { const m = /^(\d+) ([<>=]) (\d+)$/.exec(o)!; const [a, b] = [N(m[1]), N(m[3])]; return m[2] === ">" ? a > b : m[2] === "<" ? a < b : a === b; };
+
+function checkT9(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => N(o) === n); };
+  let m: RegExpExecArray | null;
+  // 9-1 trading and counting on
+  if ((m = /^([^=_]+) = ___ (hundreds|tens|ones)$/.exec(Q))) { const v = val9(m[1]); expect(v % UNIT9[m[2]]).toBe(0); return is(v / UNIT9[m[2]]); }
+  if ((m = /^Which is the same as (\d+) tens\?$/.exec(Q))) return exactlyOne((o) => val9(o) === 10 * N(m![1]));
+  if ((m = /^Count (back )?by (ones|fives|tens|hundreds): ([\d, _]+)$/.exec(Q))) {
+    const s = (m[1] ? -1 : 1) * STEP9[m[2]], l = m[3].split(", "), k = l.indexOf("___"), first = l.findIndex((x) => x !== "___"), a = N(l[first]) - first * s;
+    expect(l.filter((x) => x === "___").length).toBe(1);
+    l.forEach((x, i) => { if (x !== "___") expect(N(x), Q).toBe(a + i * s); });
+    return is(a + k * s);
+  }
+  if ((m = /^Start at (\d+)\. Count forward (.+), then (.+)\. Where do you stop\?$/.exec(Q))) return is(N(m[1]) + val9(m[2]) + val9(m[3]));
+  if ((m = /^Start at (\d+)\. Count back (.+), then forward (.+)\. Where do you stop\?$/.exec(Q))) return is(N(m[1]) - val9(m[2]) + val9(m[3]));
+  if ((m = /^Start at (\d+)\. Count forward by tens to (\d+)\. How many tens do you count\?$/.exec(Q))) { expect((N(m[2]) - N(m[1])) % 10).toBe(0); return is((N(m[2]) - N(m[1])) / 10); }
+  if ((m = /^Start at (\d+)\. Count forward (\d+) more\. Where do you stop\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  // 9-2 blocks and digits
+  if (Q === "Which number do these blocks show?" || Q === "Count the blocks. Which number do they show?") return is(placeOf9(p));
+  if ((m = /^Which blocks make (\d+)\?$/.exec(Q))) { const op = q.optionPics as Record<string, CountPic>; for (const o of opts) expect(val9(o), o).toBe(placeOf9(op[o])); return exactlyOne((o) => placeOf9(op[o]) === N(m![1])); }
+  if ((m = /^Add (.+) to these blocks\. Which number do they show now\?$/.exec(Q))) return is(placeOf9(p) + val9(m[1]));
+  if ((m = /^How many more rods do the blocks need to show (\d+)\?$/.exec(Q))) { const d = N(m[1]) - placeOf9(p); expect(d % 10).toBe(0); return is(d / 10); }
+  if ((m = /^(\w+) shows (\d+) with only (.+) and (.+)\. How many rods does \1 need\?$/.exec(Q))) { const d = N(m[2]) - val9(m[3]) - val9(m[4]); expect(d % 10).toBe(0); return is(d / 10); }
+  if ((m = /^In (\d+), which digit is in the (\w+) place\?$/.exec(Q))) return is(dig9(m[1], m[2]));
+  if ((m = /^(\w+) writes a number with (.+)\. Which number is it\?$/.exec(Q))) { const c = [...m[2].matchAll(/(\d) in the (\w+) place/g)]; expect(c.length).toBe(3); return is(c.reduce((v, x) => v + N(x[1]) * [100, 10, 1][PL9[x[2]]], 0)); }
+  if ((m = /^Which number has (an? \d (?:in the \w+ place|worth \d+)) and (an? \d (?:in the \w+ place|worth \d+))\?$/.exec(Q))) {
+    const clue = (c: string) => { const x = /^an? (\d) (?:in the (\w+) place|worth (\d+))$/.exec(c)!; expect(x[0].startsWith(x[1] === "8" ? "an " : "a ")).toBe(true); return (o: string) => (x[2] ? dig9(o, x[2]) === N(x[1]) : [0, 1, 2].some((i) => N(o[i]) === N(x[1]) && N(x[1]) * [100, 10, 1][i] === N(x[3]))); };
+    const [c1, c2] = [clue(m[1]), clue(m[2])];
+    return exactlyOne((o) => c1(o) && c2(o));
+  }
+  if ((m = /^Change the (\w+) digit of (\d+) to (\d)\. Which number do you get\?$/.exec(Q))) { const d = m[2].split(""); d[PL9[m[1]]] = m[3]; return is(N(d.join(""))); }
+  if ((m = /^I am a 3-digit number\. My hundreds digit is (\d)\. (.+) What number am I\?$/.exec(Q))) {
+    const h = N(m[1]), d: Record<string, number> = { hundreds: h };
+    for (const x of m[2].matchAll(/My (\w+) digit is (?:(\d+) more than my hundreds digit|(0))\./g)) d[x[1]] = x[3] ? 0 : h + N(x[2]);
+    expect(Object.keys(d).sort()).toEqual(["hundreds", "ones", "tens"]);
+    return is(100 * h + 10 * d.tens + d.ones);
+  }
+  if ((m = /^Use the cards (\d), (\d), (\d) and (\d) to make the (greatest|least) 3-digit number\. Which digit is in the (\w+) place\?$/.exec(Q))) {
+    const cs = [1, 2, 3, 4].map((i) => N(m![i])).sort((x, y) => (m![5] === "greatest" ? y - x : x - y)).slice(0, 3);
+    expect(new Set(opts).size).toBe(4);
+    return is(cs[PL9[m[6]]]);
+  }
+  // 9-3 values; to and from a number
+  if ((m = /^Which digit in (\d+) has the greatest value\?$/.exec(Q))) return exactlyOne((o) => o === `The ${m![1][0]}`);
+  if ((m = /^(\d+) is the value of which digit in (\d+)\?$/.exec(Q))) { const v = N(m[1]); return exactlyOne((o) => [0, 1, 2].some((i) => m![2][i] === o && N(o) * [100, 10, 1][i] === v)); }
+  if ((m = /^What is the total value of the two (\d)s in (\d+)\?$/.exec(Q))) { const at = [0, 1, 2].filter((i) => m![2][i] === m![1]); expect(at.length).toBe(2); return is(at.reduce((v, i) => v + N(m![1]) * [100, 10, 1][i], 0)); }
+  if ((m = /^How much more is the (\d) in (\d+) worth than the \1 in (\d+)\?$/.exec(Q))) {
+    const w = (n: string) => { const at = [0, 1, 2].filter((i) => n[i] === m![1]); expect(at.length).toBe(1); return N(m![1]) * [100, 10, 1][at[0]]; };
+    return is(w(m[2]) - w(m[3]));
+  }
+  if ((m = /^In (\d+), how much more is the first (\d) worth than the last \2\?$/.exec(Q))) { const at = [0, 1, 2].filter((i) => m![1][i] === m![2]); expect(at.length).toBe(2); return is(N(m[2]) * ([100, 10, 1][at[0]] - [100, 10, 1][at[1]])); }
+  if ((m = /^(.+) make which number\?$/.exec(Q))) return is(val9(m[1]));
+  if ((m = /^(\d+) = (.*___.*)$/.exec(Q))) return is(blank9(N(m[1]), m[2]));
+  if ((m = /^(.*___.*) = (\d+)$/.exec(Q))) return is(blank9(N(m[2]), m[1]));
+  if ((m = /^([^_]+) = ___$/.exec(Q))) return is(val9(m[1]));
+  // 9-4 expanded form and words
+  if ((m = /^Which is NOT equal to (\d+)\?$/.exec(Q))) return exactlyOne((o) => val9(o) !== N(m![1]));
+  if ((m = /^Which is the same as (\d+)\?$/.exec(Q))) return exactlyOne((o) => val9(o) === N(m![1]));
+  if ((m = /^A book has ([a-z -]+) pages\. How many pages is that\?$/.exec(Q)) || (m = /^\w+ counts ([a-z -]+) beads\. How many beads is that\?$/.exec(Q))) return is(words9(m[1]));
+  if ((m = /^(\w+) writes ([a-z -]+) as (\d+)\. What should \1 write\?$/.exec(Q))) { expect(N(m[3])).not.toBe(words9(m[2])); return is(words9(m[2])); }
+  if ((m = /^How many zeros does ([a-z -]+) have when you write it with digits\?$/.exec(Q))) return is(String(words9(m[1])).split("").filter((d) => d === "0").length);
+  if ((m = /^Which number is (ten|one hundred) more than ([a-z -]+)\?$/.exec(Q))) return is(words9(m[2]) + (m[1] === "ten" ? 10 : 100));
+  if ((m = /^\w+ writes ([a-z -]+) with digits\. Which digit is in the (\w+) place\?$/.exec(Q))) return is(dig9(words9(m[1]), m[2]));
+  if ((m = /^Which word is missing\? (\d+) is ___ hundred(.*)\.$/.exec(Q))) return exactlyOne((o) => words9(`${o} hundred${m![2]}`) === N(m![1]));
+  if ((m = /^\w+ writes (\d+) in words\. Which words are right\?$/.exec(Q))) return exactlyOne((o) => words9(o) === N(m![1]));
+  if ((m = /^Which words are missing\? (\d+) is (\w+) hundred ___\.$/.exec(Q))) return exactlyOne((o) => words9(`${m![2]} hundred ${o}`) === N(m![1]));
+  if ((m = /^Which words name the number (\d+) more than (\d+)\?$/.exec(Q))) return exactlyOne((o) => words9(o) === N(m![1]) + N(m![2]));
+  if ((m = /^Which words name ([\d +]+)\?$/.exec(Q))) return exactlyOne((o) => words9(o) === val9(m![1]));
+  if (Q === "Which number name has a mistake?") return exactlyOne((o) => { const [d, w] = o.split(" is "); return words9(w) !== N(d); });
+  // 9-5 regrouping
+  if ((m = /^(\d+) is (.+)\. It is also (.+)\.$/.exec(Q))) { expect(val9(m[2])).toBe(N(m[1])); return is(blank9(N(m[1]), m[3])); }
+  if ((m = /^Which is (another|NOT a) way to make (\d+)\?$/.exec(Q))) { for (const o of opts) expect(/^\d+ hundreds?, \d+ tens? and \d+ ones?$/.test(o), o).toBe(true); return exactlyOne((o) => (val9(o) === N(m![2])) === (m![1] === "another")); }
+  if (Q === "Trade 10 rods for 1 flat. How many flats, rods and cubes are there then?") {
+    if (p?.kind !== "place") throw new Error("no blocks");
+    return exactlyOne((o) => { const x = /^(\d+) flats?, (\d+) rods? and (\d+) cubes?$/.exec(o)!; return N(x[1]) === p.h + 1 && N(x[2]) === p.t - 10 && N(x[3]) === p.o; });
+  }
+  // 9-6 counting on
+  if ((m = /^Which number comes right after (\d+)\?$/.exec(Q))) return is(N(m[1]) + 1);
+  if ((m = /^Which numbers are missing\? (\d+), ___, ___, (\d+)$/.exec(Q))) { const a = N(m[1]); expect(N(m[2])).toBe(a + 3); return exactlyOne((o) => o === `${a + 1} and ${a + 2}`); }
+  if ((m = /^Count by tens: ([\d, ]+)\. Which digit changes each time\?$/.exec(Q))) { const l = m[1].split(", ").map(N); l.forEach((x, i) => { if (i) { expect(x - l[i - 1]).toBe(10); expect(Math.floor(x / 100)).toBe(Math.floor(l[0] / 100)); } }); return exactlyOne((o) => o === "The tens digit"); }
+  if ((m = /^What number is (\d+) tens more than (\d+)\?$/.exec(Q))) return is(N(m[2]) + 10 * N(m[1]));
+  if (Q === "Which list counts by tens?") return exactlyOne((o) => { const l = o.split(", ").map(N); return l.every((x, i) => !i || x - l[i - 1] === 10); });
+  if ((m = /^Count by tens from (\d+) to (\d+)\. Which number do you NOT say\?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[2])]; return exactlyOne((o) => !(N(o) > a && N(o) <= b && (N(o) - a) % 10 === 0)); }
+  // 9-7 number lines, rules, skip-counting
+  if ((m = /^The number line counts by (fives|tens|hundreds)\. Which number goes in the box\?$/.exec(Q)) || Q === "The ticks count by the same number. Which number goes in the box?") {
+    if (p?.kind !== "line" || !p.by) throw new Error("no number line");
+    if (m) expect(p.by).toBe(STEP9[m[1]]); else expect(p.labels.length).toBeGreaterThanOrEqual(2);
+    for (const x of [...p.labels, p.box]) expect((x - p.from) % p.by).toBe(0);
+    expect(p.box > p.from - 1 && p.box <= p.to && !p.labels.includes(p.box)).toBe(true);
+    return is(p.box);
+  }
+  if ((m = /^What is the rule\? ([\d, ]+)$/.exec(Q))) { const l = m[1].split(", ").map(N), d = l[1] - l[0]; l.forEach((x, i) => { if (i) expect(x - l[i - 1]).toBe(d); }); return exactlyOne((o) => RULE9[o] === d); }
+  if ((m = /^Start at (\d) and count by (fives|tens)\. Which number do you say\?$/.exec(Q))) { const [s, st] = [N(m[1]), STEP9[m[2]]]; return exactlyOne((o) => N(o) >= s && (N(o) - s) % st === 0); }
+  // 9-8, 9-9 comparing and ordering
+  if (Q === "Which comparison is true?") return exactlyOne(cmp9);
+  if ((m = /^Which number is (greater|less) than (\d+)\?$/.exec(Q))) return exactlyOne((o) => (m![1] === "greater" ? N(o) > N(m![2]) : N(o) < N(m![2])));
+  if ((m = /^Which number is the (greatest|least)\?$/.exec(Q))) { const l = opts.map(N); return exactlyOne((o) => N(o) === (m![1] === "greatest" ? Math.max(...l) : Math.min(...l))); }
+  if ((m = /^Which digit makes (\d)___(\d) > (\d+) true\?$/.exec(Q))) return exactlyOne((o) => N(`${m![1]}${o}${m![2]}`) > N(m![3]));
+  if ((m = /^Which number is between (\d+) and (\d+)\?$/.exec(Q))) return exactlyOne((o) => N(o) > N(m![1]) && N(o) < N(m![2]));
+  if ((m = /^Which list is in order from (least to greatest|greatest to least)\?$/.exec(Q))) {
+    const bagOf = (o: string) => bag(o.split(", ").map(N));
+    for (const o of opts) expect(bagOf(o)).toBe(bagOf(q.answer));
+    return exactlyOne((o) => { const l = o.split(", ").map(N); return l.every((x, i) => !i || (m![1] === "least to greatest" ? x > l[i - 1] : x < l[i - 1])); });
+  }
+  if ((m = /^Put ([\d, ]+) in order from least to greatest\. Which number comes second\?$/.exec(Q))) return is(m[1].split(", ").map(N).sort((x, y) => x - y)[1]);
+  if ((m = /^These numbers are in order from least to greatest: (\d+), ___, (\d+), (\d+)\. Which number can go in the blank\?$/.exec(Q))) { expect(N(m[2]) < N(m[3])).toBe(true); return exactlyOne((o) => N(o) > N(m![1]) && N(o) < N(m![2])); }
+  // 9-10 skip-counting stories
+  if ((m = /^(\w+) has (\d+) beads\. \1 adds 10 beads each day for (\d+) days\. How many beads does \1 have then\?$/.exec(Q))) return is(N(m[2]) + 10 * N(m[3]));
+  if ((m = /^A library has (\d+) books\. It gets a box of 100 books each week for (\d+) weeks\. How many books does it have then\?$/.exec(Q))) return is(N(m[1]) + 100 * N(m[2]));
+  if ((m = /^(\w+) saves 5 stamps each week\. \1 has (\d+) stamps now\. How many stamps will \1 have in (\d+) weeks\?$/.exec(Q))) return is(N(m[2]) + 5 * N(m[3]));
+  if ((m = /^A farm has (\d+) apples\. It sells 10 apples each hour for (\d+) hours\. How many apples are left\?$/.exec(Q))) return is(N(m[1]) - 10 * N(m[2]));
+  if ((m = /^(\w+) has (\d+) points in a game\. Each round gives 10 more points\. After how many rounds does \1 have (\d+) points\?$/.exec(Q))) { const d = N(m[3]) - N(m[2]); expect(d % 10).toBe(0); return is(d / 10); }
+  if ((m = /^(\w+) has (\d+) beads\. \1 gets (\d+) box(?:es)? of 100 beads and (\d+) bags? of 10 beads\. How many beads does \1 have now\?$/.exec(Q))) return is(N(m[2]) + 100 * N(m[3]) + 10 * N(m[4]));
+  return null;
+}
+
+function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
   const is = (n: number) => exactlyOne((o) => N(o) === n);
   let m: RegExpExecArray | null;
   const t8 = checkT8(q);
   if (t8 !== null) return t8;
+  if (id.startsWith("g2-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);
@@ -1052,6 +1194,8 @@ describe("Grade 2 chapters", () => {
       const rnd = seeded(2026);
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer
       const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
+      // from Topic 9 on: the introduction's worked result (in bold) is no question's answer
+      const bolds = Number(c.id.slice(3).split(".")[0]) < 9 ? [] : [...c.intro.map((p) => p.text).join(" ").matchAll(/\*\*(.+?)\*\*/g)].map((x) => x[1]);
       // from Topic 8 on: the introduction's amounts of money and times (a coin's or a bill's own value aside), checked below
       const UNIT = ["1¢", "5¢", "10¢", "25¢", "50¢", "100¢", "$1", "$5", "$10", "$20", "$50", "$100"];
       const tokens = Number(c.id.slice(3).split(".")[0]) < 8 ? [] : [...new Set([...c.intro.map((p) => p.text).join(" ").matchAll(/\d{1,2}:\d\d(?: [ap]\.m\.)?|\$\d+|\d+¢/g)].map((x) => x[0]))].filter((x) => !UNIT.includes(x));
@@ -1069,8 +1213,9 @@ describe("Grade 2 chapters", () => {
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
-          expect(checkG2(q), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
+          expect(checkG2(q, c.id), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
+          for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
           const has = (t: string, e: string) => new RegExp(`(?<![\\d:$])${e.replace(/[$.]/g, (x) => `\\${x}`)}(?![\\d¢])`).test(t);
           // an amount of money: in no question and no answer; a time: never both in the question and in its answer (the introduction's example is no question)
           for (const e of tokens) if (!e.includes(":")) expect(has(`${q.question} ${q.answer}`, e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);

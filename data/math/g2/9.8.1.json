@@ -1,0 +1,153 @@
+{
+  "id": "g2-9.8.1",
+  "number": "9.8.1",
+  "name": "Comparing numbers up to 1,000",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Comparing",
+      "text": "Compare the hundreds first. If they are the same, compare the tens; if those are the same too, compare the ones. A bigger ones digit does not help when the tens or hundreds are less. > means greater than, < means less than, = means the same. A missing digit: try digits in its place."
+    },
+    {
+      "heading": "Example",
+      "text": "164 and 146: the hundreds are the same, and 6 tens is more than 4 tens, so **164 > 146**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "699 < 975",
+          "wrong": [
+            {
+              "option": "699 > 975",
+              "text": "This one is false. Compare the hundreds first: 6 hundreds is less than 9 hundreds, so 699 < 975."
+            },
+            {
+              "option": "699 = 975",
+              "text": "This one is false. Compare the hundreds first: 6 hundreds is less than 9 hundreds, so 699 < 975."
+            },
+            {
+              "option": "975 < 699",
+              "text": "This one is false. Compare the hundreds first: 6 hundreds is less than 9 hundreds, so 699 < 975."
+            }
+          ],
+          "right": "699 < 975. Compare the hundreds first: 6 hundreds is less than 9 hundreds, so 699 < 975."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is greater than 955?",
+          "answer": "963",
+          "wrong": [
+            {
+              "option": "949",
+              "text": "949 is less than 955. Compare the hundreds, then the tens, then the ones."
+            },
+            {
+              "option": "954",
+              "text": "954 is less than 955. Compare the hundreds, then the tens, then the ones."
+            },
+            {
+              "option": "859",
+              "text": "859 is less than 955. Compare the hundreds, then the tens, then the ones."
+            }
+          ],
+          "right": "963. 963 > 955: the hundreds are the same, and 6 tens is more than 5 tens.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which comparison is true?",
+          "answer": "772 > 744",
+          "wrong": [
+            {
+              "option": "772 < 744",
+              "text": "This one is false. The hundreds are the same, so compare the tens: 7 tens is more than 4 tens, so 772 > 744."
+            },
+            {
+              "option": "772 = 744",
+              "text": "This one is false. The hundreds are the same, so compare the tens: 7 tens is more than 4 tens, so 772 > 744."
+            },
+            {
+              "option": "744 > 772",
+              "text": "This one is false. The hundreds are the same, so compare the tens: 7 tens is more than 4 tens, so 772 > 744."
+            }
+          ],
+          "right": "772 > 744. The hundreds are the same, so compare the tens: 7 tens is more than 4 tens, so 772 > 744."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is the greatest?",
+          "answer": "986",
+          "wrong": [
+            {
+              "option": "968",
+              "text": "968 < 986. Compare the hundreds digits first, then the tens: 986, 968, 698, 689."
+            },
+            {
+              "option": "689",
+              "text": "689 < 986. Compare the hundreds digits first, then the tens: 986, 968, 698, 689."
+            },
+            {
+              "option": "698",
+              "text": "698 < 986. Compare the hundreds digits first, then the tens: 986, 968, 698, 689."
+            }
+          ],
+          "right": "986. Compare the hundreds digits first, then the tens: 986, 968, 698, 689.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit makes 5___2 > 567 true?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "With 1: 512 < 567. The hundreds are the same, so the tens decide: try each digit in the blank."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 562 < 567. The hundreds are the same, so the tens decide: try each digit in the blank."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 522 < 567. The hundreds are the same, so the tens decide: try each digit in the blank."
+            }
+          ],
+          "right": "7. With 7: 572 > 567.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is between 803 and 830?",
+          "answer": "829",
+          "wrong": [
+            {
+              "option": "801",
+              "text": "801 is less than 803."
+            },
+            {
+              "option": "834",
+              "text": "834 is greater than 830."
+            },
+            {
+              "option": "903",
+              "text": "903 is greater than 830."
+            }
+          ],
+          "right": "829. 803 < 829 and 829 < 830.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

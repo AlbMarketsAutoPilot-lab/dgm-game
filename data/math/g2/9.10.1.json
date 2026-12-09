@@ -1,0 +1,155 @@
+{
+  "id": "g2-9.10.1",
+  "number": "9.10.1",
+  "name": "Skip-counting sequences: fives, tens, and hundreds problems",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Skip-counting stories",
+      "text": "When the same amount comes again and again, skip-count: 10 each day means count on by tens, 100 each week by hundreds, 5 each week by fives. Taking away the same amount: count back. To find how many times, count the jumps. Hundreds and tens: do the hundreds, then the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "A jar has 135 shells. Kai adds 10 shells each day for 3 days: 145, 155, 165: **165 shells**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 212 beads. Sam adds 10 beads each day for 4 days. How many beads does Sam have then?",
+          "answer": "252",
+          "wrong": [
+            {
+              "option": "216",
+              "text": "Each day adds 10 beads, not 1. Count on by tens from 212: 222, 232, 242, 252."
+            },
+            {
+              "option": "222",
+              "text": "That is after one day only. Count on by tens from 212: 222, 232, 242, 252."
+            },
+            {
+              "option": "612",
+              "text": "Each day adds 10, not 100. Count on by tens from 212: 222, 232, 242, 252."
+            }
+          ],
+          "right": "252. Count on by tens from 212: 222, 232, 242, 252.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library has 319 books. It gets a box of 100 books each week for 4 weeks. How many books does it have then?",
+          "answer": "719",
+          "wrong": [
+            {
+              "option": "323",
+              "text": "Each box holds 100 books, not 1. Count on by hundreds from 319: 419, 519, 619, 719."
+            },
+            {
+              "option": "359",
+              "text": "Each box holds 100 books, not 10. Count on by hundreds from 319: 419, 519, 619, 719."
+            },
+            {
+              "option": "419",
+              "text": "That is after one week only. Count on by hundreds from 319: 419, 519, 619, 719."
+            }
+          ],
+          "right": "719. Count on by hundreds from 319: 419, 519, 619, 719.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam saves 5 stamps each week. Sam has 745 stamps now. How many stamps will Sam have in 4 weeks?",
+          "answer": "765",
+          "wrong": [
+            {
+              "option": "749",
+              "text": "Each week adds 5 stamps, not 1. Count on by fives from 745: 750, 755, 760, 765."
+            },
+            {
+              "option": "785",
+              "text": "Count by fives, not tens. Count on by fives from 745: 750, 755, 760, 765."
+            },
+            {
+              "option": "760",
+              "text": "Count 4 weeks. Count on by fives from 745: 750, 755, 760, 765."
+            }
+          ],
+          "right": "765. Count on by fives from 745: 750, 755, 760, 765.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A farm has 318 apples. It sells 10 apples each hour for 4 hours. How many apples are left?",
+          "answer": "278",
+          "wrong": [
+            {
+              "option": "314",
+              "text": "Each hour takes 10 apples, not 1. Count back by tens from 318: 308, 298, 288, 278."
+            },
+            {
+              "option": "378",
+              "text": "When you count back past a hundred, the hundreds digit goes down. Count back by tens from 318: 308, 298, 288, 278."
+            },
+            {
+              "option": "358",
+              "text": "The farm sells apples: count back. Count back by tens from 318: 308, 298, 288, 278."
+            }
+          ],
+          "right": "278. Count back by tens from 318: 308, 298, 288, 278.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 351 points in a game. Each round gives 10 more points. After how many rounds does Lea have 401 points?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is how many points Lea gets. Each round is 10 points. Count on by tens from 351 to 401: 361, 371, 381, 391, 401. That is 5 rounds."
+            },
+            {
+              "option": "6",
+              "text": "Do not count the start. Count on by tens from 351 to 401: 361, 371, 381, 391, 401. That is 5 rounds."
+            },
+            {
+              "option": "4",
+              "text": "Count every round. Count on by tens from 351 to 401: 361, 371, 381, 391, 401. That is 5 rounds."
+            }
+          ],
+          "right": "5. Count on by tens from 351 to 401: 361, 371, 381, 391, 401. That is 5 rounds.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 594 beads. Mei gets 2 boxes of 100 beads and 4 bags of 10 beads. How many beads does Mei have now?",
+          "answer": "834",
+          "wrong": [
+            {
+              "option": "798",
+              "text": "Each bag holds 10 beads, not 1. 2 hundreds more: 794. Then count on by tens: 804, 814, 824, 834."
+            },
+            {
+              "option": "734",
+              "text": "When the tens pass 9, the hundreds digit goes up. 2 hundreds more: 794. Then count on by tens: 804, 814, 824, 834."
+            },
+            {
+              "option": "794",
+              "text": "Add the bags too. 2 hundreds more: 794. Then count on by tens: 804, 814, 824, 834."
+            }
+          ],
+          "right": "834. 2 hundreds more: 794. Then count on by tens: 804, 814, 824, 834.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

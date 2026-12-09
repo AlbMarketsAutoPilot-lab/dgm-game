@@ -1,0 +1,209 @@
+{
+  "id": "g2-9.2.1",
+  "number": "9.2.1",
+  "name": "Place value models - up to hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Blocks",
+      "text": "A flat is 100, a rod is 10 and a cube is 1. Count the flats by hundreds, the rods by tens and the cubes by ones. 10 rods make a flat, so 12 rods are 1 hundred and 2 tens. With 1 flat fewer, 10 more rods show the same number. An empty place is written 0."
+    },
+    {
+      "heading": "Example",
+      "text": "1 flat, 14 rods and 3 cubes: 14 rods are 1 hundred and 4 tens, so the blocks show **2 hundreds, 4 tens and 3 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number do these blocks show?",
+          "answer": "805",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "The 0 tens must be written. 8 flats, 0 rods and 5 cubes: 8 hundreds, 0 tens and 5 ones is 805."
+            },
+            {
+              "option": "850",
+              "text": "That puts the 5 in the wrong place. 8 flats, 0 rods and 5 cubes: 8 hundreds, 0 tens and 5 ones is 805."
+            },
+            {
+              "option": "8005",
+              "text": "800 and 5 are not written side by side. 8 flats, 0 rods and 5 cubes: 8 hundreds, 0 tens and 5 ones is 805."
+            }
+          ],
+          "right": "805. 8 flats, 0 rods and 5 cubes: 8 hundreds, 0 tens and 5 ones is 805.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place",
+            "h": 8,
+            "t": 0,
+            "o": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which blocks make 520?",
+          "answer": "5 flats, 2 rods and 0 cubes",
+          "wrong": [
+            {
+              "option": "5 flats, 3 rods and 0 cubes",
+              "text": "These blocks show 530, not 520."
+            },
+            {
+              "option": "6 flats, 2 rods and 0 cubes",
+              "text": "These blocks show 620, not 520."
+            },
+            {
+              "option": "5 flats, 2 rods and 1 cube",
+              "text": "These blocks show 521, not 520."
+            }
+          ],
+          "right": "5 flats, 2 rods and 0 cubes. 5 hundreds, 2 tens and 0 ones: 520.",
+          "optionPics": {
+            "5 flats, 2 rods and 0 cubes": {
+              "kind": "place",
+              "h": 5,
+              "t": 2,
+              "o": 0,
+              "tall": true
+            },
+            "5 flats, 3 rods and 0 cubes": {
+              "kind": "place",
+              "h": 5,
+              "t": 3,
+              "o": 0,
+              "tall": true
+            },
+            "6 flats, 2 rods and 0 cubes": {
+              "kind": "place",
+              "h": 6,
+              "t": 2,
+              "o": 0,
+              "tall": true
+            },
+            "5 flats, 2 rods and 1 cube": {
+              "kind": "place",
+              "h": 5,
+              "t": 2,
+              "o": 1,
+              "tall": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add 1 flat, 2 rods and 3 cubes to these blocks. Which number do they show now?",
+          "answer": "336",
+          "wrong": [
+            {
+              "option": "219",
+              "text": "Each flat is 100 and each rod is 10, not 1. The blocks show 213. 1 flat, 2 rods and 3 cubes are 123 more: 336."
+            },
+            {
+              "option": "345",
+              "text": "That mixes up the rods and the cubes. The blocks show 213. 1 flat, 2 rods and 3 cubes are 123 more: 336."
+            },
+            {
+              "option": "213",
+              "text": "213 is before you add. The blocks show 213. 1 flat, 2 rods and 3 cubes are 123 more: 336."
+            }
+          ],
+          "right": "336. The blocks show 213. 1 flat, 2 rods and 3 cubes are 123 more: 336.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place",
+            "h": 2,
+            "t": 1,
+            "o": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more rods do the blocks need to show 500?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "70 is how many ones are missing. Each rod is 10. The blocks show 430. Count on by tens to 500: 440, 450, 460, 470, 480, 490, 500. That is 7 rods."
+            },
+            {
+              "option": "3",
+              "text": "3 is how many rods there are now. The blocks show 430. Count on by tens to 500: 440, 450, 460, 470, 480, 490, 500. That is 7 rods."
+            },
+            {
+              "option": "8",
+              "text": "Count again. The blocks show 430. Count on by tens to 500: 440, 450, 460, 470, 480, 490, 500. That is 7 rods."
+            }
+          ],
+          "right": "7. The blocks show 430. Count on by tens to 500: 440, 450, 460, 470, 480, 490, 500. That is 7 rods.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place",
+            "h": 4,
+            "t": 3,
+            "o": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei shows 568 with only 4 flats and 8 cubes. How many rods does Mei need?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That uses the rods of 568, but 1 flat is missing. 568 is 5 hundreds, 6 tens and 8 ones. With 1 flat fewer, the missing 100 is 10 more rods: 6 + 10 = 16 rods."
+            },
+            {
+              "option": "7",
+              "text": "1 flat is 10 rods, not 1 rod. 568 is 5 hundreds, 6 tens and 8 ones. With 1 flat fewer, the missing 100 is 10 more rods: 6 + 10 = 16 rods."
+            },
+            {
+              "option": "26",
+              "text": "Only 1 flat is missing, so only 10 more rods. 568 is 5 hundreds, 6 tens and 8 ones. With 1 flat fewer, the missing 100 is 10 more rods: 6 + 10 = 16 rods."
+            }
+          ],
+          "right": "16. 568 is 5 hundreds, 6 tens and 8 ones. With 1 flat fewer, the missing 100 is 10 more rods: 6 + 10 = 16 rods.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count the blocks. Which number do they show?",
+          "answer": "216",
+          "wrong": [
+            {
+              "option": "1116",
+              "text": "1 hundred, 11 tens and 6 ones are not written side by side. 10 of the 11 rods make another hundred: 1 hundred, 11 tens and 6 ones is 2 hundreds, 1 ten and 6 ones, 216."
+            },
+            {
+              "option": "116",
+              "text": "Do not drop the ten rods. 10 of the 11 rods make another hundred: 1 hundred, 11 tens and 6 ones is 2 hundreds, 1 ten and 6 ones, 216."
+            },
+            {
+              "option": "18",
+              "text": "That counts each block as 1. 10 of the 11 rods make another hundred: 1 hundred, 11 tens and 6 ones is 2 hundreds, 1 ten and 6 ones, 216."
+            }
+          ],
+          "right": "216. 10 of the 11 rods make another hundred: 1 hundred, 11 tens and 6 ones is 2 hundreds, 1 ten and 6 ones, 216.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place",
+            "h": 1,
+            "t": 11,
+            "o": 6,
+            "tall": true
+          }
+        }
+      ]
+    }
+  ]
+}

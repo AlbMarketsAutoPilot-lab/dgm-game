@@ -1,7 +1,7 @@
-# Math mode, step M9 continued: Grade 2 from Topic 9, prompt for a new session
+# Math mode, step M9 continued: Grade 2 from Topic 10, prompt for a new session
 
 > Prepared on 9 Dec 2026 at the end of the session that built Grade 2 Topic 8 (Topics 1-8: 145 chapters; last Topic
-> commit 2387d4a)
+> commit 2387d4a), brought up to date after Topic 9 (Topics 1-9: 163 chapters)
 > on branch `claude/math-M9`. Grade 1 is merged to main (PR #70); Grade 2 is NOT merged and has no PR. The owner's
 > working rules are all in `docs/prompts/MathMode.md` (Step M9, "Working rules for every M9 session", "Pedagogical
 > rules for every exercise"); the block below repeats every one, with the owner's decisions kept in Claude's memory.
@@ -9,18 +9,18 @@
 
 ```text
 Math mode, step M9 of docs/prompts/MathMode.md for "Don't Get Mad!" (repository AlbMarketsAutoPilot-lab/dgm-game):
-GRADE 2, one Topic at a time, from Topic 9 on. Kindergarten (15 Topics, 290 chapters) and Grade 1 (16 Topics,
-275 chapters) are done and merged; Grade 2 Topics 1-8 (145 chapters) are done on claude/math-M9, not merged.
+GRADE 2, one Topic at a time, from Topic 10 on. Kindergarten (15 Topics, 290 chapters) and Grade 1 (16 Topics,
+275 chapters) are done and merged; Grade 2 Topics 1-9 (163 chapters) are done on claude/math-M9, not merged.
 Work on the existing branch claude/math-M9: fetch it from origin and check it out; do not start a new branch from
 main unless I say so. Push only with: git push -u origin claude/math-M9
 NO AUDIO in Grade 2 (no voice clips, no speaker, no "listen" questions; only Kindergarten has a voice).
 
 READ FIRST, before anything else:
 - docs/prompts/MathMode.md: "Pedagogical rules for every exercise" (all 10), Step M9 with "Working rules for every M9
-  session", and "Done in M9" (above all the Grade 1 Topics and Grade 2 Topics 1-8, so each new Topic goes further
+  session", and "Done in M9" (above all the Grade 1 Topics and Grade 2 Topics 1-9, so each new Topic goes further
   than what is there; Grade 1 Topic 16 "Step Up to Grade 2" already previews Grade 2 work).
 - docs/prompts/MathMode_M9_G2f.md (the technical notes, "Building a Topic", the scratchpad scripts, pitfalls).
-- src/math/g2.ts (Topic 8 is the newest pattern), test/math-g2.test.ts, test/math-check.ts, test/math-quiz.test.ts,
+- src/math/g2.ts (Topic 9 is the newest pattern), test/math-g2.test.ts, test/math-check.ts, test/math-quiz.test.ts,
   src/render/art-g2.ts, src/render/art-time.ts, src/render/art-count.ts, src/math/g1.ts (what Grade 1 already asks), tools/math/make-gk.mjs.
 - Your memory notes for this repository (memory_list, then read those about Math mode and the owner's feedback).
 
@@ -96,7 +96,7 @@ Topic", says. Grade 2 is already set up. If Lessons share one list of chapters i
 titles' meaning and say so in the report (Topic 4: "without regrouping" to 4-1, "with regrouping" to 4-2; Topic 7:
 the models to 7-1, the word problems to 7-2, and 7-3 left with none got a created chapter). If an image may go on
 below its last chapter, take what is shown as the whole Lesson and say so in the report (Topic 7: 7.8.2; Topic 8:
-8.8.2). If a title is partly hidden in an image and its end is clear from the other titles, complete it and say so in
+8.8.2; Topic 9: 9.6.2, 9.10.1). If a title is partly hidden in an image and its end is clear from the other titles, complete it and say so in
 the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
 ```
 
@@ -108,7 +108,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   with Equal Groups" (13, ca66c1e), Topic 3 "Add Within 100 Using Strategies" (13, 79deec7), Topic 4 "Fluently Add
   Within 100" (17, 76898a9), Topic 5 "Subtract Within 100 Using Strategies" (13, 08c31eb), Topic 6 "Fluently Subtract
   Within 100" (15, f93acc7), Topic 7 "More Solving Problems Involving Addition and Subtraction" (12, 7e1e8f5), Topic
-  8 "Work with Time and Money" (22, 2387d4a). Each
+  8 "Work with Time and Money" (22, 2387d4a), Topic 9 "Numbers to 1,000" (18, the commit after 2387d4a). Each
   is recorded in MathMode.md "Done in M9" with what Grade 1 already had.
 - **Settled for Grade 2:** generators for every chapter, word problems and idea chapters too (owner, Topic 1). No audio.
 - **Still open (do not decide alone):** the stand-in rule and the voice credit wording (MathMode.md, "Still to
@@ -143,6 +143,10 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   mistakes), `words8` (spoken, minutes after/before, quarter past/to; the test reads them back with `saidTime`). `re8(() => ...)`
   retries inside one question (never `return T8.x(rnd)[i]`); `tidy8` cleans every Topic 8 text (one dot after
   a.m./p.m., "1 dime makes", "an eraser").
+  Topic 9 (numbers to 1,000): `h9` / `t9` / `o9` (digits), `H9` / `Tn9` / `On9` ("1 hundred", "3 tens"), `hto9`,
+  `name9` (number words to 1,000) with `wordSlips9`, `exp9` (expanded form), `blocks9` (a `place` picture), `re9`
+  (retries inside one question), `nq9` (numQ with shuffled answers, hi 1000, fallbacks n±1 to n±3), `num9`, `seq9` /
+  `count9` (counting lists with one blank), `lineQ9` (number lines by 1, 5, 10 or 100), `cmpS9`, `story9`.
   Question makers: `numQ` and `textQ` (from g1.ts), `pickOne`
   (picture answers), `eqQ(rnd, level, eq, mistakes, how, pre, extra, hi = 40)`: pass `hi` 100 or more past 40.
 - `src/render/art-g2.ts` (pictures, cases in `src/render/art-count.ts` and in `test/math-check.ts`): `open` (open
@@ -152,7 +156,8 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   tens/ones/sum in a panel beside it; since Topic 6 `op: "−"` and `trade`: the broken ten written over the first
   number, its digits slashed, or a red box). Blocks are Grade 1's `blocks2` (two numbers to add) and `blocks` (`away`
   rods and, since Topic 5, `awayOnes` cubes crossed out; since Topic 6 `broke`: a rod drawn as 10 cubes in a dashed
-  outline). `src/render/art-time.ts` (Topic 8): `clock` (face; `hour` must be h + m/60 so the short hand moves),
+  outline). Since Topic 9 the `line` picture (art-count.ts) takes `by` (5, 10 or 100: one step per tick, wider
+  steps) and `place` blocks show up to 13 rods (`tall`). `src/render/art-time.ts` (Topic 8): `clock` (face; `hour` must be h + m/60 so the short hand moves),
   `digital`, `coins`, and the new `cash` (bills in rows of up to 3, coins under them).
 - `src/ui/quiz.ts`: a question picture above picture answers, upright, takes 32% of the room; a digital clock (`flat`,
   Topic 8) takes 20%, so the clock faces under it stay readable on a 360x640 phone.
@@ -169,6 +174,9 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   (`checkT9`), with patterns specific enough to match no older question. The heavy test also checks, from Topic 8 on,
   that an intro's amounts of money (other than a coin's or bill's own value) are in no question or answer, and that
   an intro's times are never both in a question and its answer (whole matches: "$2" is not in "$20").
+- Topic 9: `checkG2(q, id)` takes the chapter id; for `g2-9.` chapters `checkT9(q)` must know every question (not
+  null). From Topic 9 on the heavy test also checks that no **bold** result of an intro is ever an answer: bold a
+  phrase ("**165 shells**", "**Each jump back takes 10 away.**") or a result no generator makes.
 - `test/math-quiz.test.ts`: add `["N", count, "N.1.1", "<last>"]` to the Grade 2 list and its comment.
 
 ## Building a Topic (the order that worked in Topics 1-8)
@@ -249,6 +257,9 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   answers short (14 letters or fewer) so they stand in two columns.
 - Topic 8 intros: the test also checks amounts of money (no intro amount in a question or answer, a coin's or bill's
   own value aside) and times (never in a question and its answer both). Whole matches only: "$2" is not in "$20".
+- Topic 9: a question with many right answers ("Which number is between 903 and 930?") must have 3 wrong candidates
+  of its own: `nq9`'s fallbacks n±1 can be a second right answer. The probe's big-number limit is 1000 since Topic 9
+  (set it to the Topic's range).
 - "Which signs ..." questions: exactly one sign choice of all (4 or 8) is true, or the generator retries; wrong choices
   shown must stay at or above 0 on every side.
 
@@ -288,7 +299,7 @@ for (const ch of G2) {
       const eqs = opts.every((o: string) => /^[\d +−]+ = [\d +−]+$/.test(o));
       if (eqs && /true\?$/.test(q.question) && !/NOT/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) === ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} true count ${t.length}: ${q.question}`); }
       if (eqs && /NOT true\?$/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) !== ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} false count ${t.length}`); }
-      const nums = (q.answer.match(/\d+/g) ?? []).map(Number); if (nums.some((n: number) => n > 100)) note(ch.id, `${tag} big number ${q.answer}`);
+      const nums = (q.answer.match(/\d+/g) ?? []).map(Number); if (nums.some((n: number) => n > 1000)) note(ch.id, `${tag} big number ${q.answer}`);
     });
   }
 }

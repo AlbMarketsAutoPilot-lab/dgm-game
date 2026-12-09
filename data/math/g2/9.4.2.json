@@ -1,0 +1,155 @@
+{
+  "id": "g2-9.4.2",
+  "number": "9.4.2",
+  "name": "Writing numbers up to 1,000 in words - convert words to digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number words",
+      "text": "Say the hundreds, then the rest: one hundred twelve. A 0 is never said: one hundred five is 105 and one hundred fifty is 150. Teens end in -teen, tens end in -ty. Count the empty places to know the zeros. Ten hundreds make one thousand, 1000."
+    },
+    {
+      "heading": "Example",
+      "text": "One hundred seventeen: 1 hundred, 1 ten and 7 ones, so **117**. Ten more than one hundred ninety-four is two hundred four."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A book has six hundred twenty-six pages. How many pages is that?",
+          "answer": "626",
+          "wrong": [
+            {
+              "option": "60026",
+              "text": "Six hundred and twenty-six are not written side by side. Six hundred twenty-six is 6 hundreds, 2 tens and 6 ones: 626."
+            },
+            {
+              "option": "662",
+              "text": "That is six hundred sixty-two. Six hundred twenty-six is 6 hundreds, 2 tens and 6 ones: 626."
+            },
+            {
+              "option": "636",
+              "text": "That is six hundred thirty-six. Six hundred twenty-six is 6 hundreds, 2 tens and 6 ones: 626."
+            }
+          ],
+          "right": "626. Six hundred twenty-six is 6 hundreds, 2 tens and 6 ones: 626.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana counts nine hundred sixteen beads. How many beads is that?",
+          "answer": "916",
+          "wrong": [
+            {
+              "option": "90016",
+              "text": "Nine hundred and sixteen are not written side by side. Nine hundred sixteen is 9 hundreds, 1 ten and 6 ones: 916."
+            },
+            {
+              "option": "961",
+              "text": "That is nine hundred sixty-one. Nine hundred sixteen is 9 hundreds, 1 ten and 6 ones: 916."
+            },
+            {
+              "option": "926",
+              "text": "That is nine hundred twenty-six. Nine hundred sixteen is 9 hundreds, 1 ten and 6 ones: 916."
+            }
+          ],
+          "right": "916. Nine hundred sixteen is 9 hundreds, 1 ten and 6 ones: 916.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao writes nine hundred fifty as 95. What should Tao write?",
+          "answer": "950",
+          "wrong": [
+            {
+              "option": "95",
+              "text": "95 is what Tao wrote: it is the mistake. Nine hundred fifty is 9 hundreds, 5 tens and 0 ones: 950."
+            },
+            {
+              "option": "90050",
+              "text": "Nine hundred and fifty are not written side by side. Nine hundred fifty is 9 hundreds, 5 tens and 0 ones: 950."
+            },
+            {
+              "option": "905",
+              "text": "That is nine hundred five. Nine hundred fifty is 9 hundreds, 5 tens and 0 ones: 950."
+            }
+          ],
+          "right": "950. Nine hundred fifty is 9 hundreds, 5 tens and 0 ones: 950.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many zeros does five hundred sixteen have when you write it with digits?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Only an empty place gets a 0. Write it: 516. It has no zeros."
+            },
+            {
+              "option": "2",
+              "text": "Only an empty place gets a 0. Write it: 516. It has no zeros."
+            },
+            {
+              "option": "3",
+              "text": "Only an empty place gets a 0. Write it: 516. It has no zeros."
+            }
+          ],
+          "right": "0. Write it: 516. It has no zeros.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is ten more than six hundred ninety-one?",
+          "answer": "701",
+          "wrong": [
+            {
+              "option": "692",
+              "text": "That is one more. Six hundred ninety-one is 691, and 10 more is 701: 9 tens and 1 more ten make a new hundred."
+            },
+            {
+              "option": "791",
+              "text": "That is one hundred more. Six hundred ninety-one is 691, and 10 more is 701: 9 tens and 1 more ten make a new hundred."
+            },
+            {
+              "option": "601",
+              "text": "When the tens pass 9, the hundreds digit goes up. Six hundred ninety-one is 691, and 10 more is 701: 9 tens and 1 more ten make a new hundred."
+            }
+          ],
+          "right": "701. Six hundred ninety-one is 691, and 10 more is 701: 9 tens and 1 more ten make a new hundred.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea writes six hundred twelve with digits. Which digit is in the ones place?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The 6 is in the hundreds place. Six hundred twelve is 612: its ones digit is 2."
+            },
+            {
+              "option": "1",
+              "text": "The 1 is in the tens place. Six hundred twelve is 612: its ones digit is 2."
+            },
+            {
+              "option": "12",
+              "text": "12 is the tens and the ones together. Six hundred twelve is 612: its ones digit is 2."
+            }
+          ],
+          "right": "2. Six hundred twelve is 612: its ones digit is 2.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "g2-9.9.1",
+  "number": "9.9.1",
+  "name": "Put numbers up to 1,000 in order",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Putting numbers in order",
+      "text": "Compare the numbers two at a time, hundreds first, then tens, then ones. From least to greatest the smallest comes first; from greatest to least the biggest comes first. A number between two others is greater than one and less than the other."
+    },
+    {
+      "heading": "Example",
+      "text": "From least to greatest: **128, 182, 812**. The middle number is 182."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "398, 596, 928",
+          "wrong": [
+            {
+              "option": "398, 928, 596",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 398, 596, 928."
+            },
+            {
+              "option": "928, 398, 596",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 398, 596, 928."
+            },
+            {
+              "option": "596, 928, 398",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 398, 596, 928."
+            }
+          ],
+          "right": "398, 596, 928. Compare the hundreds first, then the tens, then the ones."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is the least?",
+          "answer": "569",
+          "wrong": [
+            {
+              "option": "695",
+              "text": "695 > 569. Compare the hundreds digits first, then the tens: 569, 659, 695, 965."
+            },
+            {
+              "option": "965",
+              "text": "965 > 569. Compare the hundreds digits first, then the tens: 569, 659, 695, 965."
+            },
+            {
+              "option": "659",
+              "text": "659 > 569. Compare the hundreds digits first, then the tens: 569, 659, 695, 965."
+            }
+          ],
+          "right": "569. Compare the hundreds digits first, then the tens: 569, 659, 695, 965.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list is in order from greatest to least?",
+          "answer": "375, 365, 354, 319",
+          "wrong": [
+            {
+              "option": "365, 319, 354, 375",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 375, 365, 354, 319."
+            },
+            {
+              "option": "375, 354, 365, 319",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 375, 365, 354, 319."
+            },
+            {
+              "option": "354, 375, 319, 365",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 375, 365, 354, 319."
+            }
+          ],
+          "right": "375, 365, 354, 319. Compare the hundreds first, then the tens, then the ones."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put 404, 328, 776, 659 in order from least to greatest. Which number comes second?",
+          "answer": "404",
+          "wrong": [
+            {
+              "option": "328",
+              "text": "328 comes first. In order: 328, 404, 659, 776."
+            },
+            {
+              "option": "659",
+              "text": "659 comes third. In order: 328, 404, 659, 776."
+            },
+            {
+              "option": "776",
+              "text": "776 comes fourth. In order: 328, 404, 659, 776."
+            }
+          ],
+          "right": "404. In order: 328, 404, 659, 776.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "206, 260, 602, 620",
+          "wrong": [
+            {
+              "option": "620, 260, 206, 602",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 206, 260, 602, 620."
+            },
+            {
+              "option": "602, 206, 260, 620",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 206, 260, 602, 620."
+            },
+            {
+              "option": "260, 620, 206, 602",
+              "text": "Look again: compare the hundreds, then the tens, then the ones. In order: 206, 260, 602, 620."
+            }
+          ],
+          "right": "206, 260, 602, 620. Compare the hundreds first, then the tens, then the ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These numbers are in order from least to greatest: 413, ___, 436, 472. Which number can go in the blank?",
+          "answer": "434",
+          "wrong": [
+            {
+              "option": "406",
+              "text": "406 is less than 413: the blank is between 413 and 436."
+            },
+            {
+              "option": "438",
+              "text": "438 is greater than 436: the blank is between 413 and 436."
+            },
+            {
+              "option": "473",
+              "text": "473 is greater than 436: the blank is between 413 and 436."
+            }
+          ],
+          "right": "434. It is between 413 and 436: 413 < 434 < 436.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g2-9.4.1",
+  "number": "9.4.1",
+  "name": "Convert between standard and expanded form",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Expanded form",
+      "text": "Expanded form adds the value of each digit: 174 is 100 + 70 + 4. In any order the parts make the same number. A part can hold more than one place: 160 is 1 hundred and 6 tens. So with 1 hundred less in the first part, the next part needs that hundred."
+    },
+    {
+      "heading": "Example",
+      "text": "100 plus 150 plus 3: 150 is 1 hundred and 5 tens, so it makes **2 hundreds, 5 tens and 3 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ + 10 + 2 = 212",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the digit. Its value is 200. 212 has 2 hundreds: 200 + 10 + 2 = 212."
+            },
+            {
+              "option": "20",
+              "text": "The 2 is in the hundreds place, not the tens. 212 has 2 hundreds: 200 + 10 + 2 = 212."
+            },
+            {
+              "option": "300",
+              "text": "That makes 312. 212 has 2 hundreds: 200 + 10 + 2 = 212."
+            }
+          ],
+          "right": "200. 212 has 2 hundreds: 200 + 10 + 2 = 212.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 + 80 + 900 = ___",
+          "answer": "985",
+          "wrong": [
+            {
+              "option": "589",
+              "text": "That writes the digits in the order of the parts. Each part has its own place. 900 is 9 hundreds, 80 is 8 tens and 5 is 5 ones: 985."
+            },
+            {
+              "option": "22",
+              "text": "That adds the digits. 900 is 9 hundreds, 80 is 8 tens and 5 is 5 ones: 985."
+            },
+            {
+              "option": "995",
+              "text": "Count the tens again. 900 is 9 hundreds, 80 is 8 tens and 5 is 5 ones: 985."
+            }
+          ],
+          "right": "985. 900 is 9 hundreds, 80 is 8 tens and 5 is 5 ones: 985.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is NOT equal to 975?",
+          "answer": "900 + 7 + 5",
+          "wrong": [
+            {
+              "option": "70 + 5 + 900",
+              "text": "This one is 975: the parts are 900, 70 and 5, in another order."
+            },
+            {
+              "option": "5 + 900 + 70",
+              "text": "This one is 975: the parts are 900, 70 and 5, in another order."
+            },
+            {
+              "option": "70 + 900 + 5",
+              "text": "This one is 975: the parts are 900, 70 and 5, in another order."
+            }
+          ],
+          "right": "900 + 7 + 5. It makes 912, not 975. The 7 is in the tens place: it is worth 70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "700 + 140 + 5 = ___",
+          "answer": "845",
+          "wrong": [
+            {
+              "option": "745",
+              "text": "The 140 has a hundred too. 140 is 1 hundred and 4 tens: 700 + 140 = 840, and 5 more make 845."
+            },
+            {
+              "option": "7145",
+              "text": "The parts are not written side by side. 140 is 1 hundred and 4 tens: 700 + 140 = 840, and 5 more make 845."
+            },
+            {
+              "option": "945",
+              "text": "Count the hundreds again. 140 is 1 hundred and 4 tens: 700 + 140 = 840, and 5 more make 845."
+            }
+          ],
+          "right": "845. 140 is 1 hundred and 4 tens: 700 + 140 = 840, and 5 more make 845.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "588 = 400 + ___ + 8",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "With only 400, 1 hundred is still missing. 400 is 1 hundred less than 500, so the middle part takes that hundred: 100 + 80 = 180. 400 + 180 + 8 = 588."
+            },
+            {
+              "option": "18",
+              "text": "18 tens is 180: write the value. 400 is 1 hundred less than 500, so the middle part takes that hundred: 100 + 80 = 180. 400 + 180 + 8 = 588."
+            },
+            {
+              "option": "280",
+              "text": "Only 1 hundred is missing. 400 is 1 hundred less than 500, so the middle part takes that hundred: 100 + 80 = 180. 400 + 180 + 8 = 588."
+            }
+          ],
+          "right": "180. 400 is 1 hundred less than 500, so the middle part takes that hundred: 100 + 80 = 180. 400 + 180 + 8 = 588.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the same as 416?",
+          "answer": "300 + 110 + 6",
+          "wrong": [
+            {
+              "option": "300 + 110 + 60",
+              "text": "This one makes 470, not 416."
+            },
+            {
+              "option": "300 + 11 + 6",
+              "text": "This one makes 317, not 416."
+            },
+            {
+              "option": "300 + 10 + 6",
+              "text": "This one makes 316, not 416."
+            }
+          ],
+          "right": "300 + 110 + 6. 110 is 1 hundred and 1 ten, so 300 + 110 = 410, and 6 more make 416."
+        }
+      ]
+    }
+  ]
+}

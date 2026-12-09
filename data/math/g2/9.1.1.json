@@ -1,0 +1,158 @@
+{
+  "id": "g2-9.1.1",
+  "number": "9.1.1",
+  "name": "Convert between place values - ones, tens, and hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Hundreds, tens and ones",
+      "text": "10 ones make 1 ten and 10 tens make 1 hundred, so 1 hundred is 10 tens or 100 ones. In a three-digit number the first digit tells the hundreds, the next the tens and the last the ones. A 0 holds an empty place."
+    },
+    {
+      "heading": "Trading",
+      "text": "Hundreds into tens: each hundred gives 10 tens. Tens into hundreds: every 10 tens make 1 hundred. Ones into tens: every 10 ones make 1 ten. Then add what you traded to what is already there."
+    },
+    {
+      "heading": "Example",
+      "text": "1 hundred and 8 tens: 1 hundred is 10 tens, and 8 more make **18 tens**. So 18 tens is 1 hundred and 8 tens, 180, and 30 ones are 3 tens."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 hundreds = ___ tens",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the number of hundreds. 1 hundred is 10 tens, so 7 hundreds is 70 tens."
+            },
+            {
+              "option": "700",
+              "text": "700 is how many ones. 1 hundred is 10 tens, so 7 hundreds is 70 tens."
+            },
+            {
+              "option": "60",
+              "text": "60 tens make 600, not 700. 1 hundred is 10 tens, so 7 hundreds is 70 tens."
+            }
+          ],
+          "right": "70. 1 hundred is 10 tens, so 7 hundreds is 70 tens.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "60 tens = ___ hundreds",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 is the number of tens. 10 tens make 1 hundred, so 60 tens make 6 hundreds."
+            },
+            {
+              "option": "600",
+              "text": "600 is the number in ones. 10 tens make 1 hundred, so 60 tens make 6 hundreds."
+            },
+            {
+              "option": "7",
+              "text": "7 hundreds is 70 tens, not 60. 10 tens make 1 hundred, so 60 tens make 6 hundreds."
+            }
+          ],
+          "right": "6. 10 tens make 1 hundred, so 60 tens make 6 hundreds.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 hundreds and 3 tens = ___ tens",
+          "answer": "93",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That adds the two numbers. 9 hundreds is 90 tens, and 3 tens more make 93 tens."
+            },
+            {
+              "option": "930",
+              "text": "930 is the number in ones. 9 hundreds is 90 tens, and 3 tens more make 93 tens."
+            },
+            {
+              "option": "39",
+              "text": "That swaps the hundreds and the tens. 9 hundreds is 90 tens, and 3 tens more make 93 tens."
+            }
+          ],
+          "right": "93. 9 hundreds is 90 tens, and 3 tens more make 93 tens.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "690 ones = ___ tens",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the number of hundreds, not of tens. 10 ones make 1 ten: 690 is 6 hundreds and 9 tens, and 6 hundreds is 60 tens, so 69 tens."
+            },
+            {
+              "option": "9",
+              "text": "9 is only the tens digit. 10 ones make 1 ten: 690 is 6 hundreds and 9 tens, and 6 hundreds is 60 tens, so 69 tens."
+            },
+            {
+              "option": "690",
+              "text": "690 is the number of ones again. 10 ones make 1 ten: 690 is 6 hundreds and 9 tens, and 6 hundreds is 60 tens, so 69 tens."
+            }
+          ],
+          "right": "69. 10 ones make 1 ten: 690 is 6 hundreds and 9 tens, and 6 hundreds is 60 tens, so 69 tens.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the same as 54 tens?",
+          "answer": "5 hundreds and 4 tens",
+          "wrong": [
+            {
+              "option": "5 hundreds and 4 ones",
+              "text": "That is 504: the 4 must stay tens. 10 tens make 1 hundred: 54 tens is 5 hundreds and 4 tens, 540."
+            },
+            {
+              "option": "4 hundreds and 5 tens",
+              "text": "That swaps the hundreds and the tens: it is 450. 10 tens make 1 hundred: 54 tens is 5 hundreds and 4 tens, 540."
+            },
+            {
+              "option": "5 tens and 4 ones",
+              "text": "That is only 54 ones. 10 tens make 1 hundred: 54 tens is 5 hundreds and 4 tens, 540."
+            }
+          ],
+          "right": "5 hundreds and 4 tens. 10 tens make 1 hundred: 54 tens is 5 hundreds and 4 tens, 540."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2 hundreds, 3 tens and 30 ones = ___ tens",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "53",
+              "text": "The 30 ones are 3 tens, not 30 tens. 2 hundreds is 20 tens, 3 tens more, and 30 ones are 3 tens: 26 tens."
+            },
+            {
+              "option": "8",
+              "text": "That adds the digits. 2 hundreds is 20 tens, 3 tens more, and 30 ones are 3 tens: 26 tens."
+            },
+            {
+              "option": "260",
+              "text": "260 is the number in ones. 2 hundreds is 20 tens, 3 tens more, and 30 ones are 3 tens: 26 tens."
+            }
+          ],
+          "right": "26. 2 hundreds is 20 tens, 3 tens more, and 30 ones are 3 tens: 26 tens.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

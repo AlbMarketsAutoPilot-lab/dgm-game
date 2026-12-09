@@ -1,0 +1,155 @@
+{
+  "id": "g2-9.2.2",
+  "number": "9.2.2",
+  "name": "Identify a digit up to the hundreds place",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Digits and places",
+      "text": "Read a three-digit number from the left: hundreds digit, tens digit, ones digit. To write a number from clues, put each digit in its place, whatever order the clues come in. Changing one digit changes only that place. For the greatest number from cards, put the biggest cards first; for the least, the smallest first."
+    },
+    {
+      "heading": "Example",
+      "text": "Cards 0, 5, 8 and 3: the greatest number takes the biggest cards first, **8, then 5, then 3**: 853. Its tens digit is 5, and a digit 3 more than 2 is 5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 701, which digit is in the hundreds place?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The 0 is in the tens place. Read 701 from the left: 7 hundreds, 0 tens, 1 one. The hundreds digit is 7."
+            },
+            {
+              "option": "1",
+              "text": "The 1 is in the ones place. Read 701 from the left: 7 hundreds, 0 tens, 1 one. The hundreds digit is 7."
+            },
+            {
+              "option": "700",
+              "text": "700 is the value of the digit. Read 701 from the left: 7 hundreds, 0 tens, 1 one. The hundreds digit is 7."
+            }
+          ],
+          "right": "7. Read 701 from the left: 7 hundreds, 0 tens, 1 one. The hundreds digit is 7.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao writes a number with 5 in the tens place, 3 in the hundreds place and 0 in the ones place. Which number is it?",
+          "answer": "350",
+          "wrong": [
+            {
+              "option": "530",
+              "text": "That writes the digits in the order they are said. The hundreds digit comes first, then the tens, then the ones: 350."
+            },
+            {
+              "option": "35",
+              "text": "The 0 must be written. The hundreds digit comes first, then the tens, then the ones: 350."
+            },
+            {
+              "option": "305",
+              "text": "That swaps the tens and the ones. The hundreds digit comes first, then the tens, then the ones: 350."
+            }
+          ],
+          "right": "350. The hundreds digit comes first, then the tens, then the ones: 350.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number has a 5 in the ones place and a 3 in the hundreds place?",
+          "answer": "315",
+          "wrong": [
+            {
+              "option": "531",
+              "text": "In 531 the 5 is in the hundreds place and the 3 in the tens place."
+            },
+            {
+              "option": "153",
+              "text": "In 153 the 5 is in the tens place and the 3 in the ones place."
+            },
+            {
+              "option": "135",
+              "text": "In 135 the 5 is in the ones place and the 3 in the tens place."
+            }
+          ],
+          "right": "315. In 315 the 5 is in the ones place and the 3 in the hundreds place.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Change the ones digit of 238 to 6. Which number do you get?",
+          "answer": "236",
+          "wrong": [
+            {
+              "option": "638",
+              "text": "That changes the hundreds digit. Only the ones digit changes: 8 becomes 6, so 238 becomes 236."
+            },
+            {
+              "option": "268",
+              "text": "That changes the tens digit. Only the ones digit changes: 8 becomes 6, so 238 becomes 236."
+            },
+            {
+              "option": "238",
+              "text": "238 is the number before the change. Only the ones digit changes: 8 becomes 6, so 238 becomes 236."
+            }
+          ],
+          "right": "236. Only the ones digit changes: 8 becomes 6, so 238 becomes 236.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "I am a 3-digit number. My hundreds digit is 3. My tens digit is 0. My ones digit is 6 more than my hundreds digit. What number am I?",
+          "answer": "309",
+          "wrong": [
+            {
+              "option": "390",
+              "text": "That puts the 9 in the wrong place. The hundreds digit is 3, the ones digit is 3 + 6 = 9 and the tens digit is 0: 309."
+            },
+            {
+              "option": "306",
+              "text": "The digit is 6 more than 3, not 6. The hundreds digit is 3, the ones digit is 3 + 6 = 9 and the tens digit is 0: 309."
+            },
+            {
+              "option": "39",
+              "text": "A 3-digit number needs its 0. The hundreds digit is 3, the ones digit is 3 + 6 = 9 and the tens digit is 0: 309."
+            }
+          ],
+          "right": "309. The hundreds digit is 3, the ones digit is 3 + 6 = 9 and the tens digit is 0: 309.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the cards 1, 2, 9 and 8 to make the least 3-digit number. Which digit is in the tens place?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The 1 is in the hundreds place. The least number puts the smallest cards first: 128. Its tens digit is 2."
+            },
+            {
+              "option": "9",
+              "text": "The 9 is the card left out. The least number puts the smallest cards first: 128. Its tens digit is 2."
+            },
+            {
+              "option": "8",
+              "text": "The 8 is in the ones place. The least number puts the smallest cards first: 128. Its tens digit is 2."
+            }
+          ],
+          "right": "2. The least number puts the smallest cards first: 128. Its tens digit is 2.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

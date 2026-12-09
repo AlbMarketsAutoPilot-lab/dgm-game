@@ -1257,12 +1257,31 @@ rules for M9:
   844x390; on the small phone the clock faces under a digital clock were too small, so a digital clock above picture
   answers gets a smaller share of the screen (`flat` in `src/ui/quiz.ts`), and "not enough" answers read "Need 4¢
   more" (short answers in two columns leave the coins room).
-- **The next session** (Grade 2 from Topic 9): its prompt, with every working rule, the owner's decisions and every
+- **Grade 2 Topic 9 "Numbers to 1,000"** (owner's list, 10 lessons 9-1 to 9-10, 18 chapters 9.1.1 to 9.10.1, none
+  created). The "also consider" titles became 9.1.2 and 9.7.3; 9.6.2 and 9.10.1 stand at the bottom of their images and
+  were taken as their Lesson's last chapter (an image may go on below them); 9.10.1's title runs under the image's
+  scroll button and reads complete ("Skip-counting sequences: fives, tens, and hundreds problems"). Grade 1 Topic 8
+  works with tens and ones to 120 and Grade 1 Topic 16 counts by hundreds to 1,000 and names hundreds, tens and ones,
+  a digit's value, expanded form and words, so Topic 9 goes further (Common Core 2.NBT.A.1-4): trades of ones, tens and
+  hundreds (13 tens is 1 hundred and 3 tens), counting on across a hundred, blocks with more than 9 rods or 9 cubes,
+  zeros in tens or ones, digits from clues, riddles and digit cards (greatest, least), the values of two equal digits,
+  numbers from parts in any order or with a blank part, standard, expanded and word forms both ways (with the usual
+  slips: "five hundred four" for 540, missing zeros, a name's mistake), other ways to name a number (17 tens and 5 ones,
+  two hundreds taken apart, which is NOT a way), counting by ones, fives, tens and hundreds forward and back across a
+  hundred with blanks (which digit changes, what is never said), number lines by 5, 10 or 100 with a box (the rule of
+  the ticks), comparing with >, < and = by place (the same hundreds, the same digits, a missing digit, a number
+  between), ordering three or four numbers (which comes second) and skip-counting stories in one and two steps. The
+  `line` picture got `by` (one tick per step of 5, 10 or 100; on a long line the labels grow so they stay readable on a
+  360x640 phone) and blocks show up to 13 rods; seen at 390x844, 360x640 and 844x390, where the trade question's
+  blocks were too small beside four long answers and are now drawn in one row. New test check: no **bold** result of
+  an introduction is ever an answer.
+- **The next session** (Grade 2 from Topic 10): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2f.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
-  `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8).
+  `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
+  `docs/prompts/MathMode_M9_G2f.md` (Topic 9, brought up to date as the next session's prompt).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
