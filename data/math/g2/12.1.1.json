@@ -1,0 +1,167 @@
+{
+  "id": "g2-12.1.1",
+  "number": "12.1.1",
+  "name": "Measure length with objects",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring with objects",
+      "text": "Lay objects of one size end to end, with no gaps, and count them. When you know how long one object is, count by its length: cubes 1 inch long count 1, 2, 3; clips 2 inches long count by 2s. A ruler is 12 inches: for a few rulers and some inches more, count 12 for each ruler, then add the inches. A benchmark helps: a small paper clip is about 1 inch, so 6 clips are about 6 inches. A smaller unit fits more times: if a big step is as long as 2 small steps, count 2 small steps for each big one."
+    },
+    {
+      "heading": "Example",
+      "text": "A bench is 4 cardboard tubes long, and each tube is 10 inches: count 10, 20, 30, 40, so **the bench is 40 inches long**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each cube is 1 inch long. How long is the chopstick?",
+          "answer": "5 inches",
+          "wrong": [
+            {
+              "option": "6 inches",
+              "text": "Count each cube once. 5 cubes lie end to end under the chopstick, 1 inch for each cube: 5 inches."
+            },
+            {
+              "option": "5 feet",
+              "text": "A cube is 1 inch, not 1 foot. 5 cubes lie end to end under the chopstick, 1 inch for each cube: 5 inches."
+            },
+            {
+              "option": "4 inches",
+              "text": "A cube was missed. 5 cubes lie end to end under the chopstick, 1 inch for each cube: 5 inches."
+            }
+          ],
+          "right": "5 inches. 5 cubes lie end to end under the chopstick, 1 inch for each cube: 5 inches.",
+          "pic": {
+            "kind": "measure",
+            "t": "chopstick",
+            "n": 5,
+            "unit": "cube",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A small paper clip is about 1 inch long. The ribbon is about 9 paper clips long. About how long is the ribbon?",
+          "answer": "9 inches",
+          "wrong": [
+            {
+              "option": "9 feet",
+              "text": "The unit is inches, not feet. Each of the 9 paper clips is about 1 inch: about 9 inches."
+            },
+            {
+              "option": "9 yards",
+              "text": "The unit is inches, not yards. Each of the 9 paper clips is about 1 inch: about 9 inches."
+            },
+            {
+              "option": "1 inch",
+              "text": "That is just one of them. Each of the 9 paper clips is about 1 inch: about 9 inches."
+            }
+          ],
+          "right": "9 inches. Each of the 9 paper clips is about 1 inch: about 9 inches."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each craft stick is 3 inches long. The rope is 5 craft sticks long. How many inches long is the rope?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 counts the sticks, not the inches. Count by 3s, once for each stick: 3, 6, 9, 12, 15."
+            },
+            {
+              "option": "8",
+              "text": "Do not add 3 and 5: each stick is 3 inches. Count by 3s, once for each stick: 3, 6, 9, 12, 15."
+            },
+            {
+              "option": "12",
+              "text": "A stick was missed. Count by 3s, once for each stick: 3, 6, 9, 12, 15."
+            }
+          ],
+          "right": "15. Count by 3s, once for each stick: 3, 6, 9, 12, 15.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rug is 6 of Dad's steps long. One of Dad's steps is as long as 2 of Kai's steps. How many of Kai's steps long is the rug?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Kai's steps are shorter, so more of them fit. Each of Dad's steps is 2 of Kai's steps: count by 2s 6 times, 2, 4, 6, 8, 10, 12. A smaller step fits more times."
+            },
+            {
+              "option": "8",
+              "text": "Do not add 6 and 2. Each of Dad's steps is 2 of Kai's steps: count by 2s 6 times, 2, 4, 6, 8, 10, 12. A smaller step fits more times."
+            },
+            {
+              "option": "10",
+              "text": "A step was missed. Each of Dad's steps is 2 of Kai's steps: count by 2s 6 times, 2, 4, 6, 8, 10, 12. A smaller step fits more times."
+            }
+          ],
+          "right": "12. Each of Dad's steps is 2 of Kai's steps: count by 2s 6 times, 2, 4, 6, 8, 10, 12. A smaller step fits more times.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each paper clip is 2 inches long. How many inches long is the ribbon?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 counts the clips. Each clip is 2 inches: 6 clips, 2 inches each: count by 2s, 2, 4, 6, 8, 10, 12."
+            },
+            {
+              "option": "8",
+              "text": "That adds 2 once. 6 clips, 2 inches each: count by 2s, 2, 4, 6, 8, 10, 12."
+            },
+            {
+              "option": "10",
+              "text": "A clip was missed. 6 clips, 2 inches each: count by 2s, 2, 4, 6, 8, 10, 12."
+            }
+          ],
+          "right": "12. 6 clips, 2 inches each: count by 2s, 2, 4, 6, 8, 10, 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "measure",
+            "t": "ribbon",
+            "n": 6,
+            "unit": "clip",
+            "layout": "ok"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The shelf is 2 rulers long and 5 inches more. Each ruler is 12 inches long. How many inches long is the shelf?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "2 counts the rulers: each ruler is 12 inches. 12 and 12 make 24; 5 more make 29."
+            },
+            {
+              "option": "24",
+              "text": "The 5 inches more are left out. 12 and 12 make 24; 5 more make 29."
+            },
+            {
+              "option": "17",
+              "text": "There are 2 rulers, not 1. 12 and 12 make 24; 5 more make 29."
+            }
+          ],
+          "right": "29. 12 and 12 make 24; 5 more make 29.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

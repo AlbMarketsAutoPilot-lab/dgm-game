@@ -12,6 +12,7 @@ import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from
 import type { CountPic } from "../src/render/art-count";
 
 const N = (x: string) => Number(x);
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
 /** "8 + 5 − 3" → [8, 5, −3] (a lone number → [8]). */
 const terms = (s: string): number[] => { const t = s.trim().split(" "); const l = [N(t[0])]; for (let i = 1; i < t.length; i += 2) { expect(["+", "−"]).toContain(t[i]); l.push((t[i] === "+" ? 1 : -1) * N(t[i + 1])); } return l; };
@@ -646,6 +647,132 @@ function checkT11(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 12: units, written lengths and the real lengths of things (typed here again, so the generator is checked). */
+const UNIT12: Record<string, [string, number]> = { inch: ["in", 1], inches: ["in", 1], foot: ["ft", 12], feet: ["ft", 12], yard: ["yd", 36], yards: ["yd", 36], mile: ["mi", 63360], miles: ["mi", 63360], centimeter: ["cm", 1], centimeters: ["cm", 1], meter: ["m", 100], meters: ["m", 100] };
+const sysOf12 = (w: string) => (["in", "ft", "yd", "mi"].includes(UNIT12[w][0]) ? "c" : "m");
+/** "7 inches" → [7, "inches"] (null: not a length). */
+const len12 = (o: string): [number, string] | null => { const m = /^(\d+) (\w+)$/.exec(o); return m && UNIT12[m[2]] ? [N(m[1]), m[2]] : null; };
+/** In inches (customary) or centimeters (metric). */
+const base12 = (o: string) => { const l = len12(o); expect(l, o).not.toBeNull(); expect(l![0] === 1, `${o}: one or many`).toBe(/^(inch|foot|yard|mile|centimeter|meter)$/.test(l![1])); return l![0] * UNIT12[l![1]][1]; };
+/** Real lengths: inches [lo, hi], centimeters [lo, hi], and the units that fit (customary, metric). */
+const REAL12: Record<string, { i?: [number, number]; c?: [number, number]; cu?: string; mu?: string }> = {
+  "paper clip": { i: [1, 2], c: [3, 5], cu: "in", mu: "cm" }, eraser: { i: [1.5, 2.5], c: [4, 6], cu: "in", mu: "cm" }, key: { i: [2, 3], c: [5, 7], cu: "in", mu: "cm" },
+  crayon: { i: [3, 4], c: [8, 10], cu: "in", mu: "cm" }, marker: { i: [4, 6], c: [12, 15], cu: "in", mu: "cm" }, spoon: { i: [5, 7], c: [14, 17], cu: "in", mu: "cm" },
+  pencil: { i: [5, 8], c: [15, 19], cu: "in", mu: "cm" }, toothbrush: { i: [6, 8], c: [17, 20], cu: "in", mu: "cm" }, shoe: { i: [7, 11], c: [18, 26], cu: "in", mu: "cm" },
+  book: { i: [8, 12], c: [22, 30], cu: "in", mu: "cm" }, bed: { i: [72, 84], c: [190, 210], cu: "ft", mu: "m" }, door: { i: [78, 84], c: [200, 210], cu: "ft", mu: "m" },
+  sofa: { i: [66, 90], c: [180, 220], cu: "ft", mu: "m" }, bike: { i: [54, 72], cu: "ft" }, car: { i: [150, 190], c: [380, 500], cu: "ft", mu: "m" },
+  giraffe: { i: [168, 216], c: [450, 550], cu: "ft", mu: "m" }, "school bus": { i: [400, 500], c: [1000, 1250], cu: "ft", mu: "m" }, "football field": { i: [3600, 3600], cu: "yd" },
+  "soccer field": { i: [3240, 4320], c: [9000, 12000], cu: "yd", mu: "m" }, classroom: { c: [800, 1100], mu: "m" }, "swimming pool": { c: [2500, 5000], mu: "m" },
+  "bottle cap": { i: [0.8, 1.3] }, button: { i: [0.5, 1.2] }, "school ruler": { i: [12, 12] }, "loaf of bread": { i: [10, 14] }, "baseball bat": { i: [30, 36], c: [80, 95] }, guitar: { i: [36, 40], c: [95, 105] },
+  bean: { c: [1, 1.5] }, bead: { c: [0.8, 1.2] },
+};
+const thing12 = (o: string) => { const n = o.replace(/^An? /i, "").toLowerCase(); expect(REAL12[n], n).toBeDefined(); return n; };
+const real12 = (n: string, s: string) => { const r = s === "c" ? REAL12[n].i : REAL12[n].c; expect(r, `${n} ${s}`).toBeDefined(); return r!; };
+const fits12 = (n: string, w: string) => (sysOf12(w) === "c" ? REAL12[n].cu : REAL12[n].mu) === UNIT12[w][0];
+const pl12t = (u: string) => Object.keys(UNIT12).find((k) => UNIT12[k][0] === u && k.endsWith("s"))!;
+function checkT12(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const isL = (v: number, w: string) => exactlyOne((o) => { const l = len12(o); return !!l && l[0] === v && UNIT12[l[1]][0] === UNIT12[w][0]; });
+  const one = () => { if (p?.kind !== "ruler") throw new Error("no ruler"); expect(p.items.length).toBe(1); expect(p.items[0].from + p.items[0].len).toBeLessThanOrEqual(p.to); return { ...p.items[0], u: p.unit === "in" ? "inches" : "centimeters" }; };
+  const two = () => { if (p?.kind !== "ruler") throw new Error("no ruler"); expect(p.items.length).toBe(2); for (const it of p.items) { expect(Number.isInteger(it.len)).toBe(true); expect(it.from + it.len).toBeLessThanOrEqual(p.to); } return { items: p.items, u: p.unit === "in" ? "inches" : "centimeters" }; };
+  const lenT = (t: string) => { const it = two().items.find((x) => x.t === t); expect(it, t).toBeDefined(); return it!.len; };
+  let m: RegExpExecArray | null;
+  // measuring with objects
+  if ((m = /^Each cube is 1 inch long\. How long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "cube" && p.layout === "ok" && p.t === m[1]).toBe(true); return isL((p as { n: number }).n, "inches"); }
+  if ((m = /^Each paper clip is (\d+) inches long\. How many inches long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "clip" && p.layout === "ok" && p.t === m[2]).toBe(true); return is(N(m[1]) * (p as { n: number }).n); }
+  if ((m = /^Each craft stick is (\d+) inches long\. The (\w+) is (\d+) craft sticks long\. How many inches long is the \2\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
+  if ((m = /^The (\w+) is (\d+) of Dad's steps long\. One of Dad's steps is as long as (\d+) of (\w+)'s steps\. How many of \4's steps long is the \1\?$/.exec(Q))) return is(N(m[2]) * N(m[3]));
+  if ((m = /^The (\w+) is (\d+) rulers long and (\d+) inches more\. Each ruler is 12 inches long\. How many inches long is the \1\?$/.exec(Q))) return is(12 * N(m[2]) + N(m[3]));
+  // the unit that fits
+  if ((m = /^Which would you measure in (\w+)\?$/.exec(Q))) return exactlyOne((o) => fits12(thing12(o), m![1]));
+  if ((m = /^(\w+) or (\w+): which fits how (long|tall) an? ([\w ]+) is\?$/.exec(Q))) {
+    const n = thing12(m[4]), [lo, hi] = [m[1].toLowerCase(), m[2]], w = fits12(n, lo) ? lo : hi; expect(fits12(n, lo) !== fits12(n, hi)).toBe(true);
+    return exactlyOne((o) => o === `${cap(w)}: it is ${w === lo ? "short" : m![3]}`);
+  }
+  if ((m = /^Which unit is best to measure how (long|tall) an? ([\w ]+) is\?$/.exec(Q))) { const n = thing12(m[2]); return exactlyOne((o) => fits12(n, o.toLowerCase())); }
+  if ((m = /^\w+ measured how (?:long|tall) an? ([\w ]+) is in (\w+), and how (?:long|tall) an? ([\w ]+) is in (\w+)\. Which is true\?$/.exec(Q))) {
+    const a = fits12(thing12(m[1]), m[2]), b = fits12(thing12(m[3]), m[4]);
+    return exactlyOne((o) => o === (a && b ? "Both units fit" : !a && !b ? "Neither unit fits" : a ? `Only the ${m![1]}'s unit fits` : `Only the ${m![3]}'s unit fits`));
+  }
+  if ((m = /^Which two would you both measure in (\w+)\?$/.exec(Q))) return exactlyOne((o) => o.split(" and ").every((x) => fits12(thing12(x), m![1])));
+  if (Q === "Which list goes from the shortest unit to the longest?") return exactlyOne((o) => { const l = o.split(", ").map((x) => UNIT12[x][1]); return l[0] < l[1] && l[1] < l[2]; });
+  if ((m = /^Which is the same length as (\d+ \w+)\?$/.exec(Q))) { const v = base12(m[1]); return exactlyOne((o) => base12(o) === v); }
+  // estimating
+  if ((m = /^About how (long|tall) is an? ([\w ]+)\?$/.exec(Q))) {
+    const n = thing12(m[2]), s = sysOf12(len12(q.answer)![1]), [lo, hi] = real12(n, s);
+    for (const o of opts) expect(sysOf12(len12(o)![1]), o).toBe(s);
+    return exactlyOne((o) => { const v = base12(o); if (v >= lo && v <= hi) return true; expect(v < lo / 2 || v > 2 * hi, `${Q} ${o}`).toBe(true); return false; });
+  }
+  if ((m = /^Which is about 1 (\w+) long\?$/.exec(Q))) {
+    const s = sysOf12(m[1]), V = UNIT12[m[1]][1];
+    return exactlyOne((o) => { const [lo, hi] = real12(thing12(o), s); if (lo <= 1.5 * V && hi >= 0.6 * V) return true; expect(hi <= V / 2 || lo >= 2 * V, `${Q} ${o}`).toBe(true); return false; });
+  }
+  if ((m = /^(A small paper clip is about 1 inch long|Dad's shoe is about 1 foot long|A big step is about 1 yard long|A fingertip is about 1 centimeter wide|A big step is about 1 meter long)\. The (\w+) is about (\d+) ([\w' ]+) long\. About how long is the \2\?$/.exec(Q))) {
+    const w = /1 (\w+) (?:long|wide)$/.exec(m[1])![1]; expect(m[4]).toBe({ inch: "paper clips", foot: "of Dad's shoes", yard: "big steps", centimeter: "fingertips", meter: "big steps" }[w]); return isL(N(m[3]), w);
+  }
+  if ((m = /^An? ([\w ]+) is about (\d+) (\w+) long\. An? (\w+) is a little (longer|shorter) than the \1\. About how long is the \4\?$/.exec(Q))) {
+    const v = N(m[2]), w = m[3], [lo, hi] = real12(m[1], sysOf12(w)), vb = v * UNIT12[w][1]; expect(vb >= lo && vb <= hi, Q).toBe(true);
+    return exactlyOne((o) => { const l = len12(o)!; return UNIT12[l[1]][0] === UNIT12[w][0] && (m![5] === "longer" ? l[0] > v && l[0] <= 1.3 * v + 1 : l[0] < v && l[0] >= 0.7 * v - 1); });
+  }
+  // one length in two units
+  if ((m = /^The (\w+) is (\d+) (\w+) and (\d+) (\w+) long\. How many (\w+) long is it\?$/.exec(Q))) { expect(UNIT12[m[5]][0]).toBe(UNIT12[m[6]][0]); return is((N(m[2]) * UNIT12[m[3]][1] + N(m[4]) * UNIT12[m[5]][1]) / UNIT12[m[6]][1]); }
+  if ((m = /^The (\w+) is (\d+) (\w+) long\. How many (\w+) long is it\?$/.exec(Q))) { expect(sysOf12(m[3])).toBe(sysOf12(m[4])); return is((N(m[2]) * UNIT12[m[3]][1]) / UNIT12[m[4]][1]); }
+  if ((m = /^\w+ measures the (\w+) in (\w+), then in (\w+)\. Which is true\?$/.exec(Q))) { const [sm, bg] = UNIT12[m[2]][1] < UNIT12[m[3]][1] ? [m[2], m[3]] : [m[3], m[2]]; return exactlyOne((o) => o === `More ${sm} than ${bg}`); }
+  if ((m = /^The (\w+) is (\d+ \w+) long\. (\w+) says it is (\d+ \w+)\. (\w+) says it is (\d+ \w+)\. Who is right\?$/.exec(Q))) {
+    const v = base12(m[2]), a = base12(m[4]) === v, b = base12(m[6]) === v; return exactlyOne((o) => o === (a && b ? "Both" : !a && !b ? "Neither" : a ? m![3] : m![5]));
+  }
+  if (Q === "Which is the longest?") { const vs = opts.map(base12), mx = Math.max(...vs); expect(vs.filter((v) => v === mx).length).toBe(1); return exactlyOne((o) => base12(o) === mx); }
+  // rulers
+  if ((m = /^How long is the (\w+)\?$/.exec(Q))) { const it = one(); expect([it.t, Number.isInteger(it.len)]).toEqual([m[1], true]); return isL(it.len, it.u); }
+  if ((m = /^About how long is the (\w+), to the nearest (inch|centimeter)\?$/.exec(Q))) {
+    const it = one(), f = it.len - Math.floor(it.len); expect([it.t, it.u.startsWith(m[2])]).toEqual([m[1], true]); expect(Math.abs(f - 0.5)).toBeGreaterThanOrEqual(0.1); return isL(Math.round(it.len), it.u);
+  }
+  if ((m = /^Which tells how long the (\w+) is, precisely\?$/.exec(Q))) { const it = one(); expect(it.t).toBe(m[1]); return exactlyOne((o) => o === `${it.len} ${it.u}`); }
+  if ((m = /^A string is (\d+) (\w+) (longer|shorter) than the (\w+)\. How long is the string\?$/.exec(Q))) { const it = one(); expect([it.t, Number.isInteger(it.len), it.u]).toEqual([m[4], true, m[2]]); return isL(it.len + (m[3] === "longer" ? 1 : -1) * N(m[1]), it.u); }
+  if ((m = /^(\w+) says the (\w+) is (\d+) (\w+) long\. What did \1 do wrong\?$/.exec(Q))) {
+    const it = one(), said = N(m[3]), N1 = m[1]; expect([it.t, it.u]).toEqual([m[2], m[4]]);
+    void N1; const r = it.from > 0 && said === it.from + it.len ? "Read the end" : it.from === 0 && said === it.len + 1 ? "Counted marks" : it.from > 0 && said === it.from ? "Read the start" : said === it.len ? "Nothing wrong" : "?";
+    return exactlyOne((o) => o === r);
+  }
+  if ((m = /^How much longer is the (\w+) than the (\w+)\?$/.exec(Q))) { const d = lenT(m[1]) - lenT(m[2]); expect(d).toBeGreaterThan(0); return isL(d, two().u); }
+  if ((m = /^End to end, how long are the (\w+) and the (\w+)\?$/.exec(Q))) return isL(lenT(m[1]) + lenT(m[2]), two().u);
+  if ((m = /^Which is longer, and by how many (inches|centimeters)\?$/.exec(Q))) {
+    const { items, u } = two(), [a, b] = items[0].len > items[1].len ? items : [items[1], items[0]]; expect(a.len).toBeGreaterThan(b.len); expect(m[1]).toBe(u);
+    return exactlyOne((o) => o === `${cap(a.t)}, by ${a.len - b.len}`);
+  }
+  if ((m = /^Where should one end of the (\w+) be, so the mark at its other end is its length\?$/.exec(Q))) return exactlyOne((o) => o === "At the 0 mark");
+  if ((m = /^(\w+) measures an? (\w+): about 1 (\w+)\. (\w+) measures it: (\d+) (\w+)\. Whose length is more precise\?$/.exec(Q))) {
+    const b = UNIT12[m[3]][1], v = N(m[5]) * UNIT12[m[6]][1]; expect(v > b / 2 && v < 1.5 * b, Q).toBe(true); expect(UNIT12[m[6]][1]).toBeLessThan(b); return exactlyOne((o) => o === `${m![4]}'s`);
+  }
+  // tools
+  const TL: Record<string, number> = { "an inch ruler": 12, "a centimeter ruler": 30, "a yardstick": 36, "a meter stick": 100 };
+  if ((m = /^Which would you measure with (an inch ruler|a centimeter ruler)\?$/.exec(Q))) { const s = m[1].includes("inch") ? "c" : "m", L = TL[m[1]]; return exactlyOne((o) => { const [, hi] = real12(thing12(o), s); return hi <= L; }); }
+  if ((m = /^Which tool is best to measure (.+)\?$/.exec(Q))) {
+    const ar = m[1].startsWith("around "); if (!ar) expect(/^how (long|tall|wide) an? (rug|door|bed|window) is$/.test(m[1]), m[1]).toBe(true);
+    return exactlyOne((o) => (ar ? o === "A measuring tape" : o === "A yardstick" || o === "A meter stick"));
+  }
+  if ((m = /^An? ([\w ]+) is (\d+) (\w+) long\. The (\w+) is (\d+) \1s long\. How many (\w+) long is the \4\?$/.exec(Q))) {
+    expect(N(m[2]) * UNIT12[m[3]][1]).toBe(TL[`${/^[aeiou]/.test(m[1]) ? "an" : "a"} ${m[1]}`]); expect(m[3]).toBe(m[6]); return is(N(m[2]) * N(m[5]));
+  }
+  if ((m = /^\w+ measures how (?:long|tall|wide) an? \w+ is with (an inch ruler|a centimeter ruler)\. Why is (a yardstick|a meter stick) better\?$/.exec(Q))) { expect(TL[m[2]]).toBeGreaterThan(TL[m[1]]); return exactlyOne((o) => o === "It needs fewer moves"); }
+  if (/^Which can you measure only with a measuring tape, not with (an inch ruler|a centimeter ruler) or (a yardstick|a meter stick)\?$/.test(Q)) return exactlyOne((o) => o.startsWith("Around "));
+  // comparing lengths
+  if ((m = /^The (\w+) (\w+) is (\d+) (\w+) long\. The (\w+) \2 is (\d+) \4 long\. How many \4 longer is the \1 \2\?$/.exec(Q))) {
+    const [a, b] = [N(m[3]), N(m[6])]; if (p) { expect(p.kind === "barCmp" && p.big === a && p.small === b && p.ask === "diff").toBe(true); } return is(a - b);
+  }
+  if ((m = /^The (\w+) (\w+) is (\d+) (\w+) long\. It is (\d+) \4 longer than the (\w+) \2\. How many \4 long is the \6 \2\?$/.exec(Q))) return is(N(m[3]) - N(m[5]));
+  if ((m = /^The (\w+) is (\d+ \w+) long\. The (\w+) is (\d+ \w+) long\. How many (\w+) longer is the \1\?$/.exec(Q))) { const d = base12(m[2]) - base12(m[4]); expect(d).toBeGreaterThan(0); return is(d / UNIT12[m[5]][1]); }
+  if ((m = /^An? (\w+) is (\d+) (\w+) long\. (\w+) cuts off (\d+) \3, then (\d+) \3 more\. How many \3 long is the \1 now\?$/.exec(Q))) return is(N(m[2]) - N(m[5]) - N(m[6]));
+  if ((m = /^The (\w+) (\w+) is (\d+) (\w+) long\. The (\w+) \2 is (\d+) \4 longer\. How many \4 long are both together\?$/.exec(Q))) return is(2 * N(m[3]) + N(m[6]));
+  if ((m = /^(\w+)'s rope is (\d+) (\w+) long\. \1 ties on (\d+) \3 more, as the number line shows\. How many \3 long is the rope now\?$/.exec(Q))) {
+    const l = lineOf(p); expect([l.start, sum(l.steps), l.shown]).toEqual([N(m[2]), N(m[4]), false]); return is(N(m[2]) + N(m[4]));
+  }
+  void pl12t;
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
@@ -656,6 +783,7 @@ function checkG2(q: Question, id = ""): boolean {
   if (id.startsWith("g2-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g2-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g2-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
+  if (id.startsWith("g2-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);

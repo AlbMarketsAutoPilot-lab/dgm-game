@@ -1313,13 +1313,27 @@ rules for M9:
   blocks taken away crossed out; a broken flat is drawn as 10 rods and a broken rod as 10 cubes in a dashed outline.
   Seen at 390x844, 360x640 and 844x390: on an upright phone the cubes were small beside 5 to 9 flats in one row, so 3
   or 4 flats now stand in rows of 2 and more in rows of 3.
-- **The next session** (Grade 2 from Topic 12): its prompt is `docs/prompts/MathMode_M9_G2i.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **Grade 2 Topic 12 "Measuring Length"** (owner's list, 9 lessons 12-1 to 12-9, 17 chapters 12.1.1 to 12.9.1). The
+  "Also consider" items are 12.1.4, 12.8.3 and 12.8.4; Lesson 12-9 "Problem Solving: Precision" shows no chapters and
+  got the created chapter 12.9.1 "Measure precisely to the nearest unit". 12.3.1 and 12.7.2 stand at the bottom of
+  their images and were taken as their Lessons' last chapters. Grade 1 Topic 12 orders and compares lengths and
+  measures with clips and cubes (no standard units, no ruler); Topic 12 goes further (Common Core 2.MD.A.1-4, 2.MD.B.5):
+  measuring with objects (no gaps, no overlaps, longer unit fewer units), choosing inches, feet, yards, centimeters or
+  meters, estimating with benchmarks, the same length in two units (more small units, fewer big ones), choosing the
+  measuring tool, reading inch and centimeter rulers (things not at 0, the marks counted instead of the spaces, the
+  start read as the length), adding and comparing two measured lengths, how much longer (open number line, bar
+  diagram) and two-step length problems, and measuring to the nearest whole unit. New picture kind `ruler` in
+  `src/render/art-measure.ts`: an inch or centimeter ruler with whole and half ticks and the things above it. Seen at
+  390x844, 360x640 and 844x390: a ruler drawn to 15 every time left the things thin and long answers in one column
+  shrank it on a 360x640 phone, so the ruler is now only as long as the question needs (6-10 inches, 8-12
+  centimeters) and the answers with a ruler stay short.
+- **The next session** (Grade 2 from Topic 13): its prompt is `docs/prompts/MathMode_M9_G2i.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
   `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10),
-  `docs/prompts/MathMode_M9_G2h.md` (Topic 11).
+  `docs/prompts/MathMode_M9_G2h.md` (Topic 11); `docs/prompts/MathMode_M9_G2i.md` also holds Topic 12's notes.
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

@@ -13,7 +13,7 @@ export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
 import { cash, clock, coins, digital, type Coin } from "./art-time";
-import { fill, heights, lengths, measure, measure2, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
+import { fill, heights, lengths, measure, measure2, ruler, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
 export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
 export type LanternColour = "red" | "yellow" | "green";
@@ -44,6 +44,8 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  *   with sticks, small cubes built into a solid;
  * - lengths, heights, fill, scale, measure: Topic 14 (art-measure.ts): things in rows from a start line, things standing
  *   (one may stand on a box), containers with their cups, a balance scale, a thing measured with clips or cubes;
+ * - ruler: an inch or centimeter ruler to `to` (Grade 2 Topic 12, art-measure.ts) with `items` above it, each from `from`
+ *   for `len` units, dashed lines down from its ends;
  * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9);
  * - pairs: n things put in pairs (Grade 2 Topic 2): two rows, each pair one above the other on its own tile, the one left
  *   over (an odd number) alone at the end;
@@ -84,6 +86,7 @@ export type CountPic =
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
+  | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[] }
   | { kind: "clock"; hour: number; minute: number; nums?: "quarter"; hide?: "hour" | "minute" }
   | { kind: "digital"; h: number; m: number }
   | { kind: "coins"; list: Coin[] }
@@ -731,6 +734,7 @@ export function countPic(p: CountPic): string {
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout, p.upto);
     case "measure2": return measure2(p.items, p.unit);
+    case "ruler": return ruler(p.unit, p.to, p.items);
     case "clock": return clock(p.hour, p.minute, p.nums, p.hide);
     case "digital": return digital(p.h, p.m);
     case "coins": return coins(p.list);

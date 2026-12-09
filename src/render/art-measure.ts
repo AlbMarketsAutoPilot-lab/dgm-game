@@ -163,3 +163,25 @@ export function measure2(items: { t: LenThing; n: number }[], unit: "clip" | "cu
   });
   return svg(W, H, items.map((it) => `a ${it.t} with ${it.n} ${unit === "clip" ? "paper clips" : "cubes"} under it`).join(", ") + ".", s);
 }
+
+/** Grade 2 Topic 12: things lying over a ruler in inches or centimeters. Each thing starts at the mark `from` and is
+ * `len` units long (not always a whole number: the nearest mark is then the length to the nearest unit); thin dashed
+ * lines drop from its ends to the ruler. The ruler shows whole units (numbered) and half units (short marks). */
+export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from: number; len: number }[]): string {
+  const u = unit === "in" ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
+  let s = card(W, H);
+  items.forEach((it, i) => {
+    const y = top + i * rh + rh / 2, a = x0 + it.from * u, b = a + it.len * u;
+    s += `<path d="M${f2(a)} ${y + 7}V${ry}M${f2(b)} ${y + 7}V${ry}" stroke="${INK}" stroke-width="1.2" stroke-dasharray="3 3" opacity=".5"/>` + lenThing(it.t, a, y, it.len * u);
+  });
+  s += `<rect x="${x0 - 12}" y="${ry + 3}" width="${to * u + 24}" height="${RH}" rx="5" fill="#2b124822"/><rect x="${x0 - 12}" y="${ry}" width="${to * u + 24}" height="${RH}" rx="5" fill="#f6dc8c" ${S2}/>`
+    + `<path d="M${x0 - 8} ${ry + 2}H${x0 + to * u + 8}" stroke="#fff3c4" stroke-width="2"/>`;
+  for (let k = 0; k <= 2 * to; k++) {
+    const x = x0 + (k * u) / 2, whole = k % 2 === 0;
+    s += `<path d="M${f2(x)} ${ry}v${whole ? 15 : 8}" stroke="${INK}" stroke-width="${whole ? 1.8 : 1.2}"/>`;
+    if (whole) s += `<text x="${f2(x)}" y="${ry + 33}" text-anchor="middle" font-size="${unit === "in" ? 16 : 14}" font-weight="700" fill="${INK}">${k / 2}</text>`;
+  }
+  s += `<text x="${f2(x0 + (to * u) / 2)}" y="${ry + RH - 3}" text-anchor="middle" font-size="11" font-weight="700" fill="${INK}" opacity=".65">${unit === "in" ? "INCHES" : "CENTIMETERS"}</text>`;
+  const said = (n: number) => (Number.isInteger(n) ? String(n) : `about ${Math.round(n)}`);
+  return svg(W, H, `A ruler in ${unit === "in" ? "inches" : "centimeters"}, 0 to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${said(it.from + it.len)}`).join(", ")}.`, s);
+}
