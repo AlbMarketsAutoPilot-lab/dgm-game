@@ -1225,6 +1225,21 @@ rules for M9:
   cubes in a dashed outline; crossed-out ones come from the single cubes first); `col` takes `op: "−"` and `trade`
   (the new tens and ones over the first number, its digits slashed, or a red box to fill). Checked at 390×844,
   360×640 and 844×390.
+- **Grade 2 Topic 7 "More Solving Problems Involving Addition and Subtraction"** (owner's list, 8 lessons 7-1 to 7-8,
+  12 chapters 7.1.1 to 7.8.2, one created). Lessons 7-1, 7-2 and 7-3 share one chapter list in the owner's image:
+  Claude gave its two model chapters to 7-1 (7.1.1, 7.1.2) and its word problems to 7-2 (7.2.1), and created 7.3.1
+  "Word problems with the unknown in any place - up to 100" for 7-3. The "also consider" title of Lesson 7-7 became
+  7.7.2; 7.8.2 was taken as the last chapter of 7-8 (the image may go on below it). Grade 1 Topic 5 already solves
+  one-step stories to 20, makes true equations to 20 ("4 + 9 = 6 + ___") and picks signs ("8 ___ 5 ___ 13"), and Grade
+  2 Topics 1-6 balance equations to 20 and solve stories with their own sentences, so Topic 7 goes further (Common
+  Core 2.OA.A.1, 2.NBT.B.5, 2.NBT.B.9): Grade 2's own stories for every situation with the unknown in every place
+  (start, change, end; compare with "lower than" and "higher than"), bar diagrams and compare bars chosen and read,
+  two-step stories to 20 and to 100 with the start or the change unknown and the hidden first step ("Which two steps
+  solve the story?"), two-digit equations balanced by working out a side or by how the numbers change, the mistakes
+  with = named (a side's total in the blank, a copied number, a slip of 10), the signs that make a sentence true (one,
+  two or three blanks, or a sign and a number), stories without regrouping checked by addition, and number sentences
+  that tell a story, argued about (who is right, which does NOT tell it). No new picture kind (`bar` and `barCmp`), so
+  no screenshots.
 - **The next session** (Grade 2 from Topic 7): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2d.md`; the owner's working rules are in "Working rules for every M9
   session" above.

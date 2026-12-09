@@ -92,6 +92,30 @@ function storyAnswer(q: string): number | null {
     [/^(\w+) has (\d+) ([\w ]+)\. (\w+) has (\d+) fewer \3 than \1\. How many \3 do they have in all\?/, ([x, y]) => x + x - y],
     [/^(\w+) has (\d+) ([\w ]+)\. That is (\d+) more than (\w+) has\. How many \3 does \5 have\?/, ([x, y]) => x - y],
     [/^(\w+) has (\d+)¢\. \1 buys a pen for (\d+)¢ and a ruler for (\d+)¢\. How many cents does \1 have left\?/, ([x, y, z]) => x - y - z],
+    // Topic 7
+    [/^A library cart holds (\d+) books\. A teacher puts (\d+) more books on it\. How many books are on the cart now\?/, ([a, b]) => a + b],
+    [/^(\w+) had (\d+) shells in a box\. After a day at the beach, the box holds (\d+) shells\. How many shells did \1 find at the beach\?/, ([a, c]) => c - a],
+    [/^Some birds sat in a tree\. Then (\d+) more birds flew in\. Now (\d+) birds sit in the tree\. How many birds sat in the tree at first\?/, ([y, s]) => s - y],
+    [/^(\d+) people ride on a train\. At the station, (\d+) people get off\. How many people are still on the train\?/, ([a, b]) => a - b],
+    [/^(\w+) had (\d+) stickers\. \1 put some of them in an album\. (\d+) stickers are not in the album\. How many stickers did \1 put in the album\?/, ([x, r]) => x - r],
+    [/^Some ducks swam on a pond\. (\d+) ducks flew away\. Now (\d+) ducks swim on the pond\. How many ducks swam on the pond at first\?/, ([y, r]) => y + r],
+    [/^A school choir has (\d+) girls and (\d+) boys\. How many children sing in the choir\?/, ([a, b]) => a + b],
+    [/^There are (\d+) cars in a parking lot\. (\d+) of them are red\. The rest are white\. How many cars are white\?/, ([s, a]) => s - a],
+    [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) points\. How many more points does \1 score than \3\?/, ([a, b]) => a - b],
+    [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) points\. How many fewer points does \3 score than \1\?/, ([a, b]) => a - b],
+    [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\. How many points does \3 score\?/, ([a, b]) => a + b],
+    [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) fewer points than \1\. How many points does \3 score\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a + b],
+    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\. How much higher does \1's kite fly than \3's kite\?/, ([a, b]) => a - b],
+    [/^(\d+) people sit on a bus\. At the first stop, (\d+) people get on\. At the next stop, (\d+) people get off\. How many people are on the bus now\?/, ([a, b, c]) => a + b - c],
+    [/^A garden has (\d+) red flowers and (\d+) yellow flowers\. \w+ picks (\d+) of them\. How many flowers are still in the garden\?/, ([a, b, c]) => a + b - c],
+    [/^A shelf holds (\d+) jars\. \w+ takes (\d+) jars off it, then puts (\d+) new jars on it\. How many jars are on the shelf now\?/, ([a, b, c]) => a - b + c],
+    [/^Some fish swam in a pond\. (\d+) more fish swam in, then (\d+) fish swam away\. Now (\d+) fish swim in the pond\. How many fish swam in the pond at first\?/, ([y, z, r]) => r + z - y],
+    [/^The red team scores (\d+) points\. The blue team scores (\d+) more points than the red team\. The green team scores (\d+) fewer points than the blue team\. How many points does the green team score\?/, ([a, b, c]) => a + b - c],
+    [/^The red team scores (\d+) points\. The blue team scores (\d+) fewer points than the red team\. How many points do the two teams score in all\?/, ([a, b]) => a + a - b],
+    [/^A box has (\d+) cookies\. \w+ eats (\d+) of them\. Then (\w+) puts in some more cookies\. Now the box has (\d+) cookies\. How many cookies did \3 put in\?/, ([x, y, r]) => r - (x - y)],
+    [/^A book has (\d+) pages\. \w+ reads (\d+) pages on Monday and (\d+) pages on Tuesday\. How many pages are still to read\?/, ([x, y, z]) => x - y - z],
   ];
   for (const [re, f] of s) { const m = re.exec(q); if (m) { const v = f(numsIn(m[0])); expect(v, q).toBeGreaterThanOrEqual(0); return v; } }
   return null;
@@ -104,6 +128,12 @@ function storyBar(q: string): CountPic {
   if ((m = /^There are (\d+) [\w ]+ on the shelf\. \w+ brings (\d+) more\./.exec(q))) return { kind: "bar", parts: [N(m[1]), N(m[2])], ask: -1 };
   if ((m = /^(\w+) has (\d+) [\w ]+\. \1 has (\d+) fewer [\w ]+ than (\w+)\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
   if ((m = /^A tub holds (\d+) crayons\. (\d+) of them are broken\./.exec(q))) return { kind: "bar", parts: [N(m[2]), N(m[1]) - N(m[2])], ask: 1 };
+  // Topic 7
+  if ((m = /^There are (\d+) cars in a parking lot\. (\d+) of them are red\./.exec(q))) return { kind: "bar", parts: [N(m[2]), N(m[1]) - N(m[2])], ask: 1 };
+  if ((m = /^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[4]), small: N(m[2]), ask: "big", names: [m[3], m[1]] };
+  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
+  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
+  if ((m = /^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[4]), ask: "diff", names: [m[1], m[3]] };
   throw new Error(`a story with no bar diagram in this test: ${q}`);
 }
 
@@ -132,6 +162,23 @@ function checkG2(q: Question): boolean {
       const w = / \w+ writes (.+)\. Which subtraction sentence is right\?$/.exec(Q); if (w) expect(fit(w[1])).toBe(false);
       return exactlyOne(fit);
     }
+    // Topic 7: a sentence tells the story when it is true and uses the story's numbers and its answer, all of them
+    const known7 = numsIn(Q.slice(0, Q.indexOf("?") + 1));
+    const fit7 = (o: string) => holds(o) && numsIn(o).includes(story) && numsIn(o).every((x) => x === story || known7.includes(x)) && known7.every((x) => numsIn(o).includes(x));
+    if (/ Which number sentence tells the story\?$/.test(Q)) return exactlyOne(fit7);
+    if (/ Which number sentence does NOT tell the story\?$/.test(Q)) return exactlyOne((o) => !fit7(o));
+    if ((m = / (\w+) writes (.+) for the story\. (\w+) writes (.+)\. Who is right\?$/.exec(Q))) {
+      const f1 = fit7(m[2]), f2 = fit7(m[4]), W1 = m[1], W2 = m[3];
+      return exactlyOne((o) => o === (f1 && f2 ? "Both are right" : f1 ? `Only ${W1}` : f2 ? `Only ${W2}` : "Neither is right"));
+    }
+    if ((m = / (\w+) says the answer is (\d+)\. Is \1 right\?$/.exec(Q))) { const w = N(m[2]); return exactlyOne((o) => o === (w === story ? `Yes: ${w} fits the story` : `No: the answer is ${story}`)); }
+    if ((m = / The answer is (\d+)\. Which addition checks it\?$/.exec(Q))) { expect(N(m[1]), Q).toBe(story); return exactlyOne((o) => !o.includes("−") && holds(o) && bag(numsIn(o)) === bag([...known7, story])); }
+    if (/ Which two steps solve the story\?$/.test(Q)) return exactlyOne((o) => {
+      const [e1, e2] = o.split(", then "); if (!e2 || !holds(e1) || !holds(e2)) return false;
+      const t = val(e1.split(" = ")[1]), u = numsIn(e2.split(" = ")[0]), k = u.indexOf(t);
+      if (k < 0 || val(e2.split(" = ")[1]) !== story) return false;
+      return bag([...numsIn(e1.split(" = ")[0]), ...u.filter((_, j) => j !== k)]) === bag(known7);
+    });
     if (/ Which equation (?:can you use to solve|matches) the story\?$/.test(Q)) return exactlyOne((o) => (o.match(/___/g) ?? []).length === 1 && holds(fill(o, story)));
     if (/ Which bar diagram shows the story\?$/.test(Q)) {
       const want = storyBar(Q), pics = q.optionPics as Record<string, CountPic>;
@@ -614,6 +661,24 @@ function checkG2(q: Question): boolean {
     const x = val(m[1]), y = val(m[2]); return exactlyOne((o) => o === (x === y ? "They are the same" : `${x > y ? m![1] : m![2]}, by ${Math.abs(x - y)}`));
   }
   if ((m = /^(\w+) takes a number away from (\d+) and gets (\d+)\. Which number did \1 take away\?$/.exec(Q))) return is(N(m[2]) - N(m[3]));
+
+  // ---- Topic 7: what someone did with a blank, the signs that make a sentence true, a sign and a number ----
+  if ((m = /^(\w+) fills the blank in (.+) with (\d+)\. What did \1 do\?$/.exec(Q))) {
+    const eq = m[2], w = N(m[3]), [l, r] = eq.split(" = "), other = l.includes("___") ? r : l;
+    let n = -1; for (let x = 0; x <= 200 && n < 0; x++) if (holds(fill(eq, x))) n = x;
+    const cats = [w === val(other) && "Wrote what the other side makes", numsIn(other).includes(w) && "Copied a number from the other side", Math.abs(w - n) === 10 && "Made a slip of 10", w === n && "Nothing: it is right"].filter(Boolean);
+    expect(cats.length, Q).toBe(1);
+    return exactlyOne((o) => o === cats[0]);
+  }
+  if ((m = /^Which sign makes the number sentence true\? (.+)$/.exec(Q))) {
+    const pl = holds(m[1].replace("___", "+")), mi = holds(m[1].replace("___", "−"));
+    return exactlyOne((o) => o === (pl && mi ? "Both + and −" : pl ? "+ (plus)" : mi ? "− (minus)" : "Neither + nor −"));
+  }
+  if ((m = /^Which signs make the number sentence true\? (.+)$/.exec(Q))) {
+    const e = m[1], k = (e.match(/___/g) ?? []).length;
+    return exactlyOne((o) => { const s = o.split(/, | and /); expect(s.length, o).toBe(k); let j = 0; return holds(e.replace(/___/g, () => s[j++])); });
+  }
+  if ((m = /^Which goes in the blank to make it true\? (.+)$/.exec(Q))) { for (const o of opts) expect(o).toMatch(/^[+−] \d+$/); return exactlyOne((o) => holds(m![1].replace("___", o))); }
 
   if (Q === "Which equation matches the bar diagram?") {
     if (p?.kind !== "bar") throw new Error("no bar diagram");

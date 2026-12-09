@@ -1,0 +1,277 @@
+{
+  "id": "g2-7.1.2",
+  "number": "7.1.2",
+  "name": "Use models to solve comparison word problems - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare bars",
+      "text": "Two bars compare two numbers: the longer bar is the bigger number, and the dashed piece is how many more. \"Ana's kite is 20 feet lower than Kai's kite\" means Kai's kite is 20 feet higher. Find who has more, then add to the smaller number or take away from the bigger one."
+    },
+    {
+      "heading": "Read the story",
+      "text": "Find what is known and what the story asks. Put together, or more come: add. Some go away, what is left, or how many more: subtract. The unknown can be the start, the change or the end. Write an equation with a blank where the unknown is, solve it, then check it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana scores 59 points in a game. Tao scores 12 points. How many more points does Ana score than Tao?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "71",
+              "text": "59 + 12 = 71: adding does not fit this story. Compare: take the smaller score from the bigger one."
+            },
+            {
+              "option": "45",
+              "text": "Check it in the equation: 59 − 12 = 47, not 45."
+            },
+            {
+              "option": "57",
+              "text": "Check it in the equation: 59 − 12 = 47, not 57."
+            }
+          ],
+          "right": "47. Compare: take the smaller score from the bigger one: 59 − 12 = 47.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 59,
+            "small": 12,
+            "ask": "diff",
+            "names": [
+              "Ana",
+              "Tao"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana scores 22 points in a game. Sam scores 43 more points than Ana. How many points does Sam score?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "43 − 22 = 21: taking away does not fit this story. Sam scores 43 more, so add."
+            },
+            {
+              "option": "63",
+              "text": "Check it in the equation: 22 + 43 = 65, not 63."
+            },
+            {
+              "option": "66",
+              "text": "Check it in the equation: 22 + 43 = 65, not 66."
+            }
+          ],
+          "right": "65. Sam scores 43 more, so add: 22 + 43 = 65.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 65,
+            "small": 22,
+            "ask": "big",
+            "names": [
+              "Sam",
+              "Ana"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei scores 75 points in a game. Sam scores 54 fewer points than Mei. How many points does Sam score?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "Check it in the equation: 75 − 54 = 21, not 31."
+            },
+            {
+              "option": "23",
+              "text": "Check it in the equation: 75 − 54 = 21, not 23."
+            },
+            {
+              "option": "22",
+              "text": "Check it in the equation: 75 − 54 = 21, not 22."
+            }
+          ],
+          "right": "21. Sam scores 54 fewer, so take away: 75 − 54 = 21.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 75,
+            "small": 21,
+            "ask": "small",
+            "names": [
+              "Mei",
+              "Sam"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea scores 23 points in a game. Sam scores 36 more points than Lea. How many points does Sam score? Which bar diagram shows the story?",
+          "answer": "Sam ?, Lea 23, 36 more",
+          "wrong": [
+            {
+              "option": "Lea ?, Sam 23, 36 more",
+              "text": "It swaps the names: Sam has the bigger number."
+            },
+            {
+              "option": "Sam ?, Lea 33, 36 more",
+              "text": "Its numbers do not fit the story: Lea has 23."
+            },
+            {
+              "option": "Sam 23, Lea ?, 36 more",
+              "text": "Sam has the bigger number, not 23: add the difference."
+            }
+          ],
+          "right": "Sam ?, Lea 23, 36 more. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "Sam ?, Lea 23, 36 more": {
+              "kind": "barCmp",
+              "big": 59,
+              "small": 23,
+              "ask": "big",
+              "names": [
+                "Sam",
+                "Lea"
+              ]
+            },
+            "Lea ?, Sam 23, 36 more": {
+              "kind": "barCmp",
+              "big": 59,
+              "small": 23,
+              "ask": "big",
+              "names": [
+                "Lea",
+                "Sam"
+              ]
+            },
+            "Sam ?, Lea 33, 36 more": {
+              "kind": "barCmp",
+              "big": 69,
+              "small": 33,
+              "ask": "big",
+              "names": [
+                "Sam",
+                "Lea"
+              ]
+            },
+            "Sam 23, Lea ?, 36 more": {
+              "kind": "barCmp",
+              "big": 23,
+              "small": -13,
+              "ask": "small",
+              "names": [
+                "Sam",
+                "Lea"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam's kite flies 86 feet high. That is 67 feet higher than Mei's kite. How high does Mei's kite fly?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "Check it in the equation: 86 − 67 = 19, not 29."
+            },
+            {
+              "option": "9",
+              "text": "Check it in the equation: 86 − 67 = 19, not 9."
+            },
+            {
+              "option": "20",
+              "text": "Check it in the equation: 86 − 67 = 19, not 20."
+            }
+          ],
+          "right": "19. Mei's kite is the lower one, 67 feet lower, so take away: 86 − 67 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 86,
+            "small": 19,
+            "ask": "small",
+            "names": [
+              "Sam",
+              "Mei"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea's kite flies 75 feet high. Tao's kite flies 58 feet high. How much higher does Lea's kite fly than Tao's kite? Which bar diagram shows the story?",
+          "answer": "Lea 75, Tao 58, ? more",
+          "wrong": [
+            {
+              "option": "Lea 85, Tao 58, ? more",
+              "text": "Its numbers do not fit the story: Lea has 75."
+            },
+            {
+              "option": "Lea ?, Tao 75, 58 more",
+              "text": "The story asks how many more, not what both make."
+            },
+            {
+              "option": "Tao 75, Lea 58, ? more",
+              "text": "It swaps the names: Lea has 75."
+            }
+          ],
+          "right": "Lea 75, Tao 58, ? more. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "Lea 75, Tao 58, ? more": {
+              "kind": "barCmp",
+              "big": 75,
+              "small": 58,
+              "ask": "diff",
+              "names": [
+                "Lea",
+                "Tao"
+              ]
+            },
+            "Lea 85, Tao 58, ? more": {
+              "kind": "barCmp",
+              "big": 85,
+              "small": 58,
+              "ask": "diff",
+              "names": [
+                "Lea",
+                "Tao"
+              ]
+            },
+            "Lea ?, Tao 75, 58 more": {
+              "kind": "barCmp",
+              "big": 133,
+              "small": 75,
+              "ask": "big",
+              "names": [
+                "Lea",
+                "Tao"
+              ]
+            },
+            "Tao 75, Lea 58, ? more": {
+              "kind": "barCmp",
+              "big": 75,
+              "small": 58,
+              "ask": "diff",
+              "names": [
+                "Tao",
+                "Lea"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

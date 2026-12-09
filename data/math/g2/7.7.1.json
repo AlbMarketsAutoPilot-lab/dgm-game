@@ -1,0 +1,157 @@
+{
+  "id": "g2-7.7.1",
+  "number": "7.7.1",
+  "name": "Balance addition and subtraction equations - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Balance an equation",
+      "text": "= means both sides make the same number. Work out the side with no blank, then make the other side the same: in 125 + 30 = ___ + 50 the left makes 155, and 105 + 50 = 155, so the blank is 105, not 155. Or see how the numbers change: 127 is 2 more than 125, so the other number must be 2 less."
+    },
+    {
+      "heading": "Mistakes with =",
+      "text": "The blank is not always what one side makes. Do not write a side's total in the blank, and do not copy a number from the other side. Put your number in and check that both sides make the same number."
+    },
+    {
+      "heading": "Example",
+      "text": "130 − ___ = ___ + 30, both blanks the same: 130 take away 30 is 100, shared in two, each is **50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "22 + 43 = 81 − ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "65 is what the left side makes; 81 take away the blank must make it. 22 + 43 = 65, but 81 − 65 = 16."
+            },
+            {
+              "option": "81",
+              "text": "81 is already on the right side; take the blank away from it. 22 + 43 = 65, but 81 − 81 = 0."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 22 + 43 = 65, but 81 − 14 = 67."
+            }
+          ],
+          "right": "16. 22 + 43 = 65, and 81 − 16 = 65: 22 + 43 = 65 and 81 − 16 = 65: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "55 − 18 = ___ + 13",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "37 is what the left side makes; the blank and 13 must make it together. 55 − 18 = 37, but 37 + 13 = 50."
+            },
+            {
+              "option": "50",
+              "text": "Take 13 away from 37, do not add it. 55 − 18 = 37, but 50 + 13 = 63."
+            },
+            {
+              "option": "23",
+              "text": "With 23: 55 − 18 = 37, but 23 + 13 = 36."
+            }
+          ],
+          "right": "24. 55 − 18 = 37, and 37 − 13 = 24: 55 − 18 = 37 and 24 + 13 = 37: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is true?",
+          "answer": "31 + 23 = 90 − 36",
+          "wrong": [
+            {
+              "option": "31 + 23 = 90 − 37",
+              "text": "This one is false: 31 + 23 = 54, but 90 − 37 = 53."
+            },
+            {
+              "option": "31 − 23 = 90 − 36",
+              "text": "This one is false: 31 − 23 = 8, but 90 − 36 = 54."
+            },
+            {
+              "option": "31 + 23 = 90 − 46",
+              "text": "This one is false: 31 + 23 = 54, but 90 − 46 = 44."
+            }
+          ],
+          "right": "31 + 23 = 90 − 36. It is true: 31 + 23 = 54 and 90 − 36 = 54: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana fills the blank in ___ − 14 = 24 + 41 with 65. What did Ana do?",
+          "answer": "Wrote what the other side makes",
+          "wrong": [
+            {
+              "option": "Copied a number from the other side",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 65 − 14 = 51, but 24 + 41 = 65. The blank is 79."
+            },
+            {
+              "option": "Made a slip of 10",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 65 − 14 = 51, but 24 + 41 = 65. The blank is 79."
+            },
+            {
+              "option": "Nothing: it is right",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 65 − 14 = 51, but 24 + 41 = 65. The blank is 79."
+            }
+          ],
+          "right": "Wrote what the other side makes. 24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 65 − 14 = 51, but 24 + 41 = 65. The blank is 79."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "52 + 17 − 26 = ___ + 27",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "43 is what the left side makes; the blank and 27 must make it together. 52 + 17 − 26 = 43, but 43 + 27 = 70."
+            },
+            {
+              "option": "70",
+              "text": "Take 27 away from 43, do not add it. 52 + 17 − 26 = 43, but 70 + 27 = 97."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 52 + 17 − 26 = 43, but 14 + 27 = 41."
+            }
+          ],
+          "right": "16. 52 + 17 − 26 = 43, and 43 − 27 = 16: 52 + 17 − 26 = 43 and 16 + 27 = 43: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Both blanks are the same number. 79 − ___ = ___ + 17",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "62 is both blanks together: each blank is half of it. 79 − 62 = 17, but 62 + 17 = 79."
+            },
+            {
+              "option": "41",
+              "text": "Each blank is 31: 41 is 10 too many. 79 − 41 = 38, but 41 + 17 = 58."
+            },
+            {
+              "option": "48",
+              "text": "Try it: the blanks must be the same number on both sides. 79 − 48 = 31, but 48 + 17 = 65."
+            }
+          ],
+          "right": "31. 79 − 17 = 62, and 31 + 31 = 62: 79 − 31 = 48 and 31 + 17 = 48: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

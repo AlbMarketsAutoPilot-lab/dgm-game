@@ -1,0 +1,158 @@
+{
+  "id": "g2-7.2.1",
+  "number": "7.2.1",
+  "name": "Addition and subtraction word problems - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add or subtract?",
+      "text": "Do not choose by one word like more or less: picture the story. 145 take away 30 is 115, and 115 + 30 = 145 checks it. Make a ten when the ones are more than 9; break a ten when the ones are too few."
+    },
+    {
+      "heading": "Read the story",
+      "text": "Find what is known and what the story asks. Put together, or more come: add. Some go away, what is left, or how many more: subtract. The unknown can be the start, the change or the end. Write an equation with a blank where the unknown is, solve it, then check it."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop had 150 pens and sold 25: 150 take away 25 is **125**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library cart holds 49 books. A teacher puts 17 more books on it. How many books are on the cart now?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "49 − 17 = 32: taking away does not fit this story. Add the 17 books put on."
+            },
+            {
+              "option": "67",
+              "text": "Check it in the equation: 49 + 17 = 66, not 67."
+            },
+            {
+              "option": "68",
+              "text": "Check it in the equation: 49 + 17 = 66, not 68."
+            }
+          ],
+          "right": "66. Add the 17 books put on: 49 + 17 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "68 people ride on a train. At the station, 19 people get off. How many people are still on the train?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "68 + 19 = 87: adding does not fit this story. Take away the 19 people who got off."
+            },
+            {
+              "option": "50",
+              "text": "Check it in the equation: 68 − 19 = 49, not 50."
+            },
+            {
+              "option": "47",
+              "text": "Check it in the equation: 68 − 19 = 49, not 47."
+            }
+          ],
+          "right": "49. Take away the 19 people who got off: 68 − 19 = 49.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 90 cars in a parking lot. 66 of them are red. The rest are white. How many cars are white?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Check it in the equation: 66 + 22 = 88, not 90."
+            },
+            {
+              "option": "23",
+              "text": "Check it in the equation: 66 + 23 = 89, not 90."
+            },
+            {
+              "option": "26",
+              "text": "Check it in the equation: 66 + 26 = 92, not 90."
+            }
+          ],
+          "right": "24. The red and the white cars make all the cars: 66 + 24 = 90.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao scores 73 points in a game. Ana scores 39 points. How many fewer points does Ana score than Tao?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Check it in the equation: 73 − 39 = 34, not 35."
+            },
+            {
+              "option": "33",
+              "text": "Check it in the equation: 73 − 39 = 34, not 33."
+            },
+            {
+              "option": "44",
+              "text": "Check it in the equation: 73 − 39 = 34, not 44."
+            }
+          ],
+          "right": "34. Compare: take the smaller score from the bigger one: 73 − 39 = 34.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai had 83 stickers. Kai put some of them in an album. 59 stickers are not in the album. How many stickers did Kai put in the album? Which equation matches the story?",
+          "answer": "83 − ___ = 59",
+          "wrong": [
+            {
+              "option": "___ − 83 = 59",
+              "text": "With this equation the blank would be 142, and that does not fit the story. The stickers in the album and the others make 83."
+            },
+            {
+              "option": "59 + 83 = ___",
+              "text": "With this equation the blank would be 142, and that does not fit the story. The stickers in the album and the others make 83."
+            },
+            {
+              "option": "___ − 59 = 83",
+              "text": "With this equation the blank would be 142, and that does not fit the story. The stickers in the album and the others make 83."
+            }
+          ],
+          "right": "83 − ___ = 59. The stickers in the album and the others make 83: 83 − 24 = 59."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana's kite flies 78 feet high. That is 19 feet lower than Tao's kite. How high does Tao's kite fly?",
+          "answer": "97",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "78 − 19 = 59: taking away does not fit this story. Tao's kite is the higher one, 19 feet higher, so add."
+            },
+            {
+              "option": "96",
+              "text": "Check it in the equation: 78 + 19 = 97, not 96."
+            },
+            {
+              "option": "87",
+              "text": "Check it in the equation: 78 + 19 = 97, not 87."
+            }
+          ],
+          "right": "97. Tao's kite is the higher one, 19 feet higher, so add: 78 + 19 = 97.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

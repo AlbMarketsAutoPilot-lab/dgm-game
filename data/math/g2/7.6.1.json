@@ -1,0 +1,152 @@
+{
+  "id": "g2-7.6.1",
+  "number": "7.6.1",
+  "name": "Balance addition equations - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Balance an equation",
+      "text": "= means both sides make the same number. Work out the side with no blank, then make the other side the same: in 125 + 30 = ___ + 50 the left makes 155, and 105 + 50 = 155, so the blank is 105, not 155. Or see how the numbers change: 127 is 2 more than 125, so the other number must be 2 less."
+    },
+    {
+      "heading": "Mistakes with =",
+      "text": "The blank is not always what one side makes. Do not write a side's total in the blank, and do not copy a number from the other side. Put your number in and check that both sides make the same number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "38 + 21 = 40 + ___",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "59 is what 38 + 21 makes; the blank and 40 must make it together. 38 + 21 = 59, but 40 + 59 = 99."
+            },
+            {
+              "option": "21",
+              "text": "21 is copied from the left side, but 40 is 2 more than 38. 38 + 21 = 59, but 40 + 21 = 61."
+            },
+            {
+              "option": "23",
+              "text": "40 is 2 more than 38, so the blank is 2 less than 21, not more. 38 + 21 = 59, but 40 + 23 = 63."
+            }
+          ],
+          "right": "19. 40 is 2 more than 38, so the blank is 2 less than 21: 38 + 21 = 59 and 40 + 19 = 59: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "22 + 43 = 25 + 40",
+          "wrong": [
+            {
+              "option": "22 + 43 = 25 + 41",
+              "text": "This one is false: 22 + 43 = 65, but 25 + 41 = 66."
+            },
+            {
+              "option": "22 + 43 = 25 + 50",
+              "text": "This one is false: 22 + 43 = 65, but 25 + 50 = 75."
+            },
+            {
+              "option": "22 + 43 = 19 + 40",
+              "text": "This one is false: 22 + 43 = 65, but 19 + 40 = 59."
+            }
+          ],
+          "right": "22 + 43 = 25 + 40. It is true: 22 + 43 = 65 and 25 + 40 = 65: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ + 44 = 15 + 59",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "74 is what the right side makes; the blank and 44 must make it together. 74 + 44 = 118, but 15 + 59 = 74."
+            },
+            {
+              "option": "28",
+              "text": "With 28: 28 + 44 = 72, but 15 + 59 = 74."
+            },
+            {
+              "option": "31",
+              "text": "With 31: 31 + 44 = 75, but 15 + 59 = 74."
+            }
+          ],
+          "right": "30. 15 + 59 = 74, and 74 − 44 = 30: 30 + 44 = 74 and 15 + 59 = 74: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana fills the blank in 24 + 41 = ___ + 15 with 65. What did Ana do?",
+          "answer": "Wrote what the other side makes",
+          "wrong": [
+            {
+              "option": "Copied a number from the other side",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 24 + 41 = 65, but 65 + 15 = 80. The blank is 50."
+            },
+            {
+              "option": "Made a slip of 10",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 24 + 41 = 65, but 65 + 15 = 80. The blank is 50."
+            },
+            {
+              "option": "Nothing: it is right",
+              "text": "24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 24 + 41 = 65, but 65 + 15 = 80. The blank is 50."
+            }
+          ],
+          "right": "Wrote what the other side makes. 24 + 41 = 65, and Ana wrote 65 in the blank. Then the sides are not the same: 24 + 41 = 65, but 65 + 15 = 80. The blank is 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "27 + 23 + 24 = 30 + ___",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "74 is what the left side makes; the blank and 30 must make it together. 27 + 23 + 24 = 74, but 30 + 74 = 104."
+            },
+            {
+              "option": "20",
+              "text": "Add all three numbers on the left first: 27 + 23 + 24 = 74. 27 + 23 + 24 = 74, but 30 + 20 = 50."
+            },
+            {
+              "option": "42",
+              "text": "With 42: 27 + 23 + 24 = 74, but 30 + 42 = 72."
+            }
+          ],
+          "right": "44. 27 + 23 + 24 = 74, and 74 − 30 = 44: 27 + 23 + 24 = 74 and 30 + 44 = 74: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is NOT true?",
+          "answer": "41 + 35 = 44 + 38",
+          "wrong": [
+            {
+              "option": "41 + 35 = 44 + 32",
+              "text": "This one is true: 41 + 35 = 76 and 44 + 32 = 76: both sides are the same."
+            },
+            {
+              "option": "41 + 35 = 38 + 38",
+              "text": "This one is true: 41 + 35 = 76 and 38 + 38 = 76: both sides are the same."
+            },
+            {
+              "option": "41 + 35 = 31 + 45",
+              "text": "This one is true: 41 + 35 = 76 and 31 + 45 = 76: both sides are the same."
+            }
+          ],
+          "right": "41 + 35 = 44 + 38. It is false: 41 + 35 = 76, but 44 + 38 = 82."
+        }
+      ]
+    }
+  ]
+}

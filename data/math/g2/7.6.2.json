@@ -1,0 +1,152 @@
+{
+  "id": "g2-7.6.2",
+  "number": "7.6.2",
+  "name": "Balance subtraction equations - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Balance a subtraction",
+      "text": "If both numbers of a subtraction go up or down by the same amount, the difference stays the same: 150 − 38 = 152 − 40. A blank at the start is found by adding back: in ___ − 25 = 130, 130 + 25 = 155."
+    },
+    {
+      "heading": "Mistakes with =",
+      "text": "The blank is not always what one side makes. Do not write a side's total in the blank, and do not copy a number from the other side. Put your number in and check that both sides make the same number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "66 − 12 = 69 − ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Both numbers must change the same way: 69 is 3 more than 66, so the blank is 3 more than 12. 66 − 12 = 54, but 69 − 9 = 60."
+            },
+            {
+              "option": "54",
+              "text": "54 is what 66 − 12 makes; take the blank from 69 to get it. 66 − 12 = 54, but 69 − 54 = 15."
+            },
+            {
+              "option": "12",
+              "text": "12 is copied, but 69 is 3 more than 66. 66 − 12 = 54, but 69 − 12 = 57."
+            }
+          ],
+          "right": "15. 69 is 3 more than 66, so the blank is 3 more than 12: 66 − 12 = 54 and 69 − 15 = 54: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction equation is true?",
+          "answer": "61 − 31 = 64 − 34",
+          "wrong": [
+            {
+              "option": "61 − 31 = 61 − 34",
+              "text": "This one is false: 61 − 31 = 30, but 61 − 34 = 27."
+            },
+            {
+              "option": "61 − 31 = 64 − 35",
+              "text": "This one is false: 61 − 31 = 30, but 64 − 35 = 29."
+            },
+            {
+              "option": "61 − 31 = 64 − 28",
+              "text": "This one is false: 61 − 31 = 30, but 64 − 28 = 36."
+            }
+          ],
+          "right": "61 − 31 = 64 − 34. It is true: 61 − 31 = 30 and 64 − 34 = 30: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ − 23 = 72 − 15",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "57 is what the right side makes; the blank take away 23 must make it. 57 − 23 = 34, but 72 − 15 = 57."
+            },
+            {
+              "option": "34",
+              "text": "Add 23 back, do not take it away. 34 − 23 = 11, but 72 − 15 = 57."
+            },
+            {
+              "option": "72",
+              "text": "72 is copied from the right side. 72 − 23 = 49, but 72 − 15 = 57."
+            }
+          ],
+          "right": "80. 72 − 15 = 57, and 57 + 23 = 80: 80 − 23 = 57 and 72 − 15 = 57: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao fills the blank in 63 − 43 = ___ − 16 with 63. What did Tao do?",
+          "answer": "Copied a number from the other side",
+          "wrong": [
+            {
+              "option": "Wrote what the other side makes",
+              "text": "Tao copied 63 from 63 − 43. 63 − 43 = 20, but 63 − 16 = 47. The blank is 36."
+            },
+            {
+              "option": "Made a slip of 10",
+              "text": "Tao copied 63 from 63 − 43. 63 − 43 = 20, but 63 − 16 = 47. The blank is 36."
+            },
+            {
+              "option": "Nothing: it is right",
+              "text": "Tao copied 63 from 63 − 43. 63 − 43 = 20, but 63 − 16 = 47. The blank is 36."
+            }
+          ],
+          "right": "Copied a number from the other side. Tao copied 63 from 63 − 43. 63 − 43 = 20, but 63 − 16 = 47. The blank is 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "75 − 21 − 19 = 52 − ___",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "35 is what the left side makes; 52 take away the blank must make it. 75 − 21 − 19 = 35, but 52 − 35 = 17."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 75 − 21 − 19 = 35, but 52 − 14 = 38."
+            },
+            {
+              "option": "20",
+              "text": "With 20: 75 − 21 − 19 = 35, but 52 − 20 = 32."
+            }
+          ],
+          "right": "17. 75 − 21 − 19 = 35, and 52 − 17 = 35: 75 − 21 − 19 = 35 and 52 − 17 = 35: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction equation is NOT true?",
+          "answer": "85 − 57 = 90 − 52",
+          "wrong": [
+            {
+              "option": "85 − 57 = 90 − 62",
+              "text": "This one is true: 85 − 57 = 28 and 90 − 62 = 28: both sides are the same."
+            },
+            {
+              "option": "85 − 57 = 75 − 47",
+              "text": "This one is true: 85 − 57 = 28 and 75 − 47 = 28: both sides are the same."
+            },
+            {
+              "option": "85 − 57 = 95 − 67",
+              "text": "This one is true: 85 − 57 = 28 and 95 − 67 = 28: both sides are the same."
+            }
+          ],
+          "right": "85 − 57 = 90 − 52. It is false: 85 − 57 = 28, but 90 − 52 = 38."
+        }
+      ]
+    }
+  ]
+}

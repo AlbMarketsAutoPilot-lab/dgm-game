@@ -1,0 +1,149 @@
+{
+  "id": "g2-7.7.2",
+  "number": "7.7.2",
+  "name": "Which sign (+ or -) makes the number sentence true? - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which sign?",
+      "text": "Try + and try −, and work out both sides each time. One sign may fit, both, or none. In 140 − 25 = 105 + 10 the left makes 115, and so does the right."
+    },
+    {
+      "heading": "Example",
+      "text": "150 ___ 25 = 175: with + the left makes 175, so the sign is **+**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sign makes the number sentence true? 61 ___ 12 = 49",
+          "answer": "− (minus)",
+          "wrong": [
+            {
+              "option": "+ (plus)",
+              "text": "With +: 61 + 12 = 73, not 49. With −: 61 − 12 = 49."
+            },
+            {
+              "option": "Both + and −",
+              "text": "With +: 61 + 12 = 73, not 49. With −: 61 − 12 = 49."
+            },
+            {
+              "option": "Neither + nor −",
+              "text": "With +: 61 + 12 = 73, not 49. With −: 61 − 12 = 49."
+            }
+          ],
+          "right": "− (minus). With +: 61 + 12 = 73, not 49. With −: 61 − 12 = 49."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sign makes the number sentence true? 49 + 22 = 48 ___ 23",
+          "answer": "+ (plus)",
+          "wrong": [
+            {
+              "option": "− (minus)",
+              "text": "With +: 49 + 22 = 71 and 48 + 23 = 71: both sides are the same. With −: 49 + 22 = 71, but 48 − 23 = 25."
+            },
+            {
+              "option": "Both + and −",
+              "text": "With +: 49 + 22 = 71 and 48 + 23 = 71: both sides are the same. With −: 49 + 22 = 71, but 48 − 23 = 25."
+            },
+            {
+              "option": "Neither + nor −",
+              "text": "With +: 49 + 22 = 71 and 48 + 23 = 71: both sides are the same. With −: 49 + 22 = 71, but 48 − 23 = 25."
+            }
+          ],
+          "right": "+ (plus). With +: 49 + 22 = 71 and 48 + 23 = 71: both sides are the same. With −: 49 + 22 = 71, but 48 − 23 = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which signs make the number sentence true? 38 ___ 25 = 72 ___ 9",
+          "answer": "+ and −",
+          "wrong": [
+            {
+              "option": "− and +",
+              "text": "With − and + it is false: 38 − 25 = 13, but 72 + 9 = 81."
+            },
+            {
+              "option": "− and −",
+              "text": "With − and − it is false: 38 − 25 = 13, but 72 − 9 = 63."
+            },
+            {
+              "option": "+ and +",
+              "text": "With + and + it is false: 38 + 25 = 63, but 72 + 9 = 81."
+            }
+          ],
+          "right": "+ and −. 38 + 25 = 63 and 72 − 9 = 63: both sides are the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which signs make the number sentence true? 56 ___ 23 ___ 18 = 61",
+          "answer": "+ and −",
+          "wrong": [
+            {
+              "option": "− and −",
+              "text": "With − and − it is false: 56 − 23 − 18 = 15, not 61."
+            },
+            {
+              "option": "+ and +",
+              "text": "With + and + it is false: 56 + 23 + 18 = 97, not 61."
+            },
+            {
+              "option": "− and +",
+              "text": "With − and + it is false: 56 − 23 + 18 = 51, not 61."
+            }
+          ],
+          "right": "+ and −. 56 + 23 − 18 = 61."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which goes in the blank to make it true? 24 + 35 = 91 ___",
+          "answer": "− 32",
+          "wrong": [
+            {
+              "option": "+ 42",
+              "text": "With + 42: 24 + 35 = 59, but 91 + 42 = 133."
+            },
+            {
+              "option": "− 22",
+              "text": "With − 22: 24 + 35 = 59, but 91 − 22 = 69."
+            },
+            {
+              "option": "− 33",
+              "text": "With − 33: 24 + 35 = 59, but 91 − 33 = 58."
+            }
+          ],
+          "right": "− 32. 24 + 35 = 59 and 91 − 32 = 59: both sides are the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which signs make the number sentence true? 42 ___ 39 = 63 ___ 27 ___ 9",
+          "answer": "+, + and −",
+          "wrong": [
+            {
+              "option": "−, − and −",
+              "text": "With −, − and − it is false: 42 − 39 = 3, but 63 − 27 − 9 = 27."
+            },
+            {
+              "option": "+, − and −",
+              "text": "With +, − and − it is false: 42 + 39 = 81, but 63 − 27 − 9 = 27."
+            },
+            {
+              "option": "+, + and +",
+              "text": "With +, + and + it is false: 42 + 39 = 81, but 63 + 27 + 9 = 99."
+            }
+          ],
+          "right": "+, + and −. 42 + 39 = 81 and 63 + 27 − 9 = 81: both sides are the same."
+        }
+      ]
+    }
+  ]
+}
