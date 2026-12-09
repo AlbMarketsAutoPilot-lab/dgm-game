@@ -1258,11 +1258,11 @@ rules for M9:
   answers gets a smaller share of the screen (`flat` in `src/ui/quiz.ts`), and "not enough" answers read "Need 4¢
   more" (short answers in two columns leave the coins room).
 - **The next session** (Grade 2 from Topic 9): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2e.md`; the owner's working rules are in "Working rules for every M9
+  technical note, is `docs/prompts/MathMode_M9_G2f.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
-  `docs/prompts/MathMode_M9_G2d.md` (Topic 7).
+  `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
