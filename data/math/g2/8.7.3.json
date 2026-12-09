@@ -1,0 +1,163 @@
+{
+  "id": "g2-8.7.3",
+  "number": "8.7.3",
+  "name": "Elapsed time word problems: find the end time or the elapsed time",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Finding the end time",
+      "text": "Start at the start time and count on: first the hours, then the minutes. When the minutes pass 60, the hour goes up by 1 and the minutes go on from 0. Two activities: add one, then the other."
+    },
+    {
+      "heading": "Finding how long",
+      "text": "Count on from the start time to the end time: whole hours first, then the minutes to the next hour, then the minutes left. Add up the jumps."
+    },
+    {
+      "heading": "Example",
+      "text": "From 11:40 to 12:25: 20 minutes to 12:00, then 25 more, so it takes **45 minutes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai starts homework at 7:05 and finishes at 7:35. How long does Kai spend on homework?",
+          "answer": "30 minutes",
+          "wrong": [
+            {
+              "option": "35 minutes",
+              "text": "35 is the minutes of the end time. Count on from 7:05 to 7:35: 30 minutes to 7:35."
+            },
+            {
+              "option": "40 minutes",
+              "text": "Count the minutes again. Count on from 7:05 to 7:35: 30 minutes to 7:35."
+            },
+            {
+              "option": "20 minutes",
+              "text": "Count the minutes again. Count on from 7:05 to 7:35: 30 minutes to 7:35."
+            }
+          ],
+          "right": "30 minutes. Count on from 7:05 to 7:35: 30 minutes to 7:35."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana starts reading at 5:30. Ana reads for 20 minutes. What time does Ana finish?",
+          "answer": "5:50",
+          "wrong": [
+            {
+              "option": "6:50",
+              "text": "The minutes stay under 60, so the hour does not change: 5:30 and 20 minutes is 5:50."
+            },
+            {
+              "option": "5:45",
+              "text": "Check the minutes again: 5:30 and 20 minutes is 5:50."
+            },
+            {
+              "option": "5:55",
+              "text": "Check the minutes again: 5:30 and 20 minutes is 5:50."
+            }
+          ],
+          "right": "5:50. 5:30 and 20 minutes is 5:50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea starts painting at 6:30 and finishes at 7:10. How long does Lea spend on painting?",
+          "answer": "40 minutes",
+          "wrong": [
+            {
+              "option": "10 minutes",
+              "text": "10 is the minutes of the end time. Count on from 6:30 to 7:10: 30 minutes to 7:00, 10 minutes to 7:10."
+            },
+            {
+              "option": "35 minutes",
+              "text": "Count the minutes again. Count on from 6:30 to 7:10: 30 minutes to 7:00, 10 minutes to 7:10."
+            },
+            {
+              "option": "50 minutes",
+              "text": "Count the minutes again. Count on from 6:30 to 7:10: 30 minutes to 7:00, 10 minutes to 7:10."
+            }
+          ],
+          "right": "40 minutes. Count on from 6:30 to 7:10: 30 minutes to 7:00, 10 minutes to 7:10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The clock shows when Tao starts piano practice. Tao practices piano for 25 minutes. What time does Tao finish?",
+          "answer": "8:15",
+          "wrong": [
+            {
+              "option": "7:15",
+              "text": "Past 60 minutes the hour changes: 7:50 and 25 minutes is 8:15."
+            },
+            {
+              "option": "8:05",
+              "text": "Check the minutes again: 7:50 and 25 minutes is 8:15."
+            },
+            {
+              "option": "8:25",
+              "text": "Check the minutes again: 7:50 and 25 minutes is 8:15."
+            }
+          ],
+          "right": "8:15. 7:50 and 25 minutes is 8:15.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.833333333333333,
+            "minute": 50
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao starts baking at 8:25 and finishes at 11:20. How long does Tao spend on baking?",
+          "answer": "2 hours 55 minutes",
+          "wrong": [
+            {
+              "option": "20 minutes",
+              "text": "20 is the minutes of the end time. Count on from 8:25 to 11:20: 1 hour to 9:25, 1 hour to 10:25, 35 minutes to 11:00, 20 minutes to 11:20."
+            },
+            {
+              "option": "3 hours 55 minutes",
+              "text": "Count the hours again. Count on from 8:25 to 11:20: 1 hour to 9:25, 1 hour to 10:25, 35 minutes to 11:00, 20 minutes to 11:20."
+            },
+            {
+              "option": "1 hour 55 minutes",
+              "text": "Count the hours again. Count on from 8:25 to 11:20: 1 hour to 9:25, 1 hour to 10:25, 35 minutes to 11:00, 20 minutes to 11:20."
+            }
+          ],
+          "right": "2 hours 55 minutes. Count on from 8:25 to 11:20: 1 hour to 9:25, 1 hour to 10:25, 35 minutes to 11:00, 20 minutes to 11:20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The clock shows when Sam starts reading. Sam finishes at 5:00. How long does Sam spend on reading?",
+          "answer": "1 hour 45 minutes",
+          "wrong": [
+            {
+              "option": "2 hours 45 minutes",
+              "text": "Count the hours again. Count on from 3:15 to 5:00: 1 hour to 4:15, 45 minutes to 5:00."
+            },
+            {
+              "option": "45 minutes",
+              "text": "Count the hours again. Count on from 3:15 to 5:00: 1 hour to 4:15, 45 minutes to 5:00."
+            },
+            {
+              "option": "1 hour 55 minutes",
+              "text": "Count the minutes again. Count on from 3:15 to 5:00: 1 hour to 4:15, 45 minutes to 5:00."
+            }
+          ],
+          "right": "1 hour 45 minutes. Count on from 3:15 to 5:00: 1 hour to 4:15, 45 minutes to 5:00.",
+          "pic": {
+            "kind": "clock",
+            "hour": 3.25,
+            "minute": 15
+          }
+        }
+      ]
+    }
+  ]
+}

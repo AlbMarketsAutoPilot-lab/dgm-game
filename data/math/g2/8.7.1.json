@@ -1,0 +1,182 @@
+{
+  "id": "g2-8.7.1",
+  "number": "8.7.1",
+  "name": "Time words: o'clock, half, quarter",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Quarter and half",
+      "text": "An hour has 60 minutes. Half an hour is 30 minutes; a quarter of an hour is 15 minutes, not 25 like the coin. At :00 it is o'clock, at :15 quarter past, at :30 half past, at :45 quarter to the next hour."
+    },
+    {
+      "heading": "Example",
+      "text": "12:45 is **quarter to 1**, and 12:15 is quarter past 12. Half an hour after 12:15 is 12:45."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time is quarter past 7?",
+          "answer": "7:15",
+          "wrong": [
+            {
+              "option": "7:25",
+              "text": "A quarter of an hour is 15 minutes, not 25 like the coin."
+            },
+            {
+              "option": "7:45",
+              "text": "Quarter past is 15 minutes after the hour; :45 is quarter to."
+            },
+            {
+              "option": "6:45",
+              "text": "Quarter past 7 is after 7 o'clock."
+            }
+          ],
+          "right": "7:15. Quarter past 7 is 15 minutes after 7 o'clock.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words tell the time on the clock?",
+          "answer": "quarter to 7",
+          "wrong": [
+            {
+              "option": "quarter past 6",
+              "text": ":15 is quarter past; :45 is quarter to."
+            },
+            {
+              "option": "quarter to 6",
+              "text": "6:45 is 15 minutes before 7, not before 6."
+            },
+            {
+              "option": "half past 6",
+              "text": "Half past is :30."
+            }
+          ],
+          "right": "quarter to 7. 15 minutes before 7 o'clock is quarter to 7.",
+          "pic": {
+            "kind": "clock",
+            "hour": 6.75,
+            "minute": 45
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows quarter to 8?",
+          "answer": "7:45",
+          "wrong": [
+            {
+              "option": "8:15",
+              "text": "That is quarter past 8: after, not before."
+            },
+            {
+              "option": "8:45",
+              "text": "That is quarter to 9."
+            },
+            {
+              "option": "7:15",
+              "text": "That is quarter past 7."
+            }
+          ],
+          "right": "7:45. Quarter to 8 is 15 minutes before 8: 7:45.",
+          "optionPics": {
+            "7:45": {
+              "kind": "clock",
+              "hour": 7.75,
+              "minute": 45
+            },
+            "8:15": {
+              "kind": "clock",
+              "hour": 8.25,
+              "minute": 15
+            },
+            "8:45": {
+              "kind": "clock",
+              "hour": 8.75,
+              "minute": 45
+            },
+            "7:15": {
+              "kind": "clock",
+              "hour": 7.25,
+              "minute": 15
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words tell the time on the digital clock?",
+          "answer": "quarter past 11",
+          "wrong": [
+            {
+              "option": "11 o'clock",
+              "text": "O'clock is :00, with the long hand on the 12."
+            },
+            {
+              "option": "quarter to 12",
+              "text": ":45 is quarter to; :15 is quarter past."
+            },
+            {
+              "option": "quarter to 11",
+              "text": ":45 is quarter to; :15 is quarter past."
+            }
+          ],
+          "right": "quarter past 11. 15 minutes after the hour is quarter past.",
+          "pic": {
+            "kind": "digital",
+            "h": 11,
+            "m": 15
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is quarter past 3. What time will it be in half an hour?",
+          "answer": "quarter to 4",
+          "wrong": [
+            {
+              "option": "quarter to 3",
+              "text": "Half an hour after 3:15 is 3:45: 15 minutes before 4."
+            },
+            {
+              "option": "half past 3",
+              "text": "That is only 15 minutes later."
+            },
+            {
+              "option": "quarter past 4",
+              "text": "That is a whole hour later."
+            }
+          ],
+          "right": "quarter to 4. 3:15 and 30 minutes is 3:45, 15 minutes before 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says 6:15 is quarter to 6. Is Mei right?",
+          "answer": "No, it is quarter past 6",
+          "wrong": [
+            {
+              "option": "Yes, Mei is right",
+              "text": "6:15 is quarter past 6, not quarter to 6."
+            },
+            {
+              "option": "No, it is quarter to 7",
+              "text": "6:15 is quarter past 6. 15 minutes after the hour is quarter past."
+            },
+            {
+              "option": "No, it is half past 6",
+              "text": "6:15 is quarter past 6. 15 minutes after the hour is quarter past."
+            }
+          ],
+          "right": "No, it is quarter past 6. 6:15 is quarter past 6."
+        }
+      ]
+    }
+  ]
+}

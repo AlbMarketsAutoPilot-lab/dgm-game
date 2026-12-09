@@ -219,6 +219,11 @@ title is partly hidden in an image and its end is clear from the other titles, c
   bigger where − is tried (a > b), and drop a mistake value whose check would go negative. `stress.ts` finds these.
 - Picture options built from a filtered list (Topic 7 `barPick7`: a compare-bar option with a number below 1 is
   dropped) need one candidate more than needed, or `pickOne` throws on rare numbers.
+- Topic 8: a retry written as `return T8.x(rnd)[i]` builds a whole new quiz each time and can grow without end; retry
+  inside the question (`re8`). Coin groups drawn at random with a filter hang when the kinds cannot reach the range
+  (`grp8` lists every group of the kinds and draws other kinds when none fits).
+- Topic 8 intros: the test also checks amounts of money (no intro amount in a question or answer, a coin's or bill's
+  own value aside) and times (never in a question and its answer both). Whole matches only: "$2" is not in "$20".
 - "Which signs ..." questions: exactly one sign choice of all (4 or 8) is true, or the generator retries; wrong choices
   shown must stay at or above 0 on every side.
 

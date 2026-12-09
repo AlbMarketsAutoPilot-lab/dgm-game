@@ -138,11 +138,214 @@ function storyBar(q: string): CountPic {
 }
 
 /** Grade 2 question kinds: true when checked here. */
+// ---- Topic 8: money and time, every answer worked out again from the words and the pictures ----
+const COIN_V: Record<string, number> = { penny: 1, pennies: 1, nickel: 5, nickels: 5, dime: 10, dimes: 10, quarter: 25, quarters: 25, "half dollar": 50, "half dollars": 50, "dollar coin": 100, "dollar coins": 100 };
+const CPIC: Record<string, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 };
+const COIN_RE = /(\d+|a|an) (pennies|penny|nickels?|dimes?|quarters?|half dollars?|dollar coins?)\b/g, BILL_RE = /(\d+|a) \$(\d+) bills?/g;
+/** Value and size of a group in words ("2 quarters, 1 dime and 3 pennies", "1 $20 bill and 2 $1 bills"); bills in dollars. */
+const groupOf = (s: string) => {
+  let v = 0, n = 0;
+  for (const x of s.matchAll(BILL_RE)) { const k = /^\d/.test(x[1]) ? N(x[1]) : 1; v += k * N(x[2]); n += k; }
+  for (const x of s.replace(BILL_RE, "").matchAll(COIN_RE)) { const k = /^\d/.test(x[1]) ? N(x[1]) : 1; v += k * COIN_V[x[2]]; n += k; }
+  return { v, n };
+};
+const gv = (s: string) => groupOf(s).v;
+/** "45¢" → 45, "$45" → 45. */
+const amt = (s: string) => { const m = /^\$(\d+)$|^(\d+)¢$/.exec(s.trim()); if (!m) throw new Error(`no amount: ${s}`); return N(m[1] ?? m[2]); };
+const picValue = (p: CountPic | undefined) => {
+  if (p?.kind === "coins") return sum(p.list.map((c) => CPIC[c]));
+  if (p?.kind === "cash") { expect(p.coins ?? []).toEqual([]); return sum(p.bills); }
+  throw new Error("no money picture");
+};
+const picItems = (p: CountPic | undefined) => (p?.kind === "coins" ? p.list.map((c) => CPIC[c]) : p?.kind === "cash" ? p.bills : []);
+/** The fewest coins or bills worth v. */
+const fewestOf = (v: number, units: number[]) => { let n = 0; for (const u of units) { n += Math.floor(v / u); v %= u; } return n; };
+const COINS8 = [50, 25, 10, 5, 1], BILLS8 = [100, 50, 20, 10, 5, 1];
+const unitOf = (s: string) => { const b = /^\$(\d+) bills?$/.exec(s); return b ? N(b[1]) : COIN_V[s]; };
+const enoughSays = (have: number, cost: number) => (have === cost ? "Just enough" : have > cost ? `Yes, ${have - cost}¢ left` : `Need ${cost - have}¢ more`);
+/** Every group of k coins (of the given values) worth v. */
+const waysOf = (k: number, v: number, units: number[]): number => (k === 0 ? (v === 0 ? 1 : 0) : units.reduce((a, u, i) => a + (u <= v ? waysOf(k - 1, v - u, units.slice(i)) : 0), 0));
+
+// times: "h:mm" on a 12-hour clock, minutes after midnight for a.m. and p.m.
+const tm = (h: number, m: number) => `${h}:${String(m).padStart(2, "0")}`;
+const hm = (s: string): [number, number] => { const m = /^(\d{1,2}):(\d\d)$/.exec(s.trim()); if (!m) throw new Error(`no time: ${s}`); expect(N(m[1])).toBeGreaterThanOrEqual(1); expect(N(m[1])).toBeLessThanOrEqual(12); return [N(m[1]), N(m[2])]; };
+const later = ([h, m]: [number, number], d: number): [number, number] => { const t = ((h % 12) * 60 + m + d) % 720; return [Math.floor(t / 60) || 12, t % 60]; };
+const between = (a: [number, number], b: [number, number]) => ((((b[0] % 12) * 60 + b[1]) - ((a[0] % 12) * 60 + a[1])) % 720 + 720) % 720;
+const durOf = (s: string) => { const m = /^(?:(\d+) hours?)? ?(?:(\d+) minutes)?$/.exec(s.trim()); if (!m || (!m[1] && !m[2])) throw new Error(`no duration: ${s}`); return 60 * N(m[1] ?? 0) + N(m[2] ?? 0); };
+const apOf = (s: string) => { const m = /^(\d{1,2}):(\d\d) ([ap])\.m\.$/.exec(s.trim()); if (!m) throw new Error(`no a.m./p.m. time: ${s}`); return (N(m[1]) % 12) * 60 + N(m[2]) + (m[3] === "p" ? 720 : 0); };
+const clockOf = (p: CountPic | undefined): [number, number] => {
+  if (p?.kind === "digital") return [p.h, p.m];
+  if (p?.kind !== "clock") throw new Error("no clock");
+  const h = Math.floor(p.hour + 1e-9);
+  expect(p.minute % 5).toBe(0);
+  expect(Math.abs(p.hour - (h + p.minute / 60)), "the short hand moves with the minutes").toBeLessThan(1e-9);
+  return [h, p.minute];
+};
+const WORD_N = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const TENS_W: Record<string, number> = { ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50 };
+/** The time said in words: "seven oh five", "nine thirty", "20 minutes after 3", "quarter to 7", "half past 2", "4 o'clock". */
+const saidTime = (s: string): [number, number] => {
+  let m: RegExpExecArray | null;
+  const pv = (h: number) => ((h + 10) % 12) + 1;
+  if ((m = /^(\d+) minutes after (\d+)$/.exec(s))) return [N(m[2]), N(m[1])];
+  if ((m = /^(\d+) minutes before (\d+)$/.exec(s))) return [pv(N(m[2])), 60 - N(m[1])];
+  if ((m = /^quarter past (\d+)$/.exec(s))) return [N(m[1]), 15];
+  if ((m = /^quarter to (\d+)$/.exec(s))) return [pv(N(m[1])), 45];
+  if ((m = /^half past (\d+)$/.exec(s))) return [N(m[1]), 30];
+  if ((m = /^(\d+) o'clock$/.exec(s))) return [N(m[1]), 0];
+  const w = s.split(" "), h = WORD_N.indexOf(w[0]);
+  expect(h, s).toBeGreaterThan(0);
+  if (w.length === 2 && w[1] === "o'clock") return [h, 0];
+  if (w.length === 3 && w[1] === "oh") return [h, WORD_N.indexOf(w[2])];
+  const [t, o] = w[1].split("-");
+  expect(t in TENS_W, s).toBe(true);
+  return [h, TENS_W[t] + (o ? WORD_N.indexOf(o) : 0)];
+};
+
+function checkT8(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => exactlyOne((o) => N(o) === n);
+  const isAmt = (n: number) => exactlyOne((o) => amt(o) === n);
+  const isTime = (t: [number, number]) => exactlyOne((o) => o === tm(...t));
+  const sameT = (a: [number, number], b: [number, number]) => a[0] === b[0] && a[1] === b[1];
+  /** Picture answers: the right label's clock shows the time, no other clock does. */
+  const picsShow = (t: [number, number]) => { const op = q.optionPics as Record<string, CountPic> | undefined; if (!op) throw new Error("no picture answers"); expect(Object.keys(op).sort()).toEqual([...opts].sort()); return exactlyOne((o) => { const c = op[o]; return c.kind === "digital" ? sameT([c.h, c.m], t) : c.kind === "clock" && Math.abs(c.hour - (t[0] + t[1] / 60)) < 1e-9 && c.minute === t[1]; }); };
+  const M8 = String.raw`(\$\d+|\d+¢)`, A = (s: string) => amt(s);
+  let m: RegExpExecArray | null;
+
+  // ---- 8-1 coins ----
+  if ((m = /^Which coin is worth (\d+)¢ (more|less) than (a .+)\?$/.exec(Q))) return exactlyOne((o) => gv(o) === gv(m![3]) + (m![2] === "more" ? 1 : -1) * N(m![1]));
+  if ((m = /^Which coin is worth the same as (.+)\?$/.exec(Q))) return exactlyOne((o) => gv(o) === gv(m![1]));
+  if ((m = /^Which three coins together are worth (\d+)¢\?$/.exec(Q))) { expect(waysOf(3, N(m[1]), COINS8)).toBe(1); return exactlyOne((o) => groupOf(o).n === 3 && gv(o) === N(m![1])); }
+  if ((m = /^Which is worth more, (.+?) or (.+), and by how much\?$/.exec(Q))) { const [a, b] = [gv(m[1]), gv(m[2])]; return exactlyOne((o) => o === (a === b ? "They are worth the same" : `${a > b ? m![1] : m![2]}, by ${Math.abs(a - b)}¢`)); }
+  if ((m = /^(\w+) has (\d+) coins worth (\d+)¢ in all\. None of them is a penny\. Which coins does \1 have\?$/.exec(Q))) { const [k, v] = [N(m[2]), N(m[3])]; expect(waysOf(k, v, [50, 25, 10, 5])).toBe(1); return exactlyOne((o) => groupOf(o).n === k && gv(o) === v && !/penn/.test(o)); }
+  if ((m = /^(\w+) has (\d+) coins: (.+), and one more coin\. They make (\d+)¢ in all\. Which coin is the last one\?$/.exec(Q))) { expect(groupOf(m[3]).n + 1).toBe(N(m[2])); return exactlyOne((o) => gv(o) === N(m![4]) - gv(m![3])); }
+  if (Q === "What is the total value of these coins?") return isAmt(picValue(p));
+  if ((m = /^Count on from the biggest (coin|bill): (.+), ___\. What comes next\?$/.exec(Q))) {
+    const l = picItems(p), said = m[2].split(", ").map(A), run = l.map((_, i) => sum(l.slice(0, i + 1)));
+    expect(l.every((x, i) => !i || x <= l[i - 1]), "biggest first").toBe(true);
+    expect(said).toEqual(run.slice(0, said.length));
+    return isAmt(run[said.length]);
+  }
+  if (Q === "Which group of coins makes exactly $1?") return exactlyOne((o) => gv(o) === 100);
+  if ((m = /^(\w+) counts these coins: (.+)\. What did \1 do wrong\?$/.exec(Q))) {
+    const l = picItems(p), said = m[2].split(", ").map(A).join(), run = (x: number[]) => x.map((_, i) => sum(x.slice(0, i + 1))).join();
+    expect(said).not.toBe(run(l));
+    return exactlyOne((o) => {
+      const c = new RegExp(`^${m![1]} counted each (\\w+(?: dollar)?) as (\\d+)¢$`).exec(o);
+      if (c) return run(l.map((x) => (x === COIN_V[c[1]] ? N(c[2]) : x))) === said;
+      expect(o).toBe(`${m![1]} skipped one coin`);
+      return l.some((_, i) => run([...l.slice(0, i), ...l.slice(i + 1)]) === said);
+    });
+  }
+
+  // ---- 8-2 and 8-4: equations and stories with money ----
+  if (/[¢$]/.test(Q) && /^[\d¢$ +−=_]+$/.test(Q)) { const eq = Q.replace(/[¢$]/g, ""); expect(eq).toContain("___"); return exactlyOne((o) => holds(fill(eq, amt(o)))); }
+  const money = new RegExp(`^(\\w+) spends ${M8} on .+\\. Now \\1 has ${M8} left\\. How much money did \\1 have before\\?$`).exec(Q);
+  if (money) return isAmt(A(money[2]) + A(money[3]));
+  const S8: [RegExp, (x: number[]) => number][] = [
+    [new RegExp(`^An? (\\w+) costs ${M8}\\. An? (\\w+) costs ${M8} less than the \\1\\. How much does the \\3 cost\\?$`), (x) => x[0] - x[1]],
+    [new RegExp(`^At the school fair, (\\w+) buys .+ for ${M8}, .+ for ${M8} and .+ for ${M8}\\. How much does \\1 spend in all\\?$`), (x) => x[0] + x[1] + x[2]],
+    [new RegExp(`^(\\w+) has ${M8}\\. Grandpa gives \\1 some money\\. Now \\1 has ${M8}\\. How much money did Grandpa give\\?$`), (x) => x[1] - x[0]],
+    [new RegExp(`^(\\w+) has ${M8}\\. \\1 buys an? .+ for ${M8} and an? .+ for ${M8}\\. How much money does \\1 have left\\?$`), (x) => x[0] - x[1] - x[2]],
+    [new RegExp(`^An? (\\w+) costs ${M8}\\. An? (\\w+) costs ${M8} more than the \\1\\. How much do the \\1 and the \\3 cost together\\?$`), (x) => 2 * x[0] + x[1]],
+    [new RegExp(`^An? (\\w+) costs ${M8}\\. An? (\\w+) costs ${M8}\\. How much more does the \\1 cost than the \\3\\?$`), (x) => x[0] - x[1]],
+    [new RegExp(`^(\\w+) saves ${M8} in \\w+ and ${M8} in \\w+\\. How much does \\1 save in all\\?$`), (x) => x[0] + x[1]],
+    [new RegExp(`^(\\w+) had some money\\. \\1 spent ${M8} on .+\\. Now \\1 has ${M8}\\. How much money did \\1 have at first\\?$`), (x) => x[0] + x[1]],
+    [new RegExp(`^(\\w+) has ${M8}\\. A tent costs ${M8}\\. Grandma gives \\1 ${M8}\\. How much more money does \\1 need for the tent\\?$`), (x) => x[1] - x[0] - x[2]],
+  ];
+  for (const [re, f] of S8) if ((m = re.exec(Q))) { const x = m.slice(1).filter((s) => /^\$\d+$|^\d+¢$/.test(s)).map(A), r = f(x); expect(r).toBeGreaterThan(0); return isAmt(r); }
+
+  // ---- trading coins and bills ----
+  if ((m = /^How many (nickels|dimes|quarters|pennies|half dollars|\$\d+ bills) (?:can you trade for|make) (.+)\?$/.exec(Q))) {
+    const v = /^\$\d+$/.test(m[2]) ? (m[1].startsWith("$") ? N(m[2].slice(1)) : 100 * N(m[2].slice(1))) : gv(m[2]), u = unitOf(m[1]);
+    expect(v % u).toBe(0); return is(v / u);
+  }
+  if ((m = /^(\w+) trades (.+) for (.+) and some (pennies|nickels|dimes|\$\d+ bills)\. How many \4 does \1 get\?$/.exec(Q))) { const r = (gv(m[2]) - gv(m[3])) / unitOf(m[4]); expect(Number.isInteger(r) && r > 0).toBe(true); return is(r); }
+  if ((m = /^(\w+) trades (.+) for (\$\d+ bills)\. How many \3 does \1 get\?$/.exec(Q))) return is(gv(m[2]) / unitOf(m[3]));
+  if ((m = /^(\w+) trades (.+) for the fewest (coins|bills) possible\. Which \3 does \1 get\?$/.exec(Q))) { const v = gv(m[2]), u = m[3] === "coins" ? COINS8 : BILLS8; return exactlyOne((o) => gv(o) === v && groupOf(o).n === fewestOf(v, u)); }
+
+  // ---- change ----
+  if ((m = new RegExp(`^An? (\\w+) costs ${M8}(?: and an? (\\w+) costs ${M8})?\\. (\\w+) pays (?:for both )?with (.+?)\\.(.*)$`).exec(Q))) {
+    const cents = m[2].endsWith("¢"), cost = A(m[2]) + (m[4] ? A(m[4]) : 0), paidW = m[6], paid = cents && /\$/.test(paidW) ? 100 * gv(paidW) : gv(paidW), r = paid - cost, rest = m[7].trim();
+    expect(r).toBeGreaterThan(0);
+    if (rest === `How much change does ${m[5]} get?`) return isAmt(r);
+    if ((m = /^The clerk counts up: (.+)\. How much change does \w+ get\?$/.exec(rest))) { const l = m[1].split(", ").map(A); expect([l[0], l[l.length - 1]]).toEqual([cost, paid]); return isAmt(r); }
+    if (/^(?:The clerk gives the change with the fewest coins|The change comes in the fewest bills)\. Which (?:coins|bills) does \w+ get\?$/.test(rest)) return exactlyOne((o) => gv(o) === r && groupOf(o).n === fewestOf(r, cents ? COINS8 : BILLS8));
+    if ((m = /^The clerk gives \w+ (.+)\. Is the change right\?$/.exec(rest))) { const g = gv(m[1]); return exactlyOne((o) => o === (g === r ? "Yes, it is right" : `No, it should be ${r}¢`)); }
+    throw new Error(`a change question this test does not know: ${Q}`);
+  }
+
+  // ---- bills ----
+  if (Q === "How much money do the bills show?") return isAmt(picValue(p));
+  if ((m = /^(\w+) has (\d+) \$10 bills and (\d+) \$1 bills\. How much money does \1 have\?$/.exec(Q))) return isAmt(10 * N(m[2]) + N(m[3]));
+  if (Q === "The bills show some money. How many more dollars make $100?") return isAmt(100 - picValue(p));
+  if ((m = /^Which bills make \$(\d+) with the fewest bills\?$/.exec(Q))) { const v = N(m[1]); return exactlyOne((o) => gv(o) === v && groupOf(o).n === fewestOf(v, BILLS8)); }
+
+  // ---- 8-5: the same amount, enough money ----
+  if ((m = /^Which group is worth the same as (.+)\?$/.exec(Q))) { const v = m[1] === "these coins" ? picValue(p) : gv(m[1]); return exactlyOne((o) => gv(o) === v); }
+  if ((m = /^(.+) and ___ (\w+) are worth (\d+)¢\. How many \2\?$/.exec(Q))) return is((N(m[3]) - gv(m[1])) / unitOf(m[2]));
+  if ((m = /^(\w+) has (.+)\. (\w+) has (.+)\. Do they have the same amount\?$/.exec(Q))) { const [a, b] = [gv(m[2]), gv(m[4])]; return exactlyOne((o) => o === (a === b ? `Yes, both have ${a}¢` : `No, ${a > b ? m![1] : m![3]} has ${Math.abs(a - b)}¢ more`)); }
+  if ((m = /^Which group is NOT worth (\d+)¢\?$/.exec(Q))) return exactlyOne((o) => gv(o) !== N(m![1]));
+  if ((m = /^Group A: (.+)\. Group B: (.+)\. Group C: (.+)\. Group D: (.+)\. Which two groups are worth the same\?$/.exec(Q))) {
+    const v: Record<string, number> = { A: gv(m[1]), B: gv(m[2]), C: gv(m[3]), D: gv(m[4]) };
+    return exactlyOne((o) => { const [x, y] = o.split(" and "); return v[x] === v[y]; });
+  }
+  if ((m = /^Can you buy an? \w+ for (\d+)¢ and an? \w+ for (\d+)¢ with these coins\?$/.exec(Q))) return exactlyOne((o) => o === enoughSays(picValue(p), N(m![1]) + N(m![2])));
+  if ((m = /^(\w+) has (.+)\. \1 wants an? .+ for (\d+)¢ and an? .+ for (\d+)¢\. Does \1 have enough money\?$/.exec(Q))) return exactlyOne((o) => o === enoughSays(gv(m![2]), N(m![3]) + N(m![4])));
+  if ((m = /^Stickers cost (\d+)¢ each\. How many stickers can you buy with these coins\?$/.exec(Q))) return is(Math.floor(picValue(p) / N(m[1])));
+  if ((m = /^An? (\w+) costs (\d+)¢, an? (\w+) (\d+)¢, an? (\w+) (\d+)¢ and an? (\w+) (\d+)¢\. Which two can you buy together with these coins\?$/.exec(Q))) {
+    const price: Record<string, number> = { [m[1]]: N(m[2]), [m[3]]: N(m[4]), [m[5]]: N(m[6]), [m[7]]: N(m[8])}, have = picValue(p);
+    return exactlyOne((o) => { const t = /^the (\w+) and the (\w+)$/.exec(o)!; return price[t[1]] + price[t[2]] <= have; });
+  }
+  if ((m = /^You buy a pen for (\d+)¢ with these coins\. Is there enough left for an eraser for (\d+)¢\?$/.exec(Q))) return exactlyOne((o) => o === enoughSays(picValue(p) - N(m![1]), N(m![2])));
+  if ((m = /^(\w+) has (.+)\. A book costs (\d+)¢\. \1 finds (.+) more\. Does \1 have enough money now\?$/.exec(Q))) return exactlyOne((o) => o === enoughSays(gv(m![2]) + gv(m![4]), N(m![3])));
+
+  // ---- 8-6 and 8-7: clocks and time words ----
+  if (Q === "Which digital clock shows the time on this clock?" || Q === "Which clock matches the digital clock?") { const t = clockOf(p); picsShow(t); return exactlyOne((o) => o === tm(...t)); }
+  if (Q === "What time does the clock show?") return isTime(clockOf(p));
+  if ((m = /^The long hand points to the (\d+)\. The short hand is between the (\d+) and the (\d+)\. What time is it\?$/.exec(Q))) { expect(N(m[3])).toBe((N(m[2]) % 12) + 1); return isTime([N(m[2]), (5 * N(m[1])) % 60]); }
+  if ((m = /^(\w+) says the clock shows (\d+:\d\d)\. What is the right time\?$/.exec(Q))) { const t = clockOf(p); expect(m[2]).not.toBe(tm(...t)); return isTime(t); }
+  if (/^Which words tell the time on the (?:digital clock|clock)\?$/.test(Q)) { const t = clockOf(p); return exactlyOne((o) => sameT(saidTime(o), t)); }
+  if ((m = /^Which (digital clock|clock) shows (.+)\?$/.exec(Q))) { const t = saidTime(m[2]); picsShow(t); return isTime(t); }
+  if ((m = /^What time is (.+)\?$/.exec(Q))) return isTime(saidTime(m[1]));
+  if ((m = /^It is (.+)\. What time (will it be in|was it) (half an hour|a quarter of an hour)( ago)?\?$/.exec(Q))) {
+    const d = (m[3] === "half an hour" ? 30 : 15) * (m[2] === "was it" ? -1 : 1), t = later(saidTime(m[1]), d + 720);
+    return exactlyOne((o) => sameT(saidTime(o), t));
+  }
+  if ((m = /^(\w+) says (\d+:\d\d) is (.+)\. Is \1 right\?$/.exec(Q))) {
+    const t = hm(m[2]), ok = sameT(saidTime(m[3]), t);
+    return exactlyOne((o) => (ok ? o === `Yes, ${m![1]} is right` : o.startsWith("No, it is ") && sameT(saidTime(o.slice(10)), t)));
+  }
+  const D = String.raw`((?:\d+ hours? ?)?(?:\d+ minutes)?)`;
+  if ((m = new RegExp(`^(\\w+) starts .+ at (\\d+:\\d\\d)\\. \\1 .+ for ${D}\\. What time does \\1 finish\\?$`).exec(Q))) return isTime(later(hm(m[2]), durOf(m[3])));
+  if ((m = new RegExp(`^The clock shows when (\\w+) starts .+\\. \\1 .+ for ${D}\\. What time does \\1 finish\\?$`).exec(Q))) return isTime(later(clockOf(p), durOf(m[2])));
+  if ((m = /^(\w+) starts at (\d+:\d\d)\. \1 walks the dog for (\d+) minutes, then reads for (\d+) minutes\. What time does \1 finish\?$/.exec(Q))) return isTime(later(hm(m[2]), N(m[3]) + N(m[4])));
+  if ((m = /^(\w+) starts (.+) at (\d+:\d\d) and finishes at (\d+:\d\d)\. How long does \1 spend on \2\?$/.exec(Q))) { const d = between(hm(m[3]), hm(m[4])); return exactlyOne((o) => durOf(o) === d); }
+  if ((m = /^The clock shows when (\w+) starts (.+)\. \1 finishes at (\d+:\d\d)\. How long does \1 spend on \2\?$/.exec(Q))) { const d = between(clockOf(p), hm(m[3])); return exactlyOne((o) => durOf(o) === d); }
+
+  // ---- 8-8: a.m. and p.m. ----
+  const EV: Record<string, [number, number]> = { "eats breakfast": [390, 510], "walks to school": [450, 510], "eats dinner": [1050, 1140], "goes to bed": [1170, 1260], "walks home from school": [900, 960], "watches the sunrise": [330, 400] };
+  if ((m = /^(\w+) (.+)\. Which time is it most likely\?$/.exec(Q))) { const [lo, hi] = EV[m[2]]; return exactlyOne((o) => apOf(o) >= lo && apOf(o) <= hi); }
+  const part = (t: number) => (t < 360 || t >= 1260 ? "at night" : t < 720 ? "in the morning" : t < 1020 ? "in the afternoon" : "in the evening");
+  if ((m = /^Which time is (in the morning|in the afternoon|in the evening)\?$/.exec(Q))) return exactlyOne((o) => part(apOf(o)) === m![1]);
+  if (Q === "Which time comes first in the day?") { const first = Math.min(...opts.map(apOf)); return exactlyOne((o) => apOf(o) === first); }
+  if (Q === "Which list goes from the earliest to the latest?") return exactlyOne((o) => { const l = o.split(", ").map(apOf); return l.every((x, i) => !i || x > l[i - 1]); });
+  if ((m = /^It is (\d+:\d\d [ap]\.m\.) What time will it be in (\d+) minutes\?$/.exec(Q))) { const t = apOf(m[1]) + N(m[2]); return exactlyOne((o) => apOf(o) === t % 1440); }
+  if ((m = /^What time was it (\d+) hours before (\d+:\d\d [ap]\.m\.)\?$/.exec(Q))) { const t = apOf(m[2]) - 60 * N(m[1]); expect(t).toBeGreaterThanOrEqual(0); return exactlyOne((o) => apOf(o) === t); }
+  if ((m = /^(.+) starts at (\d+:\d\d [ap]\.m\.) and ends at (\d+:\d\d [ap]\.m\.) How long is it\?$/.exec(Q))) { const d = apOf(m[3]) - apOf(m[2]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => durOf(o) === d); }
+  if ((m = /^(\w+) leaves home at (\d+:\d\d [ap]\.m\.) \1 walks to the park in (\d+) minutes and plays there until (\d+:\d\d [ap]\.m\.) How long does \1 play\?$/.exec(Q))) { const d = apOf(m[4]) - apOf(m[2]) - N(m[3]); expect(d).toBeGreaterThan(0); return exactlyOne((o) => durOf(o) === d); }
+  return null;
+}
+
 function checkG2(q: Question): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
   const is = (n: number) => exactlyOne((o) => N(o) === n);
   let m: RegExpExecArray | null;
+  const t8 = checkT8(q);
+  if (t8 !== null) return t8;
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);
@@ -849,6 +1052,9 @@ describe("Grade 2 chapters", () => {
       const rnd = seeded(2026);
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer
       const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
+      // from Topic 8 on: the introduction's amounts of money and times (a coin's or a bill's own value aside), checked below
+      const UNIT = ["1¢", "5¢", "10¢", "25¢", "50¢", "100¢", "$1", "$5", "$10", "$20", "$50", "$100"];
+      const tokens = Number(c.id.slice(3).split(".")[0]) < 8 ? [] : [...new Set([...c.intro.map((p) => p.text).join(" ").matchAll(/\d{1,2}:\d\d(?: [ap]\.m\.)?|\$\d+|\d+¢/g)].map((x) => x[0]))].filter((x) => !UNIT.includes(x));
       for (let k = 0; k < 2000; k++) {
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
@@ -865,6 +1071,11 @@ describe("Grade 2 chapters", () => {
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           expect(checkG2(q), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
+          const has = (t: string, e: string) => new RegExp(`(?<![\\d:$])${e.replace(/[$.]/g, (x) => `\\${x}`)}(?![\\d¢])`).test(t);
+          // an amount of money: in no question and no answer; a time: never both in the question and in its answer (the introduction's example is no question)
+          for (const e of tokens) if (!e.includes(":")) expect(has(`${q.question} ${q.answer}`, e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
+          const times = tokens.filter((e) => e.includes(":"));
+          expect(times.some((e) => has(q.question, e)) && times.some((e) => has(q.answer, e)), `${c.id}: the introduction's example is ${q.question} = ${q.answer}`).toBe(false);
         }
       }
       if (!climbs(all)) rules.add(`${c.id}: the hard questions do not climb above the easy ones`);

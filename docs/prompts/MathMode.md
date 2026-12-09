@@ -1240,7 +1240,24 @@ rules for M9:
   two or three blanks, or a sign and a number), stories without regrouping checked by addition, and number sentences
   that tell a story, argued about (who is right, which does NOT tell it). No new picture kind (`bar` and `barCmp`), so
   no screenshots.
-- **The next session** (Grade 2 from Topic 8): its prompt, with every working rule, the owner's decisions and every
+- **Grade 2 Topic 8 "Work with Time and Money"** (owner's list, 8 lessons 8-1 to 8-8, 22 chapters 8.1.1 to 8.8.2,
+  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the grey
+  counter "(71)" after 8.6.2's title is not part of it; 8.8.2's title is cut at the image's bottom edge and was
+  completed as "Elapsed time word problems: find the elapsed time", and taken as the last chapter of 8-8 (the image may
+  go on below it). Grade 1 Topic 13 reads clocks to the hour and half hour and Grade 1 Topic 16 names coins and counts
+  small groups, so Topic 8 goes further (Common Core 2.MD.C.7, 2.MD.C.8): coins by value (more or less by an amount,
+  the same as a group, three coins, the last coin of a riddle), coin groups to $1 counted from the biggest coin, the
+  next running total and the counting slip named, money equations and Grade 2's own money stories to $1 and to $100
+  (one and two steps), trades for coins or bills and the fewest coins or bills, change counted up (the clerk's count,
+  two items, the fewest coins, is the change right?), dollar bills to $100 (count, tens and ones, the next total, up to
+  $100), the same amount in other coins, enough money (with how much is left or missing), clocks to five minutes read,
+  matched to digital clocks and to words (spoken, minutes after and before, quarter past and to, half past), end times
+  and elapsed times (one and two steps, from a clock), and a.m. and p.m. (likely times, parts of the day, order, across
+  noon, elapsed time across noon). New picture kind `cash` (bills, coins under them), seen at 390x844, 360x640 and
+  844x390; on the small phone the clock faces under a digital clock were too small, so a digital clock above picture
+  answers gets a smaller share of the screen (`flat` in `src/ui/quiz.ts`), and "not enough" answers read "Need 4¢
+  more" (short answers in two columns leave the coins room).
+- **The next session** (Grade 2 from Topic 9): its prompt, with every working rule, the owner's decisions and every
   technical note, is `docs/prompts/MathMode_M9_G2e.md`; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

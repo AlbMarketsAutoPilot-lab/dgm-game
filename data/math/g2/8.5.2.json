@@ -1,0 +1,161 @@
+{
+  "id": "g2-8.5.2",
+  "number": "8.5.2",
+  "name": "Equivalent amounts of money up to $1",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal amounts",
+      "text": "Different coins can make the same amount. Find the value of each group by counting on from the biggest coin, then compare. To fill a blank, take the value of the known coins from the total, then count on by the missing coin."
+    },
+    {
+      "heading": "Example",
+      "text": "1 dollar coin and 2 quarters make 150¢, and so do 3 half dollars: **150¢** each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which group is worth the same as 1 half dollar and 1 dime?",
+          "answer": "1 quarter, 2 dimes and 3 nickels",
+          "wrong": [
+            {
+              "option": "1 quarter, 1 dime and 3 nickels",
+              "text": "1 quarter, 1 dime and 3 nickels make 50¢, but 1 half dollar and 1 dime make 60¢."
+            },
+            {
+              "option": "1 quarter, 4 dimes and 1 nickel",
+              "text": "1 quarter, 4 dimes and 1 nickel make 70¢, but 1 half dollar and 1 dime make 60¢."
+            },
+            {
+              "option": "1 quarter and 6 nickels",
+              "text": "1 quarter and 6 nickels make 55¢, but 1 half dollar and 1 dime make 60¢."
+            }
+          ],
+          "right": "1 quarter, 2 dimes and 3 nickels. Both make 60¢: 25, 35, 45, 50, 55, 60."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 half dollar and ___ nickels are worth 65¢. How many nickels?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is the cents still needed, not the nickels. 1 half dollar makes 50¢; count on by 5s to 65¢: 3 nickels."
+            },
+            {
+              "option": "4",
+              "text": "1 half dollar makes 50¢; count on by 5s to 65¢: 3 nickels."
+            },
+            {
+              "option": "2",
+              "text": "1 half dollar makes 50¢; count on by 5s to 65¢: 3 nickels."
+            }
+          ],
+          "right": "3. 1 half dollar makes 50¢; count on by 5s to 65¢: 3 nickels."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which group is worth the same as these coins?",
+          "answer": "1 quarter and 6 dimes",
+          "wrong": [
+            {
+              "option": "3 quarters, 1 dime and 2 nickels",
+              "text": "3 quarters, 1 dime and 2 nickels make 95¢, but these coins make 85¢."
+            },
+            {
+              "option": "1 quarter, 5 dimes and 1 nickel",
+              "text": "1 quarter, 5 dimes and 1 nickel make 80¢, but these coins make 85¢."
+            },
+            {
+              "option": "2 quarters, 4 dimes and 1 nickel",
+              "text": "2 quarters, 4 dimes and 1 nickel make 95¢, but these coins make 85¢."
+            }
+          ],
+          "right": "1 quarter and 6 dimes. Both make 85¢: 25, 35, 45, 55, 65, 75, 85.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "n",
+              "n",
+              "d",
+              "d",
+              "n",
+              "q",
+              "q"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 1 half dollar and 1 dime. Lea has 2 quarters and 2 nickels. Do they have the same amount?",
+          "answer": "Yes, both have 60¢",
+          "wrong": [
+            {
+              "option": "No, Ana has 5¢ more",
+              "text": "Ana: 60¢. Lea: 60¢."
+            },
+            {
+              "option": "No, Lea has 5¢ more",
+              "text": "Ana: 60¢. Lea: 60¢."
+            },
+            {
+              "option": "No, Ana has 10¢ more",
+              "text": "Ana: 60¢. Lea: 60¢."
+            }
+          ],
+          "right": "Yes, both have 60¢. Ana: 60¢. Lea: 60¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which group is NOT worth 85¢?",
+          "answer": "2 quarters, 1 dime and 4 nickels",
+          "wrong": [
+            {
+              "option": "1 half dollar, 2 dimes and 3 nickels",
+              "text": "1 half dollar, 2 dimes and 3 nickels make 85¢. Count on from the biggest coin: 50, 60, 70, 75, 80, 85."
+            },
+            {
+              "option": "3 quarters and 1 dime",
+              "text": "3 quarters and 1 dime make 85¢. Count on from the biggest coin: 25, 50, 75, 85."
+            },
+            {
+              "option": "1 half dollar, 3 dimes and 1 nickel",
+              "text": "1 half dollar, 3 dimes and 1 nickel make 85¢. Count on from the biggest coin: 50, 60, 70, 80, 85."
+            }
+          ],
+          "right": "2 quarters, 1 dime and 4 nickels. 2 quarters, 1 dime and 4 nickels make 80¢. Count on from the biggest coin: 25, 50, 60, 65, 70, 75, 80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Group A: 3 quarters and 2 dimes. Group B: 3 quarters and 3 nickels. Group C: 1 half dollar, 4 dimes and 1 nickel. Group D: 1 half dollar, 1 quarter and 2 nickels. Which two groups are worth the same?",
+          "answer": "A and C",
+          "wrong": [
+            {
+              "option": "A and D",
+              "text": "Those are not worth the same. A: 95¢, B: 90¢, C: 95¢, D: 85¢."
+            },
+            {
+              "option": "B and D",
+              "text": "Those are not worth the same. A: 95¢, B: 90¢, C: 95¢, D: 85¢."
+            },
+            {
+              "option": "B and C",
+              "text": "Those are not worth the same. A: 95¢, B: 90¢, C: 95¢, D: 85¢."
+            }
+          ],
+          "right": "A and C. A: 95¢, B: 90¢, C: 95¢, D: 85¢."
+        }
+      ]
+    }
+  ]
+}

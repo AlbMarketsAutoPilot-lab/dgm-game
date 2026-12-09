@@ -1,0 +1,159 @@
+{
+  "id": "g2-8.1.1",
+  "number": "8.1.1",
+  "name": "Names and values of common coins",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Coins and their values",
+      "text": "A penny is 1¢, a nickel 5¢, a dime 10¢, a quarter 25¢, a half dollar 50¢ and a dollar coin 100¢, which is $1. The size of a coin does not tell its value: the dime is the smallest, but it is worth more than a nickel."
+    },
+    {
+      "heading": "Which is worth more?",
+      "text": "More coins is not always more money. Find the value of each group, then take the smaller value from the bigger one to find how much more."
+    },
+    {
+      "heading": "Coin clues",
+      "text": "Try the biggest coins first and check both the total and the number of coins. To find a missing coin, take the coins you know away from the total."
+    },
+    {
+      "heading": "Example",
+      "text": "A dollar coin, a half dollar and a dime: 100, 150, 160, so they make **160¢**, more than $1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which coin is worth 50¢ more than a half dollar?",
+          "answer": "a dollar coin",
+          "wrong": [
+            {
+              "option": "a quarter",
+              "text": "A quarter is worth 25¢. A half dollar is worth 50¢, and 50¢ + 50¢ = 100¢."
+            },
+            {
+              "option": "a dime",
+              "text": "A dime is worth 10¢. A half dollar is worth 50¢, and 50¢ + 50¢ = 100¢."
+            },
+            {
+              "option": "a penny",
+              "text": "A penny is worth 1¢. A half dollar is worth 50¢, and 50¢ + 50¢ = 100¢."
+            }
+          ],
+          "right": "a dollar coin. A half dollar is worth 50¢, and 50¢ + 50¢ = 100¢.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which coin is worth the same as 1 quarter, 2 dimes and 1 nickel?",
+          "answer": "a half dollar",
+          "wrong": [
+            {
+              "option": "a dollar coin",
+              "text": "A dollar coin is worth 100¢, but 1 quarter, 2 dimes and 1 nickel make 50¢. Count on from the biggest coin: 25, 35, 45, 50."
+            },
+            {
+              "option": "a penny",
+              "text": "A penny is worth 1¢, but 1 quarter, 2 dimes and 1 nickel make 50¢. Count on from the biggest coin: 25, 35, 45, 50."
+            },
+            {
+              "option": "a quarter",
+              "text": "A quarter is worth 25¢, but 1 quarter, 2 dimes and 1 nickel make 50¢. Count on from the biggest coin: 25, 35, 45, 50."
+            }
+          ],
+          "right": "a half dollar. Count on from the biggest coin: 25, 35, 45, 50. A half dollar is worth 50¢ too.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which three coins together are worth 45¢?",
+          "answer": "1 quarter and 2 dimes",
+          "wrong": [
+            {
+              "option": "1 half dollar, 1 dime and 1 nickel",
+              "text": "1 half dollar, 1 dime and 1 nickel make 65¢, not 45¢. Count on from the biggest coin: 50, 60, 65."
+            },
+            {
+              "option": "1 half dollar, 1 nickel and 1 penny",
+              "text": "1 half dollar, 1 nickel and 1 penny make 56¢, not 45¢. Count on from the biggest coin: 50, 55, 56."
+            },
+            {
+              "option": "1 quarter, 1 dime and 1 nickel",
+              "text": "1 quarter, 1 dime and 1 nickel make 40¢, not 45¢. Count on from the biggest coin: 25, 35, 40."
+            }
+          ],
+          "right": "1 quarter and 2 dimes. Count on from the biggest coin: 25, 35, 45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is worth more, 3 nickels or 2 dimes, and by how much?",
+          "answer": "2 dimes, by 5¢",
+          "wrong": [
+            {
+              "option": "3 nickels, by 5¢",
+              "text": "More coins is not always more money. 2 dimes make 20¢ and 3 nickels make 15¢."
+            },
+            {
+              "option": "They are worth the same",
+              "text": "2 dimes make 20¢ and 3 nickels make 15¢. That is not the same."
+            },
+            {
+              "option": "2 dimes, by 10¢",
+              "text": "2 dimes make 20¢ and 3 nickels make 15¢. 20¢ − 15¢ = 5¢, not 10¢."
+            }
+          ],
+          "right": "2 dimes, by 5¢. 2 dimes make 20¢ and 3 nickels make 15¢. 20¢ − 15¢ = 5¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 5 coins worth 100¢ in all. None of them is a penny. Which coins does Mei have?",
+          "answer": "1 half dollar, 1 quarter, 2 dimes and 1 nickel",
+          "wrong": [
+            {
+              "option": "4 quarters",
+              "text": "4 quarters make 100¢, but that is 4 coins, not 5."
+            },
+            {
+              "option": "1 half dollar, 3 dimes and 1 nickel",
+              "text": "1 half dollar, 3 dimes and 1 nickel make 85¢, not 100¢. Count on from the biggest coin: 50, 60, 70, 80, 85."
+            },
+            {
+              "option": "1 half dollar and 4 dimes",
+              "text": "1 half dollar and 4 dimes make 90¢, not 100¢. Count on from the biggest coin: 50, 60, 70, 80, 90."
+            }
+          ],
+          "right": "1 half dollar, 1 quarter, 2 dimes and 1 nickel. Count on from the biggest coin: 50, 75, 85, 95, 100. That is 5 coins."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 5 coins: 3 dimes and 1 nickel, and one more coin. They make 36¢ in all. Which coin is the last one?",
+          "answer": "a penny",
+          "wrong": [
+            {
+              "option": "a dime",
+              "text": "With a dime, Lea would have 45¢, not 36¢."
+            },
+            {
+              "option": "a nickel",
+              "text": "With a nickel, Lea would have 40¢, not 36¢."
+            },
+            {
+              "option": "a half dollar",
+              "text": "With a half dollar, Lea would have 85¢, not 36¢."
+            }
+          ],
+          "right": "a penny. 3 dimes and 1 nickel make 35¢, and 36¢ − 35¢ = 1¢."
+        }
+      ]
+    }
+  ]
+}

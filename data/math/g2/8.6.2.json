@@ -1,0 +1,180 @@
+{
+  "id": "g2-8.6.2",
+  "number": "8.6.2",
+  "name": "Read clocks and write times",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading a clock",
+      "text": "The short hand shows the hour: the number it has passed. The long hand shows the minutes: count by 5s from the 12, one 5 for each number. A digital clock shows the hour before the dots and the minutes after them. On a clock with only 12, 3, 6 and 9, the 3 is 15 minutes, the 6 is 30 and the 9 is 45."
+    },
+    {
+      "heading": "Mistakes to avoid",
+      "text": "The long hand on the 7 means 35 minutes, not 7. Near the end of an hour the short hand is close to the next number but has not reached it. Do not swap the hands."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand just past the 12 and the long hand on the 4: 5, 10, 15, 20, so it is **12:20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time does the clock show?",
+          "answer": "7:05",
+          "wrong": [
+            {
+              "option": "7:01",
+              "text": "The long hand points at the 1, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "6:05",
+              "text": "The short hand has passed the 7, not the 6."
+            },
+            {
+              "option": "7:35",
+              "text": "Count by 5s from the 12 to the long hand: 5."
+            }
+          ],
+          "right": "7:05. The short hand has passed the 7, so the hour is 7. The long hand is on the 1: 5 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.083333333333333,
+            "minute": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What time does the clock show?",
+          "answer": "4:50",
+          "wrong": [
+            {
+              "option": "4:20",
+              "text": "Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50."
+            },
+            {
+              "option": "4:10",
+              "text": "The long hand points at the 10, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50."
+            },
+            {
+              "option": "3:50",
+              "text": "The short hand has passed the 4, not the 3."
+            }
+          ],
+          "right": "4:50. The short hand has passed the 4, so the hour is 4. The long hand is on the 10: 50 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4.833333333333333,
+            "minute": 50
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The long hand points to the 2. The short hand is between the 6 and the 7. What time is it?",
+          "answer": "6:10",
+          "wrong": [
+            {
+              "option": "6:40",
+              "text": "Count by 5s from the 12 to the long hand: 5, 10."
+            },
+            {
+              "option": "2:30",
+              "text": "The short hand shows the hour and the long hand the minutes: the hands are not swapped."
+            },
+            {
+              "option": "6:02",
+              "text": "The long hand points at the 2, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5, 10."
+            }
+          ],
+          "right": "6:10. The hour is the number the short hand has passed: 6. Count by 5s from the 12 to the long hand: 5, 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What time does the clock show?",
+          "answer": "6:05",
+          "wrong": [
+            {
+              "option": "6:35",
+              "text": "Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "6:01",
+              "text": "The long hand points at the 1, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "1:30",
+              "text": "The short hand shows the hour and the long hand the minutes: the hands are not swapped."
+            }
+          ],
+          "right": "6:05. The short hand has passed the 6, so the hour is 6. The long hand is on the 1: 5 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 6.083333333333333,
+            "minute": 5,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What time does the clock show?",
+          "answer": "3:05",
+          "wrong": [
+            {
+              "option": "3:01",
+              "text": "The long hand points at the 1, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "1:15",
+              "text": "The short hand shows the hour and the long hand the minutes: the hands are not swapped."
+            },
+            {
+              "option": "3:35",
+              "text": "Count by 5s from the 12 to the long hand: 5."
+            }
+          ],
+          "right": "3:05. The short hand has passed the 3, so the hour is 3. The long hand is on the 1: 5 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 3.0833333333333335,
+            "minute": 5,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam says the clock shows 4:04. What is the right time?",
+          "answer": "4:20",
+          "wrong": [
+            {
+              "option": "4:04",
+              "text": "That is what Sam said: the long hand on the 4 means 20 minutes, not 4. Count by 5s from the 12 to the long hand: 5, 10, 15, 20."
+            },
+            {
+              "option": "3:20",
+              "text": "The short hand has passed the 4, not the 3."
+            },
+            {
+              "option": "4:50",
+              "text": "Count by 5s from the 12 to the long hand: 5, 10, 15, 20."
+            }
+          ],
+          "right": "4:20. Sam read the 4 as 4 minutes. Count by 5s from the 12 to the long hand: 5, 10, 15, 20.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4.333333333333333,
+            "minute": 20
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { bar, barCmp, col, io, open } from "./art-g2";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
-import { clock, coins, digital, type Coin } from "./art-time";
+import { cash, clock, coins, digital, type Coin } from "./art-time";
 import { fill, heights, lengths, measure, measure2, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
 export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
@@ -87,6 +87,7 @@ export type CountPic =
   | { kind: "clock"; hour: number; minute: number; nums?: "quarter"; hide?: "hour" | "minute" }
   | { kind: "digital"; h: number; m: number }
   | { kind: "coins"; list: Coin[] }
+  | { kind: "cash"; bills: number[]; coins?: Coin[] }
   | { kind: "geo"; shape: GeoShape }
   | { kind: "geoMany"; items: GeoShape[]; letters?: boolean; grid?: boolean }
   | { kind: "venn2"; left: string; right: string; items: VennItem[] }
@@ -729,6 +730,7 @@ export function countPic(p: CountPic): string {
     case "clock": return clock(p.hour, p.minute, p.nums, p.hide);
     case "digital": return digital(p.h, p.m);
     case "coins": return coins(p.list);
+    case "cash": return cash(p.bills, p.coins);
     case "geo": return geo(p.shape);
     case "geoMany": return geoMany(p.items, p.letters, p.grid);
     case "venn2": return venn2(p.left, p.right, p.items);

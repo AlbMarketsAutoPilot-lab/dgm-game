@@ -1,0 +1,149 @@
+{
+  "id": "g2-8.8.1",
+  "number": "8.8.1",
+  "name": "A.M. or P.M.",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "a.m. and p.m.",
+      "text": "The a.m. times are from midnight to noon: the night and the morning. The p.m. times are from noon to midnight: the afternoon and the evening. Breakfast is a.m.; dinner is p.m. At 12 noon a.m. changes to p.m., so the a.m. times come first in the day."
+    },
+    {
+      "heading": "Example",
+      "text": "10 minutes after 11:55 p.m. it is **12:05 a.m.**, the next morning."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam goes to bed. Which time is it most likely?",
+          "answer": "7:30 p.m.",
+          "wrong": [
+            {
+              "option": "7:30 a.m.",
+              "text": "Before noon is a.m.; after noon is p.m. Sam goes to bed in the evening."
+            },
+            {
+              "option": "1:30 a.m.",
+              "text": "1:30 a.m. is at night: not when Sam goes to bed."
+            },
+            {
+              "option": "1:30 p.m.",
+              "text": "1:30 p.m. is in the afternoon: not when Sam goes to bed."
+            }
+          ],
+          "right": "7:30 p.m. Sam goes to bed in the evening: p.m."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which time is in the afternoon?",
+          "answer": "2:45 p.m.",
+          "wrong": [
+            {
+              "option": "2:45 a.m.",
+              "text": "2:45 a.m. is at night."
+            },
+            {
+              "option": "7:10 p.m.",
+              "text": "7:10 p.m. is in the evening."
+            },
+            {
+              "option": "2:00 a.m.",
+              "text": "2:00 a.m. is at night."
+            }
+          ],
+          "right": "2:45 p.m. The p.m. times are from noon to midnight."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which time comes first in the day?",
+          "answer": "7:15 a.m.",
+          "wrong": [
+            {
+              "option": "2:45 p.m.",
+              "text": "All p.m. times come after the a.m. times. 7:15 a.m. comes first."
+            },
+            {
+              "option": "8:20 p.m.",
+              "text": "All p.m. times come after the a.m. times. 7:15 a.m. comes first."
+            },
+            {
+              "option": "7:35 a.m.",
+              "text": "7:15 a.m. is earlier. 7:15 a.m. comes first."
+            }
+          ],
+          "right": "7:15 a.m. The a.m. times come before the p.m. times, and 7:15 a.m. is the earliest a.m. time."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list goes from the earliest to the latest?",
+          "answer": "7:05 a.m., 12:40 p.m., 7:15 p.m.",
+          "wrong": [
+            {
+              "option": "12:40 p.m., 7:05 a.m., 7:15 p.m.",
+              "text": "12:40 p.m. is after noon, so it comes after 7:05 a.m."
+            },
+            {
+              "option": "7:15 p.m., 12:40 p.m., 7:05 a.m.",
+              "text": "That goes from the latest to the earliest."
+            },
+            {
+              "option": "7:05 a.m., 7:15 p.m., 12:40 p.m.",
+              "text": "7:15 p.m. is later than 12:40 p.m."
+            }
+          ],
+          "right": "7:05 a.m., 12:40 p.m., 7:15 p.m. The a.m. times come first, then the p.m. times in order."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is 11:40 a.m. What time will it be in 50 minutes?",
+          "answer": "12:30 p.m.",
+          "wrong": [
+            {
+              "option": "12:30 a.m.",
+              "text": "At noon a.m. changes to p.m. 11:40 a.m. and 50 minutes is 12:30; after 12 noon it is p.m."
+            },
+            {
+              "option": "1:30 p.m.",
+              "text": "Add only 50 minutes. 11:40 a.m. and 50 minutes is 12:30; after 12 noon it is p.m."
+            },
+            {
+              "option": "11:30 a.m.",
+              "text": "Past 60 minutes the hour changes. 11:40 a.m. and 50 minutes is 12:30; after 12 noon it is p.m."
+            }
+          ],
+          "right": "12:30 p.m. 11:40 a.m. and 50 minutes is 12:30; after 12 noon it is p.m."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What time was it 2 hours before 1:50 p.m.?",
+          "answer": "11:50 a.m.",
+          "wrong": [
+            {
+              "option": "11:50 p.m.",
+              "text": "Before noon the time is a.m., not p.m. Count back 2 hours from 1:50 p.m.: before 12 noon it is a.m."
+            },
+            {
+              "option": "3:50 p.m.",
+              "text": "That is 2 hours later, not before. Count back 2 hours from 1:50 p.m.: before 12 noon it is a.m."
+            },
+            {
+              "option": "12:50 p.m.",
+              "text": "Count back 2 hours, not 1. Count back 2 hours from 1:50 p.m.: before 12 noon it is a.m."
+            }
+          ],
+          "right": "11:50 a.m. Count back 2 hours from 1:50 p.m.: before 12 noon it is a.m."
+        }
+      ]
+    }
+  ]
+}

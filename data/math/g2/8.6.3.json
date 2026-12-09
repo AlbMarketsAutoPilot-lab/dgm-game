@@ -1,0 +1,234 @@
+{
+  "id": "g2-8.6.3",
+  "number": "8.6.3",
+  "name": "Match digital clocks and times",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading a clock",
+      "text": "The short hand shows the hour: the number it has passed. The long hand shows the minutes: count by 5s from the 12, one 5 for each number. A digital clock shows the hour before the dots and the minutes after them. On a clock with only 12, 3, 6 and 9, the 3 is 15 minutes, the 6 is 30 and the 9 is 45."
+    },
+    {
+      "heading": "Times in words",
+      "text": "12:25 is read twelve twenty-five, and 12:05 twelve oh five. Up to half past, say the minutes after the hour: 12:20 is 20 minutes after 12. After half past, say the minutes before the next hour: 12:40 is 20 minutes before 1."
+    },
+    {
+      "heading": "Example",
+      "text": "12:35 is twelve thirty-five, or **25 minutes before 1**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words tell the time on the digital clock?",
+          "answer": "seven oh five",
+          "wrong": [
+            {
+              "option": "eight oh five",
+              "text": "The hour is 7, the number before the dots."
+            },
+            {
+              "option": "seven fifteen",
+              "text": "The minutes are 5, the number after the dots."
+            },
+            {
+              "option": "six oh five",
+              "text": "The hour is 7, the number before the dots."
+            }
+          ],
+          "right": "seven oh five. 7:05 is read hour first, then the minutes.",
+          "pic": {
+            "kind": "digital",
+            "h": 7,
+            "m": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digital clock shows eleven twenty?",
+          "answer": "11:20",
+          "wrong": [
+            {
+              "option": "11:40",
+              "text": "That is 40 minutes after 11."
+            },
+            {
+              "option": "12:20",
+              "text": "The words say the hour is 11."
+            },
+            {
+              "option": "11:30",
+              "text": "The words say the minutes are 20."
+            }
+          ],
+          "right": "11:20. 11:20 is eleven twenty.",
+          "optionPics": {
+            "11:20": {
+              "kind": "digital",
+              "h": 11,
+              "m": 20
+            },
+            "11:40": {
+              "kind": "digital",
+              "h": 11,
+              "m": 40
+            },
+            "12:20": {
+              "kind": "digital",
+              "h": 12,
+              "m": 20
+            },
+            "11:30": {
+              "kind": "digital",
+              "h": 11,
+              "m": 30
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words tell the time on the digital clock?",
+          "answer": "15 minutes after 11",
+          "wrong": [
+            {
+              "option": "45 minutes after 11",
+              "text": "45 minutes is how long until 12. Count by 5s from the 12 to the long hand: 5, 10, 15."
+            },
+            {
+              "option": "15 minutes after 12",
+              "text": "The hour has not changed yet: it is 15 minutes after 11."
+            },
+            {
+              "option": "15 minutes before 11",
+              "text": "Before 11 would be earlier than 11 o'clock; it is after."
+            }
+          ],
+          "right": "15 minutes after 11. 11:15: 15 minutes have passed since 11 o'clock.",
+          "pic": {
+            "kind": "digital",
+            "h": 11,
+            "m": 15
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digital clock shows 10 minutes after 5?",
+          "answer": "5:10",
+          "wrong": [
+            {
+              "option": "4:10",
+              "text": "The words say the hour is 5."
+            },
+            {
+              "option": "5:20",
+              "text": "The words say the minutes are 10."
+            },
+            {
+              "option": "5:50",
+              "text": "That is 50 minutes after 5."
+            }
+          ],
+          "right": "5:10. 5:10 is 10 minutes after 5.",
+          "optionPics": {
+            "5:10": {
+              "kind": "digital",
+              "h": 5,
+              "m": 10
+            },
+            "4:10": {
+              "kind": "digital",
+              "h": 4,
+              "m": 10
+            },
+            "5:20": {
+              "kind": "digital",
+              "h": 5,
+              "m": 20
+            },
+            "5:50": {
+              "kind": "digital",
+              "h": 5,
+              "m": 50
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digital clock shows 10 minutes before 6?",
+          "answer": "5:50",
+          "wrong": [
+            {
+              "option": "5:10",
+              "text": "That is 10 minutes after 5."
+            },
+            {
+              "option": "6:50",
+              "text": "That is 10 minutes before 7."
+            },
+            {
+              "option": "6:10",
+              "text": "That is 10 minutes after 6, not before."
+            }
+          ],
+          "right": "5:50. 5:50 is 10 minutes before 6.",
+          "optionPics": {
+            "5:50": {
+              "kind": "digital",
+              "h": 5,
+              "m": 50
+            },
+            "5:10": {
+              "kind": "digital",
+              "h": 5,
+              "m": 10
+            },
+            "6:50": {
+              "kind": "digital",
+              "h": 6,
+              "m": 50
+            },
+            "6:10": {
+              "kind": "digital",
+              "h": 6,
+              "m": 10
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words tell the time on the digital clock?",
+          "answer": "15 minutes before 2",
+          "wrong": [
+            {
+              "option": "15 minutes before 1",
+              "text": "The next hour is 2: 1:45 is 15 minutes before 2."
+            },
+            {
+              "option": "45 minutes before 2",
+              "text": "45 minutes have passed since 1; 15 are left until 2."
+            },
+            {
+              "option": "15 minutes after 2",
+              "text": "It is not yet 2 o'clock: it is before."
+            }
+          ],
+          "right": "15 minutes before 2. 1:45: 15 minutes are left until 2 o'clock.",
+          "pic": {
+            "kind": "digital",
+            "h": 1,
+            "m": 45
+          }
+        }
+      ]
+    }
+  ]
+}

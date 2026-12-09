@@ -1,0 +1,212 @@
+{
+  "id": "g2-8.1.2",
+  "number": "8.1.2",
+  "name": "Count money up to $1",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting coins",
+      "text": "Put the coins in order, the biggest value first, then count on: by 50s, by 25s, by 10s, by 5s, then by 1s. The last number is the total. Count every coin once, each with its own value."
+    },
+    {
+      "heading": "One dollar",
+      "text": "100¢ is one dollar, written $1. To check a count, count again in order: one coin taken for another, or one coin skipped, changes the total."
+    },
+    {
+      "heading": "Example",
+      "text": "2 half dollars, 1 quarter and 1 nickel: 50, 100, 125, 130. That is **130¢**, more than $1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the total value of these coins?",
+          "answer": "74¢",
+          "wrong": [
+            {
+              "option": "49¢",
+              "text": "A half dollar is worth 50¢, not 25¢. Count on from the biggest coin: 50, 60, 70, 71, 72, 73, 74."
+            },
+            {
+              "option": "64¢",
+              "text": "A dime is worth 10¢, not 5¢. Count on from the biggest coin: 50, 60, 70, 71, 72, 73, 74."
+            },
+            {
+              "option": "7¢",
+              "text": "7 is how many coins there are; each coin has its own value. Count on from the biggest coin: 50, 60, 70, 71, 72, 73, 74."
+            }
+          ],
+          "right": "74¢. Count on from the biggest coin: 50, 60, 70, 71, 72, 73, 74.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "h",
+              "d",
+              "d",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count on from the biggest coin: 50¢, 60¢, 70¢, 80¢, ___. What comes next?",
+          "answer": "81¢",
+          "wrong": [
+            {
+              "option": "85¢",
+              "text": "A penny is worth 1¢. The next coin is a penny: 80¢ + 1¢ = 81¢."
+            },
+            {
+              "option": "91¢",
+              "text": "The next coin is a penny: 80¢ + 1¢ = 81¢."
+            },
+            {
+              "option": "80¢",
+              "text": "The next coin is a penny: 80¢ + 1¢ = 81¢."
+            }
+          ],
+          "right": "81¢. The next coin is a penny: 80¢ + 1¢ = 81¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "h",
+              "d",
+              "d",
+              "d",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the total value of these coins?",
+          "answer": "71¢",
+          "wrong": [
+            {
+              "option": "91¢",
+              "text": "A nickel is worth 5¢, not 10¢. Count on from the biggest coin: 50, 55, 60, 65, 70, 71."
+            },
+            {
+              "option": "46¢",
+              "text": "A half dollar is worth 50¢, not 25¢. Count on from the biggest coin: 50, 55, 60, 65, 70, 71."
+            },
+            {
+              "option": "6¢",
+              "text": "6 is how many coins there are; each coin has its own value. Count on from the biggest coin: 50, 55, 60, 65, 70, 71."
+            }
+          ],
+          "right": "71¢. Count on from the biggest coin: 50, 55, 60, 65, 70, 71.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "n",
+              "n",
+              "n",
+              "p",
+              "n",
+              "h"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which group of coins makes exactly $1?",
+          "answer": "3 quarters, 1 dime and 3 nickels",
+          "wrong": [
+            {
+              "option": "3 quarters, 2 dimes and 2 nickels",
+              "text": "3 quarters, 2 dimes and 2 nickels make 105¢, and $1 is 100¢. Count on from the biggest coin: 25, 50, 75, 85, 95, 100, 105."
+            },
+            {
+              "option": "2 quarters, 3 dimes and 3 nickels",
+              "text": "2 quarters, 3 dimes and 3 nickels make 95¢, and $1 is 100¢. Count on from the biggest coin: 25, 50, 60, 70, 80, 85, 90, 95."
+            },
+            {
+              "option": "1 half dollar, 1 quarter, 1 dime and 4 nickels",
+              "text": "1 half dollar, 1 quarter, 1 dime and 4 nickels make 105¢, and $1 is 100¢. Count on from the biggest coin: 50, 75, 85, 90, 95, 100, 105."
+            }
+          ],
+          "right": "3 quarters, 1 dime and 3 nickels. Count on from the biggest coin: 25, 50, 75, 85, 90, 95, 100. 100¢ is $1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the total value of these coins?",
+          "answer": "94¢",
+          "wrong": [
+            {
+              "option": "79¢",
+              "text": "A quarter is worth 25¢, not 20¢. Count on from the biggest coin: 25, 50, 75, 85, 90, 91, 92, 93, 94."
+            },
+            {
+              "option": "99¢",
+              "text": "A nickel is worth 5¢, not 10¢. Count on from the biggest coin: 25, 50, 75, 85, 90, 91, 92, 93, 94."
+            },
+            {
+              "option": "89¢",
+              "text": "A dime is worth 10¢, not 5¢. Count on from the biggest coin: 25, 50, 75, 85, 90, 91, 92, 93, 94."
+            }
+          ],
+          "right": "94¢. Count on from the biggest coin: 25, 50, 75, 85, 90, 91, 92, 93, 94.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "q",
+              "d",
+              "q",
+              "n",
+              "q",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei counts these coins: 50¢, 60¢, 70¢, 71¢, 72¢, 73¢, 74¢. What did Mei do wrong?",
+          "answer": "Mei counted each quarter as 10¢",
+          "wrong": [
+            {
+              "option": "Mei counted each half dollar as 25¢",
+              "text": "That would give 25¢, 50¢, 60¢, 61¢, 62¢, 63¢, 64¢. The right count: 50¢, 75¢, 85¢, 86¢, 87¢, 88¢, 89¢, so the coins make 89¢."
+            },
+            {
+              "option": "Mei counted each dime as 5¢",
+              "text": "That would give 50¢, 75¢, 80¢, 81¢, 82¢, 83¢, 84¢. The right count: 50¢, 75¢, 85¢, 86¢, 87¢, 88¢, 89¢, so the coins make 89¢."
+            },
+            {
+              "option": "Mei skipped one coin",
+              "text": "That would give 25¢, 35¢, 36¢, 37¢, 38¢, 39¢. The right count: 50¢, 75¢, 85¢, 86¢, 87¢, 88¢, 89¢, so the coins make 89¢."
+            }
+          ],
+          "right": "Mei counted each quarter as 10¢. The right count: 50¢, 75¢, 85¢, 86¢, 87¢, 88¢, 89¢, so the coins make 89¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "h",
+              "q",
+              "d",
+              "p",
+              "p",
+              "p",
+              "p"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
