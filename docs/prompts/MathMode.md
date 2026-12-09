@@ -1295,13 +1295,12 @@ rules for M9:
   hundreds) and moves three-digit numbers right of the sign; `open` lines with three-digit stops are shorter (a long
   jump counts at most 20), so their numbers stay readable. Seen at 390x844, 360x640 and 844x390: the "make every trade"
   question was too small with its mat beside four long answers, so it names the two numbers in words instead.
-- **The next session** (Grade 2 from Topic 11): the prompt `docs/prompts/MathMode_M9_G2g.md` still holds (with "Topic
-  10" read as the next Topic), with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **The next session** (Grade 2 from Topic 11): its prompt is `docs/prompts/MathMode_M9_G2h.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
-  `docs/prompts/MathMode_M9_G2f.md` (Topic 9).
+  `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
