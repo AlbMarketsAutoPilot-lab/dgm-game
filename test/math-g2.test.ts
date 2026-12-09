@@ -773,6 +773,231 @@ function checkT12(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 13: shapes and equal shares, every answer worked out again from the corners drawn, the parts of a shape, the
+ * small cubes, a table of the solids, or the words. */
+type P13 = [number, number][];
+type Sh13 = Extract<CountPic, { kind: "share" }>["s"];
+const NS13: Record<string, number> = { triangle: 3, quadrilateral: 4, square: 4, pentagon: 5, hexagon: 6, triangles: 3, quadrilaterals: 4, pentagons: 5, hexagons: 6 };
+const NM13: Record<number, string> = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon" };
+const PL13: Record<number, string> = { 3: "triangles", 4: "quadrilaterals", 5: "pentagons", 6: "hexagons" };
+const art13 = (w: string) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+/** The real corners (a point on a straight side is none; an open shape keeps its two ends). */
+const cut13 = (p: P13, open = false) => p.filter((b, i) => {
+  if (open && (i === 0 || i === p.length - 1)) return true;
+  const a = p[(i + p.length - 1) % p.length], c = p[(i + 1) % p.length], u = [b[0] - a[0], b[1] - a[1]], v = [c[0] - b[0], c[1] - b[1]];
+  return u[0] * v[1] - u[1] * v[0] !== 0 || u[0] * v[0] + u[1] * v[1] < 0;
+});
+const sides13 = (p: P13) => cut13(p).length;
+const lens13 = (p: P13) => { const c = cut13(p); return c.map((a, i) => Math.sqrt((c[(i + 1) % c.length][0] - a[0]) ** 2 + (c[(i + 1) % c.length][1] - a[1]) ** 2)); };
+/** Square corners that turn outward (a corner pushed in is none). */
+const sq13 = (p: P13) => { const c = cut13(p), A = Math.sign(c.reduce((s, a, i) => s + a[0] * c[(i + 1) % c.length][1] - a[1] * c[(i + 1) % c.length][0], 0));
+  return c.filter((b, i) => { const a = c[(i + c.length - 1) % c.length], d = c[(i + 1) % c.length], u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - b[0], d[1] - b[1]]; return u[0] * v[0] + u[1] * v[1] === 0 && Math.sign(u[0] * v[1] - u[1] * v[0]) === A; }).length; };
+const equal13 = (p: P13) => { const l = lens13(p); return l.every((x) => Math.abs(x - l[0]) < 1e-9); };
+const sqW13 = (o: string) => (o === "no square corner" ? 0 : N(/^(\d) square corners?$/.exec(o)![1]));
+/** Solids: flat faces, vertices, edges (a cone's point and a cylinder's rims are not counted), faces by kind. */
+const SOL13: Record<string, { f: number; v: number; e: number; k: Record<string, number> }> = {
+  cube: { f: 6, v: 8, e: 12, k: { square: 6 } }, "rectangular prism": { f: 6, v: 8, e: 12, k: { rectangle: 6 } }, pyramid: { f: 5, v: 5, e: 8, k: { square: 1, triangle: 4 } },
+  cylinder: { f: 2, v: 0, e: 0, k: { circle: 2 } }, cone: { f: 1, v: 0, e: 0, k: { circle: 1 } }, sphere: { f: 0, v: 0, e: 0, k: {} },
+};
+const SOLK13: Record<string, string> = { cube: "cube", box: "rectangular prism", pyramid: "pyramid", cylinder: "cylinder", cone: "cone", sphere: "sphere" };
+const curved13 = (s: string) => ["cylinder", "cone", "sphere"].includes(s);
+const sol13 = (o: string) => { const s = o.replace(/^an? /, ""); expect(SOL13[s], o).toBeDefined(); return s; };
+const of13 = (s: string, w: string) => (/^(flat )?faces?$/.test(w) ? SOL13[s].f : /^vert/.test(w) ? SOL13[s].v : SOL13[s].e);
+/** What a riddle's words say a solid has. */
+const att13 = (s: string, a: string): boolean => {
+  let k: RegExpExecArray | null;
+  if ((k = /^(\d+|no) (flat faces?|vertices|vertex|edges?)$/.exec(a))) return of13(s, k[2]) === (k[1] === "no" ? 0 : N(k[1]));
+  if (a === "only square faces") return s === "cube";
+  if (a === "faces that are not all squares") return SOL13[s].f > 0 && s !== "cube" && !curved13(s);
+  if (a === "a curved surface") return curved13(s);
+  throw new Error(`riddle: ${a}`);
+};
+const SG13: Record<string, number> = { half: 2, halves: 2, third: 3, thirds: 3, fourth: 4, fourths: 4 };
+const NW13 = ["", "one", "two", "three", "four"];
+const fr13 = (k: number, n: number) => (k === n ? "the whole" : `${NW13[k]} ${k === 1 ? ["", "", "half", "third", "fourth"][n] : ["", "", "halves", "thirds", "fourths"][n]}`);
+const sizes13 = (s: Sh13) => (s.shape === "circle" ? s.parts.map(([a, b]) => b - a) : s.parts.map((p) => Math.abs(p.reduce((t, a, i) => t + a[0] * p[(i + 1) % p.length][1] - a[1] * p[(i + 1) % p.length][0], 0)) / 2));
+const total13 = (s: Sh13) => (s.shape === "circle" ? 360 : s.w * s.h);
+const eq13 = (s: Sh13) => { const z = sizes13(s); expect(Math.abs(sum(z) - total13(s))).toBeLessThan(1e-6); return z.every((x) => Math.abs(x - z[0]) < 1e-6); };
+const fair13 = (s: Sh13, n: number) => s.parts.length === n && eq13(s);
+/** A rectangle tiled with unit squares: its width and height (every part a unit square, all different). */
+const grid13 = (s: Sh13): [number, number] => {
+  if (s.shape !== "rect") throw new Error("no rectangle");
+  for (const p of s.parts) { const xs = p.map((a) => a[0]), ys = p.map((a) => a[1]); expect(p.length).toBe(4); expect([Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)]).toEqual([1, 1]); }
+  expect(new Set(s.parts.map((p) => p[0].join())).size).toBe(s.w * s.h); expect(s.parts.length).toBe(s.w * s.h);
+  return [s.w, s.h];
+};
+
+function checkT13(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const geoOf = (x?: CountPic) => { if (x?.kind !== "geo") throw new Error(`no shape: ${Q}`); return x.shape as { pts: P13; open?: boolean; curve?: boolean }; };
+  const one = () => { const s = geoOf(p); expect(!s.open && !s.curve).toBe(true); return s.pts; };
+  const many = () => { if (p?.kind !== "geoMany") throw new Error(`no shapes: ${Q}`); return p.items.map((s) => s.pts as P13); };
+  const polyOpt = (ok: (x: P13) => boolean) => exactlyOne((o) => { const s = geoOf(OP(o)); return !s.open && !s.curve && ok(s.pts); });
+  const shOf = (x?: CountPic) => { if (x?.kind !== "share") throw new Error(`no share: ${Q}`); return x.s; };
+  const shares = () => { if (p?.kind !== "shares") throw new Error(`no shares: ${Q}`); return p.items; };
+  const cells = () => { if (p?.kind !== "build") throw new Error(`no cubes: ${Q}`); expect(new Set(p.cells.map((c) => c.join())).size).toBe(p.cells.length); return p.cells; };
+  const L = "ABCDEF";
+  let m: RegExpExecArray | null;
+  // ---- 13-1 and 13-2: polygons ----
+  if (Q === "What is the name of this polygon?") return exactlyOne((o) => o === art13(NM13[sides13(one())]));
+  if (Q === "Which of these polygons is a quadrilateral?") return polyOpt((x) => sides13(x) === 4);
+  if (Q === "Which shape is NOT a polygon?") return exactlyOne((o) => { const s = geoOf(OP(o)); return !!(s.open || s.curve); });
+  if ((m = /^(\w+) says this polygon is an? (\w+)\. Is \1 right\?$/.exec(Q))) { const n = sides13(one()); return exactlyOne((o) => o === `${n === NS13[m![2]] ? "Yes" : "No"}, ${n} sides`); }
+  if (Q === "How many of these polygons are quadrilaterals?") return is(many().filter((x) => sides13(x) === 4).length);
+  if (Q === "How many angles does this polygon have?") return is(sides13(one()));
+  if ((m = /^A polygon has (\d) (vertices|sides|angles)\. How many (vertices|sides|angles) does it have\?$/.exec(Q))) { expect(m[2]).not.toBe(m[3]); return is(N(m[1])); }
+  if (Q === "How many vertices do these 3 polygons have in all?") { expect(many().length).toBe(3); return is(sum(many().map(sides13))); }
+  if (Q === "How many sides, vertices and angles does this polygon have in all?") return is(3 * sides13(one()));
+  if ((m = /^(\w+) makes (\d) (\w+) with straws, 1 straw for each side\. How many straws does \1 use\?$/.exec(Q))) return is(N(m[2]) * NS13[m[3]]);
+  if ((m = /^(\w+) has (\d+) straws and uses 1 straw for each side\. How many (\w+) can \1 make with all the straws\?$/.exec(Q))) { expect(N(m[2]) % NS13[m[3]]).toBe(0); return is(N(m[2]) / NS13[m[3]]); }
+  if (Q === "Every polygon in this group has the same number of sides. What is the group's name?") { const n = many().map(sides13); expect(new Set(n).size).toBe(1); return exactlyOne((o) => o === cap(PL13[n[0]])); }
+  if ((m = /^Which polygon belongs in the group of (\w+)\?$/.exec(Q))) return polyOpt((x) => sides13(x) === NS13[m![1]]);
+  if ((m = /^These polygons were sorted as (\w+)\. Which one does NOT belong\?$/.exec(Q))) { const n = NS13[m[1]]; return exactlyOne((o) => sides13(many()[L.indexOf(o)]) !== n); }
+  if ((m = /^An? (\w+), an? (\w+) and an? (\w+) are all ___\.$/.exec(Q))) { const four = [m[1], m[2], m[3]].every((x) => ["square", "rectangle", "rhombus", "trapezoid"].includes(x)); return exactlyOne((o) => o === (four ? "quadrilaterals" : "polygons")); }
+  if (Q === "How many of these polygons have more than 4 angles?") return is(many().filter((x) => sides13(x) > 4).length);
+  if ((m = /^(?:Which polygon is|\w+ must draw) an? (\w+) with (?:exactly )?(no square corner|\d square corners?)(?:\?|\. Which drawing is right\?)$/.exec(Q))) return polyOpt((x) => sides13(x) === NS13[m![1]] && sq13(x) === sqW13(m![2]));
+  if ((m = /^How many more (sides|vertices|angles) does an? (\w+) have than an? (\w+)\?$/.exec(Q))) return is(NS13[m[2]] - NS13[m[3]]);
+  if (Q === "Which polygon has as many vertices as this one?") { const n = sides13(one()); return polyOpt((x) => sides13(x) === n); }
+  if (Q === "Polygon A has ___ vertices than polygon B.") { const [a, b] = many().map(sides13); expect(many().length).toBe(2); return exactlyOne((o) => o === (a > b ? `${a - b} more` : `${b - a} fewer`)); }
+  if ((m = /^Which polygon has (\d) (more|fewer) (sides?|angles?|vertex|vertices) than an? (\w+)\?$/.exec(Q))) { const n = NS13[m[4]] + (m[2] === "more" ? 1 : -1) * N(m[1]); return exactlyOne((o) => o === art13(NM13[n])); }
+  if ((m = /^Which two polygons have (\d+) sides in all\?$/.exec(Q))) return exactlyOne((o) => { const k = /^2 (\w+)$/.exec(o), t = k ? 2 * NS13[k[1]] : sum(o.split(" and ").map((x) => NS13[x.replace(/^an? /, "")])); expect(Number.isNaN(t)).toBe(false); return t === N(m![1]); });
+  if (Q === "How many more vertices does the polygon with the most vertices have than the one with the fewest?") { const n = many().map(sides13); return is(Math.max(...n) - Math.min(...n)); }
+  if (Q === "Sort these polygons by their number of sides. Which two go in the same group?") { const n = many().map(sides13); return exactlyOne((o) => { const [a, b] = o.split(" and ").map((x) => L.indexOf(x)); return n[a] === n[b]; }); }
+  if ((m = /^Sort these polygons by their number of sides\. How many go in the group of (\w+)\?$/.exec(Q))) return is(many().filter((x) => sides13(x) === NS13[m![1]]).length);
+  if (Q === "Sort these polygons by their number of sides. Which group has the most polygons?") {
+    const c = (n: number) => many().filter((x) => sides13(x) === n).length, best = Math.max(...[3, 4, 5, 6].map(c));
+    expect([3, 4, 5, 6].filter((n) => c(n) === best).length).toBe(1); return exactlyOne((o) => c(NS13[o.toLowerCase()]) === best);
+  }
+  const RULE: Record<string, (x: P13) => boolean> = { "4 sides": (x) => sides13(x) === 4, "a square corner": (x) => sq13(x) > 0, "equal sides": equal13, "over 4 sides": (x) => sides13(x) > 4, "more than 4 sides": (x) => sides13(x) > 4 };
+  if (Q === "The polygons in the top row follow a rule. The polygons in the bottom row do not. What is the rule?") {
+    const all = many(), top = all.slice(0, 3), bot = all.slice(3); expect(all.length).toBe(6);
+    return exactlyOne((o) => { const r = RULE[o.toLowerCase()]; expect(r, o).toBeDefined(); return top.every(r) && !bot.some(r); });
+  }
+  if ((m = /^How many polygons have (.+) but not (.+)\?$/.exec(Q))) {
+    if (p?.kind !== "venn2") throw new Error("no rings");
+    const l = RULE[p.left], r = RULE[p.right];
+    for (const it of p.items) { const x = it.shape!.pts as P13, w = l(x) && r(x) ? "B" : l(x) ? "L" : r(x) ? "R" : "O"; expect(it.where, JSON.stringify(x)).toBe(w); }
+    const a = RULE[m[1]], b = RULE[m[2]]; expect(a !== undefined && b !== undefined).toBe(true);
+    return is(p.items.filter((it) => a(it.shape!.pts as P13) && !b(it.shape!.pts as P13)).length);
+  }
+  if (Q === "How many angles of this polygon are NOT square corners?") { const x = one(); return is(sides13(x) - sq13(x)); }
+  if ((m = /^How many square corners do (\d) (rectangles|squares|windows|sheets of paper) have in all\?$/.exec(Q))) return is(4 * N(m[1]));
+  if (Q === "How many more square corners does polygon A have than polygon B?") { const [a, b] = many().map(sq13); return is(a - b); }
+  if ((m = /^(\w+) says every quadrilateral has 4 square corners\. Which polygon shows that \1 is wrong\?$/.exec(Q))) return polyOpt((x) => sides13(x) === 4 && sq13(x) < 4);
+  if (Q === "How many square corners do these 4 polygons have in all?") { expect(many().length).toBe(4); return is(sum(many().map(sq13))); }
+  if (Q === "How many angles does this polygon have, and how many of them are square corners?") { const x = one(); return exactlyOne((o) => o === `${sides13(x)} and ${sq13(x)}`); }
+  // ---- 13-3: drawing, equal sides ----
+  if ((m = /^(\w+) is drawing an? (\w+) on dot paper\. How many more sides must \1 draw\?$/.exec(Q))) { const s = geoOf(p); expect(s.open).toBe(true); return is(NS13[m[2]] - (cut13(s.pts, true).length - 1)); }
+  if ((m = /^\w+ draws a polygon with (\d) (more|fewer) angles? than an? (\w+)\. Which drawing is it\?$/.exec(Q))) { const n = NS13[m[3]] + (m[2] === "more" ? 1 : -1) * N(m[1]); return polyOpt((x) => sides13(x) === n); }
+  if ((m = /^How many straight lines does \w+ draw to make (\d) (\w+) and an? (\w+)\?$/.exec(Q))) return is(N(m[1]) * NS13[m[2]] + NS13[m[3]]);
+  if ((m = /^(\w+) joins the two ends with one straight line\. What polygon does \1 make\?$/.exec(Q))) { const s = geoOf(p); expect(s.open).toBe(true); expect(cut13(s.pts, true).length).toBe(s.pts.length); return exactlyOne((o) => o === art13(NM13[sides13(s.pts)])); }
+  if ((m = /^How many sides of this polygon are (\d) units? long\?$/.exec(Q))) return is(lens13(one()).filter((x) => x === N(m![1])).length);
+  if (Q === "Which polygon has all its sides the same length?") return polyOpt(equal13);
+  if ((m = /^An? (\w+) has (\d) equal sides\. Each side is (\d) inches long\. How many inches long are all its sides together\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); return is(N(m[2]) * N(m[3])); }
+  if ((m = /^An? (\w+) has (\d) equal sides\. All its sides together are (\d+) inches long\. How many inches long is each side\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); expect(N(m[3]) % N(m[2])).toBe(0); return is(N(m[3]) / N(m[2])); }
+  if ((m = /^Every side of an? (\w+) and of an? (\w+) is (\d) inches long\. How many inches are all their sides together\?$/.exec(Q))) return is((NS13[m[1]] + NS13[m[2]]) * N(m[3]));
+  if (Q === "How many units long are all the sides of this rectangle together?") { const x = one(); expect(sides13(x) === 4 && sq13(x) === 4).toBe(true); return is(sum(lens13(x))); }
+  // ---- 13-4: cubes and other solids ----
+  if (/^Which is true about every face of a (cube|number cube)\?$/.test(Q)) return exactlyOne((o) => o === "It is a square.");
+  if (Q === "What makes a cube different from other rectangular prisms?") return exactlyOne((o) => o === "All its faces are squares.");
+  if (Q === "Which shape of small cubes is a cube?") return exactlyOne((o) => { const k = /^(\d) long, (\d) wide, (\d) tall$/.exec(o)!; return k[1] === k[2] && k[2] === k[3]; });
+  if ((m = /^(\w+) wants a big cube (\d) small cubes long, \2 wide and \2 tall\. The bottom (?:layer is|layers are) full\. How many more small cubes does \1 need\?$/.exec(Q))) {
+    const k = N(m[2]), c = cells(); for (const [x, y, z] of c) expect(x < k && y < k && z < k).toBe(true);
+    expect(c.filter(([, , z]) => z < k - 1).length).toBe(k * k * (k - 1)); return is(k ** 3 - c.length);
+  }
+  if (Q === "This big cube is 3 small cubes long, 3 wide and 3 tall. How many small cubes is it made of?") { const c = cells(); for (const [x, y, z] of c) expect(Math.max(x, y, z)).toBeLessThan(3); return is(c.length); }
+  if ((m = /^Which solid shape has (.+)\?$/.exec(Q)) && !/ (more|fewer) /.test(Q)) { const at = m[1].split(" and "); return exactlyOne((o) => at.every((a) => att13(sol13(o), a))); }
+  if (Q === "What is the name of this solid shape?") { if (p?.kind !== "solid") throw new Error("no solid"); return exactlyOne((o) => o === art13(SOLK13[p.s])); }
+  if ((m = /^Which two solid shapes both have (.+)\?$/.exec(Q))) {
+    const has = (s: string) => (m![1] === "a curved surface and flat faces" ? curved13(s) && SOL13[s].f > 0 : att13(s, m![1]));
+    return exactlyOne((o) => o.split(" and ").every((x) => has(sol13(x))));
+  }
+  if ((m = /^Which solid shape has (\d) (more|fewer) (flat faces?|vertex|vertices|edges?) than an? (.+)\?$/.exec(Q))) { const v = of13(m[4], m[3]) + (m[2] === "more" ? 1 : -1) * N(m[1]); return exactlyOne((o) => of13(sol13(o), m![3]) === v); }
+  const MEET: Record<string, number> = { "How many edges meet at each vertex of a cube?": 3, "How many edges meet at the top vertex of a pyramid?": 4, "How many faces meet at each edge of a cube?": 2, "How many faces meet at each vertex of a cube?": 3 };
+  if (MEET[Q] !== undefined) return is(MEET[Q]);
+  if ((m = /^An? ([\w ]+) and an? ([\w ]+): which has more (edges|vertices|flat faces), and how many more\?$/.exec(Q))) {
+    const a = of13(m[1].toLowerCase(), m[3]), b = of13(m[2], m[3]), nm = (s: string) => (s === "rectangular prism" ? "Prism" : cap(s));
+    return exactlyOne((o) => o === (a === b ? "The same" : a > b ? `${nm(m![1].toLowerCase())}, ${a - b} more` : `${nm(m![2])}, ${b - a} more`));
+  }
+  if (Q === "How many vertices, edges and faces does this solid shape have in all?") { if (p?.kind !== "solid") throw new Error("no solid"); const s = SOL13[SOLK13[p.s]]; return is(s.f + s.v + s.e); }
+  if ((m = /^How many (faces|vertices|edges) do (\d) ([\w ]+)s and a pyramid have in all\?$/.exec(Q))) return is(N(m[2]) * of13(m[3], m[1]) + of13("pyramid", m[1]));
+  if ((m = /^How many (faces|vertices|edges) do (\d) ([\w ]+)s have in all\?$/.exec(Q))) return is(N(m[2]) * of13(m[3], m[1]));
+  if ((m = /^How many more (faces|vertices|edges) than (faces|vertices|edges) do (\d) ([\w ]+)s have\?$/.exec(Q))) return is(N(m[3]) * (of13(m[4], m[1]) - of13(m[4], m[2])));
+  if (Q === "Which flat shape is a face of this solid shape?") { if (p?.kind !== "solid") throw new Error("no solid"); const k = SOL13[SOLK13[p.s]].k; return exactlyOne((o) => (k[o.replace(/^an? /, "")] ?? 0) > 0); }
+  if ((m = /^How many (square|triangle|circle) faces do (\d) (\w+)s have in all\?$/.exec(Q))) return is(N(m[2]) * (SOL13[m[3]].k[m[1]] ?? 0));
+  if ((m = /^(\w+) traces every face of (.+)\. How many (squares|triangles|circles) does \1 draw\?$/.exec(Q)) && !/ solid shape /.test(Q)) {
+    const k = /^2 (\w+)s$/.exec(m[2]), l = k ? [k[1], k[1]] : m[2].split(" and ").map((x) => x.replace(/^an? /, "")), w = m[3].replace(/s$/, "");
+    return is(sum(l.map((s) => SOL13[s].k[w] ?? 0)));
+  }
+  if ((m = /^(\w+) has (\d) (\w+)s and (\d) (\w+?)s? and traces the bottom face of each\. How many (squares|circles) does \1 draw\?$/.exec(Q))) {
+    const bottom: Record<string, string> = { cube: "squares", pyramid: "squares", cylinder: "circles", cone: "circles" }; expect([bottom[m[3]], bottom[m[5]]]).toEqual([m[6], m[6]]); return is(N(m[2]) + N(m[4]));
+  }
+  if ((m = /^(\w+) traces every face of (\d) pyramids\. How many more triangles than squares does \1 draw\?$/.exec(Q))) return is(N(m[2]) * (SOL13.pyramid.k.triangle - SOL13.pyramid.k.square));
+  if ((m = /^\w+ traces every face of a solid shape and gets (.+)\. How many (vertices|edges) does the solid shape have\?$/.exec(Q))) {
+    const s = ({ "1 square and 4 triangles": "pyramid", "6 squares": "cube", "6 rectangles, not all squares": "rectangular prism" } as Record<string, string>)[m[1]]; expect(s).toBeDefined(); return is(of13(s, m[2]));
+  }
+  // ---- 13-5: tiling ----
+  if ((m = /^(\w+) covers this rectangle with squares, with no gaps and no overlaps\. How many more squares does \1 need\?$/.exec(Q))) { const s = shOf(p); grid13(s); return is((s.gone ?? []).length); }
+  if (Q === "How many rows of squares cover this rectangle, and how many squares are in each row?") { const [w, h] = grid13(shOf(p)); return exactlyOne((o) => o === `${h} rows of ${w}`); }
+  if (Q === "Which rectangle is covered with squares of the same size, with no gaps?") return exactlyOne((o) => { const s = shOf(OP(o)); if (s.shape !== "rect" || (s.gone ?? []).length) return false; try { grid13(s); return true; } catch { return false; } });
+  if (Q === "Squares cover the first row and the first column of this rectangle. How many squares will cover the whole rectangle?") {
+    const s = shOf(p); if (s.shape !== "rect") throw new Error("no rectangle"); expect(s.parts.length - 1).toBe(s.w + s.h - 1); expect(Math.abs(sum(sizes13(s)) - s.w * s.h)).toBeLessThan(1e-9); return is(s.w * s.h);
+  }
+  if ((m = /^Rectangle A is covered by (\d) rows of (\d) squares\. Rectangle B is covered by (\d) rows of (\d) squares\. How many more squares does rectangle A have\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) - N(m[3]) * N(m[4]));
+  if (Q === "How many squares are in this rectangle?") { const [w, h] = grid13(shOf(p)); return is(w * h); }
+  if ((m = /^Which addition counts the squares in this rectangle (row|column) by \1\?$/.exec(Q))) { const [w, h] = grid13(shOf(p)), [a, k] = m[1] === "row" ? [w, h] : [h, w]; return exactlyOne((o) => o === reps(a, k).join(" + ")); }
+  if ((m = /^A rectangle is covered by (\d) rows of squares, (\d+) squares in all\. How many squares are in each row\?$/.exec(Q))) { expect(N(m[2]) % N(m[1])).toBe(0); return is(N(m[2]) / N(m[1])); }
+  // ---- 13-6 to 13-8: equal shares ----
+  if (Q === "What are the equal parts of this shape called?") { const s = shOf(p), n = s.parts.length; return exactlyOne((o) => o === (eq13(s) ? ["", "", "halves", "thirds", "fourths"][n] : "Not equal parts")); }
+  if ((m = /^(?:Which shape is cut into|Only one of these is cut into) (thirds|fourths)(?:\?|\. Which one\?)$/.exec(Q))) return exactlyOne((o) => fair13(shOf(OP(o)), SG13[m![1]]));
+  if (Q === "How much of this shape is shaded?") { const s = shOf(p); expect(eq13(s)).toBe(true); return exactlyOne((o) => o === fr13((s.shade ?? []).length, s.parts.length)); }
+  if ((m = /^How many more (thirds|fourths) must be shaded to shade the whole shape\?$/.exec(Q))) { const s = shOf(p); expect(fair13(s, SG13[m[1]])).toBe(true); return is(s.parts.length - (s.shade ?? []).length); }
+  if ((m = /^Which is the (biggest|smallest) part of the same \w+: (.+), (.+) or (.+)\?$/.exec(Q))) { const l = [m[2], m[3], m[4]]; expect(bag(l.map((x) => SG13[x.split(" ")[1]]))).toBe("2,3,4"); return exactlyOne((o) => o === (m![1] === "biggest" ? "one half" : "one fourth")); }
+  if ((m = /^(\w+) cuts an? [\w ]+ into (thirds|fourths), in strips\. How many straight cuts does \1 make\?$/.exec(Q))) return is(SG13[m[2]] - 1);
+  if ((m = /^(\w+) cuts a rectangle into (thirds|fourths)\. Then \1 cuts each (third|fourth) into (\d) equal parts\. How many equal parts are there now\?$/.exec(Q))) return is(SG13[m[2]] * N(m[4]));
+  if ((m = /^\w+ wants to cut this into (thirds|fourths)\. What is wrong\?$/.exec(Q))) { const s = shOf(p), n = SG13[m[1]], k = s.parts.length; return exactlyOne((o) => o === (k > n ? "Too many parts" : k < n ? "Too few parts" : eq13(s) ? "It is right" : "Unequal parts")); }
+  if ((m = /^A rectangle of (\d+) squares is cut into (halves|thirds|fourths)\. How many squares are in each (half|third|fourth)\?$/.exec(Q))) { expect(N(m[1]) % SG13[m[2]]).toBe(0); return is(N(m[1]) / SG13[m[2]]); }
+  if ((m = /^Each (half|third|fourth) of a rectangle is (\d) squares\. How many squares make the whole rectangle\?$/.exec(Q))) return is(SG13[m[1]] * N(m[2]));
+  if (Q === "Here are 4 ways to cut a square. Which one does NOT make thirds?") {
+    const ss = opts.map((o) => shOf(OP(o))); for (const s of ss) expect(s.shape === "rect" && s.w === s.h && s.parts.length === 3).toBe(true);
+    expect(new Set(ss.map((s) => JSON.stringify(s.parts))).size).toBe(4); return exactlyOne((o) => !fair13(shOf(OP(o)), 3));
+  }
+  if ((m = /^(\w+) cuts (square|rectangle) A into (thirds|fourths)\. (\w+) cuts \2 B, the same size, into \3 another way\. Whose \3 are bigger\?$/.exec(Q))) {
+    const [a, b] = shares(); expect(fair13(a, SG13[m[3]]) && fair13(b, SG13[m[3]])).toBe(true); expect(total13(a)).toBe(total13(b)); expect(JSON.stringify(a.parts)).not.toBe(JSON.stringify(b.parts));
+    return exactlyOne((o) => o === "The same size");
+  }
+  if (Q === "How many of these squares are cut into thirds?") return is(shares().filter((s) => fair13(s, 3)).length);
+  if (Q === "Which two squares are cut into thirds?") { const ok = shares().map((s, i) => (fair13(s, 3) ? L[i] : "")).filter(Boolean); return exactlyOne((o) => o === ok.join(" and ")); }
+  if ((m = /^Which shape has (one|two|three|a) (half|third|fourth|thirds|fourths) shaded\?$/.exec(Q))) {
+    const n = SG13[m[2]], k = m[1] === "a" ? 1 : NW13.indexOf(m[1]); return exactlyOne((o) => { const s = shOf(OP(o)); return fair13(s, n) && (s.shade ?? []).length === k; });
+  }
+  if (Q === "What is the shaded part of this shape?") { const s = shOf(p), n = s.parts.length; expect((s.shade ?? []).length).toBe(1); return exactlyOne((o) => o === (eq13(s) ? `a ${["", "", "half", "third", "fourth"][n]}` : "Parts unequal")); }
+  if (Q === "What part of this shape is NOT shaded?") { const s = shOf(p); expect(eq13(s)).toBe(true); return exactlyOne((o) => o === fr13(s.parts.length - (s.shade ?? []).length, s.parts.length)); }
+  if ((m = /^(\w+) eats a (half|third|fourth) of a (\w+)\. (\w+) eats a (half|third|fourth) of a \3 of the same size\. Who eats (more|less)\?$/.exec(Q))) {
+    const a = SG13[m[2]], b = SG13[m[5]]; expect(a).not.toBe(b); const big = a < b ? m[1] : m[4], small = a < b ? m[4] : m[1];
+    return exactlyOne((o) => o === (m![6] === "more" ? big : small));
+  }
+  if ((m = /^How many (halves|thirds|fourths) are as much as (.+)\?$/.exec(Q))) {
+    const n = SG13[m[1]], w = /^(\d) whole \w+$/.exec(m[2]), t = m[2] === "one half of a cake" ? (expect(n).toBe(4), 2) : w ? N(w[1]) * n : /^a whole \w+$/.test(m[2]) ? n : NaN; return is(t);
+  }
+  if ((m = /^(\w+) says the shaded part is a (third|fourth) of the shape\. Is \1 right\?$/.exec(Q))) {
+    const s = shOf(p), n = s.parts.length; expect((s.shade ?? []).length).toBe(1);
+    return exactlyOne((o) => o === (!eq13(s) ? "No, unequal" : n === SG13[m![2]] ? "Yes" : `No, a ${["", "", "half", "third", "fourth"][n]}`));
+  }
+  if ((m = /^(.+) share an? (\w+) equally\. What part of the \2 does each child get\?$/.exec(Q))) { const n = m[1].split(/, | and /).length; return exactlyOne((o) => o === `a ${["", "", "half", "third", "fourth"][n]}`); }
+  if ((m = /^An? (\w+) is cut into (thirds|fourths)\. \w+ eats (one|two|three) (third|thirds|fourth|fourths)\. What part of the \1 is left\?$/.exec(Q))) { const n = SG13[m[2]]; expect(SG13[m[4]]).toBe(n); return exactlyOne((o) => o === fr13(n - NW13.indexOf(m![3]), n)); }
+  if ((m = /^(\w+) shares an? (\w+) equally with (\d) friends?\. What part does each one get\?$/.exec(Q))) return exactlyOne((o) => o === `a ${["", "", "half", "third", "fourth"][N(m![3]) + 1]}`);
+  if ((m = /^(\w+) cuts an? (\w+) into (thirds|fourths) and eats (one|two) (third|thirds|fourth|fourths)\. Which picture shows what is left\?$/.exec(Q))) {
+    const n = SG13[m[3]], k = NW13.indexOf(m[4]); return exactlyOne((o) => { const s = shOf(OP(o)); return fair13(s, n) && (s.gone ?? []).length === k; });
+  }
+  if ((m = /^(\w+) has (\d) (\w+), each cut into (thirds|fourths)\. \1 gives away (\d+) \4\. How many \4 are left\?$/.exec(Q))) return is(N(m[2]) * SG13[m[4]] - N(m[5]));
+  if ((m = /^(?:One|Each|An?) (half|third|fourth) of an? (\w+) (?:is|has) (\d) (squares|olives|berries)(?: on it, and every part has the same)?\. How many \4 (?:is|are on) the whole \2\?$/.exec(Q))) return is(SG13[m[1]] * N(m[3]));
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
@@ -784,6 +1009,7 @@ function checkG2(q: Question, id = ""): boolean {
   if (id.startsWith("g2-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g2-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g2-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
+  if (id.startsWith("g2-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);

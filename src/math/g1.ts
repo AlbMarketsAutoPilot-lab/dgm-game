@@ -4767,6 +4767,9 @@ const I14 = {
   world3b: [{ heading: "Things around us", text: "A ball and an orange are spheres; a dice and a gift box are cubes; a book and a cereal box are rectangular prisms; a can, a candle and a drum are cylinders; a party hat and a traffic cone are cones." }, RS14, { heading: "Flat faces", text: "A cube or a rectangular prism has 6 flat faces, a cylinder 2, a cone 1, a sphere none: add them for several things." }],
 };
 
+/** Shared with Grade 2 Topic 13 (shapes), which reasons further with the same shapes and solids. */
+export { SH14, OPEN14, CURVE14, COL14, corners14, sides14, lens14, sq14, equal14, convex14, turn14, turns14, VEF14, SNAME14, SDESC14 };
+
 // ==== Topic 15: Equal Shares of Circles and Rectangles (owner, 3 Dec 2026). Kindergarten has no equal shares. Grade 1
 // (Common Core 1.G.A.3): circles and rectangles cut into 2 or 4 parts, equal or not; halves, fourths and quarters; the
 // whole as 2 halves or 4 fourths; more equal parts make smaller parts; halves and fourths of one shape cut in different

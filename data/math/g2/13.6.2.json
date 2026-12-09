@@ -1,0 +1,395 @@
+{
+  "id": "g2-13.6.2",
+  "number": "13.6.2",
+  "name": "Make halves, thirds, and fourths",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Halves, thirds, fourths",
+      "text": "A shape cut into 2 equal parts is cut into halves, into 3 equal parts thirds, into 4 equal parts fourths. Parts that are not the same size are not equal shares. The whole is 2 halves, 3 thirds or 4 fourths. More parts make smaller parts: a half is bigger than a third, and a third is bigger than a fourth."
+    },
+    {
+      "heading": "Making equal shares",
+      "text": "Cutting in strips, each cut adds one part, so there is one cut fewer than parts. A circle is cut from its middle into parts with the same turn. Cutting each part again into 2 makes twice as many parts. If each part has the same number of squares, count by that number for the whole; to find one part, count by it to the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "A long cake cut into 6 equal strips needs **5 cuts**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei cuts a sheet of paper into fourths, in strips. How many straight cuts does Mei make?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 counts the parts, not the cuts. Each cut adds one part: 1 cut makes 2 parts, 2 cuts make 3, 3 cuts make 4. 4 fourths need 3 cuts."
+            },
+            {
+              "option": "5",
+              "text": "Each cut adds one part: 1 cut makes 2 parts, 2 cuts make 3, 3 cuts make 4. 4 fourths need 3 cuts."
+            },
+            {
+              "option": "2",
+              "text": "Each cut adds one part: 1 cut makes 2 parts, 2 cuts make 3, 3 cuts make 4. 4 fourths need 3 cuts."
+            }
+          ],
+          "right": "3. Each cut adds one part: 1 cut makes 2 parts, 2 cuts make 3, 3 cuts make 4. 4 fourths need 3 cuts.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is cut into thirds?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 4 equal parts: fourths."
+            },
+            {
+              "option": "the purple shape",
+              "text": "Its 3 parts are not the same size."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It is cut into halves: 2 equal parts."
+            }
+          ],
+          "right": "the yellow shape. Its 3 parts are all the same size: thirds.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -10
+                  ],
+                  [
+                    -10,
+                    110
+                  ],
+                  [
+                    110,
+                    270
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao cuts a rectangle into thirds. Then Tao cuts each third into 3 equal parts. How many equal parts are there now?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Do not add 3 and 3. 3 thirds, each cut into 3: 3 and 3 and 3 make 9."
+            },
+            {
+              "option": "3",
+              "text": "3 are the thirds before the new cuts. 3 thirds, each cut into 3: 3 and 3 and 3 make 9."
+            },
+            {
+              "option": "8",
+              "text": "3 thirds, each cut into 3: 3 and 3 and 3 make 9."
+            }
+          ],
+          "right": "9. 3 thirds, each cut into 3: 3 and 3 and 3 make 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana wants to cut this into thirds. What is wrong?",
+          "answer": "It is right",
+          "wrong": [
+            {
+              "option": "Unequal parts",
+              "text": "Thirds are 3 equal parts. This shape has 3 equal parts."
+            },
+            {
+              "option": "Too many parts",
+              "text": "Thirds are 3 equal parts. This shape has 3 equal parts."
+            },
+            {
+              "option": "Too few parts",
+              "text": "Thirds are 3 equal parts. This shape has 3 equal parts."
+            }
+          ],
+          "right": "It is right. Thirds are 3 equal parts. This shape has 3 equal parts.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 6,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle of 6 squares is cut into halves. How many squares are in each half?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Do not take 2 away from 6. 2 halves of 3 squares each: 3, 6."
+            },
+            {
+              "option": "2",
+              "text": "2 is the number of halves. 2 halves of 3 squares each: 3, 6."
+            },
+            {
+              "option": "5",
+              "text": "2 parts of 5 make 10. 2 halves of 3 squares each: 3, 6."
+            }
+          ],
+          "right": "3. 2 halves of 3 squares each: 3, 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each third of a rectangle is 4 squares. How many squares make the whole rectangle?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Do not add 3 and 4. 3 thirds of 4 squares each: 4, 8, 12."
+            },
+            {
+              "option": "4",
+              "text": "4 is one third. 3 thirds of 4 squares each: 4, 8, 12."
+            },
+            {
+              "option": "8",
+              "text": "One third was missed. 3 thirds of 4 squares each: 4, 8, 12."
+            }
+          ],
+          "right": "12. 3 thirds of 4 squares each: 4, 8, 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

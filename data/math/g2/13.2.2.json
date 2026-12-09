@@ -1,0 +1,416 @@
+{
+  "id": "g2-13.2.2",
+  "number": "13.2.2",
+  "name": "Compare sides and vertices",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sides, vertices, angles",
+      "text": "A vertex is a corner where two sides meet, and the angle is the turn at that corner. A polygon has as many sides as vertices and angles. A corner pushed in is a vertex and an angle too. Count each one once: mark where you start."
+    },
+    {
+      "heading": "Comparing",
+      "text": "Compare numbers of sides or vertices: how many more, take the smaller away from the bigger; how many fewer, the same. Each polygon name tells its number: triangle 3, quadrilateral 4, pentagon 5, hexagon 6."
+    },
+    {
+      "heading": "Example",
+      "text": "An octagon has 8 vertices and a triangle 3: **the octagon has 5 more**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more angles does a hexagon have than a quadrilateral?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That adds them; the question asks how many more. A hexagon has 6 angles and a quadrilateral 4: 6 take away 4 is 2."
+            },
+            {
+              "option": "6",
+              "text": "6 is all of the hexagon's angles. A hexagon has 6 angles and a quadrilateral 4: 6 take away 4 is 2."
+            },
+            {
+              "option": "3",
+              "text": "A hexagon has 6 angles and a quadrilateral 4: 6 take away 4 is 2."
+            }
+          ],
+          "right": "2. A hexagon has 6 angles and a quadrilateral 4: 6 take away 4 is 2.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polygon has as many vertices as this one?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "It has 5 vertices, and this one has 6."
+            },
+            {
+              "option": "the green shape",
+              "text": "It has 4 vertices, and this one has 6."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 3 vertices, and this one has 6."
+            }
+          ],
+          "right": "the yellow shape. It has 6 vertices, like this one: both are hexagons.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          },
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  5
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Polygon A has ___ vertices than polygon B.",
+          "answer": "1 fewer",
+          "wrong": [
+            {
+              "option": "1 more",
+              "text": "Count the vertices of each: Polygon A has 4 vertices and polygon B 5."
+            },
+            {
+              "option": "2 fewer",
+              "text": "Count the vertices of each: Polygon A has 4 vertices and polygon B 5."
+            },
+            {
+              "option": "3 fewer",
+              "text": "Count the vertices of each: Polygon A has 4 vertices and polygon B 5."
+            }
+          ],
+          "right": "1 fewer. Polygon A has 4 vertices and polygon B 5.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which polygon has 1 more angle than a triangle?",
+          "answer": "a quadrilateral",
+          "wrong": [
+            {
+              "option": "a pentagon",
+              "text": "A pentagon has 5 angles. A triangle has 3; 1 more is 4."
+            },
+            {
+              "option": "a hexagon",
+              "text": "A hexagon has 6 angles. A triangle has 3; 1 more is 4."
+            },
+            {
+              "option": "a triangle",
+              "text": "A triangle has 3 angles. A triangle has 3; 1 more is 4."
+            }
+          ],
+          "right": "a quadrilateral. A triangle has 3 angles; 1 more is 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two polygons have 10 sides in all?",
+          "answer": "2 pentagons",
+          "wrong": [
+            {
+              "option": "a quadrilateral and a pentagon",
+              "text": "They have 4 and 5 sides: 9 in all, not 10."
+            },
+            {
+              "option": "2 hexagons",
+              "text": "They have 6 and 6 sides: 12 in all, not 10."
+            },
+            {
+              "option": "a triangle and a hexagon",
+              "text": "They have 3 and 6 sides: 9 in all, not 10."
+            }
+          ],
+          "right": "2 pentagons. 5 sides and 5 sides make 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more vertices does the polygon with the most vertices have than the one with the fewest?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the most; compare it with the fewest. The most is 5 and the fewest 3: 5 take away 3 is 2."
+            },
+            {
+              "option": "1",
+              "text": "Compare with the fewest, not the middle one. The most is 5 and the fewest 3: 5 take away 3 is 2."
+            },
+            {
+              "option": "3",
+              "text": "The most is 5 and the fewest 3: 5 take away 3 is 2."
+            }
+          ],
+          "right": "2. The most is 5 and the fewest 3: 5 take away 3 is 2.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            ],
+            "letters": true,
+            "grid": true
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

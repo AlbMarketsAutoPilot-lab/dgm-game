@@ -1327,6 +1327,22 @@ rules for M9:
   390x844, 360x640 and 844x390: a ruler drawn to 15 every time left the things thin and long answers in one column
   shrank it on a 360x640 phone, so the ruler is now only as long as the question needs (6-10 inches, 8-12
   centimeters) and the answers with a ruler stay short.
+- **Grade 2 Topic 13 "Shapes and Their Attributes"** (owner's list, 8 lessons 13-1 to 13-8, 19 chapters 13.1.1 to
+  13.8.1). The "Also consider" items are 13.2.3, 13.2.4, 13.3.2, 13.4.2, 13.4.3 and 13.4.4; every Lesson shows
+  chapters, so none was created, and no image was cut. Grade 1 Topic 14 names triangles to octagons, counts sides,
+  vertices and square corners, sorts shapes and counts the faces, edges and vertices of one or two solids; Grade 1 Topic
+  15 cuts circles and rectangles into halves and fourths. Topic 13 goes further (Common Core 2.G.A.1-3): the words
+  polygon, quadrilateral and angle (squares and rectangles are quadrilaterals too), polygons named, classified, sorted
+  by a rule and in two rings, compared by their numbers, square corners reasoned about (a corner pushed in is none),
+  polygons finished and closed on dot paper, equal sides added and found, big cubes built from small cubes in layers
+  (2×2×2 and 3×3×3, the hidden cubes counted), solids named from their numbers and from relations, edges meeting at a
+  vertex, faces traced from several solids, rectangles tiled with squares and counted by rows and columns (repeated
+  addition), thirds as well as halves and fourths, equal shares cut in different ways (a 3×3 square in thirds, a 4×2
+  rectangle in fourths), the part left, sharing with yourself counted, and the whole found from one part. No new
+  picture kind: `geo`, `geoMany`, `venn2`, `share`, `shares`, `solid` and `build` from Grade 1; `buildCubes` in
+  `src/render/art-shapes.ts` now draws smaller cubes when a shape is too big for its card (a 3×3×3 cube), Grade 1's
+  sizes unchanged. Seen at 390x844, 360x640 and 844x390: four polygons in one row were too small to judge square
+  corners, so that question draws them in two rows on dot paper (`geoMany` option `two`).
 - **The next session** (Grade 2 from Topic 13): its prompt is `docs/prompts/MathMode_M9_G2j.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

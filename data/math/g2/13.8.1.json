@@ -1,0 +1,258 @@
+{
+  "id": "g2-13.8.1",
+  "number": "13.8.1",
+  "name": "Fractions of a whole: modeling word problems",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sharing stories",
+      "text": "Share equally: one equal part for each person, and count yourself too. What is left: the parts not eaten or given away. With several wholes, count the parts of every whole. If each part has the same number of things, count by that number for the whole."
+    },
+    {
+      "heading": "Halves, thirds, fourths",
+      "text": "A shape cut into 2 equal parts is cut into halves, into 3 equal parts thirds, into 4 equal parts fourths. Parts that are not the same size are not equal shares. The whole is 2 halves, 3 thirds or 4 fourths. More parts make smaller parts: a half is bigger than a third, and a third is bigger than a fourth."
+    },
+    {
+      "heading": "Example",
+      "text": "5 friends share a melon equally: **each gets one fifth**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao, Kai, Lea and Sam share a sandwich equally. What part of the sandwich does each child get?",
+          "answer": "a fourth",
+          "wrong": [
+            {
+              "option": "a half",
+              "text": "Count the children: 4. 4 children share it equally: 4 equal parts, fourths."
+            },
+            {
+              "option": "a third",
+              "text": "Count the children: 4. 4 children share it equally: 4 equal parts, fourths."
+            },
+            {
+              "option": "the whole",
+              "text": "The sandwich is shared: each child gets one part. 4 children share it equally: 4 equal parts, fourths."
+            }
+          ],
+          "right": "a fourth. 4 children share it equally: 4 equal parts, fourths."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A cake is cut into fourths. Kai eats three fourths. What part of the cake is left?",
+          "answer": "one fourth",
+          "wrong": [
+            {
+              "option": "three fourths",
+              "text": "That is the part eaten. 4 fourths, 3 eaten: 1 left, one fourth."
+            },
+            {
+              "option": "the whole",
+              "text": "4 fourths, 3 eaten: 1 left, one fourth."
+            },
+            {
+              "option": "one third",
+              "text": "4 fourths, 3 eaten: 1 left, one fourth."
+            }
+          ],
+          "right": "one fourth. 4 fourths, 3 eaten: 1 left, one fourth."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana shares a pizza equally with 2 friends. What part does each one get?",
+          "answer": "a third",
+          "wrong": [
+            {
+              "option": "a half",
+              "text": "Count Ana too. Ana and 2 friends are 3 people: 3 equal parts."
+            },
+            {
+              "option": "a fourth",
+              "text": "Ana and 2 friends are 3 people: 3 equal parts."
+            },
+            {
+              "option": "the whole",
+              "text": "Each one gets one part. Ana and 2 friends are 3 people: 3 equal parts."
+            }
+          ],
+          "right": "a third. Ana and 2 friends are 3 people: 3 equal parts."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei cuts a pie into thirds and eats one third. Which picture shows what is left?",
+          "answer": "the blue shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "It is cut into fourths, not thirds."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its parts are not the same size: they are not thirds."
+            },
+            {
+              "option": "the pink shape",
+              "text": "2 parts are eaten there, not 1."
+            }
+          ],
+          "right": "the blue shape. 3 equal parts, 1 eaten: two thirds left.",
+          "optionPics": {
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "gone": [
+                  0
+                ],
+                "c": 0
+              }
+            },
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    0
+                  ],
+                  [
+                    0,
+                    90
+                  ],
+                  [
+                    90,
+                    180
+                  ],
+                  [
+                    180,
+                    270
+                  ]
+                ],
+                "gone": [
+                  0
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -20
+                  ],
+                  [
+                    -20,
+                    130
+                  ],
+                  [
+                    130,
+                    270
+                  ]
+                ],
+                "gone": [
+                  1
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "gone": [
+                  1,
+                  2
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 2 cakes, each cut into thirds. Tao gives away 3 thirds. How many thirds are left?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is all of them before any are given away. 2 cakes of 3 thirds: 6 thirds. 6 take away 3 is 3."
+            },
+            {
+              "option": "4",
+              "text": "2 cakes of 3 thirds: 6 thirds. 6 take away 3 is 3."
+            },
+            {
+              "option": "2",
+              "text": "2 cakes of 3 thirds: 6 thirds. 6 take away 3 is 3."
+            }
+          ],
+          "right": "3. 2 cakes of 3 thirds: 6 thirds. 6 take away 3 is 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One fourth of a garden is 5 squares. How many squares is the whole garden?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Do not add 4 and 5. The whole is 4 fourths, 5 in each: 5, 10, 15, 20."
+            },
+            {
+              "option": "5",
+              "text": "5 is one part. The whole is 4 fourths, 5 in each: 5, 10, 15, 20."
+            },
+            {
+              "option": "15",
+              "text": "One part was missed. The whole is 4 fourths, 5 in each: 5, 10, 15, 20."
+            }
+          ],
+          "right": "20. The whole is 4 fourths, 5 in each: 5, 10, 15, 20.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -92,7 +92,7 @@ export type CountPic =
   | { kind: "coins"; list: Coin[] }
   | { kind: "cash"; bills: number[]; coins?: Coin[] }
   | { kind: "geo"; shape: GeoShape }
-  | { kind: "geoMany"; items: GeoShape[]; letters?: boolean; grid?: boolean }
+  | { kind: "geoMany"; items: GeoShape[]; letters?: boolean; grid?: boolean; two?: boolean }
   | { kind: "venn2"; left: string; right: string; items: VennItem[] }
   | { kind: "tiles"; pieces: Piece[]; apart?: boolean; gap?: number }
   | { kind: "stack"; items: SolidKind[]; side?: boolean }
@@ -740,7 +740,7 @@ export function countPic(p: CountPic): string {
     case "coins": return coins(p.list);
     case "cash": return cash(p.bills, p.coins);
     case "geo": return geo(p.shape);
-    case "geoMany": return geoMany(p.items, p.letters, p.grid);
+    case "geoMany": return geoMany(p.items, p.letters, p.grid, p.two);
     case "venn2": return venn2(p.left, p.right, p.items);
     case "tiles": return tiles(p.pieces, p.apart, p.gap);
     case "stack": return stack(p.items, p.side);

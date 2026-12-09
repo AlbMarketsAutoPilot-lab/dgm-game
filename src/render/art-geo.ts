@@ -60,8 +60,9 @@ export function geo(s: GeoShape): string {
 
 export const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /** Several shapes on one card, each in its own cell (letters under them when `letters`). */
-export function geoMany(items: GeoShape[], letters = false, grid = false): string {
-  const cols = items.length <= 4 ? items.length : Math.ceil(items.length / 2), rows = Math.ceil(items.length / cols), u = 16, cw = 6 * u, ch = 6 * u + (letters ? 18 : 0);
+/** `two`: up to 4 shapes in two rows, drawn bigger (Grade 2 Topic 13: square corners judged on the dots). */
+export function geoMany(items: GeoShape[], letters = false, grid = false, two = false): string {
+  const cols = items.length <= 4 && !two ? items.length : Math.ceil(items.length / 2), rows = Math.ceil(items.length / cols), u = 16, cw = 6 * u, ch = 6 * u + (letters ? 18 : 0);
   const W = cols * cw + 12, H = rows * ch + 12;
   let s = card(W, H);
   items.forEach((it, i) => {
