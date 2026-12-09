@@ -1,0 +1,172 @@
+{
+  "id": "g2-11.6.1",
+  "number": "11.6.1",
+  "name": "Write the subtraction sentence - up to three digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which sentence?",
+      "text": "A subtraction sentence tells a story when it is true and has the story's numbers and its answer: the start, then what is taken away, then what is left. A false difference does not tell it, and neither does an addition. A sentence with a number the story does not have, or one that leaves a number out, does not tell it. Blocks: all of them, then the crossed-out ones. Number lines: the start, then the jumps back."
+    },
+    {
+      "heading": "Example",
+      "text": "A jar has 165 shells and 78 are given away: **165 − 78 = 87** tells it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence matches the blocks?",
+          "answer": "376 − 131 = 245",
+          "wrong": [
+            {
+              "option": "376 − 113 = 263",
+              "text": "It is true, but it has 113, not 131."
+            },
+            {
+              "option": "376 + 131 = 507",
+              "text": "It is true, but it adds; here some are taken away."
+            },
+            {
+              "option": "376 − 131 = 255",
+              "text": "It is false: 376 − 131 = 245, not 255."
+            }
+          ],
+          "right": "376 − 131 = 245. There are 376 in blocks and 131 are crossed out. Ones: 6 − 1 = 5. Tens: 7 − 3 = 4. Hundreds: 3 − 1 = 2. So 245.",
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              3,
+              7,
+              6
+            ],
+            "away": [
+              1,
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A cinema has 959 seats. 327 seats are full. How many seats are empty? Which subtraction sentence tells the story?",
+          "answer": "959 − 327 = 632",
+          "wrong": [
+            {
+              "option": "959 − 372 = 587",
+              "text": "It is true, but it has 372, not 327."
+            },
+            {
+              "option": "959 − 327 = 642",
+              "text": "It is false: 959 − 327 = 632, not 642."
+            },
+            {
+              "option": "959 − 327 = 622",
+              "text": "It is false: 959 − 327 = 632, not 622."
+            }
+          ],
+          "right": "959 − 327 = 632. Ones: 9 − 7 = 2. Tens: 5 − 2 = 3. Hundreds: 9 − 3 = 6. So 632."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The north field has 492 sheep. The south field has 224 sheep. How many more sheep are in the north field? Which subtraction sentence tells the story?",
+          "answer": "492 − 224 = 268",
+          "wrong": [
+            {
+              "option": "492 − 242 = 250",
+              "text": "It is true, but it has 242, not 224."
+            },
+            {
+              "option": "492 + 224 = 716",
+              "text": "It is true, but it adds; here some are taken away."
+            },
+            {
+              "option": "492 − 224 = 272",
+              "text": "It is false: 272 takes each smaller digit from the bigger one; 492 − 224 = 268."
+            }
+          ],
+          "right": "492 − 224 = 268. Ones: 2 is less than 4: break a ten, 12 − 4 = 8. Tens: 9 − 1 = 8 after the break; 8 − 2 = 6. Hundreds: 4 − 2 = 2. So 268."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence matches the number line?",
+          "answer": "546 − 195 = 351",
+          "wrong": [
+            {
+              "option": "546 − 159 = 387",
+              "text": "It is true, but it has 159, not 195."
+            },
+            {
+              "option": "546 + 195 = 741",
+              "text": "It is true, but it adds; here some are taken away."
+            },
+            {
+              "option": "546 − 195 = 451",
+              "text": "It is false: 451 takes each smaller digit from the bigger one; 546 − 195 = 351."
+            }
+          ],
+          "right": "546 − 195 = 351. It starts at 546; the jumps back 100, 90, 5 make 195; it ends at 351.",
+          "pic": {
+            "kind": "open",
+            "start": 546,
+            "steps": [
+              -100,
+              -90,
+              -5
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A red train carries 836 people. A blue train carries 159 fewer people. How many people does the blue train carry? Which subtraction sentence tells the story?",
+          "answer": "836 − 159 = 677",
+          "wrong": [
+            {
+              "option": "836 − 195 = 641",
+              "text": "It is true, but it has 195, not 159."
+            },
+            {
+              "option": "836 + 159 = 995",
+              "text": "It is true, but it adds; here some are taken away."
+            },
+            {
+              "option": "836 − 159 = 723",
+              "text": "It is false: 723 takes each smaller digit from the bigger one; 836 − 159 = 677."
+            }
+          ],
+          "right": "836 − 159 = 677. Ones: 6 is less than 9: break a ten, 16 − 9 = 7. Tens: 3 − 1 = 2 after the break; 2 is less than 5: break a hundred, 12 − 5 = 7. Hundreds: 8 − 1 = 7 after the break; 7 − 1 = 6. So 677."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store has 545 cans. It sells 142 cans in the morning and 239 cans in the afternoon. How many cans are left? Which subtraction sentence tells the story?",
+          "answer": "545 − 142 − 239 = 164",
+          "wrong": [
+            {
+              "option": "545 − 142 = 403",
+              "text": "It is true, but it leaves out 239."
+            },
+            {
+              "option": "545 − 142 − 293 = 110",
+              "text": "It is true, but it has 293, not 239."
+            },
+            {
+              "option": "545 − 142 − 239 = 174",
+              "text": "It is false: 545 − 142 − 239 = 164, not 174."
+            }
+          ],
+          "right": "545 − 142 − 239 = 164. 545 − 142 = 403, then 403 − 239 = 164."
+        }
+      ]
+    }
+  ]
+}

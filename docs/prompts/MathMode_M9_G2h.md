@@ -110,7 +110,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   Within 100" (17, 76898a9), Topic 5 "Subtract Within 100 Using Strategies" (13, 08c31eb), Topic 6 "Fluently Subtract
   Within 100" (15, f93acc7), Topic 7 "More Solving Problems Involving Addition and Subtraction" (12, 7e1e8f5), Topic
   8 "Work with Time and Money" (22, 2387d4a), Topic 9 "Numbers to 1,000" (18, 6af85a4), Topic 10 "Add Within 1,000
-  Using Models and Strategies" (12, c0c8f82). Each
+  Using Models and Strategies" (12, c0c8f82), Topic 11 "Subtract Within 1,000 Using Models and Strategies" (12, see git log). Each
   is recorded in MathMode.md "Done in M9" with what Grade 1 already had.
 - **Settled for Grade 2:** generators for every chapter, word problems and idea chapters too (owner, Topic 1). No audio.
 - **Still open (do not decide alone):** the stand-in rule and the voice credit wording (MathMode.md, "Still to

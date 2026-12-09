@@ -1,0 +1,155 @@
+{
+  "id": "g2-11.5.3",
+  "number": "11.5.3",
+  "name": "Complete the subtraction sentence - up to three digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Complete the sentence",
+      "text": "If the difference is missing, subtract. If the number taken away is missing, count on from what is left to the start. If the start is missing, add back what is left and what was taken. Taking each digit smaller from bigger is a mistake when a top digit is smaller. With three numbers, take away the one you know first. Check: put the number in the blank and work it out."
+    },
+    {
+      "heading": "Example",
+      "text": "164 take away ___ leaves 86: count on 14 to 100, then 64 to 164, so **78 is taken away**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "476 − ___ = 345",
+          "answer": "131",
+          "wrong": [
+            {
+              "option": "345",
+              "text": "345 is what is left; the blank is what is taken away. 476 − 345 = 131, not 345."
+            },
+            {
+              "option": "141",
+              "text": "Count the tens again. 476 − 141 = 335, not 345."
+            },
+            {
+              "option": "31",
+              "text": "Check it: 476 − 31 = 445, not 345."
+            }
+          ],
+          "right": "131. Count on from 345: 400, 476. The jumps 55, 76 make 131. 476 − 131 = 345.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ − 118 = 871",
+          "answer": "989",
+          "wrong": [
+            {
+              "option": "753",
+              "text": "That takes away again; add back what was taken instead. 753 − 118 = 635, not 871."
+            },
+            {
+              "option": "871",
+              "text": "871 is what is left; the start is more. 871 − 118 = 753, not 871."
+            },
+            {
+              "option": "889",
+              "text": "Add the hundreds back again. 889 − 118 = 771, not 871."
+            }
+          ],
+          "right": "989. Add back what was taken: 871 + 118 = 989. 989 − 118 = 871.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "593 − ___ = 428",
+          "answer": "165",
+          "wrong": [
+            {
+              "option": "175",
+              "text": "Each smaller digit was taken from the bigger one; when a digit on top is smaller, count on instead. 593 − 175 = 418, not 428."
+            },
+            {
+              "option": "428",
+              "text": "428 is what is left; the blank is what is taken away. 593 − 428 = 165, not 428."
+            },
+            {
+              "option": "65",
+              "text": "Check it: 593 − 65 = 528, not 428."
+            }
+          ],
+          "right": "165. Count on from 428: 500, 593. The jumps 72, 93 make 165. 593 − 165 = 428.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "800 − ___ = 488",
+          "answer": "312",
+          "wrong": [
+            {
+              "option": "488",
+              "text": "Each smaller digit was taken from the bigger one, but 800 has 0 tens and 0 ones: count on from 488 instead. 800 − 488 = 312, not 488."
+            },
+            {
+              "option": "412",
+              "text": "That counts one hundred too many. 800 − 412 = 388, not 488."
+            },
+            {
+              "option": "311",
+              "text": "Check it: 800 − 311 = 489, not 488."
+            }
+          ],
+          "right": "312. Count on from 488: 500, 800. The jumps 12, 300 make 312. 800 − 312 = 488.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 343 = 168",
+          "answer": "511",
+          "wrong": [
+            {
+              "option": "501",
+              "text": "Adding back, the ones make a new ten. 501 − 343 = 158, not 168."
+            },
+            {
+              "option": "411",
+              "text": "Check it: 411 − 343 = 68, not 168."
+            },
+            {
+              "option": "510",
+              "text": "Check it: 510 − 343 = 167, not 168."
+            }
+          ],
+          "right": "511. Add back what was taken: 168 + 343 = 511. 511 − 343 = 168.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "773 − ___ − 68 = 530",
+          "answer": "175",
+          "wrong": [
+            {
+              "option": "243",
+              "text": "243 is everything taken away; the 68 is already in the sentence. 773 − 243 − 68 = 462, not 530."
+            },
+            {
+              "option": "311",
+              "text": "Take the 68 out of what is taken away, not add it. 773 − 311 − 68 = 394, not 530."
+            },
+            {
+              "option": "530",
+              "text": "530 is what is left; the blank is a part taken away. 773 − 530 − 68 = 175, not 530."
+            }
+          ],
+          "right": "175. 773 − 68 = 705. Count on from 530: 600, 700, 705. The jumps 70, 100, 5 make 175. 773 − 175 − 68 = 530.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

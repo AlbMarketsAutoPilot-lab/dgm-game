@@ -1,0 +1,155 @@
+{
+  "id": "g2-11.6.2",
+  "number": "11.6.2",
+  "name": "Balance subtraction equations - up to three digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Balance",
+      "text": "= means both sides make the same number. Work out the side you know, then find the number that makes the other side the same. Or see how the numbers change: when the first number is 100 more, take away 100 more and the difference stays; when the number taken away is 5 more, the first number must be 5 more. With + on one side, find the part that makes the difference. The difference is never the blank."
+    },
+    {
+      "heading": "Example",
+      "text": "146 − 52 = 156 − ___: 156 is 10 more than 146, so take away 10 more than 52: **62 goes in the blank**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "711 − 300 = 811 − ___",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "300",
+              "text": "300 is copied; 811 is 100 more than 711. 711 − 300 = 411, but 811 − 300 = 511."
+            },
+            {
+              "option": "200",
+              "text": "When the first number is 100 more, take away 100 more, not less. 711 − 300 = 411, but 811 − 200 = 611."
+            },
+            {
+              "option": "411",
+              "text": "411 is what each side makes. 711 − 300 = 411, but 811 − 411 = 400."
+            }
+          ],
+          "right": "400. 811 is 100 more than 711, so take away 100 more than 300: the difference stays the same. 711 − 300 = 411 and 811 − 400 = 411: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "443 − 184 = 393 − ___",
+          "answer": "134",
+          "wrong": [
+            {
+              "option": "184",
+              "text": "184 is copied; 393 is 50 less than 443. 443 − 184 = 259, but 393 − 184 = 209."
+            },
+            {
+              "option": "234",
+              "text": "When the first number is 50 less, take away 50 less, not more. 443 − 184 = 259, but 393 − 234 = 159."
+            },
+            {
+              "option": "259",
+              "text": "259 is what each side makes. 443 − 184 = 259, but 393 − 259 = 134."
+            }
+          ],
+          "right": "134. 393 is 50 less than 443, so the blank is 50 less than 184: the difference stays the same. 443 − 184 = 259 and 393 − 134 = 259: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "793 − 166 = ___ − 170",
+          "answer": "797",
+          "wrong": [
+            {
+              "option": "789",
+              "text": "170 is 4 more than 166, so the blank must be 4 more, not less. 793 − 166 = 627, but 789 − 170 = 619."
+            },
+            {
+              "option": "793",
+              "text": "793 is copied; 170 is 4 more than 166. 793 − 166 = 627, but 793 − 170 = 623."
+            },
+            {
+              "option": "627",
+              "text": "627 is what each side makes. 793 − 166 = 627, but 627 − 170 = 457."
+            }
+          ],
+          "right": "797. 170 is 4 more than 166, so the blank is 4 more than 793: the difference stays the same. 793 − 166 = 627 and 797 − 170 = 627: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "628 − 256 = 148 + ___",
+          "answer": "224",
+          "wrong": [
+            {
+              "option": "372",
+              "text": "372 is the left side's value, not the blank. 628 − 256 = 372, but 148 + 372 = 520."
+            },
+            {
+              "option": "520",
+              "text": "148 and the blank make 372: take 148 away from 372, do not add it. 628 − 256 = 372, but 148 + 520 = 668."
+            },
+            {
+              "option": "234",
+              "text": "Check the tens again. 628 − 256 = 372, but 148 + 234 = 382."
+            }
+          ],
+          "right": "224. 628 − 256 = 372. Count on from 148: 200, 300, 372. The jumps 52, 100, 72 make 224. 628 − 256 = 372 and 148 + 224 = 372: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "687 − 134 = 679 − ___",
+          "answer": "126",
+          "wrong": [
+            {
+              "option": "553",
+              "text": "553 is what each side makes, not the blank. 687 − 134 = 553, but 679 − 553 = 126."
+            },
+            {
+              "option": "142",
+              "text": "679 is 8 less than 687, so take away 8 less, not more. 687 − 134 = 553, but 679 − 142 = 537."
+            },
+            {
+              "option": "134",
+              "text": "134 is copied from the other side. 687 − 134 = 553, but 679 − 134 = 545."
+            }
+          ],
+          "right": "126. 687 − 134 = 553. Count on from 553: 600, 679. The jumps 47, 79 make 126. 687 − 134 = 553 and 679 − 126 = 553: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 287 = 384 + 158",
+          "answer": "829",
+          "wrong": [
+            {
+              "option": "542",
+              "text": "542 is what each side makes, not the blank. 542 − 287 = 255, but 384 + 158 = 542."
+            },
+            {
+              "option": "819",
+              "text": "The ones make a new ten. 819 − 287 = 532, but 384 + 158 = 542."
+            },
+            {
+              "option": "828",
+              "text": "Check it: 828 − 287 = 541, but 384 + 158 = 542."
+            }
+          ],
+          "right": "829. 384 + 158 = 542. Add back what was taken: 542 + 287 = 829. 829 − 287 = 542 and 384 + 158 = 542: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g2-11.1.1",
+  "number": "11.1.1",
+  "name": "Subtract a multiple of 10 or 100 from a three-digit number",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away 10 and 100",
+      "text": "Taking away 100 makes the hundreds digit 1 less; taking away 10 makes the tens digit 1 less. The other digits stay. When there are fewer tens than you take away, break a hundred into 10 tens: the hundreds digit goes down too. To find the number taken away, see which digit changed and by how much. To find the start, add back what was taken. To take away hundreds and tens, take the hundreds first, then the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "164 take away 9 tens: 6 tens are too few, so break the hundred: 16 tens take away 9 tens leave **7 tens and 4 ones**. Adding back 4 tens to 82 gives the start, 122."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "412 − 200 = ___",
+          "answer": "212",
+          "wrong": [
+            {
+              "option": "392",
+              "text": "392 takes away only 2 tens. 200 is 2 hundreds: the hundreds digit goes down by 2, from 4 to 2. The tens and the ones stay."
+            },
+            {
+              "option": "410",
+              "text": "410 takes away only 2 ones. 200 is 2 hundreds: the hundreds digit goes down by 2, from 4 to 2. The tens and the ones stay."
+            },
+            {
+              "option": "112",
+              "text": "112 takes away 3 hundreds. 200 is 2 hundreds: the hundreds digit goes down by 2, from 4 to 2. The tens and the ones stay."
+            }
+          ],
+          "right": "212. 200 is 2 hundreds: the hundreds digit goes down by 2, from 4 to 2. The tens and the ones stay.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "975 − 40 = ___",
+          "answer": "935",
+          "wrong": [
+            {
+              "option": "575",
+              "text": "575 takes away 4 hundreds, not 4 tens. 40 is 4 tens: the tens digit goes down by 4, from 7 to 3. The hundreds and the ones stay."
+            },
+            {
+              "option": "971",
+              "text": "971 takes away only 4 ones. 40 is 4 tens: the tens digit goes down by 4, from 7 to 3. The hundreds and the ones stay."
+            },
+            {
+              "option": "925",
+              "text": "925 takes away 5 tens. 40 is 4 tens: the tens digit goes down by 4, from 7 to 3. The hundreds and the ones stay."
+            }
+          ],
+          "right": "935. 40 is 4 tens: the tens digit goes down by 4, from 7 to 3. The hundreds and the ones stay.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "429 − 60 = ___",
+          "answer": "369",
+          "wrong": [
+            {
+              "option": "469",
+              "text": "A hundred was broken: the hundreds digit goes down too. 2 tens are fewer than 6: break a hundred, 12 tens − 6 tens = 6 tens. The hundreds go from 4 to 3; the ones stay 9."
+            },
+            {
+              "option": "449",
+              "text": "6 − 2 takes the top digit from the bottom one. 2 tens are fewer than 6: break a hundred, 12 tens − 6 tens = 6 tens. The hundreds go from 4 to 3; the ones stay 9."
+            },
+            {
+              "option": "359",
+              "text": "Count the tens again. 2 tens are fewer than 6: break a hundred, 12 tens − 6 tens = 6 tens. The hundreds go from 4 to 3; the ones stay 9."
+            }
+          ],
+          "right": "369. 2 tens are fewer than 6: break a hundred, 12 tens − 6 tens = 6 tens. The hundreds go from 4 to 3; the ones stay 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "985 − ___ = 945",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is how much the digit changes, but the digit is in the tens place. 985 − 4 = 981, not 945."
+            },
+            {
+              "option": "400",
+              "text": "Look again at which digit changes: the tens digit. 985 − 400 = 585, not 945."
+            },
+            {
+              "option": "945",
+              "text": "945 is what is left; the blank is what is taken away. 985 − 945 = 40, not 945."
+            }
+          ],
+          "right": "40. From 985 to 945 only the tens digit changes, from 8 to 4: 4 tens less, 40. 985 − 40 = 945.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 60 = 886",
+          "answer": "946",
+          "wrong": [
+            {
+              "option": "826",
+              "text": "That takes away again; the start is more than 886. Add back what was taken: 886 + 60. 8 tens and 6 tens make 14 tens, a new hundred: 946. Check: 946 − 60 = 886."
+            },
+            {
+              "option": "846",
+              "text": "The tens make a new hundred. Add back what was taken: 886 + 60. 8 tens and 6 tens make 14 tens, a new hundred: 946. Check: 946 − 60 = 886."
+            },
+            {
+              "option": "956",
+              "text": "Count the tens again. Add back what was taken: 886 + 60. 8 tens and 6 tens make 14 tens, a new hundred: 946. Check: 946 − 60 = 886."
+            }
+          ],
+          "right": "946. Add back what was taken: 886 + 60. 8 tens and 6 tens make 14 tens, a new hundred: 946. Check: 946 − 60 = 886.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "415 − 170 = ___",
+          "answer": "245",
+          "wrong": [
+            {
+              "option": "345",
+              "text": "A hundred was broken for the tens: the hundreds digit goes down 1 more. 170 is 1 hundred and 7 tens. 1 hundred less: 315. 7 tens less: there are only 1 ten, so a hundred is broken: 245."
+            },
+            {
+              "option": "315",
+              "text": "The 7 tens are left out. 170 is 1 hundred and 7 tens. 1 hundred less: 315. 7 tens less: there are only 1 ten, so a hundred is broken: 245."
+            },
+            {
+              "option": "365",
+              "text": "7 − 1 takes the top digit from the bottom one. 170 is 1 hundred and 7 tens. 1 hundred less: 315. 7 tens less: there are only 1 ten, so a hundred is broken: 245."
+            }
+          ],
+          "right": "245. 170 is 1 hundred and 7 tens. 1 hundred less: 315. 7 tens less: there are only 1 ten, so a hundred is broken: 245.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

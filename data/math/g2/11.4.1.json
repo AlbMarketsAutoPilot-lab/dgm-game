@@ -1,0 +1,154 @@
+{
+  "id": "g2-11.4.1",
+  "number": "11.4.1",
+  "name": "Use expanded form to subtract three-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Expanded form",
+      "text": "Write both numbers in expanded form: each digit is worth its place. Take away place by place: hundreds from hundreds, tens from tens, ones from ones. Put the parts together for the difference, never adding the digits. To find the number taken away, count on from the difference to the start. To find the start, add back what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "178 take away 143: 100 take away 100 leaves nothing, 70 take away 40 leaves 30, 8 take away 3 leaves 5: **3 tens and 5 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "376 − 131 = 200 + ___ + 5",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the digit; it is worth 40. 376 − 131 = 245, but 200 + 4 + 5 = 209."
+            },
+            {
+              "option": "400",
+              "text": "The tens are worth 40. 376 − 131 = 245, but 200 + 400 + 5 = 605."
+            },
+            {
+              "option": "50",
+              "text": "Take away the tens again. 376 − 131 = 245, but 200 + 50 + 5 = 255."
+            }
+          ],
+          "right": "40. Hundreds: 300 − 100 = 200. Tens: 70 − 30 = 40. Ones: 6 − 1 = 5. 376 − 131 = 245 and 200 + 40 + 5 = 245: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "889 − 118 = ___ + 70 + 1",
+          "answer": "700",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the digit; it is worth 700. 889 − 118 = 771, but 7 + 70 + 1 = 78."
+            },
+            {
+              "option": "70",
+              "text": "The 7 is in the hundreds place: 700. 889 − 118 = 771, but 70 + 70 + 1 = 141."
+            },
+            {
+              "option": "800",
+              "text": "Take away the hundreds again. 889 − 118 = 771, but 800 + 70 + 1 = 871."
+            }
+          ],
+          "right": "700. Hundreds: 800 − 100 = 700. Tens: 80 − 10 = 70. Ones: 9 − 8 = 1. 889 − 118 = 771 and 700 + 70 + 1 = 771: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows 326 − 213 place by place?",
+          "answer": "300 − 200, 20 − 10, 6 − 3",
+          "wrong": [
+            {
+              "option": "300 − 200, 2 − 1, 6 − 3",
+              "text": "The tens are worth 20 and 10, not 2 and 1. 326 is 300 + 20 + 6 and 213 is 200 + 10 + 3: take away hundreds from hundreds, tens from tens, ones from ones."
+            },
+            {
+              "option": "300 − 200, 20 − 10, 60 − 30",
+              "text": "The ones are worth 6 and 3. 326 is 300 + 20 + 6 and 213 is 200 + 10 + 3: take away hundreds from hundreds, tens from tens, ones from ones."
+            },
+            {
+              "option": "300 − 200, 20 − 30, 6 − 1",
+              "text": "The tens and the ones of 213 are swapped. 326 is 300 + 20 + 6 and 213 is 200 + 10 + 3: take away hundreds from hundreds, tens from tens, ones from ones."
+            }
+          ],
+          "right": "300 − 200, 20 − 10, 6 − 3. 326 is 300 + 20 + 6 and 213 is 200 + 10 + 3: take away hundreds from hundreds, tens from tens, ones from ones."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "668 − 347: the hundreds make 300, the tens 20 and the ones 1. What is the difference?",
+          "answer": "321",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That adds the digits; put the parts together: hundreds, tens and ones. Ones: 8 − 7 = 1. Tens: 6 − 4 = 2. Hundreds: 6 − 3 = 3. So 321."
+            },
+            {
+              "option": "311",
+              "text": "No ten needs breaking: 8 ones are enough to take 7. Ones: 8 − 7 = 1. Tens: 6 − 4 = 2. Hundreds: 6 − 3 = 3. So 321."
+            },
+            {
+              "option": "221",
+              "text": "No hundred needs breaking: there are enough tens. Ones: 8 − 7 = 1. Tens: 6 − 4 = 2. Hundreds: 6 − 3 = 3. So 321."
+            }
+          ],
+          "right": "321. Ones: 8 − 7 = 1. Tens: 6 − 4 = 2. Hundreds: 6 − 3 = 3. So 321.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "599 − ___ = 300 + 70 + 3",
+          "answer": "226",
+          "wrong": [
+            {
+              "option": "373",
+              "text": "373 is what is left; the blank is what is taken away. 599 − 373 = 226, but 300 + 70 + 3 = 373."
+            },
+            {
+              "option": "236",
+              "text": "Count the tens again. 599 − 236 = 363, but 300 + 70 + 3 = 373."
+            },
+            {
+              "option": "326",
+              "text": "Check it: 599 − 326 = 273, but 300 + 70 + 3 = 373."
+            }
+          ],
+          "right": "226. 300 + 70 + 3 is 373. Count on from 373: 400, 500, 599. The jumps 27, 100, 99 make 226. 599 − 226 = 373 and 300 + 70 + 3 = 373: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 123 = 500 + 20 + 3",
+          "answer": "646",
+          "wrong": [
+            {
+              "option": "523",
+              "text": "523 is what is left; the start is more. 523 − 123 = 400, but 500 + 20 + 3 = 523."
+            },
+            {
+              "option": "400",
+              "text": "That takes away again; add back instead. 400 − 123 = 277, but 500 + 20 + 3 = 523."
+            },
+            {
+              "option": "546",
+              "text": "Add the hundreds back again. 546 − 123 = 423, but 500 + 20 + 3 = 523."
+            }
+          ],
+          "right": "646. 500 + 20 + 3 is 523. Add back what was taken: 523 + 123 = 646. 646 − 123 = 523 and 500 + 20 + 3 = 523: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

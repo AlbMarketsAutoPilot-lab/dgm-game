@@ -1295,6 +1295,24 @@ rules for M9:
   hundreds) and moves three-digit numbers right of the sign; `open` lines with three-digit stops are shorter (a long
   jump counts at most 20), so their numbers stay readable. Seen at 390x844, 360x640 and 844x390: the "make every trade"
   question was too small with its mat beside four long answers, so it names the two numbers in words instead.
+- **Grade 2 Topic 11 "Subtract Within 1,000 Using Models and Strategies"** (owner's list, 6 lessons 11-1 to 11-6, 12
+  chapters 11.1.1 to 11.6.2, none created). 11.6.2 stands at the bottom of its image and was taken as the last chapter
+  of 11-6 (the image may go on below it). Grade 1 subtracts tens within 100; Grade 2 Topics 5 and 6 subtract two-digit
+  numbers with open number lines, blocks, breaking apart and columns; Topic 9 counts back by tens and hundreds and
+  Topic 10 adds within 1,000, so Topic 11 goes further (Common Core 2.NBT.B.7, 2.NBT.B.8, 2.NBT.B.9, 2.OA.A.1): tens
+  and hundreds taken from three-digit numbers as equations (across a hundred, the start or the number taken to find,
+  a hundred and some tens at once), breaking apart the number taken (its parts, the steps, back to a hundred first),
+  open number lines going back with three-digit jumps (the end, a jump or a stop to find, counting on to find a
+  difference, a whole hundred back and a little on), three-digit blocks with crossed-out blocks (without a broken rod
+  or flat, with one or both broken, which subtraction needs a break, the blocks to take away, a missing digit),
+  expanded form of the difference (a ten or a hundred broken first), differences across zeros, a child's wrong
+  difference with its slip named ("the smaller digit from the bigger", no broken ten or hundred), Grade 2's own
+  three-digit stories (take from, take apart, compare, fewer, change unknown, two steps), missing numbers in one and
+  two subtractions, sentences for stories, blocks and number lines, and balanced subtraction equations to 1,000. New
+  picture kind `placeSub` in `src/render/art-place.ts`: one number in blocks on a hundreds/tens/ones mat with the
+  blocks taken away crossed out; a broken flat is drawn as 10 rods and a broken rod as 10 cubes in a dashed outline.
+  Seen at 390x844, 360x640 and 844x390: on an upright phone the cubes were small beside 5 to 9 flats in one row, so 3
+  or 4 flats now stand in rows of 2 and more in rows of 3.
 - **The next session** (Grade 2 from Topic 11): its prompt is `docs/prompts/MathMode_M9_G2h.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

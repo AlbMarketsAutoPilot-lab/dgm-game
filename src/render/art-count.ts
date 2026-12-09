@@ -7,7 +7,7 @@ import { A, C, INK, S, S2 } from "./art-kit";
 import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
-import { place, place2 } from "./art-place";
+import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, open } from "./art-g2";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
@@ -98,6 +98,7 @@ export type CountPic =
   | { kind: "shares"; items: Share[] }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
   | { kind: "place2"; a: [number, number, number]; b: [number, number, number] }
+  | { kind: "placeSub"; a: [number, number, number]; away: [number, number, number]; brk?: [boolean, boolean] }
   | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number; by?: number }
   | { kind: "hops"; start: number; n: number; back?: boolean; to?: number }
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
@@ -744,6 +745,7 @@ export function countPic(p: CountPic): string {
     case "shares": return shares(p.items);
     case "place": return place(p.h, p.t, p.o, p.tall);
     case "place2": return place2(p.a, p.b);
+    case "placeSub": return placeSub(p.a, p.away, p.brk);
     case "line": return line(p.from, p.to, p.labels, p.box, p.dot, p.by);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
     case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
