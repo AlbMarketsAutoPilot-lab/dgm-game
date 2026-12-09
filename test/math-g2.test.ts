@@ -480,6 +480,82 @@ function checkT9(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 10: two numbers in blocks, a story's numbers and answer, a column addition. */
+const place2Of = (p: CountPic | undefined): [number, number] => { if (p?.kind !== "place2") throw new Error("no blocks to add"); for (const x of [...p.a, ...p.b]) expect(x >= 0 && x <= 9).toBe(true); return [100 * p.a[0] + 10 * p.a[1] + p.a[2], 100 * p.b[0] + 10 * p.b[1] + p.b[2]]; };
+const STORY10: [RegExp, (m: RegExpExecArray) => [number[], number]][] = [
+  [/^A library has (\d+) books\. It gets (\d+) new books\. How many books does it have now\?/, (m) => [[N(m[1]), N(m[2])], N(m[1]) + N(m[2])]],
+  [/^A park has (\d+) trees\. Workers plant (\d+) more trees\. How many trees does the park have now\?/, (m) => [[N(m[1]), N(m[2])], N(m[1]) + N(m[2])]],
+  [/^A school has (\d+) girls and (\d+) boys\. How many children are in the school\?/, (m) => [[N(m[1]), N(m[2])], N(m[1]) + N(m[2])]],
+  [/^A farm has (\d+) hens and (\d+) ducks\. How many birds are on the farm\?/, (m) => [[N(m[1]), N(m[2])], N(m[1]) + N(m[2])]],
+  [/^(\w+) has (\d+) stamps\. (\w+) has (\d+) more stamps than \1\. How many stamps does \3 have\?/, (m) => { expect(m[1]).not.toBe(m[3]); return [[N(m[2]), N(m[4])], N(m[2]) + N(m[4])]; }],
+  [/^A shop sells (\d+) kites on Monday, (\d+) on Tuesday and (\d+) on Wednesday\. How many kites does it sell in all\?/, (m) => [[N(m[1]), N(m[2]), N(m[3])], N(m[1]) + N(m[2]) + N(m[3])]],
+  [/^(\w+) reads (\d+) pages\. (\w+) reads (\d+) more pages than \1\. How many pages do they read in all\?/, (m) => { expect(m[1]).not.toBe(m[3]); return [[N(m[2]), N(m[4])], 2 * N(m[2]) + N(m[4])]; }],
+];
+const story10 = (q: string): [number[], number] | null => { for (const [re, f] of STORY10) { const m = re.exec(q); if (m) return f(m); } return null; };
+const trades10 = (a: number, b: number) => { const co = (a % 10) + (b % 10) >= 10; return { co, ct: Math.floor(a / 10) % 10 + Math.floor(b / 10) % 10 + (co ? 1 : 0) >= 10 }; };
+function checkT10(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => N(o) === n); };
+  const sent = (known: number[], ans: number) => { for (const o of opts) expect(/^\d+( \+ \d+)+ = \d+$/.test(o), o).toBe(true); return exactlyOne((o) => holds(o) && bag(numsIn(o)) === bag([...known, ans])); };
+  let m: RegExpExecArray | null;
+  // stories, and the sentences that tell them
+  if ((m = /^(.+\?) Which addition sentence tells the story\?$/.exec(Q))) { const st = story10(m[1]); expect(st, Q).not.toBeNull(); return sent(st![0], st![1]); }
+  const st = story10(Q);
+  if (st) { expect(Q, "a whole story").toMatch(/\?$/); return is(st[1]); }
+  // open number lines
+  if (Q === "Where does the number line end?") { const l = lineOf(p); expect([l.shown, l.ask]).toEqual([false, undefined]); return is(l.end); }
+  if (Q === "Which addition does the number line show?") { const l = lineOf(p); expect(l.shown).toBe(true); return exactlyOne((o) => o === `${l.start} + ${sum(l.steps)}`); }
+  if (Q === "Which addition sentence matches the number line?") { const l = lineOf(p); expect([l.shown, l.ask]).toEqual([true, undefined]); return sent([l.start, sum(l.steps)], l.end); }
+  if (Q === "How big is the jump with the question mark?") { const l = lineOf(p); expect(l.shown && l.ask !== undefined).toBe(true); return is(l.end - l.start - sum(l.steps.filter((_, i) => i !== l.ask))); }
+  if (Q === "Which number belongs at the stop with no number?") { if (p?.kind !== "open" || p.hide?.length !== 1) throw new Error("no hidden stop"); return is(p.start + sum(p.steps.slice(0, p.hide[0]))); }
+  if ((m = /^(\w+) adds (\d+) to (\d+)\. The first jump goes to the next hundred\. How long is that jump\?$/.exec(Q))) { const l = lineOf(p), a = N(m[3]); expect([l.start, sum(l.steps), l.ask]).toEqual([a, N(m[2]), 0]); return is(100 * (Math.floor(a / 100) + 1) - a); }
+  if ((m = /^Add (\d+) to (\d+): jump (\d+) on, then (\d+) back\. Where do you end\?$/.exec(Q))) { const l = lineOf(p); expect(N(m[3]) - N(m[4])).toBe(N(m[1])); expect([l.start, l.steps]).toEqual([N(m[2]), [N(m[3]), -N(m[4])]]); return is(N(m[1]) + N(m[2])); }
+  // blocks
+  if (Q === "What number do the blocks show in all?") return is(sum(place2Of(p)));
+  if (Q === "Which addition sentence matches the blocks?") { const [a, b] = place2Of(p); return sent([a, b], a + b); }
+  if (Q === "How many rods are there in all?") { if (p?.kind !== "place2") throw new Error("no blocks"); return is(p.a[1] + p.b[1]); }
+  if ((m = /^The cubes make (\d+)\. Trade 10 cubes for 1 rod\. How many cubes are left\?$/.exec(Q))) { if (p?.kind !== "place2") throw new Error("no blocks"); expect(p.a[2] + p.b[2]).toBe(N(m[1])); expect(N(m[1])).toBeGreaterThanOrEqual(10); return is(N(m[1]) - 10); }
+  if (Q === "Trade 10 rods for 1 flat. How many flats are there then?") { if (p?.kind !== "place2") throw new Error("no blocks"); expect(p.a[1] + p.b[1] >= 10 && p.a[2] + p.b[2] < 10).toBe(true); return is(p.a[0] + p.b[0] + 1); }
+  if ((m = /^Add (\d+) and (\d+) with blocks and make every trade\. Which blocks do you have then\?$/.exec(Q))) {
+    const s = N(m[1]) + N(m[2]), cnt = (o: string) => { const x = /^(\d+) flats?, (\d+) rods? and (\d+) cubes?$/.exec(o)!; return [N(x[1]), N(x[2]), N(x[3])]; };
+    for (const o of opts) expect(val9(o), o).toBe(s);
+    return exactlyOne((o) => cnt(o).every((x) => x <= 9));
+  }
+  if ((m = /^Which blocks show (\d+) \+ (\d+)\?$/.exec(Q))) { const op = q.optionPics as Record<string, CountPic>; for (const o of opts) expect(val9(o), o).toBe(placeOf9(op[o])); return exactlyOne((o) => placeOf9(op[o]) === N(m![1]) + N(m![2])); }
+  if ((m = /^The blocks show (\d+)\. Which blocks do you add to show (\d+)\?$/.exec(Q))) { expect(placeOf9(p)).toBe(N(m[1])); return exactlyOne((o) => val9(o) === N(m![2]) - N(m![1])); }
+  if (Q === "Which addition needs no trade?" || Q === "Which addition needs a trade of 10 rods for 1 flat?") {
+    const t = (o: string) => { const [a, b] = o.split(" + ").map(N); return trades10(a, b); };
+    return exactlyOne((o) => (Q.includes("no trade") ? !t(o).co && !t(o).ct : t(o).ct));
+  }
+  if ((m = /^Which digit is missing\? (\d+) \+ (\d)___(\d) = (\d+)$/.exec(Q))) { for (const o of opts) expect(/^\d$/.test(o), o).toBe(true); return exactlyOne((o) => N(m![1]) + N(`${m![2]}${o}${m![3]}`) === N(m![4])); }
+  // breaking apart, expanded form
+  if ((m = /^Add (\d+) to (\d+) in steps: first (\d+), then (\d+), then (\d+)\. Where are you after adding \4\?$/.exec(Q))) { const b = N(m[1]); expect([N(m[3]), N(m[4]), N(m[5])]).toEqual([100 * Math.floor(b / 100), 10 * (Math.floor(b / 10) % 10), b % 10]); return is(N(m[2]) + N(m[3]) + N(m[4])); }
+  if ((m = /^Add (\d+) to (\d+): add (\d+), then (\d+), then (\d+)\. Where do you end\?$/.exec(Q))) { const b = N(m[1]); expect([N(m[3]), N(m[4]), N(m[5])]).toEqual([100 * Math.floor(b / 100), 10 * (Math.floor(b / 10) % 10), b % 10]); return is(N(m[2]) + b); }
+  if ((m = /^Which way breaks apart (\d+) to add it to (\d+)\?$/.exec(Q))) { for (const o of opts) expect(o.startsWith(`${m[2]} + `) && terms(o).length === 4, o).toBe(true); return exactlyOne((o) => val(o) === N(m![1]) + N(m![2])); }
+  if ((m = /^Which is (\d+) \+ (\d+) in expanded form\?$/.exec(Q))) { for (const o of opts) expect(terms(o).length, o).toBe(6); return exactlyOne((o) => val(o) === N(m![1]) + N(m![2])); }
+  if ((m = /^(\d+) \+ (\d+) is ([\d +]+)\. What is the sum\?$/.exec(Q))) { expect(val(m[3])).toBe(N(m[1]) + N(m[2])); return is(N(m[1]) + N(m[2])); }
+  if ((m = /^Which addition has the sum ([\d +]+)\?$/.exec(Q))) return exactlyOne((o) => val(o) === val(m![1]));
+  if ((m = /^Which two numbers add up to (\d+)\?$/.exec(Q))) return exactlyOne((o) => sum(o.split(" and ").map(N)) === N(m![1]));
+  // columns
+  const colOf10 = () => { if (p?.kind !== "col") throw new Error("no column addition"); expect(p.nums.length === 2 && p.nums.every((x) => x >= 100 && x <= 999) && p.op === undefined).toBe(true); return p; };
+  if (Q === "Add the ones, then the tens, then the hundreds. What number goes in the box?") { const c = colOf10(); expect(c.below).toEqual(["?"]); if (c.carry !== undefined) { expect(c.carry).toBe(1); expect(trades10(c.nums[0], c.nums[1]).co).toBe(true); } return is(sum(c.nums)); }
+  if ((m = /^The tens make (\d+) tens\. Which number goes in the small box over the hundreds\?$/.exec(Q))) {
+    const c = colOf10(), tr = trades10(c.nums[0], c.nums[1]), T = Math.floor(c.nums[0] / 10) % 10 + Math.floor(c.nums[1] / 10) % 10 + (tr.co ? 1 : 0);
+    expect([c.carryH, c.below, c.carry, T]).toEqual(["?", [], tr.co ? 1 : undefined, N(m[1])]); expect(T).toBeGreaterThanOrEqual(10);
+    return is(Math.floor(T / 10));
+  }
+  if ((m = /^(\w+) adds in columns and writes (\d+)\. What is the right sum\?$/.exec(Q))) { const c = colOf10(); expect(c.below).toEqual([N(m[2])]); expect(sum(c.nums)).not.toBe(N(m[2])); return is(sum(c.nums)); }
+  // equations with one blank (10 and 100, breaking apart, expanded form, complete, balance)
+  if ((m = /^(?:Make the next hundred: )?([\d +=]*___[\d +=]*)$/.exec(Q))) {
+    const eq = m[1];
+    expect(eq.split("___").length).toBe(2); expect(eq.split(" = ").length).toBe(2);
+    if (Q.startsWith("Make")) { const r = N(eq.split(" = ")[1].split(" + ")[0]); expect(r % 100).toBe(0); }
+    return exactlyOne((o) => /^\d+$/.test(o) && holds(fill(eq, N(o))));
+  }
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
@@ -488,6 +564,7 @@ function checkG2(q: Question, id = ""): boolean {
   const t8 = checkT8(q);
   if (t8 !== null) return t8;
   if (id.startsWith("g2-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
+  if (id.startsWith("g2-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);

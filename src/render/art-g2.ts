@@ -4,7 +4,7 @@
 // - bar: a bar diagram (a tape diagram) of parts and a whole, one of them asked with a red question mark;
 // - barCmp: two bars to compare, the bigger one on top, the difference marked beside the smaller one;
 // - io: an input/output table (Topic 3): the rule on top, then a row of In numbers and a row of Out numbers;
-// - col: a column addition (Topic 4), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it;
+// - col: a column addition (Topic 4; since Topic 10 three-digit, a new hundred over the hundreds), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it;
 //   with op "−" a column subtraction (Topic 6), a broken ten shown over the first number (its digits crossed out).
 // The game's own style: paper card, purple ink outline, soft festival colours.
 import { C, INK, S, S2 } from "./art-kit";
@@ -25,7 +25,9 @@ export function open(start: number, steps: number[], end = false, askStep?: numb
   // within 20 (Topics 1–2): every stop where its value is; past 20 (Topic 3, two-digit numbers): still in order, a
   // longer gap still longer, but a gap of 40 is not 20 times a gap of 2 (the line stays as wide as a phone)
   const vals = [...new Set(stops)].sort((p, q) => p - q), at = new Map<number, number>();
-  vals.forEach((v, i) => at.set(v, i ? at.get(vals[i - 1])! + 40 + 6 * Math.min(v - vals[i - 1], 30) : 40));
+  // three-digit numbers (Topic 10): a long jump counts at most 20, so the line is shorter and its numbers bigger on a phone
+  const cap = lo >= 100 ? 20 : 30;
+  vals.forEach((v, i) => at.set(v, i ? at.get(vals[i - 1])! + 40 + 6 * Math.min(v - vals[i - 1], cap) : 40));
   const unit = Math.max(34, Math.min(44, 360 / Math.max(1, hi - lo))), wide = hi > 20, H = 152, y = 92;
   const x = (v: number) => (wide ? at.get(v)! : 40 + (v - lo) * unit), W = wide ? at.get(hi)! + 40 : (hi - lo) * unit + 80;
   let s = card(W, H) + `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
@@ -106,12 +108,13 @@ export function io(rule: number | undefined, ins: number[], outs: number[], ask?
  * blank. `carry`: the small number over the tens (the new tens), or "?". Every "?" is a red box. `op` "−" (Topic 6): a
  * column subtraction of two numbers; `trade`: a ten broken, the first number's tens and ones digits crossed out and the
  * new tens and the new ones (13) written over them, either one "?". */
-export function col(nums: number[], carry?: number | "?", below: (number | "?")[] = ["?"], op?: "−", trade?: [number | "?", number | "?"]): string {
-  const cw = 34, xs = 30, xO = 112, xT = xO - cw, xH = xT - cw, rh = nums.length > 3 ? 36 : 42, part = below.length === 3;
-  const wide = [...nums, ...below].some((v) => typeof v === "number" && v >= 100), W = part ? (wide ? 336 : 300) : 150;
+export function col(nums: number[], carry?: number | "?", below: (number | "?")[] = ["?"], op?: "−", trade?: [number | "?", number | "?"], carryH?: number | "?"): string {
+  const part = below.length === 3, big = !part && nums.some((v) => v >= 100), sh = big ? 34 : 0; // Topic 10: three-digit numbers move right of the sign
+  const cw = 34, xs = 30, xO = 112 + sh, xT = xO - cw, xH = xT - cw, rh = nums.length > 3 ? 36 : 42;
+  const wide = [...nums, ...below].some((v) => typeof v === "number" && v >= 100), W = part ? (wide ? 336 : 300) : 150 + sh;
   let y = 32;
   let s = num(xT, y, "T", 18, "#7a5a3a") + num(xO, y, "O", 18, "#7a5a3a") + (wide ? num(xH, y, "H", 18, "#7a5a3a") : "");
-  y += carry === undefined && !trade ? 8 : 34;
+  y += carry === undefined && carryH === undefined && !trade ? 8 : 34;
   if (trade) {
     const [t, o] = trade, sm = (x: number, w: number) => `<rect x="${x - w / 2}" y="${y - 31}" width="${w}" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(x, y - 11, "?", 20, C.red)}`;
     s += t === "?" ? sm(xT, 26) : num(xT, y - 8, t, 24, "#2f5a9e");
@@ -119,6 +122,9 @@ export function col(nums: number[], carry?: number | "?", below: (number | "?")[
   }
   if (carry === "?") s += `<rect x="${xT - 13}" y="${y - 31}" width="26" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(xT, y - 11, "?", 20, C.red)}`;
   else if (carry !== undefined) s += num(xT, y - 10, carry, 20, "#2f5a9e");
+  // Topic 10: the new hundred over the hundreds, the same way
+  if (carryH === "?") s += `<rect x="${xH - 13}" y="${y - 31}" width="26" height="26" rx="4" fill="#ffffff" stroke="${C.red}" stroke-width="2.2"/>${num(xH, y - 11, "?", 20, C.red)}`;
+  else if (carryH !== undefined) s += num(xH, y - 10, carryH, 20, "#2f5a9e");
   /** A number written digit by digit, its ones at x. */
   const write = (v: number, yy: number, fill = INK, x = xO) => String(v).split("").reverse().map((d, i) => num(x - i * cw, yy, d, 30, fill)).join("");
   const box = (yy: number, n: number, x = xO) => { const w = 18 + n * cw, l = x + 17 - w; return `<rect x="${l}" y="${yy - 31}" width="${w}" height="38" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${num(l + w / 2, yy - 3, "?", 26, C.red)}`; };
@@ -145,6 +151,6 @@ export function col(nums: number[], carry?: number | "?", below: (number | "?")[
   }
   const H = y + 16;
   const said = below.map((v, i) => `${part ? `${labels[i]} ` : ""}${v === "?" ? "a question mark" : v}`).join(", ");
-  const what = op ? `A column subtraction: ${nums.join(" minus ")}${trade ? `, a ten broken: over the tens ${trade[0] === "?" ? "a question mark" : trade[0]}, over the ones ${trade[1] === "?" ? "a question mark" : trade[1]}` : ""}` : `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}`;
+  const what = op ? `A column subtraction: ${nums.join(" minus ")}${trade ? `, a ten broken: over the tens ${trade[0] === "?" ? "a question mark" : trade[0]}, over the ones ${trade[1] === "?" ? "a question mark" : trade[1]}` : ""}` : `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}${carryH === undefined ? "" : `, ${carryH === "?" ? "a question mark" : carryH} over the hundreds`}`;
   return svg(W, H, `${what}; ${part ? "beside it" : "under the line"}: ${said || "nothing yet"}.`, card(W, H) + s);
 }

@@ -1,0 +1,205 @@
+{
+  "id": "g2-10.5.2",
+  "number": "10.5.2",
+  "name": "Add three-digit numbers vertically",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding in columns",
+      "text": "Write hundreds under hundreds, tens under tens and ones under ones. Add the ones first: with 10 or more, write the ones digit and put the new ten in the small box over the tens. Then add the tens with that ten: 10 tens or more make a new hundred for the box over the hundreds. Then add the hundreds. A sum 10 too small missed a new ten; 100 too small missed a new hundred."
+    },
+    {
+      "heading": "Example",
+      "text": "167 and 158 in columns: ones 15, write 5 and a new ten; tens 12, write 2 and a new hundred; hundreds 3: **3 hundreds, 2 tens, 5 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones, then the tens, then the hundreds. What number goes in the box?",
+          "answer": "394",
+          "wrong": [
+            {
+              "option": "404",
+              "text": "There is no new ten: the ones make only 4. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            },
+            {
+              "option": "494",
+              "text": "There is no new hundred: the tens make only 9 tens. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            },
+            {
+              "option": "395",
+              "text": "Check each step again. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            }
+          ],
+          "right": "394. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              243,
+              151
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones, then the tens, then the hundreds. What number goes in the box?",
+          "answer": "986",
+          "wrong": [
+            {
+              "option": "976",
+              "text": "The ones make 16: that is a new ten. Add it to the tens. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 6 + 3 = 9. So 986."
+            },
+            {
+              "option": "987",
+              "text": "Check each step again. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 6 + 3 = 9. So 986."
+            },
+            {
+              "option": "985",
+              "text": "Check each step again. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 6 + 3 = 9. So 986."
+            }
+          ],
+          "right": "986. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 6 + 3 = 9. So 986.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              659,
+              327
+            ],
+            "below": [
+              "?"
+            ],
+            "carry": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tens make 11 tens. Which number goes in the small box over the hundreds?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is all the tens; only the new hundred goes in the box. 11 tens are 1 hundred and 1 ten: write 1 under the tens and the new hundred, 1, in the box."
+            },
+            {
+              "option": "0",
+              "text": "The tens make 10 tens or more: there is a new hundred. 11 tens are 1 hundred and 1 ten: write 1 under the tens and the new hundred, 1, in the box."
+            },
+            {
+              "option": "2",
+              "text": "11 tens make only 1 new hundred. 11 tens are 1 hundred and 1 ten: write 1 under the tens and the new hundred, 1, in the box."
+            }
+          ],
+          "right": "1. 11 tens are 1 hundred and 1 ten: write 1 under the tens and the new hundred, 1, in the box.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              292,
+              224
+            ],
+            "below": [],
+            "carryH": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digit is missing? 237 + 2___5 = 462",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the tens digit of the sum. The ones make 12: a new ten. In the tens, 1 + 3 + 2 = 6, so the digit is 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is the tens digit of 237. The ones make 12: a new ten. In the tens, 1 + 3 + 2 = 6, so the digit is 2."
+            },
+            {
+              "option": "1",
+              "text": "Check the tens again. The ones make 12: a new ten. In the tens, 1 + 3 + 2 = 6, so the digit is 2."
+            }
+          ],
+          "right": "2. The ones make 12: a new ten. In the tens, 1 + 3 + 2 = 6, so the digit is 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add the ones, then the tens, then the hundreds. What number goes in the box?",
+          "answer": "627",
+          "wrong": [
+            {
+              "option": "517",
+              "text": "Both new places are left out: 10 ones make a new ten, and 10 tens make a new hundred. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            },
+            {
+              "option": "617",
+              "text": "The ones make 17: that is a new ten. Add it to the tens. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            },
+            {
+              "option": "527",
+              "text": "The tens make 12 tens: that is a new hundred. Add it to the hundreds. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            }
+          ],
+          "right": "627. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              428,
+              199
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei adds in columns and writes 504. What is the right sum?",
+          "answer": "604",
+          "wrong": [
+            {
+              "option": "504",
+              "text": "504 is Mei's sum: the new hundred from the tens is missing. Ones: 8 + 6 = 14, a new ten and 4 ones. Tens: 1 + 7 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 4 + 1 = 6. So 604."
+            },
+            {
+              "option": "494",
+              "text": "Both new places are left out: 10 ones make a new ten, and 10 tens make a new hundred. Ones: 8 + 6 = 14, a new ten and 4 ones. Tens: 1 + 7 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 4 + 1 = 6. So 604."
+            },
+            {
+              "option": "594",
+              "text": "The ones make 14: that is a new ten. Add it to the tens. Ones: 8 + 6 = 14, a new ten and 4 ones. Tens: 1 + 7 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 4 + 1 = 6. So 604."
+            }
+          ],
+          "right": "604. Ones: 8 + 6 = 14, a new ten and 4 ones. Tens: 1 + 7 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 4 + 1 = 6. So 604.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              478,
+              126
+            ],
+            "below": [
+              504
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

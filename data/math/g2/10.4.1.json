@@ -1,0 +1,209 @@
+{
+  "id": "g2-10.4.1",
+  "number": "10.4.1",
+  "name": "Use models to add three-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding with blocks",
+      "text": "A flat is 100, a rod is 10 and a cube is 1. Put the two numbers on the mat: flats under hundreds, rods under tens, cubes under ones. To add, count the flats, the rods and the cubes of both rows. If the cubes and the rods each make 9 or fewer, no trade is needed. To find the blocks to add, see how many more flats, rods and cubes the sum has. A missing digit: its place and the other number's digit must make the sum's digit."
+    },
+    {
+      "heading": "Trading blocks",
+      "text": "When the cubes make 10 or more, trade 10 cubes for 1 rod. When the rods make 10 or more, with that new rod, trade 10 rods for 1 flat. A trade of rods is needed when the tens make 10 or more. After every trade, no place has more than 9 blocks."
+    },
+    {
+      "heading": "Example",
+      "text": "158 and 167: 15 cubes are 1 rod and 5 cubes; 12 rods are 1 flat and 2 rods; so **3 hundreds, 2 tens and 5 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number do the blocks show in all?",
+          "answer": "786",
+          "wrong": [
+            {
+              "option": "776",
+              "text": "The ones make 16: that is a new ten. Add it to the tens. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 4 + 3 = 7. So 786."
+            },
+            {
+              "option": "886",
+              "text": "There is no new hundred: the tens make only 8 tens. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 4 + 3 = 7. So 786."
+            },
+            {
+              "option": "787",
+              "text": "Check each step again. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 4 + 3 = 7. So 786."
+            }
+          ],
+          "right": "786. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 4 + 3 = 7. So 786.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              4,
+              5,
+              9
+            ],
+            "b": [
+              3,
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The cubes make 11. Trade 10 cubes for 1 rod. How many cubes are left?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Trade first: 10 of them go into the new rod. 10 of the 11 cubes become 1 rod: 11 − 10 = 1, so 1 cube is left."
+            },
+            {
+              "option": "10",
+              "text": "The 10 cubes go into the rod; count the others. 10 of the 11 cubes become 1 rod: 11 − 10 = 1, so 1 cube is left."
+            },
+            {
+              "option": "2",
+              "text": "Take away 10 cubes, not 9. 10 of the 11 cubes become 1 rod: 11 − 10 = 1, so 1 cube is left."
+            }
+          ],
+          "right": "1. 10 of the 11 cubes become 1 rod: 11 − 10 = 1, so 1 cube is left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              4,
+              2,
+              9
+            ],
+            "b": [
+              1,
+              4,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Trade 10 rods for 1 flat. How many flats are there then?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The trade gives 1 more flat. 5 flats, and the 10 rods give 1 more flat: 6 flats and 0 rods."
+            },
+            {
+              "option": "0",
+              "text": "0 is how many rods are left. 5 flats, and the 10 rods give 1 more flat: 6 flats and 0 rods."
+            },
+            {
+              "option": "10",
+              "text": "10 is how many rods there are before the trade. 5 flats, and the 10 rods give 1 more flat: 6 flats and 0 rods."
+            }
+          ],
+          "right": "6. 5 flats, and the 10 rods give 1 more flat: 6 flats and 0 rods.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              4,
+              8,
+              2
+            ],
+            "b": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition needs a trade of 10 rods for 1 flat?",
+          "answer": "473 + 232",
+          "wrong": [
+            {
+              "option": "444 + 219",
+              "text": "444 + 219 needs a trade of 10 cubes for 1 rod (the ones make 13)."
+            },
+            {
+              "option": "511 + 171",
+              "text": "511 + 171 needs no trade."
+            },
+            {
+              "option": "448 + 119",
+              "text": "448 + 119 needs a trade of 10 cubes for 1 rod (the ones make 17)."
+            }
+          ],
+          "right": "473 + 232. It needs a trade of 10 rods for 1 flat (the tens make 10 tens)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number do the blocks show in all?",
+          "answer": "743",
+          "wrong": [
+            {
+              "option": "633",
+              "text": "Both new places are left out: 10 ones make a new ten, and 10 tens make a new hundred. Ones: 6 + 7 = 13, a new ten and 3 ones. Tens: 1 + 7 + 6 = 14, a new hundred and 4 tens. Hundreds: 1 + 3 + 3 = 7. So 743."
+            },
+            {
+              "option": "733",
+              "text": "The ones make 13: that is a new ten. Add it to the tens. Ones: 6 + 7 = 13, a new ten and 3 ones. Tens: 1 + 7 + 6 = 14, a new hundred and 4 tens. Hundreds: 1 + 3 + 3 = 7. So 743."
+            },
+            {
+              "option": "643",
+              "text": "The tens make 14 tens: that is a new hundred. Add it to the hundreds. Ones: 6 + 7 = 13, a new ten and 3 ones. Tens: 1 + 7 + 6 = 14, a new hundred and 4 tens. Hundreds: 1 + 3 + 3 = 7. So 743."
+            }
+          ],
+          "right": "743. Ones: 6 + 7 = 13, a new ten and 3 ones. Tens: 1 + 7 + 6 = 14, a new hundred and 4 tens. Hundreds: 1 + 3 + 3 = 7. So 743.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              3,
+              7,
+              6
+            ],
+            "b": [
+              3,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add 494 and 386 with blocks and make every trade. Which blocks do you have then?",
+          "answer": "8 flats, 8 rods and 0 cubes",
+          "wrong": [
+            {
+              "option": "7 flats, 17 rods and 10 cubes",
+              "text": "Those are the blocks before any trade. 10 cubes are 1 rod and 0 cubes; then 18 rods are 1 flat and 8 rods: 8 flats, 8 rods and 0 cubes, 880."
+            },
+            {
+              "option": "8 flats, 7 rods and 10 cubes",
+              "text": "There are still 10 cubes: trade 10 of them for a rod. 10 cubes are 1 rod and 0 cubes; then 18 rods are 1 flat and 8 rods: 8 flats, 8 rods and 0 cubes, 880."
+            },
+            {
+              "option": "7 flats, 18 rods and 0 cubes",
+              "text": "There are still 18 rods: trade 10 of them for a flat. 10 cubes are 1 rod and 0 cubes; then 18 rods are 1 flat and 8 rods: 8 flats, 8 rods and 0 cubes, 880."
+            }
+          ],
+          "right": "8 flats, 8 rods and 0 cubes. 10 cubes are 1 rod and 0 cubes; then 18 rods are 1 flat and 8 rods: 8 flats, 8 rods and 0 cubes, 880."
+        }
+      ]
+    }
+  ]
+}

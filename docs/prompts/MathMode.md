@@ -1275,8 +1275,28 @@ rules for M9:
   360x640 phone) and blocks show up to 13 rods; seen at 390x844, 360x640 and 844x390, where the trade question's
   blocks were too small beside four long answers and are now drawn in one row. New test check: no **bold** result of
   an introduction is ever an answer.
-- **The next session** (Grade 2 from Topic 10): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2g.md`; the owner's working rules are in "Working rules for every M9
+- **Grade 2 Topic 10 "Add Within 1,000 Using Models and Strategies"** (owner's list, 7 lessons 10-1 to 10-7, 12 chapters
+  10.1.1 to 10.7.2, one created). Lesson 10-1 "Add 10 and 100" has no chapter in the owner's image: Claude created
+  10.1.1 "Add 10 or 100 to a three-digit number". Lessons 10-3 and 10-4 share one chapter list: "without regrouping" went
+  to 10-3 (10.3.1), "with regrouping" to 10-4 (10.4.1), and the "also consider" title became 10.4.2; the other "also
+  consider" title became 10.5.3. 10.7.2 stands at the bottom of its image and was taken as the last chapter of 10-7 (the
+  image may go on below it). Grade 1 Topic 16 counts by hundreds and Grade 2 Topic 9 counts on by tens and hundreds;
+  Topics 3 and 4 add two-digit numbers with open number lines, blocks, breaking apart, partial sums and columns, so
+  Topic 10 goes further (Common Core 2.NBT.B.7, 2.NBT.B.8, 2.NBT.B.9): 10 and 100 added as equations (across a hundred,
+  the number added or the start to find, a hundred and some tens at once), open number lines with three-digit jumps (a
+  jump or a stop to find, the next hundred first, a whole hundred and a little back), two three-digit numbers in blocks
+  (without a trade, with a trade of cubes, of rods or both, which addition needs a trade, the blocks to add, a missing
+  digit), breaking apart a three-digit number (its parts, the steps, the next hundred), expanded form of both numbers
+  (a part of 10 tens or more, which addition has a sum), column additions with a new ten and a new hundred (and a
+  child's sum with a missing one), three numbers, Grade 2's own three-digit stories (one and two steps), missing parts
+  counted on (the "smaller from bigger" slip named), sentences for stories, blocks and number lines, and balanced
+  equations to 1,000. New picture kind `place2` in `src/render/art-place.ts`: a place-value mat (hundreds, tens, ones
+  columns) with the two numbers' blocks in two rows and a plus sign. `col` takes `carryH` (the new hundred over the
+  hundreds) and moves three-digit numbers right of the sign; `open` lines with three-digit stops are shorter (a long
+  jump counts at most 20), so their numbers stay readable. Seen at 390x844, 360x640 and 844x390: the "make every trade"
+  question was too small with its mat beside four long answers, so it names the two numbers in words instead.
+- **The next session** (Grade 2 from Topic 11): the prompt `docs/prompts/MathMode_M9_G2g.md` still holds (with "Topic
+  10" read as the next Topic), with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),

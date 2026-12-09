@@ -1,0 +1,155 @@
+{
+  "id": "g2-10.1.1",
+  "number": "10.1.1",
+  "name": "Add 10 or 100 to a three-digit number",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding 10 and 100",
+      "text": "Adding 100 makes the hundreds digit 1 more; adding 10 makes the tens digit 1 more. The other digits stay. When 9 tens get 1 more ten, they make a new hundred: the tens digit becomes 0 and the hundreds digit goes up. To find the number added, see which digit changed and by how much. To find the start, go back. To add hundreds and tens, add the hundreds first, then the tens."
+    },
+    {
+      "heading": "Example",
+      "text": "196 + 10: 9 tens and 1 more ten make a new hundred, so it is **2 hundreds and 6 ones**. 175 and 1 hundred and 4 tens: 275, then 285, 295, 305, 315."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "636 + 100 = ___",
+          "answer": "736",
+          "wrong": [
+            {
+              "option": "646",
+              "text": "646 adds only 1 ten. 100 is 1 hundred: the hundreds digit goes up by 1, from 6 to 7. The tens and the ones stay."
+            },
+            {
+              "option": "637",
+              "text": "637 adds only 1 one. 100 is 1 hundred: the hundreds digit goes up by 1, from 6 to 7. The tens and the ones stay."
+            },
+            {
+              "option": "836",
+              "text": "836 adds 2 hundreds. 100 is 1 hundred: the hundreds digit goes up by 1, from 6 to 7. The tens and the ones stay."
+            }
+          ],
+          "right": "736. 100 is 1 hundred: the hundreds digit goes up by 1, from 6 to 7. The tens and the ones stay.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "212 + 10 = ___",
+          "answer": "222",
+          "wrong": [
+            {
+              "option": "312",
+              "text": "312 adds 1 hundred, not 1 ten. 10 is 1 ten: the tens digit goes up by 1, from 1 to 2. The hundreds and the ones stay."
+            },
+            {
+              "option": "213",
+              "text": "213 adds only 1 one. 10 is 1 ten: the tens digit goes up by 1, from 1 to 2. The hundreds and the ones stay."
+            },
+            {
+              "option": "232",
+              "text": "232 adds 2 tens. 10 is 1 ten: the tens digit goes up by 1, from 1 to 2. The hundreds and the ones stay."
+            }
+          ],
+          "right": "222. 10 is 1 ten: the tens digit goes up by 1, from 1 to 2. The hundreds and the ones stay.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "599 + 10 = ___",
+          "answer": "609",
+          "wrong": [
+            {
+              "option": "509",
+              "text": "10 tens make a new hundred: the hundreds digit goes up too. 9 tens and 1 more ten make 10 tens, a new hundred: the hundreds digit goes up from 5 to 6 and the tens digit becomes 0. The ones stay 9."
+            },
+            {
+              "option": "699",
+              "text": "699 adds 1 hundred, not 1 ten. 9 tens and 1 more ten make 10 tens, a new hundred: the hundreds digit goes up from 5 to 6 and the tens digit becomes 0. The ones stay 9."
+            },
+            {
+              "option": "600",
+              "text": "600 adds only 1 one. 9 tens and 1 more ten make 10 tens, a new hundred: the hundreds digit goes up from 5 to 6 and the tens digit becomes 0. The ones stay 9."
+            }
+          ],
+          "right": "609. 9 tens and 1 more ten make 10 tens, a new hundred: the hundreds digit goes up from 5 to 6 and the tens digit becomes 0. The ones stay 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "669 + ___ = 699",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how much the digit changes, but the digit is tens. 669 + 3 = 672, not 699."
+            },
+            {
+              "option": "300",
+              "text": "Look again at which digit changes: it is the tens digit. 669 + 300 = 969, not 699."
+            },
+            {
+              "option": "40",
+              "text": "Check it: 669 + 40 = 709, not 699."
+            }
+          ],
+          "right": "30. From 669 to 699 only the tens digit changes, from 6 to 9: 3 tens more, 30. 669 + 30 = 699.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 10 = 304",
+          "answer": "294",
+          "wrong": [
+            {
+              "option": "314",
+              "text": "That adds 10 again; the start is 10 less than 304. Go back 10 from 304: there are 0 tens, so 1 hundred becomes 10 tens and 1 ten goes: 294. Check: 294 + 10 = 304."
+            },
+            {
+              "option": "204",
+              "text": "That takes away 100, not 10. Go back 10 from 304: there are 0 tens, so 1 hundred becomes 10 tens and 1 ten goes: 294. Check: 294 + 10 = 304."
+            },
+            {
+              "option": "394",
+              "text": "Going back past 0 tens, the hundreds digit goes down too. Go back 10 from 304: there are 0 tens, so 1 hundred becomes 10 tens and 1 ten goes: 294. Check: 294 + 10 = 304."
+            }
+          ],
+          "right": "294. Go back 10 from 304: there are 0 tens, so 1 hundred becomes 10 tens and 1 ten goes: 294. Check: 294 + 10 = 304.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "478 + 130 = ___",
+          "answer": "608",
+          "wrong": [
+            {
+              "option": "508",
+              "text": "The tens make more than 9 tens: that is a new hundred. 130 is 1 hundred and 3 tens. 1 hundred more: 578. 3 tens more: the tens pass 9, so a new hundred comes: 608."
+            },
+            {
+              "option": "788",
+              "text": "That swaps the hundreds and the tens. 130 is 1 hundred and 3 tens. 1 hundred more: 578. 3 tens more: the tens pass 9, so a new hundred comes: 608."
+            },
+            {
+              "option": "578",
+              "text": "The 3 tens are left out. 130 is 1 hundred and 3 tens. 1 hundred more: 578. 3 tens more: the tens pass 9, so a new hundred comes: 608."
+            }
+          ],
+          "right": "608. 130 is 1 hundred and 3 tens. 1 hundred more: 578. 3 tens more: the tens pass 9, so a new hundred comes: 608.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
