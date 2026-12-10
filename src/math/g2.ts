@@ -507,7 +507,7 @@ function storyNum(rnd: Rnd, level: Level, kind: Kind, i: number, withPic: boolea
   const cands: [number, string][] = [
     ...(two ? [[first, "That is only the first step; there is one more step to do."] as [number, string]] : []),
     [p + q, `${p} + ${q} = ${p + q}: adding the numbers you see does not fit this story.`], [Math.abs(p - q), `${Math.max(p, q)} ${M} ${Math.min(p, q)} = ${Math.abs(p - q)}: taking away does not fit this story.`],
-    ...[1, -1, 2, -2].map((d): [number, string] => [n + d, `Check it in the equation: ${sides(fillIn(st.eq, n + d))}`]),
+    ...[1, -1, 2, -2].map((d): [number, string] => [n + d, `${offW(n + d, n)}. Check it in the equation: ${sides(fillIn(st.eq, n + d))}`]),
   ];
   return numQ(level, st.q, n, cands.filter(([o]) => o !== n), `${n}. ${st.how}${checked(done)}`, { shuffle: true, ...(withPic ? { pic: st.pic } : {}) }, 40);
 }
@@ -1565,7 +1565,7 @@ function lineAdded(rnd: Rnd, level: Level, a: number, b: number): Question {
 /** "One stop on the open number line has no number. Which number goes there?" (the ten on the way). */
 function lineHidden(rnd: Rnd, level: Level, a: number, b: number): Question {
   const st = viaTen(a, b), stops = stopsOf(a, st), n = stops[2];
-  return numQ(level, "One stop on the open number line has no number. Which number goes there?", n, shuffled(rnd, [[n + 10, `${stops[1]} + ${st[1]} = ${n}, not ${n + 10}.`], [n - 10, `${stops[1]} + ${st[1]} = ${n}, not ${n - 10}.`], [n + 1, `${stops[1]} + ${st[1]} = ${n}, not ${n + 1}.`], [a + st[1], `First comes the jump of ${st[0]} to ${stops[1]}, then +${st[1]}.`], [n - 1, `${stops[1]} + ${st[1]} = ${n}, not ${n - 1}.`]]),
+  return numQ(level, "One stop on the open number line has no number. Which number goes there?", n, shuffled(rnd, [[n + 10, `That is a ten too many: the jump is ${st[1]} ones. ${stops[1]} + ${st[1]} = ${n}.`], [n - 10, `That is a ten too few: the ones make a new ten. ${stops[1]} + ${st[1]} = ${n}.`], [n + 1, `That is one too many: count the ones again. ${stops[1]} + ${st[1]} = ${n}.`], [a + st[1], `First comes the jump of ${st[0]} to ${stops[1]}, then +${st[1]}.`], [n - 1, `That is one too few: the stop is a full ten. ${stops[1]} + ${st[1]} = ${n}.`]]),
     `${n}. ${stops[1]} + ${st[1]} = ${n}, a ten; then ${n} + ${st[2]} = ${stops[3]}.`, { pic: open(a, st, { end: true, hide: [2] }) }, 100);
 }
 /** "The open number line adds 27 to 46. How big is the jump with the question mark?" */
@@ -1841,7 +1841,7 @@ function story3(rnd: Rnd, level: Level, kind: Kind, x: number, y: number, z: num
   const cands: [number, string][] = [
     ...(two ? [[first, "That is only the first step; there is one more step to do."] as [number, string]] : []),
     ...(kind === "start" || kind === "change" ? [[p + q, `${p} + ${q} = ${p + q}: adding the numbers you see does not fit this story.`] as [number, string]] : [[Math.abs(p - q), `${Math.max(p, q)} ${M} ${Math.min(p, q)} = ${Math.abs(p - q)}: taking away does not fit this story.`] as [number, string]]),
-    [n - 10, `${dO(p) + dO(q) >= 10 && kind !== "start" && kind !== "change" ? "The ones make a new ten" : "Check it in the equation"}: ${sides(fillIn(st.eq, n - 10))}`], [n + 10, `Check it in the equation: ${sides(fillIn(st.eq, n + 10))}`], [n + 1, `Check it in the equation: ${sides(fillIn(st.eq, n + 1))}`], [n - 1, `Check it in the equation: ${sides(fillIn(st.eq, n - 1))}`],
+    [n - 10, `${offW(n - 10, n)}. ${dO(p) + dO(q) >= 10 && kind !== "start" && kind !== "change" ? "The ones make a new ten" : "Check it in the equation"}: ${sides(fillIn(st.eq, n - 10))}`], [n + 10, `${offW(n + 10, n)}. Check it in the equation: ${sides(fillIn(st.eq, n + 10))}`], [n + 1, `${offW(n + 1, n)}. Check it in the equation: ${sides(fillIn(st.eq, n + 1))}`], [n - 1, `${offW(n - 1, n)}. Check it in the equation: ${sides(fillIn(st.eq, n - 1))}`],
   ];
   return numQ(level, st.q, n, cands.filter(([o]) => o !== n), `${n}. ${st.how}${checked(done)}`, { shuffle: true, ...(withPic ? { pic: st.pic } : {}) }, 100);
 }
@@ -2213,13 +2213,16 @@ function sameSum2(rnd: Rnd, level: Level, a: number, b: number): Question {
   return textQ(level, `Which addition has the same sum as ${a} + ${b}?`, right, shuffled(rnd, w).map((o) => [o, `${o} = ${ev(o)}, not ${s}.`]),
     `${right}. ${a + k} is ${Math.abs(k)} ${k > 0 ? "more" : "less"} than ${a}, and ${b - k} is ${Math.abs(k)} ${k > 0 ? "less" : "more"} than ${b}: both make ${s}.`);
 }
+/** P4: how far a wrong story answer is from the right one. */
+const offW = (v: number, n: number) => { const d = v - n, a = Math.abs(d); return `That is ${a === 1 ? "one" : a === 10 ? "a ten" : a} too ${d > 0 ? "big" : "small"}`; };
 /** "Mei adds 58 + 37 in steps: 58 + 30 = 88, then 88 + 7 = 95. Which step is wrong?" */
 function stepWrong(rnd: Rnd, level: Level, a: number, b: number): Question {
   const who = pick(rnd, NAMES), T = 10 * dT(b), O = dO(b), kind = pick(rnd, ["first", "second", "none"] as const);
   const X = kind === "first" ? a + T + pick(rnd, [10, -10]) : a + T, Y = kind === "second" ? X + O + pick(rnd, dO(a) + O >= 10 ? [-10, 10] : [1, -1, 10]) : X + O;
   const s1 = X === a + T, s2 = Y === X + O, A = ["The first step", "The second step", "Neither: both steps are right", "Both steps"], ans = !s1 && !s2 ? A[3] : !s1 ? A[0] : !s2 ? A[1] : A[2];
   const f1 = `${a} + ${T} = ${a + T}${s1 ? "" : `, not ${X}`}`, f2 = `${X} + ${O} = ${X + O}${s2 ? "" : `, not ${Y}`}`;
-  return textQ(level, `${who} adds ${a} + ${b} in steps: ${a} + ${T} = ${X}, then ${X} + ${O} = ${Y}. Which step is wrong?`, ans, A.filter((o) => o !== ans).map((o) => [o, `${f1}; ${f2}.`]), `${ans}. ${f1}; ${f2}.`);
+  return textQ(level, `${who} adds ${a} + ${b} in steps: ${a} + ${T} = ${X}, then ${X} + ${O} = ${Y}. Which step is wrong?`, ans, A.filter((o) => o !== ans).map((o) => [o, o === A[0] ? `The first step is right: ${f1}.${s2 ? "" : ` The second is wrong: ${f2}.`}` : o === A[1] ? `The second step is right: ${f2}.${s1 ? "" : ` The first is wrong: ${f1}.`}`
+    : o === A[2] ? `Check each step: ${s1 ? f2 : f1}.` : `Only one step is wrong. ${s1 ? `The first is right: ${f1}` : `The second is right: ${f2}`}.`]), `${ans}. ${f1}; ${f2}.`);
 }
 /** "To add three numbers, which two have ones that make a ten?" (one pair, or none). */
 function pairTen3(rnd: Rnd, level: Level, l: number[]): Question {
@@ -2594,7 +2597,7 @@ function lineTakenB(rnd: Rnd, level: Level, a: number, b: number, via: boolean):
 function stopHidden(rnd: Rnd, level: Level, a: number, st: number[], j: number): Question {
   const stops = stopsOf(a, st), n = stops[j], step = j === 0 ? (st[0] > 0 ? `${stops[1]} ${M} ${st[0]}` : `${stops[1]} + ${-st[0]}`) : st[j - 1] < 0 ? `${stops[j - 1]} ${M} ${-st[j - 1]}` : `${stops[j - 1]} + ${st[j - 1]}`;
   const back = j === 0 ? (st[0] > 0 ? stops[1] + st[0] : stops[1] + st[0]) : stops[j - 1] - st[j - 1];
-  const cands: [number, string][] = [[n + 10, `${step} = ${n}, not ${n + 10}.`], [n - 10, `${step} = ${n}, not ${n - 10}.`], [n + 1, `${step} = ${n}, not ${n + 1}.`], [n - 1, `${step} = ${n}, not ${n - 1}.`],
+  const cands: [number, string][] = [[n + 10, `That is a ten too many: look at the tens again. ${step} = ${n}.`], [n - 10, `That is a ten too few: look at the tens again. ${step} = ${n}.`], [n + 1, `That is one too many: look at the ones again. ${step} = ${n}.`], [n - 1, `That is one too few: look at the ones again. ${step} = ${n}.`],
     [back, j === 0 ? `The first jump starts at the missing stop: go from ${stops[1]} the other way, ${step} = ${n}.` : `The jump ${jumpsW([st[j - 1]])} goes ${st[j - 1] < 0 ? "back" : "ahead"}: ${step} = ${n}.`]];
   return numQ(level, "One stop on the open number line has no number. Which number goes there?", n, shuffled(rnd, cands).filter(([x]) => x > 0),
     `${n}. ${step} = ${n}${j === 0 ? `; from ${n} the jumps reach ${stops[stops.length - 1]}` : ""}.`, { pic: open(a, st, { end: true, hide: [j] }) }, 100);
@@ -2926,7 +2929,7 @@ function ioWrongB(rnd: Rnd, level: Level, r: [number, number]): Question {
 // ---- 5-7 and 5-8: subtraction stories, sentences for stories and pictures ----
 /** A Grade 2 subtraction story with two-digit numbers (the answer, its mistakes named). */
 function subStory(rnd: Rnd, level: Level, kind: Kind, x: number, y: number, z = 0): Question {
-  const st = story(rnd, kind, x, y, z), n = solve(st.eq), done = fillIn(st.eq, n), chk = (v: number) => `Check it in the equation: ${sides(fillIn(st.eq, v))}`;
+  const st = story(rnd, kind, x, y, z), n = solve(st.eq), done = fillIn(st.eq, n), chk = (v: number) => `${offW(v, n)}. Check it in the equation: ${sides(fillIn(st.eq, v))}`;
   const c: [number, string][] = kind === "giveTwo" ? [[x - y, "That is only the first step: the second gift goes too."], [x - y + z, "Both are given away: take away both."], [x - z, `That leaves out the ${y} given first.`]]
     : kind === "bag" ? [[x - y, `That is only the first step: ${z} are put back.`], [x - y - z, `The ${z} are put back: add them, do not take them away.`]]
     : kind === "moreSmall" ? [[x + y, `"More" is about the one who has more: the other has ${y} fewer, so take away.`]]
@@ -3424,7 +3427,7 @@ function story6(rnd: Rnd, kind: Kind6, x: number, y: number, z = 0): { q: string
 }
 /** A Topic 6 story solved (with its bar diagram when `withPic`). */
 function storyQ6(rnd: Rnd, level: Level, kind: Kind6, x: number, y: number, z: number, withPic: boolean): Question {
-  const st = story6(rnd, kind, x, y, z), n = solve(st.eq), done = fillIn(st.eq, n), chk = (v: number) => `Check it in the equation: ${sides(fillIn(st.eq, v))}`;
+  const st = story6(rnd, kind, x, y, z), n = solve(st.eq), done = fillIn(st.eq, n), chk = (v: number) => `${offW(v, n)}. Check it in the equation: ${sides(fillIn(st.eq, v))}`;
   const c: [number, string][] = kind === "seats" || kind === "spend" ? [[x - y, "That is only the first step: take away both."], [x - y + z, `Both are taken away: ${x} ${M} ${y} ${M} ${z}.`], [x - z, `That leaves out the ${y}.`]]
     : kind === "fewerAll" ? [[x - y, `That is only the first step: then add ${x}.`], [2 * x + y, `${y} fewer: take ${y} away, do not add it.`], [x + y, `Two steps: ${x} ${M} ${y} = ${x - y}, then add ${x}.`]]
     : kind === "gave" ? [[x - y, `${y} were given away, so there were more at first: add them back.`], [x, `${x} is how many there are now; at first there were more.`]]
@@ -3656,7 +3659,7 @@ function fair(e: string): boolean { const v = solveN(e); return v !== null && no
 
 /** A Topic 7 story solved: the answer is a number (with its bar diagram when `withPic`). */
 function solve7(rnd: Rnd, level: Level, kind: Kind7, x: number, y: number, z: number, withPic: boolean, hi = 100): Question {
-  const st = story7(rnd, kind, x, y, z), n = solve(st.eq), [p, q] = known7(st), w = why7(st), chk = (v: number) => `Check it in the equation: ${sides(fillIn(st.eq, v))}`, c: [number, string][] = [];
+  const st = story7(rnd, kind, x, y, z), n = solve(st.eq), [p, q] = known7(st), w = why7(st), chk = (v: number) => `${offW(v, n)}. Check it in the equation: ${sides(fillIn(st.eq, v))}`, c: [number, string][] = [];
   if (st.first !== undefined) {
     c.push([st.first, `${st.first} is only the first step; there is one more step to do. ${w}`]);
     switch (kind) {
