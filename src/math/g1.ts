@@ -1401,9 +1401,29 @@ const I6 = {
 // chart with rubbed-out numbers, open number lines, rows that are not full, 3-digit numbers written from words ====
 /** A number question: the right number and the first 3 usable mistakes (each with what went wrong), from 0 to `hi`. */
 export function numQ(level: Level, question: string, n: number, cands: (number | string)[][], right: string, extra: Partial<Question> = {}, hi = 120): Question {
-  const seen = new Set([n]), wrong: [string, string][] = [];
-  for (const [o, t] of cands as [number, string][]) { if (wrong.length === 3) break; if (o < 0 || o > hi || seen.has(o)) continue; seen.add(o); wrong.push([String(o), t]); }
-  if (wrong.length < 3) throw new Error(`numQ: ${question}`);
+  const seen = new Set([n]), ok: [number, string][] = [];
+  for (const [o, t] of cands as [number, string][]) { if (o < 0 || o > hi || seen.has(o)) continue; seen.add(o); ok.push([o, t]); }
+  if (ok.length < 3) throw new Error(`numQ: ${question}`);
+  // Mistakes keep their order (the likeliest first) on each side of the right number; only how many come from below and
+  // how many from above is chosen, so that the right number is as often the smallest, the second, the third or the
+  // biggest of the 4 (Math audit P1, owner, 10 Dec 2026): taking the first 3 mistakes put it in the middle, and a child
+  // guessing "not the smallest, not the biggest" won. The choice comes from the question's own text and number, so the
+  // same seed still gives the same quiz.
+  // A question that asks "which" or what "could" be picks from numbers that may hold more right ones than the answer
+  // (odd and less than 12, said when skip-counting, the digit that makes a number even, how many Ana could have): it
+  // keeps its own mistakes in their order, and gets no near numbers.
+  if (/\b(which|could)\b/i.test(question)) return make(level, question, String(n), ok.slice(0, 3).map(([o, t]): [string, string] => [String(o), t]), right, extra);
+  let h = 2166136261; for (const c of `${question}|${n}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
+  const below = ok.filter(([o]) => o < n), above = ok.filter(([o]) => o > n), want = h % 4;
+  // a side with too few mistakes for the chosen place gets near numbers, each correction saying how far off it is
+  const how = right.replace(/^\d+\. /, "");
+  for (const d of [1, 2, 10, 3]) {
+    if (below.length < want && n - d >= 0 && !seen.has(n - d)) { seen.add(n - d); below.push([n - d, `That is ${d === 1 ? "one" : d} too few. ${how}`]); }
+    if (above.length < 3 - want && n + d <= hi && !seen.has(n + d)) { seen.add(n + d); above.push([n + d, `That is ${d === 1 ? "one" : d} too many. ${how}`]); }
+  }
+  const k = Math.min(3, below.length, Math.max(3 - above.length, want));
+  const wrong = [...below.slice(0, k), ...above.slice(0, 3 - k)].map(([o, t]): [string, string] => [String(o), t]);
   return make(level, question, String(n), wrong, right, extra);
 }
 /** A text question: the right text and the first 3 different mistakes. */

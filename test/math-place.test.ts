@@ -1,0 +1,24 @@
+// Math audit P1 (owner, 10 Dec 2026): in Grades 1 and 2 the right number is as often the smallest, the second, the third
+// or the biggest of a question's 4 number options, so a child cannot win by guessing "not the smallest, not the biggest".
+// Questions whose answer is the place itself ("Which number is the greatest?") and "which"/"could" questions, which keep
+// their own mistakes, are part of the count; the bounds allow them.
+import { describe, expect, it } from "vitest";
+import { G1 } from "../src/math/g1";
+import { G2 } from "../src/math/g2";
+import { seeded } from "../src/math/gk";
+
+describe("where the right number stands among the 4", () => {
+  for (const [grade, list] of [["Grade 1", G1], ["Grade 2", G2]] as const) {
+    it(`${grade}: each of the 4 places holds the right number in 20% to 30% of number questions`, () => {
+      const place = [0, 0, 0, 0];
+      for (const c of list) for (let s = 1; s <= 5; s++) for (const q of c.quiz(seeded(s))) {
+        const o = [q.answer, ...q.wrong.map((w) => w.option)];
+        if (o.every((x) => /^\d+$/.test(x))) place[o.map(Number).sort((a, b) => a - b).indexOf(Number(q.answer))]++;
+      }
+      const all = place.reduce((a, b) => a + b, 0), share = place.map((p) => Math.round((1000 * p) / all) / 10);
+      expect(all).toBeGreaterThan(3000);
+      for (const p of share) expect(p, `places: ${share.join("% / ")}%`).toBeGreaterThanOrEqual(20);
+      for (const p of share) expect(p, `places: ${share.join("% / ")}%`).toBeLessThanOrEqual(30);
+    }, 300_000);
+  }
+});
