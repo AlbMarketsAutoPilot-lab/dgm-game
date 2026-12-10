@@ -1,0 +1,294 @@
+{
+  "id": "g2-14.1.4",
+  "number": "14.1.4",
+  "name": "Perimeter of rectangles",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Perimeter",
+      "text": "The perimeter is the length all the way around a shape: add the lengths of all its sides. A rectangle has 4 sides, and its opposite sides are equal, so 2 labels are enough. A square has 4 equal sides. To find a missing side, take the known sides away from the perimeter; in a rectangle, what is left is 2 equal sides. To compare two perimeters, find each one, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle 31 meters long and 27 meters wide: 31 and 27 make 58, twice is 116, so **its perimeter is 116 meters**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many inches is the perimeter of the rectangle?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "The perimeter goes all the way around: 4 sides, not 2. Add all 4 sides: 6 + 4 + 6 + 4 = 20."
+            },
+            {
+              "option": "16",
+              "text": "One side was missed. Add all 4 sides: 6 + 4 + 6 + 4 = 20."
+            },
+            {
+              "option": "24",
+              "text": "Only 2 sides are 6 long. Add all 4 sides: 6 + 4 + 6 + 4 = 20."
+            }
+          ],
+          "right": "20. Add all 4 sides: 6 + 4 + 6 + 4 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.6666666666666666
+              ],
+              [
+                0,
+                0.6666666666666666
+              ]
+            ],
+            "labels": [
+              "6 in",
+              "4 in",
+              "6 in",
+              "4 in"
+            ],
+            "c": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many inches is the perimeter of the square?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is one side. The perimeter goes all the way around. A square has 4 equal sides: 7 + 7 + 7 + 7 = 28."
+            },
+            {
+              "option": "14",
+              "text": "A square has 4 sides, not 2. A square has 4 equal sides: 7 + 7 + 7 + 7 = 28."
+            },
+            {
+              "option": "21",
+              "text": "One side was missed. A square has 4 equal sides: 7 + 7 + 7 + 7 = 28."
+            }
+          ],
+          "right": "28. A square has 4 equal sides: 7 + 7 + 7 + 7 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "labels": [
+              "7 in",
+              "",
+              "",
+              ""
+            ],
+            "c": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many inches is the perimeter of the rectangle?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "The two sides not labelled count too. Opposite sides of a rectangle are equal: 19 + 15 + 19 + 15 = 68."
+            },
+            {
+              "option": "53",
+              "text": "One side was missed. Opposite sides of a rectangle are equal: 19 + 15 + 19 + 15 = 68."
+            },
+            {
+              "option": "58",
+              "text": "Add the ones again: they make a new ten. Opposite sides of a rectangle are equal: 19 + 15 + 19 + 15 = 68."
+            }
+          ],
+          "right": "68. Opposite sides of a rectangle are equal: 19 + 15 + 19 + 15 = 68.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.7894736842105263
+              ],
+              [
+                0,
+                0.7894736842105263
+              ]
+            ],
+            "labels": [
+              "19 in",
+              "15 in",
+              "",
+              ""
+            ],
+            "c": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition finds the perimeter of the rectangle?",
+          "answer": "13 + 7 + 13 + 7",
+          "wrong": [
+            {
+              "option": "13 + 13 + 13 + 13",
+              "text": "Only 2 sides are 13 long. A rectangle has 4 sides, and opposite sides are equal: 13 + 7 + 13 + 7."
+            },
+            {
+              "option": "13 + 7 + 13",
+              "text": "One side is missing. A rectangle has 4 sides, and opposite sides are equal: 13 + 7 + 13 + 7."
+            },
+            {
+              "option": "13 + 7",
+              "text": "That adds 2 sides only. A rectangle has 4 sides, and opposite sides are equal: 13 + 7 + 13 + 7."
+            }
+          ],
+          "right": "13 + 7 + 13 + 7. A rectangle has 4 sides, and opposite sides are equal: 13 + 7 + 13 + 7.",
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.5384615384615384
+              ],
+              [
+                0,
+                0.5384615384615384
+              ]
+            ],
+            "labels": [
+              "13 cm",
+              "7 cm",
+              "",
+              ""
+            ],
+            "c": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The perimeter is 58 centimeters. How many centimeters is the side with the question mark?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "26 is the 2 short sides together; split it into 2 equal sides. Take the two sides of 16 away: 58 − 32 = 26. That is the 2 equal sides left: 13 + 13 = 26."
+            },
+            {
+              "option": "42",
+              "text": "There are 2 sides of 16, not 1. Take the two sides of 16 away: 58 − 32 = 26. That is the 2 equal sides left: 13 + 13 = 26."
+            },
+            {
+              "option": "16",
+              "text": "The side with the question mark is not 16. Take the two sides of 16 away: 58 − 32 = 26. That is the 2 equal sides left: 13 + 13 = 26."
+            }
+          ],
+          "right": "13. Take the two sides of 16 away: 58 − 32 = 26. That is the 2 equal sides left: 13 + 13 = 26.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.8
+              ],
+              [
+                0,
+                0.8
+              ]
+            ],
+            "labels": [
+              "16 cm",
+              "?",
+              "",
+              ""
+            ],
+            "c": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle is 11 centimeters long and 6 centimeters wide. A square has sides of 19 centimeters. How many centimeters longer is the square's perimeter than the rectangle's?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That compares one side only. Compare the perimeters. The rectangle: 11 + 6 + 11 + 6 = 34. The square: 19 + 19 + 19 + 19 = 76. Then 76 − 34 = 42."
+            },
+            {
+              "option": "76",
+              "text": "76 is the square's perimeter; now compare. The rectangle: 11 + 6 + 11 + 6 = 34. The square: 19 + 19 + 19 + 19 = 76. Then 76 − 34 = 42."
+            },
+            {
+              "option": "34",
+              "text": "34 is the rectangle's perimeter. The rectangle: 11 + 6 + 11 + 6 = 34. The square: 19 + 19 + 19 + 19 = 76. Then 76 − 34 = 42."
+            }
+          ],
+          "right": "42. The rectangle: 11 + 6 + 11 + 6 = 34. The square: 19 + 19 + 19 + 19 = 76. Then 76 − 34 = 42.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -227,9 +227,11 @@ export function sticks(s: FlatKind): string {
 }
 /** Small cubes built into a solid: the cells (x to the right, y back, z up), seen a little from above. */
 export function buildCubes(cells: [number, number, number][]): string {
-  const a = 38, dx = 18, dy = 12, W = 220, H = 170, [f, lo, hi] = PAL[0];
+  const W = 220, H = 170, [f, lo, hi] = PAL[0];
   const sorted = [...cells].sort((p, q) => q[1] - p[1] || p[2] - q[2] || p[0] - q[0]);
   const maxX = Math.max(...cells.map((c) => c[0])) + 1, maxY = Math.max(...cells.map((c) => c[1])) + 1, maxZ = Math.max(...cells.map((c) => c[2])) + 1;
+  // smaller cubes only when the shape is too big for the card (Grade 2: a big cube 3 cubes long, wide and tall)
+  const k = Math.min(1, 83 / (maxZ * 19 + maxY * 18)), a = 38 * k, dx = 18 * k, dy = 12 * k;
   const ox = W / 2 - (maxX * a + maxY * dx) / 2, oy = H / 2 + (maxZ * a - maxY * dy) / 2 + 6;
   let s = card(W, H) + `<ellipse cx="${W / 2 + 6}" cy="${f2(oy + 6)}" rx="${f2((maxX * a + maxY * dx) / 2 + 8)}" ry="8" fill="#2b124820"/>`;
   for (const [x, y, z] of sorted) {

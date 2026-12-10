@@ -1,0 +1,586 @@
+{
+  "id": "g2-13.1.1",
+  "number": "13.1.1",
+  "name": "Name polygons: up to 6 sides",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Polygons",
+      "text": "A polygon is a closed shape with straight sides. A triangle has 3 sides, a quadrilateral 4, a pentagon 5, a hexagon 6. Squares, rectangles, rhombuses and trapezoids have 4 sides: they are all quadrilaterals. An open shape, or a shape with a curved line, is not a polygon."
+    },
+    {
+      "heading": "Sides, vertices, angles",
+      "text": "A vertex is a corner where two sides meet, and the angle is the turn at that corner. A polygon has as many sides as vertices and angles. A corner pushed in is a vertex and an angle too. Count each one once: mark where you start."
+    },
+    {
+      "heading": "Example",
+      "text": "A stop sign has 8 straight sides and is closed: **it is a polygon, an octagon**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the name of this polygon?",
+          "answer": "a quadrilateral",
+          "wrong": [
+            {
+              "option": "a triangle",
+              "text": "A triangle has 3 sides, but this polygon has 4. Count each side once."
+            },
+            {
+              "option": "a hexagon",
+              "text": "A hexagon has 6 sides, but this polygon has 4. Count each side once."
+            },
+            {
+              "option": "a pentagon",
+              "text": "A pentagon has 5 sides, but this polygon has 4. Count each side once."
+            }
+          ],
+          "right": "a quadrilateral. It has 4 straight sides and 4 vertices. A rectangle is a quadrilateral too.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these polygons is a quadrilateral?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "It has 3 sides: it is a triangle."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 6 sides: it is a hexagon."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 5 sides: it is a pentagon."
+            }
+          ],
+          "right": "the purple shape. It has 4 straight sides and 4 vertices: every polygon with 4 sides is a quadrilateral.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the name of this polygon?",
+          "answer": "a pentagon",
+          "wrong": [
+            {
+              "option": "a quadrilateral",
+              "text": "A quadrilateral has 4 sides, but this polygon has 5. Count each side once."
+            },
+            {
+              "option": "a hexagon",
+              "text": "A hexagon has 6 sides, but this polygon has 5. Count each side once."
+            },
+            {
+              "option": "a triangle",
+              "text": "A triangle has 3 sides, but this polygon has 5. Count each side once."
+            }
+          ],
+          "right": "a pentagon. It has 5 straight sides and 5 vertices.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is NOT a polygon?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It is closed and has 3 straight sides: it is a polygon, a triangle."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It is closed and has 3 straight sides: it is a polygon, a triangle."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It is closed and has 4 straight sides: it is a polygon, a quadrilateral."
+            }
+          ],
+          "right": "the green shape. It is open: a polygon is closed, its sides meet all the way around.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "open": true,
+                "c": 1
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam says this polygon is a pentagon. Is Sam right?",
+          "answer": "No, 4 sides",
+          "wrong": [
+            {
+              "option": "No, it is open",
+              "text": "It is closed: its sides meet all the way around. It has 4 sides and 4 vertices: it is a quadrilateral."
+            },
+            {
+              "option": "No, 3 sides",
+              "text": "Count again: It has 4 sides and 4 vertices: it is a quadrilateral."
+            },
+            {
+              "option": "Yes, 5 sides",
+              "text": "A pentagon has 5 sides. It has 4 sides and 4 vertices: it is a quadrilateral."
+            }
+          ],
+          "right": "No, 4 sides. It has 4 sides and 4 vertices: it is a quadrilateral.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these polygons are quadrilaterals?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Squares and rectangles have 4 sides too: they are quadrilaterals. Count every polygon with 4 sides: 2."
+            },
+            {
+              "option": "3",
+              "text": "Count only the polygons with exactly 4 sides: 2."
+            },
+            {
+              "option": "4",
+              "text": "4 counts the polygons that are NOT quadrilaterals."
+            }
+          ],
+          "right": "2. Every polygon with 4 sides is a quadrilateral, squares and rectangles too.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

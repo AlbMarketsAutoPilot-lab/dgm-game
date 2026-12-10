@@ -1,0 +1,202 @@
+{
+  "id": "g2-8.3.1",
+  "number": "8.3.1",
+  "name": "Count money up to $100 - bills",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dollar bills",
+      "text": "Bills come as $1, $5, $10, $20, $50 and $100. Put them in order, the biggest first, and count on: by 20s, by 10s, by 5s, then by 1s. $10 bills are tens and $1 bills are ones."
+    },
+    {
+      "heading": "Trading money",
+      "text": "A trade gives money worth the same amount. Find the value first, then count by the value of the new coin or bill: by 5s, by 10s, by 25s. When part of the trade is given, take it away first. The fewest coins or bills: take the biggest first."
+    },
+    {
+      "heading": "Example",
+      "text": "A $100 bill, a $20 bill and 2 $5 bills: $100, $120, $125, $130. That is **$130**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much money do the bills show?",
+          "answer": "$38",
+          "wrong": [
+            {
+              "option": "$43",
+              "text": "A $5 bill is $5, not $10. Count on from the biggest bill: $10, $20, $30, $35, $36, $37, $38."
+            },
+            {
+              "option": "$7",
+              "text": "7 is how many bills there are. Count on from the biggest bill: $10, $20, $30, $35, $36, $37, $38."
+            },
+            {
+              "option": "$48",
+              "text": "Check it again. Count on from the biggest bill: $10, $20, $30, $35, $36, $37, $38."
+            }
+          ],
+          "right": "$38. Count on from the biggest bill: $10, $20, $30, $35, $36, $37, $38.",
+          "pic": {
+            "kind": "cash",
+            "bills": [
+              10,
+              10,
+              10,
+              5,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 8 $10 bills and 4 $1 bills. How much money does Sam have?",
+          "answer": "$84",
+          "wrong": [
+            {
+              "option": "$48",
+              "text": "The $10 bills are the tens and the $1 bills the ones. 8 $10 bills make $80, and 4 $1 bills make $4: $84."
+            },
+            {
+              "option": "$12",
+              "text": "12 is how many bills there are. 8 $10 bills make $80, and 4 $1 bills make $4: $84."
+            },
+            {
+              "option": "$94",
+              "text": "Check it again. 8 $10 bills make $80, and 4 $1 bills make $4: $84."
+            }
+          ],
+          "right": "$84. 8 $10 bills make $80, and 4 $1 bills make $4: $84."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much money do the bills show?",
+          "answer": "$47",
+          "wrong": [
+            {
+              "option": "$37",
+              "text": "A $20 bill is $20, not $10. Count on from the biggest bill: $20, $30, $40, $45, $46, $47."
+            },
+            {
+              "option": "$52",
+              "text": "A $5 bill is $5, not $10. Count on from the biggest bill: $20, $30, $40, $45, $46, $47."
+            },
+            {
+              "option": "$6",
+              "text": "6 is how many bills there are. Count on from the biggest bill: $20, $30, $40, $45, $46, $47."
+            }
+          ],
+          "right": "$47. Count on from the biggest bill: $20, $30, $40, $45, $46, $47.",
+          "pic": {
+            "kind": "cash",
+            "bills": [
+              1,
+              10,
+              5,
+              1,
+              20,
+              10
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count on from the biggest bill: $20, $40, $50, $55, $60, $65, ___. What comes next?",
+          "answer": "$66",
+          "wrong": [
+            {
+              "option": "$70",
+              "text": "Look at the next bill. The next bill is a $1 bill: $65 + $1 = $66."
+            },
+            {
+              "option": "$76",
+              "text": "Check it again. The next bill is a $1 bill: $65 + $1 = $66."
+            },
+            {
+              "option": "$56",
+              "text": "Check it again. The next bill is a $1 bill: $65 + $1 = $66."
+            }
+          ],
+          "right": "$66. The next bill is a $1 bill: $65 + $1 = $66.",
+          "pic": {
+            "kind": "cash",
+            "bills": [
+              20,
+              20,
+              10,
+              5,
+              5,
+              5,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bills show some money. How many more dollars make $100?",
+          "answer": "$29",
+          "wrong": [
+            {
+              "option": "$71",
+              "text": "$71 is what the bills show. The bills make $71. Count up from $71 to $100: $29."
+            },
+            {
+              "option": "$39",
+              "text": "Count up to the next ten first. The bills make $71. Count up from $71 to $100: $29."
+            },
+            {
+              "option": "$19",
+              "text": "Check it again. The bills make $71. Count up from $71 to $100: $29."
+            }
+          ],
+          "right": "$29. The bills make $71. Count up from $71 to $100: $29.",
+          "pic": {
+            "kind": "cash",
+            "bills": [
+              5,
+              5,
+              5,
+              5,
+              20,
+              20,
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which bills make $52 with the fewest bills?",
+          "answer": "1 $50 bill and 2 $1 bills",
+          "wrong": [
+            {
+              "option": "1 $20 bill, 3 $10 bills and 2 $1 bills",
+              "text": "1 $20 bill, 3 $10 bills and 2 $1 bills make $52 too, but that is 6 bills; the fewest is 3."
+            },
+            {
+              "option": "2 $20 bills, 1 $10 bill and 2 $1 bills",
+              "text": "2 $20 bills, 1 $10 bill and 2 $1 bills make $52 too, but that is 5 bills; the fewest is 3."
+            },
+            {
+              "option": "1 $50 bill and 3 $1 bills",
+              "text": "1 $50 bill and 3 $1 bills make $53, not $52."
+            }
+          ],
+          "right": "1 $50 bill and 2 $1 bills. Take the biggest bills first: $50, $51, $52."
+        }
+      ]
+    }
+  ]
+}

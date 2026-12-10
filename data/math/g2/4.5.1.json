@@ -1,0 +1,159 @@
+{
+  "id": "g2-4.5.1",
+  "number": "4.5.1",
+  "name": "Add two-digit numbers - sums to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "In your head",
+      "text": "Break apart the second number into tens and ones: add the tens, then the ones. 46 + 46 is 46 and 40, which make 86, then 6 more: 92. Check each step."
+    },
+    {
+      "heading": "Make 100",
+      "text": "Two numbers make 100 when their ones make 10 and their tens make 9 tens: the new ten makes 10 tens. Each digit made up to 10 gives 110, one ten too many."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    },
+    {
+      "heading": "Digits",
+      "text": "The tens digit is on the left, the ones digit on the right. When the ones make a new ten, the tens digit of the sum is one more. A missing digit: try the digit that makes the ones right, then check the tens."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Break apart 17 to add 49 + 17: 49 + 10 + 7 = ___",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "That leaves out the 7. 49 + 10 + 7 = 66, not 59."
+            },
+            {
+              "option": "56",
+              "text": "The ones make a new ten: 49 + 10 + 7 = 66, not 56."
+            },
+            {
+              "option": "69",
+              "text": "With 69: 49 + 10 + 7 = 66, not 69."
+            }
+          ],
+          "right": "66. 49 + 10 = 59, then + 7: 49 + 10 + 7 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A jar holds 100 paper boats. Sam has put 41 paper boats in it. How many more paper boats fit in the jar?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "41 + 49 = 90, not 100."
+            },
+            {
+              "option": "69",
+              "text": "41 + 69 = 110, not 100."
+            },
+            {
+              "option": "60",
+              "text": "41 + 60 = 101, not 100."
+            }
+          ],
+          "right": "59. Count up from 41 to 100: 41 + 59 = 100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam adds 23 + 67 in steps: 23 + 60 = 93, then 93 + 7 = 100. Which step is wrong?",
+          "answer": "The first step",
+          "wrong": [
+            {
+              "option": "The second step",
+              "text": "23 + 60 = 83, not 93; 93 + 7 = 100."
+            },
+            {
+              "option": "Neither: both steps are right",
+              "text": "23 + 60 = 83, not 93; 93 + 7 = 100."
+            },
+            {
+              "option": "Both steps",
+              "text": "23 + 60 = 83, not 93; 93 + 7 = 100."
+            }
+          ],
+          "right": "The first step. 23 + 60 = 83, not 93; 93 + 7 = 100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "15 + 59 = 60 + ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The ones are 5 + 9 = 14: all of them go in the blank. 15 + 59 = 74, but 60 + 4 = 64."
+            },
+            {
+              "option": "59",
+              "text": "60 already holds the tens of both numbers. 15 + 59 = 74, but 60 + 59 = 119."
+            },
+            {
+              "option": "17",
+              "text": "With 17: 15 + 59 = 74, but 60 + 17 = 77."
+            }
+          ],
+          "right": "14. The ones make 5 + 9: 15 + 59 = 74 and 60 + 14 = 74: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 4? + 59 = 100",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "49 + 59 = 100 is not true: 108, not 100. The ones make a new ten."
+            },
+            {
+              "option": "2",
+              "text": "42 + 59 = 100 is not true: 101, not 100."
+            },
+            {
+              "option": "0",
+              "text": "40 + 59 = 100 is not true: 99, not 100."
+            }
+          ],
+          "right": "1. 41 + 59 = 100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition makes exactly 100?",
+          "answer": "74 + 26",
+          "wrong": [
+            {
+              "option": "14 + 76",
+              "text": "14 + 76 = 90, not 100."
+            },
+            {
+              "option": "19 + 91",
+              "text": "19 + 91 = 110, not 100."
+            },
+            {
+              "option": "31 + 68",
+              "text": "31 + 68 = 99, not 100."
+            }
+          ],
+          "right": "74 + 26. The ones make 10, a new ten, and with the tens that is 10 tens: 74 + 26 = 100."
+        }
+      ]
+    }
+  ]
+}

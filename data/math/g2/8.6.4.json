@@ -1,0 +1,239 @@
+{
+  "id": "g2-8.6.4",
+  "number": "8.6.4",
+  "name": "Match analog clocks and times",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading a clock",
+      "text": "The short hand shows the hour: the number it has passed. The long hand shows the minutes: count by 5s from the 12, one 5 for each number. A digital clock shows the hour before the dots and the minutes after them. On a clock with only 12, 3, 6 and 9, the 3 is 15 minutes, the 6 is 30 and the 9 is 45."
+    },
+    {
+      "heading": "Times in words",
+      "text": "12:25 is read twelve twenty-five, and 12:05 twelve oh five. Up to half past, say the minutes after the hour: 12:20 is 20 minutes after 12. After half past, say the minutes before the next hour: 12:40 is 20 minutes before 1."
+    },
+    {
+      "heading": "Example",
+      "text": "The long hand on the 7 and the short hand past the 12: 12:35, or **25 minutes before 1**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words tell the time on the clock?",
+          "answer": "5 minutes after 7",
+          "wrong": [
+            {
+              "option": "5 minutes after 8",
+              "text": "The hour has not changed yet: it is 5 minutes after 7."
+            },
+            {
+              "option": "55 minutes after 7",
+              "text": "55 minutes is how long until 8. Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "5 minutes before 7",
+              "text": "Before 7 would be earlier than 7 o'clock; it is after."
+            }
+          ],
+          "right": "5 minutes after 7. 7:05: 5 minutes have passed since 7 o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.083333333333333,
+            "minute": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock shows 10 minutes after 11?",
+          "answer": "11:10",
+          "wrong": [
+            {
+              "option": "11:50",
+              "text": "That is 50 minutes after 11."
+            },
+            {
+              "option": "12:10",
+              "text": "The words say the hour is 11."
+            },
+            {
+              "option": "11:20",
+              "text": "The words say the minutes are 10."
+            }
+          ],
+          "right": "11:10. 10 minutes after 11 is 11:10. The short hand has passed the 11, so the hour is 11. The long hand is on the 2: 10 minutes.",
+          "optionPics": {
+            "11:10": {
+              "kind": "clock",
+              "hour": 11.166666666666666,
+              "minute": 10
+            },
+            "11:50": {
+              "kind": "clock",
+              "hour": 11.833333333333334,
+              "minute": 50
+            },
+            "12:10": {
+              "kind": "clock",
+              "hour": 12.166666666666666,
+              "minute": 10
+            },
+            "11:20": {
+              "kind": "clock",
+              "hour": 11.333333333333334,
+              "minute": 20
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words tell the time on the clock?",
+          "answer": "15 minutes before 12",
+          "wrong": [
+            {
+              "option": "45 minutes before 12",
+              "text": "45 minutes have passed since 11; 15 are left until 12."
+            },
+            {
+              "option": "15 minutes before 11",
+              "text": "The next hour is 12: 11:45 is 15 minutes before 12."
+            },
+            {
+              "option": "15 minutes after 12",
+              "text": "It is not yet 12 o'clock: it is before."
+            }
+          ],
+          "right": "15 minutes before 12. 11:45: 15 minutes are left until 12 o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 11.75,
+            "minute": 45
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock shows 20 minutes before 6?",
+          "answer": "5:40",
+          "wrong": [
+            {
+              "option": "5:20",
+              "text": "That is 20 minutes after 5."
+            },
+            {
+              "option": "6:40",
+              "text": "That is 20 minutes before 7."
+            },
+            {
+              "option": "6:20",
+              "text": "That is 20 minutes after 6, not before."
+            }
+          ],
+          "right": "5:40. 20 minutes before 6 is 5:40. The short hand has passed the 5, so the hour is 5. The long hand is on the 8: 40 minutes.",
+          "optionPics": {
+            "5:40": {
+              "kind": "clock",
+              "hour": 5.666666666666667,
+              "minute": 40
+            },
+            "5:20": {
+              "kind": "clock",
+              "hour": 5.333333333333333,
+              "minute": 20
+            },
+            "6:40": {
+              "kind": "clock",
+              "hour": 6.666666666666667,
+              "minute": 40
+            },
+            "6:20": {
+              "kind": "clock",
+              "hour": 6.333333333333333,
+              "minute": 20
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words tell the time on the clock?",
+          "answer": "25 minutes after 1",
+          "wrong": [
+            {
+              "option": "25 minutes before 1",
+              "text": "Before 1 would be earlier than 1 o'clock; it is after."
+            },
+            {
+              "option": "25 minutes after 2",
+              "text": "The hour has not changed yet: it is 25 minutes after 1."
+            },
+            {
+              "option": "35 minutes after 1",
+              "text": "35 minutes is how long until 2. Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25."
+            }
+          ],
+          "right": "25 minutes after 1. 1:25: 25 minutes have passed since 1 o'clock.",
+          "pic": {
+            "kind": "clock",
+            "hour": 1.4166666666666667,
+            "minute": 25,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which clock shows 5 minutes after 3?",
+          "answer": "3:05",
+          "wrong": [
+            {
+              "option": "4:05",
+              "text": "The words say the hour is 3."
+            },
+            {
+              "option": "2:05",
+              "text": "The words say the hour is 3."
+            },
+            {
+              "option": "3:15",
+              "text": "The words say the minutes are 5."
+            }
+          ],
+          "right": "3:05. 5 minutes after 3 is 3:05. The short hand has passed the 3, so the hour is 3. The long hand is on the 1: 5 minutes.",
+          "optionPics": {
+            "3:05": {
+              "kind": "clock",
+              "hour": 3.0833333333333335,
+              "minute": 5,
+              "nums": "quarter"
+            },
+            "4:05": {
+              "kind": "clock",
+              "hour": 4.083333333333333,
+              "minute": 5,
+              "nums": "quarter"
+            },
+            "2:05": {
+              "kind": "clock",
+              "hour": 2.0833333333333335,
+              "minute": 5,
+              "nums": "quarter"
+            },
+            "3:15": {
+              "kind": "clock",
+              "hour": 3.25,
+              "minute": 15,
+              "nums": "quarter"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "g2-1.1.4",
+  "number": "1.1.4",
+  "name": "Related addition facts",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Facts that help",
+      "text": "Change one number and the sum changes the same way: 1 more gives a sum 1 more, 2 less gives a sum 2 less. Give 1 from one number to the other and the sum stays the same."
+    },
+    {
+      "heading": "Any order",
+      "text": "Numbers can be added in any order: the sum stays the same. With three or four numbers, add two that are easy first, like two that make 10 or a double, then add the rest."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 5 = 26, so 21 + 6 = **27** and 22 + 4 = **26**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "3 + 9 = 12. So 3 + 10 = ___",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "10 is 1 more than 9, so the sum is 1 more. 3 + 10 = 13, not 12."
+            },
+            {
+              "option": "14",
+              "text": "Only 1 more is added. 3 + 10 = 13, not 14."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 3 + 10 = 13, not 15."
+            }
+          ],
+          "right": "13. 10 is 1 more than 9, so the sum is 1 more. 3 + 10 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 + 5 + 3 = 12. So 3 + 4 + 5 = ___",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The same numbers in another order make the same sum. 3 + 4 + 5 = 12, not 13."
+            },
+            {
+              "option": "11",
+              "text": "With 11: 3 + 4 + 5 = 12, not 11."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 3 + 4 + 5 = 12, not 15."
+            }
+          ],
+          "right": "12. The same numbers in another order make the same sum. 3 + 4 + 5 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 + 6 = 13. So 7 + 4 = ___",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "4 is 2 less than 6: take 2 away, do not add. 7 + 4 = 11, not 15."
+            },
+            {
+              "option": "12",
+              "text": "4 is 2 less, not 1 less. 7 + 4 = 11, not 12."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 7 + 4 = 11, not 14."
+            }
+          ],
+          "right": "11. 4 is 2 less than 6, so the sum is 2 less. 7 + 4 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 6 = 14. Which sum is also 14?",
+          "answer": "9 + 5",
+          "wrong": [
+            {
+              "option": "9 + 6",
+              "text": "9 + 6 = 15: only one number changed."
+            },
+            {
+              "option": "8 + 5",
+              "text": "8 + 5 = 13: only one number changed."
+            },
+            {
+              "option": "7 + 5",
+              "text": "7 + 5 = 12: both numbers went down."
+            }
+          ],
+          "right": "9 + 5. One number is 1 more and the other 1 less, so the sum stays 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9 + 8 = 17. So 9 + 8 + 3 = ___",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Add the 3 too. 9 + 8 + 3 = 20, not 17."
+            },
+            {
+              "option": "12",
+              "text": "Start from 17: 9 + 8 is already known. 9 + 8 + 3 = 20, not 12."
+            },
+            {
+              "option": "19",
+              "text": "With 19: 9 + 8 + 3 = 20, not 19."
+            }
+          ],
+          "right": "20. Start from 17 and add 3. 9 + 8 + 3 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9 + 9 = 18. So 9 + 9 = 8 + ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "8 is 1 less than 9, so the other number must be 1 more. 9 + 9 = 18, but 8 + 9 = 17."
+            },
+            {
+              "option": "8",
+              "text": "8 is 1 less than 9: the other number is 1 more, not 1 less. 9 + 9 = 18, but 8 + 8 = 16."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 9 + 9 = 18, but 8 + 12 = 20."
+            }
+          ],
+          "right": "10. Move 1 from the 9 to the 9: 8 + 10. 9 + 9 = 18 and 8 + 10 = 18: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "g2-4.4.1",
+  "number": "4.4.1",
+  "name": "Use place value to add two-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    },
+    {
+      "heading": "Digits",
+      "text": "The tens digit is on the left, the ones digit on the right. When the ones make a new ten, the tens digit of the sum is one more. A missing digit: try the digit that makes the ones right, then check the tens."
+    },
+    {
+      "heading": "Mistakes to check",
+      "text": "Forgetting the new ten makes a sum 10 too small; adding it twice makes it 10 too big. Writing all the ones under the ones gives a number far too big."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "65",
+              "text": "Ones: 9 + 7 = 16: write 6 and put 1 over the tens. The sum is 66, not 65."
+            },
+            {
+              "option": "76",
+              "text": "Tens: 4 + 1 and 1 new make 6. The sum is 66, not 76."
+            },
+            {
+              "option": "56",
+              "text": "The ones make 16: a new ten goes over the tens and must be added."
+            }
+          ],
+          "right": "66. Ones: 9 + 7 = 16: write 6 and put 1 over the tens. Tens: 4 + 1 and 1 new make 6.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              49,
+              17
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "50 + 11 = 61: the 11 ones hold a ten too."
+            },
+            {
+              "option": "60",
+              "text": "50 + 11 = 61, not 60."
+            },
+            {
+              "option": "71",
+              "text": "50 + 11 = 61, not 71."
+            }
+          ],
+          "right": "61. Tens: 30 + 20 = 50. Ones: 4 + 7 = 11. 50 + 11 = 61.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              34,
+              27
+            ],
+            "below": [
+              50,
+              11,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ones make 14. Which number goes in the small box over the tens?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "14 ones are 1 ten and 4 ones, not 2 tens."
+            },
+            {
+              "option": "10",
+              "text": "14 ones are 1 ten and 4 ones: write 1, the number of new tens."
+            },
+            {
+              "option": "4",
+              "text": "4 is written under the ones; the new ten goes on top."
+            }
+          ],
+          "right": "1. 14 ones are 1 ten and 4 ones: write 4 under the ones and 1 over the tens.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              15,
+              59
+            ],
+            "below": [],
+            "carry": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the ones digit of 17 + 35?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "7 + 5 = 12: the ones digit is 2."
+            },
+            {
+              "option": "3",
+              "text": "7 + 5 = 12: the ones digit is 2."
+            },
+            {
+              "option": "5",
+              "text": "5 is the tens digit: 17 + 35 = 52."
+            }
+          ],
+          "right": "2. 17 + 35 = 52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao adds 78 + 19 and writes 97. What did Tao do wrong?",
+          "answer": "Nothing: 97 is right",
+          "wrong": [
+            {
+              "option": "Tao forgot the new ten",
+              "text": "That would give 87, not 97."
+            },
+            {
+              "option": "Tao wrote all 17 ones under the ones",
+              "text": "That would give 817, not 97."
+            },
+            {
+              "option": "Tao added the new ten twice",
+              "text": "That would give 107, not 97."
+            }
+          ],
+          "right": "Nothing: 97 is right. 78 + 19 = 97: the ones make 17, 1 new ten and 7 ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 39 + ?8 = 97",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "39 + 68 = 97 is not true: 107, not 97. The ones make a new ten."
+            },
+            {
+              "option": "3",
+              "text": "39 + 38 = 97 is not true: 77, not 97."
+            },
+            {
+              "option": "4",
+              "text": "39 + 48 = 97 is not true: 87, not 97."
+            }
+          ],
+          "right": "5. 39 + 58 = 97."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "g2-14.1.1",
+  "number": "14.1.1",
+  "name": "Comparison word problems with measurements: how much longer or shorter?",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How much longer or shorter",
+      "text": "Compare lengths in the same unit. How much longer or shorter: take the shorter length from the longer one, or count on from the shorter to the longer. Taller and shorter heights work the same way. The answer is the difference, not one of the lengths. With four things, compare two at a time. Two steps: first find the length you need (two pieces together, or a length that is some units shorter), then compare."
+    },
+    {
+      "heading": "Example",
+      "text": "A red cord is 117 centimeters and a blue one 89: count on 1 to 90, 10 to 100, 17 to 117, so **the blue cord is 28 centimeters shorter**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The green rope is 59 feet long. The red rope is 47 feet long. How many feet shorter is the red rope?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "106",
+              "text": "\"How much shorter\" compares two lengths: subtract, do not add. Take the shorter length from the longer one: 59 − 47 = 12. The red rope is 12 feet shorter."
+            },
+            {
+              "option": "47",
+              "text": "47 is the red rope's length, not the difference. Take the shorter length from the longer one: 59 − 47 = 12. The red rope is 12 feet shorter."
+            },
+            {
+              "option": "22",
+              "text": "Subtract the tens too: 5 tens take away 4 tens. Take the shorter length from the longer one: 59 − 47 = 12. The red rope is 12 feet shorter."
+            }
+          ],
+          "right": "12. Take the shorter length from the longer one: 59 − 47 = 12. The red rope is 12 feet shorter.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 59,
+            "small": 47,
+            "ask": "diff",
+            "names": [
+              "green",
+              "red"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The red tower is 57 centimeters tall. The blue tower is 26 centimeters tall. How many centimeters taller is the red tower than the blue tower?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "To compare heights, subtract; do not add. Take the shorter height from the taller one: 57 − 26 = 31. The red tower is 31 centimeters taller."
+            },
+            {
+              "option": "57",
+              "text": "That is a height, not the difference. Take the shorter height from the taller one: 57 − 26 = 31. The red tower is 31 centimeters taller."
+            },
+            {
+              "option": "41",
+              "text": "Subtract the tens too. Take the shorter height from the taller one: 57 − 26 = 31. The red tower is 31 centimeters taller."
+            }
+          ],
+          "right": "31. Take the shorter height from the taller one: 57 − 26 = 31. The red tower is 31 centimeters taller.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The red rope is 35 meters long, the blue one 24, the green one 53 and the yellow one 65. Which two ropes differ by 29 meters?",
+          "answer": "Blue and green",
+          "wrong": [
+            {
+              "option": "Red and yellow",
+              "text": "Red and yellow: 65 − 35 = 30, not 29. Subtract the shorter from the longer, two at a time: blue and green differ by 53 − 24 = 29."
+            },
+            {
+              "option": "Green and yellow",
+              "text": "Green and yellow: 65 − 53 = 12, not 29. Subtract the shorter from the longer, two at a time: blue and green differ by 53 − 24 = 29."
+            },
+            {
+              "option": "Red and blue",
+              "text": "Red and blue: 35 − 24 = 11, not 29. Subtract the shorter from the longer, two at a time: blue and green differ by 53 − 24 = 29."
+            }
+          ],
+          "right": "Blue and green. Subtract the shorter from the longer, two at a time: blue and green differ by 53 − 24 = 29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The green rope is 87 meters long. The red rope is 58 meters long. How many meters shorter is the red rope?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "145",
+              "text": "\"How much shorter\" compares two lengths: subtract, do not add. Take the shorter length from the longer one: 87 − 58 = 29. The red rope is 29 meters shorter."
+            },
+            {
+              "option": "58",
+              "text": "58 is the red rope's length, not the difference. Take the shorter length from the longer one: 87 − 58 = 29. The red rope is 29 meters shorter."
+            },
+            {
+              "option": "31",
+              "text": "Each smaller digit was taken from the bigger one. Break a ten first. Take the shorter length from the longer one: 87 − 58 = 29. The red rope is 29 meters shorter."
+            }
+          ],
+          "right": "29. Take the shorter length from the longer one: 87 − 58 = 29. The red rope is 29 meters shorter.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The fence is 87 feet long. Two ropes, 16 feet and 28 feet long, lie end to end along it. How many feet shorter are the two ropes together than the fence?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "44 is the two ropes together. Now compare with the fence. First the two ropes together: 16 + 28 = 44. Then compare: 87 − 44 = 43."
+            },
+            {
+              "option": "71",
+              "text": "Both ropes count, not just one. First the two ropes together: 16 + 28 = 44. Then compare: 87 − 44 = 43."
+            },
+            {
+              "option": "59",
+              "text": "Both ropes count, not just one. First the two ropes together: 16 + 28 = 44. Then compare: 87 − 44 = 43."
+            }
+          ],
+          "right": "43. First the two ropes together: 16 + 28 = 44. Then compare: 87 − 44 = 43.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The red rope is 95 meters long. The blue rope is 24 meters shorter than the red rope. The green rope is 33 meters long. How many meters longer is the blue rope than the green rope?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "That compares the red rope, not the blue one. First the blue rope: 95 − 24 = 71. Then compare it with the green one: 71 − 33 = 38."
+            },
+            {
+              "option": "71",
+              "text": "71 is the blue rope's length; now compare. First the blue rope: 95 − 24 = 71. Then compare it with the green one: 71 − 33 = 38."
+            },
+            {
+              "option": "86",
+              "text": "The blue rope is shorter than the red one: subtract 24. First the blue rope: 95 − 24 = 71. Then compare it with the green one: 71 − 33 = 38."
+            }
+          ],
+          "right": "38. First the blue rope: 95 − 24 = 71. Then compare it with the green one: 71 − 33 = 38.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

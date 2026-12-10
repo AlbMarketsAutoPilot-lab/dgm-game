@@ -1,0 +1,1039 @@
+{
+  "id": "g2-13.2.3",
+  "number": "13.2.3",
+  "name": "Sort two-dimensional shapes",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Polygons",
+      "text": "A polygon is a closed shape with straight sides. A triangle has 3 sides, a quadrilateral 4, a pentagon 5, a hexagon 6. Squares, rectangles, rhombuses and trapezoids have 4 sides: they are all quadrilaterals. An open shape, or a shape with a curved line, is not a polygon."
+    },
+    {
+      "heading": "Sorting",
+      "text": "Sort polygons by what they have: their number of sides, a square corner, equal sides. A rule fits a group when every polygon in it has that and none outside it has. In two rings, the polygons where the rings cross have both; \"A but not B\" is the part of ring A outside ring B."
+    },
+    {
+      "heading": "Example",
+      "text": "Buttons in two rings, \"red\" and \"4 holes\": **a red button with 2 holes goes in the red ring only**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sort these polygons by their number of sides. Which two go in the same group?",
+          "answer": "A and B",
+          "wrong": [
+            {
+              "option": "B and C",
+              "text": "B has 6 sides and C has 4: different groups."
+            },
+            {
+              "option": "B and D",
+              "text": "B has 6 sides and D has 3: different groups."
+            },
+            {
+              "option": "C and D",
+              "text": "C has 4 sides and D has 3: different groups."
+            }
+          ],
+          "right": "A and B. Both have 6 sides: they are hexagons.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 1
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sort these polygons by their number of sides. How many go in the group of quadrilaterals?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Count only the polygons with 4 sides: 2."
+            },
+            {
+              "option": "4",
+              "text": "4 are the other polygons."
+            },
+            {
+              "option": "1",
+              "text": "Count every polygon with 4 sides: 2."
+            }
+          ],
+          "right": "2. 2 polygons have 4 sides.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 4
+              }
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sort these polygons by their number of sides. Which group has the most polygons?",
+          "answer": "Quadrilaterals",
+          "wrong": [
+            {
+              "option": "Pentagons",
+              "text": "There are 2 pentagons, and 3 quadrilaterals."
+            },
+            {
+              "option": "Triangles",
+              "text": "There is 1 triangle, and 3 quadrilaterals."
+            },
+            {
+              "option": "Hexagons",
+              "text": "There are no hexagons, and 3 quadrilaterals."
+            }
+          ],
+          "right": "Quadrilaterals. There are 3 quadrilaterals, more than any other group.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The polygons in the top row follow a rule. The polygons in the bottom row do not. What is the rule?",
+          "answer": "Over 4 sides",
+          "wrong": [
+            {
+              "option": "4 sides",
+              "text": "Not every polygon in the top row has 4 sides."
+            },
+            {
+              "option": "A square corner",
+              "text": "A polygon in the bottom row has a square corner too."
+            },
+            {
+              "option": "Equal sides",
+              "text": "Not every polygon in the top row has all sides the same length."
+            }
+          ],
+          "right": "Over 4 sides. Every polygon in the top row has more than 4 sides, and none in the bottom row has.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many polygons have 4 sides but not a square corner?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The polygons where the rings cross have a square corner too: leave them out."
+            },
+            {
+              "option": "1",
+              "text": "1 is where the rings cross: those have both."
+            },
+            {
+              "option": "5",
+              "text": "Count only the part of the \"4 sides\" ring outside the other ring."
+            }
+          ],
+          "right": "3. They are in the \"4 sides\" ring, outside the \"a square corner\" ring.",
+          "pic": {
+            "kind": "venn2",
+            "left": "4 sides",
+            "right": "a square corner",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      3
+                    ]
+                  ],
+                  "c": 3
+                },
+                "c": 3,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ]
+                  ],
+                  "c": 0
+                },
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      3,
+                      5
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "R"
+              }
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many polygons have equal sides but not 4 sides?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The polygons where the rings cross have 4 sides too: leave them out."
+            },
+            {
+              "option": "3",
+              "text": "3 are in the other ring only."
+            },
+            {
+              "option": "4",
+              "text": "Count only the part of the \"equal sides\" ring outside the other ring."
+            }
+          ],
+          "right": "1. They are in the \"equal sides\" ring, outside the \"4 sides\" ring.",
+          "pic": {
+            "kind": "venn2",
+            "left": "4 sides",
+            "right": "equal sides",
+            "items": [
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "c": 1
+                },
+                "c": 1,
+                "where": "L"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "c": 4
+                },
+                "c": 4,
+                "where": "B"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      5,
+                      3
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "R"
+              },
+              {
+                "shape": {
+                  "pts": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "c": 2
+                },
+                "c": 2,
+                "where": "O"
+              }
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

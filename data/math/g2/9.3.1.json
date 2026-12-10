@@ -1,0 +1,154 @@
+{
+  "id": "g2-9.3.1",
+  "number": "9.3.1",
+  "name": "Value of a digit - up to hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The value of a digit",
+      "text": "A digit is worth its place: in 172 the 1 is worth 100, the 7 is worth 70 and the 2 is worth 2. The digit with the greatest value is the one furthest left, not the biggest digit. The same digit in two places has two values: add them for their total, subtract to find how much more one is worth."
+    },
+    {
+      "heading": "Example",
+      "text": "In 121 the first 1 is worth 100 and the last 1 is worth 1: the first one is worth **99** more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digit in 638 has the greatest value?",
+          "answer": "The 6",
+          "wrong": [
+            {
+              "option": "All the same",
+              "text": "Each digit is worth its place. The 6 is in the hundreds place: it is worth 600. The 3 is worth 30 and the 8 is worth 8."
+            },
+            {
+              "option": "The 8",
+              "text": "The 8 is in the ones place: it is worth only 8. The 6 is in the hundreds place: it is worth 600. The 3 is worth 30 and the 8 is worth 8."
+            },
+            {
+              "option": "The 3",
+              "text": "The 3 is in the tens place: it is worth only 30. The 6 is in the hundreds place: it is worth 600. The 3 is worth 30 and the 8 is worth 8."
+            }
+          ],
+          "right": "The 6. The 6 is in the hundreds place: it is worth 600. The 3 is worth 30 and the 8 is worth 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "80 is the value of which digit in 984?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The 9 is worth 900. The 8 is in the tens place: 8 tens is 80."
+            },
+            {
+              "option": "4",
+              "text": "The 4 is worth 4. The 8 is in the tens place: 8 tens is 80."
+            },
+            {
+              "option": "80",
+              "text": "80 is the value. The question asks for the digit. The 8 is in the tens place: 8 tens is 80."
+            }
+          ],
+          "right": "8. The 8 is in the tens place: 8 tens is 80.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the total value of the two 3s in 336?",
+          "answer": "330",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That adds the digits. Each 3 is worth its place. One 3 is worth 300 and the other 30: 300 + 30 = 330."
+            },
+            {
+              "option": "33",
+              "text": "That writes the two 3s side by side. One 3 is worth 300 and the other 30: 300 + 30 = 330."
+            },
+            {
+              "option": "303",
+              "text": "Look at the place of each 3 again. One 3 is worth 300 and the other 30: 300 + 30 = 330."
+            }
+          ],
+          "right": "330. One 3 is worth 300 and the other 30: 300 + 30 = 330.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much more is the 5 in 357 worth than the 5 in 365?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The digits are the same, but their places are not. The 5 in 357 is worth 50; the 5 in 365 is worth 5. 50 − 5 = 45."
+            },
+            {
+              "option": "50",
+              "text": "50 is the value of the first 5. Take away the other. The 5 in 357 is worth 50; the 5 in 365 is worth 5. 50 − 5 = 45."
+            },
+            {
+              "option": "55",
+              "text": "That adds the values. The 5 in 357 is worth 50; the 5 in 365 is worth 5. 50 − 5 = 45."
+            }
+          ],
+          "right": "45. The 5 in 357 is worth 50; the 5 in 365 is worth 5. 50 − 5 = 45.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number has an 8 worth 80 and a 7 worth 700?",
+          "answer": "789",
+          "wrong": [
+            {
+              "option": "987",
+              "text": "In 987 the 8 is worth 80 and the 7 is worth 7."
+            },
+            {
+              "option": "798",
+              "text": "In 798 the 8 is worth 8 and the 7 is worth 700."
+            },
+            {
+              "option": "978",
+              "text": "In 978 the 8 is worth 8 and the 7 is worth 70."
+            }
+          ],
+          "right": "789. In 789 the 8 is worth 80 and the 7 is worth 700.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In 331, how much more is the first 3 worth than the last 3?",
+          "answer": "270",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The digits are the same, but their places are not. The first 3 is in the hundreds place: 300. The last 3 is in the tens place: 30. 300 − 30 = 270."
+            },
+            {
+              "option": "300",
+              "text": "300 is the value of the first 3. Take away the last one. The first 3 is in the hundreds place: 300. The last 3 is in the tens place: 30. 300 − 30 = 270."
+            },
+            {
+              "option": "330",
+              "text": "That adds the values. The first 3 is in the hundreds place: 300. The last 3 is in the tens place: 30. 300 − 30 = 270."
+            }
+          ],
+          "right": "270. The first 3 is in the hundreds place: 300. The last 3 is in the tens place: 30. 300 − 30 = 270.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

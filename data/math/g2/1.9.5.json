@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.9.5",
+  "number": "1.9.5",
+  "name": "Match word problems to addition and subtraction sentences - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Story problems",
+      "text": "Read the story and find what is known and what is asked. Joining or more than: add. Taking away, what is left or how many fewer: subtract. Write an equation with a blank for the unknown; a story with two steps needs two operations."
+    },
+    {
+      "heading": "Matching",
+      "text": "Put the numbers of the story in the order the story happens. The blank stands for what is asked. Check: put your answer in the blank; the equation must be true."
+    },
+    {
+      "heading": "Example",
+      "text": "Kai had 25, gave some away and has 21: 25 − ___ = 21 matches; it is **4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 13 marbles in a jar. Kai takes out 4. How many marbles are still in the jar? Which equation matches the story?",
+          "answer": "13 − 4 = ___",
+          "wrong": [
+            {
+              "option": "___ − 4 = 13",
+              "text": "With this equation the answer would be 17, and that does not fit the story. Take away the 4."
+            },
+            {
+              "option": "___ − 13 = 4",
+              "text": "With this equation the answer would be 17, and that does not fit the story. Take away the 4."
+            },
+            {
+              "option": "13 + 4 = ___",
+              "text": "With this equation the answer would be 17, and that does not fit the story. Take away the 4."
+            }
+          ],
+          "right": "13 − 4 = ___. Take away the 4: 13 − 4 = 9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There were 13 kites on the table. Some fell on the floor. 8 are still on the table. How many kites fell? Which equation matches the story?",
+          "answer": "13 − ___ = 8",
+          "wrong": [
+            {
+              "option": "8 + 13 = ___",
+              "text": "With this equation the answer would be 21, and that does not fit the story. What fell and what is still there make 13."
+            },
+            {
+              "option": "13 + 8 = ___",
+              "text": "With this equation the answer would be 21, and that does not fit the story. What fell and what is still there make 13."
+            },
+            {
+              "option": "___ − 8 = 13",
+              "text": "With this equation the answer would be 21, and that does not fit the story. What fell and what is still there make 13."
+            }
+          ],
+          "right": "13 − ___ = 8. What fell and what is still there make 13: 13 − 5 = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea buys 9 kites at the market. Now Lea has 16. How many kites did Lea have before? Which equation matches the story?",
+          "answer": "___ + 9 = 16",
+          "wrong": [
+            {
+              "option": "16 + 9 = ___",
+              "text": "With this equation the answer would be 25, and that does not fit the story. Take away the 9 bought."
+            },
+            {
+              "option": "___ − 9 = 16",
+              "text": "With this equation the answer would be 25, and that does not fit the story. Take away the 9 bought."
+            },
+            {
+              "option": "___ − 16 = 9",
+              "text": "With this equation the answer would be 25, and that does not fit the story. Take away the 9 bought."
+            }
+          ],
+          "right": "___ + 9 = 16. Take away the 9 bought: 7 + 9 = 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 9 red paper boats and 7 blue paper boats. Tao has 5 paper boats. How many more paper boats does Mei have than Tao? Which equation matches the story?",
+          "answer": "9 + 7 − 5 = ___",
+          "wrong": [
+            {
+              "option": "9 + 7 = ___",
+              "text": "With this equation the answer would be 16, and that does not fit the story. Two steps: Mei's paper boats in all, then compare."
+            },
+            {
+              "option": "9 − 7 + 5 = ___",
+              "text": "With this equation the answer would be 7, and that does not fit the story. Two steps: Mei's paper boats in all, then compare."
+            },
+            {
+              "option": "9 + 5 = ___",
+              "text": "With this equation the answer would be 14, and that does not fit the story. Two steps: Mei's paper boats in all, then compare."
+            }
+          ],
+          "right": "9 + 7 − 5 = ___. Two steps: Mei's paper boats in all, then compare: 9 + 7 − 5 = 11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 8 stamps. Sam gets 7 more, then gives 9 to Ana. How many stamps does Sam have now? Which equation matches the story?",
+          "answer": "8 + 7 − 9 = ___",
+          "wrong": [
+            {
+              "option": "8 + 9 − 7 = ___",
+              "text": "With this equation the answer would be 10, and that does not fit the story. Two steps, add then take away."
+            },
+            {
+              "option": "8 − 7 + 9 = ___",
+              "text": "With this equation the answer would be 10, and that does not fit the story. Two steps, add then take away."
+            },
+            {
+              "option": "8 + 7 + 9 = ___",
+              "text": "With this equation the answer would be 24, and that does not fit the story. Two steps, add then take away."
+            }
+          ],
+          "right": "8 + 7 − 9 = ___. Two steps, add then take away: 8 + 7 − 9 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 17 kites. Ana gives 9 to Tao and 3 to Sam. How many kites does Ana have left? Which equation matches the story?",
+          "answer": "17 − 9 − 3 = ___",
+          "wrong": [
+            {
+              "option": "17 + 9 − 3 = ___",
+              "text": "With this equation the answer would be 23, and that does not fit the story. Take away both."
+            },
+            {
+              "option": "9 + 3 = ___",
+              "text": "With this equation the answer would be 12, and that does not fit the story. Take away both."
+            },
+            {
+              "option": "9 − 3 = ___",
+              "text": "With this equation the answer would be 6, and that does not fit the story. Take away both."
+            }
+          ],
+          "right": "17 − 9 − 3 = ___. Take away both: 17 − 9 − 3 = 5."
+        }
+      ]
+    }
+  ]
+}

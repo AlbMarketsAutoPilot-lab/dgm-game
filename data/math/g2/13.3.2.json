@@ -1,0 +1,340 @@
+{
+  "id": "g2-13.3.2",
+  "number": "13.3.2",
+  "name": "Equal sides",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal sides",
+      "text": "Sides are equal when they are the same length. On dot paper a unit is the space between two dots next to each other: count the units along a side. A rectangle's opposite sides are equal. When all the sides are equal, count by the length of one side, once for each side; to find one side, count by it until you reach the whole length."
+    },
+    {
+      "heading": "Example",
+      "text": "A stop sign has 8 equal sides of 12 inches: count by 12s, **96 inches in all**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many sides of this polygon are 1 unit long?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Count the spaces between the dots along each side: 4, 1, 4, 1. 2 sides are 1 unit long."
+            },
+            {
+              "option": "4",
+              "text": "Not every side is 1 long. Count the spaces between the dots along each side: 4, 1, 4, 1. 2 sides are 1 unit long."
+            },
+            {
+              "option": "1",
+              "text": "Count the spaces between the dots along each side: 4, 1, 4, 1. 2 sides are 1 unit long."
+            }
+          ],
+          "right": "2. Count the spaces between the dots along each side: 4, 1, 4, 1. 2 sides are 1 unit long.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "c": 5
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polygon has all its sides the same length?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "Its sides are not all the same length: compare them across the dots."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Its sides are not all the same length: compare them across the dots."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "Its sides are not all the same length: compare them across the dots."
+            }
+          ],
+          "right": "the green shape. All its 4 sides are equal: each one goes across the same number of dots.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A triangle has 3 equal sides. Each side is 2 inches long. How many inches long are all its sides together?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Do not add 3 and 2. 3 sides, 2 inches each: count by 2s, 2, 4, 6."
+            },
+            {
+              "option": "4",
+              "text": "One side was missed. 3 sides, 2 inches each: count by 2s, 2, 4, 6."
+            },
+            {
+              "option": "8",
+              "text": "There are 3 sides, not 4. 3 sides, 2 inches each: count by 2s, 2, 4, 6."
+            }
+          ],
+          "right": "6. 3 sides, 2 inches each: count by 2s, 2, 4, 6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many sides of this polygon are 1 unit long?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count the spaces between the dots along each side: 3, 1, 1, 1, 4, 2. 3 sides are 1 unit long."
+            },
+            {
+              "option": "6",
+              "text": "Not every side is 1 long. Count the spaces between the dots along each side: 3, 1, 1, 1, 4, 2. 3 sides are 1 unit long."
+            },
+            {
+              "option": "2",
+              "text": "Count the spaces between the dots along each side: 3, 1, 1, 1, 4, 2. 3 sides are 1 unit long."
+            }
+          ],
+          "right": "3. Count the spaces between the dots along each side: 3, 1, 1, 1, 4, 2. 3 sides are 1 unit long.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "c": 5
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A triangle has 3 equal sides. All its sides together are 18 inches long. How many inches long is each side?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Do not take 3 away from 18. Count by 6s, once for each of the 3 sides: 6, 12, 18. Each side is 6 inches."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of sides. Count by 6s, once for each of the 3 sides: 6, 12, 18. Each side is 6 inches."
+            },
+            {
+              "option": "7",
+              "text": "3 sides of 7 inches make 21, not 18. Count by 6s, once for each of the 3 sides: 6, 12, 18. Each side is 6 inches."
+            }
+          ],
+          "right": "6. Count by 6s, once for each of the 3 sides: 6, 12, 18. Each side is 6 inches.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many units long are all the sides of this rectangle together?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "A rectangle has 4 sides, not 2. A rectangle's opposite sides are equal: 3, 2, 3 and 2, so 5, 8, 10."
+            },
+            {
+              "option": "12",
+              "text": "Its sides are not all 3 long. A rectangle's opposite sides are equal: 3, 2, 3 and 2, so 5, 8, 10."
+            },
+            {
+              "option": "8",
+              "text": "A rectangle's opposite sides are equal: 3, 2, 3 and 2, so 5, 8, 10."
+            }
+          ],
+          "right": "10. A rectangle's opposite sides are equal: 3, 2, 3 and 2, so 5, 8, 10.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "c": 5
+            }
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

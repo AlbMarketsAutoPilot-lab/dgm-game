@@ -1,0 +1,155 @@
+{
+  "id": "g2-8.4.2",
+  "number": "8.4.2",
+  "name": "Add and subtract money - up to $100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding and subtracting money",
+      "text": "Add and subtract amounts like other numbers, and write ¢ or $ with each one. When the ones make 10 or more, make a new ten; when the ones are too few, break a ten. From 100, count up to the next ten, then to 100. With three amounts, add two, then the third. A blank: use the other operation."
+    },
+    {
+      "heading": "Example",
+      "text": "$120 + $135 = **$255**, and $255 − $135 = $120 checks it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "$68 + $13 = ___",
+          "answer": "$81",
+          "wrong": [
+            {
+              "option": "$71",
+              "text": "The ones make a new ten: add it to the tens. $68 + $13 = $81, not $71."
+            },
+            {
+              "option": "$91",
+              "text": "With $91: $68 + $13 = $81, not $91."
+            },
+            {
+              "option": "$82",
+              "text": "With $82: $68 + $13 = $81, not $82."
+            }
+          ],
+          "right": "$81. Add the ones, make a ten, then add the tens. $68 + $13 = $81.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "$75 − $57 = ___",
+          "answer": "$18",
+          "wrong": [
+            {
+              "option": "$22",
+              "text": "Break a ten: 5 ones are too few to take 7. $75 − $57 = $18, not $22."
+            },
+            {
+              "option": "$23",
+              "text": "With $23: $75 − $57 = $18, not $23."
+            },
+            {
+              "option": "$19",
+              "text": "With $19: $75 − $57 = $18, not $19."
+            }
+          ],
+          "right": "$18. Break a ten when the ones are too few. $75 − $57 = $18.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "$100 − $55 = ___",
+          "answer": "$45",
+          "wrong": [
+            {
+              "option": "$55",
+              "text": "100 has no ones: count up from the number to 100. $100 − $55 = $45, not $55."
+            },
+            {
+              "option": "$46",
+              "text": "With $46: $100 − $55 = $45, not $46."
+            },
+            {
+              "option": "$50",
+              "text": "With $50: $100 − $55 = $45, not $50."
+            }
+          ],
+          "right": "$45. Count up to the next ten, then to 100. $100 − $55 = $45.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "$29 + $22 + $25 = ___",
+          "answer": "$76",
+          "wrong": [
+            {
+              "option": "$51",
+              "text": "That adds only the first two amounts. $29 + $22 + $25 = $76, not $51."
+            },
+            {
+              "option": "$66",
+              "text": "With $66: $29 + $22 + $25 = $76, not $66."
+            },
+            {
+              "option": "$75",
+              "text": "With $75: $29 + $22 + $25 = $76, not $75."
+            }
+          ],
+          "right": "$76. Add two amounts, then the third. $29 + $22 + $25 = $76.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + $64 = $83",
+          "answer": "$19",
+          "wrong": [
+            {
+              "option": "$83",
+              "text": "That copies the total; the blank is a part of it. $83 + $64 = $147, not $83."
+            },
+            {
+              "option": "$18",
+              "text": "With $18: $18 + $64 = $82, not $83."
+            },
+            {
+              "option": "$20",
+              "text": "With $20: $20 + $64 = $84, not $83."
+            }
+          ],
+          "right": "$19. Take the known part from the total. $19 + $64 = $83.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "$33 + $35 + $28 = ___",
+          "answer": "$96",
+          "wrong": [
+            {
+              "option": "$68",
+              "text": "That adds only the first two amounts. $33 + $35 + $28 = $96, not $68."
+            },
+            {
+              "option": "$86",
+              "text": "With $86: $33 + $35 + $28 = $96, not $86."
+            },
+            {
+              "option": "$97",
+              "text": "With $97: $33 + $35 + $28 = $96, not $97."
+            }
+          ],
+          "right": "$96. Add two amounts, then the third. $33 + $35 + $28 = $96.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

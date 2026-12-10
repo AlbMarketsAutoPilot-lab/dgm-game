@@ -1,0 +1,155 @@
+{
+  "id": "g2-1.8.3",
+  "number": "1.8.3",
+  "name": "Balance addition and subtraction equations - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Balance",
+      "text": "An equation is like a balance: both sides must be the same. Work out the side you can, then find the missing number on the other side."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 5 = ___ + 20 + 2: the left is 26, so **4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "3 + 9 = ___ + 4 + 6",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the left side; 4 and 6 are already on the right. 3 + 9 = 12, but 12 + 4 + 6 = 22."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 3 + 9 = 12, but 5 + 4 + 6 = 15."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 3 + 9 = 12, but 3 + 4 + 6 = 13."
+            }
+          ],
+          "right": "2. 3 + 9 = 12, and 4 + 6 = 10. 3 + 9 = 12 and 2 + 4 + 6 = 12: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "13 − 6 = ___ + 2 − 3",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the left side; the right side also adds 2 and takes 3. 13 − 6 = 7, but 7 + 2 − 3 = 6."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 13 − 6 = 7, but 5 + 2 − 3 = 4."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 13 − 6 = 7, but 6 + 2 − 3 = 5."
+            }
+          ],
+          "right": "8. 13 − 6 = 7. 13 − 6 = 7 and 8 + 2 − 3 = 7: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ − 4 = 3 + 5 + 3",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Add back the number taken away. 7 − 4 = 3, but 3 + 5 + 3 = 11."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 14 − 4 = 10, but 3 + 5 + 3 = 11."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 12 − 4 = 8, but 3 + 5 + 3 = 11."
+            }
+          ],
+          "right": "15. The right side makes 11; 11 + 4 = 15. 15 − 4 = 11 and 3 + 5 + 3 = 11: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 + 6 − 6 = 20 − ___",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the left side; find what takes 20 down to it. 7 + 6 − 6 = 7, but 20 − 7 = 13."
+            },
+            {
+              "option": "10",
+              "text": "With 10: 7 + 6 − 6 = 7, but 20 − 10 = 10."
+            },
+            {
+              "option": "11",
+              "text": "With 11: 7 + 6 − 6 = 7, but 20 − 11 = 9."
+            }
+          ],
+          "right": "13. The left side makes 7; 20 − 13 = 7. 7 + 6 − 6 = 7 and 20 − 13 = 7: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "15 − 7 + ___ = 6 + 3 + 5",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "14 is the right side; 15 − 7 is already on the left. 15 − 7 + 14 = 22, but 6 + 3 + 5 = 14."
+            },
+            {
+              "option": "4",
+              "text": "With 4: 15 − 7 + 4 = 12, but 6 + 3 + 5 = 14."
+            },
+            {
+              "option": "9",
+              "text": "With 9: 15 − 7 + 9 = 17, but 6 + 3 + 5 = 14."
+            }
+          ],
+          "right": "6. 15 − 7 = 8, and the right side makes 14. 15 − 7 + 6 = 14 and 6 + 3 + 5 = 14: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 5 − 3 = 16 − 4 − 5",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the right side; the left side still adds 5 and takes 3. 7 + 5 − 3 = 9, but 16 − 4 − 5 = 7."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 3 + 5 − 3 = 5, but 16 − 4 − 5 = 7."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 6 + 5 − 3 = 8, but 16 − 4 − 5 = 7."
+            }
+          ],
+          "right": "5. The right side makes 7. 5 + 5 − 3 = 7 and 16 − 4 − 5 = 7: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

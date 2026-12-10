@@ -1,0 +1,221 @@
+{
+  "id": "g2-1.10.3",
+  "number": "1.10.3",
+  "name": "Write subtraction sentences to describe pictures - up to 18",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtraction pictures",
+      "text": "Crossed out things are taken away. All of them minus those crossed out is what is left; all minus what is left is what was crossed out. Two kinds of things give two subtractions from the whole."
+    },
+    {
+      "heading": "Is it right?",
+      "text": "To decide, work out each side or each way. Say why: give the numbers each one makes. An equation fits a picture when it is true and uses the picture's numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "25 things, 4 crossed out: 25 − 4 = 21 and 25 − 21 = **4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two subtraction equations describe the picture?",
+          "answer": "13 − 9 = 4 and 13 − 4 = 9",
+          "wrong": [
+            {
+              "option": "13 − 4 = 9 and 9 − 4 = 5",
+              "text": "9 − 4 does not start from all 13."
+            },
+            {
+              "option": "13 − 9 = 4 and 13 − 4 = 10",
+              "text": "13 − 4 = 9, not 10."
+            },
+            {
+              "option": "14 − 9 = 5 and 13 − 4 = 9",
+              "text": "There are 13 in all, not 14."
+            }
+          ],
+          "right": "13 − 9 = 4 and 13 − 4 = 9. All 13 take away the 9 stars leaves the 4 lanterns, and the other way.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "b": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does NOT describe the picture?",
+          "answer": "12 − 5 = 7",
+          "wrong": [
+            {
+              "option": "12 − 8 = 4",
+              "text": "It describes the picture: it uses 12, 4 and 8."
+            },
+            {
+              "option": "4 + 8 = 12",
+              "text": "It describes the picture: it uses 12, 4 and 8."
+            },
+            {
+              "option": "8 = 12 − 4",
+              "text": "It describes the picture: it uses 12, 4 and 8."
+            }
+          ],
+          "right": "12 − 5 = 7. It is true, but 4 are crossed out, not 5.",
+          "pic": {
+            "kind": "away",
+            "t": "heart",
+            "n": 12,
+            "k": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Then 5 more are crossed out. Which equation tells how many there are now?",
+          "answer": "13 − 3 − 5 = 5",
+          "wrong": [
+            {
+              "option": "13 − 5 = 8",
+              "text": "It leaves out the 3 crossed out in the picture."
+            },
+            {
+              "option": "13 − 3 = 11",
+              "text": "It is false: 13 − 3 = 10."
+            },
+            {
+              "option": "13 − 3 = 10",
+              "text": "That is only the picture; the 5 more still go."
+            }
+          ],
+          "right": "13 − 3 − 5 = 5. 13 − 3 = 10, then 5 more go.",
+          "pic": {
+            "kind": "away",
+            "t": "coin",
+            "n": 13,
+            "k": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Then 2 of them come back. Which equation tells how many there are now?",
+          "answer": "15 − 10 + 2 = 7",
+          "wrong": [
+            {
+              "option": "15 − 10 − 2 = 3",
+              "text": "They come back: add 2."
+            },
+            {
+              "option": "15 − 10 = 5",
+              "text": "That is only the picture; the 2 more still come back."
+            },
+            {
+              "option": "15 − 10 = 6",
+              "text": "It is false: 15 − 10 = 5."
+            }
+          ],
+          "right": "15 − 10 + 2 = 7. 15 − 10 = 5, then 2 come back.",
+          "pic": {
+            "kind": "away",
+            "t": "mooncake",
+            "n": 15,
+            "k": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam writes 18 − 4 = 14 for the picture. Lea writes 14 + 4 = 18. Who is right?",
+          "answer": "Both are right",
+          "wrong": [
+            {
+              "option": "Only Sam",
+              "text": "18 − 4 = 14 fits the picture, and 14 + 4 = 18 fits it."
+            },
+            {
+              "option": "Only Lea",
+              "text": "18 − 4 = 14 fits the picture, and 14 + 4 = 18 fits it."
+            },
+            {
+              "option": "Neither is right",
+              "text": "18 − 4 = 14 fits the picture, and 14 + 4 = 18 fits it."
+            }
+          ],
+          "right": "Both are right. 18 − 4 = 14 fits the picture, and 14 + 4 = 18 fits it.",
+          "pic": {
+            "kind": "away",
+            "t": "heart",
+            "n": 18,
+            "k": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two subtraction equations describe the picture?",
+          "answer": "17 − 9 = 8 and 17 − 8 = 9",
+          "wrong": [
+            {
+              "option": "17 − 9 = 8 and 17 − 8 = 10",
+              "text": "17 − 8 = 9, not 10."
+            },
+            {
+              "option": "17 − 9 = 8 and 8 + 9 = 17",
+              "text": "8 + 9 = 17 is an addition."
+            },
+            {
+              "option": "17 − 8 = 9 and 9 − 8 = 1",
+              "text": "9 − 8 does not start from all 17."
+            }
+          ],
+          "right": "17 − 9 = 8 and 17 − 8 = 9. All 17 take away the 9 stars leaves the 8 mooncakes, and the other way.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star",
+              "star"
+            ],
+            "b": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

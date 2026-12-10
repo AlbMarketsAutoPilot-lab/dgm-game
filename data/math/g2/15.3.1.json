@@ -1,0 +1,326 @@
+{
+  "id": "g2-15.3.1",
+  "number": "15.3.1",
+  "name": "Convert between bar graphs and tables",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar graphs",
+      "text": "A bar graph has one bar for each kind; read where the bar ends on the scale. When the scale counts by 2, a bar ending halfway between two numbers shows the odd number between them."
+    },
+    {
+      "heading": "Tables and tally charts",
+      "text": "A table gives each kind its number. A tally chart uses marks: each bundle is 5, then count on by ones. A bar graph, a table and a tally chart of the same votes show the same number for each kind."
+    },
+    {
+      "heading": "Example",
+      "text": "A kite bar that ends halfway between 20 and 22 is **21 kites** in the table. A tally of 4 bundles and 3 marks is 20 and 3 more: **23 boats**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows how the class voted for a favorite sport. Kai makes a table of the votes. Which number goes next to Tennis?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is another bar. The tennis bar ends at the line for 7."
+            },
+            {
+              "option": "4",
+              "text": "4 is another bar. The tennis bar ends at the line for 7."
+            },
+            {
+              "option": "8",
+              "text": "8 is another bar. The tennis bar ends at the line for 7."
+            }
+          ],
+          "right": "7. The tennis bar ends at the line for 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Biking",
+              "Tennis",
+              "Running",
+              "Swimming"
+            ],
+            "vals": [
+              4,
+              7,
+              8,
+              5
+            ],
+            "max": 10,
+            "by": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao's table of votes for a favorite sport: swimming 5, running 8 and biking 4. Which bar graph shows the same votes?",
+          "answer": "Swimming 5, Running 8, Biking 4",
+          "wrong": [
+            {
+              "option": "Swimming 5, Running 8, Biking 2",
+              "text": "In this graph the biking bar ends at 2, but biking got 4 votes. Check each bar against the table."
+            },
+            {
+              "option": "Swimming 8, Running 5, Biking 4",
+              "text": "In this graph the swimming bar ends at 8, but swimming got 5 votes. Check each bar against the table."
+            },
+            {
+              "option": "Swimming 5, Running 4, Biking 8",
+              "text": "In this graph the running bar ends at 4, but running got 8 votes. Check each bar against the table."
+            }
+          ],
+          "right": "Swimming 5, Running 8, Biking 4. Every bar ends at its number. Check each bar against the table.",
+          "optionPics": {
+            "Swimming 5, Running 8, Biking 4": {
+              "kind": "bars",
+              "labels": [
+                "Swimming",
+                "Running",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                8,
+                4
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Swimming 5, Running 8, Biking 2": {
+              "kind": "bars",
+              "labels": [
+                "Swimming",
+                "Running",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                8,
+                2
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Swimming 8, Running 5, Biking 4": {
+              "kind": "bars",
+              "labels": [
+                "Swimming",
+                "Running",
+                "Biking"
+              ],
+              "vals": [
+                8,
+                5,
+                4
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Swimming 5, Running 4, Biking 8": {
+              "kind": "bars",
+              "labels": [
+                "Swimming",
+                "Running",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                4,
+                8
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows how the class voted for a favorite fruit. Mei made a table from it: grapes 13, plums 11, apples 3 and peaches 6. Which number in the table is wrong?",
+          "answer": "Apples",
+          "wrong": [
+            {
+              "option": "Grapes",
+              "text": "The grapes bar ends at 13, and the table says the same. The apples bar ends at 4, but the table says 3."
+            },
+            {
+              "option": "Plums",
+              "text": "The plums bar ends at 11, and the table says the same. The apples bar ends at 4, but the table says 3."
+            },
+            {
+              "option": "Peaches",
+              "text": "The peaches bar ends at 6, and the table says the same. The apples bar ends at 4, but the table says 3."
+            }
+          ],
+          "right": "Apples. The apples bar ends at 4, but the table says 3.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Grapes",
+              "Plums",
+              "Apples",
+              "Peaches"
+            ],
+            "vals": [
+              13,
+              11,
+              4,
+              6
+            ],
+            "max": 14,
+            "by": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows how the class voted for a favorite fruit. Lea turns it into a table. Which number goes next to Plums in the table?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Each bundle is 5, not 1. 1 bundle of 5 makes 5, and 2 more make 7."
+            },
+            {
+              "option": "6",
+              "text": "The mark across a bundle counts too. 1 bundle of 5 makes 5, and 2 more make 7."
+            },
+            {
+              "option": "5",
+              "text": "Count the marks after the bundles too. 1 bundle of 5 makes 5, and 2 more make 7."
+            }
+          ],
+          "right": "7. 1 bundle of 5 makes 5, and 2 more make 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Fruit",
+              "Tally"
+            ],
+            "rows": [
+              [
+                "Grapes",
+                11
+              ],
+              [
+                "Apples",
+                16
+              ],
+              [
+                "Pears",
+                13
+              ],
+              [
+                "Plums",
+                7
+              ]
+            ],
+            "marks": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows how the class voted for a favorite fruit. Mei makes a table of the votes. Which number goes next to Grapes?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the number below the end of the bar. The grapes bar ends halfway between 8 and 10: that is 9."
+            },
+            {
+              "option": "10",
+              "text": "10 is the number above the end of the bar. The grapes bar ends halfway between 8 and 10: that is 9."
+            },
+            {
+              "option": "14",
+              "text": "14 is another bar. The grapes bar ends halfway between 8 and 10: that is 9."
+            }
+          ],
+          "right": "9. The grapes bar ends halfway between 8 and 10: that is 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Plums",
+              "Grapes",
+              "Pears",
+              "Apples"
+            ],
+            "vals": [
+              11,
+              9,
+              14,
+              12
+            ],
+            "max": 16,
+            "by": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "44 children voted for a favorite fruit. The table lost the number for peaches. Up to which number does the peaches bar go?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is the numbers you can see, added. The numbers you can see make 30; 44 − 30 = 14."
+            },
+            {
+              "option": "44",
+              "text": "That is all the votes. The numbers you can see make 30; 44 − 30 = 14."
+            },
+            {
+              "option": "13",
+              "text": "13 is the number for plums. The numbers you can see make 30; 44 − 30 = 14."
+            }
+          ],
+          "right": "14. The numbers you can see make 30; 44 − 30 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Fruit",
+              "Votes"
+            ],
+            "rows": [
+              [
+                "Peaches",
+                14
+              ],
+              [
+                "Plums",
+                13
+              ],
+              [
+                "Apples",
+                10
+              ],
+              [
+                "Grapes",
+                7
+              ]
+            ],
+            "ask": 0
+          }
+        }
+      ]
+    }
+  ]
+}

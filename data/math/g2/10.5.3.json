@@ -1,0 +1,154 @@
+{
+  "id": "g2-10.5.3",
+  "number": "10.5.3",
+  "name": "Addition with three-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding to 1,000",
+      "text": "Use the way you like: blocks, a number line, expanded form or columns. Add the ones, the tens and the hundreds, and make a new ten or a new hundred when a place has 10 or more. With three numbers, add two, then the third. To find two numbers with a sum, add each pair."
+    },
+    {
+      "heading": "Example",
+      "text": "149 + 176: 15 ones, 12 tens with the new ten, 3 hundreds with the new hundred: **3 hundreds, 2 tens and 5 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "243 + 151 = ___",
+          "answer": "394",
+          "wrong": [
+            {
+              "option": "404",
+              "text": "There is no new ten: the ones make only 4. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            },
+            {
+              "option": "494",
+              "text": "There is no new hundred: the tens make only 9 tens. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            },
+            {
+              "option": "395",
+              "text": "Check each step again. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394."
+            }
+          ],
+          "right": "394. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "859 + 27 = ___",
+          "answer": "886",
+          "wrong": [
+            {
+              "option": "876",
+              "text": "The ones make 16: that is a new ten. Add it to the tens. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 8. So 886."
+            },
+            {
+              "option": "986",
+              "text": "There is no new hundred: the tens make only 8 tens. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 8. So 886."
+            },
+            {
+              "option": "887",
+              "text": "Check each step again. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 8. So 886."
+            }
+          ],
+          "right": "886. Ones: 9 + 7 = 16, a new ten and 6 ones. Tens: 1 + 5 + 2 = 8. Hundreds: 8. So 886.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "582 + 124 = ___",
+          "answer": "706",
+          "wrong": [
+            {
+              "option": "606",
+              "text": "The tens make 10 tens: that is a new hundred. Add it to the hundreds. Ones: 2 + 4 = 6. Tens: 8 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 5 + 1 = 7. So 706."
+            },
+            {
+              "option": "716",
+              "text": "There is no new ten: the ones make only 6. Ones: 2 + 4 = 6. Tens: 8 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 5 + 1 = 7. So 706."
+            },
+            {
+              "option": "707",
+              "text": "Check each step again. Ones: 2 + 4 = 6. Tens: 8 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 5 + 1 = 7. So 706."
+            }
+          ],
+          "right": "706. Ones: 2 + 4 = 6. Tens: 8 + 2 = 10, a new hundred and 0 tens. Hundreds: 1 + 5 + 1 = 7. So 706.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "456 + 237 + 37 = ___",
+          "answer": "730",
+          "wrong": [
+            {
+              "option": "693",
+              "text": "The 37 is left out. 456 + 237 = 693, then 693 + 37 = 730."
+            },
+            {
+              "option": "720",
+              "text": "The ones make a new ten. 456 + 237 = 693, then 693 + 37 = 730."
+            },
+            {
+              "option": "630",
+              "text": "Count the hundreds again. 456 + 237 = 693, then 693 + 37 = 730."
+            }
+          ],
+          "right": "730. 456 + 237 = 693, then 693 + 37 = 730.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "332 + 199 = ___",
+          "answer": "531",
+          "wrong": [
+            {
+              "option": "421",
+              "text": "Both new places are left out: 10 ones make a new ten, and 10 tens make a new hundred. Ones: 2 + 9 = 11, a new ten and 1 one. Tens: 1 + 3 + 9 = 13, a new hundred and 3 tens. Hundreds: 1 + 3 + 1 = 5. So 531."
+            },
+            {
+              "option": "521",
+              "text": "The ones make 11: that is a new ten. Add it to the tens. Ones: 2 + 9 = 11, a new ten and 1 one. Tens: 1 + 3 + 9 = 13, a new hundred and 3 tens. Hundreds: 1 + 3 + 1 = 5. So 531."
+            },
+            {
+              "option": "431",
+              "text": "The tens make 13 tens: that is a new hundred. Add it to the hundreds. Ones: 2 + 9 = 11, a new ten and 1 one. Tens: 1 + 3 + 9 = 13, a new hundred and 3 tens. Hundreds: 1 + 3 + 1 = 5. So 531."
+            }
+          ],
+          "right": "531. Ones: 2 + 9 = 11, a new ten and 1 one. Tens: 1 + 3 + 9 = 13, a new hundred and 3 tens. Hundreds: 1 + 3 + 1 = 5. So 531.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two numbers add up to 423?",
+          "answer": "228 and 195",
+          "wrong": [
+            {
+              "option": "238 and 295",
+              "text": "238 + 295 = 533, not 423."
+            },
+            {
+              "option": "228 and 185",
+              "text": "228 + 185 = 413, not 423."
+            },
+            {
+              "option": "128 and 195",
+              "text": "128 + 195 = 323, not 423."
+            }
+          ],
+          "right": "228 and 195. Ones: 8 + 5 = 13, a new ten and 3 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 2 + 1 = 4. So 423."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g2-8.5.1",
+  "number": "8.5.1",
+  "name": "Exchanging money II",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Trading money",
+      "text": "A trade gives money worth the same amount. Find the value first, then count by the value of the new coin or bill: by 5s, by 10s, by 25s. When part of the trade is given, take it away first. The fewest coins or bills: take the biggest first."
+    },
+    {
+      "heading": "Dollars in coins",
+      "text": "$1 is 4 quarters, 10 dimes or 2 half dollars. For more dollars, count the groups: $7 is 7 groups of 4 quarters, 28 quarters."
+    },
+    {
+      "heading": "Example",
+      "text": "$150 in $10 bills: count by 10s to 150, so **15** bills."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many $10 bills make $30?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the dollars, not the bills. Count by 10s to 30: that is 3 bills."
+            },
+            {
+              "option": "4",
+              "text": "Count by 10s to 30: that is 3 bills."
+            },
+            {
+              "option": "2",
+              "text": "Count by 10s to 30: that is 3 bills."
+            }
+          ],
+          "right": "3. Count by 10s to 30: that is 3 bills."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many $10 bills can you trade for 1 $50 bill and 2 $20 bills?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how many bills you give. 1 $50 bill and 2 $20 bills make $90. Count by 10s to 90: 9 bills."
+            },
+            {
+              "option": "90",
+              "text": "90 is the dollars. 1 $50 bill and 2 $20 bills make $90. Count by 10s to 90: 9 bills."
+            },
+            {
+              "option": "10",
+              "text": "1 $50 bill and 2 $20 bills make $90. Count by 10s to 90: 9 bills."
+            }
+          ],
+          "right": "9. 1 $50 bill and 2 $20 bills make $90. Count by 10s to 90: 9 bills."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam trades a $50 bill for 1 $20 bill and 2 $10 bills and some $5 bills. How many $5 bills does Sam get?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is for the whole $50; Sam also gets 1 $20 bill and 2 $10 bills. 1 $20 bill and 2 $10 bills make $40, so $10 is left: 2 $5 bills."
+            },
+            {
+              "option": "3",
+              "text": "1 $20 bill and 2 $10 bills make $40, so $10 is left: 2 $5 bills."
+            },
+            {
+              "option": "1",
+              "text": "1 $20 bill and 2 $10 bills make $40, so $10 is left: 2 $5 bills."
+            }
+          ],
+          "right": "2. 1 $20 bill and 2 $10 bills make $40, so $10 is left: 2 $5 bills."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many half dollars make $4?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 half dollars make only $1. $1 is 2 half dollars, so $4 is 4 groups of 2: 2 + 2 + 2 + 2 = 8."
+            },
+            {
+              "option": "4",
+              "text": "4 is the dollars, not the half dollars. $1 is 2 half dollars, so $4 is 4 groups of 2: 2 + 2 + 2 + 2 = 8."
+            },
+            {
+              "option": "10",
+              "text": "Check it again. $1 is 2 half dollars, so $4 is 4 groups of 2: 2 + 2 + 2 + 2 = 8."
+            }
+          ],
+          "right": "8. $1 is 2 half dollars, so $4 is 4 groups of 2: 2 + 2 + 2 + 2 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei trades 14 $5 bills for the fewest bills possible. Which bills does Mei get?",
+          "answer": "1 $50 bill and 1 $20 bill",
+          "wrong": [
+            {
+              "option": "2 $20 bills and 3 $10 bills",
+              "text": "2 $20 bills and 3 $10 bills make $70 too, but that is 5 bills; the fewest is 2."
+            },
+            {
+              "option": "3 $20 bills and 1 $10 bill",
+              "text": "3 $20 bills and 1 $10 bill make $70 too, but that is 4 bills; the fewest is 2."
+            },
+            {
+              "option": "1 $50 bill, 1 $20 bill and 1 $10 bill",
+              "text": "1 $50 bill, 1 $20 bill and 1 $10 bill make $80, not $70."
+            }
+          ],
+          "right": "1 $50 bill and 1 $20 bill. 14 $5 bills make $70. Take the biggest bills first: $50, $70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao trades 4 $10 bills for $5 bills. How many $5 bills does Tao get?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 is the dollars. 4 $10 bills make $40. Count by 5s to 40: 8 bills."
+            },
+            {
+              "option": "4",
+              "text": "Those would be $10 bills. 4 $10 bills make $40. Count by 5s to 40: 8 bills."
+            },
+            {
+              "option": "9",
+              "text": "4 $10 bills make $40. Count by 5s to 40: 8 bills."
+            }
+          ],
+          "right": "8. 4 $10 bills make $40. Count by 5s to 40: 8 bills."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "g2-16.7.1",
+  "number": "16.7.1",
+  "name": "Subtract from three-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial differences",
+      "text": "Take the hundreds from the hundreds, the tens from the tens and the ones from the ones. With no broken ten or hundred, every top digit is the bigger one. Two steps: take away one number, then the next."
+    },
+    {
+      "heading": "Estimate and check",
+      "text": "To estimate, round each number to the nearest hundred: look at the tens, 5 or more rounds up. Then add or subtract the hundreds. The exact answer should be near the estimate. To check a sum, take one number back: the other comes back. To check a difference, add what is left and what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "Take 135 from 287: 200 take 100, 80 take 30, 7 take 5: **152 is left**. Check: 152 and 135 make 287."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work in columns, ones first. What number goes in the box?",
+          "answer": "412",
+          "wrong": [
+            {
+              "option": "422",
+              "text": "Check the tens. Ones: 5 − 3 = 2. Tens: 2 − 1 = 1. Hundreds: 8 − 4 = 4."
+            },
+            {
+              "option": "402",
+              "text": "Check the tens. Ones: 5 − 3 = 2. Tens: 2 − 1 = 1. Hundreds: 8 − 4 = 4."
+            },
+            {
+              "option": "512",
+              "text": "Check the hundreds. Ones: 5 − 3 = 2. Tens: 2 − 1 = 1. Hundreds: 8 − 4 = 4."
+            }
+          ],
+          "right": "412. Ones: 5 − 3 = 2. Tens: 2 − 1 = 1. Hundreds: 8 − 4 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              825,
+              413
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest hundred, then subtract: 688 − 402. What is the estimate?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "286",
+              "text": "That is the exact difference, not the estimate. 688 rounds to 700 and 402 to 400 (look at the tens: 5 or more rounds up). 700 − 400 = 300."
+            },
+            {
+              "option": "200",
+              "text": "Round each number to the nearer hundred. 688 rounds to 700 and 402 to 400 (look at the tens: 5 or more rounds up). 700 − 400 = 300."
+            },
+            {
+              "option": "400",
+              "text": "688 rounds to 700 and 402 to 400 (look at the tens: 5 or more rounds up). 700 − 400 = 300."
+            }
+          ],
+          "right": "300. 688 rounds to 700 and 402 to 400 (look at the tens: 5 or more rounds up). 700 − 400 = 300.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition checks 689 − 234 = 455?",
+          "answer": "455 + 234 = 689",
+          "wrong": [
+            {
+              "option": "455 + 234 = 699",
+              "text": "It is false: 455 + 234 = 689. Add what is left and what was taken away: you get the start back. 455 + 234 = 689."
+            },
+            {
+              "option": "455 + 234 = 679",
+              "text": "It is false: 455 + 234 = 689. Add what is left and what was taken away: you get the start back. 455 + 234 = 689."
+            },
+            {
+              "option": "234 + 234 = 468",
+              "text": "Use what is left, 455, and what was taken, 234. Add what is left and what was taken away: you get the start back. 455 + 234 = 689."
+            }
+          ],
+          "right": "455 + 234 = 689. Add what is left and what was taken away: you get the start back. 455 + 234 = 689."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A digit is hidden: 5?4 − 303 = 271. Which digit is it?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 is the tens digit of 303. Add back what was taken away: 271 + 303 = 574, so the tens digit is 7."
+            },
+            {
+              "option": "8",
+              "text": "Add back what was taken away: 271 + 303 = 574, so the tens digit is 7."
+            },
+            {
+              "option": "6",
+              "text": "Add back what was taken away: 271 + 303 = 574, so the tens digit is 7."
+            }
+          ],
+          "right": "7. Add back what was taken away: 271 + 303 = 574, so the tens digit is 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school has 798 books. It gives away 205 books, then 143 more books. How many books are left?",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "593",
+              "text": "The second 143 books go too. 798 − 205 = 593, then 593 − 143 = 450."
+            },
+            {
+              "option": "655",
+              "text": "The first 205 books go too. 798 − 205 = 593, then 593 − 143 = 450."
+            },
+            {
+              "option": "460",
+              "text": "Check the tens. 798 − 205 = 593, then 593 − 143 = 450."
+            }
+          ],
+          "right": "450. 798 − 205 = 593, then 593 − 143 = 450.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One hill is 867 meters high and another hill is 326 meters high. How many meters higher is the first hill?",
+          "answer": "541",
+          "wrong": [
+            {
+              "option": "641",
+              "text": "Compare; do not add. Compare: 867 − 326 = 541."
+            },
+            {
+              "option": "551",
+              "text": "Check the tens. Compare: 867 − 326 = 541."
+            },
+            {
+              "option": "531",
+              "text": "Check the tens. Compare: 867 − 326 = 541."
+            }
+          ],
+          "right": "541. Compare: 867 − 326 = 541.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

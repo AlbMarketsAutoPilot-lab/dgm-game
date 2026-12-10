@@ -1,0 +1,156 @@
+{
+  "id": "g2-3.2.2",
+  "number": "3.2.2",
+  "name": "Add a multiple of 10 to a two-digit number",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding tens",
+      "text": "Adding tens changes only the tens: 72 + 20 is 7 tens and 2 tens, 9 tens, and the 2 ones stay: 92. Bags of 10 are tens: 3 bags of 10 are 30."
+    },
+    {
+      "heading": "The same sum",
+      "text": "Move a ten from one number to the other and the sum stays the same. In an equation, both sides make the same number: work out the side you can, then find the missing number."
+    },
+    {
+      "heading": "Mistakes",
+      "text": "Adding 3 ones instead of 3 tens, or one ten too many or too few, gives a wrong sum. Check the tens digit."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "39 + 10 + 20 = ___",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "10 and 20 are tens, not ones. 39 + 10 + 20 = 69, not 42."
+            },
+            {
+              "option": "49",
+              "text": "That leaves out the 20. 39 + 10 + 20 = 69, not 49."
+            },
+            {
+              "option": "70",
+              "text": "With 70: 39 + 10 + 20 = 69, not 70."
+            }
+          ],
+          "right": "69. 39 + 10 = 49, then + 20: 39 + 10 + 20 = 69.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana says 29 + 40 = 33. What did Ana do wrong?",
+          "answer": "Ana added 4 ones, not 4 tens",
+          "wrong": [
+            {
+              "option": "Ana added 3 tens, not 4 tens",
+              "text": "That would give 59, not 33."
+            },
+            {
+              "option": "Ana added 5 tens, not 4 tens",
+              "text": "That would give 79, not 33."
+            },
+            {
+              "option": "Ana left out the 2 tens of 29",
+              "text": "That would give 49, not 33."
+            }
+          ],
+          "right": "Ana added 4 ones, not 4 tens. 29 + 40 = 69: 2 tens + 4 tens = 6 tens, and the 9 ones stay."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition has the same sum as 33 + 20?",
+          "answer": "43 + 10",
+          "wrong": [
+            {
+              "option": "34 + 20",
+              "text": "34 + 20 = 54, not 53."
+            },
+            {
+              "option": "32 + 20",
+              "text": "32 + 20 = 52, not 53."
+            },
+            {
+              "option": "43 + 30",
+              "text": "43 + 30 = 73, not 53."
+            }
+          ],
+          "right": "43 + 10. One number has 1 ten more and the other 1 ten fewer: both make 53."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "26 + 30 = 46 + ___",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "46 already has 2 tens more than 26. 26 + 30 = 56, but 46 + 30 = 76."
+            },
+            {
+              "option": "50",
+              "text": "46 has 2 tens more than 26: add 2 tens fewer, not more. 26 + 30 = 56, but 46 + 50 = 96."
+            },
+            {
+              "option": "13",
+              "text": "With 13: 26 + 30 = 56, but 46 + 13 = 59."
+            }
+          ],
+          "right": "10. 26 + 30 = 56: 26 + 30 = 56 and 46 + 10 = 56: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 27 marbles. Lea buys 3 bags of 10 marbles, then 2 more bags of 10. How many marbles does Lea have now?",
+          "answer": "77",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "27 + 50 = 77, not 78."
+            },
+            {
+              "option": "76",
+              "text": "27 + 50 = 77, not 76."
+            },
+            {
+              "option": "67",
+              "text": "5 bags of 10 are 50: 77, not 67."
+            }
+          ],
+          "right": "77. 5 bags of 10 are 5 tens: 27 + 50 = 77."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "23 + ___ + 10 = 53",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The missing number is tens: 2 tens is 20. 23 + 2 + 10 = 35, not 53."
+            },
+            {
+              "option": "30",
+              "text": "That leaves out the 10. 23 + 30 + 10 = 63, not 53."
+            },
+            {
+              "option": "17",
+              "text": "With 17: 23 + 17 + 10 = 50, not 53."
+            }
+          ],
+          "right": "20. 23 + 10 = 33, and 53 − 33 = 20: 23 + 20 + 10 = 53.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

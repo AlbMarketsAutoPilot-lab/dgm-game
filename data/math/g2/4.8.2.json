@@ -1,0 +1,149 @@
+{
+  "id": "g2-4.8.2",
+  "number": "4.8.2",
+  "name": "Addition word problems - four numbers up to two digits each",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stories with many numbers",
+      "text": "Find every number the story gives and what it asks. In all means add them all. A missing part: the whole take away the others. Two steps: find the first answer, then use it. To compare, find each whole first."
+    },
+    {
+      "heading": "Example",
+      "text": "Four days of 25 pages: two days make 50, and two more days make 50 again: **100** pages."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao reads 18 pages on Monday, 12 on Tuesday, 16 on Wednesday and 22 on Thursday. How many pages does Tao read in all?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "18 + 12 + 16 + 22 = 68, not 78."
+            },
+            {
+              "option": "58",
+              "text": "The ones make 18: 18 + 12 + 16 + 22 = 68."
+            },
+            {
+              "option": "50",
+              "text": "That leaves out Monday's 18 pages."
+            }
+          ],
+          "right": "68. Add the four days: 18 + 12 + 16 + 22 = 68."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 19 red marbles, 22 blue marbles, 13 green marbles and 21 yellow marbles. How many marbles does Kai have in all?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "76",
+              "text": "19 + 22 + 13 + 21 = 75, not 76."
+            },
+            {
+              "option": "56",
+              "text": "That leaves out the 19 red marbles."
+            },
+            {
+              "option": "65",
+              "text": "19 + 22 + 13 + 21 = 75, not 65: the ones make 15."
+            }
+          ],
+          "right": "75. 19 + 22 + 13 + 21 = 75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 23 red kites, 25 blue kites, 12 green kites and 11 yellow kites. Which addition sentence tells the story?",
+          "answer": "23 + 25 + 12 + 11 = 71",
+          "wrong": [
+            {
+              "option": "23 + 25 + 12 + 11 = 61",
+              "text": "23 + 25 + 12 + 11 = 71, not 61."
+            },
+            {
+              "option": "23 + 25 + 12 = 60",
+              "text": "That leaves out the 11 yellow kites."
+            },
+            {
+              "option": "23 + 35 + 12 + 11 = 81",
+              "text": "There are 25 blue kites, not 35."
+            }
+          ],
+          "right": "23 + 25 + 12 + 11 = 71. Add the four colours."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 25 red marbles, 13 blue marbles, 16 green marbles and some yellow marbles, 66 marbles in all. How many yellow marbles does Mei have?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "54 + 13 = 67, not 66."
+            },
+            {
+              "option": "2",
+              "text": "54 + 2 = 56, not 66."
+            },
+            {
+              "option": "54",
+              "text": "54 is all the others together; take it away from 66."
+            }
+          ],
+          "right": "12. The others make 25 + 13 + 16 = 54, and 54 + 12 = 66."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 25 red marbles, 15 blue marbles, 21 green marbles and 23 yellow marbles. Kai gives 13 marbles to Mei. How many marbles does Kai have now?",
+          "answer": "71",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "84 − 13 = 71, not 61."
+            },
+            {
+              "option": "84",
+              "text": "That is before Kai gives 13 away: take 13 away."
+            },
+            {
+              "option": "72",
+              "text": "84 − 13 = 71, not 72."
+            }
+          ],
+          "right": "71. Two steps: 25 + 15 + 21 + 23 = 84, then 84 − 13 = 71."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 45 and 29 stamps in two bags. Sam has 14, 24, 25 and 13. Who has more stamps, and how many more?",
+          "answer": "Sam, 2 more",
+          "wrong": [
+            {
+              "option": "Sam, 12 more",
+              "text": "Kai: 45 + 29 = 74. Sam: 14 + 24 + 25 + 13 = 76. 76 − 74 = 2."
+            },
+            {
+              "option": "Sam, 3 more",
+              "text": "Kai: 45 + 29 = 74. Sam: 14 + 24 + 25 + 13 = 76. 76 − 74 = 2."
+            },
+            {
+              "option": "They have the same number",
+              "text": "Kai: 45 + 29 = 74. Sam: 14 + 24 + 25 + 13 = 76."
+            }
+          ],
+          "right": "Sam, 2 more. Kai: 45 + 29 = 74. Sam: 14 + 24 + 25 + 13 = 76. 76 − 74 = 2."
+        }
+      ]
+    }
+  ]
+}

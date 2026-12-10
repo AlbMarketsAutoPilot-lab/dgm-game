@@ -1,0 +1,149 @@
+{
+  "id": "g2-8.2.4",
+  "number": "8.2.4",
+  "name": "Making change",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making change",
+      "text": "Change is what you pay take away the price. The clerk counts up from the price: to the next 5 or 10, then on to what you paid. Two things: add the prices first. Check: the price and the change make what you paid."
+    },
+    {
+      "heading": "Example",
+      "text": "A book costs 135¢. You pay with 3 dollar coins, 300¢. Count up: 140¢, 150¢, 175¢, 200¢, 300¢. The change is **165¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A muffin costs 31¢. Sam pays with 1 half dollar. How much change does Sam get?",
+          "answer": "19¢",
+          "wrong": [
+            {
+              "option": "31¢",
+              "text": "31¢ is the price. Count up from 31¢ to 50¢: 50¢ − 31¢ = 19¢."
+            },
+            {
+              "option": "21¢",
+              "text": "Break a ten: 50 has 0 ones. Count up from 31¢ to 50¢: 50¢ − 31¢ = 19¢."
+            },
+            {
+              "option": "29¢",
+              "text": "Check it again. Count up from 31¢ to 50¢: 50¢ − 31¢ = 19¢."
+            }
+          ],
+          "right": "19¢. Count up from 31¢ to 50¢: 50¢ − 31¢ = 19¢."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A juice costs 38¢. Sam pays with 3 quarters. The clerk counts up: 38¢, 39¢, 40¢, 50¢, 75¢. How much change does Sam get?",
+          "answer": "37¢",
+          "wrong": [
+            {
+              "option": "4¢",
+              "text": "4 is how many coins the clerk gives. Count up from 38¢ to 75¢: 75¢ − 38¢ = 37¢."
+            },
+            {
+              "option": "25¢",
+              "text": "That is only the last coin. Count up from 38¢ to 75¢: 75¢ − 38¢ = 37¢."
+            },
+            {
+              "option": "47¢",
+              "text": "Check it again. Count up from 38¢ to 75¢: 75¢ − 38¢ = 37¢."
+            }
+          ],
+          "right": "37¢. Count up from 38¢ to 75¢: 75¢ − 38¢ = 37¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An eraser costs 57¢. Kai pays with 1 dollar coin. How much change does Kai get?",
+          "answer": "43¢",
+          "wrong": [
+            {
+              "option": "57¢",
+              "text": "57¢ is the price. Count up from 57¢ to 100¢: 100¢ − 57¢ = 43¢."
+            },
+            {
+              "option": "53¢",
+              "text": "Check it again. Count up from 57¢ to 100¢: 100¢ − 57¢ = 43¢."
+            },
+            {
+              "option": "33¢",
+              "text": "Check it again. Count up from 57¢ to 100¢: 100¢ − 57¢ = 43¢."
+            }
+          ],
+          "right": "43¢. Count up from 57¢ to 100¢: 100¢ − 57¢ = 43¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ruler costs 35¢. Ana pays with 3 quarters. The clerk gives the change with the fewest coins. Which coins does Ana get?",
+          "answer": "1 quarter, 1 dime and 1 nickel",
+          "wrong": [
+            {
+              "option": "4 dimes",
+              "text": "4 dimes make 40¢ too, but with 4 coins; 1 quarter, 1 dime and 1 nickel is only 3."
+            },
+            {
+              "option": "3 dimes and 2 nickels",
+              "text": "3 dimes and 2 nickels make 40¢ too, but with 5 coins; 1 quarter, 1 dime and 1 nickel is only 3."
+            },
+            {
+              "option": "1 quarter and 2 dimes",
+              "text": "1 quarter and 2 dimes make 45¢, but the change is 75¢ − 35¢ = 40¢."
+            }
+          ],
+          "right": "1 quarter, 1 dime and 1 nickel. The change is 75¢ − 35¢ = 40¢; the biggest coins first give the fewest coins."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pen costs 31¢ and an eraser costs 29¢. Lea pays for both with a $1 bill. How much change does Lea get?",
+          "answer": "40¢",
+          "wrong": [
+            {
+              "option": "69¢",
+              "text": "That is the change for the pen only. Two steps: 31¢ + 29¢ = 60¢, then 100¢ − 60¢ = 40¢."
+            },
+            {
+              "option": "60¢",
+              "text": "60¢ is the price of both. Two steps: 31¢ + 29¢ = 60¢, then 100¢ − 60¢ = 40¢."
+            },
+            {
+              "option": "50¢",
+              "text": "$1 is 100¢: count up from 60¢ to 100¢. Two steps: 31¢ + 29¢ = 60¢, then 100¢ − 60¢ = 40¢."
+            }
+          ],
+          "right": "40¢. Two steps: 31¢ + 29¢ = 60¢, then 100¢ − 60¢ = 40¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A toy costs 17¢. Sam pays with 1 half dollar. The clerk gives Sam 1 quarter, 1 nickel and 4 pennies. Is the change right?",
+          "answer": "No, it should be 33¢",
+          "wrong": [
+            {
+              "option": "Yes, it is right",
+              "text": "50¢ − 17¢ = 33¢, and 1 quarter, 1 nickel and 4 pennies make 34¢. That is not the same."
+            },
+            {
+              "option": "No, it should be 23¢",
+              "text": "The change is 33¢: 50¢ − 17¢ = 33¢, and 1 quarter, 1 nickel and 4 pennies make 34¢."
+            },
+            {
+              "option": "No, it should be 38¢",
+              "text": "The change is 33¢: 50¢ − 17¢ = 33¢, and 1 quarter, 1 nickel and 4 pennies make 34¢."
+            }
+          ],
+          "right": "No, it should be 33¢. 50¢ − 17¢ = 33¢, and 1 quarter, 1 nickel and 4 pennies make 34¢."
+        }
+      ]
+    }
+  ]
+}

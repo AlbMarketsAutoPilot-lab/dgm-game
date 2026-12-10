@@ -1,0 +1,302 @@
+{
+  "id": "g2-1.3.1",
+  "number": "1.3.1",
+  "name": "Use ten frames to add",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two ten frames",
+      "text": "Two full ten frames hold 20. Fill the top frame first: move counters up from the bottom frame. Then 10 and what is left below is the total. Count the empty boxes to find how many more fill both."
+    },
+    {
+      "heading": "Example",
+      "text": "29 + 5 on frames of ten: 29 + 1 + 4 = **34**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The ten frames show 9 + 3. Fill the top frame first. Which equation shows it?",
+          "answer": "10 + 2 = 12",
+          "wrong": [
+            {
+              "option": "10 + 3 = 13",
+              "text": "1 of the 3 moved up to fill the top frame: only 2 are left below."
+            },
+            {
+              "option": "9 + 1 = 10",
+              "text": "That only fills the top frame. The 2 below are still to add."
+            },
+            {
+              "option": "10 + 1 = 11",
+              "text": "3 − 1 = 2 are left below, not 1."
+            }
+          ],
+          "right": "10 + 2 = 12. Move 1 up to fill the top frame: 3 − 1 = 2 are left. 10 + 2 = 12.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more counters would fill both ten frames?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 fills only the top frame."
+            },
+            {
+              "option": "7",
+              "text": "7 fills only the bottom frame."
+            },
+            {
+              "option": "12",
+              "text": "12 are already there. Count the empty boxes."
+            }
+          ],
+          "right": "8. Two full ten frames hold 20: 12 + 8 = 20.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ten frames show 9 + 5. Then 4 more hearts come. How many are there now?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is before the 4 more come."
+            },
+            {
+              "option": "13",
+              "text": "Add both frames and the 4 more."
+            },
+            {
+              "option": "9",
+              "text": "Add both frames and the 4 more."
+            }
+          ],
+          "right": "18. 9 + 5 = 14, and 14 + 4 = 18.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ten frames show 7 + 6. Which equation fills the top frame first?",
+          "answer": "7 + 3 + 3 = 13",
+          "wrong": [
+            {
+              "option": "7 + 3 + 2 = 12",
+              "text": "3 + 2 = 5: one fewer than the 6 below."
+            },
+            {
+              "option": "7 + 5 + 1 = 13",
+              "text": "7 + 5 = 12: that is more than a full frame."
+            },
+            {
+              "option": "7 + 4 + 2 = 13",
+              "text": "7 + 4 = 11: that is more than a full frame."
+            }
+          ],
+          "right": "7 + 3 + 3 = 13. 7 + 3 = 10, and 3 + 3 = 6.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ten frames show 6 + 8. Then 5 more coins come. How many are there now?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is before the 5 more come."
+            },
+            {
+              "option": "11",
+              "text": "Add both frames and the 5 more."
+            },
+            {
+              "option": "13",
+              "text": "Add both frames and the 5 more."
+            }
+          ],
+          "right": "19. 6 + 8 = 14, and 14 + 5 = 19.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ten frames show 9 + 8. Which equation fills the top frame first?",
+          "answer": "9 + 1 + 7 = 17",
+          "wrong": [
+            {
+              "option": "9 + 1 + 6 = 16",
+              "text": "1 + 6 = 7: one fewer than the 8 below."
+            },
+            {
+              "option": "9 + 1 + 8 = 18",
+              "text": "1 of the 8 are already used to fill the top: add only 7 more."
+            },
+            {
+              "option": "9 + 2 + 6 = 17",
+              "text": "9 + 2 = 11: that is more than a full frame."
+            }
+          ],
+          "right": "9 + 1 + 7 = 17. 9 + 1 = 10, and 1 + 7 = 8.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

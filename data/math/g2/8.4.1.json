@@ -1,0 +1,149 @@
+{
+  "id": "g2-8.4.1",
+  "number": "8.4.1",
+  "name": "Correct amount of change",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making change",
+      "text": "Change is what you pay take away the price. The clerk counts up from the price: to the next 5 or 10, then on to what you paid. Two things: add the prices first. Check: the price and the change make what you paid."
+    },
+    {
+      "heading": "Example",
+      "text": "A sofa costs $165. You pay with 3 $100 bills, $300. Count up to $170, $200, then $300: the change is **$135**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A helmet costs $15. Mei pays with a $20 bill. How much change does Mei get?",
+          "answer": "$5",
+          "wrong": [
+            {
+              "option": "$15",
+              "text": "Break a ten: $20 has 0 ones. Count up from $15 to $20: $20 − $15 = $5."
+            },
+            {
+              "option": "$10",
+              "text": "Check it again. Count up from $15 to $20: $20 − $15 = $5."
+            },
+            {
+              "option": "$6",
+              "text": "Check it again. Count up from $15 to $20: $20 − $15 = $5."
+            }
+          ],
+          "right": "$5. Count up from $15 to $20: $20 − $15 = $5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A cap costs $45. Kai pays with a $50 bill. How much change does Kai get?",
+          "answer": "$5",
+          "wrong": [
+            {
+              "option": "$15",
+              "text": "Break a ten: $50 has 0 ones. Count up from $45 to $50: $50 − $45 = $5."
+            },
+            {
+              "option": "$45",
+              "text": "$45 is the price. Count up from $45 to $50: $50 − $45 = $5."
+            },
+            {
+              "option": "$10",
+              "text": "Check it again. Count up from $45 to $50: $50 − $45 = $5."
+            }
+          ],
+          "right": "$5. Count up from $45 to $50: $50 − $45 = $5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A game costs $66. Lea pays with a $100 bill. How much change does Lea get?",
+          "answer": "$34",
+          "wrong": [
+            {
+              "option": "$46",
+              "text": "Break a ten: $100 has 0 ones. Count up from $66 to $100: $100 − $66 = $34."
+            },
+            {
+              "option": "$66",
+              "text": "$66 is the price. Count up from $66 to $100: $100 − $66 = $34."
+            },
+            {
+              "option": "$44",
+              "text": "Check the tens. Count up from $66 to $100: $100 − $66 = $34."
+            }
+          ],
+          "right": "$34. Count up from $66 to $100: $100 − $66 = $34."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A game costs $66. Ana pays with a $50 bill and a $20 bill. How much change does Ana get?",
+          "answer": "$4",
+          "wrong": [
+            {
+              "option": "$16",
+              "text": "Break a ten: $70 has 0 ones. Count up from $66 to $70: $70 − $66 = $4."
+            },
+            {
+              "option": "$66",
+              "text": "$66 is the price. Count up from $66 to $70: $70 − $66 = $4."
+            },
+            {
+              "option": "$14",
+              "text": "Check the tens. Count up from $66 to $70: $70 − $66 = $4."
+            }
+          ],
+          "right": "$4. Count up from $66 to $70: $70 − $66 = $4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ball costs $17 and a bat costs $14. Mei pays for both with a $50 bill. How much change does Mei get?",
+          "answer": "$19",
+          "wrong": [
+            {
+              "option": "$33",
+              "text": "That is the change for the ball only. Two steps: $17 + $14 = $31, then $50 − $31 = $19."
+            },
+            {
+              "option": "$31",
+              "text": "$31 is the price of both. Two steps: $17 + $14 = $31, then $50 − $31 = $19."
+            },
+            {
+              "option": "$36",
+              "text": "That is the change for the bat only. Two steps: $17 + $14 = $31, then $50 − $31 = $19."
+            }
+          ],
+          "right": "$19. Two steps: $17 + $14 = $31, then $50 − $31 = $19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A puzzle costs $12. Ana pays with a $50 bill. The change comes in the fewest bills. Which bills does Ana get?",
+          "answer": "1 $20 bill, 1 $10 bill, 1 $5 bill and 3 $1 bills",
+          "wrong": [
+            {
+              "option": "1 $20 bill, 3 $5 bills and 3 $1 bills",
+              "text": "1 $20 bill, 3 $5 bills and 3 $1 bills make $38 too, but that is 7 bills; the fewest is 6."
+            },
+            {
+              "option": "3 $10 bills, 1 $5 bill and 3 $1 bills",
+              "text": "3 $10 bills, 1 $5 bill and 3 $1 bills make $38 too, but that is 7 bills; the fewest is 6."
+            },
+            {
+              "option": "1 $20 bill, 2 $10 bills, 1 $5 bill and 3 $1 bills",
+              "text": "1 $20 bill, 2 $10 bills, 1 $5 bill and 3 $1 bills make $48, not $38."
+            }
+          ],
+          "right": "1 $20 bill, 1 $10 bill, 1 $5 bill and 3 $1 bills. The change is $50 − $12 = $38. Take the biggest bills first: $20, $30, $35, $36, $37, $38."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "g2-6.3.1",
+  "number": "6.3.1",
+  "name": "Subtract a one-digit number from a two-digit number - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Only the ones change",
+      "text": "A one-digit number not more than the ones changes only the ones digit; the tens stay: 108 take away 5 is 100 and 3. The number taken is the start take away what is left. From two numbers 20 apart, the same number taken leaves differences 20 apart. Several steps: one at a time."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract the ones, then write the tens. What number goes in the box?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "Subtract, do not add."
+            },
+            {
+              "option": "29",
+              "text": "2 is 2 ones, not 2 tens."
+            },
+            {
+              "option": "37",
+              "text": "Ones: 9 − 2 = 7. The 4 tens stay."
+            }
+          ],
+          "right": "47. Ones: 9 − 2 = 7. The 4 tens stay.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              49,
+              2
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digit is missing? 39 − 6 = 3?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "39 − 6 = 30 is not true: 39 − 6 = 33."
+            },
+            {
+              "option": "4",
+              "text": "39 − 6 = 34 is not true: 39 − 6 = 33."
+            },
+            {
+              "option": "2",
+              "text": "39 − 6 = 32 is not true: 39 − 6 = 33."
+            }
+          ],
+          "right": "3. 39 − 6 = 33."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "95 − ___ = 93",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "93",
+              "text": "93 is what is left; the blank is what is taken. 95 − 93 = 2, not 93."
+            },
+            {
+              "option": "3",
+              "text": "3 is the ones digit left. 95 − 3 = 92, not 93."
+            },
+            {
+              "option": "12",
+              "text": "12 is a ten too many. 95 − 12 = 83, not 93."
+            }
+          ],
+          "right": "2. Only the ones change: 5 − 2 = 3, so 95 − 2 = 93.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same as 79 − 3?",
+          "answer": "70 + 6",
+          "wrong": [
+            {
+              "option": "7 + 6",
+              "text": "7 + 6 = 13, but 79 − 3 = 76: the 7 tens stay, and 9 − 3 = 6 ones."
+            },
+            {
+              "option": "70 + 3",
+              "text": "70 + 3 = 73, but 79 − 3 = 76: the 7 tens stay, and 9 − 3 = 6 ones."
+            },
+            {
+              "option": "70 + 9",
+              "text": "70 + 9 = 79, but 79 − 3 = 76: the 7 tens stay, and 9 − 3 = 6 ones."
+            }
+          ],
+          "right": "70 + 6. The 7 tens stay, and 9 − 3 = 6: 70 + 6 = 76."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam takes the same one-digit number away from 27 and from 47. The first difference is 23. What is the second difference?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "47 − 4 = 43, not 44."
+            },
+            {
+              "option": "53",
+              "text": "27 − 23 = 4, so 47 − 4 = 43."
+            },
+            {
+              "option": "33",
+              "text": "27 − 23 = 4, so 47 − 4 = 43."
+            }
+          ],
+          "right": "43. The number taken is 27 − 23 = 4, and 47 − 4 = 43: 20 more, like the start."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 98. Take away 1, then 1, then 3. Where do you end?",
+          "answer": "93",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "That is only the first step: 98 − 1 = 97, 97 − 1 = 96, 96 − 3 = 93."
+            },
+            {
+              "option": "83",
+              "text": "No ten is taken away: 98 − 1 = 97, 97 − 1 = 96, 96 − 3 = 93."
+            },
+            {
+              "option": "92",
+              "text": "98 − 1 = 97, 97 − 1 = 96, 96 − 3 = 93."
+            }
+          ],
+          "right": "93. 98 − 1 = 97, 97 − 1 = 96, 96 − 3 = 93."
+        }
+      ]
+    }
+  ]
+}

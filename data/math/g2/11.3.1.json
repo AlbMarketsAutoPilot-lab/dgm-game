@@ -1,0 +1,214 @@
+{
+  "id": "g2-11.3.1",
+  "number": "11.3.1",
+  "name": "Use models to subtract from three-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Taking away with blocks",
+      "text": "A flat is 100, a rod is 10 and a cube is 1. Show the first number in blocks and cross out the blocks you take away: flats, rods and cubes. Count the rods and the blocks that are left. If each place has enough blocks, nothing is broken. To find the blocks to take away, compare the blocks of the number and of what is left. A missing digit: the top digit take away the missing digit must leave the difference's digit."
+    },
+    {
+      "heading": "Example",
+      "text": "164 in blocks, 132 crossed out: 1 flat take away 1, 6 rods take away 3, 4 cubes take away 2: **3 rods and 2 cubes are left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Take away the crossed-out blocks. What number is left?",
+          "answer": "245",
+          "wrong": [
+            {
+              "option": "376",
+              "text": "376 is all the blocks; take away the crossed-out ones. Ones: 6 − 1 = 5. Tens: 7 − 3 = 4. Hundreds: 3 − 1 = 2. So 245."
+            },
+            {
+              "option": "131",
+              "text": "131 is the crossed-out blocks; count what is left. Ones: 6 − 1 = 5. Tens: 7 − 3 = 4. Hundreds: 3 − 1 = 2. So 245."
+            },
+            {
+              "option": "235",
+              "text": "No ten needs breaking: 6 ones are enough to take 1. Ones: 6 − 1 = 5. Tens: 7 − 3 = 4. Hundreds: 3 − 1 = 2. So 245."
+            }
+          ],
+          "right": "245. Ones: 6 − 1 = 5. Tens: 7 − 3 = 4. Hundreds: 3 − 1 = 2. So 245.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              3,
+              7,
+              6
+            ],
+            "away": [
+              1,
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many rods are left?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 rods are crossed out, not left. 5 rods, 2 crossed out: 5 − 2 = 3."
+            },
+            {
+              "option": "5",
+              "text": "5 is every rod; take away the crossed-out ones. 5 rods, 2 crossed out: 5 − 2 = 3."
+            },
+            {
+              "option": "30",
+              "text": "Each rod is 10, but the question asks how many rods. 5 rods, 2 crossed out: 5 − 2 = 3."
+            }
+          ],
+          "right": "3. 5 rods, 2 crossed out: 5 − 2 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              6,
+              5,
+              9
+            ],
+            "away": [
+              2,
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which blocks are left after 573 − 132?",
+          "answer": "4 flats, 4 rods and 1 cube",
+          "wrong": [
+            {
+              "option": "4 flats, 7 rods and 1 cube",
+              "text": "The rods of 132 are not taken away: these blocks show 471, not 441."
+            },
+            {
+              "option": "5 flats, 4 rods and 1 cube",
+              "text": "The flats of 132 are not taken away: these blocks show 541, not 441."
+            },
+            {
+              "option": "4 flats, 4 rods and 3 cubes",
+              "text": "The cubes of 132 are not taken away: these blocks show 443, not 441."
+            }
+          ],
+          "right": "4 flats, 4 rods and 1 cube. 5 flats, 7 rods and 3 cubes, take away 1 flat, 3 rods and 2 cubes: 441.",
+          "optionPics": {
+            "4 flats, 4 rods and 1 cube": {
+              "kind": "place",
+              "h": 4,
+              "t": 4,
+              "o": 1,
+              "tall": true
+            },
+            "4 flats, 7 rods and 1 cube": {
+              "kind": "place",
+              "h": 4,
+              "t": 7,
+              "o": 1,
+              "tall": true
+            },
+            "5 flats, 4 rods and 1 cube": {
+              "kind": "place",
+              "h": 5,
+              "t": 4,
+              "o": 1,
+              "tall": true
+            },
+            "4 flats, 4 rods and 3 cubes": {
+              "kind": "place",
+              "h": 4,
+              "t": 4,
+              "o": 3,
+              "tall": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The blocks show 547. Which blocks do you take away to leave 412?",
+          "answer": "1 flat, 3 rods and 5 cubes",
+          "wrong": [
+            {
+              "option": "1 flat, 5 rods and 3 cubes",
+              "text": "The rods and the cubes are swapped. 547 has 5 flats, 4 rods and 7 cubes; 412 has 4, 1 and 2. Take away the difference: 1 flat, 3 rods and 5 cubes."
+            },
+            {
+              "option": "3 flats, 1 rod and 5 cubes",
+              "text": "The flats and the rods are swapped. 547 has 5 flats, 4 rods and 7 cubes; 412 has 4, 1 and 2. Take away the difference: 1 flat, 3 rods and 5 cubes."
+            },
+            {
+              "option": "4 flats, 1 rod and 2 cubes",
+              "text": "That is what is left, 412; take away the rest. 547 has 5 flats, 4 rods and 7 cubes; 412 has 4, 1 and 2. Take away the difference: 1 flat, 3 rods and 5 cubes."
+            }
+          ],
+          "right": "1 flat, 3 rods and 5 cubes. 547 has 5 flats, 4 rods and 7 cubes; 412 has 4, 1 and 2. Take away the difference: 1 flat, 3 rods and 5 cubes.",
+          "pic": {
+            "kind": "place",
+            "h": 5,
+            "t": 4,
+            "o": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction needs no broken rod or flat?",
+          "answer": "466 − 134",
+          "wrong": [
+            {
+              "option": "591 − 127",
+              "text": "591 − 127 needs a broken rod (1 one is fewer than 7)."
+            },
+            {
+              "option": "339 − 147",
+              "text": "339 − 147 needs a broken flat (3 tens are fewer than 4)."
+            },
+            {
+              "option": "595 − 396",
+              "text": "595 − 396 needs a broken rod and a broken flat."
+            }
+          ],
+          "right": "466 − 134. It needs nothing broken."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit is missing? 364 − 2___2 = 132",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the tens digit of 364. In the tens, 6 take away the missing digit leaves 3: 6 − 3 = 3."
+            },
+            {
+              "option": "9",
+              "text": "That adds the tens; take away instead. In the tens, 6 take away the missing digit leaves 3: 6 − 3 = 3."
+            },
+            {
+              "option": "2",
+              "text": "Check the tens again. In the tens, 6 take away the missing digit leaves 3: 6 − 3 = 3."
+            }
+          ],
+          "right": "3. In the tens, 6 take away the missing digit leaves 3: 6 − 3 = 3.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

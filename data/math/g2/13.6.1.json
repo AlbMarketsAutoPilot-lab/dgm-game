@@ -1,0 +1,799 @@
+{
+  "id": "g2-13.6.1",
+  "number": "13.6.1",
+  "name": "Identify halves, thirds, and fourths",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Halves, thirds, fourths",
+      "text": "A shape cut into 2 equal parts is cut into halves, into 3 equal parts thirds, into 4 equal parts fourths. Parts that are not the same size are not equal shares. The whole is 2 halves, 3 thirds or 4 fourths. More parts make smaller parts: a half is bigger than a third, and a third is bigger than a fourth."
+    },
+    {
+      "heading": "Naming parts",
+      "text": "Count the equal parts, then the shaded ones: say how many are shaded, then the name of the parts, like one third, two thirds or three fourths. The parts not shaded are what is left of the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "A pizza cut into 8 equal slices: **each slice is one eighth, and the whole is 8 eighths**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the equal parts of this shape called?",
+          "answer": "thirds",
+          "wrong": [
+            {
+              "option": "halves",
+              "text": "Halves are 2 equal parts. It is cut into 3 parts of the same size: thirds."
+            },
+            {
+              "option": "fourths",
+              "text": "Fourths are 4 equal parts. It is cut into 3 parts of the same size: thirds."
+            },
+            {
+              "option": "Not equal parts",
+              "text": "Compare the parts: they are all the same size. It is cut into 3 parts of the same size: thirds."
+            }
+          ],
+          "right": "thirds. It is cut into 3 parts of the same size: thirds.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 6,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is cut into thirds?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "Its 3 parts are not the same size."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 4 equal parts: fourths."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It is cut into halves: 2 equal parts."
+            }
+          ],
+          "right": "the purple shape. Its 3 parts are all the same size: thirds.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      3.6,
+                      0
+                    ],
+                    [
+                      3.6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3.6,
+                      0
+                    ],
+                    [
+                      5.2,
+                      0
+                    ],
+                    [
+                      5.2,
+                      4
+                    ],
+                    [
+                      3.6,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      5.2,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      5.2,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    90
+                  ],
+                  [
+                    90,
+                    270
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much of this shape is shaded?",
+          "answer": "two thirds",
+          "wrong": [
+            {
+              "option": "one third",
+              "text": "That is the part NOT shaded. 3 equal parts, 2 shaded: two thirds."
+            },
+            {
+              "option": "one half",
+              "text": "Count the equal parts, then the shaded ones. 3 equal parts, 2 shaded: two thirds."
+            },
+            {
+              "option": "one fourth",
+              "text": "Count the equal parts, then the shaded ones. 3 equal parts, 2 shaded: two thirds."
+            }
+          ],
+          "right": "two thirds. 3 equal parts, 2 shaded: two thirds.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 3,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ]
+              ],
+              "shade": [
+                0,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more thirds must be shaded to shade the whole shape?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is shaded already. The whole is 3 thirds; 1 is shaded: 2 more."
+            },
+            {
+              "option": "3",
+              "text": "3 is the whole. The whole is 3 thirds; 1 is shaded: 2 more."
+            },
+            {
+              "option": "4",
+              "text": "The whole is 3 thirds; 1 is shaded: 2 more."
+            }
+          ],
+          "right": "2. The whole is 3 thirds; 1 is shaded: 2 more.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 6,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ]
+              ],
+              "shade": [
+                1
+              ]
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the biggest part of the same pie: one half, one third or one fourth?",
+          "answer": "one half",
+          "wrong": [
+            {
+              "option": "one third",
+              "text": "The more equal parts a whole is cut into, the smaller each part: a half is bigger than a third, and a third is bigger than a fourth."
+            },
+            {
+              "option": "one fourth",
+              "text": "The more equal parts a whole is cut into, the smaller each part: a half is bigger than a third, and a third is bigger than a fourth."
+            },
+            {
+              "option": "They are the same",
+              "text": "They are parts of the same pie, but not the same size. The more equal parts a whole is cut into, the smaller each part: a half is bigger than a third, and a third is bigger than a fourth."
+            }
+          ],
+          "right": "one half. The more equal parts a whole is cut into, the smaller each part: a half is bigger than a third, and a third is bigger than a fourth."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only one of these is cut into fourths. Which one?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 3 equal parts: thirds."
+            },
+            {
+              "option": "the green shape",
+              "text": "Its 4 parts are not the same size."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Its 4 parts are not the same size."
+            }
+          ],
+          "right": "the purple shape. Its 4 parts are all the same size: fourths.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the blue shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 3,
+                "h": 6,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      6
+                    ],
+                    [
+                      1,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      2,
+                      6
+                    ]
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 3,
+                "h": 6,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.30000000000000004,
+                      0
+                    ],
+                    [
+                      0.30000000000000004,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      0.30000000000000004,
+                      0
+                    ],
+                    [
+                      0.9000000000000001,
+                      0
+                    ],
+                    [
+                      0.9000000000000001,
+                      6
+                    ],
+                    [
+                      0.30000000000000004,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      0.9000000000000001,
+                      0
+                    ],
+                    [
+                      1.8000000000000003,
+                      0
+                    ],
+                    [
+                      1.8000000000000003,
+                      6
+                    ],
+                    [
+                      0.9000000000000001,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      1.8000000000000003,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      1.8000000000000003,
+                      6
+                    ]
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the orange shape": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -40
+                  ],
+                  [
+                    -40,
+                    90
+                  ],
+                  [
+                    90,
+                    160
+                  ],
+                  [
+                    160,
+                    270
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

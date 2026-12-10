@@ -1,0 +1,243 @@
+{
+  "id": "g2-14.5.1",
+  "number": "14.5.1",
+  "name": "Use tools to solve length problems",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A measuring tape",
+      "text": "A measuring tape is longer than a ruler, for longer things. A thing need not start at 0: read the mark at each end, then subtract, or count on from the start mark. Count the spaces, not the marks. To compare two things, find both lengths first. Two things end to end: from the start of the first to the end of the second. 1 meter is 100 centimeters: count on to 100."
+    },
+    {
+      "heading": "Example",
+      "text": "A scarf lies from the 112 mark to the 147 mark: count on 8 to 120, then 27 to 147, so **the scarf is 35 centimeters long**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many centimeters long is the ribbon? Use the measuring tape.",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "53",
+              "text": "53 is the end mark; the ribbon does not start at 0. Count on from the start mark: 53 − 42 = 11."
+            },
+            {
+              "option": "42",
+              "text": "42 is the start mark. Count on from the start mark: 53 − 42 = 11."
+            },
+            {
+              "option": "12",
+              "text": "Count the spaces, not the marks. Count on from the start mark: 53 − 42 = 11."
+            }
+          ],
+          "right": "11. Count on from the start mark: 53 − 42 = 11.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "cm",
+            "from": 40,
+            "to": 70,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 42,
+                "len": 11
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many inches long is the ribbon? Use the measuring tape.",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "62 is the end mark; the ribbon does not start at 0. Count on from the start mark: 62 − 41 = 21."
+            },
+            {
+              "option": "41",
+              "text": "41 is the start mark. Count on from the start mark: 62 − 41 = 21."
+            },
+            {
+              "option": "22",
+              "text": "Count the spaces, not the marks. Count on from the start mark: 62 − 41 = 21."
+            }
+          ],
+          "right": "21. Count on from the start mark: 62 − 41 = 21.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "in",
+            "from": 40,
+            "to": 70,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 41,
+                "len": 21
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many centimeters long is the ribbon? Use the measuring tape.",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "41 is the end mark; the ribbon does not start at 0. Count on from the start mark: 41 − 18 = 23."
+            },
+            {
+              "option": "18",
+              "text": "18 is the start mark. Count on from the start mark: 41 − 18 = 23."
+            },
+            {
+              "option": "24",
+              "text": "Count the spaces, not the marks. Count on from the start mark: 41 − 18 = 23."
+            }
+          ],
+          "right": "23. Count on from the start mark: 41 − 18 = 23.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "cm",
+            "from": 10,
+            "to": 50,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 18,
+                "len": 23
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many centimeters longer is the ribbon than the chopstick?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That compares where they end; they start at different marks. The ribbon: 52 − 22 = 30. The chopstick: 49 − 28 = 21. Then 30 − 21 = 9."
+            },
+            {
+              "option": "30",
+              "text": "30 is the ribbon's length. The ribbon: 52 − 22 = 30. The chopstick: 49 − 28 = 21. Then 30 − 21 = 9."
+            },
+            {
+              "option": "51",
+              "text": "Compare: subtract the lengths. The ribbon: 52 − 22 = 30. The chopstick: 49 − 28 = 21. Then 30 − 21 = 9."
+            }
+          ],
+          "right": "9. The ribbon: 52 − 22 = 30. The chopstick: 49 − 28 = 21. Then 30 − 21 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "cm",
+            "from": 20,
+            "to": 60,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 22,
+                "len": 30
+              },
+              {
+                "t": "chopstick",
+                "from": 28,
+                "len": 21
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The two ribbons lie end to end on the measuring tape. How many centimeters long are they together?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "61 is the end mark; they start at 33. From the start of the first ribbon to the end of the second: 61 − 33 = 28. Check: 15 + 13 = 28."
+            },
+            {
+              "option": "15",
+              "text": "That is one ribbon only. From the start of the first ribbon to the end of the second: 61 − 33 = 28. Check: 15 + 13 = 28."
+            },
+            {
+              "option": "13",
+              "text": "That is one ribbon only. From the start of the first ribbon to the end of the second: 61 − 33 = 28. Check: 15 + 13 = 28."
+            }
+          ],
+          "right": "28. From the start of the first ribbon to the end of the second: 61 − 33 = 28. Check: 15 + 13 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "cm",
+            "from": 30,
+            "to": 70,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 33,
+                "len": 15
+              },
+              {
+                "t": "ribbon",
+                "from": 48,
+                "len": 13
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?",
+          "answer": "71",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "The ribbon starts at 13, not 0: find its length first. The ribbon: 42 − 13 = 29. A meter is 100 centimeters: 29 + 71 = 100."
+            },
+            {
+              "option": "29",
+              "text": "29 is the ribbon's length. The ribbon: 42 − 13 = 29. A meter is 100 centimeters: 29 + 71 = 100."
+            },
+            {
+              "option": "81",
+              "text": "Check the tens: 10 too many. The ribbon: 42 − 13 = 29. A meter is 100 centimeters: 29 + 71 = 100."
+            }
+          ],
+          "right": "71. The ribbon: 42 − 13 = 29. A meter is 100 centimeters: 29 + 71 = 100.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tape",
+            "unit": "cm",
+            "from": 10,
+            "to": 50,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 13,
+                "len": 29
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

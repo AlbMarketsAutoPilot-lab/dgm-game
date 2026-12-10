@@ -1,0 +1,155 @@
+{
+  "id": "g2-9.1.2",
+  "number": "9.1.2",
+  "name": "Count forward by tens and hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting on by tens and hundreds",
+      "text": "By tens, add 10 each time: only the tens digit goes up, until 9 tens and 1 more ten make a new hundred. By hundreds, add 100: only the hundreds digit goes up. To count on tens and then hundreds, do one part at a time. How many tens? Count the jumps, not the start."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 168. Count forward 4 tens: 178, 188, 198, **208**. That is 4 jumps of 10; 1 hundred more would be the next jump of 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by tens: 212, 222, 232, ___",
+          "answer": "242",
+          "wrong": [
+            {
+              "option": "252",
+              "text": "That skips a number. 232 + 10 = 242."
+            },
+            {
+              "option": "342",
+              "text": "That adds 100. 232 + 10 = 242."
+            },
+            {
+              "option": "233",
+              "text": "That counts by 1. 232 + 10 = 242."
+            }
+          ],
+          "right": "242. 232 + 10 = 242.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by hundreds: 563, ___, 763, 863",
+          "answer": "663",
+          "wrong": [
+            {
+              "option": "564",
+              "text": "That counts by 1. 563 + 100 = 663."
+            },
+            {
+              "option": "573",
+              "text": "That counts by 10. 563 + 100 = 663."
+            },
+            {
+              "option": "664",
+              "text": "Check each step again. 563 + 100 = 663."
+            }
+          ],
+          "right": "663. 563 + 100 = 663.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count by tens: 274, 284, 294, ___",
+          "answer": "304",
+          "wrong": [
+            {
+              "option": "204",
+              "text": "The hundreds digit goes up too. 294 + 10 = 304."
+            },
+            {
+              "option": "314",
+              "text": "That skips a number. 294 + 10 = 304."
+            },
+            {
+              "option": "324",
+              "text": "That skips two numbers. 294 + 10 = 304."
+            }
+          ],
+          "right": "304. 294 + 10 = 304.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 308. Count forward 4 tens, then 2 hundreds. Where do you stop?",
+          "answer": "548",
+          "wrong": [
+            {
+              "option": "314",
+              "text": "Each ten is 10 and each hundred is 100, not 1. By tens: 318, 328, 338, 348. Then by hundreds: 448, 548."
+            },
+            {
+              "option": "348",
+              "text": "That stops after the tens. By tens: 318, 328, 338, 348. Then by hundreds: 448, 548."
+            },
+            {
+              "option": "728",
+              "text": "That swaps the tens and the hundreds. By tens: 318, 328, 338, 348. Then by hundreds: 448, 548."
+            }
+          ],
+          "right": "548. By tens: 318, 328, 338, 348. Then by hundreds: 448, 548.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 342. Count forward by tens to 422. How many tens do you count?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "80 is how much more 422 is. Count the jumps of 10: 352, 362, 372, 382, 392, 402, 412, 422. That is 8 tens."
+            },
+            {
+              "option": "9",
+              "text": "Do not count 342: it is where you start. Count the jumps of 10: 352, 362, 372, 382, 392, 402, 412, 422. That is 8 tens."
+            },
+            {
+              "option": "7",
+              "text": "Count every jump. Count the jumps of 10: 352, 362, 372, 382, 392, 402, 412, 422. That is 8 tens."
+            }
+          ],
+          "right": "8. Count the jumps of 10: 352, 362, 372, 382, 392, 402, 412, 422. That is 8 tens.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 283. Count forward 3 tens, then 2 hundreds. Where do you stop?",
+          "answer": "513",
+          "wrong": [
+            {
+              "option": "413",
+              "text": "After 9 tens the hundreds digit goes up too. By tens: 293, 303, 313. Then by hundreds: 413, 513."
+            },
+            {
+              "option": "313",
+              "text": "That stops after the tens. By tens: 293, 303, 313. Then by hundreds: 413, 513."
+            },
+            {
+              "option": "483",
+              "text": "The 3 tens are left out. By tens: 293, 303, 313. Then by hundreds: 413, 513."
+            }
+          ],
+          "right": "513. By tens: 293, 303, 313. Then by hundreds: 413, 513.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

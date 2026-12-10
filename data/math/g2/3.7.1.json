@@ -1,0 +1,161 @@
+{
+  "id": "g2-3.7.1",
+  "number": "3.7.1",
+  "name": "Write the addition sentence - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "A sentence uses the story's or the picture's numbers and the answer: the parts, =, then the whole. Check that it is true: the ones may make a new ten. If someone writes a sum, work it out before you say yes or no."
+    },
+    {
+      "heading": "Two-digit stories",
+      "text": "Find what is known and what is asked. Together, more and \"fewer than\" (the other has more) often mean add. Two steps: first find the number you need, then use it."
+    },
+    {
+      "heading": "Example",
+      "text": "38 and 38 more: 38 + 38 = **76**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai finds 49 kites on Monday and 17 on Tuesday. How many kites does Kai find in all? Which addition sentence tells the story?",
+          "answer": "49 + 17 = 66",
+          "wrong": [
+            {
+              "option": "32 + 17 = 49",
+              "text": "That sentence does not give the story's answer, 66."
+            },
+            {
+              "option": "49 + 17 = 67",
+              "text": "49 + 17 = 66, not 67."
+            },
+            {
+              "option": "49 + 17 = 56",
+              "text": "The ones make a new ten: 49 + 17 = 66, not 56."
+            }
+          ],
+          "right": "49 + 17 = 66. Put both days together: 49 + 17 = 66."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei says 29 + 19 = 38. Is Mei right?",
+          "answer": "No: the sum is 48",
+          "wrong": [
+            {
+              "option": "No: the sum is 38",
+              "text": "Mei says 38 too; the sum is 48."
+            },
+            {
+              "option": "Yes: the sum is 38",
+              "text": "The sum is 48, not 38."
+            },
+            {
+              "option": "No: the sum is 58",
+              "text": "20 + 10 = 30 and 9 + 9 = 18: 48, not 58."
+            }
+          ],
+          "right": "No: the sum is 48. 20 + 10 = 30 and 9 + 9 = 18: 48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence describes the bar diagram?",
+          "answer": "35 + 27 = 62",
+          "wrong": [
+            {
+              "option": "35 + 27 = 63",
+              "text": "35 + 27 = 62, not 63."
+            },
+            {
+              "option": "35 + 37 = 72",
+              "text": "The bar diagram shows 27, not 37."
+            },
+            {
+              "option": "35 + 27 = 52",
+              "text": "35 + 27 = 62, not 52."
+            }
+          ],
+          "right": "35 + 27 = 62. 35 + 27 = 62.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              35,
+              27
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 25 paper boats. Ana has 12 more paper boats than Lea. How many paper boats do they have in all? Which addition sentence shows how many they have in all?",
+          "answer": "25 + 25 + 12 = 62",
+          "wrong": [
+            {
+              "option": "25 + 12 = 37",
+              "text": "37 is only how many one of them has; add the other's 25 too."
+            },
+            {
+              "option": "25 + 25 + 12 = 52",
+              "text": "25 + 25 + 12 = 62, not 52."
+            },
+            {
+              "option": "13 + 12 = 25",
+              "text": "That sentence does not give the story's answer, 62."
+            }
+          ],
+          "right": "25 + 25 + 12 = 62. Two steps: Ana has 25 + 12 = 37, then add Lea's 25: 25 + 25 + 12 = 62."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 45 marbles. Ana has 37 fewer marbles than Mei. How many marbles does Mei have? Kai writes 45 − 37 = 8. Which addition sentence is right?",
+          "answer": "45 + 37 = 82",
+          "wrong": [
+            {
+              "option": "8 + 37 = 45",
+              "text": "That sentence does not give the story's answer, 82."
+            },
+            {
+              "option": "45 + 37 = 72",
+              "text": "The ones make a new ten: 45 + 37 = 82, not 72."
+            },
+            {
+              "option": "45 + 37 = 92",
+              "text": "45 + 37 = 82, not 92."
+            }
+          ],
+          "right": "45 + 37 = 82. Mei has 37 more than Ana: 45 + 37 = 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana buys 74 kites at the market. Now Ana has 91. How many kites did Ana have before? Which addition sentence tells the story, with the answer in it?",
+          "answer": "17 + 74 = 91",
+          "wrong": [
+            {
+              "option": "18 + 74 = 91",
+              "text": "18 + 74 = 92, not 91."
+            },
+            {
+              "option": "27 + 74 = 91",
+              "text": "27 + 74 = 101, not 91."
+            },
+            {
+              "option": "7 + 74 = 91",
+              "text": "7 + 74 = 81, not 91."
+            }
+          ],
+          "right": "17 + 74 = 91. Take away the 74 bought: 17 + 74 = 91."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "g2-13.1.2",
+  "number": "13.1.2",
+  "name": "Count sides and vertices",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sides, vertices, angles",
+      "text": "A vertex is a corner where two sides meet, and the angle is the turn at that corner. A polygon has as many sides as vertices and angles. A corner pushed in is a vertex and an angle too. Count each one once: mark where you start."
+    },
+    {
+      "heading": "Example",
+      "text": "A star shape has 10 sides, 10 vertices and 10 angles: **30 in all**. 7 octagons need 8 straws each: **56 straws**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many angles does this polygon have?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "An angle was missed. A polygon has an angle at each vertex: 4 vertices, 4 angles."
+            },
+            {
+              "option": "5",
+              "text": "Count each angle once: mark where you start. A polygon has an angle at each vertex: 4 vertices, 4 angles."
+            },
+            {
+              "option": "8",
+              "text": "8 counts the sides and the angles together. A polygon has an angle at each vertex: 4 vertices, 4 angles."
+            }
+          ],
+          "right": "4. A polygon has an angle at each vertex: 4 vertices, 4 angles.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 3
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A polygon has 6 sides. How many vertices does it have?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "A polygon has as many sides as vertices and angles: 6 sides, so 6 vertices. It is a hexagon."
+            },
+            {
+              "option": "5",
+              "text": "A polygon has as many sides as vertices and angles: 6 sides, so 6 vertices. It is a hexagon."
+            },
+            {
+              "option": "12",
+              "text": "Do not add: A polygon has as many sides as vertices and angles: 6 sides, so 6 vertices. It is a hexagon."
+            }
+          ],
+          "right": "6. A polygon has as many sides as vertices and angles: 6 sides, so 6 vertices. It is a hexagon.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many vertices do these 3 polygons have in all?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 counts the polygons; count their vertices. 4, 6, 4: add them, 14 vertices."
+            },
+            {
+              "option": "10",
+              "text": "Add the vertices of all 3 polygons: 4, 6, 4: add them, 14 vertices."
+            },
+            {
+              "option": "15",
+              "text": "Count each vertex once: 4, 6, 4: add them, 14 vertices."
+            }
+          ],
+          "right": "14. 4, 6, 4: add them, 14 vertices.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many sides, vertices and angles does this polygon have in all?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "The angles count too. 5 sides, 5 vertices and 5 angles: 5, 10, 15."
+            },
+            {
+              "option": "5",
+              "text": "5 is only the sides. 5 sides, 5 vertices and 5 angles: 5, 10, 15."
+            },
+            {
+              "option": "18",
+              "text": "Count each one once. 5 sides, 5 vertices and 5 angles: 5, 10, 15."
+            }
+          ],
+          "right": "15. 5 sides, 5 vertices and 5 angles: 5, 10, 15.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "c": 4
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea makes 5 hexagons with straws, 1 straw for each side. How many straws does Lea use?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Do not add 5 and 6. A hexagon has 6 sides: count by 6s 5 times, 6, 12, 18, 24, 30."
+            },
+            {
+              "option": "24",
+              "text": "One hexagon was missed. A hexagon has 6 sides: count by 6s 5 times, 6, 12, 18, 24, 30."
+            },
+            {
+              "option": "36",
+              "text": "There are 5 hexagons, not 6. A hexagon has 6 sides: count by 6s 5 times, 6, 12, 18, 24, 30."
+            }
+          ],
+          "right": "30. A hexagon has 6 sides: count by 6s 5 times, 6, 12, 18, 24, 30.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 36 straws and uses 1 straw for each side. How many hexagons can Kai make with all the straws?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 straws are left after one hexagon. A hexagon uses 6 straws: count by 6s to 36, 6, 12, 18, 24, 30, 36: 6 hexagons."
+            },
+            {
+              "option": "7",
+              "text": "A hexagon uses 6 straws: count by 6s to 36, 6, 12, 18, 24, 30, 36: 6 hexagons."
+            },
+            {
+              "option": "5",
+              "text": "A hexagon uses 6 straws: count by 6s to 36, 6, 12, 18, 24, 30, 36: 6 hexagons."
+            }
+          ],
+          "right": "6. A hexagon uses 6 straws: count by 6s to 36, 6, 12, 18, 24, 30, 36: 6 hexagons.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

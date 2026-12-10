@@ -692,6 +692,8 @@ rules for M9:
   geometry, measurement, time or other idea chapters, ask the owner once, before building it, whether they use
   generators too or the 5 hand-written blocks of "Content safety", and record the answer here. Each new grade asks
   again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
+  Grade 2 answer (owner, 3 Dec 2026, at Topic 1): word problems and the other idea chapters use generators, like
+  Kindergarten and Grade 1 (Grade 2's own story sentences; only names, things and numbers change).
 
 
 ### Done in M9 (owner, 30 Nov 2026)
@@ -1144,9 +1146,271 @@ rules for M9:
   with an empty rules log (they found one test clash: Topic 16's "Which blocks show …?" form now only takes questions
   with hundreds blocks, so Topic 8's two-digit ones go to their own check); the full browser checks passed, 35 of 35
   (1,100 screen / size combinations). Grade 1 is not merged; no PR (the owner decides).
-- **The next session** (Grade 2 from Topic 1): its prompt, with every working rule, the owner's decisions and every
-  technical note, is `docs/prompts/MathMode_M9_G2.md`; the owner's working rules are in "Working rules for every M9
+- **Grade 2 set up, and Topic 1 "Fluently Add and Subtract Within 20"** (owner's list, 40 chapters 1.1.1 to 1.10.3,
+  none created; Grade 1 was merged to main before it, PR #70). Set-up: `src/math/g2.ts` (list `G2`), the grade in
+  `course.json` between `g1` and `g5`, `GENERATORS`, `tools/math/make-gk.mjs` (with its Grade 2 description) and
+  `test/math-g2.test.ts` (`checkG2` works out every answer again; repeats checked against Grade 1). No audio;
+  generators (the owner's answer above). Assumed: the cut title of 1.6.5 ends "up to 20". Grade 1 Topics 2 to 5
+  already add and subtract within 20 with every strategy, so Grade 2 goes further (Common Core 2.OA.A.1, 2.OA.B.2,
+  2.NBT.B.6): three and four numbers, two steps, equations with numbers on both sides, the steps of a strategy chosen
+  and checked (make ten, use ten, doubles), mistakes explained (counting the start number), patterns and counts of
+  ways, fact families reasoned about, open number lines with jumps of any size, bar diagrams, and story problems with
+  Grade 2's own sentences (one and two steps, "fewer than" and "more than" both ways). New `src/render/art-g2.ts`:
+  `open` (an open number line, stops placed by value), `bar` (a part-whole bar diagram) and `barCmp` (two bars to
+  compare); bar diagrams as answers are one per row upright and beside the question side by side (`wide` and `side`
+  in `src/ui/quiz.ts`), checked at 390×844, 360×640 and 844×390.
+- **Grade 2 Topic 2 "Work with Equal Groups"** (owner's list, 11 chapters, and 2 "also consider" titles made chapters:
+  2.1.4 "Even or odd numbers on number lines" and 2.2.3 "Which even or odd number comes before or after?"; 13 chapters
+  2.1.1 to 2.5.1). Grade 1 Topic 16 already finds even and odd (pairs, numbers to 100, number lines, sums) and adds the
+  rows of arrays, so the test's first run found repeats and the whole Topic was made harder (Common Core 2.OA.C.3,
+  2.OA.C.4): even or odd as a double or a double and 1 ("7 + 7 + 1"), claims to judge with the reason ("58 is odd
+  because 5 is odd"), rules for sums (always, sometimes), counts between two numbers, the second or third even number
+  before or after, digits, tens and ones; arrays read both ways, the mistake in a wrong sentence named, rows hidden
+  under a card, a row added, two arrays compared ("who has more, and how many more"), blanks in array sentences, and
+  stories that join, take away or add a second array. New pictures in `src/render/art-count.ts`: `pairs` (things in
+  pairs, the leftover alone) and `array` (rows on strips, `cover` rows under a paper card); arrays also as answers.
+  Checked at 390×844, 360×640 and 844×390. Test note: vitest keeps transformed files in `node_modules/.vitest-cache`;
+  after new data files it must be deleted, or `import.meta.glob` in `course.ts` does not see them.
+- **Grade 2 Topic 3 "Add Within 100 Using Strategies"** (owner's list, 7 lessons 3-1 to 3-7, 9 chapters, and 4 "also
+  consider" titles made chapters: 3.2.2, 3.5.2, 3.6.2 and 3.7.2; 13 chapters 3.1.1 to 3.7.2; the topic name is enVision's, the owner's images do not show it). Grade 1 Topics 9, 10 and 16 already add
+  tens and ones on hundred charts and open number lines, break apart and make a ten, so Grade 2 goes further (Common
+  Core 2.NBT.B.5, 2.NBT.B.6, 2.NBT.B.9, 2.OA.A.1): sums of two two-digit numbers to 100 with a new ten, which addition
+  a count or a path did, chart pieces with one number shown, rules of patterns, open lines read backwards (the number
+  added, a hidden stop, the size of a jump, a wrong jump, stops on a ten), breaking apart to the next ten and the
+  mistake when a ten is forgotten, compensation both ways (give and take, both numbers changed, the jump back),
+  input/output tables (the rule, a missing In or Out, the Out that breaks the rule), one- and two-step stories, three
+  numbers with a ten to find, and sentences for stories and pictures (bars, blocks, open lines, things). New picture
+  `io` in `src/render/art-g2.ts` (rule line, In and Out rows, a red box asked). Open number lines past 20 keep their
+  stops in order with gaps 40 + 6 per step (at most 30 steps), so a long jump still fits a phone; Topics 1 and 2 (within
+  20) are drawn as before. Bars are 260 to 360 wide. `eqQ` takes the highest number (Topic 3 passes 100). Checked at
+  390×844, 360×640 and 844×390.
+- **Grade 2 Topic 4 "Fluently Add Within 100"** (owner's list, 9 lessons 4-1 to 4-9, 17 chapters 4.1.1 to 4.9.3, none
+  created). Lessons 4-1 and 4-2 share one list of 4 titles in the owner's images; Claude put the two "without
+  regrouping" titles in 4-1 and the two "with regrouping" titles in 4-2. Grade 1 Topic 10 already adds with blocks (a
+  plus sign, new tens, add the tens first) and asks "Which sum is the greatest?" and missing addends without a new
+  ten, so Grade 2 goes further (Common Core 2.NBT.B.5, 2.NBT.B.6, 2.NBT.B.9, 2.OA.A.1): trading 10 cubes for a rod
+  (which addition needs a trade, rods and cubes after it, the cubes left, cubes to the next rod, "9 rods and 12 cubes
+  is not 912", the number added), column additions (the sum, the new ten in the small box, a missing digit, what a
+  child did wrong), partial sums, steps in the head and the wrong step, the same sum with one number up and the other
+  down, making 100, sentences with blanks on both sides, three and four numbers (pairs whose ones make tens, a carry
+  of 2), one- and two-step stories with three or four numbers, and bar diagrams for stories. New picture `col` in
+  `src/render/art-g2.ts`: T and O headers, a carry digit or a red box over the tens, the sum under the line, or the
+  partial sums (tens, ones, sum) in a panel beside the column so the picture stays wide and readable. Checked at
+  390×844, 360×640 and 844×390.
+- **Grade 2 Topic 5 "Subtract Within 100 Using Strategies"** (owner's list, 8 lessons 5-1 to 5-8, 13 chapters 5.1.1 to
+  5.8.2, none created). The title of 5.3.2 was partly hidden in the owner's image; Claude took it to end "- up to two
+  digits". Grade 1 Topics 11 and 16 already take away tens, use the hundred chart (rows up, −9, −19), break apart a
+  one-digit number to get to a ten ("43 − 7 = 40 − ___"), find a missing part or start and solve one-step stories, so
+  Grade 2 goes further (Common Core 2.NBT.B.5, 2.NBT.B.8, 2.NBT.B.9, 2.OA.A.1): counting back read as a subtraction,
+  paths on the hundred chart, patterns that go down and their rules, open number lines back (through a ten, a hidden
+  stop, a jump to find, a wrong jump), a multiple of 10 in one jump and the same difference, counting on to subtract,
+  addition checks and fact families with two-digit numbers, breaking apart read backwards ("63 − 8 = ___ − 5"),
+  compensation (a ten back, then ahead; both numbers moved), ways to make a number with subtraction, subtraction
+  tables, one- and two-step stories, and subtraction sentences for stories and pictures, critiqued. The test's pattern
+  rules read "10 less and 1 less each time" too, and its input/output check takes a subtraction rule. Pictures: `io`
+  takes `op: "−"` ("Rule: subtract 23"; a rule to be found is a blank alone, so it does not tell add or take away);
+  `blocks` takes `awayOnes` (the last single cubes crossed out like the rods). Checked at 390×844, 360×640 and
+  844×390.
+- **Grade 2 Topic 6 "Fluently Subtract Within 100"** (owner's list, 7 lessons 6-1 to 6-7, 15 chapters 6.1.1 to
+  6.7.1, none created). The title of 6.3.2 was partly hidden by a button in the owner's image; Claude completed it as
+  "... from a two-digit number - with regrouping". The two "also consider" titles of Lesson 6-4 became 6.4.4 and
+  6.4.5. Grade 1 Topics 8, 11 and 16 already break a ten into 10 ones, take away tens with rods and subtract on the
+  hundred chart, and Grade 2 Topic 5 subtracts with strategies, so Topic 6 goes further (Common Core 2.NBT.B.5,
+  2.NBT.B.9, 2.OA.A.1): when a rod or a ten must be broken and why, the blocks after the break, what was crossed out,
+  children's mistakes named (the small ones taken from the big ones, the broken ten kept or lost, only the tens or
+  only the ones taken), column subtractions with the broken ten written over the number, tens and ones by place
+  value, missing digits, partial differences (a two-digit number broken apart, stopping on a ten, the wrong step, two
+  ways compared), differences compared, missing numbers anywhere in a subtraction sentence, and one- and two-step
+  stories with Grade 2's own sentences, solved with bar diagrams. Pictures: `blocks` takes `broke` (a rod drawn as 10
+  cubes in a dashed outline; crossed-out ones come from the single cubes first); `col` takes `op: "−"` and `trade`
+  (the new tens and ones over the first number, its digits slashed, or a red box to fill). Checked at 390×844,
+  360×640 and 844×390.
+- **Grade 2 Topic 7 "More Solving Problems Involving Addition and Subtraction"** (owner's list, 8 lessons 7-1 to 7-8,
+  12 chapters 7.1.1 to 7.8.2, one created). Lessons 7-1, 7-2 and 7-3 share one chapter list in the owner's image:
+  Claude gave its two model chapters to 7-1 (7.1.1, 7.1.2) and its word problems to 7-2 (7.2.1), and created 7.3.1
+  "Word problems with the unknown in any place - up to 100" for 7-3. The "also consider" title of Lesson 7-7 became
+  7.7.2; 7.8.2 was taken as the last chapter of 7-8 (the image may go on below it). Grade 1 Topic 5 already solves
+  one-step stories to 20, makes true equations to 20 ("4 + 9 = 6 + ___") and picks signs ("8 ___ 5 ___ 13"), and Grade
+  2 Topics 1-6 balance equations to 20 and solve stories with their own sentences, so Topic 7 goes further (Common
+  Core 2.OA.A.1, 2.NBT.B.5, 2.NBT.B.9): Grade 2's own stories for every situation with the unknown in every place
+  (start, change, end; compare with "lower than" and "higher than"), bar diagrams and compare bars chosen and read,
+  two-step stories to 20 and to 100 with the start or the change unknown and the hidden first step ("Which two steps
+  solve the story?"), two-digit equations balanced by working out a side or by how the numbers change, the mistakes
+  with = named (a side's total in the blank, a copied number, a slip of 10), the signs that make a sentence true (one,
+  two or three blanks, or a sign and a number), stories without regrouping checked by addition, and number sentences
+  that tell a story, argued about (who is right, which does NOT tell it). No new picture kind (`bar` and `barCmp`), so
+  no screenshots.
+- **Grade 2 Topic 8 "Work with Time and Money"** (owner's list, 8 lessons 8-1 to 8-8, 22 chapters 8.1.1 to 8.8.2,
+  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the grey
+  counter "(71)" after 8.6.2's title is not part of it; 8.8.2's title is cut at the image's bottom edge and was
+  completed as "Elapsed time word problems: find the elapsed time", and taken as the last chapter of 8-8 (the image may
+  go on below it). Grade 1 Topic 13 reads clocks to the hour and half hour and Grade 1 Topic 16 names coins and counts
+  small groups, so Topic 8 goes further (Common Core 2.MD.C.7, 2.MD.C.8): coins by value (more or less by an amount,
+  the same as a group, three coins, the last coin of a riddle), coin groups to $1 counted from the biggest coin, the
+  next running total and the counting slip named, money equations and Grade 2's own money stories to $1 and to $100
+  (one and two steps), trades for coins or bills and the fewest coins or bills, change counted up (the clerk's count,
+  two items, the fewest coins, is the change right?), dollar bills to $100 (count, tens and ones, the next total, up to
+  $100), the same amount in other coins, enough money (with how much is left or missing), clocks to five minutes read,
+  matched to digital clocks and to words (spoken, minutes after and before, quarter past and to, half past), end times
+  and elapsed times (one and two steps, from a clock), and a.m. and p.m. (likely times, parts of the day, order, across
+  noon, elapsed time across noon). New picture kind `cash` (bills, coins under them), seen at 390x844, 360x640 and
+  844x390; on the small phone the clock faces under a digital clock were too small, so a digital clock above picture
+  answers gets a smaller share of the screen (`flat` in `src/ui/quiz.ts`), and "not enough" answers read "Need 4¢
+  more" (short answers in two columns leave the coins room).
+- **Grade 2 Topic 9 "Numbers to 1,000"** (owner's list, 10 lessons 9-1 to 9-10, 18 chapters 9.1.1 to 9.10.1, none
+  created). The "also consider" titles became 9.1.2 and 9.7.3; 9.6.2 and 9.10.1 stand at the bottom of their images and
+  were taken as their Lesson's last chapter (an image may go on below them); 9.10.1's title runs under the image's
+  scroll button and reads complete ("Skip-counting sequences: fives, tens, and hundreds problems"). Grade 1 Topic 8
+  works with tens and ones to 120 and Grade 1 Topic 16 counts by hundreds to 1,000 and names hundreds, tens and ones,
+  a digit's value, expanded form and words, so Topic 9 goes further (Common Core 2.NBT.A.1-4): trades of ones, tens and
+  hundreds (13 tens is 1 hundred and 3 tens), counting on across a hundred, blocks with more than 9 rods or 9 cubes,
+  zeros in tens or ones, digits from clues, riddles and digit cards (greatest, least), the values of two equal digits,
+  numbers from parts in any order or with a blank part, standard, expanded and word forms both ways (with the usual
+  slips: "five hundred four" for 540, missing zeros, a name's mistake), other ways to name a number (17 tens and 5 ones,
+  two hundreds taken apart, which is NOT a way), counting by ones, fives, tens and hundreds forward and back across a
+  hundred with blanks (which digit changes, what is never said), number lines by 5, 10 or 100 with a box (the rule of
+  the ticks), comparing with >, < and = by place (the same hundreds, the same digits, a missing digit, a number
+  between), ordering three or four numbers (which comes second) and skip-counting stories in one and two steps. The
+  `line` picture got `by` (one tick per step of 5, 10 or 100; on a long line the labels grow so they stay readable on a
+  360x640 phone) and blocks show up to 13 rods; seen at 390x844, 360x640 and 844x390, where the trade question's
+  blocks were too small beside four long answers and are now drawn in one row. New test check: no **bold** result of
+  an introduction is ever an answer.
+- **Grade 2 Topic 10 "Add Within 1,000 Using Models and Strategies"** (owner's list, 7 lessons 10-1 to 10-7, 12 chapters
+  10.1.1 to 10.7.2, one created). Lesson 10-1 "Add 10 and 100" has no chapter in the owner's image: Claude created
+  10.1.1 "Add 10 or 100 to a three-digit number". Lessons 10-3 and 10-4 share one chapter list: "without regrouping" went
+  to 10-3 (10.3.1), "with regrouping" to 10-4 (10.4.1), and the "also consider" title became 10.4.2; the other "also
+  consider" title became 10.5.3. 10.7.2 stands at the bottom of its image and was taken as the last chapter of 10-7 (the
+  image may go on below it). Grade 1 Topic 16 counts by hundreds and Grade 2 Topic 9 counts on by tens and hundreds;
+  Topics 3 and 4 add two-digit numbers with open number lines, blocks, breaking apart, partial sums and columns, so
+  Topic 10 goes further (Common Core 2.NBT.B.7, 2.NBT.B.8, 2.NBT.B.9): 10 and 100 added as equations (across a hundred,
+  the number added or the start to find, a hundred and some tens at once), open number lines with three-digit jumps (a
+  jump or a stop to find, the next hundred first, a whole hundred and a little back), two three-digit numbers in blocks
+  (without a trade, with a trade of cubes, of rods or both, which addition needs a trade, the blocks to add, a missing
+  digit), breaking apart a three-digit number (its parts, the steps, the next hundred), expanded form of both numbers
+  (a part of 10 tens or more, which addition has a sum), column additions with a new ten and a new hundred (and a
+  child's sum with a missing one), three numbers, Grade 2's own three-digit stories (one and two steps), missing parts
+  counted on (the "smaller from bigger" slip named), sentences for stories, blocks and number lines, and balanced
+  equations to 1,000. New picture kind `place2` in `src/render/art-place.ts`: a place-value mat (hundreds, tens, ones
+  columns) with the two numbers' blocks in two rows and a plus sign. `col` takes `carryH` (the new hundred over the
+  hundreds) and moves three-digit numbers right of the sign; `open` lines with three-digit stops are shorter (a long
+  jump counts at most 20), so their numbers stay readable. Seen at 390x844, 360x640 and 844x390: the "make every trade"
+  question was too small with its mat beside four long answers, so it names the two numbers in words instead.
+- **Grade 2 Topic 11 "Subtract Within 1,000 Using Models and Strategies"** (owner's list, 6 lessons 11-1 to 11-6, 12
+  chapters 11.1.1 to 11.6.2, none created). 11.6.2 stands at the bottom of its image and was taken as the last chapter
+  of 11-6 (the image may go on below it). Grade 1 subtracts tens within 100; Grade 2 Topics 5 and 6 subtract two-digit
+  numbers with open number lines, blocks, breaking apart and columns; Topic 9 counts back by tens and hundreds and
+  Topic 10 adds within 1,000, so Topic 11 goes further (Common Core 2.NBT.B.7, 2.NBT.B.8, 2.NBT.B.9, 2.OA.A.1): tens
+  and hundreds taken from three-digit numbers as equations (across a hundred, the start or the number taken to find,
+  a hundred and some tens at once), breaking apart the number taken (its parts, the steps, back to a hundred first),
+  open number lines going back with three-digit jumps (the end, a jump or a stop to find, counting on to find a
+  difference, a whole hundred back and a little on), three-digit blocks with crossed-out blocks (without a broken rod
+  or flat, with one or both broken, which subtraction needs a break, the blocks to take away, a missing digit),
+  expanded form of the difference (a ten or a hundred broken first), differences across zeros, a child's wrong
+  difference with its slip named ("the smaller digit from the bigger", no broken ten or hundred), Grade 2's own
+  three-digit stories (take from, take apart, compare, fewer, change unknown, two steps), missing numbers in one and
+  two subtractions, sentences for stories, blocks and number lines, and balanced subtraction equations to 1,000. New
+  picture kind `placeSub` in `src/render/art-place.ts`: one number in blocks on a hundreds/tens/ones mat with the
+  blocks taken away crossed out; a broken flat is drawn as 10 rods and a broken rod as 10 cubes in a dashed outline.
+  Seen at 390x844, 360x640 and 844x390: on an upright phone the cubes were small beside 5 to 9 flats in one row, so 3
+  or 4 flats now stand in rows of 2 and more in rows of 3.
+- **Grade 2 Topic 12 "Measuring Length"** (owner's list, 9 lessons 12-1 to 12-9, 17 chapters 12.1.1 to 12.9.1). The
+  "Also consider" items are 12.1.4, 12.8.3 and 12.8.4; Lesson 12-9 "Problem Solving: Precision" shows no chapters and
+  got the created chapter 12.9.1 "Measure precisely to the nearest unit". 12.3.1 and 12.7.2 stand at the bottom of
+  their images and were taken as their Lessons' last chapters. Grade 1 Topic 12 orders and compares lengths and
+  measures with clips and cubes (no standard units, no ruler); Topic 12 goes further (Common Core 2.MD.A.1-4, 2.MD.B.5):
+  measuring with objects (no gaps, no overlaps, longer unit fewer units), choosing inches, feet, yards, centimeters or
+  meters, estimating with benchmarks, the same length in two units (more small units, fewer big ones), choosing the
+  measuring tool, reading inch and centimeter rulers (things not at 0, the marks counted instead of the spaces, the
+  start read as the length), adding and comparing two measured lengths, how much longer (open number line, bar
+  diagram) and two-step length problems, and measuring to the nearest whole unit. New picture kind `ruler` in
+  `src/render/art-measure.ts`: an inch or centimeter ruler with whole and half ticks and the things above it. Seen at
+  390x844, 360x640 and 844x390: a ruler drawn to 15 every time left the things thin and long answers in one column
+  shrank it on a 360x640 phone, so the ruler is now only as long as the question needs (6-10 inches, 8-12
+  centimeters) and the answers with a ruler stay short.
+- **Grade 2 Topic 13 "Shapes and Their Attributes"** (owner's list, 8 lessons 13-1 to 13-8, 19 chapters 13.1.1 to
+  13.8.1). The "Also consider" items are 13.2.3, 13.2.4, 13.3.2, 13.4.2, 13.4.3 and 13.4.4; every Lesson shows
+  chapters, so none was created, and no image was cut. Grade 1 Topic 14 names triangles to octagons, counts sides,
+  vertices and square corners, sorts shapes and counts the faces, edges and vertices of one or two solids; Grade 1 Topic
+  15 cuts circles and rectangles into halves and fourths. Topic 13 goes further (Common Core 2.G.A.1-3): the words
+  polygon, quadrilateral and angle (squares and rectangles are quadrilaterals too), polygons named, classified, sorted
+  by a rule and in two rings, compared by their numbers, square corners reasoned about (a corner pushed in is none),
+  polygons finished and closed on dot paper, equal sides added and found, big cubes built from small cubes in layers
+  (2×2×2 and 3×3×3, the hidden cubes counted), solids named from their numbers and from relations, edges meeting at a
+  vertex, faces traced from several solids, rectangles tiled with squares and counted by rows and columns (repeated
+  addition), thirds as well as halves and fourths, equal shares cut in different ways (a 3×3 square in thirds, a 4×2
+  rectangle in fourths), the part left, sharing with yourself counted, and the whole found from one part. No new
+  picture kind: `geo`, `geoMany`, `venn2`, `share`, `shares`, `solid` and `build` from Grade 1; `buildCubes` in
+  `src/render/art-shapes.ts` now draws smaller cubes when a shape is too big for its card (a 3×3×3 cube), Grade 1's
+  sizes unchanged. Seen at 390x844, 360x640 and 844x390: four polygons in one row were too small to judge square
+  corners, so that question draws them in two rows on dot paper (`geoMany` option `two`).
+- **Grade 2 Topic 14 "More Addition, Subtraction, and Length"** (owner's list, 5 lessons 14-1 to 14-5, 10 chapters
+  14.1.1 to 14.5.1). The "Also consider" items of Lesson 14-1 are 14.1.4 to 14.1.6 (perimeter); Lesson 14-5 "Problem
+  Solving: Use Appropriate Tools" shows no chapter, so 14.5.1 "Use tools to solve length problems" was created; no
+  image was cut. Grade 1 compares lengths by ordering and measures with cubes; Grade 2 Topic 12 measured with inch and
+  centimeter rulers, estimated and found how much longer with a ruler and a bar. Topic 14 goes further (Common Core
+  2.MD.B.5-6, 2.NBT.B.5): length stories in inches, feet, yards, centimeters and meters with every structure (join,
+  cut apart, three pieces, buy and use, the third part, the start and the change unknown, two cuts), comparison with
+  the bigger or the smaller length unknown and misleading words ("shorter" where the answer is the longer one), chains
+  of two comparisons, the equation that fits a story, which two of four lengths differ by an amount, perimeter of
+  rectangles, squares, triangles and 5-sided shapes by adding sides (opposite sides of a rectangle equal, a missing
+  side from the perimeter, shapes on dot paper, which perimeter is longer and by how much; perimeter is Common Core
+  grade 3 but in the owner's list, kept to adding sides), number lines with tens and ones jumps (adding, taking away,
+  counting up to find a difference, a missing jump, the equation a line shows) and a measuring tape read from any
+  mark (how long, how much longer, two things end to end, how much more makes 1 meter). New pictures: `tape`
+  (art-measure.ts), `peri` (art-geo.ts) and `nline` (art-g2.ts); `geo` shapes take `over` (dot paper over the shape).
+  Seen at 390x844, 360x640 and 844x390: number lines and tapes were made shorter and their numbers bigger, stop
+  numbers staggered so they never touch, perimeter labels kept off the card's edge.
+- **Grade 2 Topic 15 "Graphs and Data"** (owner's list, 6 lessons 15-1 to 15-6, 10 chapters 15.1.1 to 15.6.3, none
+  created). The image of Lesson 15-5 is cut at its bottom: its one chapter shown, 15.5.1 "Interpret bar graphs I", was
+  taken as the whole Lesson. Grade 1 Topic 6 already has tally charts, picture graphs and tables of three kinds (2-10
+  each, at most 20 in all), how many more or fewer, a rubbed-out row and graphs from clues. Topic 15 goes further
+  (Common Core 2.MD.D.9-10): line plots of lengths measured to the nearest inch or centimeter (read a length, the
+  tallest column, all of them, longer or shorter than a length, how far apart the shortest and the longest are, how
+  many more shorter than longer; make one from a list: the scale, the column a length needs, which plot shows the list,
+  a rubbed-out column, the length with the wrong number of X's), bar graphs with a scale counted by 1 or by 2 (a bar
+  ending between two numbers), standing or lying across, up to 4 kinds and 50 votes: bar graph to table and back,
+  tally charts read with bundles of 5, which bar graph shows a table, which bar is wrong, a missing bar from the total;
+  picture graphs with a key (each picture = 1 vote) made from tally charts and lists; reading bar graphs and picture
+  graphs (did not vote for, two kinds together, compare two sums, how many more votes would make one bar as long as two
+  others together, which two kinds together match a third, which sentence is true, then more children vote); which
+  picture graph or bar graph is correct from clues (a list, "as many as", "k more/fewer than", the rest of a total, a
+  two-step chain, "as many as A and B together"). New pictures in `src/render/art-data.ts`: `lplot` (line plot, the
+  unit's word at the right of the numbers), `bars` (standing or across, a line for every vote, the `ask` bar not drawn)
+  and `table` (kinds across, numbers or tally marks under them); `graph` takes `key`. Picture answers have 3 kinds,
+  flat and compact; in a quiz, `lplot` and `bars` answers are one per row upright and beside the question sideways
+  (`side`). Seen at 390x844, 360x640 and 844x390: line plots, bar graphs and tables were made flatter with bigger
+  numbers, tables turned to kinds across, the longest list question shortened.
+- **Grade 2 Topic 16 "Step Up to Grade 3"** (owner's list, 10 lessons 16-1 to 16-10, 19 chapters 16.1.1 to 16.10.2,
+  none created). The "Also consider" items of Lesson 16-1 are 16.1.2 to 16.1.4. The last image ends at 16.10.2 "Which
+  shape shows the fraction?", taken as the end of Lesson 16-10. Grade 1 Topic 16 and Grade 2 Topics 2, 10, 11 and 13
+  already have equal groups by repeated addition, arrays of rows, three-digit adding and subtracting, and halves,
+  thirds and fourths. Topic 16 previews Grade 3 (3.OA.A.1-2, 3.NBT.A.1-2, 3.NF.A.1) and goes further: × and ÷ are
+  written for the first time in any grade (k groups of n is "k × n", never "n × k" offered beside it); equal groups on
+  trays (unequal ones cannot be written as ×), mixed trays, who is right about a sum; arrays turned (4 × 7 = 7 × 4), a
+  card hiding part of an array; sharing (how many in each group) and grouping (how many groups) division, the
+  multiplication that helps, a blank whole, the division sentence that is not true; repeated subtraction as back jumps
+  on a number line; separating into equal groups, left over or not, separating twice, the group size that leaves none;
+  three-digit adding and subtracting in columns (first numbers from 201), rounding to the nearest hundred to estimate,
+  three addends, a hidden digit, the subtraction or addition that checks, two-step stories, a 0 in the tens; equal
+  parts up to sixths and eighths, unit fractions written 1/n (which is least or greatest, how many 1/8 make 1/4),
+  fractions k/n shaded and not shaded, how many more parts to shade, what is left of a cake, which shape shows a
+  fraction or does not. Group sizes and divisions stay at most 8 × 8 = 64 (most at most 48); the introductions use 9s,
+  11s, 12s, numbers from 101 to 199, fifths and tenths, so no question is answered there. New picture in
+  `src/render/art-count.ts`: `groups` (things on trays, 2 or 3 to a row, up to 4 trays a row, `loose` things below).
+  Seen at 390x844, 360x640 and 844x390: trays as answers were too small upright, so they stand two to a row (`wrap`);
+  back jumps of 2 piled their stop numbers up, so the jumps on a number line are at least 3.
+- **Grade 2 finished, end-of-grade checks (10 Dec 2026):** Topic 16 is Grade 2's last Topic (owner's words). `MATH_ALL=1`
+  unit tests on every chapter of every grade passed with an empty rules log; the full browser checks passed, 35 of 35
+  (1,100 screen / size combinations). Grade 2 (16 Topics, 262 chapters, no voice) was merged to main at the owner's
+  request.
+- **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
+- **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
+  `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
+  `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
+  `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10),
+  `docs/prompts/MathMode_M9_G2h.md` (Topic 11), `docs/prompts/MathMode_M9_G2i.md` (Topic 12),
+  `docs/prompts/MathMode_M9_G2j.md` (Topic 13), `docs/prompts/MathMode_M9_G2k.md` (Topic 14), `docs/prompts/MathMode_M9_G2l.md` (Topic 15).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

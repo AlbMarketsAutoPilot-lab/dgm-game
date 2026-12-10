@@ -1,0 +1,221 @@
+{
+  "id": "g2-14.4.1",
+  "number": "14.4.1",
+  "name": "Use number lines to add and subtract two-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number lines",
+      "text": "This number line has equal spaces: a tick for every number, the tens written under it. To add, start at the first number and jump right: the tens, then the ones. To subtract, jump left: the tens, then the ones; when the ones are not enough, jump back to a ten first, then the rest. A difference: count up from the smaller number to the bigger and add the jumps. A missing jump: from where it starts to where it ends."
+    },
+    {
+      "heading": "Example",
+      "text": "To add 125 and 26: from 125 jump 20 to 145, then 6 to **151**. To take 26 from 151, jump back 20 to 131, 1 to 130, 5 to **125**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 45 + 12? Use the number line.",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "That is after the first jump only. From 45 jump 10 to 55, then 2 to 57."
+            },
+            {
+              "option": "67",
+              "text": "The jump of tens is 10. From 45 jump 10 to 55, then 2 to 57."
+            },
+            {
+              "option": "53",
+              "text": "Both jumps go to the right. From 45 jump 10 to 55, then 2 to 57."
+            }
+          ],
+          "right": "57. From 45 jump 10 to 55, then 2 to 57.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 42,
+            "to": 60,
+            "start": 45,
+            "steps": [
+              10,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 97 − 22? Use the number line.",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "77",
+              "text": "That is after the first jump only. From 97 jump back 20 to 77, then 2 to 75."
+            },
+            {
+              "option": "119",
+              "text": "Subtracting jumps back, to the left. From 97 jump back 20 to 77, then 2 to 75."
+            },
+            {
+              "option": "85",
+              "text": "The jump back is 20. From 97 jump back 20 to 77, then 2 to 75."
+            }
+          ],
+          "right": "75. From 97 jump back 20 to 77, then 2 to 75.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 72,
+            "to": 100,
+            "start": 97,
+            "steps": [
+              -20,
+              -2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is the jump with the question mark?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "36 is all the jumps together. The jumps make 74 − 38 = 36. The other jumps are 2 and 4, so the middle jump is 30: from 40 to 70."
+            },
+            {
+              "option": "40",
+              "text": "Check the tens: 10 too many. The jumps make 74 − 38 = 36. The other jumps are 2 and 4, so the middle jump is 30: from 40 to 70."
+            },
+            {
+              "option": "20",
+              "text": "Check the tens: 10 too few. The jumps make 74 − 38 = 36. The other jumps are 2 and 4, so the middle jump is 30: from 40 to 70."
+            }
+          ],
+          "right": "30. The jumps make 74 − 38 = 36. The other jumps are 2 and 4, so the middle jump is 30: from 40 to 70.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 35,
+            "to": 77,
+            "start": 38,
+            "steps": [
+              2,
+              30,
+              4
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the number line show?",
+          "answer": "59 + 24 = 83",
+          "wrong": [
+            {
+              "option": "59 + 4 = 83",
+              "text": "The jumps are 20 and 4: add both. It starts at 59 and jumps 20 and 4, 24 in all, to 83: 59 + 24 = 83."
+            },
+            {
+              "option": "59 + 24 = 73",
+              "text": "The ones make a new ten. It starts at 59 and jumps 20 and 4, 24 in all, to 83: 59 + 24 = 83."
+            },
+            {
+              "option": "59 + 20 = 83",
+              "text": "The jumps are 20 and 4: add both. It starts at 59 and jumps 20 and 4, 24 in all, to 83: 59 + 24 = 83."
+            }
+          ],
+          "right": "59 + 24 = 83. It starts at 59 and jumps 20 and 4, 24 in all, to 83: 59 + 24 = 83.",
+          "pic": {
+            "kind": "nline",
+            "from": 56,
+            "to": 86,
+            "start": 59,
+            "steps": [
+              20,
+              4
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The number line counts up from 28 to 62. What is 62 − 28?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the big jump only. Add the jumps: 2 + 30 + 2 = 34."
+            },
+            {
+              "option": "46",
+              "text": "Each smaller digit was taken from the bigger one. Add the jumps: 2 + 30 + 2 = 34."
+            },
+            {
+              "option": "44",
+              "text": "Check the tens: 10 too many. Add the jumps: 2 + 30 + 2 = 34."
+            }
+          ],
+          "right": "34. Add the jumps: 2 + 30 + 2 = 34.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 25,
+            "to": 65,
+            "start": 28,
+            "steps": [
+              2,
+              30,
+              2
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 72 − 28? Use the number line.",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "Each smaller digit was taken from the bigger one. From 72 jump back 20 to 52, then 2 to 50, then 6 more to 44."
+            },
+            {
+              "option": "54",
+              "text": "Jump back through the ten. From 72 jump back 20 to 52, then 2 to 50, then 6 more to 44."
+            },
+            {
+              "option": "52",
+              "text": "That is after the first jump only. From 72 jump back 20 to 52, then 2 to 50, then 6 more to 44."
+            }
+          ],
+          "right": "44. From 72 jump back 20 to 52, then 2 to 50, then 6 more to 44.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 41,
+            "to": 75,
+            "start": 72,
+            "steps": [
+              -20,
+              -2,
+              -6
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "g2-3.7.2",
+  "number": "3.7.2",
+  "name": "Write addition sentences to describe pictures",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "A sentence uses the story's or the picture's numbers and the answer: the parts, =, then the whole. Check that it is true: the ones may make a new ten. If someone writes a sum, work it out before you say yes or no."
+    },
+    {
+      "heading": "Pictures",
+      "text": "Rods are tens and cubes are ones; ten cubes make a new rod. Count each part of the picture, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "3 rods and 8 cubes twice: 38 + 38 = **76**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence describes the blocks?",
+          "answer": "22 + 43 = 65",
+          "wrong": [
+            {
+              "option": "22 + 43 = 55",
+              "text": "22 + 43 = 65, not 55."
+            },
+            {
+              "option": "21 + 43 = 64",
+              "text": "The blocks show 22, not 21."
+            },
+            {
+              "option": "22 + 43 = 75",
+              "text": "22 + 43 = 65, not 75."
+            }
+          ],
+          "right": "22 + 43 = 65. Count the rods and the cubes: 22 + 43 = 65.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              2,
+              2
+            ],
+            "b": [
+              4,
+              3
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence describes the picture?",
+          "answer": "7 + 6 + 8 = 21",
+          "wrong": [
+            {
+              "option": "7 + 6 + 8 = 22",
+              "text": "7 + 6 + 8 = 21, not 22."
+            },
+            {
+              "option": "7 + 6 + 8 = 11",
+              "text": "7 + 6 + 8 = 21, not 11."
+            },
+            {
+              "option": "7 + 6 + 9 = 22",
+              "text": "The picture shows 8, not 9."
+            }
+          ],
+          "right": "7 + 6 + 8 = 21. 7 + 6 + 8 = 21.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern"
+              ],
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence describes the blocks?",
+          "answer": "35 + 27 = 62",
+          "wrong": [
+            {
+              "option": "35 + 27 = 63",
+              "text": "35 + 27 = 62, not 63."
+            },
+            {
+              "option": "35 + 37 = 72",
+              "text": "The blocks show 27, not 37."
+            },
+            {
+              "option": "35 + 27 = 52",
+              "text": "35 + 27 = 62, not 52."
+            }
+          ],
+          "right": "35 + 27 = 62. Count the rods and the cubes: 35 + 27 = 62.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              3,
+              5
+            ],
+            "b": [
+              2,
+              7
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence describes the open number line?",
+          "answer": "37 + 17 = 54",
+          "wrong": [
+            {
+              "option": "37 + 17 = 44",
+              "text": "37 + 17 = 54, not 44."
+            },
+            {
+              "option": "37 + 17 = 55",
+              "text": "37 + 17 = 54, not 55."
+            },
+            {
+              "option": "37 + 27 = 64",
+              "text": "The open number line shows 17, not 27."
+            }
+          ],
+          "right": "37 + 17 = 54. 37 + 17 = 54.",
+          "pic": {
+            "kind": "open",
+            "start": 37,
+            "steps": [
+              10,
+              7
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition sentence describes the bar diagram?",
+          "answer": "15 + 31 + 19 = 65",
+          "wrong": [
+            {
+              "option": "15 + 31 + 19 = 75",
+              "text": "15 + 31 + 19 = 65, not 75."
+            },
+            {
+              "option": "15 + 31 + 29 = 75",
+              "text": "The bar diagram shows 19, not 29."
+            },
+            {
+              "option": "15 + 31 + 19 = 66",
+              "text": "15 + 31 + 19 = 65, not 66."
+            }
+          ],
+          "right": "15 + 31 + 19 = 65. 15 + 31 + 19 = 65.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              15,
+              31,
+              19
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition sentence describes the blocks?",
+          "answer": "39 + 58 = 97",
+          "wrong": [
+            {
+              "option": "39 + 58 = 98",
+              "text": "39 + 58 = 97, not 98."
+            },
+            {
+              "option": "39 + 58 = 87",
+              "text": "39 + 58 = 97, not 87."
+            },
+            {
+              "option": "39 + 57 = 96",
+              "text": "The blocks show 58, not 57."
+            }
+          ],
+          "right": "39 + 58 = 97. Count the rods and the cubes: 39 + 58 = 97.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              3,
+              9
+            ],
+            "b": [
+              5,
+              8
+            ],
+            "op": "+"
+          }
+        }
+      ]
+    }
+  ]
+}

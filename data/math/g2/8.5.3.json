@@ -1,0 +1,192 @@
+{
+  "id": "g2-8.5.3",
+  "number": "8.5.3",
+  "name": "Do you have enough money? - up to $1",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Enough money?",
+      "text": "Find what the coins make and what the things cost. Money more than the cost: you have enough, and the difference is left. Less: the difference is what is still needed. How many can you buy: count by the price until the next one would cost too much."
+    },
+    {
+      "heading": "Example",
+      "text": "The coins make 210¢. Two books cost 160¢ and 170¢, 330¢ in all: **120¢** more is needed."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Can you buy a pen for 36¢ and a ruler for 27¢ with these coins?",
+          "answer": "Need 4¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 4¢ left",
+              "text": "Look again at which is more. The two cost 36¢ + 27¢ = 63¢, and the coins make 59¢. 63¢ − 59¢ = 4¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "59¢ and 63¢ are not the same. The two cost 36¢ + 27¢ = 63¢, and the coins make 59¢. 63¢ − 59¢ = 4¢."
+            },
+            {
+              "option": "Need 9¢ more",
+              "text": "Count up from the smaller amount. The two cost 36¢ + 27¢ = 63¢, and the coins make 59¢. 63¢ − 59¢ = 4¢."
+            }
+          ],
+          "right": "Need 4¢ more. The two cost 36¢ + 27¢ = 63¢, and the coins make 59¢. 63¢ − 59¢ = 4¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "p",
+              "p",
+              "d",
+              "q",
+              "p",
+              "d",
+              "p",
+              "d"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 4 dimes, 2 nickels and 1 penny. Sam wants a juice for 27¢ and a muffin for 33¢. Does Sam have enough money?",
+          "answer": "Need 9¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 9¢ left",
+              "text": "Look again at which is more. The two cost 27¢ + 33¢ = 60¢, and Sam has 51¢. 60¢ − 51¢ = 9¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "51¢ and 60¢ are not the same. The two cost 27¢ + 33¢ = 60¢, and Sam has 51¢. 60¢ − 51¢ = 9¢."
+            },
+            {
+              "option": "Need 4¢ more",
+              "text": "Count up from the smaller amount. The two cost 27¢ + 33¢ = 60¢, and Sam has 51¢. 60¢ − 51¢ = 9¢."
+            }
+          ],
+          "right": "Need 9¢ more. The two cost 27¢ + 33¢ = 60¢, and Sam has 51¢. 60¢ − 51¢ = 9¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Stickers cost 25¢ each. How many stickers can you buy with these coins?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 stickers cost 100¢: more than 80¢. The coins make 80¢. Count by 25s: 25¢, 50¢, 75¢; 100¢ would be too much, so 3 stickers."
+            },
+            {
+              "option": "2",
+              "text": "There is money for one more. The coins make 80¢. Count by 25s: 25¢, 50¢, 75¢; 100¢ would be too much, so 3 stickers."
+            },
+            {
+              "option": "5",
+              "text": "The coins make 80¢. Count by 25s: 25¢, 50¢, 75¢; 100¢ would be too much, so 3 stickers."
+            }
+          ],
+          "right": "3. The coins make 80¢. Count by 25s: 25¢, 50¢, 75¢; 100¢ would be too much, so 3 stickers.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "h",
+              "n",
+              "q"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A kite costs 53¢, a ball 29¢, a ruler 62¢ and a pad 60¢. Which two can you buy together with these coins?",
+          "answer": "the kite and the ball",
+          "wrong": [
+            {
+              "option": "the kite and the ruler",
+              "text": "53¢ + 62¢ = 115¢: more than the 85¢ the coins make."
+            },
+            {
+              "option": "the kite and the pad",
+              "text": "53¢ + 60¢ = 113¢: more than the 85¢ the coins make."
+            },
+            {
+              "option": "the ball and the ruler",
+              "text": "29¢ + 62¢ = 91¢: more than the 85¢ the coins make."
+            }
+          ],
+          "right": "the kite and the ball. 53¢ + 29¢ = 82¢, and the coins make 85¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "d",
+              "q",
+              "d",
+              "d",
+              "q",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You buy a pen for 42¢ with these coins. Is there enough left for an eraser for 26¢?",
+          "answer": "Yes, 3¢ left",
+          "wrong": [
+            {
+              "option": "Need 3¢ more",
+              "text": "Look again at which is more. The coins make 71¢; after the pen, 71¢ − 42¢ = 29¢ is left. 29¢ − 26¢ = 3¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "29¢ and 26¢ are not the same. The coins make 71¢; after the pen, 71¢ − 42¢ = 29¢ is left. 29¢ − 26¢ = 3¢."
+            },
+            {
+              "option": "Yes, 4¢ left",
+              "text": "Count up from the smaller amount. The coins make 71¢; after the pen, 71¢ − 42¢ = 29¢ is left. 29¢ − 26¢ = 3¢."
+            }
+          ],
+          "right": "Yes, 3¢ left. The coins make 71¢; after the pen, 71¢ − 42¢ = 29¢ is left. 29¢ − 26¢ = 3¢.",
+          "pic": {
+            "kind": "coins",
+            "list": [
+              "p",
+              "n",
+              "n",
+              "h",
+              "n",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 1 quarter and 4 dimes. A book costs 83¢. Ana finds 3 nickels more. Does Ana have enough money now?",
+          "answer": "Need 3¢ more",
+          "wrong": [
+            {
+              "option": "Yes, 3¢ left",
+              "text": "Look again at which is more. 1 quarter and 4 dimes make 65¢, and 3 nickels more make 80¢. 83¢ − 80¢ = 3¢."
+            },
+            {
+              "option": "Just enough",
+              "text": "80¢ and 83¢ are not the same. 1 quarter and 4 dimes make 65¢, and 3 nickels more make 80¢. 83¢ − 80¢ = 3¢."
+            },
+            {
+              "option": "Need 8¢ more",
+              "text": "Count up from the smaller amount. 1 quarter and 4 dimes make 65¢, and 3 nickels more make 80¢. 83¢ − 80¢ = 3¢."
+            }
+          ],
+          "right": "Need 3¢ more. 1 quarter and 4 dimes make 65¢, and 3 nickels more make 80¢. 83¢ − 80¢ = 3¢."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "g2-12.2.1",
+  "number": "12.2.1",
+  "name": "Measure using an inch ruler",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Using a inch ruler",
+      "text": "Line up one end of the thing with the 0 mark: the mark at the other end is its length in inches. The length is the number of spaces between the marks, not the number of marks. If the thing starts at another mark, count the spaces from its start to its end: the end alone, or the start alone, is not the length. A thing some units longer is that many more; some units shorter, that many less."
+    },
+    {
+      "heading": "Example",
+      "text": "A leaf lies from the 6 mark to the 9 mark: count the spaces, 7, 8, 9, so **the leaf is 3 inches long, not 9**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the chopstick?",
+          "answer": "2 inches",
+          "wrong": [
+            {
+              "option": "3 inches",
+              "text": "Count the spaces between the marks, not the marks. It starts at 0 and ends at 2: 2 inches."
+            },
+            {
+              "option": "2 centimeters",
+              "text": "This ruler shows inches, not centimeters. It starts at 0 and ends at 2: 2 inches."
+            },
+            {
+              "option": "1 inch",
+              "text": "Count again. It starts at 0 and ends at 2: 2 inches."
+            }
+          ],
+          "right": "2 inches. It starts at 0 and ends at 2: 2 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 6,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the paintbrush?",
+          "answer": "6 inches",
+          "wrong": [
+            {
+              "option": "7 inches",
+              "text": "Count the spaces between the marks, not the marks. It starts at 0 and ends at 6: 6 inches."
+            },
+            {
+              "option": "6 centimeters",
+              "text": "This ruler shows inches, not centimeters. It starts at 0 and ends at 6: 6 inches."
+            },
+            {
+              "option": "5 inches",
+              "text": "Count again. It starts at 0 and ends at 6: 6 inches."
+            }
+          ],
+          "right": "6 inches. It starts at 0 and ends at 6: 6 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 9,
+            "items": [
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How long is the ribbon?",
+          "answer": "6 inches",
+          "wrong": [
+            {
+              "option": "8 inches",
+              "text": "8 is where it ends, but it does not start at 0. It starts at 2 and ends at 8: count the spaces from 2 to 8, 6 inches."
+            },
+            {
+              "option": "7 inches",
+              "text": "Count the spaces between the marks, not the marks. It starts at 2 and ends at 8: count the spaces from 2 to 8, 6 inches."
+            },
+            {
+              "option": "6 centimeters",
+              "text": "This ruler shows inches, not centimeters. It starts at 2 and ends at 8: count the spaces from 2 to 8, 6 inches."
+            }
+          ],
+          "right": "6 inches. It starts at 2 and ends at 8: count the spaces from 2 to 8, 6 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 10,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 2,
+                "len": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A string is 2 inches longer than the pencil. How long is the string?",
+          "answer": "6 inches",
+          "wrong": [
+            {
+              "option": "2 inches",
+              "text": "Longer means more. It starts at 0 and ends at 4: 4 inches. 4 and 2 more make 6."
+            },
+            {
+              "option": "4 inches",
+              "text": "That is the pencil alone. It starts at 0 and ends at 4: 4 inches. 4 and 2 more make 6."
+            },
+            {
+              "option": "7 inches",
+              "text": "Count the spaces, not the marks. It starts at 0 and ends at 4: 4 inches. 4 and 2 more make 6."
+            }
+          ],
+          "right": "6 inches. It starts at 0 and ends at 4: 4 inches. 4 and 2 more make 6.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 6,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How long is the crayon?",
+          "answer": "4 inches",
+          "wrong": [
+            {
+              "option": "6 inches",
+              "text": "6 is where it ends, but it does not start at 0. It starts at 2 and ends at 6: count the spaces from 2 to 6, 4 inches."
+            },
+            {
+              "option": "5 inches",
+              "text": "Count the spaces between the marks, not the marks. It starts at 2 and ends at 6: count the spaces from 2 to 6, 4 inches."
+            },
+            {
+              "option": "4 centimeters",
+              "text": "This ruler shows inches, not centimeters. It starts at 2 and ends at 6: count the spaces from 2 to 6, 4 inches."
+            }
+          ],
+          "right": "4 inches. It starts at 2 and ends at 6: count the spaces from 2 to 6, 4 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 8,
+            "items": [
+              {
+                "t": "crayon",
+                "from": 2,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam says the pencil is 3 inches long. What did Sam do wrong?",
+          "answer": "Read the start",
+          "wrong": [
+            {
+              "option": "Read the end",
+              "text": "Sam read only the end, but the pencil does not start at 0. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 inches."
+            },
+            {
+              "option": "Counted marks",
+              "text": "Sam counted the marks: with 0, there is 1 more mark than spaces. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 inches."
+            },
+            {
+              "option": "Nothing wrong",
+              "text": "3 inches is not right. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 inches."
+            }
+          ],
+          "right": "Read the start. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 10,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 3,
+                "len": 6
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

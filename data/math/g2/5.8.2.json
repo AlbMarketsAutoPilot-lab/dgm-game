@@ -1,0 +1,197 @@
+{
+  "id": "g2-5.8.2",
+  "number": "5.8.2",
+  "name": "Write subtraction sentences to describe pictures - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pictures for subtraction",
+      "text": "Rods are tens and cubes are ones; crossed-out blocks are taken away. On an open number line the jumps back are taken away. A bar diagram shows the whole on top; two bars compare. A sentence fits when it is true and uses the picture's numbers."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "Write what there was, take away, then = and what is left. If the start is unknown, the start is the answer, written first. Use the story's numbers and the answer, and check that it is true. An addition is not a subtraction sentence."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence describes the blocks?",
+          "answer": "56 − 11 = 45",
+          "wrong": [
+            {
+              "option": "56 − 11 = 35",
+              "text": "56 − 11 = 45, not 35."
+            },
+            {
+              "option": "56 − 11 = 55",
+              "text": "56 − 11 = 45, not 55."
+            },
+            {
+              "option": "56 − 11 = 46",
+              "text": "56 − 11 = 45, not 46."
+            }
+          ],
+          "right": "56 − 11 = 45. There are 56, and 11 are crossed out: 45 are left.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 6,
+            "away": 1,
+            "awayOnes": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction sentence describes the open number line?",
+          "answer": "66 − 43 = 23",
+          "wrong": [
+            {
+              "option": "66 − 43 = 24",
+              "text": "66 − 43 = 23, not 24."
+            },
+            {
+              "option": "66 − 43 = 33",
+              "text": "66 − 43 = 23, not 33."
+            },
+            {
+              "option": "66 − 43 = 13",
+              "text": "66 − 43 = 23, not 13."
+            }
+          ],
+          "right": "66 − 43 = 23. 66 take away 43 leaves 23.",
+          "pic": {
+            "kind": "open",
+            "start": 66,
+            "steps": [
+              -40,
+              -3
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence describes the bar diagram?",
+          "answer": "63 − 18 = 45",
+          "wrong": [
+            {
+              "option": "73 − 18 = 55",
+              "text": "The bar diagram shows 63 at the start, not 73."
+            },
+            {
+              "option": "63 − 18 = 46",
+              "text": "63 − 18 = 45, not 46."
+            },
+            {
+              "option": "63 − 18 = 35",
+              "text": "63 − 18 = 45, not 35."
+            }
+          ],
+          "right": "63 − 18 = 45. 63 take away 18 leaves 45.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              18,
+              45
+            ],
+            "ask": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction sentence describes the bars?",
+          "answer": "81 − 23 = 58",
+          "wrong": [
+            {
+              "option": "81 − 23 = 48",
+              "text": "81 − 23 = 58, not 48."
+            },
+            {
+              "option": "81 − 33 = 48",
+              "text": "The bars show 23, not 33."
+            },
+            {
+              "option": "81 − 23 = 59",
+              "text": "81 − 23 = 58, not 59."
+            }
+          ],
+          "right": "81 − 23 = 58. 81 take away 23 leaves 58.",
+          "pic": {
+            "kind": "barCmp",
+            "big": 81,
+            "small": 23,
+            "ask": "diff",
+            "names": [
+              "Tao",
+              "Mei"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana writes 59 − 22 = 37 for the picture. Tao writes 38 = 59 − 21. Who is right?",
+          "answer": "Only Tao",
+          "wrong": [
+            {
+              "option": "Both are right",
+              "text": "59 − 22 = 37 does not fit the picture, and 38 = 59 − 21 fits it."
+            },
+            {
+              "option": "Only Ana",
+              "text": "59 − 22 = 37 does not fit the picture, and 38 = 59 − 21 fits it."
+            },
+            {
+              "option": "Neither is right",
+              "text": "59 − 22 = 37 does not fit the picture, and 38 = 59 − 21 fits it."
+            }
+          ],
+          "right": "Only Tao. 59 − 22 = 37 does not fit the picture, and 38 = 59 − 21 fits it.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 5,
+            "ones": 9,
+            "away": 2,
+            "awayOnes": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction sentence does NOT describe the blocks?",
+          "answer": "88 − 82 = 6",
+          "wrong": [
+            {
+              "option": "88 − 72 = 16",
+              "text": "It describes the blocks: it uses 88, 72 and 16."
+            },
+            {
+              "option": "88 − 16 = 72",
+              "text": "It describes the blocks: it uses 88, 72 and 16."
+            },
+            {
+              "option": "72 = 88 − 16",
+              "text": "It describes the blocks: it uses 88, 72 and 16."
+            }
+          ],
+          "right": "88 − 82 = 6. It is true, but 72 are crossed out, not 82.",
+          "pic": {
+            "kind": "blocks",
+            "tens": 8,
+            "ones": 8,
+            "away": 7,
+            "awayOnes": 2
+          }
+        }
+      ]
+    }
+  ]
+}

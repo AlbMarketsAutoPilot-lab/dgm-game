@@ -1,0 +1,197 @@
+{
+  "id": "g2-16.4.3",
+  "number": "16.4.3",
+  "name": "Separate equal groups",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Separating into equal groups",
+      "text": "Every group gets the same number and none is left over. Groups of a size: count by that size; if you land on the number, none is left over. 2 equal groups: the number must be even. Separating again: share each group the same way."
+    },
+    {
+      "heading": "Example",
+      "text": "40 shells in groups of 10: 10, 20, 30, 40, so **4 groups, none left over**. With 41 shells, **1 is left over**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture shows 12 separated into equal groups of 3?",
+          "answer": "the hearts",
+          "wrong": [
+            {
+              "option": "the stars",
+              "text": "Its groups have 4, 2, 3, 3: not equal. 12 in groups of 3 is 4 groups."
+            },
+            {
+              "option": "the mooncakes",
+              "text": "Its groups are not groups of 3. 12 in groups of 3 is 4 groups."
+            },
+            {
+              "option": "the dots",
+              "text": "3 are still in no group. 12 in groups of 3 is 4 groups."
+            }
+          ],
+          "right": "the hearts. 4 groups of 3, none left: 3, 6, 9, 12.",
+          "optionPics": {
+            "the hearts": {
+              "kind": "groups",
+              "t": "heart",
+              "sizes": [
+                3,
+                3,
+                3,
+                3
+              ],
+              "wrap": 2
+            },
+            "the stars": {
+              "kind": "groups",
+              "t": "star",
+              "sizes": [
+                4,
+                2,
+                3,
+                3
+              ],
+              "wrap": 2
+            },
+            "the mooncakes": {
+              "kind": "groups",
+              "t": "mooncake",
+              "sizes": [
+                4,
+                4,
+                4
+              ],
+              "wrap": 2
+            },
+            "the dots": {
+              "kind": "groups",
+              "t": "dot",
+              "sizes": [
+                3,
+                3,
+                3
+              ],
+              "loose": 3,
+              "wrap": 2
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Can 19 be separated into 2 equal groups?",
+          "answer": "No, 1 is left over",
+          "wrong": [
+            {
+              "option": "Yes, 9 in each",
+              "text": "9 + 9 is 18, not 19. 19 is odd: 9 + 9 = 18, and 1 is left over."
+            },
+            {
+              "option": "Yes, 10 in each",
+              "text": "10 + 10 is 20, not 19. 19 is odd: 9 + 9 = 18, and 1 is left over."
+            },
+            {
+              "option": "Yes, 8 in each",
+              "text": "8 + 8 is 16, not 19. 19 is odd: 9 + 9 = 18, and 1 is left over."
+            }
+          ],
+          "right": "No, 1 is left over. 19 is odd: 9 + 9 = 18, and 1 is left over."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "20 beads are separated into 4 equal groups. How many beads are in each group?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Do not take 4 away. 20 in 4 equal groups: 5 in each, because 4 × 5 = 20."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of groups. 20 in 4 equal groups: 5 in each, because 4 × 5 = 20."
+            },
+            {
+              "option": "6",
+              "text": "20 in 4 equal groups: 5 in each, because 4 × 5 = 20."
+            }
+          ],
+          "right": "5. 20 in 4 equal groups: 5 in each, because 4 × 5 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number can be separated into groups of 4 with none left over?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "21 in groups of 4 leaves 1 over. Count by 4s: 4, 8, 12, 16. 16 is 4 groups of 4, none left over."
+            },
+            {
+              "option": "19",
+              "text": "19 in groups of 4 leaves 3 over. Count by 4s: 4, 8, 12, 16. 16 is 4 groups of 4, none left over."
+            },
+            {
+              "option": "17",
+              "text": "17 in groups of 4 leaves 1 over. Count by 4s: 4, 8, 12, 16. 16 is 4 groups of 4, none left over."
+            }
+          ],
+          "right": "16. Count by 4s: 4, 8, 12, 16. 16 is 4 groups of 4, none left over.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "45 shells are separated into 3 equal groups. Then each group is separated into 3 equal groups. How many shells are in each small group?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is one group before the second step. 45 in 3 equal groups: 15 in each. 15 in 3 equal groups: 5 in each."
+            },
+            {
+              "option": "39",
+              "text": "Separate; do not take away. 45 in 3 equal groups: 15 in each. 15 in 3 equal groups: 5 in each."
+            },
+            {
+              "option": "9",
+              "text": "That is how many small groups. 45 in 3 equal groups: 15 in each. 15 in 3 equal groups: 5 in each."
+            }
+          ],
+          "right": "5. 45 in 3 equal groups: 15 in each. 15 in 3 equal groups: 5 in each.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "20 stickers are separated into equal groups. Which group size leaves none over?",
+          "answer": "Groups of 5",
+          "wrong": [
+            {
+              "option": "Groups of 6",
+              "text": "20 in groups of 6 leaves 2 over. 4 groups of 5 make 20: 5, 10, 15, 20."
+            },
+            {
+              "option": "Groups of 3",
+              "text": "20 in groups of 3 leaves 2 over. 4 groups of 5 make 20: 5, 10, 15, 20."
+            },
+            {
+              "option": "Groups of 9",
+              "text": "20 in groups of 9 leaves 2 over. 4 groups of 5 make 20: 5, 10, 15, 20."
+            }
+          ],
+          "right": "Groups of 5. 4 groups of 5 make 20: 5, 10, 15, 20."
+        }
+      ]
+    }
+  ]
+}

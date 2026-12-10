@@ -1,0 +1,169 @@
+{
+  "id": "g2-4.2.1",
+  "number": "4.2.1",
+  "name": "Use models to add a two-digit and a one-digit number - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rods and cubes",
+      "text": "A rod is a ten and a cube is a one. To add with blocks, put the rods together and the cubes together. A one-digit number is cubes only, never rods."
+    },
+    {
+      "heading": "Is there a trade?",
+      "text": "Add only the ones first. If they make 9 or fewer, there is no trade: the rods stay as they are. If they make 10 or more, trade 10 cubes for 1 new rod."
+    },
+    {
+      "heading": "Trade 10 cubes",
+      "text": "9 rods and 12 cubes is not 912: 12 cubes are 1 ten and 2 ones. Trade 10 cubes for 1 rod: 10 rods and 2 cubes. Always trade before you write the number."
+    },
+    {
+      "heading": "What was added?",
+      "text": "To find the number that was added, count up from the start to what there is now: the rods, then the cubes. To compare two sums, find each one, then take the smaller from the bigger."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blocks show 49 + 9. Trade 10 cubes for 1 rod if you can. How many single cubes are left?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Count again: 9 + 9 = 18 cubes: 10 become a rod and 8 are left."
+            },
+            {
+              "option": "10",
+              "text": "Count again: 9 + 9 = 18 cubes: 10 become a rod and 8 are left."
+            },
+            {
+              "option": "18",
+              "text": "That is before the trade: 10 of the 18 cubes become a rod."
+            }
+          ],
+          "right": "8. 9 + 9 = 18 cubes: 10 become a rod and 8 are left.",
+          "pic": {
+            "kind": "blocks2",
+            "a": [
+              4,
+              9
+            ],
+            "b": [
+              0,
+              9
+            ],
+            "op": "+"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao puts the blocks for 46 and the blocks for 8 together. Tao trades 10 cubes for 1 rod if there are 10 or more. How many rods and cubes are there then?",
+          "answer": "5 rods and 4 cubes",
+          "wrong": [
+            {
+              "option": "4 rods and 14 cubes",
+              "text": "That is before the trade: 10 of the 14 cubes make 1 new rod."
+            },
+            {
+              "option": "4 rods and 4 cubes",
+              "text": "The 10 cubes became 1 new rod: count it with the other rods."
+            },
+            {
+              "option": "12 rods and 6 cubes",
+              "text": "The 8 are cubes, not rods: they are 8 ones."
+            }
+          ],
+          "right": "5 rods and 4 cubes. 6 + 8 = 14 cubes: 10 of them make 1 new rod, and 4 are left. 46 + 8 = 54: 5 rods and 4 cubes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition needs a trade, 10 cubes for 1 new rod?",
+          "answer": "63 + 8",
+          "wrong": [
+            {
+              "option": "74 + 5",
+              "text": "4 + 5 = 9 cubes: fewer than 10, so no new rod."
+            },
+            {
+              "option": "62 + 3",
+              "text": "2 + 3 = 5 cubes: fewer than 10, so no new rod."
+            },
+            {
+              "option": "35 + 2",
+              "text": "5 + 2 = 7 cubes: fewer than 10, so no new rod."
+            }
+          ],
+          "right": "63 + 8. 3 + 8 = 11 cubes: 10 of them make a new rod."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has the blocks for 66. Tao adds some cubes and trades 10 cubes for 1 rod if there are 10 or more. Now Tao has 7 rods and 4 cubes. Which number did Tao add?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "66 + 9 = 75, not 74."
+            },
+            {
+              "option": "12",
+              "text": "4 cubes are fewer than 6: a trade was made. 66 + 8 = 74."
+            },
+            {
+              "option": "74",
+              "text": "74 is what Tao has now; the 66 were there at the start."
+            }
+          ],
+          "right": "8. 7 rods and 4 cubes is 74; count up from 66 to 74: 66 + 8 = 74."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea adds 56 + 9 with blocks and gets 5 rods and 15 cubes. Lea writes 515. What is the right sum?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "15 cubes make 1 new rod: 6 rods and 5 cubes, not 5 rods."
+            },
+            {
+              "option": "20",
+              "text": "Rods are tens: 5 rods are 50, not 5."
+            },
+            {
+              "option": "66",
+              "text": "6 rods and 5 cubes is 65, not 66."
+            }
+          ],
+          "right": "65. Trade 10 of the 15 cubes for 1 rod: 6 rods and 5 cubes is 65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao's blocks show 68 + 4. Kai's blocks show 58 + 6. Whose blocks make more, and how many more?",
+          "answer": "Tao's, 8 more",
+          "wrong": [
+            {
+              "option": "Tao's, 9 more",
+              "text": "Tao's make 68 + 4 = 72 and Kai's make 58 + 6 = 64: 72 − 64 = 8."
+            },
+            {
+              "option": "Tao's, 18 more",
+              "text": "Tao's make 68 + 4 = 72 and Kai's make 58 + 6 = 64: 72 − 64 = 8."
+            },
+            {
+              "option": "Kai's, 8 more",
+              "text": "Tao's make 68 + 4 = 72 and Kai's make 58 + 6 = 64: Tao's make more."
+            }
+          ],
+          "right": "Tao's, 8 more. Tao's make 68 + 4 = 72 and Kai's make 58 + 6 = 64: 72 − 64 = 8."
+        }
+      ]
+    }
+  ]
+}

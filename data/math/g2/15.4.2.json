@@ -1,0 +1,294 @@
+{
+  "id": "g2-15.4.2",
+  "number": "15.4.2",
+  "name": "Interpret picture graphs",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs with a key",
+      "text": "The key tells what one picture stands for: here, 1 vote. Each row is one kind: one picture for each vote, lined up so the rows can be compared. A missing row: the total take away the rows you see."
+    },
+    {
+      "heading": "Questions about data",
+      "text": "In all: add every row or bar. How many more or fewer: take the smaller from the bigger. Did not vote for one kind: add all the others. The most or fewest: the longest or shortest row or bar."
+    },
+    {
+      "heading": "Two steps",
+      "text": "First add two kinds together, then compare with another kind or pair. To make one kind as big as two others together: add the two, then count on from the smaller number. Check a sentence by working out its numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites 13, boats 11, drums 6 and fans 9: **39 votes in all**. Kites and boats make 24, drums and fans make 15: **9 more votes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. How many children voted for coins?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is for another festival thing. Count the pictures in the coin row: 4."
+            },
+            {
+              "option": "8",
+              "text": "8 is for another festival thing. Count the pictures in the coin row: 4."
+            },
+            {
+              "option": "7",
+              "text": "7 is for another festival thing. Count the pictures in the coin row: 4."
+            }
+          ],
+          "right": "4. Count the pictures in the coin row: 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                8
+              ],
+              [
+                "coin",
+                4
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "heart",
+                7
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. Which festival thing got the fewest votes?",
+          "answer": "Hearts",
+          "wrong": [
+            {
+              "option": "Lanterns",
+              "text": "Lanterns got 5 votes. Lanterns 5, coins 6, stars 7 and hearts 4: the fewest is 4, hearts."
+            },
+            {
+              "option": "Coins",
+              "text": "Coins got 6 votes. Lanterns 5, coins 6, stars 7 and hearts 4: the fewest is 4, hearts."
+            },
+            {
+              "option": "Stars",
+              "text": "Stars got 7 votes. Lanterns 5, coins 6, stars 7 and hearts 4: the fewest is 4, hearts."
+            }
+          ],
+          "right": "Hearts. Lanterns 5, coins 6, stars 7 and hearts 4: the fewest is 4, hearts.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                5
+              ],
+              [
+                "coin",
+                6
+              ],
+              [
+                "star",
+                7
+              ],
+              [
+                "heart",
+                4
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. How many children voted in all?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "The votes for lanterns count too. Add every row: 9 + 8 + 4 + 5 = 26."
+            },
+            {
+              "option": "4",
+              "text": "That counts the kinds, not the votes. Add every row: 9 + 8 + 4 + 5 = 26."
+            },
+            {
+              "option": "9",
+              "text": "That is only the biggest. Add every row: 9 + 8 + 4 + 5 = 26."
+            }
+          ],
+          "right": "26. Add every row: 9 + 8 + 4 + 5 = 26.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                9
+              ],
+              [
+                "mooncake",
+                8
+              ],
+              [
+                "star",
+                4
+              ],
+              [
+                "heart",
+                5
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. How many more children voted for lanterns than for hearts?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Compare; do not add. Lanterns 8, hearts 4: 8 − 4 = 4."
+            },
+            {
+              "option": "8",
+              "text": "That is all the lanterns. Lanterns 8, hearts 4: 8 − 4 = 4."
+            },
+            {
+              "option": "5",
+              "text": "Check each step again. Lanterns 8, hearts 4: 8 − 4 = 4."
+            }
+          ],
+          "right": "4. Lanterns 8, hearts 4: 8 − 4 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                8
+              ],
+              [
+                "coin",
+                7
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "heart",
+                4
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. How many more children voted for coins and stars together than for lanterns and hearts together?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That is only the first two together. Coins and stars: 10 + 11 = 21. Lanterns and hearts: 7 + 5 = 12. Then 21 − 12 = 9."
+            },
+            {
+              "option": "12",
+              "text": "That is only the last two together. Coins and stars: 10 + 11 = 21. Lanterns and hearts: 7 + 5 = 12. Then 21 − 12 = 9."
+            },
+            {
+              "option": "3",
+              "text": "Compare the pairs, not one festival thing each. Coins and stars: 10 + 11 = 21. Lanterns and hearts: 7 + 5 = 12. Then 21 − 12 = 9."
+            }
+          ],
+          "right": "9. Coins and stars: 10 + 11 = 21. Lanterns and hearts: 7 + 5 = 12. Then 21 − 12 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                7
+              ],
+              [
+                "coin",
+                10
+              ],
+              [
+                "star",
+                11
+              ],
+              [
+                "heart",
+                5
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows how the class voted for a favorite festival thing. How many more votes would stars need to have as many as mooncakes and hearts together?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is mooncakes and hearts together; now compare. Mooncakes and hearts together: 6 + 5 = 11. From 7 to 11 is 4."
+            },
+            {
+              "option": "1",
+              "text": "The votes for hearts count too. Mooncakes and hearts together: 6 + 5 = 11. From 7 to 11 is 4."
+            },
+            {
+              "option": "18",
+              "text": "Compare; do not add. Mooncakes and hearts together: 6 + 5 = 11. From 7 to 11 is 4."
+            }
+          ],
+          "right": "4. Mooncakes and hearts together: 6 + 5 = 11. From 7 to 11 is 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "coin",
+                12
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "star",
+                7
+              ],
+              [
+                "heart",
+                5
+              ]
+            ],
+            "key": true
+          }
+        }
+      ]
+    }
+  ]
+}

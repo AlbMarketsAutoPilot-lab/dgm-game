@@ -1,0 +1,151 @@
+{
+  "id": "g2-3.4.2",
+  "number": "3.4.2",
+  "name": "Use compensation to add - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Give and take",
+      "text": "Give some of one number to the other to make a ten: 47 and 47 make as much as 50 and 44. What one number gets, the other gives, so the sum stays the same."
+    },
+    {
+      "heading": "Compensation",
+      "text": "To add a number just under a ten, add the ten, then take back what was too much. 47 + 47: add 50 (97), then back 3: 94. On an open number line: a jump ahead, then a jump back."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "49 + 17 = 50 + ___",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "49 became 50: that took 1 from 17. 49 + 17 = 66, but 50 + 17 = 67."
+            },
+            {
+              "option": "18",
+              "text": "The 1 for 49 comes from 17: take it away, not add it. 49 + 17 = 66, but 50 + 18 = 68."
+            },
+            {
+              "option": "19",
+              "text": "With 19: 49 + 17 = 66, but 50 + 19 = 69."
+            }
+          ],
+          "right": "16. 49 gets 1 from 17: 49 + 17 = 66 and 50 + 16 = 66: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition has the same sum as 19 + 31, and starts with a ten?",
+          "answer": "20 + 30",
+          "wrong": [
+            {
+              "option": "20 + 32",
+              "text": "20 + 32 = 52, not 50."
+            },
+            {
+              "option": "20 + 31",
+              "text": "20 + 31 = 51, not 50."
+            },
+            {
+              "option": "10 + 31",
+              "text": "10 + 31 = 41, not 50."
+            }
+          ],
+          "right": "20 + 30. 19 takes 1 from 31: 20 + 30 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai adds 13 + 58 by adding 60 instead: 13 + 60 = 73. What must Kai do next?",
+          "answer": "Take away 2: 71",
+          "wrong": [
+            {
+              "option": "Add 2: 75",
+              "text": "60 is 2 more than 58, so 73 is 2 too many: take 2 away."
+            },
+            {
+              "option": "Take away 8: 65",
+              "text": "60 is 2 more than 58, not 8 more."
+            },
+            {
+              "option": "Nothing: 73",
+              "text": "Kai added 60, 2 more than 58: take 2 away."
+            }
+          ],
+          "right": "Take away 2: 71. 60 is 2 more than 58: 73 − 2 = 71."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "13 + 59 = ___ + 60",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "59 became 60: that took 1 from 13. 13 + 59 = 72, but 13 + 60 = 73."
+            },
+            {
+              "option": "14",
+              "text": "The 1 for 59 comes from 13: take it away, not add it. 13 + 59 = 72, but 14 + 60 = 74."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 13 + 59 = 72, but 15 + 60 = 75."
+            }
+          ],
+          "right": "12. 59 gets 1 from 13: 13 + 59 = 72 and 12 + 60 = 72: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says 57 + 24 = 60 + 24. Is Mei right?",
+          "answer": "No: 57 + 24 = 60 + 21",
+          "wrong": [
+            {
+              "option": "Yes: both sides make 81",
+              "text": "60 + 24 = 84, but 57 + 24 = 81."
+            },
+            {
+              "option": "No: 57 + 24 = 60 + 27",
+              "text": "60 + 27 = 87, not 81."
+            },
+            {
+              "option": "No: 57 + 24 = 60 + 24",
+              "text": "60 + 24 = 84, not 81."
+            }
+          ],
+          "right": "No: 57 + 24 = 60 + 21. 57 gets 3, so 24 must give 3: 60 + 21 = 81."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 48 + 19, Ana adds 2 to 48 and takes 2 from 19. Which addition does Ana do, and what is the sum?",
+          "answer": "50 + 17 = 67",
+          "wrong": [
+            {
+              "option": "50 + 21 = 71",
+              "text": "Ana takes 2 from 19: 17, not 21."
+            },
+            {
+              "option": "50 + 17 = 57",
+              "text": "50 + 17 = 67, not 57."
+            },
+            {
+              "option": "50 + 19 = 69",
+              "text": "Ana also takes 2 from 19: 17."
+            }
+          ],
+          "right": "50 + 17 = 67. What one number gets, the other gives: the sum stays 67."
+        }
+      ]
+    }
+  ]
+}

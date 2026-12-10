@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.9.1",
+  "number": "1.9.1",
+  "name": "Addition sentences for word problems - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Story problems",
+      "text": "Read the story and find what is known and what is asked. Joining or more than: add. Taking away, what is left or how many fewer: subtract. Write an equation with a blank for the unknown; a story with two steps needs two operations."
+    },
+    {
+      "heading": "Comparing",
+      "text": "\"5 fewer than\" means the other has 5 more. Do not add just because you see the word more: ask who has more, then add to the smaller or take from the bigger."
+    },
+    {
+      "heading": "Example",
+      "text": "Kai has 21 shells. Lea has 4 fewer than Kai: 21 − 4 = ___ gives **17**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 3 books on the shelf. Lea brings 9 more. How many books are on the shelf now? Which equation can you use to solve the story?",
+          "answer": "3 + 9 = ___",
+          "wrong": [
+            {
+              "option": "9 − ___ = 3",
+              "text": "With this equation the answer would be 6, and that does not fit the story. Add the 9 that came."
+            },
+            {
+              "option": "___ = 9 − 3",
+              "text": "With this equation the answer would be 6, and that does not fit the story. Add the 9 that came."
+            },
+            {
+              "option": "9 − 3 = ___",
+              "text": "With this equation the answer would be 6, and that does not fit the story. Add the 9 that came."
+            }
+          ],
+          "right": "3 + 9 = ___. Add the 9 that came: 3 + 9 = 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea had 3 beads. After the fair, Lea has 11. How many beads did Lea win at the fair? Which equation can you use to solve the story?",
+          "answer": "3 + ___ = 11",
+          "wrong": [
+            {
+              "option": "11 + 3 = ___",
+              "text": "With this equation the answer would be 14, and that does not fit the story. Count on from 3 to 11."
+            },
+            {
+              "option": "3 + 11 = ___",
+              "text": "With this equation the answer would be 14, and that does not fit the story. Count on from 3 to 11."
+            },
+            {
+              "option": "___ − 11 = 3",
+              "text": "With this equation the answer would be 14, and that does not fit the story. Count on from 3 to 11."
+            }
+          ],
+          "right": "3 + ___ = 11. Count on from 3 to 11: 3 + 8 = 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei buys 6 stamps at the market. Now Mei has 13. How many stamps did Mei have before? Which equation can you use to solve the story?",
+          "answer": "___ + 6 = 13",
+          "wrong": [
+            {
+              "option": "13 + 6 = ___",
+              "text": "With this equation the answer would be 19, and that does not fit the story. Take away the 6 bought."
+            },
+            {
+              "option": "___ − 6 = 13",
+              "text": "With this equation the answer would be 19, and that does not fit the story. Take away the 6 bought."
+            },
+            {
+              "option": "6 + 13 = ___",
+              "text": "With this equation the answer would be 19, and that does not fit the story. Take away the 6 bought."
+            }
+          ],
+          "right": "___ + 6 = 13. Take away the 6 bought: 7 + 6 = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 6 books. Kai has 8 fewer books than Ana. How many books does Ana have? Which equation can you use to solve the story?",
+          "answer": "6 + 8 = ___",
+          "wrong": [
+            {
+              "option": "___ = 8 − 6",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Ana has 8 more than Kai."
+            },
+            {
+              "option": "8 − 6 = ___",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Ana has 8 more than Kai."
+            },
+            {
+              "option": "___ + 6 = 8",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Ana has 8 more than Kai."
+            }
+          ],
+          "right": "6 + 8 = ___. Ana has 8 more than Kai: 6 + 8 = 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana reads 3 pages on Monday, 7 on Tuesday and 9 on Wednesday. How many pages does Ana read in all? Which equation can you use to solve the story?",
+          "answer": "3 + 7 + 9 = ___",
+          "wrong": [
+            {
+              "option": "3 + 7 = ___",
+              "text": "With this equation the answer would be 10, and that does not fit the story. Add the three days."
+            },
+            {
+              "option": "3 + 9 = ___",
+              "text": "With this equation the answer would be 12, and that does not fit the story. Add the three days."
+            },
+            {
+              "option": "3 + 9 − 7 = ___",
+              "text": "With this equation the answer would be 5, and that does not fit the story. Add the three days."
+            }
+          ],
+          "right": "3 + 7 + 9 = ___. Add the three days: 3 + 7 + 9 = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 6 kites. Sam has 2 more kites than Ana. How many kites do they have in all? Which equation can you use to solve the story?",
+          "answer": "6 + 6 + 2 = ___",
+          "wrong": [
+            {
+              "option": "6 + 6 = ___",
+              "text": "With this equation the answer would be 12, and that does not fit the story. Two steps: Sam has 6 + 2 = 8, then add Ana's 6."
+            },
+            {
+              "option": "6 − 2 = ___",
+              "text": "With this equation the answer would be 4, and that does not fit the story. Two steps: Sam has 6 + 2 = 8, then add Ana's 6."
+            },
+            {
+              "option": "6 + 6 − 2 = ___",
+              "text": "With this equation the answer would be 10, and that does not fit the story. Two steps: Sam has 6 + 2 = 8, then add Ana's 6."
+            }
+          ],
+          "right": "6 + 6 + 2 = ___. Two steps: Sam has 6 + 2 = 8, then add Ana's 6: 6 + 6 + 2 = 14."
+        }
+      ]
+    }
+  ]
+}

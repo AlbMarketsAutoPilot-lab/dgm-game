@@ -1,0 +1,154 @@
+{
+  "id": "g2-16.2.2",
+  "number": "16.2.2",
+  "name": "Solve word problems with arrays using repeated addition",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Array stories",
+      "text": "Find the rows and how many are in each row. Add the row once for each row. How many rows: count by the row until you reach the total. Then a second step: some are empty, each row grows, or two arrays are compared."
+    },
+    {
+      "heading": "Example",
+      "text": "A hall has 9 rows of 9 seats: 9, 18, 27 … **81 seats**. If each row gets 1 more seat, it is 9 rows of 10: **90 seats**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao puts stamps in 3 rows, 6 in each row. How many stamps are there?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Do not add the rows and one row. 3 rows of 6: 6 + 6 + 6 = 18."
+            },
+            {
+              "option": "12",
+              "text": "A row was missed. 3 rows of 6: 6 + 6 + 6 = 18."
+            },
+            {
+              "option": "24",
+              "text": "There are 3 rows. 3 rows of 6: 6 + 6 + 6 = 18."
+            }
+          ],
+          "right": "18. 3 rows of 6: 6 + 6 + 6 = 18.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Cups are set out in 3 rows of 5. Which addition finds how many cups?",
+          "answer": "5 + 5 + 5",
+          "wrong": [
+            {
+              "option": "3 + 5",
+              "text": "That adds the rows and one row. 3 rows of 5: add 5 once for each row, 5 + 5 + 5 = 15."
+            },
+            {
+              "option": "5 + 5",
+              "text": "That is 2 rows. 3 rows of 5: add 5 once for each row, 5 + 5 + 5 = 15."
+            },
+            {
+              "option": "5 + 5 + 5 + 5",
+              "text": "That is 4 rows. 3 rows of 5: add 5 once for each row, 5 + 5 + 5 = 15."
+            }
+          ],
+          "right": "5 + 5 + 5. 3 rows of 5: add 5 once for each row, 5 + 5 + 5 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao puts 35 plants in rows of 7. How many rows are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Do not take 7 from 35. Add rows of 7 until you reach 35: 7, 14, 21, 28, 35. That is 5 rows."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many in each row. Add rows of 7 until you reach 35: 7, 14, 21, 28, 35. That is 5 rows."
+            },
+            {
+              "option": "6",
+              "text": "Add rows of 7 until you reach 35: 7, 14, 21, 28, 35. That is 5 rows."
+            }
+          ],
+          "right": "5. Add rows of 7 until you reach 35: 7, 14, 21, 28, 35. That is 5 rows.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A room has 3 rows of 5 chairs. 3 chairs are empty. How many children sit on chairs?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "3 chairs are empty. 5 + 5 + 5 = 15 chairs, then 15 − 3 = 12."
+            },
+            {
+              "option": "18",
+              "text": "Take the empty chairs away. 5 + 5 + 5 = 15 chairs, then 15 − 3 = 12."
+            },
+            {
+              "option": "7",
+              "text": "5 + 5 + 5 = 15 chairs, then 15 − 3 = 12."
+            }
+          ],
+          "right": "12. 5 + 5 + 5 = 15 chairs, then 15 − 3 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam puts cups in 6 rows of 9. Ana puts cups in 3 rows of 8. How many more cups does Sam have than Ana?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "Compare; do not add. Sam: 9 + 9 + 9 + 9 + 9 + 9 = 54. Ana: 8 + 8 + 8 = 24. 54 − 24 = 30."
+            },
+            {
+              "option": "54",
+              "text": "That is only Sam's cups. Sam: 9 + 9 + 9 + 9 + 9 + 9 = 54. Ana: 8 + 8 + 8 = 24. 54 − 24 = 30."
+            },
+            {
+              "option": "1",
+              "text": "Compare all the cups, not one row. Sam: 9 + 9 + 9 + 9 + 9 + 9 = 54. Ana: 8 + 8 + 8 = 24. 54 − 24 = 30."
+            }
+          ],
+          "right": "30. Sam: 9 + 9 + 9 + 9 + 9 + 9 = 54. Ana: 8 + 8 + 8 = 24. 54 − 24 = 30.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 4 rows of 5 plants. Then each row gets 1 more plant. How many plants are there now?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "Each row gets 1 more, not just one row. Now each row has 6: 6 + 6 + 6 + 6 = 24."
+            },
+            {
+              "option": "20",
+              "text": "That is before the new plants. Now each row has 6: 6 + 6 + 6 + 6 = 24."
+            },
+            {
+              "option": "25",
+              "text": "The rows get longer; no new rows come. Now each row has 6: 6 + 6 + 6 + 6 = 24."
+            }
+          ],
+          "right": "24. Now each row has 6: 6 + 6 + 6 + 6 = 24.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

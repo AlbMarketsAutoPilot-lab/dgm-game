@@ -1,0 +1,172 @@
+{
+  "id": "g2-10.7.1",
+  "number": "10.7.1",
+  "name": "Write the addition sentence - up to three digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which sentence?",
+      "text": "An addition sentence tells a story when it is true and has the story's numbers and its answer. A sentence with a wrong sum is false. A sentence that leaves out a number, or has a number the story does not have, does not tell it. Blocks and number lines show their numbers too: the rows of blocks, the start and the jumps."
+    },
+    {
+      "heading": "Example",
+      "text": "A jar has 145 shells and a box has 128: **145 + 128 = 273** tells it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence matches the blocks?",
+          "answer": "243 + 151 = 394",
+          "wrong": [
+            {
+              "option": "243 + 115 = 358",
+              "text": "It is true, but it has 115, not 151."
+            },
+            {
+              "option": "243 + 151 = 384",
+              "text": "It is false: 243 + 151 = 394, not 384."
+            },
+            {
+              "option": "243 + 151 = 404",
+              "text": "It is false: 243 + 151 = 394, not 404."
+            }
+          ],
+          "right": "243 + 151 = 394. The top row shows 243 and the bottom row 151. Ones: 3 + 1 = 4. Tens: 4 + 5 = 9. Hundreds: 2 + 1 = 3. So 394.",
+          "pic": {
+            "kind": "place2",
+            "a": [
+              2,
+              4,
+              3
+            ],
+            "b": [
+              1,
+              5,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school has 243 girls and 255 boys. How many children are in the school? Which addition sentence tells the story?",
+          "answer": "243 + 255 = 498",
+          "wrong": [
+            {
+              "option": "243 + 255 = 488",
+              "text": "It is false: 243 + 255 = 498, not 488."
+            },
+            {
+              "option": "243 + 255 = 508",
+              "text": "It is false: 243 + 255 = 498, not 508."
+            },
+            {
+              "option": "243 + 255 = 398",
+              "text": "It is false: 243 + 255 = 498, not 398."
+            }
+          ],
+          "right": "243 + 255 = 498. Ones: 3 + 5 = 8. Tens: 4 + 5 = 9. Hundreds: 2 + 2 = 4. So 498."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A park has 637 trees. Workers plant 313 more trees. How many trees does the park have now? Which addition sentence tells the story?",
+          "answer": "637 + 313 = 950",
+          "wrong": [
+            {
+              "option": "637 + 331 = 968",
+              "text": "It is true, but it has 331, not 313."
+            },
+            {
+              "option": "637 + 313 = 940",
+              "text": "It is false: 637 + 313 = 950, not 940."
+            },
+            {
+              "option": "637 + 313 = 960",
+              "text": "It is false: 637 + 313 = 950, not 960."
+            }
+          ],
+          "right": "637 + 313 = 950. Ones: 7 + 3 = 10, a new ten and 0 ones. Tens: 1 + 3 + 1 = 5. Hundreds: 6 + 3 = 9. So 950."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence matches the number line?",
+          "answer": "544 + 219 = 763",
+          "wrong": [
+            {
+              "option": "544 + 291 = 835",
+              "text": "It is true, but it has 291, not 219."
+            },
+            {
+              "option": "544 + 219 = 753",
+              "text": "It is false: 544 + 219 = 763, not 753."
+            },
+            {
+              "option": "544 + 219 = 773",
+              "text": "It is false: 544 + 219 = 763, not 773."
+            }
+          ],
+          "right": "544 + 219 = 763. It starts at 544; the jumps 200, 10, 9 make 219; it ends at 763.",
+          "pic": {
+            "kind": "open",
+            "start": 544,
+            "steps": [
+              200,
+              10,
+              9
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop sells 446 kites on Monday, 136 on Tuesday and 245 on Wednesday. How many kites does it sell in all? Which addition sentence tells the story?",
+          "answer": "446 + 136 + 245 = 827",
+          "wrong": [
+            {
+              "option": "446 + 136 = 582",
+              "text": "It is true, but it leaves out 245."
+            },
+            {
+              "option": "446 + 136 + 254 = 836",
+              "text": "It is true, but it has 254, not 245."
+            },
+            {
+              "option": "446 + 136 + 245 = 817",
+              "text": "It is false: 446 + 136 + 245 = 827, not 817."
+            }
+          ],
+          "right": "446 + 136 + 245 = 827. 446 + 136 = 582, then 582 + 245 = 827."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 383 stamps. Ana has 199 more stamps than Mei. How many stamps does Ana have? Which addition sentence tells the story?",
+          "answer": "383 + 199 = 582",
+          "wrong": [
+            {
+              "option": "383 + 199 = 472",
+              "text": "It is false: 383 + 199 = 582, not 472."
+            },
+            {
+              "option": "383 + 199 = 572",
+              "text": "It is false: 383 + 199 = 582, not 572."
+            },
+            {
+              "option": "383 + 199 = 592",
+              "text": "It is false: 383 + 199 = 582, not 592."
+            }
+          ],
+          "right": "383 + 199 = 582. Ones: 3 + 9 = 12, a new ten and 2 ones. Tens: 1 + 8 + 9 = 18, a new hundred and 8 tens. Hundreds: 1 + 3 + 1 = 5. So 582."
+        }
+      ]
+    }
+  ]
+}

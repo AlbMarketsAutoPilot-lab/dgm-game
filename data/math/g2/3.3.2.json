@@ -1,0 +1,151 @@
+{
+  "id": "g2-3.3.2",
+  "number": "3.3.2",
+  "name": "Break apart a two-digit number to add - sums to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart both",
+      "text": "Break both numbers into tens and ones: 38 + 38 is 3 tens and 3 tens, 8 ones and 8 ones: 60 and 16 make 76: the ones made a new ten. Or add the tens first: 38 + 30 = 68, then + 8. Two numbers make 100 when the ones make 10 and the tens make 9 tens."
+    },
+    {
+      "heading": "Example",
+      "text": "38 + 38: tens 60, ones 16, sum **76**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 22 + 43, Tao adds 40 first, then 3. Which number does Tao have after adding 40?",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "22 + 40 = 62, not 72."
+            },
+            {
+              "option": "25",
+              "text": "First comes the 40, then the 3."
+            },
+            {
+              "option": "52",
+              "text": "22 + 40 = 62, not 52."
+            }
+          ],
+          "right": "62. 22 + 40 = 62; then 62 + 3 = 65."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "31 + 23 = 30 + 20 + 1 + ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "23 is 20 + 3: the 20 is already there. 31 + 23 = 54, but 30 + 20 + 1 + 23 = 74."
+            },
+            {
+              "option": "13",
+              "text": "Only the ones of 23 are missing: 3. 31 + 23 = 54, but 30 + 20 + 1 + 13 = 64."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 31 + 23 = 54, but 30 + 20 + 1 + 2 = 53."
+            }
+          ],
+          "right": "3. 23 is 20 + 3: 31 + 23 = 54 and 30 + 20 + 1 + 3 = 54: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows 35 + 27 with both numbers broken into tens and ones?",
+          "answer": "30 + 20 + 5 + 7",
+          "wrong": [
+            {
+              "option": "30 + 20 + 6 + 7",
+              "text": "30 + 20 + 6 + 7 = 63, not 62: 35 is 30 + 5 and 27 is 20 + 7."
+            },
+            {
+              "option": "30 + 70 + 5 + 2",
+              "text": "30 + 70 + 5 + 2 = 107, not 62: 35 is 30 + 5 and 27 is 20 + 7."
+            },
+            {
+              "option": "30 + 30 + 5 + 7",
+              "text": "30 + 30 + 5 + 7 = 72, not 62: 35 is 30 + 5 and 27 is 20 + 7."
+            }
+          ],
+          "right": "30 + 20 + 5 + 7. 35 is 30 + 5 and 27 is 20 + 7: 30 + 20 + 5 + 7 = 62."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei adds 17 + 74: 10 + 70 = 80 and 7 + 4 = 11. Mei writes 81. What is the right sum?",
+          "answer": "91",
+          "wrong": [
+            {
+              "option": "92",
+              "text": "80 + 11 = 91, not 92."
+            },
+            {
+              "option": "81",
+              "text": "11 is a ten and 1 one: Mei left out that ten."
+            },
+            {
+              "option": "90",
+              "text": "80 + 11 = 91, not 90."
+            }
+          ],
+          "right": "91. 11 is a ten and 1 one: 80 + 11 = 91."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "34 + 54 = 34 + ___ + 48",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "54 is 48 and 6: the part that makes 40 is 6. 34 + 54 = 88, but 34 + 4 + 48 = 86."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 34 + 54 = 88, but 34 + 8 + 48 = 90."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 34 + 54 = 88, but 34 + 5 + 48 = 87."
+            }
+          ],
+          "right": "6. 34 + 6 = 40, and 6 + 48 = 54: 34 + 54 = 88 and 34 + 6 + 48 = 88: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two numbers make 100? 15, 75, 85, 95",
+          "answer": "15 and 85",
+          "wrong": [
+            {
+              "option": "75 and 95",
+              "text": "75 + 95 = 170, not 100."
+            },
+            {
+              "option": "85 and 95",
+              "text": "85 + 95 = 180, not 100."
+            },
+            {
+              "option": "75 and 85",
+              "text": "75 + 85 = 160, not 100."
+            }
+          ],
+          "right": "15 and 85. The ones make 10, a new ten: 15 + 85 = 100."
+        }
+      ]
+    }
+  ]
+}

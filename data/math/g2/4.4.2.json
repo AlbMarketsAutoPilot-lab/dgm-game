@@ -1,0 +1,180 @@
+{
+  "id": "g2-4.4.2",
+  "number": "4.4.2",
+  "name": "Add two-digit numbers with regrouping - sums to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "In your head",
+      "text": "Break apart the second number into tens and ones: add the tens, then the ones. 46 + 46 is 46 and 40, which make 86, then 6 more: 92. Check each step."
+    },
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    },
+    {
+      "heading": "Make 100",
+      "text": "Two numbers make 100 when their ones make 10 and their tens make 9 tens: the new ten makes 10 tens. Each digit made up to 10 gives 110, one ten too many."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add in your head: 49 + 17 = ___",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "The ones make a new ten: 49 + 17 = 66, not 56."
+            },
+            {
+              "option": "69",
+              "text": "With 69: 49 + 17 = 66, not 69."
+            },
+            {
+              "option": "63",
+              "text": "With 63: 49 + 17 = 66, not 63."
+            }
+          ],
+          "right": "66. 49 + 10 = 59, then + 7: 49 + 17 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "93",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "The tens digit is on the left and the ones digit on the right."
+            },
+            {
+              "option": "813",
+              "text": "13 ones do not fit under the ones: write 3 and put 1 over the tens."
+            },
+            {
+              "option": "83",
+              "text": "The ones make 13: a new ten goes over the tens and must be added."
+            }
+          ],
+          "right": "93. Ones: 6 + 7 = 13: write 3 and put 1 over the tens. Tens: 2 + 6 and 1 new make 9.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              26,
+              67
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The ones are 3 + 7 = 10, not 9."
+            },
+            {
+              "option": "0",
+              "text": "Write all the ones here: 3 + 7 = 10."
+            },
+            {
+              "option": "11",
+              "text": "The ones are 3 + 7 = 10, not 11."
+            }
+          ],
+          "right": "10. Tens: 20 + 60 = 80. Ones: 3 + 7 = 10. 80 + 10 = 90.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              23,
+              67
+            ],
+            "below": [
+              80,
+              "?",
+              90
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai adds 15 + 59 in steps: 15 + 50 = 55, then 55 + 9 = 64. Which step is wrong?",
+          "answer": "The first step",
+          "wrong": [
+            {
+              "option": "The second step",
+              "text": "15 + 50 = 65, not 55; 55 + 9 = 64."
+            },
+            {
+              "option": "Neither: both steps are right",
+              "text": "15 + 50 = 65, not 55; 55 + 9 = 64."
+            },
+            {
+              "option": "Both steps",
+              "text": "15 + 50 = 65, not 55; 55 + 9 = 64."
+            }
+          ],
+          "right": "The first step. 15 + 50 = 65, not 55; 55 + 9 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition makes exactly 100?",
+          "answer": "38 + 62",
+          "wrong": [
+            {
+              "option": "32 + 78",
+              "text": "32 + 78 = 110, not 100."
+            },
+            {
+              "option": "57 + 33",
+              "text": "57 + 33 = 90, not 100."
+            },
+            {
+              "option": "73 + 28",
+              "text": "73 + 28 = 101, not 100."
+            }
+          ],
+          "right": "38 + 62. The ones make 10, a new ten, and with the tens that is 10 tens: 38 + 62 = 100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What must you add to 76 to make 100?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "76 + 23 = 99, not 100."
+            },
+            {
+              "option": "14",
+              "text": "76 + 14 = 90, not 100."
+            },
+            {
+              "option": "34",
+              "text": "76 + 34 = 110, not 100."
+            }
+          ],
+          "right": "24. 6 + 4 = 10 ones, a new ten, and 7 + 2 + 1 = 10 tens: 76 + 24 = 100."
+        }
+      ]
+    }
+  ]
+}

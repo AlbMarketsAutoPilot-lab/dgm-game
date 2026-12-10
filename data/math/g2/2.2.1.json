@@ -1,0 +1,153 @@
+{
+  "id": "g2-2.2.1",
+  "number": "2.2.1",
+  "name": "Identify even and odd numbers - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The ones digit",
+      "text": "Only the ones digit tells. 0, 2, 4, 6 or 8 means even; 1, 3, 5, 7 or 9 means odd. The tens digit never tells: 30 is even and 31 is odd."
+    },
+    {
+      "heading": "Clues",
+      "text": "Check every clue. Between two numbers leaves out those two numbers. Greater than and less than leave out the number itself."
+    },
+    {
+      "heading": "Example",
+      "text": "158 ends in 8: **even**. The greatest odd number with 12 tens is **129**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digit makes 2___ an odd number?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "24 ends in 4, which is even: 24 is even."
+            },
+            {
+              "option": "2",
+              "text": "22 ends in 2, which is even: 22 is even."
+            },
+            {
+              "option": "0",
+              "text": "20 ends in 0, which is even: 20 is even."
+            }
+          ],
+          "right": "5. 25 ends in 5, so it is odd."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea says 98 is even because 8 is even. Is Lea right?",
+          "answer": "Yes: 98 ends in 8, which is even",
+          "wrong": [
+            {
+              "option": "Yes: 98 ends in 9, which is odd",
+              "text": "98 ends in 8, not 9: 9 is the tens digit."
+            },
+            {
+              "option": "No: 98 ends in 8, which is even",
+              "text": "98 ends in 8, so it is even: Lea is right."
+            },
+            {
+              "option": "No: 98 ends in 9, which is odd",
+              "text": "98 ends in 8, not 9: 9 is the tens digit."
+            }
+          ],
+          "right": "Yes: 98 ends in 8, which is even. Only the ones digit tells: 98 is even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list has only even numbers?",
+          "answer": "44, 54, 64",
+          "wrong": [
+            {
+              "option": "44, 54, 65",
+              "text": "65 is odd: its ones digit, 5, is odd, so this list is not only even numbers."
+            },
+            {
+              "option": "44, 54, 63",
+              "text": "63 is odd: its ones digit, 3, is odd, so this list is not only even numbers."
+            },
+            {
+              "option": "45, 54, 64",
+              "text": "45 is odd: its ones digit, 5, is odd, so this list is not only even numbers."
+            }
+          ],
+          "right": "44, 54, 64. Their ones digits, 4, 4, 4, are all even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the least even number with 6 tens?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "59 has 5 tens, not 6."
+            },
+            {
+              "option": "62",
+              "text": "62 is even, but 60 is less."
+            },
+            {
+              "option": "61",
+              "text": "61 has 6 tens, but it is odd."
+            }
+          ],
+          "right": "60. The numbers with 6 tens go from 60 to 69; the least even one is 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A number has 8 tens. Its ones digit is even and less than 2. What is the number?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "Its ones digit, 1, is odd."
+            },
+            {
+              "option": "82",
+              "text": "Its ones digit, 2, is not less than 2."
+            },
+            {
+              "option": "8",
+              "text": "8 has no tens; the number has 8 tens."
+            }
+          ],
+          "right": "80. 8 tens, and the only even digit less than 2 is 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is an even number?",
+          "answer": "7 tens and 4 ones",
+          "wrong": [
+            {
+              "option": "8 tens and 9 ones",
+              "text": "That is 89: its ones digit, 9, is odd."
+            },
+            {
+              "option": "8 tens and 1 one",
+              "text": "That is 81: its ones digit, 1, is odd."
+            },
+            {
+              "option": "4 tens and 5 ones",
+              "text": "That is 45: its ones digit, 5, is odd."
+            }
+          ],
+          "right": "7 tens and 4 ones. That is 74: its ones digit, 4, is even."
+        }
+      ]
+    }
+  ]
+}

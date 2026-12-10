@@ -1,0 +1,515 @@
+{
+  "id": "g2-13.3.1",
+  "number": "13.3.1",
+  "name": "Draw polygons",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Drawing on dot paper",
+      "text": "Draw one straight side from dot to dot for each side the polygon needs, until the ends meet. To finish a polygon, take the sides drawn away from the sides it needs. Joining the two ends adds one side. A square corner follows the rows of dots."
+    },
+    {
+      "heading": "Polygons",
+      "text": "A polygon is a closed shape with straight sides. A triangle has 3 sides, a quadrilateral 4, a pentagon 5, a hexagon 6. Squares, rectangles, rhombuses and trapezoids have 4 sides: they are all quadrilaterals. An open shape, or a shape with a curved line, is not a polygon."
+    },
+    {
+      "heading": "Example",
+      "text": "An octagon needs 8 sides: with 3 drawn, **5 more sides finish it**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai is drawing a pentagon on dot paper. How many more sides must Kai draw?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 counts the sides already drawn. A pentagon has 5 sides; 3 are drawn: 5 take away 3 is 2."
+            },
+            {
+              "option": "5",
+              "text": "5 is every side of a pentagon. A pentagon has 5 sides; 3 are drawn: 5 take away 3 is 2."
+            },
+            {
+              "option": "1",
+              "text": "A pentagon has 5 sides; 3 are drawn: 5 take away 3 is 2."
+            }
+          ],
+          "right": "2. A pentagon has 5 sides; 3 are drawn: 5 take away 3 is 2.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ]
+              ],
+              "open": true,
+              "c": 1
+            }
+          },
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana draws a polygon with 2 more angles than a quadrilateral. Which drawing is it?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "It has 3 angles, not 6."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 5 angles, not 6."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 4 angles, not 6."
+            }
+          ],
+          "right": "the purple shape. A quadrilateral has 4 angles; 2 more is 6: this polygon has 6 angles.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many straight lines does Lea draw to make 3 pentagons and a hexagon?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "There are 3 pentagons, each with 5 sides. 3 pentagons need 15 lines and a hexagon 6: 21 in all."
+            },
+            {
+              "option": "15",
+              "text": "The hexagon needs lines too. 3 pentagons need 15 lines and a hexagon 6: 21 in all."
+            },
+            {
+              "option": "22",
+              "text": "3 pentagons need 15 lines and a hexagon 6: 21 in all."
+            }
+          ],
+          "right": "21. 3 pentagons need 15 lines and a hexagon 6: 21 in all.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana must draw a quadrilateral with exactly 1 square corner. Which drawing is right?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It is a quadrilateral with no square corner."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It is a quadrilateral with 4 square corners."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It is a triangle with 1 square corner."
+            }
+          ],
+          "right": "the pink shape. It is a quadrilateral with 1 square corner. A corner pushed in is not a square corner.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai joins the two ends with one straight line. What polygon does Kai make?",
+          "answer": "a quadrilateral",
+          "wrong": [
+            {
+              "option": "a pentagon",
+              "text": "Count the lines, then add the new one. 3 lines are drawn, and the new line makes 4: 4 sides make a quadrilateral."
+            },
+            {
+              "option": "a hexagon",
+              "text": "Count the lines, then add the new one. 3 lines are drawn, and the new line makes 4: 4 sides make a quadrilateral."
+            },
+            {
+              "option": "a triangle",
+              "text": "The new line is a side too. 3 lines are drawn, and the new line makes 4: 4 sides make a quadrilateral."
+            }
+          ],
+          "right": "a quadrilateral. 3 lines are drawn, and the new line makes 4: 4 sides make a quadrilateral.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "open": true,
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao must draw a pentagon with exactly 2 square corners. Which drawing is right?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "It is a quadrilateral with 2 square corners."
+            },
+            {
+              "option": "the green shape",
+              "text": "It is a pentagon with 3 square corners."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It is a pentagon with 3 square corners."
+            }
+          ],
+          "right": "the orange shape. It is a pentagon with 2 square corners. A corner pushed in is not a square corner.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "id": "g2-13.4.1",
+  "number": "13.4.1",
+  "name": "Cubes",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Big cubes from small cubes",
+      "text": "A cube is as long as it is wide and as tall. A big cube built from small cubes has layers: count one layer row by row, then count by that number for each layer. Some small cubes are hidden inside or at the back; to find how many are missing, take those there away from all of them."
+    },
+    {
+      "heading": "Solid shapes",
+      "text": "A cube has 6 square faces, 12 edges and 8 vertices. A rectangular prism has the same numbers, but not all its faces are squares. A pyramid has 5 faces (1 square and 4 triangles), 8 edges and 5 vertices. A cylinder has 2 circle faces and a cone 1; a sphere has none. All three have a curved surface."
+    },
+    {
+      "heading": "Example",
+      "text": "A big cube 4 small cubes long, wide and tall has 4 layers of 16: **64 small cubes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is true about every face of a number cube?",
+          "answer": "It is a square.",
+          "wrong": [
+            {
+              "option": "It is a circle.",
+              "text": "A cylinder has circle faces; a cube has none."
+            },
+            {
+              "option": "It is a triangle.",
+              "text": "A pyramid has triangle faces; a cube has none."
+            },
+            {
+              "option": "It is a long rectangle.",
+              "text": "A cube's edges are all the same length, so every face is a square."
+            }
+          ],
+          "right": "It is a square. A cube has 6 faces, all squares of the same size."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What makes a cube different from other rectangular prisms?",
+          "answer": "All its faces are squares.",
+          "wrong": [
+            {
+              "option": "It has 8 vertices.",
+              "text": "Every rectangular prism has 8 vertices: a cereal box too."
+            },
+            {
+              "option": "It has 12 edges.",
+              "text": "Every rectangular prism has 12 edges: a cereal box too."
+            },
+            {
+              "option": "It has 6 faces.",
+              "text": "Every rectangular prism has 6 faces: a cereal box too."
+            }
+          ],
+          "right": "All its faces are squares. A cube is a rectangular prism whose 6 faces are all squares."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape of small cubes is a cube?",
+          "answer": "2 long, 2 wide, 2 tall",
+          "wrong": [
+            {
+              "option": "2 long, 2 wide, 3 tall",
+              "text": "It is not as long as it is wide and tall: a rectangular prism, but not a cube."
+            },
+            {
+              "option": "2 long, 1 wide, 2 tall",
+              "text": "It is not as long as it is wide and tall: a rectangular prism, but not a cube."
+            },
+            {
+              "option": "2 long, 3 wide, 2 tall",
+              "text": "It is not as long as it is wide and tall: a rectangular prism, but not a cube."
+            }
+          ],
+          "right": "2 long, 2 wide, 2 tall. A cube is as long as it is wide and as tall."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao wants a big cube 2 small cubes long, 2 wide and 2 tall. The bottom layer is full. How many more small cubes does Tao need?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 cubes are there already. A big cube 2 long, 2 wide and 2 tall has 2 layers of 4: 8 small cubes. 5 are there: 8 take away 5 is 3."
+            },
+            {
+              "option": "1",
+              "text": "1 counts the cubes on top. A big cube 2 long, 2 wide and 2 tall has 2 layers of 4: 8 small cubes. 5 are there: 8 take away 5 is 3."
+            },
+            {
+              "option": "4",
+              "text": "4 is a whole layer. A big cube 2 long, 2 wide and 2 tall has 2 layers of 4: 8 small cubes. 5 are there: 8 take away 5 is 3."
+            }
+          ],
+          "right": "3. A big cube 2 long, 2 wide and 2 tall has 2 layers of 4: 8 small cubes. 5 are there: 8 take away 5 is 3.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                1
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This big cube is 3 small cubes long, 3 wide and 3 tall. How many small cubes is it made of?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "19 counts only the cubes you can see. 3 layers of 3 rows of 3: 9 in each layer, 9, 18, 27. Some are hidden inside and at the back."
+            },
+            {
+              "option": "9",
+              "text": "9 is one layer. 3 layers of 3 rows of 3: 9 in each layer, 9, 18, 27. Some are hidden inside and at the back."
+            },
+            {
+              "option": "18",
+              "text": "18 is 2 layers. 3 layers of 3 rows of 3: 9 in each layer, 9, 18, 27. Some are hidden inside and at the back."
+            }
+          ],
+          "right": "27. 3 layers of 3 rows of 3: 9 in each layer, 9, 18, 27. Some are hidden inside and at the back.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                2,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                1,
+                2
+              ],
+              [
+                2,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                2
+              ],
+              [
+                1,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2
+              ]
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam wants a big cube 3 small cubes long, 3 wide and 3 tall. The bottom layers are full. How many more small cubes does Sam need?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 cubes are there already. A big cube 3 long, 3 wide and 3 tall has 3 layers of 9: 27 small cubes. 20 are there: 27 take away 20 is 7."
+            },
+            {
+              "option": "2",
+              "text": "2 counts the cubes on top. A big cube 3 long, 3 wide and 3 tall has 3 layers of 9: 27 small cubes. 20 are there: 27 take away 20 is 7."
+            },
+            {
+              "option": "9",
+              "text": "9 is a whole layer. A big cube 3 long, 3 wide and 3 tall has 3 layers of 9: 27 small cubes. 20 are there: 27 take away 20 is 7."
+            }
+          ],
+          "right": "7. A big cube 3 long, 3 wide and 3 tall has 3 layers of 9: 27 small cubes. 20 are there: 27 take away 20 is 7.",
+          "pic": {
+            "kind": "build",
+            "cells": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                1,
+                2,
+                0
+              ],
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                2,
+                1,
+                1
+              ],
+              [
+                0,
+                2,
+                1
+              ],
+              [
+                1,
+                2,
+                1
+              ],
+              [
+                2,
+                2,
+                1
+              ],
+              [
+                2,
+                1,
+                2
+              ],
+              [
+                0,
+                2,
+                2
+              ]
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

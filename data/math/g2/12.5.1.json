@@ -1,0 +1,221 @@
+{
+  "id": "g2-12.5.1",
+  "number": "12.5.1",
+  "name": "Measure using a centimeter ruler",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Using a centimeter ruler",
+      "text": "Line up one end of the thing with the 0 mark: the mark at the other end is its length in centimeters. The length is the number of spaces between the marks, not the number of marks. If the thing starts at another mark, count the spaces from its start to its end: the end alone, or the start alone, is not the length. A thing some units longer is that many more; some units shorter, that many less."
+    },
+    {
+      "heading": "Example",
+      "text": "A leaf lies from the 7 mark to the 12 mark: count the spaces, 8, 9, 10, 11, 12, so **the leaf is 5 centimeters long, not 12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the chopstick?",
+          "answer": "3 centimeters",
+          "wrong": [
+            {
+              "option": "4 centimeters",
+              "text": "Count the spaces between the marks, not the marks. It starts at 0 and ends at 3: 3 centimeters."
+            },
+            {
+              "option": "3 inches",
+              "text": "This ruler shows centimeters, not inches. It starts at 0 and ends at 3: 3 centimeters."
+            },
+            {
+              "option": "2 centimeters",
+              "text": "Count again. It starts at 0 and ends at 3: 3 centimeters."
+            }
+          ],
+          "right": "3 centimeters. It starts at 0 and ends at 3: 3 centimeters.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 8,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the paintbrush?",
+          "answer": "9 centimeters",
+          "wrong": [
+            {
+              "option": "10 centimeters",
+              "text": "Count the spaces between the marks, not the marks. It starts at 0 and ends at 9: 9 centimeters."
+            },
+            {
+              "option": "9 inches",
+              "text": "This ruler shows centimeters, not inches. It starts at 0 and ends at 9: 9 centimeters."
+            },
+            {
+              "option": "8 centimeters",
+              "text": "Count again. It starts at 0 and ends at 9: 9 centimeters."
+            }
+          ],
+          "right": "9 centimeters. It starts at 0 and ends at 9: 9 centimeters.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 12,
+            "items": [
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 9
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How long is the ribbon?",
+          "answer": "9 centimeters",
+          "wrong": [
+            {
+              "option": "11 centimeters",
+              "text": "11 is where it ends, but it does not start at 0. It starts at 2 and ends at 11: count the spaces from 2 to 11, 9 centimeters."
+            },
+            {
+              "option": "10 centimeters",
+              "text": "Count the spaces between the marks, not the marks. It starts at 2 and ends at 11: count the spaces from 2 to 11, 9 centimeters."
+            },
+            {
+              "option": "9 inches",
+              "text": "This ruler shows centimeters, not inches. It starts at 2 and ends at 11: count the spaces from 2 to 11, 9 centimeters."
+            }
+          ],
+          "right": "9 centimeters. It starts at 2 and ends at 11: count the spaces from 2 to 11, 9 centimeters.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 12,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 2,
+                "len": 9
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A string is 2 centimeters shorter than the pencil. How long is the string?",
+          "answer": "5 centimeters",
+          "wrong": [
+            {
+              "option": "9 centimeters",
+              "text": "Shorter means less. It starts at 0 and ends at 7: 7 centimeters. 2 less than 7 is 5."
+            },
+            {
+              "option": "7 centimeters",
+              "text": "That is the pencil alone. It starts at 0 and ends at 7: 7 centimeters. 2 less than 7 is 5."
+            },
+            {
+              "option": "6 centimeters",
+              "text": "Count the spaces, not the marks. It starts at 0 and ends at 7: 7 centimeters. 2 less than 7 is 5."
+            }
+          ],
+          "right": "5 centimeters. It starts at 0 and ends at 7: 7 centimeters. 2 less than 7 is 5.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 9,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 7
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How long is the crayon?",
+          "answer": "6 centimeters",
+          "wrong": [
+            {
+              "option": "9 centimeters",
+              "text": "9 is where it ends, but it does not start at 0. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            },
+            {
+              "option": "7 centimeters",
+              "text": "Count the spaces between the marks, not the marks. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            },
+            {
+              "option": "6 inches",
+              "text": "This ruler shows centimeters, not inches. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            }
+          ],
+          "right": "6 centimeters. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 11,
+            "items": [
+              {
+                "t": "crayon",
+                "from": 3,
+                "len": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam says the pencil is 3 centimeters long. What did Sam do wrong?",
+          "answer": "Read the start",
+          "wrong": [
+            {
+              "option": "Read the end",
+              "text": "Sam read only the end, but the pencil does not start at 0. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            },
+            {
+              "option": "Counted marks",
+              "text": "Sam counted the marks: with 0, there is 1 more mark than spaces. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            },
+            {
+              "option": "Nothing wrong",
+              "text": "3 centimeters is not right. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters."
+            }
+          ],
+          "right": "Read the start. It starts at 3 and ends at 9: count the spaces from 3 to 9, 6 centimeters.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 12,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 3,
+                "len": 6
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

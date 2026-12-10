@@ -1,0 +1,154 @@
+{
+  "id": "g2-7.4.1",
+  "number": "7.4.1",
+  "name": "Two-step addition and subtraction word problems - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step stories",
+      "text": "A two-step story hides a first question. Answer it first, then use its answer in the second step. When the start is missing, work backwards: undo the last step first, then the one before it. Check by working the story forwards."
+    },
+    {
+      "heading": "Example",
+      "text": "26 people sit on a bus, 4 get on, then 7 get off: first 26 and 4 make **30**, then 30 take away 7 leaves **23**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A garden has 15 red flowers and 3 yellow flowers. Kai picks 6 of them. How many flowers are still in the garden?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is only the first step; there is one more step to do. Two steps: 15 + 3 = 18 flowers, then take away the 6 picked."
+            },
+            {
+              "option": "9",
+              "text": "That leaves out the 3. Two steps: 15 + 3 = 18 flowers, then take away the 6 picked."
+            },
+            {
+              "option": "10",
+              "text": "Check it in the equation: 15 + 3 − 6 = 12, not 10."
+            }
+          ],
+          "right": "12. Two steps: 15 + 3 = 18 flowers, then take away the 6 picked: 15 + 3 − 6 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shelf holds 7 jars. Tao takes 3 jars off it, then puts 2 new jars on it. How many jars are on the shelf now?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is only the first step; there is one more step to do. Two steps: 7 − 3 = 4, then add the 2 new jars."
+            },
+            {
+              "option": "2",
+              "text": "The 2 new jars are put on the shelf: add them. Two steps: 7 − 3 = 4, then add the 2 new jars."
+            },
+            {
+              "option": "9",
+              "text": "That leaves out the 3 jars taken off. Two steps: 7 − 3 = 4, then add the 2 new jars."
+            }
+          ],
+          "right": "6. Two steps: 7 − 3 = 4, then add the 2 new jars: 7 − 3 + 2 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden has 13 red flowers and 3 yellow flowers. Sam picks 4 of them. How many flowers are still in the garden? Which two steps solve the story?",
+          "answer": "13 + 3 = 16, then 16 − 4 = 12",
+          "wrong": [
+            {
+              "option": "13 + 3 = 26, then 26 − 4 = 22",
+              "text": "13 + 3 = 16, not 26."
+            },
+            {
+              "option": "13 + 3 = 16, then 16 − 4 = 13",
+              "text": "The second step makes 12, not 13."
+            },
+            {
+              "option": "13 + 3 = 16, then 16 − 3 = 13",
+              "text": "That uses 3 twice and leaves out 4. Two steps: 13 + 3 = 16 flowers, then take away the 4 picked."
+            }
+          ],
+          "right": "13 + 3 = 16, then 16 − 4 = 12. Two steps: 13 + 3 = 16 flowers, then take away the 4 picked."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A book has 15 pages. Tao reads 6 pages on Monday and 3 pages on Tuesday. How many pages are still to read?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is only the first step; there is one more step to do. Two steps: 15 − 6 = 9, then take away the 3 pages of Tuesday."
+            },
+            {
+              "option": "12",
+              "text": "Tuesday's 3 pages are read too: take them away. Two steps: 15 − 6 = 9, then take away the 3 pages of Tuesday."
+            },
+            {
+              "option": "4",
+              "text": "Check it in the equation: 15 − 6 − 3 = 6, not 4."
+            }
+          ],
+          "right": "6. Two steps: 15 − 6 = 9, then take away the 3 pages of Tuesday: 15 − 6 − 3 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some fish swam in a pond. 5 more fish swam in, then 2 fish swam away. Now 13 fish swim in the pond. How many fish swam in the pond at first?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is only the first step; there is one more step to do. Work backwards: put back the 2 that swam away, 13 + 2 = 15, then take away the 5 that swam in."
+            },
+            {
+              "option": "16",
+              "text": "That does the story's steps again; work backwards instead. Work backwards: put back the 2 that swam away, 13 + 2 = 15, then take away the 5 that swam in."
+            },
+            {
+              "option": "20",
+              "text": "The 5 fish swam in, so there were fewer at first: take them away. Work backwards: put back the 2 that swam away, 13 + 2 = 15, then take away the 5 that swam in."
+            }
+          ],
+          "right": "10. Work backwards: put back the 2 that swam away, 13 + 2 = 15, then take away the 5 that swam in: 10 + 5 − 2 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box has 7 cookies. Sam eats 2 of them. Then Kai puts in some more cookies. Now the box has 8 cookies. How many cookies did Kai put in?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is only the first step; there is one more step to do. Two steps: 7 − 2 = 5 were left, then count up from 5 to 8."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many are in the box now; only some of them were put in. Two steps: 7 − 2 = 5 were left, then count up from 5 to 8."
+            },
+            {
+              "option": "1",
+              "text": "2 cookies were eaten first, so take them away before you count up. Two steps: 7 − 2 = 5 were left, then count up from 5 to 8."
+            }
+          ],
+          "right": "3. Two steps: 7 − 2 = 5 were left, then count up from 5 to 8: 7 − 2 + 3 = 8.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

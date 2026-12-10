@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.2.1",
+  "number": "1.2.1",
+  "name": "Add doubles",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Doubles",
+      "text": "A double adds a number to itself. Doubles are even numbers: an odd number is never a double. When each number grows by 1, a double grows by 2."
+    },
+    {
+      "heading": "Example",
+      "text": "12 + 12 = 24, so 13 + 13 = **26**. Both numbers the same and 24 in all: **12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Both numbers are the same. ___ + ___ = 16",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is the sum. 16 + 16 = 32, not 16."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 7 + 7 = 14, not 16."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 5 + 5 = 10, not 16."
+            }
+          ],
+          "right": "8. Find the number that added to itself makes 16. 8 + 8 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Double 3, then double the answer. What do you get?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is 3 doubled once. Double it again."
+            },
+            {
+              "option": "9",
+              "text": "Double means add to itself: 6 + 6."
+            },
+            {
+              "option": "14",
+              "text": "6 + 6 = 12, not 14."
+            }
+          ],
+          "right": "12. 3 + 3 = 6, and 6 + 6 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is NOT a double?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 = 10 + 10: it is a double."
+            },
+            {
+              "option": "12",
+              "text": "12 = 6 + 6: it is a double."
+            },
+            {
+              "option": "14",
+              "text": "14 = 7 + 7: it is a double."
+            }
+          ],
+          "right": "17. 17 = 8 + 9: no number added to itself makes it."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 + 6 = ___ + 5",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "5 is 1 less than 6, so the other number is 1 more. 6 + 6 = 12, but 6 + 5 = 11."
+            },
+            {
+              "option": "5",
+              "text": "5 + 5 is less than 6 + 6. 6 + 6 = 12, but 5 + 5 = 10."
+            },
+            {
+              "option": "4",
+              "text": "With 4: 6 + 6 = 12, but 4 + 5 = 9."
+            }
+          ],
+          "right": "7. 5 is 1 less than 6, so the other number is 1 more: 7. 6 + 6 = 12 and 7 + 5 = 12: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A double plus 3 makes 17. Which double?",
+          "answer": "7 + 7",
+          "wrong": [
+            {
+              "option": "6 + 6",
+              "text": "6 + 6 = 12, and 12 + 3 = 15, not 17."
+            },
+            {
+              "option": "9 + 9",
+              "text": "9 + 9 = 18: that is more than 17 already."
+            },
+            {
+              "option": "8 + 8",
+              "text": "8 + 8 = 16, and 16 + 3 = 19, not 17."
+            }
+          ],
+          "right": "7 + 7. 7 + 7 = 14, and 14 + 3 = 17."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 + 6 = 12. So 7 + 7 = ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Each number is 1 more, so the sum is 2 more. 7 + 7 = 14, not 13."
+            },
+            {
+              "option": "17",
+              "text": "With 17: 7 + 7 = 14, not 17."
+            },
+            {
+              "option": "15",
+              "text": "With 15: 7 + 7 = 14, not 15."
+            }
+          ],
+          "right": "14. Each number is 1 more, so the sum is 2 more than 12. 7 + 7 = 14.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

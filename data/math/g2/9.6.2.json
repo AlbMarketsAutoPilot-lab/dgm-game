@@ -1,0 +1,153 @@
+{
+  "id": "g2-9.6.2",
+  "number": "9.6.2",
+  "name": "Count forward by tens - up to 1,000",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Counting by tens",
+      "text": "Counting by tens adds 10 each time: the tens digit goes up by 1 and the ones digit stays the same. After 9 tens the hundreds digit goes up and the tens digit starts again at 0. 4 tens more is 4 jumps of 10."
+    },
+    {
+      "heading": "Example",
+      "text": "4 tens more than 167: 177, 187, 197, **207**. The ones digit stays 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by tens: 212, 222, ___, 242",
+          "answer": "232",
+          "wrong": [
+            {
+              "option": "332",
+              "text": "That adds 100. 222 + 10 = 232."
+            },
+            {
+              "option": "223",
+              "text": "That counts by 1. 222 + 10 = 232."
+            },
+            {
+              "option": "252",
+              "text": "That skips two numbers. 222 + 10 = 232."
+            }
+          ],
+          "right": "232. 222 + 10 = 232.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by tens: 529, 539, 549. Which digit changes each time?",
+          "answer": "The tens digit",
+          "wrong": [
+            {
+              "option": "The hundreds digit",
+              "text": "The hundreds digit stays 5. Each number is 10 more: 529, 539, 549. Only the tens digit goes up."
+            },
+            {
+              "option": "The ones digit",
+              "text": "The ones digit stays 9. Each number is 10 more: 529, 539, 549. Only the tens digit goes up."
+            },
+            {
+              "option": "Every digit",
+              "text": "Only one digit changes. Each number is 10 more: 529, 539, 549. Only the tens digit goes up."
+            }
+          ],
+          "right": "The tens digit. Each number is 10 more: 529, 539, 549. Only the tens digit goes up."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is 5 tens more than 501?",
+          "answer": "551",
+          "wrong": [
+            {
+              "option": "506",
+              "text": "Each ten is 10, not 1. Count on by tens from 501: 511, 521, 531, 541, 551."
+            },
+            {
+              "option": "541",
+              "text": "Count 5 tens. Count on by tens from 501: 511, 521, 531, 541, 551."
+            },
+            {
+              "option": "552",
+              "text": "Check each step again. Count on by tens from 501: 511, 521, 531, 541, 551."
+            }
+          ],
+          "right": "551. Count on by tens from 501: 511, 521, 531, 541, 551.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count by tens: 382, 392, 402, ___",
+          "answer": "412",
+          "wrong": [
+            {
+              "option": "422",
+              "text": "That skips a number. 402 + 10 = 412."
+            },
+            {
+              "option": "432",
+              "text": "That skips two numbers. 402 + 10 = 412."
+            },
+            {
+              "option": "512",
+              "text": "That adds 100. 402 + 10 = 412."
+            }
+          ],
+          "right": "412. 402 + 10 = 412.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list counts by tens?",
+          "answer": "374, 384, 394, 404",
+          "wrong": [
+            {
+              "option": "374, 384, 394, 304",
+              "text": "After 394 the hundreds digit goes up: 404."
+            },
+            {
+              "option": "374, 385, 396, 407",
+              "text": "These numbers go up by 11."
+            },
+            {
+              "option": "374, 384, 394, 400",
+              "text": "The ones digit stays 4 when you count by tens."
+            }
+          ],
+          "right": "374, 384, 394, 404. Each number is 10 more; after 9 tens the hundreds digit goes up."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Count by tens from 466 to 536. Which number do you NOT say?",
+          "answer": "501",
+          "wrong": [
+            {
+              "option": "526",
+              "text": "You say 526: it is 6 tens after 466."
+            },
+            {
+              "option": "506",
+              "text": "You say 506: it is 4 tens after 466."
+            },
+            {
+              "option": "486",
+              "text": "You say 486: it is 2 tens after 466."
+            }
+          ],
+          "right": "501. Counting by tens from 466: 476, 486, 496, 506, 516, 526. 501 is not one of them.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

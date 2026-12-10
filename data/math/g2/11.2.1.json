@@ -1,0 +1,154 @@
+{
+  "id": "g2-11.2.1",
+  "number": "11.2.1",
+  "name": "Break apart a three-digit number to subtract",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to subtract",
+      "text": "Break apart the number you take away into hundreds, tens and ones, and take away one part at a time: the hundreds, then the tens, then the ones. Each part is worth its place: 2 hundreds is 200, 5 tens is 50. When the tens on top run out, a hundred is broken and the hundreds digit goes down. You can also take away to a hundred first: take what is past the hundred, then the rest of the number."
+    },
+    {
+      "heading": "Example",
+      "text": "163 take away 48: take away 4 tens to 123, then 8 ones to **115 at the end**. Back to a hundred first, 132 take away 57: take 32 to reach 100, then the 25 left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "376 − 131 = 376 − 100 − 30 − ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "131 has 1 one, worth 1. 376 − 131 = 245, but 376 − 100 − 30 − 10 = 236."
+            },
+            {
+              "option": "3",
+              "text": "3 is the tens digit; the ones part is 1. 376 − 131 = 245, but 376 − 100 − 30 − 3 = 243."
+            },
+            {
+              "option": "5",
+              "text": "That is the ones digit of the difference. 376 − 131 = 245, but 376 − 100 − 30 − 5 = 241."
+            }
+          ],
+          "right": "1. 131 is 1 hundred, 3 tens and 1 one: take away 100, 30 and 1. 376 − 131 = 245 and 376 − 100 − 30 − 1 = 245: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "889 − 118 = 889 − ___ − 10 − 8",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the digit; it is worth 100. 889 − 118 = 771, but 889 − 1 − 10 − 8 = 870."
+            },
+            {
+              "option": "10",
+              "text": "The 1 is in the hundreds place: 100. 889 − 118 = 771, but 889 − 10 − 10 − 8 = 861."
+            },
+            {
+              "option": "118",
+              "text": "118 is the whole number; the blank is its hundreds part. 889 − 118 = 771, but 889 − 118 − 10 − 8 = 753."
+            }
+          ],
+          "right": "100. 118 is 1 hundred, 1 ten and 8 ones: take away 100, 10 and 8. 889 − 118 = 771 and 889 − 100 − 10 − 8 = 771: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take 192 from 379 in steps: first 100, then 90, then 2. Where are you after taking away 90?",
+          "answer": "189",
+          "wrong": [
+            {
+              "option": "289",
+              "text": "A hundred was broken for the tens: the hundreds digit goes down too. 379 − 100 = 279. Then 90 less: there are only 7 tens, so a hundred is broken: 189."
+            },
+            {
+              "option": "187",
+              "text": "187 is after the last step, the 2. 379 − 100 = 279. Then 90 less: there are only 7 tens, so a hundred is broken: 189."
+            },
+            {
+              "option": "279",
+              "text": "That is before the 90. 379 − 100 = 279. Then 90 less: there are only 7 tens, so a hundred is broken: 189."
+            }
+          ],
+          "right": "189. 379 − 100 = 279. Then 90 less: there are only 7 tens, so a hundred is broken: 189.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which way breaks apart 339 to take it from 553?",
+          "answer": "553 − 300 − 30 − 9",
+          "wrong": [
+            {
+              "option": "553 − 300 − 3 − 9",
+              "text": "The 3 is 3 tens, worth 30. 339 is 300, 30 and 9."
+            },
+            {
+              "option": "553 − 300 − 30 − 90",
+              "text": "The 9 is 9 ones, worth 9. 339 is 300, 30 and 9."
+            },
+            {
+              "option": "553 − 30 − 30 − 9",
+              "text": "The 3 is 3 hundreds, worth 300. 339 is 300, 30 and 9."
+            }
+          ],
+          "right": "553 − 300 − 30 − 9. 339 is 300, 30 and 9. So 553 − 300 − 30 − 9 = 214."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Take 339 from 632: take away 300, then 30, then 9. Where do you end?",
+          "answer": "293",
+          "wrong": [
+            {
+              "option": "302",
+              "text": "302 is before the last step, the 9. Ones: 2 is less than 9: break a ten, 12 − 9 = 3. Tens: 3 − 1 = 2 after the break; 2 is less than 3: break a hundred, 12 − 3 = 9. Hundreds: 6 − 1 = 5 after the break; 5 − 3 = 2. So 293."
+            },
+            {
+              "option": "307",
+              "text": "Each smaller digit was taken from the bigger one. When the top digit is smaller, break a ten or a hundred. Ones: 2 is less than 9: break a ten, 12 − 9 = 3. Tens: 3 − 1 = 2 after the break; 2 is less than 3: break a hundred, 12 − 3 = 9. Hundreds: 6 − 1 = 5 after the break; 5 − 3 = 2. So 293."
+            },
+            {
+              "option": "303",
+              "text": "A ten was broken for the ones, so the tens have 1 ten fewer. Ones: 2 is less than 9: break a ten, 12 − 9 = 3. Tens: 3 − 1 = 2 after the break; 2 is less than 3: break a hundred, 12 − 3 = 9. Hundreds: 6 − 1 = 5 after the break; 5 − 3 = 2. So 293."
+            }
+          ],
+          "right": "293. Ones: 2 is less than 9: break a ten, 12 − 9 = 3. Tens: 3 − 1 = 2 after the break; 2 is less than 3: break a hundred, 12 − 3 = 9. Hundreds: 6 − 1 = 5 after the break; 5 − 3 = 2. So 293.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Back to a hundred first: 545 − 181 = 500 − ___",
+          "answer": "136",
+          "wrong": [
+            {
+              "option": "226",
+              "text": "The 45 is part of 181: take it away from 181, do not add it. 545 − 181 = 364, but 500 − 226 = 274."
+            },
+            {
+              "option": "181",
+              "text": "45 of 181 is already taken away to get 500. 545 − 181 = 364, but 500 − 181 = 319."
+            },
+            {
+              "option": "45",
+              "text": "45 gets back to 500; the blank is the rest of 181. 545 − 181 = 364, but 500 − 45 = 455."
+            }
+          ],
+          "right": "136. 545 − 45 = 500: that is 45 of 181 taken away. 181 − 45 = 136 is left to take away. 545 − 181 = 364 and 500 − 136 = 364: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

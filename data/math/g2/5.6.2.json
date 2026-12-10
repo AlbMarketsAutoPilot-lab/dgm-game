@@ -1,0 +1,265 @@
+{
+  "id": "g2-5.6.2",
+  "number": "5.6.2",
+  "name": "Subtraction input/output tables - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtraction tables",
+      "text": "The rule says what to take away: each In number take away the rule is its Out number. A missing In: the Out plus the rule. No rule shown: an In and its Out show it. Outs smaller than the Ins mean subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule subtract 37: In 100, Out **63**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "13 is 1 ten and 3 ones: 85 − 13 = 72."
+            },
+            {
+              "option": "82",
+              "text": "85 − 13 = 72, not 82."
+            },
+            {
+              "option": "73",
+              "text": "85 − 13 = 72, not 73."
+            }
+          ],
+          "right": "72. 85 − 13 = 72.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "rule": 13,
+            "ins": [
+              31,
+              35,
+              61,
+              85
+            ],
+            "outs": [
+              18,
+              22,
+              48,
+              72
+            ],
+            "ask": [
+              "out",
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "46 − 18 = 28, not 29."
+            },
+            {
+              "option": "37",
+              "text": "18 is 1 ten and 8 ones: 46 − 18 = 28."
+            },
+            {
+              "option": "18",
+              "text": "46 − 18 = 28, not 18."
+            }
+          ],
+          "right": "28. 46 − 18 = 28.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "rule": 18,
+            "ins": [
+              29,
+              34,
+              44,
+              46
+            ],
+            "outs": [
+              11,
+              16,
+              26,
+              28
+            ],
+            "ask": [
+              "out",
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the rule of the table?",
+          "answer": "Subtract 16",
+          "wrong": [
+            {
+              "option": "Add 16",
+              "text": "The Out numbers are smaller: the rule takes away. 31 − 16 = 15."
+            },
+            {
+              "option": "Subtract 26",
+              "text": "31 − 26 = 5, not 15."
+            },
+            {
+              "option": "Subtract 15",
+              "text": "31 − 15 = 16, not 15."
+            }
+          ],
+          "right": "Subtract 16. 31 − 16 = 15, 51 − 16 = 35, and so on.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "ins": [
+              31,
+              51,
+              58,
+              89
+            ],
+            "outs": [
+              15,
+              35,
+              42,
+              73
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the rule. Which number goes in the box with the question mark?",
+          "answer": "97",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "98 − 19 = 79, not 78."
+            },
+            {
+              "option": "59",
+              "text": "The In number is the bigger one: add the rule back, do not take it away."
+            },
+            {
+              "option": "87",
+              "text": "87 − 19 = 68, not 78."
+            }
+          ],
+          "right": "97. 97 − 19 = 78.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "rule": 19,
+            "ins": [
+              61,
+              95,
+              97,
+              98
+            ],
+            "outs": [
+              42,
+              76,
+              78,
+              79
+            ],
+            "ask": [
+              "in",
+              2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the rule first. Which number goes in the box with the question mark?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "48 − 37 = 11, not 12."
+            },
+            {
+              "option": "38",
+              "text": "37 is 3 tens and 7 ones: 48 − 37 = 11."
+            },
+            {
+              "option": "1",
+              "text": "48 − 37 = 11, not 1."
+            }
+          ],
+          "right": "11. The rule is subtract 37: 59 − 37 = 22. 48 − 37 = 11.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "ins": [
+              48,
+              59,
+              85,
+              93
+            ],
+            "outs": [
+              11,
+              22,
+              48,
+              56
+            ],
+            "ask": [
+              "out",
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One Out number does not follow the rule. Which one?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "47 − 33 = 14: it follows the rule."
+            },
+            {
+              "option": "18",
+              "text": "51 − 33 = 18: it follows the rule."
+            },
+            {
+              "option": "41",
+              "text": "74 − 33 = 41: it follows the rule."
+            }
+          ],
+          "right": "31. 65 − 33 = 32, not 31.",
+          "pic": {
+            "kind": "io",
+            "op": "−",
+            "rule": 33,
+            "ins": [
+              47,
+              51,
+              65,
+              74
+            ],
+            "outs": [
+              14,
+              18,
+              31,
+              41
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

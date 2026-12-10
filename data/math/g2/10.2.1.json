@@ -1,0 +1,216 @@
+{
+  "id": "g2-10.2.1",
+  "number": "10.2.1",
+  "name": "Use number lines to add three-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines",
+      "text": "Break apart the number you add into hundreds, tens and ones, and make one jump for each: hundreds first, then tens, then ones. Each stop is the number so far, and the last stop is the sum. A missing jump is what the other jumps leave of the number added. You can also jump to the next hundred first, or jump a whole hundred and then a little back."
+    },
+    {
+      "heading": "Example",
+      "text": "164 + 238: jump 200 to 364, jump 30 to 394, then jump 8 to **402, the end**. 199 more than 164: jump 200, then 1 back."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does the number line end?",
+          "answer": "487",
+          "wrong": [
+            {
+              "option": "483",
+              "text": "The jump of 4 is left out. Start at 373: jump 100 to 473, jump 10 to 483, jump 4 to 487."
+            },
+            {
+              "option": "478",
+              "text": "The jump of 10 is 1 ten, not 1 one. Start at 373: jump 100 to 473, jump 10 to 483, jump 4 to 487."
+            },
+            {
+              "option": "497",
+              "text": "There is no new ten: the ones make only 7. Start at 373: jump 100 to 473, jump 10 to 483, jump 4 to 487."
+            }
+          ],
+          "right": "487. Start at 373: jump 100 to 473, jump 10 to 483, jump 4 to 487.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 373,
+            "steps": [
+              100,
+              10,
+              4
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition does the number line show?",
+          "answer": "551 + 218",
+          "wrong": [
+            {
+              "option": "551 + 281",
+              "text": "The jumps are 10 and 8: the tens and the ones are swapped. It starts at 551, and the jumps 200, 10, 8 make 218."
+            },
+            {
+              "option": "551 + 210",
+              "text": "The jump of 8 is left out. It starts at 551, and the jumps 200, 10, 8 make 218."
+            },
+            {
+              "option": "551 + 128",
+              "text": "The jumps are 200 and 10: the hundreds and the tens are swapped. It starts at 551, and the jumps 200, 10, 8 make 218."
+            }
+          ],
+          "right": "551 + 218. It starts at 551, and the jumps 200, 10, 8 make 218.",
+          "pic": {
+            "kind": "open",
+            "start": 551,
+            "steps": [
+              200,
+              10,
+              8
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How big is the jump with the question mark?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the digit, but the jump is hundreds. From 626 to 992 is 366 in all. The other jumps are 60 and 6, so this jump is 300."
+            },
+            {
+              "option": "30",
+              "text": "That is tens, the wrong place. From 626 to 992 is 366 in all. The other jumps are 60 and 6, so this jump is 300."
+            },
+            {
+              "option": "366",
+              "text": "366 is all the jumps together. From 626 to 992 is 366 in all. The other jumps are 60 and 6, so this jump is 300."
+            }
+          ],
+          "right": "300. From 626 to 992 is 366 in all. The other jumps are 60 and 6, so this jump is 300.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 626,
+            "steps": [
+              300,
+              60,
+              6
+            ],
+            "end": true,
+            "askStep": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number belongs at the stop with no number?",
+          "answer": "701",
+          "wrong": [
+            {
+              "option": "601",
+              "text": "The tens make a new hundred. Start at 441: jump 200 to 641, then jump 60: the tens pass 9, so 701."
+            },
+            {
+              "option": "501",
+              "text": "The jump of 200 comes first. Start at 441: jump 200 to 641, then jump 60: the tens pass 9, so 701."
+            },
+            {
+              "option": "706",
+              "text": "706 is the end, after the jump of 5. Start at 441: jump 200 to 641, then jump 60: the tens pass 9, so 701."
+            }
+          ],
+          "right": "701. Start at 441: jump 200 to 641, then jump 60: the tens pass 9, so 701.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 441,
+            "steps": [
+              200,
+              60,
+              5
+            ],
+            "end": true,
+            "hide": [
+              2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai adds 145 to 271. The first jump goes to the next hundred. How long is that jump?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That reaches the next ten, 280, not the next hundred. 271 needs 29 more to make 300: 271 + 29 = 300."
+            },
+            {
+              "option": "129",
+              "text": "That goes to 400, past the next hundred. 271 needs 29 more to make 300: 271 + 29 = 300."
+            },
+            {
+              "option": "71",
+              "text": "71 is how far 271 is past 200. 271 needs 29 more to make 300: 271 + 29 = 300."
+            }
+          ],
+          "right": "29. 271 needs 29 more to make 300: 271 + 29 = 300.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 271,
+            "steps": [
+              29,
+              100,
+              16
+            ],
+            "end": true,
+            "askStep": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add 398 to 523: jump 400 on, then 2 back. Where do you end?",
+          "answer": "921",
+          "wrong": [
+            {
+              "option": "923",
+              "text": "Do not forget the jump of 2 back. 398 is 2 less than 400: jump 400 to 923, then 2 back to 921."
+            },
+            {
+              "option": "925",
+              "text": "Jump 2 back, not on. 398 is 2 less than 400: jump 400 to 923, then 2 back to 921."
+            },
+            {
+              "option": "919",
+              "text": "Jump back only 2. 398 is 2 less than 400: jump 400 to 923, then 2 back to 921."
+            }
+          ],
+          "right": "921. 398 is 2 less than 400: jump 400 to 923, then 2 back to 921.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 523,
+            "steps": [
+              400,
+              -2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

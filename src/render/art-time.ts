@@ -63,3 +63,28 @@ export function coins(list: Coin[]): string {
   list.forEach((c, i) => (s += coin(c, 10 + (i % per) * cw + cw / 2, 8 + Math.floor(i / per) * rh + rh / 2)));
   return svg(W, H, `Coins: ${list.map((c) => `a ${COIN_NAME[c]}`).join(", ")}.`, s);
 }
+
+/** One US dollar bill at x, y (its top left corner), 104 × 50: green paper, a fine inner frame, the value in an oval in
+ * the middle and in the four corners (Grade 2, Topic 8). */
+function bill(v: number, x: number, y: number): string {
+  const w = 104, h = 50, big = v >= 10 ? 21 : 23;
+  const corner = (cx: number, cy: number) => `<text x="${cx}" y="${cy}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2f5233">${v}</text>`;
+  return `<rect x="${x + 1.5}" y="${y + 2.5}" width="${w}" height="${h}" rx="4" fill="#2b124822"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#d6e7cc" stroke="#4f7a4f" stroke-width="1.6"/>`
+    + `<rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="2.5" fill="none" stroke="#7fa57a" stroke-width="1" stroke-dasharray="3 2"/>`
+    + `<ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="27" ry="17" fill="#eef6e8" stroke="#4f7a4f" stroke-width="1.3"/>`
+    + `<text x="${x + w / 2}" y="${f2(y + h / 2 + big / 2.8)}" text-anchor="middle" font-size="${big}" font-weight="800" fill="#24452a">$${v}</text>`
+    + corner(x + 13, y + 15) + corner(x + w - 13, y + 15) + corner(x + 13, y + h - 7) + corner(x + w - 13, y + h - 7);
+}
+/** Dollar bills in rows of up to 3 (in the order given), then coins in rows of up to 5 under them. */
+export function cash(bills: number[], list: Coin[] = []): string {
+  const bw = 112, bh = 58, per = Math.min(3, Math.max(1, bills.length)), bRows = Math.ceil(bills.length / per);
+  const cPer = Math.min(5, Math.max(1, list.length)), cRows = Math.ceil(list.length / cPer), cw = 58, rh = 60;
+  const W = Math.max(bills.length ? per * bw + 16 : 0, list.length ? cPer * cw + 20 : 0), H = bRows * bh + cRows * rh + 14;
+  let s = card(W, H);
+  const bx0 = (W - per * bw) / 2 + 4;
+  bills.forEach((v, i) => (s += bill(v, bx0 + (i % per) * bw, 9 + Math.floor(i / per) * bh)));
+  const cx0 = (W - cPer * cw) / 2, cy0 = 7 + bRows * bh;
+  list.forEach((c, i) => (s += coin(c, cx0 + (i % cPer) * cw + cw / 2, cy0 + Math.floor(i / cPer) * rh + rh / 2)));
+  const said = [...bills.map((v) => `a $${v} bill`), ...list.map((c) => `a ${COIN_NAME[c]}`)].join(", ");
+  return svg(W, H, `Money: ${said}.`, s);
+}

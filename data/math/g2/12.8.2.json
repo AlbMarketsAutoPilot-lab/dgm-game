@@ -1,0 +1,246 @@
+{
+  "id": "g2-12.8.2",
+  "number": "12.8.2",
+  "name": "Measure to compare length in centimeters",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measure, then compare",
+      "text": "Measure each thing: count the spaces from its start to its end. How much longer: the difference of the two lengths. End to end: add the two lengths. Which is longer: the one with more spaces. If they do not start at the same mark, compare the lengths, not where they end. A thing some units longer than the one shown is that many more."
+    },
+    {
+      "heading": "Example",
+      "text": "A comb from the 1 mark to the 12 mark is 11 centimeters; a twig from 0 to 9 is 9: **the comb is longer by 2 centimeters**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much longer is the paintbrush than the ribbon?",
+          "answer": "6 centimeters",
+          "wrong": [
+            {
+              "option": "10 centimeters",
+              "text": "That is the paintbrush alone. The paintbrush: it starts at 0 and ends at 10: 10 centimeters. The ribbon: it starts at 0 and ends at 4: 4 centimeters."
+            },
+            {
+              "option": "14 centimeters",
+              "text": "That adds them. The paintbrush: it starts at 0 and ends at 10: 10 centimeters. The ribbon: it starts at 0 and ends at 4: 4 centimeters."
+            },
+            {
+              "option": "7 centimeters",
+              "text": "Count the spaces, not the marks. The paintbrush: it starts at 0 and ends at 10: 10 centimeters. The ribbon: it starts at 0 and ends at 4: 4 centimeters."
+            }
+          ],
+          "right": "6 centimeters. The paintbrush: it starts at 0 and ends at 10: 10 centimeters. The ribbon: it starts at 0 and ends at 4: 4 centimeters. 10 is 6 more than 4.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 12,
+            "items": [
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 10
+              },
+              {
+                "t": "ribbon",
+                "from": 0,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "End to end, how long are the paintbrush and the pencil?",
+          "answer": "6 centimeters",
+          "wrong": [
+            {
+              "option": "2 centimeters",
+              "text": "That is how much longer one is. End to end, add: 4 and 2 make 6. The paintbrush: it starts at 0 and ends at 4: 4 centimeters. The pencil: it starts at 0 and ends at 2: 2 centimeters."
+            },
+            {
+              "option": "4 centimeters",
+              "text": "That is the paintbrush alone. The paintbrush: it starts at 0 and ends at 4: 4 centimeters. The pencil: it starts at 0 and ends at 2: 2 centimeters."
+            },
+            {
+              "option": "7 centimeters",
+              "text": "Count again. The paintbrush: it starts at 0 and ends at 4: 4 centimeters. The pencil: it starts at 0 and ends at 2: 2 centimeters."
+            }
+          ],
+          "right": "6 centimeters. The paintbrush: it starts at 0 and ends at 4: 4 centimeters. The pencil: it starts at 0 and ends at 2: 2 centimeters. 4 and 2 make 6.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 8,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 2
+              },
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is longer, and by how many centimeters?",
+          "answer": "Ribbon, by 1",
+          "wrong": [
+            {
+              "option": "Pencil, by 1",
+              "text": "The pencil is shorter. The ribbon: it starts at 0 and ends at 6: 6 centimeters. The pencil: it starts at 0 and ends at 5: 5 centimeters."
+            },
+            {
+              "option": "Ribbon, by 2",
+              "text": "Count the spaces, not the marks. The ribbon: it starts at 0 and ends at 6: 6 centimeters. The pencil: it starts at 0 and ends at 5: 5 centimeters."
+            },
+            {
+              "option": "Pencil, by 2",
+              "text": "The pencil is shorter. The ribbon: it starts at 0 and ends at 6: 6 centimeters. The pencil: it starts at 0 and ends at 5: 5 centimeters."
+            }
+          ],
+          "right": "Ribbon, by 1. The ribbon: it starts at 0 and ends at 6: 6 centimeters. The pencil: it starts at 0 and ends at 5: 5 centimeters. 6 is 1 more than 5.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 8,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 5
+              },
+              {
+                "t": "ribbon",
+                "from": 0,
+                "len": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A string is 5 centimeters longer than the pencil. How long is the string?",
+          "answer": "9 centimeters",
+          "wrong": [
+            {
+              "option": "4 centimeters",
+              "text": "That is the pencil alone. It starts at 3 and ends at 7: count the spaces from 3 to 7, 4 centimeters. 4 and 5 more make 9."
+            },
+            {
+              "option": "12 centimeters",
+              "text": "The pencil is not 7 centimeters: it starts at 3. It starts at 3 and ends at 7: count the spaces from 3 to 7, 4 centimeters. 4 and 5 more make 9."
+            },
+            {
+              "option": "10 centimeters",
+              "text": "Count the spaces, not the marks. It starts at 3 and ends at 7: count the spaces from 3 to 7, 4 centimeters. 4 and 5 more make 9."
+            }
+          ],
+          "right": "9 centimeters. It starts at 3 and ends at 7: count the spaces from 3 to 7, 4 centimeters. 4 and 5 more make 9.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 8,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 3,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much longer is the pencil than the chopstick?",
+          "answer": "1 centimeter",
+          "wrong": [
+            {
+              "option": "2 centimeters",
+              "text": "That compares where they end, but they do not start at the same mark. The pencil: it starts at 3 and ends at 8: count the spaces from 3 to 8, 5 centimeters. The chopstick: it starts at 6 and ends at 10: count the spaces from 6 to 10, 4 centimeters."
+            },
+            {
+              "option": "5 centimeters",
+              "text": "That is the pencil alone. The pencil: it starts at 3 and ends at 8: count the spaces from 3 to 8, 5 centimeters. The chopstick: it starts at 6 and ends at 10: count the spaces from 6 to 10, 4 centimeters."
+            },
+            {
+              "option": "9 centimeters",
+              "text": "That adds them. The pencil: it starts at 3 and ends at 8: count the spaces from 3 to 8, 5 centimeters. The chopstick: it starts at 6 and ends at 10: count the spaces from 6 to 10, 4 centimeters."
+            }
+          ],
+          "right": "1 centimeter. The pencil: it starts at 3 and ends at 8: count the spaces from 3 to 8, 5 centimeters. The chopstick: it starts at 6 and ends at 10: count the spaces from 6 to 10, 4 centimeters. 5 is 1 more than 4.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 11,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 3,
+                "len": 5
+              },
+              {
+                "t": "chopstick",
+                "from": 6,
+                "len": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is longer, and by how many centimeters?",
+          "answer": "Pencil, by 2",
+          "wrong": [
+            {
+              "option": "Crayon, by 2",
+              "text": "The crayon is shorter. The pencil: it starts at 0 and ends at 4: 4 centimeters. The crayon: it starts at 6 and ends at 8: count the spaces from 6 to 8, 2 centimeters."
+            },
+            {
+              "option": "Pencil, by 4",
+              "text": "That compares where they end; they do not start at the same mark. The pencil: it starts at 0 and ends at 4: 4 centimeters. The crayon: it starts at 6 and ends at 8: count the spaces from 6 to 8, 2 centimeters."
+            },
+            {
+              "option": "Pencil, by 3",
+              "text": "Count the spaces, not the marks. The pencil: it starts at 0 and ends at 4: 4 centimeters. The crayon: it starts at 6 and ends at 8: count the spaces from 6 to 8, 2 centimeters."
+            }
+          ],
+          "right": "Pencil, by 2. The pencil: it starts at 0 and ends at 4: 4 centimeters. The crayon: it starts at 6 and ends at 8: count the spaces from 6 to 8, 2 centimeters. 4 is 2 more than 2.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "cm",
+            "to": 9,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 4
+              },
+              {
+                "t": "crayon",
+                "from": 6,
+                "len": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

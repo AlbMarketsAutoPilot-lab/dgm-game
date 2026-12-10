@@ -1,0 +1,573 @@
+{
+  "id": "g2-15.6.1",
+  "number": "15.6.1",
+  "name": "Which picture graph is correct?",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Clues",
+      "text": "\"4 more than\" means add 4; \"4 fewer than\" means take 4 away. \"As many as\" means the same number. \"The rest\" means the total take away the others. Work out each kind first, then check every row or bar of each graph."
+    },
+    {
+      "heading": "Picture graphs with a key",
+      "text": "The key tells what one picture stands for: here, 1 vote. Each row is one kind: one picture for each vote, lined up so the rows can be compared. A missing row: the total take away the rows you see."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites got 13 votes and boats 4 more than kites: **17 pictures in the boat row**. With 40 votes and 31 for the others, the rest is **9 pictures**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The class voted: 7 for mooncakes, 6 for coins and 5 for hearts. Which picture graph is correct?",
+          "answer": "6 coins, 7 mooncakes and 5 hearts",
+          "wrong": [
+            {
+              "option": "6 coins, 7 mooncakes and 3 hearts",
+              "text": "This graph has 3 in the heart row, but hearts got 5 votes. Find each kind's number in the list."
+            },
+            {
+              "option": "6 coins, 5 mooncakes and 7 hearts",
+              "text": "This graph has 5 in the mooncake row, but mooncakes got 7 votes. Find each kind's number in the list."
+            },
+            {
+              "option": "6 coins, 9 mooncakes and 5 hearts",
+              "text": "This graph has 9 in the mooncake row, but mooncakes got 7 votes. Find each kind's number in the list."
+            }
+          ],
+          "right": "6 coins, 7 mooncakes and 5 hearts. Every row has one picture for each vote. Find each kind's number in the list.",
+          "optionPics": {
+            "6 coins, 7 mooncakes and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "6 coins, 7 mooncakes and 3 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "heart",
+                  3
+                ]
+              ]
+            },
+            "6 coins, 5 mooncakes and 7 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "mooncake",
+                  5
+                ],
+                [
+                  "heart",
+                  7
+                ]
+              ]
+            },
+            "6 coins, 9 mooncakes and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "mooncake",
+                  9
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Hearts got 9 votes. Stars got 8 votes. Lanterns got as many votes as hearts. Which picture graph is correct?",
+          "answer": "9 lanterns, 8 stars and 9 hearts",
+          "wrong": [
+            {
+              "option": "9 lanterns, 8 stars and 8 hearts",
+              "text": "This graph has 8 in the heart row, but hearts got 9 votes. Lanterns: the same as hearts, 9."
+            },
+            {
+              "option": "9 lanterns, 8 stars and 7 hearts",
+              "text": "This graph has 7 in the heart row, but hearts got 9 votes. Lanterns: the same as hearts, 9."
+            },
+            {
+              "option": "8 lanterns, 8 stars and 9 hearts",
+              "text": "This graph has 8 in the lantern row, but lanterns got 9 votes. Lanterns: the same as hearts, 9."
+            }
+          ],
+          "right": "9 lanterns, 8 stars and 9 hearts. Every row has one picture for each vote. Lanterns: the same as hearts, 9.",
+          "optionPics": {
+            "9 lanterns, 8 stars and 9 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  9
+                ],
+                [
+                  "star",
+                  8
+                ],
+                [
+                  "heart",
+                  9
+                ]
+              ]
+            },
+            "9 lanterns, 8 stars and 8 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  9
+                ],
+                [
+                  "star",
+                  8
+                ],
+                [
+                  "heart",
+                  8
+                ]
+              ]
+            },
+            "9 lanterns, 8 stars and 7 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  9
+                ],
+                [
+                  "star",
+                  8
+                ],
+                [
+                  "heart",
+                  7
+                ]
+              ]
+            },
+            "8 lanterns, 8 stars and 9 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  8
+                ],
+                [
+                  "star",
+                  8
+                ],
+                [
+                  "heart",
+                  9
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mooncakes got 8 votes. Lanterns got 2 votes. Hearts got 4 fewer votes than mooncakes. Which picture graph is correct?",
+          "answer": "2 lanterns, 8 mooncakes and 4 hearts",
+          "wrong": [
+            {
+              "option": "4 lanterns, 8 mooncakes and 4 hearts",
+              "text": "This graph has 4 in the lantern row, but lanterns got 2 votes. Hearts: 8 − 4 = 4."
+            },
+            {
+              "option": "2 lanterns, 7 mooncakes and 4 hearts",
+              "text": "This graph has 7 in the mooncake row, but mooncakes got 8 votes. Hearts: 8 − 4 = 4."
+            },
+            {
+              "option": "2 lanterns, 9 mooncakes and 4 hearts",
+              "text": "This graph has 9 in the mooncake row, but mooncakes got 8 votes. Hearts: 8 − 4 = 4."
+            }
+          ],
+          "right": "2 lanterns, 8 mooncakes and 4 hearts. Every row has one picture for each vote. Hearts: 8 − 4 = 4.",
+          "optionPics": {
+            "2 lanterns, 8 mooncakes and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            },
+            "4 lanterns, 8 mooncakes and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  4
+                ],
+                [
+                  "mooncake",
+                  8
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            },
+            "2 lanterns, 7 mooncakes and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "mooncake",
+                  7
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            },
+            "2 lanterns, 9 mooncakes and 4 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  2
+                ],
+                [
+                  "mooncake",
+                  9
+                ],
+                [
+                  "heart",
+                  4
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "12 children voted. Hearts got 2 votes. Stars got 4 votes. The rest voted for coins. Which picture graph is correct?",
+          "answer": "6 coins, 4 stars and 2 hearts",
+          "wrong": [
+            {
+              "option": "2 coins, 4 stars and 6 hearts",
+              "text": "This graph has 2 in the coin row, but coins got 6 votes. Coins: 12 − 2 − 4 = 6."
+            },
+            {
+              "option": "6 coins, 3 stars and 2 hearts",
+              "text": "This graph has 3 in the star row, but stars got 4 votes. Coins: 12 − 2 − 4 = 6."
+            },
+            {
+              "option": "7 coins, 4 stars and 2 hearts",
+              "text": "This graph has 7 in the coin row, but coins got 6 votes. Coins: 12 − 2 − 4 = 6."
+            }
+          ],
+          "right": "6 coins, 4 stars and 2 hearts. Every row has one picture for each vote. Coins: 12 − 2 − 4 = 6.",
+          "optionPics": {
+            "6 coins, 4 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            },
+            "2 coins, 4 stars and 6 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  2
+                ],
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "heart",
+                  6
+                ]
+              ]
+            },
+            "6 coins, 3 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  6
+                ],
+                [
+                  "star",
+                  3
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            },
+            "7 coins, 4 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "star",
+                  4
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Coins got 7 votes. Mooncakes got 4 fewer votes than coins. Hearts got 2 more votes than mooncakes. Which picture graph is correct?",
+          "answer": "7 coins, 3 mooncakes and 5 hearts",
+          "wrong": [
+            {
+              "option": "7 coins, 3 mooncakes and 6 hearts",
+              "text": "This graph has 6 in the heart row, but hearts got 5 votes. Mooncakes: 7 − 4 = 3. Hearts: 3 + 2 = 5."
+            },
+            {
+              "option": "7 coins, 3 mooncakes and 1 heart",
+              "text": "This graph has 1 in the heart row, but hearts got 5 votes. Mooncakes: 7 − 4 = 3. Hearts: 3 + 2 = 5."
+            },
+            {
+              "option": "7 coins, 3 mooncakes and 9 hearts",
+              "text": "This graph has 9 in the heart row, but hearts got 5 votes. Mooncakes: 7 − 4 = 3. Hearts: 3 + 2 = 5."
+            }
+          ],
+          "right": "7 coins, 3 mooncakes and 5 hearts. Every row has one picture for each vote. Mooncakes: 7 − 4 = 3. Hearts: 3 + 2 = 5.",
+          "optionPics": {
+            "7 coins, 3 mooncakes and 5 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "heart",
+                  5
+                ]
+              ]
+            },
+            "7 coins, 3 mooncakes and 6 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "heart",
+                  6
+                ]
+              ]
+            },
+            "7 coins, 3 mooncakes and 1 heart": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "heart",
+                  1
+                ]
+              ]
+            },
+            "7 coins, 3 mooncakes and 9 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "coin",
+                  7
+                ],
+                [
+                  "mooncake",
+                  3
+                ],
+                [
+                  "heart",
+                  9
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lanterns got 7 votes. Hearts got 5 fewer votes than lanterns. Stars got as many votes as lanterns and hearts together. Which picture graph is correct?",
+          "answer": "7 lanterns, 9 stars and 2 hearts",
+          "wrong": [
+            {
+              "option": "7 lanterns, 7 stars and 2 hearts",
+              "text": "This graph has 7 in the star row, but stars got 9 votes. Hearts: 7 − 5 = 2. Stars: 7 + 2 = 9."
+            },
+            {
+              "option": "7 lanterns, 5 stars and 2 hearts",
+              "text": "This graph has 5 in the star row, but stars got 9 votes. Hearts: 7 − 5 = 2. Stars: 7 + 2 = 9."
+            },
+            {
+              "option": "7 lanterns, 2 stars and 9 hearts",
+              "text": "This graph has 2 in the star row, but stars got 9 votes. Hearts: 7 − 5 = 2. Stars: 7 + 2 = 9."
+            }
+          ],
+          "right": "7 lanterns, 9 stars and 2 hearts. Every row has one picture for each vote. Hearts: 7 − 5 = 2. Stars: 7 + 2 = 9.",
+          "optionPics": {
+            "7 lanterns, 9 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "star",
+                  9
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            },
+            "7 lanterns, 7 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "star",
+                  7
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            },
+            "7 lanterns, 5 stars and 2 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "star",
+                  5
+                ],
+                [
+                  "heart",
+                  2
+                ]
+              ]
+            },
+            "7 lanterns, 2 stars and 9 hearts": {
+              "kind": "graph",
+              "rows": [
+                [
+                  "lantern",
+                  7
+                ],
+                [
+                  "star",
+                  2
+                ],
+                [
+                  "heart",
+                  9
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "g2-12.7.2",
+  "number": "12.7.2",
+  "name": "Measure with different metric units",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Centimeters and meters",
+      "text": "100 centimeters make 1 meter. To change meters to centimeters, count 100 for each meter; centimeters to meters, count the hundreds. A meter and some centimeters: 100 and the centimeters. A centimeter is smaller, so the same length has a bigger number in centimeters than in meters. To compare, change both to centimeters: a bigger number of centimeters can still be shorter than a meter."
+    },
+    {
+      "heading": "Example",
+      "text": "A wall is 6 meters and 4 centimeters long: 600 and 4, so **the wall is 604 centimeters long**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the same length as 4 meters?",
+          "answer": "400 centimeters",
+          "wrong": [
+            {
+              "option": "40 centimeters",
+              "text": "A meter is 100 centimeters, not 10. 100 + 100 + 100 + 100 = 400. 100 centimeters make 1 meter."
+            },
+            {
+              "option": "4 centimeters",
+              "text": "4 centimeters is far shorter. 100 + 100 + 100 + 100 = 400. 100 centimeters make 1 meter."
+            },
+            {
+              "option": "104 centimeters",
+              "text": "Count 100 for each meter: 100 + 100 + 100 + 100 = 400. 100 centimeters make 1 meter."
+            }
+          ],
+          "right": "400 centimeters. 100 centimeters make 1 meter."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei measures the rope in meters, then in centimeters. Which is true?",
+          "answer": "More centimeters than meters",
+          "wrong": [
+            {
+              "option": "More meters than centimeters",
+              "text": "Centimeters are shorter than meters, so more of them fit: the number in centimeters is bigger. The rope stays the same."
+            },
+            {
+              "option": "The same number of each",
+              "text": "The units are not the same size. Centimeters are shorter than meters, so more of them fit: the number in centimeters is bigger. The rope stays the same."
+            },
+            {
+              "option": "You cannot tell",
+              "text": "You can tell from the sizes of the units. Centimeters are shorter than meters, so more of them fit: the number in centimeters is bigger. The rope stays the same."
+            }
+          ],
+          "right": "More centimeters than meters. Centimeters are shorter than meters, so more of them fit: the number in centimeters is bigger. The rope stays the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The board is 4 meters long. How many centimeters long is it?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the number of meters. Each is 100 centimeters: 100 centimeters make 1 meter: 100 + 100 + 100 + 100 = 400."
+            },
+            {
+              "option": "104",
+              "text": "Do not add 4 and 100. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 = 400."
+            },
+            {
+              "option": "300",
+              "text": "One meter was missed. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 = 400."
+            }
+          ],
+          "right": "400. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 = 400.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The string is 700 centimeters long. How many meters long is it?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "700",
+              "text": "That is the number of centimeters. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 + 100 + 100 + 100 = 700, so 7 meters."
+            },
+            {
+              "option": "70",
+              "text": "Not 10 centimeters in a meter: 100. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 + 100 + 100 + 100 = 700, so 7 meters."
+            },
+            {
+              "option": "8",
+              "text": "Count the hundreds again. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 + 100 + 100 + 100 = 700, so 7 meters."
+            }
+          ],
+          "right": "7. 100 centimeters make 1 meter: 100 + 100 + 100 + 100 + 100 + 100 + 100 = 700, so 7 meters.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rope is 2 meters and 46 centimeters long. How many centimeters long is it?",
+          "answer": "246",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "A meter is 100 centimeters, not 1. 2 meters is 200 centimeters; 200 and 46 make 246."
+            },
+            {
+              "option": "66",
+              "text": "A meter is 100 centimeters, not 10. 2 meters is 200 centimeters; 200 and 46 make 246."
+            },
+            {
+              "option": "346",
+              "text": "That counts one meter too many. 2 meters is 200 centimeters; 200 and 46 make 246."
+            }
+          ],
+          "right": "246. 2 meters is 200 centimeters; 200 and 46 make 246.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the longest?",
+          "answer": "1 meter",
+          "wrong": [
+            {
+              "option": "64 centimeters",
+              "text": "64 centimeters is less than 100 centimeters. A bigger number of a smaller unit can be shorter. 1 meter is 100 centimeters: more than 89."
+            },
+            {
+              "option": "89 centimeters",
+              "text": "89 centimeters is less than 100 centimeters. A bigger number of a smaller unit can be shorter. 1 meter is 100 centimeters: more than 89."
+            },
+            {
+              "option": "81 centimeters",
+              "text": "81 centimeters is less than 100 centimeters. A bigger number of a smaller unit can be shorter. 1 meter is 100 centimeters: more than 89."
+            }
+          ],
+          "right": "1 meter. 1 meter is 100 centimeters: more than 89."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "g2-8.7.2",
+  "number": "8.7.2",
+  "name": "Elapsed time word problems: find the end time",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Finding the end time",
+      "text": "Start at the start time and count on: first the hours, then the minutes. When the minutes pass 60, the hour goes up by 1 and the minutes go on from 0. Two activities: add one, then the other."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 11:50 and go on for 25 minutes: 10 minutes to 12:00, then 15 more, so it ends at **12:15**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai starts homework at 7:05. Kai does homework for 20 minutes. What time does Kai finish?",
+          "answer": "7:25",
+          "wrong": [
+            {
+              "option": "8:25",
+              "text": "The minutes stay under 60, so the hour does not change: 7:05 and 20 minutes is 7:25."
+            },
+            {
+              "option": "7:35",
+              "text": "Check the minutes again: 7:05 and 20 minutes is 7:25."
+            },
+            {
+              "option": "7:30",
+              "text": "Check the minutes again: 7:05 and 20 minutes is 7:25."
+            }
+          ],
+          "right": "7:25. 7:05 and 20 minutes is 7:25."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana starts reading at 5:55. Ana reads for 2 hours. What time does Ana finish?",
+          "answer": "7:55",
+          "wrong": [
+            {
+              "option": "8:55",
+              "text": "The minutes stay under 60, so the hour does not change: 5:55 and 2 hours is 7:55."
+            },
+            {
+              "option": "5:55",
+              "text": "Add the hours too: 5:55 and 2 hours is 7:55."
+            },
+            {
+              "option": "7:50",
+              "text": "Check the minutes again: 5:55 and 2 hours is 7:55."
+            }
+          ],
+          "right": "7:55. 5:55 and 2 hours is 7:55."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea starts painting at 6:35. Lea paints for 35 minutes. What time does Lea finish?",
+          "answer": "7:10",
+          "wrong": [
+            {
+              "option": "6:10",
+              "text": "Past 60 minutes the hour changes: 6:35 and 35 minutes is 7:10."
+            },
+            {
+              "option": "7:00",
+              "text": "Check the minutes again: 6:35 and 35 minutes is 7:10."
+            },
+            {
+              "option": "7:15",
+              "text": "Check the minutes again: 6:35 and 35 minutes is 7:10."
+            }
+          ],
+          "right": "7:10. 6:35 and 35 minutes is 7:10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The clock shows when Tao starts piano practice. Tao practices piano for 25 minutes. What time does Tao finish?",
+          "answer": "8:10",
+          "wrong": [
+            {
+              "option": "7:10",
+              "text": "Past 60 minutes the hour changes: 7:45 and 25 minutes is 8:10."
+            },
+            {
+              "option": "8:00",
+              "text": "Check the minutes again: 7:45 and 25 minutes is 8:10."
+            },
+            {
+              "option": "8:20",
+              "text": "Check the minutes again: 7:45 and 25 minutes is 8:10."
+            }
+          ],
+          "right": "8:10. 7:45 and 25 minutes is 8:10.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.75,
+            "minute": 45
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai starts painting at 8:25. Kai paints for 1 hour 45 minutes. What time does Kai finish?",
+          "answer": "10:10",
+          "wrong": [
+            {
+              "option": "9:10",
+              "text": "Past 60 minutes the hour changes: 8:25 and 1 hour 45 minutes is 10:10."
+            },
+            {
+              "option": "10:00",
+              "text": "Check the minutes again: 8:25 and 1 hour 45 minutes is 10:10."
+            },
+            {
+              "option": "10:15",
+              "text": "Check the minutes again: 8:25 and 1 hour 45 minutes is 10:10."
+            }
+          ],
+          "right": "10:10. 8:25 and 1 hour 45 minutes is 10:10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam starts at 5:15. Sam walks the dog for 15 minutes, then reads for 40 minutes. What time does Sam finish?",
+          "answer": "6:10",
+          "wrong": [
+            {
+              "option": "5:30",
+              "text": "That is only the end of the walk. Two steps: 5:15 and 15 minutes is 5:30, then 40 minutes more is 6:10."
+            },
+            {
+              "option": "5:10",
+              "text": "Past 60 minutes the hour changes. Two steps: 5:15 and 15 minutes is 5:30, then 40 minutes more is 6:10."
+            },
+            {
+              "option": "6:00",
+              "text": "Check the minutes again. Two steps: 5:15 and 15 minutes is 5:30, then 40 minutes more is 6:10."
+            }
+          ],
+          "right": "6:10. Two steps: 5:15 and 15 minutes is 5:30, then 40 minutes more is 6:10."
+        }
+      ]
+    }
+  ]
+}

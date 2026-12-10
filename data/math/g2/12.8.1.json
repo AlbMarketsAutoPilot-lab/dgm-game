@@ -1,0 +1,173 @@
+{
+  "id": "g2-12.8.1",
+  "number": "12.8.1",
+  "name": "Compare lengths: metric units",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Comparing lengths",
+      "text": "Compare lengths in the same unit. How much longer: subtract the shorter from the longer, or count on from the shorter. If one is some units longer than another, the other is shorter: subtract, do not add. Change meters to centimeters (100 each), feet or yards to inches (12 or 36 each) first. Two steps: one step at a time. On a number line, start at the first length and jump on."
+    },
+    {
+      "heading": "Example",
+      "text": "A red scarf is 103 centimeters and a blue one 68: count on 2 to 70, 30 to 100, 3 to 103, so **the red scarf is 35 centimeters longer**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The red ribbon is 49 centimeters long. The blue ribbon is 12 centimeters long. How many centimeters longer is the red ribbon?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "\"How much longer\" compares: subtract. 49 − 12 = 37, so 37 centimeters."
+            },
+            {
+              "option": "47",
+              "text": "Subtract the tens again. 49 − 12 = 37, so 37 centimeters."
+            },
+            {
+              "option": "12",
+              "text": "12 is the blue ribbon. 49 − 12 = 37, so 37 centimeters."
+            }
+          ],
+          "right": "37. 49 − 12 = 37, so 37 centimeters.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The green string is 43 centimeters long. The red string is 32 centimeters long. How many centimeters longer is the green string?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "\"How much longer\" compares: subtract. 43 − 32 = 11, so 11 centimeters."
+            },
+            {
+              "option": "21",
+              "text": "Subtract the tens again. 43 − 32 = 11, so 11 centimeters."
+            },
+            {
+              "option": "32",
+              "text": "32 is the red string. 43 − 32 = 11, so 11 centimeters."
+            }
+          ],
+          "right": "11. 43 − 32 = 11, so 11 centimeters.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 43,
+            "small": 32,
+            "ask": "diff",
+            "names": [
+              "green",
+              "red"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The yellow ribbon is 57 centimeters long. The green ribbon is 29 centimeters long. How many centimeters longer is the yellow ribbon?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "\"How much longer\" compares: subtract. 57 − 29 = 28, so 28 centimeters."
+            },
+            {
+              "option": "32",
+              "text": "Each smaller digit was taken from the bigger one; break a ten. 57 − 29 = 28, so 28 centimeters."
+            },
+            {
+              "option": "38",
+              "text": "Break a ten, and the tens have 1 fewer. 57 − 29 = 28, so 28 centimeters."
+            }
+          ],
+          "right": "28. 57 − 29 = 28, so 28 centimeters.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The green ribbon is 71 centimeters long. It is 49 centimeters longer than the blue ribbon. How many centimeters long is the blue ribbon?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "The green ribbon is longer, so the blue one is shorter: subtract. The blue ribbon is the shorter one: 71 − 49 = 22, so 22 centimeters."
+            },
+            {
+              "option": "49",
+              "text": "49 is how much longer, not the blue ribbon. The blue ribbon is the shorter one: 71 − 49 = 22, so 22 centimeters."
+            },
+            {
+              "option": "38",
+              "text": "Each smaller digit was taken from the bigger one; break a ten. The blue ribbon is the shorter one: 71 − 49 = 22, so 22 centimeters."
+            }
+          ],
+          "right": "22. The blue ribbon is the shorter one: 71 − 49 = 22, so 22 centimeters.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The string is 1 meter long. The ribbon is 58 centimeters long. How many centimeters longer is the string?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "1 meter is 100 centimeters, not 1. 1 meter is 100 centimeters: 100 − 58 = 42."
+            },
+            {
+              "option": "158",
+              "text": "How much longer: subtract. 1 meter is 100 centimeters: 100 − 58 = 42."
+            },
+            {
+              "option": "52",
+              "text": "Count on again from 58 to 100. 1 meter is 100 centimeters: 100 − 58 = 42."
+            }
+          ],
+          "right": "42. 1 meter is 100 centimeters: 100 − 58 = 42.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam's rope is 27 centimeters long. Sam ties on 26 centimeters more, as the number line shows. How many centimeters long is the rope now?",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "The ones make a new ten. Start at 27, jump 20 to 47, then 6 to 53."
+            },
+            {
+              "option": "26",
+              "text": "26 is the piece tied on. Start at 27, jump 20 to 47, then 6 to 53."
+            },
+            {
+              "option": "47",
+              "text": "That is the first jump only. Start at 27, jump 20 to 47, then 6 to 53."
+            }
+          ],
+          "right": "53. Start at 27, jump 20 to 47, then 6 to 53.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 27,
+            "steps": [
+              20,
+              6
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

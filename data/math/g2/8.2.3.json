@@ -1,0 +1,149 @@
+{
+  "id": "g2-8.2.3",
+  "number": "8.2.3",
+  "name": "Exchanging money",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Trading money",
+      "text": "A trade gives money worth the same amount. Find the value first, then count by the value of the new coin or bill: by 5s, by 10s, by 25s. When part of the trade is given, take it away first. The fewest coins or bills: take the biggest first."
+    },
+    {
+      "heading": "Example",
+      "text": "A dollar coin and a half dollar are 150¢. For quarters, count by 25s: 25, 50, 75, 100, 125, 150, so **6** quarters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many nickels can you trade for 1 quarter and 2 dimes?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how many coins you give. 1 quarter and 2 dimes make 45¢. Count by 5s to 45: that is 9 nickels."
+            },
+            {
+              "option": "45",
+              "text": "45 is the cents, not the nickels. 1 quarter and 2 dimes make 45¢. Count by 5s to 45: that is 9 nickels."
+            },
+            {
+              "option": "10",
+              "text": "1 quarter and 2 dimes make 45¢. Count by 5s to 45: that is 9 nickels."
+            }
+          ],
+          "right": "9. 1 quarter and 2 dimes make 45¢. Count by 5s to 45: that is 9 nickels."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam trades 1 quarter for 1 dime and some nickels. How many nickels does Sam get?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is for the whole quarter; Sam also gets 1 dime. A quarter is 25¢. 1 dime makes 10¢, so 15¢ is left: 3 nickels."
+            },
+            {
+              "option": "15",
+              "text": "15 is the cents left, not the nickels. A quarter is 25¢. 1 dime makes 10¢, so 15¢ is left: 3 nickels."
+            },
+            {
+              "option": "4",
+              "text": "A quarter is 25¢. 1 dime makes 10¢, so 15¢ is left: 3 nickels."
+            }
+          ],
+          "right": "3. A quarter is 25¢. 1 dime makes 10¢, so 15¢ is left: 3 nickels."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai trades 1 half dollar for 3 dimes and some nickels. How many nickels does Kai get?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is for the whole half dollar; Kai also gets 3 dimes. A half dollar is 50¢. 3 dimes make 30¢, so 20¢ is left: 4 nickels."
+            },
+            {
+              "option": "20",
+              "text": "20 is the cents left, not the nickels. A half dollar is 50¢. 3 dimes make 30¢, so 20¢ is left: 4 nickels."
+            },
+            {
+              "option": "5",
+              "text": "A half dollar is 50¢. 3 dimes make 30¢, so 20¢ is left: 4 nickels."
+            }
+          ],
+          "right": "4. A half dollar is 50¢. 3 dimes make 30¢, so 20¢ is left: 4 nickels."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many dimes can you trade for 3 quarters and 1 nickel?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is how many coins you give. 3 quarters and 1 nickel make 80¢. Count by 10s to 80: that is 8 dimes."
+            },
+            {
+              "option": "80",
+              "text": "80 is the cents, not the dimes. 3 quarters and 1 nickel make 80¢. Count by 10s to 80: that is 8 dimes."
+            },
+            {
+              "option": "9",
+              "text": "3 quarters and 1 nickel make 80¢. Count by 10s to 80: that is 8 dimes."
+            }
+          ],
+          "right": "8. 3 quarters and 1 nickel make 80¢. Count by 10s to 80: that is 8 dimes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai trades 12 nickels for the fewest coins possible. Which coins does Kai get?",
+          "answer": "1 half dollar and 1 dime",
+          "wrong": [
+            {
+              "option": "2 quarters and 1 dime",
+              "text": "2 quarters and 1 dime make 60¢ too, but that is 3 coins; 1 half dollar and 1 dime is only 2."
+            },
+            {
+              "option": "1 half dollar and 1 nickel",
+              "text": "1 half dollar and 1 nickel make 55¢, not 60¢."
+            },
+            {
+              "option": "2 quarters",
+              "text": "2 quarters make 50¢, not 60¢."
+            }
+          ],
+          "right": "1 half dollar and 1 dime. 12 nickels make 60¢. Take the biggest coins first: 50, 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many quarters can you trade for 4 dimes and 2 nickels?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many coins you give. 4 dimes and 2 nickels make 50¢. Count by 25s to 50: that is 2 quarters."
+            },
+            {
+              "option": "50",
+              "text": "50 is the cents, not the quarters. 4 dimes and 2 nickels make 50¢. Count by 25s to 50: that is 2 quarters."
+            },
+            {
+              "option": "3",
+              "text": "4 dimes and 2 nickels make 50¢. Count by 25s to 50: that is 2 quarters."
+            }
+          ],
+          "right": "2. 4 dimes and 2 nickels make 50¢. Count by 25s to 50: that is 2 quarters."
+        }
+      ]
+    }
+  ]
+}

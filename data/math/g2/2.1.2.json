@@ -1,0 +1,153 @@
+{
+  "id": "g2-2.1.2",
+  "number": "2.1.2",
+  "name": "Identify even and odd numbers - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Even and odd numbers",
+      "text": "Even numbers: 0, 2, 4, 6, 8, 10, 12 and so on. Odd numbers are the ones between them. Even and odd numbers take turns, so even numbers are 2 apart, and odd numbers too."
+    },
+    {
+      "heading": "Clues",
+      "text": "Check every clue. Between two numbers leaves out those two numbers. Greater than and less than leave out the number itself."
+    },
+    {
+      "heading": "Example",
+      "text": "Between 21 and 26 the even numbers are 22 and 24: there are **2**. 23 = 11 + 11 + 1, so 23 is **odd**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers are both odd?",
+          "answer": "7 and 13",
+          "wrong": [
+            {
+              "option": "10 and 15",
+              "text": "10 is even: 5 pairs and none left over."
+            },
+            {
+              "option": "11 and 20",
+              "text": "20 is even: 10 pairs and none left over."
+            },
+            {
+              "option": "4 and 6",
+              "text": "Both are even: 4 is even: 2 pairs and none left over, and 6 too."
+            }
+          ],
+          "right": "7 and 13. 7 is odd: 3 pairs and 1 left over, and 13 is odd too."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Pick all the odd numbers from 4, 5, 10, 15, 16, 20. Which list is right?",
+          "answer": "5, 15",
+          "wrong": [
+            {
+              "option": "4, 5, 15",
+              "text": "4 is even: 2 pairs and none left over."
+            },
+            {
+              "option": "5, 15, 20",
+              "text": "20 is even: 10 pairs and none left over."
+            },
+            {
+              "option": "5, 10, 15",
+              "text": "10 is even: 5 pairs and none left over."
+            }
+          ],
+          "right": "5, 15. Each is odd; the others have none left over in pairs."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is even and less than 12?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is less than 12, but it is odd."
+            },
+            {
+              "option": "18",
+              "text": "18 is even, but it is not less than 12."
+            },
+            {
+              "option": "15",
+              "text": "15 is odd, and it is not less than 12."
+            }
+          ],
+          "right": "6. It is even, and it is less than 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai says 13 is odd. Is Kai right?",
+          "answer": "Yes: 13 = 6 + 6 + 1",
+          "wrong": [
+            {
+              "option": "No: 13 = 6 + 6 + 1",
+              "text": "13 = 6 + 6 + 1 shows that 13 is odd, so Kai is right."
+            },
+            {
+              "option": "Yes: 13 = 7 + 7 + 1",
+              "text": "7 + 7 + 1 = 15, not 13."
+            },
+            {
+              "option": "No: 13 = 5 + 5 + 1",
+              "text": "5 + 5 + 1 = 11, not 13."
+            }
+          ],
+          "right": "Yes: 13 = 6 + 6 + 1. 13 is odd, so Kai is right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "I am an even number between 13 and 17. I am not 14. What number am I?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is between them, but it is odd."
+            },
+            {
+              "option": "14",
+              "text": "It says: I am not 14."
+            },
+            {
+              "option": "13",
+              "text": "13 is not between 13 and 17, and it is odd."
+            }
+          ],
+          "right": "16. Between 13 and 17 the even numbers are 14 and 16, and it is not 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many even numbers are between 5 and 14?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Between leaves out 14: they are 6, 8, 10, 12."
+            },
+            {
+              "option": "8",
+              "text": "That counts every number between 5 and 14. Count only the even ones."
+            },
+            {
+              "option": "6",
+              "text": "Too many: they are 6, 8, 10, 12."
+            }
+          ],
+          "right": "4. They are 6, 8, 10, 12."
+        }
+      ]
+    }
+  ]
+}

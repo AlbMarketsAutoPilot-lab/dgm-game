@@ -1,0 +1,153 @@
+{
+  "id": "g2-2.2.2",
+  "number": "2.2.2",
+  "name": "Select even and odd numbers - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The ones digit",
+      "text": "Only the ones digit tells. 0, 2, 4, 6 or 8 means even; 1, 3, 5, 7 or 9 means odd. The tens digit never tells: 30 is even and 31 is odd."
+    },
+    {
+      "heading": "Pick them all",
+      "text": "Check the numbers one by one: only the ones digit says even or odd. Count only the numbers that fit, and pick every one of them."
+    },
+    {
+      "heading": "Example",
+      "text": "In 112, 135 and 146 the even ones are **112** and **146**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers are both even?",
+          "answer": "46 and 68",
+          "wrong": [
+            {
+              "option": "34 and 51",
+              "text": "51 is odd: its ones digit, 1, is odd."
+            },
+            {
+              "option": "27 and 40",
+              "text": "27 is odd: its ones digit, 7, is odd."
+            },
+            {
+              "option": "23 and 41",
+              "text": "Both are odd: 23 is odd: its ones digit, 3, is odd, and 41 too."
+            }
+          ],
+          "right": "46 and 68. 46 is even: its ones digit, 6, is even, and 68 is even too."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers are both odd?",
+          "answer": "33 and 41",
+          "wrong": [
+            {
+              "option": "32 and 49",
+              "text": "32 is even: its ones digit, 2, is even."
+            },
+            {
+              "option": "35 and 56",
+              "text": "56 is even: its ones digit, 6, is even."
+            },
+            {
+              "option": "54 and 66",
+              "text": "Both are even: 54 is even: its ones digit, 4, is even, and 66 too."
+            }
+          ],
+          "right": "33 and 41. 33 is odd: its ones digit, 3, is odd, and 41 is odd too."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pick all the even numbers from 27, 39, 43, 44, 50, 59. Which list is right?",
+          "answer": "44, 50",
+          "wrong": [
+            {
+              "option": "27, 43, 44",
+              "text": "This picks the numbers by their tens digit. Only the ones digit tells: 44, 50 end in even digits."
+            },
+            {
+              "option": "44",
+              "text": "50 is even too: its ones digit, 0, is even."
+            },
+            {
+              "option": "43, 44, 50",
+              "text": "43 is odd: its ones digit, 3, is odd."
+            }
+          ],
+          "right": "44, 50. Their ones digits are even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pick all the odd numbers from 28, 29, 37, 38, 59, 73. Which list is right?",
+          "answer": "29, 37, 59, 73",
+          "wrong": [
+            {
+              "option": "37, 38, 59, 73",
+              "text": "This picks the numbers by their tens digit. Only the ones digit tells: 29, 37, 59, 73 end in odd digits."
+            },
+            {
+              "option": "28, 29, 37, 59, 73",
+              "text": "28 is even: its ones digit, 8, is even."
+            },
+            {
+              "option": "29, 37, 73",
+              "text": "59 is odd too: its ones digit, 9, is odd."
+            }
+          ],
+          "right": "29, 37, 59, 73. Their ones digits are odd."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these numbers are even: 81, 55, 20, 57, 68, 70, 29?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That counts the odd numbers. The even ones are 20, 68, 70."
+            },
+            {
+              "option": "2",
+              "text": "One is missing: the even ones are 20, 68, 70."
+            },
+            {
+              "option": "5",
+              "text": "Too many: the even ones are 20, 68, 70."
+            }
+          ],
+          "right": "3. The even ones are 20, 68, 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pick all the even numbers from 45, 55, 60, 83, 92, 93, 100. Which list is right?",
+          "answer": "60, 92, 100",
+          "wrong": [
+            {
+              "option": "45, 60, 83, 100",
+              "text": "This picks the numbers by their tens digit. Only the ones digit tells: 60, 92, 100 end in even digits."
+            },
+            {
+              "option": "60, 92, 93, 100",
+              "text": "93 is odd: its ones digit, 3, is odd."
+            },
+            {
+              "option": "60, 92",
+              "text": "100 is even too: its ones digit, 0, is even."
+            }
+          ],
+          "right": "60, 92, 100. Their ones digits are even."
+        }
+      ]
+    }
+  ]
+}

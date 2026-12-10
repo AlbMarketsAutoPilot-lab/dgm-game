@@ -1,0 +1,149 @@
+{
+  "id": "g2-7.8.2",
+  "number": "7.8.2",
+  "name": "Write the addition or subtraction sentence - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number sentences for a story",
+      "text": "A number sentence tells a story when it is true and uses the story's numbers and its answer. An addition and a subtraction can tell the same story: 120 + 35 = 155 and 155 − 35 = 120. A true sentence with other numbers does not tell the story."
+    },
+    {
+      "heading": "Example",
+      "text": "Tao had 130 cards and gave away 45: 130 − 45 = **85**, and 85 + 45 = 130 checks it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "75 people ride on a train. At the station, 63 people get off. How many people are still on the train? Which number sentence tells the story?",
+          "answer": "75 − 63 = 12",
+          "wrong": [
+            {
+              "option": "75 − 63 = 11",
+              "text": "It is false: 75 − 63 = 12, not 11."
+            },
+            {
+              "option": "75 − 63 = 13",
+              "text": "It is false: 75 − 63 = 12, not 13."
+            },
+            {
+              "option": "75 − 63 = 22",
+              "text": "It is false: 75 − 63 = 12, not 22."
+            }
+          ],
+          "right": "75 − 63 = 12. Take away the 63 people who got off: 75 − 63 = 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school choir has 23 girls and 49 boys. How many children sing in the choir? Which number sentence tells the story?",
+          "answer": "23 + 49 = 72",
+          "wrong": [
+            {
+              "option": "49 − 23 = 26",
+              "text": "It is true, but it does not tell this story. Put the girls and the boys together."
+            },
+            {
+              "option": "23 + 49 = 82",
+              "text": "It is false: 23 + 49 = 72, not 82."
+            },
+            {
+              "option": "23 + 49 = 73",
+              "text": "It is false: 23 + 49 = 72, not 73."
+            }
+          ],
+          "right": "23 + 49 = 72. Put the girls and the boys together: 23 + 49 = 72."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao had 34 shells in a box. After a day at the beach, the box holds 61 shells. How many shells did Tao find at the beach? Which number sentence does NOT tell the story?",
+          "answer": "61 − 27 = 44",
+          "wrong": [
+            {
+              "option": "61 − 34 = 27",
+              "text": "It tells the story: it is true and uses 34, 27 and 61. An addition and a subtraction can tell the same story."
+            },
+            {
+              "option": "27 + 34 = 61",
+              "text": "It tells the story: it is true and uses 34, 27 and 61. An addition and a subtraction can tell the same story."
+            },
+            {
+              "option": "34 + 27 = 61",
+              "text": "It tells the story: it is true and uses 34, 27 and 61. An addition and a subtraction can tell the same story."
+            }
+          ],
+          "right": "61 − 27 = 44. It is false: 61 − 27 = 34, not 44."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao had 69 stickers. Tao put some of them in an album. 46 stickers are not in the album. How many stickers did Tao put in the album? Sam writes 69 − 46 = 24 for the story. Ana writes 69 − 46 = 23. Who is right?",
+          "answer": "Only Ana",
+          "wrong": [
+            {
+              "option": "Both are right",
+              "text": "69 − 46 = 24 is false, and 69 − 46 = 23 tells the story."
+            },
+            {
+              "option": "Only Sam",
+              "text": "69 − 46 = 24 is false, and 69 − 46 = 23 tells the story."
+            },
+            {
+              "option": "Neither is right",
+              "text": "69 − 46 = 24 is false, and 69 − 46 = 23 tells the story."
+            }
+          ],
+          "right": "Only Ana. 69 − 46 = 24 is false, and 69 − 46 = 23 tells the story."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shelf holds 75 jars. Ana takes 31 jars off it, then puts 37 new jars on it. How many jars are on the shelf now? Which number sentence tells the story?",
+          "answer": "75 − 31 + 37 = 81",
+          "wrong": [
+            {
+              "option": "44 + 37 = 81",
+              "text": "That is only the second step: the sentence must use all the story's numbers. Two steps: 75 − 31 = 44, then add the 37 new jars."
+            },
+            {
+              "option": "75 − 31 + 37 = 91",
+              "text": "It is false: 75 − 31 + 37 = 81, not 91."
+            },
+            {
+              "option": "75 − 31 + 37 = 71",
+              "text": "It is false: 75 − 31 + 37 = 81, not 71."
+            }
+          ],
+          "right": "75 − 31 + 37 = 81. Two steps: 75 − 31 = 44, then add the 37 new jars: 75 − 31 + 37 = 81."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea's kite flies 24 feet high. That is 41 feet lower than Kai's kite. How high does Kai's kite fly? Sam writes 41 + 24 = 75 for the story. Tao writes 24 + 41 = 65. Who is right?",
+          "answer": "Only Tao",
+          "wrong": [
+            {
+              "option": "Both are right",
+              "text": "41 + 24 = 75 is false, and 24 + 41 = 65 tells the story."
+            },
+            {
+              "option": "Only Sam",
+              "text": "41 + 24 = 75 is false, and 24 + 41 = 65 tells the story."
+            },
+            {
+              "option": "Neither is right",
+              "text": "41 + 24 = 75 is false, and 24 + 41 = 65 tells the story."
+            }
+          ],
+          "right": "Only Tao. 41 + 24 = 75 is false, and 24 + 41 = 65 tells the story."
+        }
+      ]
+    }
+  ]
+}

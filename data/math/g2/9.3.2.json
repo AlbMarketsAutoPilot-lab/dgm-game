@@ -1,0 +1,159 @@
+{
+  "id": "g2-9.3.2",
+  "number": "9.3.2",
+  "name": "Convert to/from a number - up to hundreds",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Hundreds, tens and ones",
+      "text": "10 ones make 1 ten and 10 tens make 1 hundred, so 1 hundred is 10 tens or 100 ones. In a three-digit number the first digit tells the hundreds, the next the tens and the last the ones. A 0 holds an empty place."
+    },
+    {
+      "heading": "To and from a number",
+      "text": "Put the parts together: hundreds, then tens, then ones, whatever order they are said in; a part that is not there is a 0. More than 9 tens or 9 ones? Trade 10 of them for one of the next place first. To find a missing part, look at what is left when the other parts are taken away."
+    },
+    {
+      "heading": "Example",
+      "text": "1 hundred, 3 tens and 15 ones: 15 ones are 1 ten and 5 ones, so it is **145**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 hundreds and 5 ones make which number?",
+          "answer": "705",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "The 0 must be written. 7 hundreds, 0 tens and 5 ones: write the 0 to hold the empty place, 705."
+            },
+            {
+              "option": "57",
+              "text": "Write the hundreds first. 7 hundreds, 0 tens and 5 ones: write the 0 to hold the empty place, 705."
+            },
+            {
+              "option": "7005",
+              "text": "700 and 5 are not written side by side. 7 hundreds, 0 tens and 5 ones: write the 0 to hold the empty place, 705."
+            }
+          ],
+          "right": "705. 7 hundreds, 0 tens and 5 ones: write the 0 to hold the empty place, 705.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "975 = ___ hundreds + 7 tens + 5 ones",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "900",
+              "text": "900 is the value of the hundreds. Count the hundreds. 975: 9 hundreds, 7 tens and 5 ones."
+            },
+            {
+              "option": "7",
+              "text": "7 is the tens digit. 975: 9 hundreds, 7 tens and 5 ones."
+            },
+            {
+              "option": "5",
+              "text": "5 is the ones digit. 975: 9 hundreds, 7 tens and 5 ones."
+            }
+          ],
+          "right": "9. 975: 9 hundreds, 7 tens and 5 ones.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "37 tens and 6 ones make which number?",
+          "answer": "376",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "That adds 37 and 6. Each ten is 10. 37 tens is 370, and 6 ones more make 376."
+            },
+            {
+              "option": "3706",
+              "text": "37 tens is 370, not 3700. 37 tens is 370, and 6 ones more make 376."
+            },
+            {
+              "option": "370",
+              "text": "The 6 ones are left out. 37 tens is 370, and 6 ones more make 376."
+            }
+          ],
+          "right": "376. 37 tens is 370, and 6 ones more make 376.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "779 = 7 hundreds + ___ ones",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is only the ones digit. The 7 tens are 70 ones too. 779 is 7 hundreds and 79 more: 79 ones."
+            },
+            {
+              "option": "7",
+              "text": "7 is the tens digit. 779 is 7 hundreds and 79 more: 79 ones."
+            },
+            {
+              "option": "97",
+              "text": "That swaps the tens and the ones. 779 is 7 hundreds and 79 more: 79 ones."
+            }
+          ],
+          "right": "79. 779 is 7 hundreds and 79 more: 79 ones.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 hundreds + 8 tens + 14 ones = ___",
+          "answer": "494",
+          "wrong": [
+            {
+              "option": "4814",
+              "text": "The numbers are not written side by side. 8 tens is 80 and 14 ones is 14: 400 + 80 + 14 = 494."
+            },
+            {
+              "option": "484",
+              "text": "14 ones are 1 ten and 4 ones: do not drop the ten. 8 tens is 80 and 14 ones is 14: 400 + 80 + 14 = 494."
+            },
+            {
+              "option": "26",
+              "text": "That adds 4, 8 and 14: each part has its own value. 8 tens is 80 and 14 ones is 14: 400 + 80 + 14 = 494."
+            }
+          ],
+          "right": "494. 8 tens is 80 and 14 ones is 14: 400 + 80 + 14 = 494.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 hundreds + 10 tens + 14 ones = ___",
+          "answer": "514",
+          "wrong": [
+            {
+              "option": "41014",
+              "text": "The numbers are not written side by side. 10 tens is 100 and 14 ones is 14: 400 + 100 + 14 = 514."
+            },
+            {
+              "option": "504",
+              "text": "14 ones are 1 ten and 4 ones: do not drop the ten. 10 tens is 100 and 14 ones is 14: 400 + 100 + 14 = 514."
+            },
+            {
+              "option": "28",
+              "text": "That adds 4, 10 and 14: each part has its own value. 10 tens is 100 and 14 ones is 14: 400 + 100 + 14 = 514."
+            }
+          ],
+          "right": "514. 10 tens is 100 and 14 ones is 14: 400 + 100 + 14 = 514.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

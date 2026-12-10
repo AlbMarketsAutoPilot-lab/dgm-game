@@ -1,0 +1,215 @@
+{
+  "id": "g2-11.2.2",
+  "number": "11.2.2",
+  "name": "Use number lines to subtract three-digit numbers",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open number lines going back",
+      "text": "Start at the first number and jump back: one jump for the hundreds, one for the tens and one for the ones of the number taken away. Each stop is the number so far; the last stop is the difference. A missing jump is what the other jumps leave of the number taken away. You can also count on from the smaller number to the bigger one: to the next hundred, then hundreds, then the rest. Or jump back a whole hundred, then a little on."
+    },
+    {
+      "heading": "Example",
+      "text": "186 take away 132: jump back 100 to 86, back 30 to 56, back 2 to **54, the end**. Counting on from 132 to 186 gives the same jumps in all."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does the number line end?",
+          "answer": "245",
+          "wrong": [
+            {
+              "option": "246",
+              "text": "The jump back of 1 is left out. Start at 376: jump back 100 to 276, jump back 30 to 246, jump back 1 to 245."
+            },
+            {
+              "option": "263",
+              "text": "The tens and the ones are swapped. Start at 376: jump back 100 to 276, jump back 30 to 246, jump back 1 to 245."
+            },
+            {
+              "option": "507",
+              "text": "The jumps go back: take away. Start at 376: jump back 100 to 276, jump back 30 to 246, jump back 1 to 245."
+            }
+          ],
+          "right": "245. Start at 376: jump back 100 to 276, jump back 30 to 246, jump back 1 to 245.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 376,
+            "steps": [
+              -100,
+              -30,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction does the number line show?",
+          "answer": "783 − 139",
+          "wrong": [
+            {
+              "option": "783 − 193",
+              "text": "The jumps are 30 and 9: the tens and the ones are swapped. It starts at 783, and the jumps back 100, 30, 9 make 139."
+            },
+            {
+              "option": "783 − 130",
+              "text": "The jump of 9 is left out. It starts at 783, and the jumps back 100, 30, 9 make 139."
+            },
+            {
+              "option": "783 − 319",
+              "text": "The jumps are 100 and 30: the hundreds and the tens are swapped. It starts at 783, and the jumps back 100, 30, 9 make 139."
+            }
+          ],
+          "right": "783 − 139. It starts at 783, and the jumps back 100, 30, 9 make 139.",
+          "pic": {
+            "kind": "open",
+            "start": 783,
+            "steps": [
+              -100,
+              -30,
+              -9
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How big is the jump with the question mark?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the digit, but the jump is tens. From 782 back to 658 is 124 in all. The other jumps are 100 and 4, so this jump is 20."
+            },
+            {
+              "option": "200",
+              "text": "That is hundreds, the wrong place. From 782 back to 658 is 124 in all. The other jumps are 100 and 4, so this jump is 20."
+            },
+            {
+              "option": "124",
+              "text": "124 is all the jumps together. From 782 back to 658 is 124 in all. The other jumps are 100 and 4, so this jump is 20."
+            }
+          ],
+          "right": "20. From 782 back to 658 is 124 in all. The other jumps are 100 and 4, so this jump is 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 782,
+            "steps": [
+              -100,
+              -20,
+              -4
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number belongs at the stop with no number?",
+          "answer": "356",
+          "wrong": [
+            {
+              "option": "456",
+              "text": "A hundred was broken for the tens. Start at 546: jump back 100 to 446, then jump back 90: there are only 4 tens, so 356."
+            },
+            {
+              "option": "351",
+              "text": "351 is the end, after the jump of 5. Start at 546: jump back 100 to 446, then jump back 90: there are only 4 tens, so 356."
+            },
+            {
+              "option": "346",
+              "text": "Count the tens again. Start at 546: jump back 100 to 446, then jump back 90: there are only 4 tens, so 356."
+            }
+          ],
+          "right": "356. Start at 546: jump back 100 to 446, then jump back 90: there are only 4 tens, so 356.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 546,
+            "steps": [
+              -100,
+              -90,
+              -5
+            ],
+            "end": true,
+            "hide": [
+              2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The jumps count on from 557 to 712. What is 712 − 557?",
+          "answer": "155",
+          "wrong": [
+            {
+              "option": "112",
+              "text": "The first jump, 43, is left out. Count on from 557: 600, 700, 712. The jumps 43, 100, 12 make 155."
+            },
+            {
+              "option": "55",
+              "text": "The jump of 100 is left out. Count on from 557: 600, 700, 712. The jumps 43, 100, 12 make 155."
+            },
+            {
+              "option": "245",
+              "text": "Each smaller digit was taken from the bigger one. When the top digit is smaller, break a ten or a hundred. Count on from 557: 600, 700, 712. The jumps 43, 100, 12 make 155."
+            }
+          ],
+          "right": "155. Count on from 557: 600, 700, 712. The jumps 43, 100, 12 make 155.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 557,
+            "steps": [
+              43,
+              100,
+              12
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Take 399 from 763: jump 400 back, then 1 on. Where do you end?",
+          "answer": "364",
+          "wrong": [
+            {
+              "option": "363",
+              "text": "Do not forget the jump of 1 on. 399 is 1 less than 400: jump back 400 to 363. That took 1 too many, so jump on 1 to 364."
+            },
+            {
+              "option": "362",
+              "text": "Jump 1 on, not back. 399 is 1 less than 400: jump back 400 to 363. That took 1 too many, so jump on 1 to 364."
+            },
+            {
+              "option": "365",
+              "text": "Jump on only 1. 399 is 1 less than 400: jump back 400 to 363. That took 1 too many, so jump on 1 to 364."
+            }
+          ],
+          "right": "364. 399 is 1 less than 400: jump back 400 to 363. That took 1 too many, so jump on 1 to 364.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 763,
+            "steps": [
+              -400,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

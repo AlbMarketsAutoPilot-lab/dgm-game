@@ -1,0 +1,168 @@
+{
+  "id": "g2-16.5.1",
+  "number": "16.5.1",
+  "name": "Addition with three-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial sums",
+      "text": "Add the hundreds, the tens and the ones, then put the three parts together. With no new ten or hundred, each place is the sum of its digits. Three numbers: add two, then the third. A hidden digit: take the other number back from the sum."
+    },
+    {
+      "heading": "Estimate and check",
+      "text": "To estimate, round each number to the nearest hundred: look at the tens, 5 or more rounds up. Then add or subtract the hundreds. The exact answer should be near the estimate. To check a sum, take one number back: the other comes back. To check a difference, add what is left and what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "142 and 135: 200, 70 and 7 make **the sum, 277**. Estimate: 100 and 100 make 200. Check: 277 take away 135 gives 142 back."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work in columns, ones first. What number goes in the box?",
+          "answer": "778",
+          "wrong": [
+            {
+              "option": "788",
+              "text": "Check the tens. Ones: 6 + 2 = 8. Tens: 7 + 0 = 7. Hundreds: 5 + 2 = 7."
+            },
+            {
+              "option": "768",
+              "text": "Check the tens. Ones: 6 + 2 = 8. Tens: 7 + 0 = 7. Hundreds: 5 + 2 = 7."
+            },
+            {
+              "option": "878",
+              "text": "Check the hundreds. Ones: 6 + 2 = 8. Tens: 7 + 0 = 7. Hundreds: 5 + 2 = 7."
+            }
+          ],
+          "right": "778. Ones: 6 + 2 = 8. Tens: 7 + 0 = 7. Hundreds: 5 + 2 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              576,
+              202
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest hundred, then add: 493 + 402. What is the estimate?",
+          "answer": "900",
+          "wrong": [
+            {
+              "option": "895",
+              "text": "That is the exact sum, not the estimate. 493 rounds to 500 and 402 to 400 (look at the tens: 5 or more rounds up). 500 + 400 = 900."
+            },
+            {
+              "option": "800",
+              "text": "Round each number to the nearer hundred. 493 rounds to 500 and 402 to 400 (look at the tens: 5 or more rounds up). 500 + 400 = 900."
+            },
+            {
+              "option": "901",
+              "text": "Check each step again. 493 rounds to 500 and 402 to 400 (look at the tens: 5 or more rounds up). 500 + 400 = 900."
+            }
+          ],
+          "right": "900. 493 rounds to 500 and 402 to 400 (look at the tens: 5 or more rounds up). 500 + 400 = 900.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 313 + 203 + 201?",
+          "answer": "717",
+          "wrong": [
+            {
+              "option": "516",
+              "text": "Add the third number too. 313 + 203 = 516, then 516 + 201 = 717."
+            },
+            {
+              "option": "707",
+              "text": "Check the tens. 313 + 203 = 516, then 516 + 201 = 717."
+            },
+            {
+              "option": "727",
+              "text": "Check the tens. 313 + 203 = 516, then 516 + 201 = 717."
+            }
+          ],
+          "right": "717. 313 + 203 = 516, then 516 + 201 = 717.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A digit is hidden: 6?1 + 302 = 943. Which digit is it?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "0 is the tens digit of 302. Take 302 back from the sum: 943 − 302 = 641, so the tens digit is 4."
+            },
+            {
+              "option": "5",
+              "text": "Take 302 back from the sum: 943 − 302 = 641, so the tens digit is 4."
+            },
+            {
+              "option": "3",
+              "text": "Take 302 back from the sum: 943 − 302 = 641, so the tens digit is 4."
+            }
+          ],
+          "right": "4. Take 302 back from the sum: 943 − 302 = 641, so the tens digit is 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea finds 311 + 217 = 528. Which subtraction checks it?",
+          "answer": "528 − 217 = 311",
+          "wrong": [
+            {
+              "option": "528 − 217 = 321",
+              "text": "It is false: 528 − 217 = 311. Take one number away from the sum: you get the other one back. 528 − 217 = 311."
+            },
+            {
+              "option": "311 − 217 = 94",
+              "text": "Start from the sum, 528. Take one number away from the sum: you get the other one back. 528 − 217 = 311."
+            },
+            {
+              "option": "528 − 311 = 317",
+              "text": "It is false: 528 − 311 = 217. Take one number away from the sum: you get the other one back. 528 − 217 = 311."
+            }
+          ],
+          "right": "528 − 217 = 311. Take one number away from the sum: you get the other one back. 528 − 217 = 311."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop has 432 red beads and 125 blue beads. Then it gets 102 more beads. How many beads does the shop have now?",
+          "answer": "659",
+          "wrong": [
+            {
+              "option": "557",
+              "text": "The 102 new beads count too. 432 + 125 = 557, then 557 + 102 = 659."
+            },
+            {
+              "option": "227",
+              "text": "The 432 red beads count too. 432 + 125 = 557, then 557 + 102 = 659."
+            },
+            {
+              "option": "649",
+              "text": "Check the tens. 432 + 125 = 557, then 557 + 102 = 659."
+            }
+          ],
+          "right": "659. 432 + 125 = 557, then 557 + 102 = 659.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

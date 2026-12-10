@@ -1400,14 +1400,14 @@ const I6 = {
 // by tens from a ten; Grade 1 goes further: by tens from any number, by fives and twos, across 100 and 110, a part of the
 // chart with rubbed-out numbers, open number lines, rows that are not full, 3-digit numbers written from words ====
 /** A number question: the right number and the first 3 usable mistakes (each with what went wrong), from 0 to `hi`. */
-function numQ(level: Level, question: string, n: number, cands: (number | string)[][], right: string, extra: Partial<Question> = {}, hi = 120): Question {
+export function numQ(level: Level, question: string, n: number, cands: (number | string)[][], right: string, extra: Partial<Question> = {}, hi = 120): Question {
   const seen = new Set([n]), wrong: [string, string][] = [];
   for (const [o, t] of cands as [number, string][]) { if (wrong.length === 3) break; if (o < 0 || o > hi || seen.has(o)) continue; seen.add(o); wrong.push([String(o), t]); }
   if (wrong.length < 3) throw new Error(`numQ: ${question}`);
   return make(level, question, String(n), wrong, right, extra);
 }
 /** A text question: the right text and the first 3 different mistakes. */
-function textQ(level: Level, question: string, answer: string, cands: string[][], right: string, extra: Partial<Question> = {}): Question {
+export function textQ(level: Level, question: string, answer: string, cands: string[][], right: string, extra: Partial<Question> = {}): Question {
   const seen = new Set([answer]), wrong: [string, string][] = [];
   for (const [o, t] of cands as [string, string][]) { if (wrong.length === 3) break; if (seen.has(o)) continue; seen.add(o); wrong.push([o, t]); }
   if (wrong.length < 3) throw new Error(`textQ: ${question}`);
@@ -4766,6 +4766,9 @@ const I14 = {
   venn: [{ heading: "Two rings", text: "Each ring holds the shapes that have its label. Where the rings cross, the shapes have both. A shape in no ring has neither. The shapes with a label are all inside its ring, the middle part too; only one ring leaves out the middle." }, SQC14, RS14],
   world3b: [{ heading: "Things around us", text: "A ball and an orange are spheres; a dice and a gift box are cubes; a book and a cereal box are rectangular prisms; a can, a candle and a drum are cylinders; a party hat and a traffic cone are cones." }, RS14, { heading: "Flat faces", text: "A cube or a rectangular prism has 6 flat faces, a cylinder 2, a cone 1, a sphere none: add them for several things." }],
 };
+
+/** Shared with Grade 2 Topic 13 (shapes), which reasons further with the same shapes and solids. */
+export { SH14, OPEN14, CURVE14, COL14, corners14, sides14, lens14, sq14, equal14, convex14, turn14, turns14, VEF14, SNAME14, SDESC14 };
 
 // ==== Topic 15: Equal Shares of Circles and Rectangles (owner, 3 Dec 2026). Kindergarten has no equal shares. Grade 1
 // (Common Core 1.G.A.3): circles and rectangles cut into 2 or 4 parts, equal or not; halves, fourths and quarters; the

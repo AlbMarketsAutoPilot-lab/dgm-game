@@ -1,0 +1,153 @@
+{
+  "id": "g2-8.8.2",
+  "number": "8.8.2",
+  "name": "Elapsed time word problems: find the elapsed time",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "a.m. and p.m.",
+      "text": "The a.m. times are from midnight to noon: the night and the morning. The p.m. times are from noon to midnight: the afternoon and the evening. Breakfast is a.m.; dinner is p.m. At 12 noon a.m. changes to p.m., so the a.m. times come first in the day."
+    },
+    {
+      "heading": "Finding how long",
+      "text": "Count on from the start time to the end time: whole hours first, then the minutes to the next hour, then the minutes left. Add up the jumps."
+    },
+    {
+      "heading": "Example",
+      "text": "From 11:30 p.m. to 1:15 a.m.: 30 minutes to 12:00 a.m., then 1 hour 15 minutes, so **1 hour 45 minutes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The art class starts at 9:20 a.m. and ends at 9:50 a.m. How long is it?",
+          "answer": "30 minutes",
+          "wrong": [
+            {
+              "option": "50 minutes",
+              "text": "50 is the minutes of the end time. Count on from 9:20 a.m. to 9:50 a.m.: 30 minutes to 9:50."
+            },
+            {
+              "option": "20 minutes",
+              "text": "Count the minutes again. Count on from 9:20 a.m. to 9:50 a.m.: 30 minutes to 9:50."
+            },
+            {
+              "option": "40 minutes",
+              "text": "Count the minutes again. Count on from 9:20 a.m. to 9:50 a.m.: 30 minutes to 9:50."
+            }
+          ],
+          "right": "30 minutes. Count on from 9:20 a.m. to 9:50 a.m.: 30 minutes to 9:50."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The school trip starts at 2:25 p.m. and ends at 4:25 p.m. How long is it?",
+          "answer": "2 hours",
+          "wrong": [
+            {
+              "option": "25 minutes",
+              "text": "25 is the minutes of the end time. Count on from 2:25 p.m. to 4:25 p.m.: 1 hour to 3:25, 1 hour to 4:25."
+            },
+            {
+              "option": "3 hours",
+              "text": "Count the hours again. Count on from 2:25 p.m. to 4:25 p.m.: 1 hour to 3:25, 1 hour to 4:25."
+            },
+            {
+              "option": "1 hour",
+              "text": "Count the hours again. Count on from 2:25 p.m. to 4:25 p.m.: 1 hour to 3:25, 1 hour to 4:25."
+            }
+          ],
+          "right": "2 hours. Count on from 2:25 p.m. to 4:25 p.m.: 1 hour to 3:25, 1 hour to 4:25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The music lesson starts at 7:35 a.m. and ends at 8:10 a.m. How long is it?",
+          "answer": "35 minutes",
+          "wrong": [
+            {
+              "option": "10 minutes",
+              "text": "10 is the minutes of the end time. Count on from 7:35 a.m. to 8:10 a.m.: 25 minutes to 8:00, 10 minutes to 8:10."
+            },
+            {
+              "option": "30 minutes",
+              "text": "Count the minutes again. Count on from 7:35 a.m. to 8:10 a.m.: 25 minutes to 8:00, 10 minutes to 8:10."
+            },
+            {
+              "option": "45 minutes",
+              "text": "Count the minutes again. Count on from 7:35 a.m. to 8:10 a.m.: 25 minutes to 8:00, 10 minutes to 8:10."
+            }
+          ],
+          "right": "35 minutes. Count on from 7:35 a.m. to 8:10 a.m.: 25 minutes to 8:00, 10 minutes to 8:10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The soccer game starts at 3:25 p.m. and ends at 6:10 p.m. How long is it?",
+          "answer": "2 hours 45 minutes",
+          "wrong": [
+            {
+              "option": "10 minutes",
+              "text": "10 is the minutes of the end time. Count on from 3:25 p.m. to 6:10 p.m.: 1 hour to 4:25, 1 hour to 5:25, 35 minutes to 6:00, 10 minutes to 6:10."
+            },
+            {
+              "option": "3 hours 45 minutes",
+              "text": "Count the hours again. Count on from 3:25 p.m. to 6:10 p.m.: 1 hour to 4:25, 1 hour to 5:25, 35 minutes to 6:00, 10 minutes to 6:10."
+            },
+            {
+              "option": "1 hour 45 minutes",
+              "text": "Count the hours again. Count on from 3:25 p.m. to 6:10 p.m.: 1 hour to 4:25, 1 hour to 5:25, 35 minutes to 6:00, 10 minutes to 6:10."
+            }
+          ],
+          "right": "2 hours 45 minutes. Count on from 3:25 p.m. to 6:10 p.m.: 1 hour to 4:25, 1 hour to 5:25, 35 minutes to 6:00, 10 minutes to 6:10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The book fair starts at 11:40 a.m. and ends at 1:55 p.m. How long is it?",
+          "answer": "2 hours 15 minutes",
+          "wrong": [
+            {
+              "option": "55 minutes",
+              "text": "55 is the minutes of the end time. Count on from 11:40 a.m. to 1:55 p.m. (past 12 noon): 1 hour to 12:40, 1 hour to 1:40, 15 minutes to 1:55."
+            },
+            {
+              "option": "3 hours 15 minutes",
+              "text": "Count the hours again. Count on from 11:40 a.m. to 1:55 p.m. (past 12 noon): 1 hour to 12:40, 1 hour to 1:40, 15 minutes to 1:55."
+            },
+            {
+              "option": "1 hour 15 minutes",
+              "text": "Count the hours again. Count on from 11:40 a.m. to 1:55 p.m. (past 12 noon): 1 hour to 12:40, 1 hour to 1:40, 15 minutes to 1:55."
+            }
+          ],
+          "right": "2 hours 15 minutes. Count on from 11:40 a.m. to 1:55 p.m. (past 12 noon): 1 hour to 12:40, 1 hour to 1:40, 15 minutes to 1:55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam leaves home at 8:20 a.m. Sam walks to the park in 15 minutes and plays there until 10:45 a.m. How long does Sam play?",
+          "answer": "2 hours 10 minutes",
+          "wrong": [
+            {
+              "option": "2 hours 25 minutes",
+              "text": "That counts the walk too. Two steps: 8:20 a.m. and 15 minutes is 8:35 a.m.; then count on to 10:45 a.m.: 1 hour to 9:35, 1 hour to 10:35, 10 minutes to 10:45."
+            },
+            {
+              "option": "45 minutes",
+              "text": "45 is the minutes of the end time. Two steps: 8:20 a.m. and 15 minutes is 8:35 a.m.; then count on to 10:45 a.m.: 1 hour to 9:35, 1 hour to 10:35, 10 minutes to 10:45."
+            },
+            {
+              "option": "3 hours 10 minutes",
+              "text": "Count the hours again. Two steps: 8:20 a.m. and 15 minutes is 8:35 a.m.; then count on to 10:45 a.m.: 1 hour to 9:35, 1 hour to 10:35, 10 minutes to 10:45."
+            }
+          ],
+          "right": "2 hours 10 minutes. Two steps: 8:20 a.m. and 15 minutes is 8:35 a.m.; then count on to 10:45 a.m.: 1 hour to 9:35, 1 hour to 10:35, 10 minutes to 10:45."
+        }
+      ]
+    }
+  ]
+}

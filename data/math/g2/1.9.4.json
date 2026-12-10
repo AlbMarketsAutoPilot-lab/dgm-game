@@ -1,0 +1,268 @@
+{
+  "id": "g2-1.9.4",
+  "number": "1.9.4",
+  "name": "Use models to solve addition and subtraction word problems - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar diagrams",
+      "text": "The whole is the long bar on top; the parts are under it. Two bars compare: the dashed piece is how many more. The red question mark is what the story asks."
+    },
+    {
+      "heading": "Story problems",
+      "text": "Read the story and find what is known and what is asked. Joining or more than: add. Taking away, what is left or how many fewer: subtract. Write an equation with a blank for the unknown; a story with two steps needs two operations."
+    },
+    {
+      "heading": "Example",
+      "text": "Parts 21 and ? make 26: ? is **5**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea had 3 books. After the fair, Lea has 12. How many books did Lea win at the fair?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "3 + 12 = 15: adding the numbers you see does not fit this story."
+            },
+            {
+              "option": "10",
+              "text": "Check it in the equation: 3 + 10 = 13, not 12."
+            },
+            {
+              "option": "8",
+              "text": "Check it in the equation: 3 + 8 = 11, not 12."
+            }
+          ],
+          "right": "9. Count on from 3 to 12: 3 + 9 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              3,
+              9
+            ],
+            "ask": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam finds 5 stamps on Monday and 6 on Tuesday. How many stamps does Sam find in all? Which bar diagram shows the story?",
+          "answer": "5 and 6 make ?",
+          "wrong": [
+            {
+              "option": "6 and 6 make ?",
+              "text": "Its numbers do not fit the story: the whole is 11."
+            },
+            {
+              "option": "? and 5 make 6",
+              "text": "Its numbers do not fit the story: the whole is 11."
+            },
+            {
+              "option": "5 and ? make 16",
+              "text": "Its numbers do not fit the story: the whole is 11."
+            }
+          ],
+          "right": "5 and 6 make ?. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "5 and 6 make ?": {
+              "kind": "bar",
+              "parts": [
+                5,
+                6
+              ],
+              "ask": -1
+            },
+            "6 and 6 make ?": {
+              "kind": "bar",
+              "parts": [
+                6,
+                6
+              ],
+              "ask": -1
+            },
+            "? and 5 make 6": {
+              "kind": "bar",
+              "parts": [
+                1,
+                5
+              ],
+              "ask": 0
+            },
+            "5 and ? make 16": {
+              "kind": "bar",
+              "parts": [
+                5,
+                11
+              ],
+              "ask": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 15 beads. Tao has 6 beads. How many fewer beads does Tao have than Lea?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "15 + 6 = 21: adding the numbers you see does not fit this story."
+            },
+            {
+              "option": "10",
+              "text": "Check it in the equation: 15 − 6 = 9, not 10."
+            },
+            {
+              "option": "8",
+              "text": "Check it in the equation: 15 − 6 = 9, not 8."
+            }
+          ],
+          "right": "9. Compare: 15 − 6 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 15,
+            "small": 6,
+            "ask": "diff",
+            "names": [
+              "Lea",
+              "Tao"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation matches the bar diagram?",
+          "answer": "___ + 7 = 16",
+          "wrong": [
+            {
+              "option": "___ − 16 = 7",
+              "text": "In the diagram the whole is 16, and the part you know is 7. This equation would give 23 for the blank."
+            },
+            {
+              "option": "16 − ___ = 10",
+              "text": "In the diagram the whole is 16, and the part you know is 7. This equation would give 6 for the blank."
+            },
+            {
+              "option": "16 + 7 = ___",
+              "text": "In the diagram the whole is 16, and the part you know is 7. This equation would give 23 for the blank."
+            }
+          ],
+          "right": "___ + 7 = 16. The two parts make the whole: the whole is 16, and the part you know is 7.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              9,
+              7
+            ],
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 15 books. Kai has 2 more books than Lea. How many books does Lea have? Which bar diagram shows the story?",
+          "answer": "Kai 15, Lea ?, 2 more",
+          "wrong": [
+            {
+              "option": "Lea ?, Kai 13, 2 more",
+              "text": "It does not show the story: check who has more and what is asked."
+            },
+            {
+              "option": "Kai 15, Lea 13, ? more",
+              "text": "It does not show the story: check who has more and what is asked."
+            },
+            {
+              "option": "Kai 16, Lea ?, 2 more",
+              "text": "It does not show the story: check who has more and what is asked."
+            }
+          ],
+          "right": "Kai 15, Lea ?, 2 more. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "Kai 15, Lea ?, 2 more": {
+              "kind": "barCmp",
+              "big": 15,
+              "small": 13,
+              "ask": "small",
+              "names": [
+                "Kai",
+                "Lea"
+              ]
+            },
+            "Lea ?, Kai 13, 2 more": {
+              "kind": "barCmp",
+              "big": 15,
+              "small": 13,
+              "ask": "big",
+              "names": [
+                "Lea",
+                "Kai"
+              ]
+            },
+            "Kai 15, Lea 13, ? more": {
+              "kind": "barCmp",
+              "big": 15,
+              "small": 13,
+              "ask": "diff",
+              "names": [
+                "Kai",
+                "Lea"
+              ]
+            },
+            "Kai 16, Lea ?, 2 more": {
+              "kind": "barCmp",
+              "big": 16,
+              "small": 14,
+              "ask": "small",
+              "names": [
+                "Kai",
+                "Lea"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 9 marbles. Mei has 7 fewer marbles than Tao. How many marbles does Tao have?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "9 − 7 = 2: taking away does not fit this story."
+            },
+            {
+              "option": "17",
+              "text": "Check it in the equation: 9 + 7 = 16, not 17."
+            },
+            {
+              "option": "15",
+              "text": "Check it in the equation: 9 + 7 = 16, not 15."
+            }
+          ],
+          "right": "16. Tao has 7 more than Mei: 9 + 7 = 16.",
+          "shuffle": true,
+          "pic": {
+            "kind": "barCmp",
+            "big": 16,
+            "small": 9,
+            "ask": "big",
+            "names": [
+              "Tao",
+              "Mei"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

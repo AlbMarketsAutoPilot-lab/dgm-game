@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.8.1",
+  "number": "1.8.1",
+  "name": "Addition and subtraction - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding and subtracting",
+      "text": "Work from left to right. Add when it says + or more; take away when it says − or less. To compare, work out each one."
+    },
+    {
+      "heading": "Example",
+      "text": "21 + 5 − 3 = **23**. 4 more than 30 − 6 is **28**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "3 + 9 − 8 = ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "Take the 8 away, do not add it. 3 + 9 − 8 = 4, not 20."
+            },
+            {
+              "option": "12",
+              "text": "Then take away 8. 3 + 9 − 8 = 4, not 12."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 3 + 9 − 8 = 4, not 5."
+            }
+          ],
+          "right": "4. 3 + 9 = 12, then take away 8. 3 + 9 − 8 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which one is the greatest?",
+          "answer": "20 − 5",
+          "wrong": [
+            {
+              "option": "20 − 15",
+              "text": "20 − 15 = 5, and 20 − 5 = 15: 5 is less."
+            },
+            {
+              "option": "2 + 5",
+              "text": "2 + 5 = 7, and 20 − 5 = 15: 7 is less."
+            },
+            {
+              "option": "20 − 7",
+              "text": "20 − 7 = 13, and 20 − 5 = 15: 13 is less."
+            }
+          ],
+          "right": "20 − 5. It makes 15; the others make 5, 7, 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "13 − 7 + 9 = ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Add the 9, do not take it away. 13 − 7 + 9 = 15, not 16."
+            },
+            {
+              "option": "6",
+              "text": "Then add 9. 13 − 7 + 9 = 15, not 6."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 13 − 7 + 9 = 15, not 12."
+            }
+          ],
+          "right": "15. 13 − 7 = 6, then add 9. 13 − 7 + 9 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two make the same number?",
+          "answer": "5 + 8 and 7 + 6",
+          "wrong": [
+            {
+              "option": "14 − 5 and 20 − 8",
+              "text": "14 − 5 = 9, but 20 − 8 = 12."
+            },
+            {
+              "option": "20 − 14 and 20 − 11",
+              "text": "20 − 14 = 6, but 20 − 11 = 9."
+            },
+            {
+              "option": "9 + 5 and 5 + 8",
+              "text": "9 + 5 = 14, but 5 + 8 = 13."
+            }
+          ],
+          "right": "5 + 8 and 7 + 6. Both make 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "17 + 3 − 7 − 9 = ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "With 2: 17 + 3 − 7 − 9 = 4, not 2."
+            },
+            {
+              "option": "6",
+              "text": "With 6: 17 + 3 − 7 − 9 = 4, not 6."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 17 + 3 − 7 − 9 = 4, not 7."
+            }
+          ],
+          "right": "4. Work from left to right. 17 + 3 − 7 − 9 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is 4 more than 17 − 9?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is 17 − 9. Then add 4."
+            },
+            {
+              "option": "4",
+              "text": "4 more means add 4, not take it away."
+            },
+            {
+              "option": "21",
+              "text": "First 17 − 9, then 4 more."
+            }
+          ],
+          "right": "12. 17 − 9 = 8, and 8 + 4 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

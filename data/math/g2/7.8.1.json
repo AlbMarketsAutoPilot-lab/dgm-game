@@ -1,0 +1,152 @@
+{
+  "id": "g2-7.8.1",
+  "number": "7.8.1",
+  "name": "Addition and subtraction word problems: up to 100 - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reasoning",
+      "text": "Think first: is the answer more or less than the start? With no regrouping, add or take away the tens, then the ones. Check with the other operation: 168 take away 25 is 143, and 143 + 25 = 168. Say why an answer is right or wrong."
+    },
+    {
+      "heading": "Read the story",
+      "text": "Find what is known and what the story asks. Put together, or more come: add. Some go away, what is left, or how many more: subtract. The unknown can be the start, the change or the end. Write an equation with a blank where the unknown is, solve it, then check it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library cart holds 22 books. A teacher puts 43 more books on it. How many books are on the cart now?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "43 − 22 = 21: taking away does not fit this story. Add the 43 books put on."
+            },
+            {
+              "option": "64",
+              "text": "Check it in the equation: 22 + 43 = 65, not 64."
+            },
+            {
+              "option": "66",
+              "text": "Check it in the equation: 22 + 43 = 65, not 66."
+            }
+          ],
+          "right": "65. Add the 43 books put on: 22 + 43 = 65.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "52 people ride on a train. At the station, 31 people get off. How many people are still on the train?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "52 + 31 = 83: adding does not fit this story. Take away the 31 people who got off."
+            },
+            {
+              "option": "11",
+              "text": "Check it in the equation: 52 − 31 = 21, not 11."
+            },
+            {
+              "option": "20",
+              "text": "Check it in the equation: 52 − 31 = 21, not 20."
+            }
+          ],
+          "right": "21. Take away the 31 people who got off: 52 − 31 = 21.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea scores 43 points in a game. Tao scores 31 more points than Lea. How many points does Tao score? Mei says the answer is 64. Is Mei right?",
+          "answer": "No: the answer is 74",
+          "wrong": [
+            {
+              "option": "Yes: 64 fits the story",
+              "text": "64 does not fit: 43 + 31 = 74, not 64."
+            },
+            {
+              "option": "No: the answer is 73",
+              "text": "The answer is 74, not 73: 43 + 31 = 74, not 73."
+            },
+            {
+              "option": "No: the answer is 12",
+              "text": "The answer is 74, not 12: 43 + 31 = 74, not 12."
+            }
+          ],
+          "right": "No: the answer is 74. Tao scores 31 more, so add: 43 + 31 = 74."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei had 78 stickers. Mei put some of them in an album. 13 stickers are not in the album. How many stickers did Mei put in the album? Which equation matches the story?",
+          "answer": "78 − ___ = 13",
+          "wrong": [
+            {
+              "option": "___ − 78 = 13",
+              "text": "With this equation the blank would be 91, and that does not fit the story. The stickers in the album and the others make 78."
+            },
+            {
+              "option": "13 + 78 = ___",
+              "text": "With this equation the blank would be 91, and that does not fit the story. The stickers in the album and the others make 78."
+            },
+            {
+              "option": "___ − 13 = 78",
+              "text": "With this equation the blank would be 91, and that does not fit the story. The stickers in the album and the others make 78."
+            }
+          ],
+          "right": "78 − ___ = 13. The stickers in the album and the others make 78: 78 − 65 = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao's kite flies 89 feet high. That is 23 feet higher than Ana's kite. How high does Ana's kite fly? The answer is 66. Which addition checks it?",
+          "answer": "66 + 23 = 89",
+          "wrong": [
+            {
+              "option": "66 + 23 = 88",
+              "text": "66 + 23 = 89, not 88."
+            },
+            {
+              "option": "66 + 23 = 90",
+              "text": "66 + 23 = 89, not 90."
+            },
+            {
+              "option": "66 + 23 = 79",
+              "text": "66 + 23 = 89, not 79."
+            }
+          ],
+          "right": "66 + 23 = 89. The answer and 23 make 89 again, so the answer is right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A garden has 25 red flowers and 34 yellow flowers. Sam picks 35 of them. How many flowers are still in the garden?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "59 is only the first step; there is one more step to do. Two steps: 25 + 34 = 59 flowers, then take away the 35 picked."
+            },
+            {
+              "option": "94",
+              "text": "The 35 must be taken away, not added. Two steps: 25 + 34 = 59 flowers, then take away the 35 picked."
+            },
+            {
+              "option": "14",
+              "text": "Check it in the equation: 25 + 34 − 35 = 24, not 14."
+            }
+          ],
+          "right": "24. Two steps: 25 + 34 = 59 flowers, then take away the 35 picked: 25 + 34 − 35 = 24.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

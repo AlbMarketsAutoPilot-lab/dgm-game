@@ -1,0 +1,153 @@
+{
+  "id": "g2-1.9.2",
+  "number": "1.9.2",
+  "name": "Subtraction sentences for word problems - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Story problems",
+      "text": "Read the story and find what is known and what is asked. Joining or more than: add. Taking away, what is left or how many fewer: subtract. Write an equation with a blank for the unknown; a story with two steps needs two operations."
+    },
+    {
+      "heading": "Comparing",
+      "text": "\"5 fewer than\" means the other has 5 more. Do not add just because you see the word more: ask who has more, then add to the smaller or take from the bigger."
+    },
+    {
+      "heading": "Example",
+      "text": "23 were in a jar; some were taken and 21 are left: 23 − ___ = 21, so **2**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 12 books in a jar. Lea takes out 9. How many books are still in the jar? Which equation can you use to solve the story?",
+          "answer": "12 − 9 = ___",
+          "wrong": [
+            {
+              "option": "___ − 12 = 9",
+              "text": "With this equation the answer would be 21, and that does not fit the story. Take away the 9."
+            },
+            {
+              "option": "12 + 9 = ___",
+              "text": "With this equation the answer would be 21, and that does not fit the story. Take away the 9."
+            },
+            {
+              "option": "___ − 9 = 12",
+              "text": "With this equation the answer would be 21, and that does not fit the story. Take away the 9."
+            }
+          ],
+          "right": "12 − 9 = ___. Take away the 9: 12 − 9 = 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There were 12 marbles on the table. Some fell on the floor. 8 are still on the table. How many marbles fell? Which equation can you use to solve the story?",
+          "answer": "12 − ___ = 8",
+          "wrong": [
+            {
+              "option": "12 + 8 = ___",
+              "text": "With this equation the answer would be 20, and that does not fit the story. What fell and what is still there make 12."
+            },
+            {
+              "option": "___ − 12 = 8",
+              "text": "With this equation the answer would be 20, and that does not fit the story. What fell and what is still there make 12."
+            },
+            {
+              "option": "___ − 8 = 12",
+              "text": "With this equation the answer would be 20, and that does not fit the story. What fell and what is still there make 12."
+            }
+          ],
+          "right": "12 − ___ = 8. What fell and what is still there make 12: 12 − 4 = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some books were in a basket. Kai took 8 of them. Now 6 are left in the basket. How many books were in the basket at first? Which equation can you use to solve the story?",
+          "answer": "___ − 8 = 6",
+          "wrong": [
+            {
+              "option": "6 + ___ = 8",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Put back the 8 taken."
+            },
+            {
+              "option": "___ = 8 − 6",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Put back the 8 taken."
+            },
+            {
+              "option": "8 − ___ = 6",
+              "text": "With this equation the answer would be 2, and that does not fit the story. Put back the 8 taken."
+            }
+          ],
+          "right": "___ − 8 = 6. Put back the 8 taken: 14 − 8 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 13 stamps. Ana has 9 stamps. How many fewer stamps does Ana have than Sam? Which equation can you use to solve the story?",
+          "answer": "13 − 9 = ___",
+          "wrong": [
+            {
+              "option": "9 + 13 = ___",
+              "text": "With this equation the answer would be 22, and that does not fit the story. Compare."
+            },
+            {
+              "option": "13 + 9 = ___",
+              "text": "With this equation the answer would be 22, and that does not fit the story. Compare."
+            },
+            {
+              "option": "___ − 13 = 9",
+              "text": "With this equation the answer would be 22, and that does not fit the story. Compare."
+            }
+          ],
+          "right": "13 − 9 = ___. Compare: 13 − 9 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 16 marbles. Tao has 8 more marbles than Mei. How many marbles does Mei have? Which equation can you use to solve the story?",
+          "answer": "16 − 8 = ___",
+          "wrong": [
+            {
+              "option": "___ − 16 = 8",
+              "text": "With this equation the answer would be 24, and that does not fit the story. Mei has 8 fewer than Tao."
+            },
+            {
+              "option": "8 + 16 = ___",
+              "text": "With this equation the answer would be 24, and that does not fit the story. Mei has 8 fewer than Tao."
+            },
+            {
+              "option": "16 + 8 = ___",
+              "text": "With this equation the answer would be 24, and that does not fit the story. Mei has 8 fewer than Tao."
+            }
+          ],
+          "right": "16 − 8 = ___. Mei has 8 fewer than Tao: 16 − 8 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 17 stamps. Sam gives 9 to Ana and 2 to Lea. How many stamps does Sam have left? Which equation can you use to solve the story?",
+          "answer": "17 − 9 − 2 = ___",
+          "wrong": [
+            {
+              "option": "17 − 9 + 2 = ___",
+              "text": "With this equation the answer would be 10, and that does not fit the story. Take away both."
+            },
+            {
+              "option": "9 + 2 = ___",
+              "text": "With this equation the answer would be 11, and that does not fit the story. Take away both."
+            },
+            {
+              "option": "17 + 9 − 2 = ___",
+              "text": "With this equation the answer would be 24, and that does not fit the story. Take away both."
+            }
+          ],
+          "right": "17 − 9 − 2 = ___. Take away both: 17 − 9 − 2 = 6."
+        }
+      ]
+    }
+  ]
+}

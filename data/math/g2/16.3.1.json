@@ -1,0 +1,216 @@
+{
+  "id": "g2-16.3.1",
+  "number": "16.3.1",
+  "name": "Divide by counting the number in each group",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sharing equally",
+      "text": "Division shares a number into equal groups. 36 ÷ 4 means 36 shared equally into 4 groups: give one to each group again and again, then count one group. Check with multiplication: 4 groups of 9 make 36, so 36 ÷ 4 = 9. ÷ is read \"divided by\". Two steps: find the total first, then share it."
+    },
+    {
+      "heading": "Example",
+      "text": "45 mooncakes on 5 trays, the same on each: 5 × 9 = 45, so **9 mooncakes on each tray**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6 coins are shared equally on 3 trays. How many coins are on each tray?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Do not take 3 from 6. 6 shared equally on 3 trays: each tray has 2. Check: 3 × 2 = 6."
+            },
+            {
+              "option": "1",
+              "text": "6 shared equally on 3 trays: each tray has 2. Check: 3 × 2 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Check each step again. 6 shared equally on 3 trays: each tray has 2. Check: 3 × 2 = 6."
+            }
+          ],
+          "right": "2. 6 shared equally on 3 trays: each tray has 2. Check: 3 × 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "20 hearts are shared equally on 4 trays. What is 20 ÷ 4?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "÷ is not −. 20 ÷ 4 shares 20 into 4 equal groups: 5 in each, because 4 × 5 = 20."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of trays. 20 ÷ 4 shares 20 into 4 equal groups: 5 in each, because 4 × 5 = 20."
+            },
+            {
+              "option": "6",
+              "text": "20 ÷ 4 shares 20 into 4 equal groups: 5 in each, because 4 × 5 = 20."
+            }
+          ],
+          "right": "5. 20 ÷ 4 shares 20 into 4 equal groups: 5 in each, because 4 × 5 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "heart",
+            "sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai shares 20 apples equally among 4 friends. How many apples does each friend get?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Do not take 4 from 20. Share 20 into 4 equal groups: 5 each, because 4 × 5 = 20."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of friends. Share 20 into 4 equal groups: 5 each, because 4 × 5 = 20."
+            },
+            {
+              "option": "24",
+              "text": "Share; do not add. Share 20 into 4 equal groups: 5 each, because 4 × 5 = 20."
+            }
+          ],
+          "right": "5. Share 20 into 4 equal groups: 5 each, because 4 × 5 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which picture shows 15 shared equally on 3 trays?",
+          "answer": "the mooncakes",
+          "wrong": [
+            {
+              "option": "the coins",
+              "text": "It has 18 in all, not 15. 15 shared equally on 3 trays is 5 on each."
+            },
+            {
+              "option": "the hearts",
+              "text": "It has 4 trays and 20 in all. 15 shared equally on 3 trays is 5 on each."
+            },
+            {
+              "option": "the dots",
+              "text": "It has 15, but the trays have 6, 5, 4: not equal. 15 shared equally on 3 trays is 5 on each."
+            }
+          ],
+          "right": "the mooncakes. 3 trays with 5 on each: 15 shared equally.",
+          "optionPics": {
+            "the mooncakes": {
+              "kind": "groups",
+              "t": "mooncake",
+              "sizes": [
+                5,
+                5,
+                5
+              ],
+              "wrap": 2
+            },
+            "the coins": {
+              "kind": "groups",
+              "t": "coin",
+              "sizes": [
+                6,
+                6,
+                6
+              ],
+              "wrap": 2
+            },
+            "the hearts": {
+              "kind": "groups",
+              "t": "heart",
+              "sizes": [
+                5,
+                5,
+                5,
+                5
+              ],
+              "wrap": 2
+            },
+            "the dots": {
+              "kind": "groups",
+              "t": "dot",
+              "sizes": [
+                6,
+                5,
+                4
+              ],
+              "wrap": 2
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana shares 30 marbles equally among 6 friends. How many marbles does each friend get?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Do not take 6 from 30. Share 30 into 6 equal groups: 5 each, because 6 × 5 = 30."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number of friends. Share 30 into 6 equal groups: 5 each, because 6 × 5 = 30."
+            },
+            {
+              "option": "36",
+              "text": "Share; do not add. Share 30 into 6 equal groups: 5 each, because 6 × 5 = 30."
+            }
+          ],
+          "right": "5. Share 30 into 6 equal groups: 5 each, because 6 × 5 = 30.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 15 dumplings and gets 6 more. Then Lea shares them equally into 3 bowls. How many dumplings are in each bowl?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That is all the dumplings, before sharing. 15 + 6 = 21, then 21 ÷ 3 = 7, because 3 × 7 = 21."
+            },
+            {
+              "option": "18",
+              "text": "Share; do not take 3 away. 15 + 6 = 21, then 21 ÷ 3 = 7, because 3 × 7 = 21."
+            },
+            {
+              "option": "5",
+              "text": "The 6 more are shared too. 15 + 6 = 21, then 21 ÷ 3 = 7, because 3 × 7 = 21."
+            }
+          ],
+          "right": "7. 15 + 6 = 21, then 21 ÷ 3 = 7, because 3 × 7 = 21.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

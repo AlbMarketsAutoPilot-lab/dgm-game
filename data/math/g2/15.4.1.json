@@ -1,0 +1,266 @@
+{
+  "id": "g2-15.4.1",
+  "number": "15.4.1",
+  "name": "Create picture graphs",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs with a key",
+      "text": "The key tells what one picture stands for: here, 1 vote. Each row is one kind: one picture for each vote, lined up so the rows can be compared. A missing row: the total take away the rows you see."
+    },
+    {
+      "heading": "Tables and tally charts",
+      "text": "A table gives each kind its number. A tally chart uses marks: each bundle is 5, then count on by ones. A bar graph, a table and a tally chart of the same votes show the same number for each kind."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites got 13 votes: a tally of 2 bundles and 3 marks, so **13 pictures in the kite row**. With 45 votes in all and 38 drawn, **7 pictures go in the empty row**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows how the class voted for a favorite festival thing. Ana makes a picture graph of it, one picture for each vote. How many pictures go in the heart row?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Each bundle is 5, not 1. 2 bundles of 5 make 10: one picture for each vote."
+            },
+            {
+              "option": "8",
+              "text": "The mark across a bundle counts too. 2 bundles of 5 make 10: one picture for each vote."
+            },
+            {
+              "option": "12",
+              "text": "12 is the lantern row. 2 bundles of 5 make 10: one picture for each vote."
+            }
+          ],
+          "right": "10. 2 bundles of 5 make 10: one picture for each vote.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "lantern",
+                12
+              ],
+              [
+                "coin",
+                5
+              ],
+              [
+                "mooncake",
+                9
+              ],
+              [
+                "heart",
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The class voted: 6 for stars, 5 for coins, 3 for lanterns and 7 for hearts. Tao has drawn three rows of the picture graph. How many pictures go in the empty row?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is for coins, a row already drawn. The empty row is the lantern row, and lanterns got 3 votes."
+            },
+            {
+              "option": "7",
+              "text": "7 is for hearts, a row already drawn. The empty row is the lantern row, and lanterns got 3 votes."
+            },
+            {
+              "option": "6",
+              "text": "6 is for stars, a row already drawn. The empty row is the lantern row, and lanterns got 3 votes."
+            }
+          ],
+          "right": "3. The empty row is the lantern row, and lanterns got 3 votes.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                0
+              ],
+              [
+                "coin",
+                5
+              ],
+              [
+                "star",
+                6
+              ],
+              [
+                "heart",
+                7
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The class voted: 4 for lanterns, 10 for coins, 5 for stars and 6 for hearts. Mei drew this picture graph. Which row is wrong?",
+          "answer": "Coins",
+          "wrong": [
+            {
+              "option": "Lanterns",
+              "text": "The lantern row has 4 pictures, its number of votes. Coins got 10 votes, but the row has 9 pictures."
+            },
+            {
+              "option": "Stars",
+              "text": "The star row has 5 pictures, its number of votes. Coins got 10 votes, but the row has 9 pictures."
+            },
+            {
+              "option": "Hearts",
+              "text": "The heart row has 6 pictures, its number of votes. Coins got 10 votes, but the row has 9 pictures."
+            }
+          ],
+          "right": "Coins. Coins got 10 votes, but the row has 9 pictures.",
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                4
+              ],
+              [
+                "coin",
+                9
+              ],
+              [
+                "star",
+                5
+              ],
+              [
+                "heart",
+                6
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows how the class voted for a favorite festival thing. Mei makes a picture graph of it, one picture for each vote. How many pictures does Mei draw in all?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "The lantern row counts too. One picture for each vote: 9 + 8 + 6 + 4 = 27."
+            },
+            {
+              "option": "26",
+              "text": "Count every mark once. One picture for each vote: 9 + 8 + 6 + 4 = 27."
+            },
+            {
+              "option": "37",
+              "text": "Check the tens again. One picture for each vote: 9 + 8 + 6 + 4 = 27."
+            }
+          ],
+          "right": "27. One picture for each vote: 9 + 8 + 6 + 4 = 27.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally",
+            "rows": [
+              [
+                "lantern",
+                9
+              ],
+              [
+                "coin",
+                8
+              ],
+              [
+                "mooncake",
+                6
+              ],
+              [
+                "heart",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "33 children voted for a favorite festival thing. Tao has drawn three rows of the picture graph. How many pictures go in the empty row?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "That is the rows you can see, added. The rows you can see make 28; 33 − 28 = 5."
+            },
+            {
+              "option": "33",
+              "text": "That is all the votes. The rows you can see make 28; 33 − 28 = 5."
+            },
+            {
+              "option": "7",
+              "text": "7 is the lantern row. The rows you can see make 28; 33 − 28 = 5."
+            }
+          ],
+          "right": "5. The rows you can see make 28; 33 − 28 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "graph",
+            "rows": [
+              [
+                "lantern",
+                7
+              ],
+              [
+                "mooncake",
+                10
+              ],
+              [
+                "star",
+                11
+              ],
+              [
+                "heart",
+                0
+              ]
+            ],
+            "key": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Coins got 9 votes. Mooncakes got 3 fewer votes than coins. Lanterns got 6 more votes than mooncakes. How many pictures go in the lantern row?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Start from mooncakes, not coins. Mooncakes: 9 − 3 = 6. Lanterns: 6 + 6 = 12."
+            },
+            {
+              "option": "6",
+              "text": "6 is the mooncake row. Mooncakes: 9 − 3 = 6. Lanterns: 6 + 6 = 12."
+            },
+            {
+              "option": "13",
+              "text": "Check each step again. Mooncakes: 9 − 3 = 6. Lanterns: 6 + 6 = 12."
+            }
+          ],
+          "right": "12. Mooncakes: 9 − 3 = 6. Lanterns: 6 + 6 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

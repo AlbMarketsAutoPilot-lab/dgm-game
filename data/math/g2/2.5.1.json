@@ -1,0 +1,182 @@
+{
+  "id": "g2-2.5.1",
+  "number": "2.5.1",
+  "name": "Write addition sentences for arrays - sums to 25",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has rows going across and columns going down. Each row has the same number. Add that number once for each row to find the total; never add the rows to the number in a row."
+    },
+    {
+      "heading": "Rows and columns",
+      "text": "Add the rows: one number for each row. Add the columns: one number for each column, as many as there are things in a row. Both ways give the same total."
+    },
+    {
+      "heading": "Arrays in stories",
+      "text": "Find how many rows and how many in each row; add that number once for each row. Then add what comes or take away what goes. To compare, find each total first: more rows is not always more."
+    },
+    {
+      "heading": "Example",
+      "text": "3 rows of 7 and 2 more: 7 + 7 + 7 + 2 = **23**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam writes 3 + 3 = 6 for the array. Which addition sentence is right?",
+          "answer": "3 + 3 + 3 = 9",
+          "wrong": [
+            {
+              "option": "3 + 3 = 6",
+              "text": "That is Sam's sentence: it adds the number of rows and the number in a row."
+            },
+            {
+              "option": "3 + 3 + 3 = 10",
+              "text": "It is not true. The array has 3 rows of 3."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "It adds 4 rows. The array has 3 rows of 3."
+            }
+          ],
+          "right": "3 + 3 + 3 = 9. The array has 3 rows of 3.",
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 3,
+            "cols": 3
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the rows of the array. 5 + 5 + 5 + ___ = 20",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is the total, not one row. 5 + 5 + 5 + 20 = 35, not 20."
+            },
+            {
+              "option": "4",
+              "text": "That is the number of rows, not the number in a row. 5 + 5 + 5 + 4 = 19, not 20."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 5 + 5 + 5 + 3 = 18, not 20."
+            }
+          ],
+          "right": "5. Each row has 5. 5 + 5 + 5 + 5 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 4,
+            "cols": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence does NOT match the array?",
+          "answer": "3 + 4 = 7",
+          "wrong": [
+            {
+              "option": "12 = 4 + 4 + 4",
+              "text": "It matches: it adds the columns, with the total first."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "It matches: it adds the rows."
+            },
+            {
+              "option": "12 = 3 + 3 + 3 + 3",
+              "text": "It matches: it adds the rows, with the total first."
+            }
+          ],
+          "right": "3 + 4 = 7. It adds the number of rows and the number in a row, not the things in the array.",
+          "pic": {
+            "kind": "array",
+            "t": "star",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 3 rows of 4 desks and 4 more desks. Which addition sentence shows how many desks there are?",
+          "answer": "4 + 4 + 4 + 4 = 16",
+          "wrong": [
+            {
+              "option": "4 + 4 + 4 + 4 = 17",
+              "text": "4 + 4 + 4 + 4 = 16, not 17."
+            },
+            {
+              "option": "3 + 4 + 4 = 11",
+              "text": "That adds the number of rows and the number in a row. 3 rows of 4 is 4 + 4 + 4."
+            },
+            {
+              "option": "4 + 4 + 4 = 12",
+              "text": "That leaves out the 4 more."
+            }
+          ],
+          "right": "4 + 4 + 4 + 4 = 16. 3 rows of 4 and 4 more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two addition sentences both match the array?",
+          "answer": "3 + 3 + 3 + 3 + 3 = 15 and 5 + 5 + 5 = 15",
+          "wrong": [
+            {
+              "option": "3 + 3 + 3 + 3 + 3 = 15 and 5 + 5 + 5 + 5 = 20",
+              "text": "The second one adds 4 columns, but there are 3."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 + 3 = 16 and 5 + 5 + 5 = 15",
+              "text": "The first one is not true: 3 + 3 + 3 + 3 + 3 = 15."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 + 3 + 3 = 18 and 5 + 5 + 5 = 15",
+              "text": "The first one adds 6 rows, but there are 5."
+            }
+          ],
+          "right": "3 + 3 + 3 + 3 + 3 = 15 and 5 + 5 + 5 = 15. The rows and the columns give the same total, 15.",
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 5,
+            "cols": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 4 rows and 20 hearts in all. Which addition sentence adds its rows?",
+          "answer": "5 + 5 + 5 + 5 = 20",
+          "wrong": [
+            {
+              "option": "6 + 6 + 6 + 6 = 24",
+              "text": "That makes 24, not 20: each row has 5."
+            },
+            {
+              "option": "4 + 4 + 4 + 4 + 4 = 20",
+              "text": "That adds the columns: it has 5 numbers, but there are 4 rows."
+            },
+            {
+              "option": "4 + 4 + 4 + 4 = 16",
+              "text": "That makes 16, not 20: each row has 5."
+            }
+          ],
+          "right": "5 + 5 + 5 + 5 = 20. 4 rows of 5 make 20."
+        }
+      ]
+    }
+  ]
+}

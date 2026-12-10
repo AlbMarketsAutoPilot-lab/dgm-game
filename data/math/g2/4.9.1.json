@@ -1,0 +1,157 @@
+{
+  "id": "g2-4.9.1",
+  "number": "4.9.1",
+  "name": "Write the addition sentence - sums to 99",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition sentences",
+      "text": "Write the parts with + between them, then =, then the whole. A story where some are taken can still have an addition sentence: what is left and what was taken make what there was. Check that it is true."
+    },
+    {
+      "heading": "Example",
+      "text": "46 kept and 46 taken: 46 + 46 = **92** were there."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea finds 49 beads on Monday and 17 on Tuesday. How many beads does Lea find in all? Which addition sentence tells the story?",
+          "answer": "49 + 17 = 66",
+          "wrong": [
+            {
+              "option": "49 + 17 = 76",
+              "text": "49 + 17 = 66, not 76."
+            },
+            {
+              "option": "49 + 17 = 67",
+              "text": "49 + 17 = 66, not 67."
+            },
+            {
+              "option": "49 + 17 = 56",
+              "text": "The ones make a new ten: 49 + 17 = 66, not 56."
+            }
+          ],
+          "right": "49 + 17 = 66. Put both days together: 49 + 17 = 66."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition sentence describes the bar diagram?",
+          "answer": "35 + 27 = 62",
+          "wrong": [
+            {
+              "option": "35 + 27 = 63",
+              "text": "35 + 27 = 62, not 63."
+            },
+            {
+              "option": "35 + 37 = 72",
+              "text": "The bar diagram shows 27, not 37."
+            },
+            {
+              "option": "35 + 27 = 52",
+              "text": "35 + 27 = 62, not 52."
+            }
+          ],
+          "right": "35 + 27 = 62. 35 + 27 = 62.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              35,
+              27
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some paper boats were in a basket. Lea took 13 of them. Now 59 are left in the basket. How many paper boats were in the basket at first? Which addition sentence tells the story?",
+          "answer": "59 + 13 = 72",
+          "wrong": [
+            {
+              "option": "59 + 13 = 82",
+              "text": "59 + 13 = 72, not 82."
+            },
+            {
+              "option": "59 + 13 = 62",
+              "text": "The ones make a new ten: 59 + 13 = 72, not 62."
+            },
+            {
+              "option": "72 − 13 = 59",
+              "text": "That is a subtraction sentence; the question asks for an addition sentence."
+            }
+          ],
+          "right": "59 + 13 = 72. Put back the 13 taken: 59 + 13 = 72."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 64 books. Sam has 18 fewer books than Lea. How many books does Lea have? Tao writes 64 − 18 = 46. Which addition sentence is right?",
+          "answer": "64 + 18 = 82",
+          "wrong": [
+            {
+              "option": "64 + 18 = 92",
+              "text": "64 + 18 = 82, not 92."
+            },
+            {
+              "option": "64 + 18 = 83",
+              "text": "64 + 18 = 82, not 83."
+            },
+            {
+              "option": "64 + 18 = 72",
+              "text": "The ones make a new ten: 64 + 18 = 82, not 72."
+            }
+          ],
+          "right": "64 + 18 = 82. Lea has 18 more than Sam: 64 + 18 = 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 34 marbles. Tao has 14 more marbles than Ana. How many marbles do they have in all? Which addition sentence shows how many they have in all?",
+          "answer": "34 + 34 + 14 = 82",
+          "wrong": [
+            {
+              "option": "34 + 34 + 14 = 72",
+              "text": "The ones make a new ten: 34 + 34 + 14 = 82, not 72."
+            },
+            {
+              "option": "34 + 34 + 14 = 83",
+              "text": "34 + 34 + 14 = 82, not 83."
+            },
+            {
+              "option": "34 + 34 + 14 = 92",
+              "text": "34 + 34 + 14 = 82, not 92."
+            }
+          ],
+          "right": "34 + 34 + 14 = 82. Two steps: Tao has 34 + 14 = 48, then add Ana's 34: 34 + 34 + 14 = 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea reads 32 pages on Monday, 26 on Tuesday and 22 on Wednesday. How many pages does Lea read in all? Which addition sentence tells the story?",
+          "answer": "32 + 26 + 22 = 80",
+          "wrong": [
+            {
+              "option": "32 + 26 = 58",
+              "text": "That leaves out the 22."
+            },
+            {
+              "option": "32 + 26 + 22 = 70",
+              "text": "The ones make a new ten: 32 + 26 + 22 = 80, not 70."
+            },
+            {
+              "option": "32 + 26 + 22 = 90",
+              "text": "32 + 26 + 22 = 80, not 90."
+            }
+          ],
+          "right": "32 + 26 + 22 = 80. Add the three days: 32 + 26 + 22 = 80."
+        }
+      ]
+    }
+  ]
+}

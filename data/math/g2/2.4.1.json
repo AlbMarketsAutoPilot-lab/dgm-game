@@ -1,0 +1,224 @@
+{
+  "id": "g2-2.4.1",
+  "number": "2.4.1",
+  "name": "Identify repeated addition for arrays - sums to 25",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has rows going across and columns going down. Each row has the same number. Add that number once for each row to find the total; never add the rows to the number in a row."
+    },
+    {
+      "heading": "Hidden and new rows",
+      "text": "A row under a card still counts: every row has the same number. A new row adds one more of that number, not 1."
+    },
+    {
+      "heading": "Example",
+      "text": "4 rows of 7 hearts: 7 + 7 + 7 + 7 = **28**. 3 rows of 9 is 27: fewer, though it has longer rows."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each row is one number. Which array shows 3 + 3 + 3?",
+          "answer": "3 rows of 3",
+          "wrong": [
+            {
+              "option": "3 rows of 2",
+              "text": "Its rows show 2 + 2 + 2, not 3 + 3 + 3."
+            },
+            {
+              "option": "3 rows of 4",
+              "text": "Its rows show 4 + 4 + 4, not 3 + 3 + 3."
+            },
+            {
+              "option": "4 rows of 3",
+              "text": "Its rows show 3 + 3 + 3 + 3, not 3 + 3 + 3."
+            }
+          ],
+          "right": "3 rows of 3. 3 rows with 3 in each: 3 + 3 + 3.",
+          "optionPics": {
+            "3 rows of 3": {
+              "kind": "array",
+              "t": "circle",
+              "rows": 3,
+              "cols": 3
+            },
+            "3 rows of 2": {
+              "kind": "array",
+              "t": "circle",
+              "rows": 3,
+              "cols": 2
+            },
+            "3 rows of 4": {
+              "kind": "array",
+              "t": "circle",
+              "rows": 3,
+              "cols": 4
+            },
+            "4 rows of 3": {
+              "kind": "array",
+              "t": "circle",
+              "rows": 4,
+              "cols": 3
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many rows are there, and how many are in each row?",
+          "answer": "4 rows of 4",
+          "wrong": [
+            {
+              "option": "4 rows of 3",
+              "text": "Count one row again: it has 4."
+            },
+            {
+              "option": "3 rows of 4",
+              "text": "Count the rows again: there are 4."
+            },
+            {
+              "option": "5 rows of 4",
+              "text": "Count the rows again: there are 4."
+            }
+          ],
+          "right": "4 rows of 4. Each row goes across and has 4.",
+          "pic": {
+            "kind": "array",
+            "t": "heart",
+            "rows": 4,
+            "cols": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana says the array shows 4 + 4 + 4 + 4. What did Ana do wrong?",
+          "answer": "Ana counted one too many in each row",
+          "wrong": [
+            {
+              "option": "Ana added the rows and the number in a row",
+              "text": "The array has 4 rows of 3: 3 + 3 + 3 + 3. 4 + 4 + 4 + 4 has 4 in each row."
+            },
+            {
+              "option": "Ana left out a row",
+              "text": "The array has 4 rows of 3: 3 + 3 + 3 + 3. 4 + 4 + 4 + 4 has 4 in each row."
+            },
+            {
+              "option": "Ana added one row too many",
+              "text": "The array has 4 rows of 3: 3 + 3 + 3 + 3. 4 + 4 + 4 + 4 has 4 in each row."
+            }
+          ],
+          "right": "Ana counted one too many in each row. The array has 4 rows of 3: 3 + 3 + 3 + 3 = 12.",
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each column is one number. Which array shows 3 + 3 + 3?",
+          "answer": "3 rows of 3",
+          "wrong": [
+            {
+              "option": "3 rows of 2",
+              "text": "Its columns show 3 + 3, not 3 + 3 + 3."
+            },
+            {
+              "option": "3 rows of 4",
+              "text": "Its columns show 3 + 3 + 3 + 3, not 3 + 3 + 3."
+            },
+            {
+              "option": "2 rows of 3",
+              "text": "Its columns show 2 + 2 + 2, not 3 + 3 + 3."
+            }
+          ],
+          "right": "3 rows of 3. 3 columns with 3 in each: 3 + 3 + 3.",
+          "optionPics": {
+            "3 rows of 3": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 3,
+              "cols": 3
+            },
+            "3 rows of 2": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 3,
+              "cols": 2
+            },
+            "3 rows of 4": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 3,
+              "cols": 4
+            },
+            "2 rows of 3": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 2,
+              "cols": 3
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each row has the same number. A card covers 2 rows. How many mooncakes are there in all?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "There are 3 + 2 = 5 rows, not 6."
+            },
+            {
+              "option": "9",
+              "text": "That counts only the rows you can see: 2 more are under the card."
+            },
+            {
+              "option": "14",
+              "text": "3 + 3 + 3 + 3 + 3 = 15, not 14."
+            }
+          ],
+          "right": "15. 3 rows + 2 under the card = 5 rows of 3: 3 + 3 + 3 + 3 + 3 = 15.",
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 5,
+            "cols": 3,
+            "cover": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 2 rows of 4 beads. Kai has 5 rows of 3 beads. Who has more beads, and how many more?",
+          "answer": "Kai, 7 more",
+          "wrong": [
+            {
+              "option": "Kai, 8 more",
+              "text": "Ana has 4 + 4 = 8, Kai has 3 + 3 + 3 + 3 + 3 = 15: 15 − 8 = 7."
+            },
+            {
+              "option": "Ana, 7 more",
+              "text": "Ana has 4 + 4 = 8, Kai has 3 + 3 + 3 + 3 + 3 = 15. More rows or longer rows is not always more."
+            },
+            {
+              "option": "Kai, 6 more",
+              "text": "Ana has 4 + 4 = 8, Kai has 3 + 3 + 3 + 3 + 3 = 15: 15 − 8 = 7."
+            }
+          ],
+          "right": "Kai, 7 more. Ana has 4 + 4 = 8, Kai has 3 + 3 + 3 + 3 + 3 = 15, and 15 − 8 = 7."
+        }
+      ]
+    }
+  ]
+}

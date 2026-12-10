@@ -1,0 +1,154 @@
+{
+  "id": "g2-10.4.2",
+  "number": "10.4.2",
+  "name": "Break apart a three-digit number to add",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break apart to add",
+      "text": "Break apart the number you add into its hundreds, tens and ones, and add one part at a time: the hundreds, then the tens, then the ones. Each part is worth its place: 3 hundreds is 300, 4 tens is 40. When the tens pass 9, the hundreds digit goes up; when the ones pass 9, the tens digit goes up. To make the next hundred first, take from the number you add what the first number needs, then add the rest."
+    },
+    {
+      "heading": "Example",
+      "text": "176 + 248: add 2 hundreds to 376, then 4 tens to 416, then 8 ones to **424 at the end**. Or 24 of 248 make 200, and 224 is left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "243 + 151 = 243 + 100 + 50 + ___",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "151 has 1 one, worth 1. 243 + 151 = 394, but 243 + 100 + 50 + 10 = 403."
+            },
+            {
+              "option": "5",
+              "text": "5 is the tens digit; the ones part is 1. 243 + 151 = 394, but 243 + 100 + 50 + 5 = 398."
+            },
+            {
+              "option": "4",
+              "text": "That is the ones digit of the sum. 243 + 151 = 394, but 243 + 100 + 50 + 4 = 397."
+            }
+          ],
+          "right": "1. 151 is 1 hundred, 5 tens and 1 one: 100, 50 and 1. 243 + 151 = 394 and 243 + 100 + 50 + 1 = 394: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "243 + 255 = 243 + ___ + 50 + 5",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the digit; it is worth 200. 243 + 255 = 498, but 243 + 2 + 50 + 5 = 300."
+            },
+            {
+              "option": "20",
+              "text": "The 2 is in the hundreds place: 200. 243 + 255 = 498, but 243 + 20 + 50 + 5 = 318."
+            },
+            {
+              "option": "255",
+              "text": "255 is the whole number; the blank is its hundreds part. 243 + 255 = 498, but 243 + 255 + 50 + 5 = 553."
+            }
+          ],
+          "right": "200. 255 is 2 hundreds, 5 tens and 5 ones: 200, 50 and 5. 243 + 255 = 498 and 243 + 200 + 50 + 5 = 498: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add 165 to 393 in steps: first 100, then 60, then 5. Where are you after adding 60?",
+          "answer": "553",
+          "wrong": [
+            {
+              "option": "453",
+              "text": "The tens make a new hundred. 393 + 100 = 493. Then 60 more: the tens pass 9, so 553."
+            },
+            {
+              "option": "558",
+              "text": "558 is after the last step, the 5. 393 + 100 = 493. Then 60 more: the tens pass 9, so 553."
+            },
+            {
+              "option": "493",
+              "text": "That is before the 60. 393 + 100 = 493. Then 60 more: the tens pass 9, so 553."
+            }
+          ],
+          "right": "553. 393 + 100 = 493. Then 60 more: the tens pass 9, so 553.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which way breaks apart 137 to add it to 322?",
+          "answer": "322 + 100 + 30 + 7",
+          "wrong": [
+            {
+              "option": "322 + 100 + 70 + 3",
+              "text": "The tens and the ones are swapped. 137 is 100, 30 and 7."
+            },
+            {
+              "option": "322 + 10 + 30 + 7",
+              "text": "The 1 is 1 hundred, worth 100. 137 is 100, 30 and 7."
+            },
+            {
+              "option": "322 + 100 + 3 + 7",
+              "text": "The 3 is 3 tens, worth 30. 137 is 100, 30 and 7."
+            }
+          ],
+          "right": "322 + 100 + 30 + 7. 137 is 100, 30 and 7. So 322 + 100 + 30 + 7 = 459."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add 199 to 428: add 100, then 90, then 9. Where do you end?",
+          "answer": "627",
+          "wrong": [
+            {
+              "option": "618",
+              "text": "618 is before the last step, the 9. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            },
+            {
+              "option": "517",
+              "text": "Both new places are left out: 10 ones make a new ten, and 10 tens make a new hundred. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            },
+            {
+              "option": "617",
+              "text": "The ones make 17: that is a new ten. Add it to the tens. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627."
+            }
+          ],
+          "right": "627. Ones: 8 + 9 = 17, a new ten and 7 ones. Tens: 1 + 2 + 9 = 12, a new hundred and 2 tens. Hundreds: 1 + 4 + 1 = 6. So 627.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Make the next hundred: 283 + 181 = 300 + ___",
+          "answer": "164",
+          "wrong": [
+            {
+              "option": "198",
+              "text": "The 17 is taken from 181, not added to it. 283 + 181 = 464, but 300 + 198 = 498."
+            },
+            {
+              "option": "181",
+              "text": "17 of 181 is already in 300. 283 + 181 = 464, but 300 + 181 = 481."
+            },
+            {
+              "option": "17",
+              "text": "17 makes the hundred; the blank is the rest of 181. 283 + 181 = 464, but 300 + 17 = 317."
+            }
+          ],
+          "right": "164. 283 needs 17 more to make 300. Take that 17 from 181: 164 is left. 283 + 181 = 464 and 300 + 164 = 464: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

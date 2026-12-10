@@ -1,0 +1,152 @@
+{
+  "id": "g2-1.6.4",
+  "number": "1.6.4",
+  "name": "Fact families",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fact families",
+      "text": "Two parts and their whole make a fact family: two additions and two subtractions. The whole is the greatest number. A double has only two facts, because its two parts are the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A family has 21 and 26, and 26 is the greatest: the third number is **5**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three facts of a fact family: 3 + 9 = 12, 9 + 3 = 12, 12 − 9 = 3. Which fact is missing?",
+          "answer": "12 − 3 = 9",
+          "wrong": [
+            {
+              "option": "12 − 3 = 10",
+              "text": "It is false: 12 − 3 = 9, not 10."
+            },
+            {
+              "option": "12 + 3 = 15",
+              "text": "It uses 15: the family's numbers are 3, 9 and 12."
+            },
+            {
+              "option": "9 − 3 = 6",
+              "text": "It is true, but it uses 6: the family's numbers are 3, 9 and 12."
+            }
+          ],
+          "right": "12 − 3 = 9. A fact family of 3, 9 and 12 has two additions and two subtractions; this one is not in the list."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A fact family has the numbers 6 and 13. 13 is the greatest. What is the third number?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "13 is the greatest, so it is the whole: take 6 away, do not add."
+            },
+            {
+              "option": "8",
+              "text": "6 + 8 = 14, not 13."
+            },
+            {
+              "option": "6",
+              "text": "6 + 6 = 12, not 13."
+            }
+          ],
+          "right": "7. 6 + 7 = 13, so the family is 6, 7 and 13.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A fact family has the numbers 5 and 9, and one number greater than both. What is it?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is less than 5 and 9: the greatest number is the whole."
+            },
+            {
+              "option": "15",
+              "text": "5 + 9 = 14, not 15."
+            },
+            {
+              "option": "13",
+              "text": "5 + 9 = 14, not 13."
+            }
+          ],
+          "right": "14. The greatest number of a fact family is the whole: 5 + 9 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three facts of a fact family: 14 − 6 = 8, 14 − 8 = 6, 8 + 6 = 14. Which fact is missing?",
+          "answer": "6 + 8 = 14",
+          "wrong": [
+            {
+              "option": "8 − 6 = 2",
+              "text": "It is true, but it uses 2: the family's numbers are 6, 8 and 14."
+            },
+            {
+              "option": "6 + 8 = 15",
+              "text": "It is false: 6 + 8 = 14, not 15."
+            },
+            {
+              "option": "14 + 6 = 20",
+              "text": "It uses 20: the family's numbers are 6, 8 and 14."
+            }
+          ],
+          "right": "6 + 8 = 14. A fact family of 6, 8 and 14 has two additions and two subtractions; this one is not in the list."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fact family has only two facts?",
+          "answer": "6, 6, 12",
+          "wrong": [
+            {
+              "option": "5, 7, 12",
+              "text": "5 and 7 are different, so there are four facts: 5 + 7, 7 + 5, 12 − 5 and 12 − 7."
+            },
+            {
+              "option": "5, 8, 13",
+              "text": "5 and 8 are different, so there are four facts: 5 + 8, 8 + 5, 13 − 5 and 13 − 8."
+            },
+            {
+              "option": "4, 8, 12",
+              "text": "4 and 8 are different, so there are four facts: 4 + 8, 8 + 4, 12 − 4 and 12 − 8."
+            }
+          ],
+          "right": "6, 6, 12. 6 + 6 = 12 and 12 − 6 = 6: turning them around gives the same facts."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A fact family has the numbers 9 and 16. 16 is the greatest. What is the third number?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "16 is the greatest, so it is the whole: take 9 away, do not add."
+            },
+            {
+              "option": "8",
+              "text": "9 + 8 = 17, not 16."
+            },
+            {
+              "option": "6",
+              "text": "9 + 6 = 15, not 16."
+            }
+          ],
+          "right": "7. 9 + 7 = 16, so the family is 9, 7 and 16.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

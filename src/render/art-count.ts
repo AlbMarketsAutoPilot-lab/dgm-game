@@ -4,15 +4,17 @@
 // Owner, 30 Nov 2026: each lantern colour has its own shape too (red round, yellow tall, green wide), so colour is never
 // alone and children who cannot tell red from green can still count.
 import { A, C, INK, S, S2 } from "./art-kit";
-import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
+import { geo, geoMany, peri, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
-import { place } from "./art-place";
+import { place, place2, placeSub } from "./art-place";
+import { bar, barCmp, col, io, nline, open } from "./art-g2";
+import { bars, lplot, table } from "./art-data";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
-import { clock, coins, digital, type Coin } from "./art-time";
-import { fill, heights, lengths, measure, measure2, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
+import { cash, clock, coins, digital, type Coin } from "./art-time";
+import { fill, heights, lengths, measure, measure2, ruler, scale, tape, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
 export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
 export type LanternColour = "red" | "yellow" | "green";
@@ -35,6 +37,7 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  * - chart: the numbers 1 to 20 (or to `to`: 30, 50, 100) in rows of 10, `hide` shown as empty boxes, `mark` shaded (Topic 9, 11);
  * - frame with 30 cells: three ten frames (Topic 11);
  * - blocks: base-ten blocks, `tens` rods of 10 cubes and `ones` single cubes (`slots`: room for that many rods) (Topic 11);
+ *   `broke` (Grade 2 Topic 6): that many more rods, each broken into 10 single cubes inside a dashed outline;
  * - tenRows: n things in rows of ten, each row on its own strip (`rows`: room for that many rows) (Topic 11);
  * - flat, solid, object, shapes, shelf, depth: the shapes of Topic 12 (art-shapes.ts): one flat shape, one solid shape,
  *   one thing from the real world, flat and solid shapes mixed, a shelf (rows from the top), pairs on a table (front, back);
@@ -42,7 +45,13 @@ export type CubeColour = "red" | "blue" | "yellow" | "green";
  *   with sticks, small cubes built into a solid;
  * - lengths, heights, fill, scale, measure: Topic 14 (art-measure.ts): things in rows from a start line, things standing
  *   (one may stand on a box), containers with their cups, a balance scale, a thing measured with clips or cubes;
- * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9). */
+ * - ruler: an inch or centimeter ruler to `to` (Grade 2 Topic 12, art-measure.ts) with `items` above it, each from `from`
+ *   for `len` units, dashed lines down from its ends;
+ * - line: a number line from `from` to `to`, numbers written under `labels`, an empty box under `box` (Topic 9);
+ * - pairs: n things put in pairs (Grade 2 Topic 2): two rows, each pair one above the other on its own tile, the one left
+ *   over (an odd number) alone at the end;
+ * - array: an array (Grade 2 Topic 2): `rows` rows of `cols` things, in straight rows and columns; `cover`: that many of
+ *   the last rows hidden under a paper card. */
 export type CountPic =
   | { kind: "frame"; cells: (Thing | null)[] }
   | { kind: "strings"; rows: LanternColour[][] }
@@ -52,13 +61,13 @@ export type CountPic =
   | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean }
   | { kind: "one"; t: Thing; big?: boolean }
   | { kind: "venn"; items: { t: Thing; big: boolean }[] }
-  | { kind: "graph"; rows: [Thing, number][] }
+  | { kind: "graph"; rows: [Thing, number][]; key?: boolean }
   | { kind: "tally"; rows: [Thing, number][]; numbers?: boolean; hide?: number }
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
   | { kind: "trainAway"; n: number; k: number; colour: CubeColour }
   | { kind: "chart"; hide: number[]; mark: number[]; to?: number; from?: number; ask?: number }
-  | { kind: "blocks"; tens: number; ones: number; slots?: number; away?: number }
+  | { kind: "blocks"; tens: number; ones: number; slots?: number; away?: number; awayOnes?: number; broke?: number }
   | { kind: "blocks2"; a: [number, number]; b: [number, number]; op?: "+" }
   | { kind: "tenRows"; t: Thing; n: number; rows?: number; counts?: number[] }
   | { kind: "skip"; t: Thing; size: 2 | 5 | 10; n: number }
@@ -78,11 +87,16 @@ export type CountPic =
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
+  | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[] }
+  | { kind: "tape"; unit: "in" | "cm"; from: number; to: number; items: { t: LenThing; from: number; len: number }[] }
+  | { kind: "peri"; pts: [number, number][]; labels: string[]; c: number }
+  | { kind: "nline"; from: number; to: number; start: number; steps: number[]; end?: boolean; askStep?: number }
   | { kind: "clock"; hour: number; minute: number; nums?: "quarter"; hide?: "hour" | "minute" }
   | { kind: "digital"; h: number; m: number }
   | { kind: "coins"; list: Coin[] }
+  | { kind: "cash"; bills: number[]; coins?: Coin[] }
   | { kind: "geo"; shape: GeoShape }
-  | { kind: "geoMany"; items: GeoShape[]; letters?: boolean; grid?: boolean }
+  | { kind: "geoMany"; items: GeoShape[]; letters?: boolean; grid?: boolean; two?: boolean }
   | { kind: "venn2"; left: string; right: string; items: VennItem[] }
   | { kind: "tiles"; pieces: Piece[]; apart?: boolean; gap?: number }
   | { kind: "stack"; items: SolidKind[]; side?: boolean }
@@ -90,8 +104,21 @@ export type CountPic =
   | { kind: "share"; s: Share }
   | { kind: "shares"; items: Share[] }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
-  | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number }
-  | { kind: "hops"; start: number; n: number; back?: boolean; to?: number };
+  | { kind: "place2"; a: [number, number, number]; b: [number, number, number] }
+  | { kind: "placeSub"; a: [number, number, number]; away: [number, number, number]; brk?: [boolean, boolean] }
+  | { kind: "line"; from: number; to: number; labels: number[]; box: number; dot?: number; by?: number }
+  | { kind: "hops"; start: number; n: number; back?: boolean; to?: number }
+  | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
+  | { kind: "bar"; parts: number[]; ask: number }
+  | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
+  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" }
+  | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"]; carryH?: number | "?" }
+  | { kind: "pairs"; t: Thing; n: number }
+  | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number }
+  | { kind: "groups"; t: Thing; sizes: number[]; loose?: number; wrap?: number }
+  | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
+  | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
+  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -380,8 +407,8 @@ function venn(items: { t: Thing; big: boolean }[]): string {
 }
 
 /** A picture graph: one row per kind, its picture at the start, then one picture per thing, lined up in columns. */
-function graph(rows: [Thing, number][]): string {
-  const cols = Math.max(6, ...rows.map(([, n]) => n)), cw = 40, lw = 58, W = lw + cols * cw + 16, H = rows.length * 50 + 16;
+function graph(rows: [Thing, number][], key = false): string {
+  const cols = Math.max(6, ...rows.map(([, n]) => n)), cw = 40, lw = 58, W = lw + cols * cw + 16, H = rows.length * 50 + 16 + (key ? 34 : 0);
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   rows.forEach(([t, n], ri) => {
     const y = 8 + ri * 50;
@@ -389,7 +416,9 @@ function graph(rows: [Thing, number][]): string {
     for (let c = 0; c < cols; c++) s += `<rect x="${lw + 8 + c * cw}" y="${y}" width="${cw - 2}" height="44" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
     for (let c = 0; c < n; c++) s += thing(t, lw + 8 + c * cw + (cw - 2) / 2, y + 22, 0.82, ri * 20 + c + 1);
   });
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
+  // Grade 2 Topic 15: the key under the graph (each picture is one vote)
+  if (key) s += `<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="19" font-weight="600" fill="${INK}">Key: each picture = 1 vote</text>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph${key ? ", each picture 1 vote" : ""}: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
 }
 
 /** A tally chart (Grade 1): one row per kind, its picture at the start, then its tally marks (four strokes and a fifth
@@ -476,23 +505,35 @@ function chart(hide: number[], mark: number[], to = 20, from = 1, ask?: number):
 }
 
 /** Base-ten blocks: rods of 10 small cubes standing side by side, then the single cubes in two columns. `away` (Grade 1
- * Topic 11: taking away tens): the last rods are faded and crossed out with a red slash each. */
-function blocks(tens: number, ones: number, slots?: number, away = 0): string {
-  const c = 12, d = 4, rw = 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + (ones || slots !== undefined ? 70 : 24) + 16;
+ * Topic 11: taking away tens): the last rods are faded and crossed out with a red slash each; `awayOnes` (Grade 2 Topic 5:
+ * taking away tens and ones) the last single cubes too. `broke` (Grade 2 Topic 6: regrouping): that many rods more, each
+ * broken into 10 single cubes (two columns of 5 inside a dashed outline, between the rods and the single cubes); cubes
+ * taken away come from the single cubes first, then from the broken rod. */
+function blocks(tens: number, ones: number, slots?: number, away = 0, awayOnes = 0, broke = 0): string {
+  const c = 12, d = 4, rw = 22, gw = 2 * c + d + 22, H = 10 * c + 44, room = slots ?? tens, W = Math.max(room, tens) * rw + broke * gw + (ones || slots !== undefined ? 70 : 24) + 16;
   const [f, hi, lo] = CUBE.blue;
   const small = (x: number, y: number, top: boolean) => (top ? `<path d="M${x} ${y}l${d} ${-d}h${c}l${-d} ${d}z" fill="${hi}" ${S2} stroke-width="1.2"/>` : "")
     + `<path d="M${x + c} ${y}l${d} ${-d}v${c}l${-d} ${d}z" fill="${lo}" ${S2} stroke-width="1.2"/><rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${f}" ${S2} stroke-width="1.2"/>`;
+  const cross = (x: number, y: number) => { const x0 = x - 3, y0 = y - d - 3, x1 = x0 + c + d + 6, y1 = y0 + c + d + 6; return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>`; };
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   for (let r = 0; r < tens; r++) for (let i = 9; i >= 0; i--) s += small(16 + r * rw, 22 + i * c, i === 0);
   for (let r = tens - away; r < tens; r++) {
     const x0 = 16 + r * rw - 2, x1 = x0 + c + d + 4, y0 = 22 - d - 2, y1 = 22 + 10 * c + 2;
     s += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fffaf0" opacity=".5"/><path d="M${x0} ${y1}L${x1} ${y0}" stroke="#c0392b" stroke-width="3.6" stroke-linecap="round"/>`;
   }
-  const ox = 16 + Math.max(room, tens) * rw + 16;
+  const bx = 16 + Math.max(room, tens) * rw + 6, ox = bx + broke * gw + 10, fromBroke = Math.max(0, awayOnes - ones);
+  // each broken rod: its 10 cubes in two columns of 5, apart, inside a dashed outline (they were one ten)
+  for (let g = 0; g < broke; g++) {
+    const x = bx + g * gw;
+    s += `<rect x="${x}" y="${22 - d - 7}" width="${gw - 2}" height="${10 * c + d + 14}" rx="7" fill="none" stroke="#8a7bb0" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+    for (let i = 0; i < 10; i++) s += small(x + 6 + (i % 2) * (c + 8), 22 + 10 * c - c - Math.floor(i / 2) * (2 * c + 1), true);
+    if (g === broke - 1) for (let i = 10 - Math.min(10, fromBroke); i < 10; i++) s += cross(x + 6 + (i % 2) * (c + 8), 22 + 10 * c - c - Math.floor(i / 2) * (2 * c + 1));
+  }
   // the single cubes apart from each other (two columns, from the bottom), so they never look like a rod
   for (let i = 0; i < ones; i++) s += small(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13), true);
+  for (let i = ones - Math.min(ones, awayOnes); i < ones; i++) s += cross(ox + (i % 2) * (c + 14), 22 + 10 * c - c - Math.floor(i / 2) * (c + 13));
   s += `<path d="M10 ${H - 11}H${W - 10}" stroke="#d8c8a8" stroke-width="2" stroke-linecap="round"/>`;
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes and ${ones} ${ones === 1 ? "cube" : "cubes"}${away ? `, ${away} ${away === 1 ? "rod" : "rods"} crossed out` : ""}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${tens} ${tens === 1 ? "rod" : "rods"} of ten cubes${broke ? `, ${broke === 1 ? "1 rod" : `${broke} rods`} broken into 10 cubes` : ""} and ${ones} ${ones === 1 ? "cube" : "cubes"}${away ? `, ${away} ${away === 1 ? "rod" : "rods"} crossed out` : ""}${awayOnes ? `, ${awayOnes} ${awayOnes === 1 ? "cube" : "cubes"} crossed out` : ""}.">${s}</svg>`;
 }
 
 /** Two sets of base-ten blocks side by side (Grade 1: comparing with >, < and =), an empty box between them for the
@@ -549,16 +590,73 @@ function skipGroups(t: Thing, size: 2 | 5 | 10, n: number): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${n} groups of ${size} ${NAME[t][1]}.">${s}</svg>`;
 }
 
-/** A number line from `from` to `to`: a tick for each number, the numbers of `labels` written under their ticks, an
- * empty box under the tick of `box` (none when it is off the line), a gold dot on `dot` (Grade 1: the nearest ten). */
-function line(from: number, to: number, labels: number[], box: number, dot?: number): string {
-  const step = 34, W = (to - from) * step + 76, H = 92, y = 34, x = (n: number) => 38 + (n - from) * step;
+/** Things put in pairs (Grade 2, even and odd): each pair one above the other on a tile, the one left over alone. */
+function pairs(t: Thing, n: number): string {
+  const cell = 40, cols = Math.ceil(n / 2), W = Math.max(5, cols) * cell + 24, H = 2 * 46 + 26, x0 = W / 2 - (cols * cell) / 2;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let j = 0; j < cols; j++) {
+    const x = x0 + j * cell + cell / 2;
+    if (2 * j + 1 < n) s += `<rect x="${x - cell / 2 + 3}" y="9" width="${cell - 6}" height="${H - 18}" rx="9" fill="#f2e6c8" stroke="#c9b48a" stroke-width="1.3"/>`;
+    s += thing(t, x, 13 + 23, 0.98, 2 * j);
+    if (2 * j + 1 < n) s += thing(t, x, 13 + 46 + 23, 0.98, 2 * j + 1);
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${n} ${NAME[t][n === 1 ? 0 : 1]} in pairs${n % 2 ? ", one left over" : ""}.">${s}</svg>`;
+}
+
+/** An array: `rows` rows of `cols` things in straight rows and columns (each row on a soft strip, so rows read first);
+ * the last `cover` rows hidden under a paper card. */
+/** Equal (or unequal) groups (Grade 2 Topic 16): each group on its own tray, the things in a small grid on it; `loose`
+ * things lie in a row under the trays, in no group. Trays stand in one row up to 4, then in two rows; `wrap`: at most
+ * that many trays in a row (answers in small boxes). */
+function groups(t: Thing, sizes: number[], loose = 0, wrap = 0): string {
+  const m = Math.max(1, ...sizes), gc = m <= 4 ? 2 : 3, gr = Math.ceil(m / gc), cell = 33, gw = gc * cell + 14, gh = gr * cell + 14, gap = 14;
+  const k = sizes.length, per = wrap ? Math.min(k, wrap) : k <= 4 ? k : Math.ceil(k / 2), rows = Math.ceil(k / per), lw = Math.min(loose, 10) * cell;
+  const W = Math.max(per * gw + (per - 1) * gap, lw, 4 * cell) + 28, H = rows * gh + (rows - 1) * gap + (loose ? cell + 16 : 0) + 24;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  let n = 0;
+  sizes.forEach((z, g) => {
+    const r = Math.floor(g / per), inRow = r < rows - 1 ? per : k - per * (rows - 1), x0 = W / 2 - (inRow * gw + (inRow - 1) * gap) / 2 + (g % per) * (gw + gap), y0 = 12 + r * (gh + gap);
+    s += `<rect x="${x0 + 2}" y="${y0 + 4}" width="${gw}" height="${gh}" rx="16" fill="#2b12481c"/><rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" rx="16" fill="#f2e6c8" stroke="#b89c6a" stroke-width="1.6"/>`
+      + `<rect x="${x0 + 5}" y="${y0 + 5}" width="${gw - 10}" height="${gh - 10}" rx="12" fill="none" stroke="#d9c69c" stroke-width="1.1"/>`;
+    const zr = Math.ceil(z / gc);
+    for (let i = 0; i < z; i++) {
+      const rr = Math.floor(i / gc), inR = rr < zr - 1 ? gc : z - gc * (zr - 1), c = i % gc;
+      s += thing(t, x0 + gw / 2 + (c - (inR - 1) / 2) * cell, y0 + gh / 2 + (rr - (zr - 1) / 2) * cell, 0.82, n++);
+    }
+  });
+  if (loose) { const y = 12 + rows * gh + (rows - 1) * gap + 8 + cell / 2, x0 = W / 2 - lw / 2; for (let i = 0; i < loose; i++) s += thing(t, x0 + cell / 2 + i * cell, y, 0.82, n++); }
+  const same = sizes.every((z) => z === sizes[0]);
+  const label = `${k} ${k === 1 ? "group" : "groups"} of ${NAME[t][1]}${same ? `, ${sizes[0]} in each` : `: ${sizes.join(", ")}`}${loose ? `, and ${loose} in no group` : ""}.`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+}
+function array(t: Thing, rows: number, cols: number, cover = 0): string {
+  const cell = 46, W = Math.max(4, cols) * cell + 28, H = rows * cell + 22, x0 = W / 2 - (cols * cell) / 2;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (let r = 0; r < rows - cover; r++) {
+    const y = 11 + r * cell;
+    s += `<rect x="${x0 - 4}" y="${y + 3}" width="${cols * cell + 8}" height="${cell - 6}" rx="8" fill="#f2e6c8" opacity=".75"/>`;
+    for (let c = 0; c < cols; c++) s += thing(t, x0 + c * cell + cell / 2, y + cell / 2, 1.08, r * cols + c);
+  }
+  if (cover) { // a paper card over the hidden rows, a little wider than them
+    const y = 11 + (rows - cover) * cell;
+    s += `<rect x="${x0 - 10}" y="${y + 4}" width="${cols * cell + 20}" height="${cover * cell - 2}" rx="7" fill="#2b124826"/><rect x="${x0 - 12}" y="${y}" width="${cols * cell + 20}" height="${cover * cell - 2}" rx="7" fill="#e9d9b6" ${S2}/>`
+      + `<path d="M${x0 - 4} ${y + 9}H${x0 + cols * cell - 4}" stroke="#c9b48a" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round"/>`;
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="An array of ${NAME[t][1]}: ${rows} ${rows === 1 ? "row" : "rows"} of ${cols}${cover ? `, the last ${cover === 1 ? "row" : `${cover} rows`} under a card` : ""}.">${s}</svg>`;
+}
+
+/** A number line from `from` to `to`: a tick for each number (Grade 2 Topic 9: each `by`, 5, 10 or 100), the numbers of
+ * `labels` written under their ticks, an empty box under the tick of `box` (none when it is off the line), a gold dot on
+ * `dot` (Grade 1: the nearest ten). */
+function line(from: number, to: number, labels: number[], box: number, dot?: number, by = 1): string {
+  const step = by > 1 ? 40 : 34, W = ((to - from) / by) * step + 76, H = 92, y = 34, x = (n: number) => 38 + ((n - from) / by) * step;
+  const fs = by > 1 ? Math.max(16, Math.round(W / 20)) : 16; // a long line shrinks on a phone: its labels grow with it
   let s = `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   s += `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
-  for (let n = from; n <= to; n++) {
+  for (let n = from; n <= to; n += by) {
     s += `<path d="M${x(n)} ${y - 8}V${y + 8}" ${S2}/>`;
     if (n === box) s += `<circle cx="${x(n)}" cy="${y}" r="5" fill="${C.gold}" ${S2} stroke-width="1.4"/><rect x="${x(n) - 14}" y="${y + 16}" width="28" height="26" rx="4" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/>`;
-    else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">${n}</text>`;
+    else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
     if (n === dot) s += `<circle cx="${x(n)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   }
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")}${dot !== undefined ? ` and a dot on ${dot}` : ""}${box >= from && box <= to ? " and an empty box" : ""}.">${s}</svg>`;
@@ -644,13 +742,13 @@ export function countPic(p: CountPic): string {
     case "pair": return pair(p.top, p.bottom, p.match);
     case "one": return one(p.t, p.big ?? true);
     case "venn": return venn(p.items);
-    case "graph": return graph(p.rows);
+    case "graph": return graph(p.rows, !!p.key);
     case "tally": return tally(p.rows, p.numbers, p.hide);
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
     case "trainAway": return trainAway(p.n, p.k, p.colour);
     case "chart": return chart(p.hide, p.mark, p.to, p.from, p.ask);
-    case "blocks": return blocks(p.tens, p.ones, p.slots, p.away);
+    case "blocks": return blocks(p.tens, p.ones, p.slots, p.away, p.awayOnes, p.broke);
     case "blocks2": return blocks2(p.a, p.b, p.op === "+");
     case "tenRows": return tenRows(p.t, p.n, p.rows, p.counts);
     case "skip": return skipGroups(p.t, p.size, p.n);
@@ -670,11 +768,16 @@ export function countPic(p: CountPic): string {
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout, p.upto);
     case "measure2": return measure2(p.items, p.unit);
+    case "ruler": return ruler(p.unit, p.to, p.items);
+    case "tape": return tape(p.unit, p.from, p.to, p.items);
+    case "peri": return peri(p.pts, p.labels, p.c);
+    case "nline": return nline(p.from, p.to, p.start, p.steps, !!p.end, p.askStep);
     case "clock": return clock(p.hour, p.minute, p.nums, p.hide);
     case "digital": return digital(p.h, p.m);
     case "coins": return coins(p.list);
+    case "cash": return cash(p.bills, p.coins);
     case "geo": return geo(p.shape);
-    case "geoMany": return geoMany(p.items, p.letters, p.grid);
+    case "geoMany": return geoMany(p.items, p.letters, p.grid, p.two);
     case "venn2": return venn2(p.left, p.right, p.items);
     case "tiles": return tiles(p.pieces, p.apart, p.gap);
     case "stack": return stack(p.items, p.side);
@@ -682,7 +785,20 @@ export function countPic(p: CountPic): string {
     case "share": return share(p.s);
     case "shares": return shares(p.items);
     case "place": return place(p.h, p.t, p.o, p.tall);
-    case "line": return line(p.from, p.to, p.labels, p.box, p.dot);
+    case "place2": return place2(p.a, p.b);
+    case "placeSub": return placeSub(p.a, p.away, p.brk);
+    case "line": return line(p.from, p.to, p.labels, p.box, p.dot, p.by);
     case "hops": return hops(p.start, p.n, !!p.back, p.to ?? 10);
+    case "open": return open(p.start, p.steps, !!p.end, p.askStep, p.hide);
+    case "bar": return bar(p.parts, p.ask);
+    case "barCmp": return barCmp(p.big, p.small, p.ask, p.names);
+    case "io": return io(p.rule, p.ins, p.outs, p.ask, p.op);
+    case "col": return col(p.nums, p.carry, p.below, p.op, p.trade, p.carryH);
+    case "pairs": return pairs(p.t, p.n);
+    case "array": return array(p.t, p.rows, p.cols, p.cover);
+    case "groups": return groups(p.t, p.sizes, p.loose, p.wrap);
+    case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
+    case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
+    case "table": return table(p.head, p.rows, !!p.marks, p.ask);
   }
 }

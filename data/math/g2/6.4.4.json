@@ -1,0 +1,164 @@
+{
+  "id": "g2-6.4.4",
+  "number": "6.4.4",
+  "name": "Subtract two-digit numbers - without regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Comparing differences",
+      "text": "To find the greatest or least difference, or one between two tens, work out each one. A sentence is true only if both sides are the same. The difference and the smaller number make the bigger number; the bigger number take away the difference is the smaller one."
+    },
+    {
+      "heading": "Example",
+      "text": "108 take away 45 is **63**: 6 tens and 3 ones."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 69 − 25?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "Take away the ones too: 9 − 5 = 4."
+            },
+            {
+              "option": "64",
+              "text": "Take away the tens too: 6 − 2 = 4."
+            },
+            {
+              "option": "34",
+              "text": "6 − 2 = 4 tens, 9 − 5 = 4 ones."
+            }
+          ],
+          "right": "44. 6 − 2 = 4 tens, 9 − 5 = 4 ones."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract the ones, then the tens. What number goes in the box?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "Subtract, do not add."
+            },
+            {
+              "option": "28",
+              "text": "Take away the ones too: 8 − 2 = 6."
+            },
+            {
+              "option": "46",
+              "text": "Take away the tens too: 4 − 2 = 2."
+            }
+          ],
+          "right": "26. Ones: 8 − 2 = 6. Tens: 4 − 2 = 2.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              48,
+              22
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which difference is the greatest?",
+          "answer": "73 − 22",
+          "wrong": [
+            {
+              "option": "59 − 26",
+              "text": "59 − 26 = 33, less than 73 − 22 = 51."
+            },
+            {
+              "option": "59 − 17",
+              "text": "59 − 17 = 42, less than 73 − 22 = 51."
+            },
+            {
+              "option": "57 − 22",
+              "text": "57 − 22 = 35, less than 73 − 22 = 51."
+            }
+          ],
+          "right": "73 − 22. 73 − 22 = 51; 59 − 26 = 33, 59 − 17 = 42, 57 − 22 = 35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which difference is between 50 and 60?",
+          "answer": "77 − 25",
+          "wrong": [
+            {
+              "option": "77 − 13",
+              "text": "77 − 13 = 64: not between 50 and 60."
+            },
+            {
+              "option": "44 − 12",
+              "text": "44 − 12 = 32: not between 50 and 60."
+            },
+            {
+              "option": "66 − 21",
+              "text": "66 − 21 = 45: not between 50 and 60."
+            }
+          ],
+          "right": "77 − 25. 77 − 25 = 52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction equation is NOT true?",
+          "answer": "87 − 15 = 73",
+          "wrong": [
+            {
+              "option": "85 − 21 = 64",
+              "text": "This one is true: 85 − 21 = 64."
+            },
+            {
+              "option": "74 − 12 = 62",
+              "text": "This one is true: 74 − 12 = 62."
+            },
+            {
+              "option": "82 − 31 = 51",
+              "text": "This one is true: 82 − 31 = 51."
+            }
+          ],
+          "right": "87 − 15 = 73. It is false: 87 − 15 = 72, not 73."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The difference of two numbers is 14. The bigger number is 87. What is the smaller number?",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "87 − 14 = 73, not 83."
+            },
+            {
+              "option": "14",
+              "text": "14 is the difference; the smaller number is 87 − 14 = 73."
+            },
+            {
+              "option": "101",
+              "text": "The smaller number is less than 87: take away, 87 − 14 = 73."
+            }
+          ],
+          "right": "73. 87 − 14 = 73; check: 87 − 73 = 14."
+        }
+      ]
+    }
+  ]
+}

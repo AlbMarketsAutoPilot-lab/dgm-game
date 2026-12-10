@@ -1,0 +1,166 @@
+{
+  "id": "g2-16.4.2",
+  "number": "16.4.2",
+  "name": "Divide using repeated subtraction",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Repeated subtraction",
+      "text": "Take the same number away again and again until you reach 0. Each time is one group, so the number of times is the answer of the division. On a number line each jump back is one group: count the jumps, not the stops. Part of the way done: count the times still needed from where you are."
+    },
+    {
+      "heading": "Example",
+      "text": "44 − 11 − 11 − 11 − 11 = 0: 11 is taken away 4 times, so **44 ÷ 11 = 4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps take away 3 each time, from 12 to 0. How many jumps are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the size of each jump. Each jump takes away 3: 12 − 3 − 3 − 3 − 3 = 0. That is 4 jumps, so 12 ÷ 3 = 4."
+            },
+            {
+              "option": "9",
+              "text": "That is where the first jump lands. Each jump takes away 3: 12 − 3 − 3 − 3 − 3 = 0. That is 4 jumps, so 12 ÷ 3 = 4."
+            },
+            {
+              "option": "5",
+              "text": "Count the jumps, not the stops. Each jump takes away 3: 12 − 3 − 3 − 3 − 3 = 0. That is 4 jumps, so 12 ÷ 3 = 4."
+            }
+          ],
+          "right": "4. Each jump takes away 3: 12 − 3 − 3 − 3 − 3 = 0. That is 4 jumps, so 12 ÷ 3 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 12,
+            "start": 12,
+            "steps": [
+              -3,
+              -3,
+              -3,
+              -3
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which repeated subtraction shows 24 ÷ 6?",
+          "answer": "24 − 6 − 6 − 6 − 6 = 0",
+          "wrong": [
+            {
+              "option": "24 − 6 − 6 − 6 = 0",
+              "text": "That leaves 6, not 0. 24 ÷ 6 asks how many 6s are in 24: take away 6 until you reach 0, 4 times."
+            },
+            {
+              "option": "24 − 6 − 6 − 6 − 6 − 6 = 0",
+              "text": "That goes past 0. 24 ÷ 6 asks how many 6s are in 24: take away 6 until you reach 0, 4 times."
+            },
+            {
+              "option": "24 − 6 = 18",
+              "text": "Keep taking away until you reach 0. 24 ÷ 6 asks how many 6s are in 24: take away 6 until you reach 0, 4 times."
+            }
+          ],
+          "right": "24 − 6 − 6 − 6 − 6 = 0. 24 ÷ 6 asks how many 6s are in 24: take away 6 until you reach 0, 4 times."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "28 − 7 − 7 − 7 − 7 = 0. Which division sentence does it show?",
+          "answer": "28 ÷ 7 = 4",
+          "wrong": [
+            {
+              "option": "28 ÷ 7 = 5",
+              "text": "Count the 7s taken away again. 7 is taken away 4 times to reach 0: 28 ÷ 7 = 4."
+            },
+            {
+              "option": "28 ÷ 7 = 3",
+              "text": "Count the 7s taken away again. 7 is taken away 4 times to reach 0: 28 ÷ 7 = 4."
+            },
+            {
+              "option": "28 − 7 = 21",
+              "text": "That is only the first step. 7 is taken away 4 times to reach 0: 28 ÷ 7 = 4."
+            }
+          ],
+          "right": "28 ÷ 7 = 4. 7 is taken away 4 times to reach 0: 28 ÷ 7 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take away 6 again and again from 30 until you reach 0. What is 30 ÷ 6?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is what you take away each time. From 30, take away 6 each time: 24, 18, 12, 6, 0. That is 5 times, so 30 ÷ 6 = 5."
+            },
+            {
+              "option": "24",
+              "text": "That is the number after one step. From 30, take away 6 each time: 24, 18, 12, 6, 0. That is 5 times, so 30 ÷ 6 = 5."
+            },
+            {
+              "option": "4",
+              "text": "From 30, take away 6 each time: 24, 18, 12, 6, 0. That is 5 times, so 30 ÷ 6 = 5."
+            }
+          ],
+          "right": "5. From 30, take away 6 each time: 24, 18, 12, 6, 0. That is 5 times, so 30 ÷ 6 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Take away 7 again and again from 42 until you reach 0. What is 42 ÷ 7?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is what you take away each time. From 42, take away 7 each time: 35, 28, 21, 14, 7, 0. That is 6 times, so 42 ÷ 7 = 6."
+            },
+            {
+              "option": "35",
+              "text": "That is the number after one step. From 42, take away 7 each time: 35, 28, 21, 14, 7, 0. That is 6 times, so 42 ÷ 7 = 6."
+            },
+            {
+              "option": "5",
+              "text": "From 42, take away 7 each time: 35, 28, 21, 14, 7, 0. That is 6 times, so 42 ÷ 7 = 6."
+            }
+          ],
+          "right": "6. From 42, take away 7 each time: 35, 28, 21, 14, 7, 0. That is 6 times, so 42 ÷ 7 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei takes away 3 again and again from 15. After 2 times, Mei is at 9. How many more times does Mei take away 3 to reach 0?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is all the times, from 15. From 9, take away 3 until 0: 3 more times. In all 5 times, so 15 ÷ 3 = 5."
+            },
+            {
+              "option": "9",
+              "text": "9 is where Mei is now. From 9, take away 3 until 0: 3 more times. In all 5 times, so 15 ÷ 3 = 5."
+            },
+            {
+              "option": "2",
+              "text": "2 times are done already. From 9, take away 3 until 0: 3 more times. In all 5 times, so 15 ÷ 3 = 5."
+            }
+          ],
+          "right": "3. From 9, take away 3 until 0: 3 more times. In all 5 times, so 15 ÷ 3 = 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

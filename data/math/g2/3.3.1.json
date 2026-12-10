@@ -1,0 +1,160 @@
+{
+  "id": "g2-3.3.1",
+  "number": "3.3.1",
+  "name": "Break apart a one-digit number to add",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make the next ten",
+      "text": "Break the one-digit number into what makes the next ten, then the rest. 18 + 7: 18 needs 2 to make 20, and 7 is 2 and 5, so 18 + 7 = 20 + 5 = 25."
+    },
+    {
+      "heading": "Example",
+      "text": "To add 6 to a number in the 10s by making 20 with 4 first: the number is **16**, the sum **22**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 58 + 5, Sam breaks apart 5 to make the next ten first. Which parts does Sam add, in order?",
+          "answer": "2, then 3",
+          "wrong": [
+            {
+              "option": "3, then 2",
+              "text": "58 + 3 = 61: that is not the next ten."
+            },
+            {
+              "option": "2, then 4",
+              "text": "2 and 4 make 6, not 5."
+            },
+            {
+              "option": "1, then 4",
+              "text": "58 + 1 = 59: that is not yet the next ten."
+            }
+          ],
+          "right": "2, then 3. 58 + 2 = 60, the next ten; then 60 + 3 = 63."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line adds 6 to 38 by making the next ten. How big is the jump with the question mark?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "2 + 5 = 7, not 6."
+            },
+            {
+              "option": "14",
+              "text": "The rest of 6 is 4, not 14."
+            },
+            {
+              "option": "2",
+              "text": "The first jump is 2, to 40; the rest of 6 is 4."
+            }
+          ],
+          "right": "4. 38 + 2 = 40, then 4 more: 2 + 4 = 6.",
+          "pic": {
+            "kind": "open",
+            "start": 38,
+            "steps": [
+              2,
+              4
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "57 + 7 = 60 + ___",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "57 became 60: that used 3 of the 7. 57 + 7 = 64, but 60 + 7 = 67."
+            },
+            {
+              "option": "3",
+              "text": "3 makes 60; the rest of 7 is 4. 57 + 7 = 64, but 60 + 3 = 63."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 57 + 7 = 64, but 60 + 2 = 62."
+            }
+          ],
+          "right": "4. 57 + 3 = 60, and 7 − 3 = 4: 57 + 7 = 64 and 60 + 4 = 64: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea adds 69 + 6 as 69 + 3 + 3. That does not make the next ten. Which way does?",
+          "answer": "69 + 1 + 5",
+          "wrong": [
+            {
+              "option": "69 + 5 + 1",
+              "text": "69 + 5 = 74: not a ten."
+            },
+            {
+              "option": "69 + 1 + 4",
+              "text": "1 + 4 = 5, not 6."
+            },
+            {
+              "option": "69 + 1 + 6",
+              "text": "1 + 6 = 7, not 6."
+            }
+          ],
+          "right": "69 + 1 + 5. 69 + 1 = 70, then + 5 = 75."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition can you do by breaking apart 7 into 1 first, then 6, to make the next ten?",
+          "answer": "79 + 7",
+          "wrong": [
+            {
+              "option": "77 + 7",
+              "text": "77 needs 3 to make 80, not 1."
+            },
+            {
+              "option": "76 + 7",
+              "text": "76 needs 4 to make 80, not 1."
+            },
+            {
+              "option": "75 + 7",
+              "text": "75 needs 5 to make 80, not 1."
+            }
+          ],
+          "right": "79 + 7. 79 needs 1 to make 80: 79 + 1 + 6 = 86."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai adds 8 to a number in the 50s by breaking 8 into 7 and 1 to make the next ten. What is the sum?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "The number is not 50: it needs 7 to make 60, so it is 53."
+            },
+            {
+              "option": "60",
+              "text": "60 + 1 = 61, not 60."
+            },
+            {
+              "option": "53",
+              "text": "53 is the number; add 8 to it."
+            }
+          ],
+          "right": "61. The number needs 7 to make 60, so it is 53; 60 + 1 = 61."
+        }
+      ]
+    }
+  ]
+}

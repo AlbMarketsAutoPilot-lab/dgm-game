@@ -1,0 +1,155 @@
+{
+  "id": "g2-8.2.1",
+  "number": "8.2.1",
+  "name": "Add and subtract money up to $1",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding and subtracting money",
+      "text": "Add and subtract amounts like other numbers, and write ¢ or $ with each one. When the ones make 10 or more, make a new ten; when the ones are too few, break a ten. From 100, count up to the next ten, then to 100. With three amounts, add two, then the third. A blank: use the other operation."
+    },
+    {
+      "heading": "Example",
+      "text": "120¢ + 135¢ = **255¢**, and 255¢ − 135¢ = 120¢ checks it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "54¢ + 12¢ = ___",
+          "answer": "66¢",
+          "wrong": [
+            {
+              "option": "76¢",
+              "text": "With 76¢: 54¢ + 12¢ = 66¢, not 76¢."
+            },
+            {
+              "option": "67¢",
+              "text": "With 67¢: 54¢ + 12¢ = 66¢, not 67¢."
+            },
+            {
+              "option": "65¢",
+              "text": "With 65¢: 54¢ + 12¢ = 66¢, not 65¢."
+            }
+          ],
+          "right": "66¢. Add the tens, then the ones. 54¢ + 12¢ = 66¢.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "65¢ − 35¢ = ___",
+          "answer": "30¢",
+          "wrong": [
+            {
+              "option": "100¢",
+              "text": "That adds; the sign is −. 65¢ − 35¢ = 30¢, not 100¢."
+            },
+            {
+              "option": "29¢",
+              "text": "With 29¢: 65¢ − 35¢ = 30¢, not 29¢."
+            },
+            {
+              "option": "31¢",
+              "text": "With 31¢: 65¢ − 35¢ = 30¢, not 31¢."
+            }
+          ],
+          "right": "30¢. Take the tens, then the ones. 65¢ − 35¢ = 30¢.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "49¢ + 23¢ = ___",
+          "answer": "72¢",
+          "wrong": [
+            {
+              "option": "62¢",
+              "text": "The ones make a new ten: add it to the tens. 49¢ + 23¢ = 72¢, not 62¢."
+            },
+            {
+              "option": "77¢",
+              "text": "With 77¢: 49¢ + 23¢ = 72¢, not 77¢."
+            },
+            {
+              "option": "73¢",
+              "text": "With 73¢: 49¢ + 23¢ = 72¢, not 73¢."
+            }
+          ],
+          "right": "72¢. Add the ones, make a ten, then add the tens. 49¢ + 23¢ = 72¢.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "100¢ − 55¢ = ___",
+          "answer": "45¢",
+          "wrong": [
+            {
+              "option": "55¢",
+              "text": "100 has no ones: count up from the number to 100. 100¢ − 55¢ = 45¢, not 55¢."
+            },
+            {
+              "option": "46¢",
+              "text": "With 46¢: 100¢ − 55¢ = 45¢, not 46¢."
+            },
+            {
+              "option": "50¢",
+              "text": "With 50¢: 100¢ − 55¢ = 45¢, not 50¢."
+            }
+          ],
+          "right": "45¢. Count up to the next ten, then to 100: 100¢ is $1. 100¢ − 55¢ = 45¢.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "90¢ − ___ = 65¢",
+          "answer": "25¢",
+          "wrong": [
+            {
+              "option": "65¢",
+              "text": "That copies what is left; the blank is what was taken away. 90¢ − 65¢ = 25¢, not 65¢."
+            },
+            {
+              "option": "35¢",
+              "text": "Count up from what is left to the start. 90¢ − 35¢ = 55¢, not 65¢."
+            },
+            {
+              "option": "30¢",
+              "text": "With 30¢: 90¢ − 30¢ = 60¢, not 65¢."
+            }
+          ],
+          "right": "25¢. Count up from what is left to the start. 90¢ − 25¢ = 65¢.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "35¢ + 18¢ + 17¢ = ___",
+          "answer": "70¢",
+          "wrong": [
+            {
+              "option": "53¢",
+              "text": "That adds only the first two amounts. 35¢ + 18¢ + 17¢ = 70¢, not 53¢."
+            },
+            {
+              "option": "75¢",
+              "text": "With 75¢: 35¢ + 18¢ + 17¢ = 70¢, not 75¢."
+            },
+            {
+              "option": "60¢",
+              "text": "With 60¢: 35¢ + 18¢ + 17¢ = 70¢, not 60¢."
+            }
+          ],
+          "right": "70¢. Add two amounts, then the third. 35¢ + 18¢ + 17¢ = 70¢.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

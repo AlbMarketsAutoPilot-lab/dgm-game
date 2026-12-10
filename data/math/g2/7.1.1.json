@@ -1,0 +1,231 @@
+{
+  "id": "g2-7.1.1",
+  "number": "7.1.1",
+  "name": "Use models to solve addition and subtraction word problems - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the story",
+      "text": "Find what is known and what the story asks. Put together, or more come: add. Some go away, what is left, or how many more: subtract. The unknown can be the start, the change or the end. Write an equation with a blank where the unknown is, solve it, then check it."
+    },
+    {
+      "heading": "Bar diagrams",
+      "text": "The whole is the long bar on top; the parts are below it. The question mark sits on what the story asks. The whole is missing: add the parts. A part is missing: take the other part from the whole. In the equation, the blank goes where the question mark is."
+    },
+    {
+      "heading": "Example",
+      "text": "A bar with the parts 120 and 45: the whole is **165**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library cart holds 22 books. A teacher puts 43 more books on it. How many books are on the cart now?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "43 − 22 = 21: taking away does not fit this story. Add the 43 books put on."
+            },
+            {
+              "option": "63",
+              "text": "Check it in the equation: 22 + 43 = 65, not 63."
+            },
+            {
+              "option": "66",
+              "text": "Check it in the equation: 22 + 43 = 65, not 66."
+            }
+          ],
+          "right": "65. Add the 43 books put on: 22 + 43 = 65.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              22,
+              43
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "63 people ride on a train. At the station, 44 people get off. How many people are still on the train?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "Check it in the equation: 63 − 44 = 19, not 29."
+            },
+            {
+              "option": "21",
+              "text": "Check it in the equation: 63 − 44 = 19, not 21."
+            },
+            {
+              "option": "20",
+              "text": "Check it in the equation: 63 − 44 = 19, not 20."
+            }
+          ],
+          "right": "19. Take away the 44 people who got off: 63 − 44 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              44,
+              19
+            ],
+            "ask": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 59 cars in a parking lot. 23 of them are red. The rest are white. How many cars are white? Which bar diagram shows the story?",
+          "answer": "23 and ? make 59",
+          "wrong": [
+            {
+              "option": "? and 36 make 59",
+              "text": "It puts the question mark on 23, a number the story gives: the missing part is the other one."
+            },
+            {
+              "option": "23 and ? make 69",
+              "text": "Its numbers do not fit the story: the whole is 59."
+            },
+            {
+              "option": "23 and 59 make ?",
+              "text": "59 is the whole, not a part: the story gives the whole and one part."
+            }
+          ],
+          "right": "23 and ? make 59. It shows the numbers of the story and puts the question mark on what the story asks.",
+          "optionPics": {
+            "23 and ? make 59": {
+              "kind": "bar",
+              "parts": [
+                23,
+                36
+              ],
+              "ask": 1
+            },
+            "? and 36 make 59": {
+              "kind": "bar",
+              "parts": [
+                23,
+                36
+              ],
+              "ask": 0
+            },
+            "23 and ? make 69": {
+              "kind": "bar",
+              "parts": [
+                23,
+                46
+              ],
+              "ask": 1
+            },
+            "23 and 59 make ?": {
+              "kind": "bar",
+              "parts": [
+                23,
+                59
+              ],
+              "ask": -1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea had 56 stickers. Lea put some of them in an album. 23 stickers are not in the album. How many stickers did Lea put in the album?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "56 + 23 = 79: adding does not fit this story. The stickers in the album and the others make 56."
+            },
+            {
+              "option": "43",
+              "text": "Check it in the equation: 56 − 43 = 13, not 23."
+            },
+            {
+              "option": "31",
+              "text": "Check it in the equation: 56 − 31 = 25, not 23."
+            }
+          ],
+          "right": "33. The stickers in the album and the others make 56: 56 − 33 = 23.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              33,
+              23
+            ],
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some ducks swam on a pond. 74 ducks flew away. Now 23 ducks swim on the pond. How many ducks swam on the pond at first?",
+          "answer": "97",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "The ducks flew away, so there were more at first: add them back. Put back the 74 ducks that flew away."
+            },
+            {
+              "option": "87",
+              "text": "Check it in the equation: 87 − 74 = 13, not 23."
+            },
+            {
+              "option": "99",
+              "text": "Check it in the equation: 99 − 74 = 25, not 23."
+            }
+          ],
+          "right": "97. Put back the 74 ducks that flew away: 97 − 74 = 23.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              74,
+              23
+            ],
+            "ask": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation matches the bar diagram?",
+          "answer": "___ + 41 = 65",
+          "wrong": [
+            {
+              "option": "41 + 65 = ___",
+              "text": "In the diagram the whole is 65, and the part you know is 41. This equation would give 106 for the blank."
+            },
+            {
+              "option": "65 − ___ = 51",
+              "text": "In the diagram the whole is 65, and the part you know is 41. This equation would give 14 for the blank."
+            },
+            {
+              "option": "___ − 65 = 41",
+              "text": "In the diagram the whole is 65, and the part you know is 41. This equation would give 106 for the blank."
+            }
+          ],
+          "right": "___ + 41 = 65. In the diagram the whole is 65, and the part you know is 41.",
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              24,
+              41
+            ],
+            "ask": 0
+          }
+        }
+      ]
+    }
+  ]
+}

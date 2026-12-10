@@ -1,0 +1,196 @@
+{
+  "id": "g2-2.3.2",
+  "number": "2.3.2",
+  "name": "Write addition sentences for arrays - sums to 10",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has rows going across and columns going down. Each row has the same number. Add that number once for each row to find the total; never add the rows to the number in a row."
+    },
+    {
+      "heading": "Hidden and new rows",
+      "text": "A row under a card still counts: every row has the same number. A new row adds one more of that number, not 1."
+    },
+    {
+      "heading": "Addition sentences",
+      "text": "Add the number in a row once for each row, then = and the total. The total can be written first too."
+    },
+    {
+      "heading": "Example",
+      "text": "3 rows of 7: 7 + 7 + 7 = **21**, or 21 = 7 + 7 + 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the rows of the array. 2 + 2 + ___ = 6",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the total, not one row. 2 + 2 + 6 = 10, not 6."
+            },
+            {
+              "option": "3",
+              "text": "That is the number of rows, not the number in a row. 2 + 2 + 3 = 7, not 6."
+            },
+            {
+              "option": "4",
+              "text": "With 4: 2 + 2 + 4 = 8, not 6."
+            }
+          ],
+          "right": "2. Each row has 2. 2 + 2 + 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "circle",
+            "rows": 3,
+            "cols": 2
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the rows of the array. ___ = 3 + 3 + 3",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That leaves out a row. 3 + 3 + 3 = 9, not 6."
+            },
+            {
+              "option": "7",
+              "text": "With 7: 3 + 3 + 3 = 9, not 7."
+            },
+            {
+              "option": "12",
+              "text": "With 12: 3 + 3 + 3 = 9, not 12."
+            }
+          ],
+          "right": "9. 3 rows of 3. 9 = 3 + 3 + 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "heart",
+            "rows": 3,
+            "cols": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition sentence does NOT match the array?",
+          "answer": "3 + 3 + 3 = 9",
+          "wrong": [
+            {
+              "option": "6 = 3 + 3",
+              "text": "It matches: it adds the columns, with the total first."
+            },
+            {
+              "option": "6 = 2 + 2 + 2",
+              "text": "It matches: it adds the rows, with the total first."
+            },
+            {
+              "option": "3 + 3 = 6",
+              "text": "It matches: it adds the columns."
+            }
+          ],
+          "right": "3 + 3 + 3 = 9. It adds 3 columns, but the array has 2.",
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 3,
+            "cols": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam writes 3 + 3 = 7 for the array. Which addition sentence is right?",
+          "answer": "3 + 3 = 6",
+          "wrong": [
+            {
+              "option": "3 + 3 = 7",
+              "text": "That is Sam's sentence: it is not true."
+            },
+            {
+              "option": "3 + 2 = 5",
+              "text": "It adds the number of rows and the number in a row. The array has 2 rows of 3."
+            },
+            {
+              "option": "3 + 3 + 3 = 9",
+              "text": "It adds 3 rows. The array has 2 rows of 3."
+            }
+          ],
+          "right": "3 + 3 = 6. The array has 2 rows of 3.",
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 2,
+            "cols": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each row has the same number. A card covers 3 rows. Which addition sentence shows how many hearts there are in all?",
+          "answer": "2 + 2 + 2 + 2 + 2 = 10",
+          "wrong": [
+            {
+              "option": "2 + 2 + 2 + 2 + 2 = 11",
+              "text": "2 + 2 + 2 + 2 + 2 = 10, not 11."
+            },
+            {
+              "option": "2 + 2 = 4",
+              "text": "That adds only the rows you can see: 3 more are under the card."
+            },
+            {
+              "option": "2 + 2 + 3 = 7",
+              "text": "3 more rows, not 3 more hearts: add 2 for each row."
+            }
+          ],
+          "right": "2 + 2 + 2 + 2 + 2 = 10. 2 rows + 3 under the card = 5 rows of 2.",
+          "pic": {
+            "kind": "array",
+            "t": "heart",
+            "rows": 5,
+            "cols": 2,
+            "cover": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Then 1 more row is added to the array. Which addition sentence shows how many circles there are now?",
+          "answer": "3 + 3 + 3 = 9",
+          "wrong": [
+            {
+              "option": "3 + 3 + 1 = 7",
+              "text": "1 more row, not 1 more circle: the new row has 3."
+            },
+            {
+              "option": "4 + 4 = 8",
+              "text": "That adds 1 to each row. The new row is one more 3."
+            },
+            {
+              "option": "3 + 3 + 3 + 3 = 12",
+              "text": "That is 2 more rows. Only 1 came: 3 rows."
+            }
+          ],
+          "right": "3 + 3 + 3 = 9. 2 rows and 1 more make 3 rows of 3.",
+          "pic": {
+            "kind": "array",
+            "t": "circle",
+            "rows": 2,
+            "cols": 3
+          }
+        }
+      ]
+    }
+  ]
+}

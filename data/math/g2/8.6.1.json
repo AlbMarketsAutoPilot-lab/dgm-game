@@ -1,0 +1,320 @@
+{
+  "id": "g2-8.6.1",
+  "number": "8.6.1",
+  "name": "Match analog and digital clocks",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading a clock",
+      "text": "The short hand shows the hour: the number it has passed. The long hand shows the minutes: count by 5s from the 12, one 5 for each number. A digital clock shows the hour before the dots and the minutes after them. On a clock with only 12, 3, 6 and 9, the 3 is 15 minutes, the 6 is 30 and the 9 is 45."
+    },
+    {
+      "heading": "Mistakes to avoid",
+      "text": "The long hand on the 7 means 35 minutes, not 7. Near the end of an hour the short hand is close to the next number but has not reached it. Do not swap the hands."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand just past the 12 and the long hand on the 4: 5, 10, 15, 20, so it is **12:20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digital clock shows the time on this clock?",
+          "answer": "7:05",
+          "wrong": [
+            {
+              "option": "7:01",
+              "text": "The long hand points at the 1, but each number is 5 minutes. Count by 5s from the 12 to the long hand: 5."
+            },
+            {
+              "option": "6:05",
+              "text": "The short hand has passed the 7, not the 6."
+            },
+            {
+              "option": "7:35",
+              "text": "Count by 5s from the 12 to the long hand: 5."
+            }
+          ],
+          "right": "7:05. The short hand has passed the 7, so the hour is 7. The long hand is on the 1: 5 minutes.",
+          "optionPics": {
+            "7:05": {
+              "kind": "digital",
+              "h": 7,
+              "m": 5
+            },
+            "7:01": {
+              "kind": "digital",
+              "h": 7,
+              "m": 1
+            },
+            "6:05": {
+              "kind": "digital",
+              "h": 6,
+              "m": 5
+            },
+            "7:35": {
+              "kind": "digital",
+              "h": 7,
+              "m": 35
+            }
+          },
+          "pic": {
+            "kind": "clock",
+            "hour": 7.083333333333333,
+            "minute": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock matches the digital clock?",
+          "answer": "4:20",
+          "wrong": [
+            {
+              "option": "short hand on the 4",
+              "text": "At 4:20 the short hand has moved past the 4, toward the 5."
+            },
+            {
+              "option": "4:50",
+              "text": "That clock shows 4:50. Count by 5s from the 12 to the long hand: 5, 10, 15, 20."
+            },
+            {
+              "option": "5:20",
+              "text": "That clock shows 5:20: its short hand has passed the 5."
+            }
+          ],
+          "right": "4:20. The short hand has passed the 4, so the hour is 4. The long hand is on the 4: 20 minutes.",
+          "optionPics": {
+            "4:20": {
+              "kind": "clock",
+              "hour": 4.333333333333333,
+              "minute": 20
+            },
+            "short hand on the 4": {
+              "kind": "clock",
+              "hour": 4,
+              "minute": 20
+            },
+            "4:50": {
+              "kind": "clock",
+              "hour": 4.833333333333333,
+              "minute": 50
+            },
+            "5:20": {
+              "kind": "clock",
+              "hour": 5.333333333333333,
+              "minute": 20
+            }
+          },
+          "pic": {
+            "kind": "digital",
+            "h": 4,
+            "m": 20
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digital clock shows the time on this clock?",
+          "answer": "6:45",
+          "wrong": [
+            {
+              "option": "9:30",
+              "text": "The short hand shows the hour and the long hand the minutes: the hands are not swapped."
+            },
+            {
+              "option": "5:45",
+              "text": "The short hand has passed the 6, not the 5."
+            },
+            {
+              "option": "6:15",
+              "text": "Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25, 30, 35, 40, 45."
+            }
+          ],
+          "right": "6:45. The short hand has passed the 6, so the hour is 6. The long hand is on the 9: 45 minutes.",
+          "optionPics": {
+            "6:45": {
+              "kind": "digital",
+              "h": 6,
+              "m": 45
+            },
+            "9:30": {
+              "kind": "digital",
+              "h": 9,
+              "m": 30
+            },
+            "5:45": {
+              "kind": "digital",
+              "h": 5,
+              "m": 45
+            },
+            "6:15": {
+              "kind": "digital",
+              "h": 6,
+              "m": 15
+            }
+          },
+          "pic": {
+            "kind": "clock",
+            "hour": 6.75,
+            "minute": 45
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock matches the digital clock?",
+          "answer": "6:35",
+          "wrong": [
+            {
+              "option": "6:05",
+              "text": "That clock shows 6:05. Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25, 30, 35."
+            },
+            {
+              "option": "hands swapped",
+              "text": "There the short hand points near the 7 and the long hand at the 6: the hands are swapped."
+            },
+            {
+              "option": "short hand on the 6",
+              "text": "At 6:35 the short hand has moved past the 6, toward the 7."
+            }
+          ],
+          "right": "6:35. The short hand has passed the 6, so the hour is 6. The long hand is on the 7: 35 minutes.",
+          "optionPics": {
+            "6:35": {
+              "kind": "clock",
+              "hour": 6.583333333333333,
+              "minute": 35
+            },
+            "6:05": {
+              "kind": "clock",
+              "hour": 6.083333333333333,
+              "minute": 5
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 7.5,
+              "minute": 30
+            },
+            "short hand on the 6": {
+              "kind": "clock",
+              "hour": 6,
+              "minute": 35
+            }
+          },
+          "pic": {
+            "kind": "digital",
+            "h": 6,
+            "m": 35
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digital clock shows the time on this clock?",
+          "answer": "7:45",
+          "wrong": [
+            {
+              "option": "9:35",
+              "text": "The short hand shows the hour and the long hand the minutes: the hands are not swapped."
+            },
+            {
+              "option": "6:45",
+              "text": "The short hand has passed the 7, not the 6."
+            },
+            {
+              "option": "7:15",
+              "text": "Count by 5s from the 12 to the long hand: 5, 10, 15, 20, 25, 30, 35, 40, 45."
+            }
+          ],
+          "right": "7:45. The short hand has passed the 7, so the hour is 7. The long hand is on the 9: 45 minutes.",
+          "optionPics": {
+            "7:45": {
+              "kind": "digital",
+              "h": 7,
+              "m": 45
+            },
+            "9:35": {
+              "kind": "digital",
+              "h": 9,
+              "m": 35
+            },
+            "6:45": {
+              "kind": "digital",
+              "h": 6,
+              "m": 45
+            },
+            "7:15": {
+              "kind": "digital",
+              "h": 7,
+              "m": 15
+            }
+          },
+          "pic": {
+            "kind": "clock",
+            "hour": 7.75,
+            "minute": 45,
+            "nums": "quarter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which clock matches the digital clock?",
+          "answer": "8:25",
+          "wrong": [
+            {
+              "option": "hands swapped",
+              "text": "There the short hand points near the 5 and the long hand at the 8: the hands are swapped."
+            },
+            {
+              "option": "9:25",
+              "text": "That clock shows 9:25: its short hand has passed the 9."
+            },
+            {
+              "option": "short hand on the 8",
+              "text": "At 8:25 the short hand has moved past the 8, toward the 9."
+            }
+          ],
+          "right": "8:25. The short hand has passed the 8, so the hour is 8. The long hand is on the 5: 25 minutes.",
+          "optionPics": {
+            "8:25": {
+              "kind": "clock",
+              "hour": 8.416666666666666,
+              "minute": 25,
+              "nums": "quarter"
+            },
+            "hands swapped": {
+              "kind": "clock",
+              "hour": 5.666666666666667,
+              "minute": 40,
+              "nums": "quarter"
+            },
+            "9:25": {
+              "kind": "clock",
+              "hour": 9.416666666666666,
+              "minute": 25,
+              "nums": "quarter"
+            },
+            "short hand on the 8": {
+              "kind": "clock",
+              "hour": 8,
+              "minute": 25,
+              "nums": "quarter"
+            }
+          },
+          "pic": {
+            "kind": "digital",
+            "h": 8,
+            "m": 25
+          }
+        }
+      ]
+    }
+  ]
+}

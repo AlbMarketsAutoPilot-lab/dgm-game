@@ -1,0 +1,163 @@
+{
+  "id": "g2-13.4.4",
+  "number": "13.4.4",
+  "name": "Identify faces of three-dimensional shapes",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solid shapes",
+      "text": "A cube has 6 square faces, 12 edges and 8 vertices. A rectangular prism has the same numbers, but not all its faces are squares. A pyramid has 5 faces (1 square and 4 triangles), 8 edges and 5 vertices. A cylinder has 2 circle faces and a cone 1; a sphere has none. All three have a curved surface."
+    },
+    {
+      "heading": "Tracing faces",
+      "text": "Trace every flat face of a solid to see its faces: a cube gives 6 squares, a pyramid 1 square and 4 triangles, a cylinder 2 circles, a cone 1 circle, a rectangular prism 6 rectangles. The bottom face is one face only. From the faces you can tell the solid, and then its edges and vertices."
+    },
+    {
+      "heading": "Example",
+      "text": "Tracing every face of 10 dice gives **60 squares**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which flat shape is a face of this solid shape?",
+          "answer": "a circle",
+          "wrong": [
+            {
+              "option": "a pentagon",
+              "text": "A cylinder has no face that is a pentagon: its faces are 2 circles."
+            },
+            {
+              "option": "a hexagon",
+              "text": "A cylinder has no face that is a hexagon: its faces are 2 circles."
+            },
+            {
+              "option": "a triangle",
+              "text": "A cylinder has no face that is a triangle: its faces are 2 circles."
+            }
+          ],
+          "right": "a circle. Its faces are 2 circles.",
+          "pic": {
+            "kind": "solid",
+            "s": "cylinder",
+            "c": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square faces do 3 cubes have in all?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is for one cube. A cube has 6 squares as faces: 6 and 6 and 6 make 18."
+            },
+            {
+              "option": "3",
+              "text": "3 counts the cubes. A cube has 6 squares as faces: 6 and 6 and 6 make 18."
+            },
+            {
+              "option": "19",
+              "text": "A cube has 6 squares as faces: 6 and 6 and 6 make 18."
+            }
+          ],
+          "right": "18. A cube has 6 squares as faces: 6 and 6 and 6 make 18.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana traces every face of a pyramid and a cube. How many squares does Ana draw?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The cube counts too. A pyramid gives 1 and a cube 6: 7 squares."
+            },
+            {
+              "option": "8",
+              "text": "A pyramid gives 1 and a cube 6: 7 squares."
+            },
+            {
+              "option": "6",
+              "text": "A pyramid gives 1 and a cube 6: 7 squares."
+            }
+          ],
+          "right": "7. A pyramid gives 1 and a cube 6: 7 squares.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 3 cylinders and 2 cones and traces the bottom face of each. How many circles does Mei draw?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The cones have a circle at the bottom too. The bottom face of each cylinder and of each cone is one circle: 3 and 2 make 5."
+            },
+            {
+              "option": "8",
+              "text": "Only the bottom face is traced. The bottom face of each cylinder and of each cone is one circle: 3 and 2 make 5."
+            },
+            {
+              "option": "6",
+              "text": "The bottom face of each cylinder and of each cone is one circle: 3 and 2 make 5."
+            }
+          ],
+          "right": "5. The bottom face of each cylinder and of each cone is one circle: 3 and 2 make 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao traces every face of 3 pyramids. How many more triangles than squares does Tao draw?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is all the triangles. Each pyramid gives 4 triangles and 1 square: 12 triangles and 3 squares, 9 more."
+            },
+            {
+              "option": "3",
+              "text": "3 more is for one pyramid. Each pyramid gives 4 triangles and 1 square: 12 triangles and 3 squares, 9 more."
+            },
+            {
+              "option": "10",
+              "text": "Each pyramid gives 4 triangles and 1 square: 12 triangles and 3 squares, 9 more."
+            }
+          ],
+          "right": "9. Each pyramid gives 4 triangles and 1 square: 12 triangles and 3 squares, 9 more.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei traces every face of a solid shape and gets 1 square and 4 triangles. How many vertices does the solid shape have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Those are the faces of a pyramid, and a pyramid has 5 vertices."
+            },
+            {
+              "option": "4",
+              "text": "Those are the faces of a pyramid, and a pyramid has 5 vertices."
+            },
+            {
+              "option": "8",
+              "text": "8 counts the edges. Those are the faces of a pyramid, and a pyramid has 5 vertices."
+            }
+          ],
+          "right": "5. Those are the faces of a pyramid, and a pyramid has 5 vertices.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "g2-1.10.2",
+  "number": "1.10.2",
+  "name": "Write addition sentences to describe pictures - sums to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Models and equations",
+      "text": "A model shows parts: rows of things, colours in a cube train, or jumps on a number line. An equation for it adds every part, and = says both sides are the same. The total can be written first or last."
+    },
+    {
+      "heading": "Is it right?",
+      "text": "To decide, work out each side or each way. Say why: give the numbers each one makes. An equation fits a picture when it is true and uses the picture's numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "Rows of 21 and 3 stars: 21 + 3 = 24 fits, and so does **3 + 21 = 24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation describes the picture?",
+          "answer": "5 + 2 + 5 = 12",
+          "wrong": [
+            {
+              "option": "5 + 2 = 7",
+              "text": "It leaves out the 5: the model shows 3 parts."
+            },
+            {
+              "option": "5 + 2 + 5 = 13",
+              "text": "5 + 2 + 5 makes 12, not 13."
+            },
+            {
+              "option": "5 + 2 + 5 = 11",
+              "text": "5 + 2 + 5 makes 12, not 11."
+            }
+          ],
+          "right": "5 + 2 + 5 = 12. The model shows 5, 2, 5: 5 + 2 + 5 = 12.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "heart",
+                "heart"
+              ],
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea writes 11 = 5 + 6 for the picture. Kai writes 5 + 6 = 11. Who is right?",
+          "answer": "Both are right",
+          "wrong": [
+            {
+              "option": "Only Lea",
+              "text": "11 = 5 + 6 fits the picture, and 5 + 6 = 11 fits it."
+            },
+            {
+              "option": "Only Kai",
+              "text": "11 = 5 + 6 fits the picture, and 5 + 6 = 11 fits it."
+            },
+            {
+              "option": "Neither is right",
+              "text": "11 = 5 + 6 fits the picture, and 5 + 6 = 11 fits it."
+            }
+          ],
+          "right": "Both are right. 11 = 5 + 6 fits the picture, and 5 + 6 = 11 fits it.",
+          "pic": {
+            "kind": "sum",
+            "a": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin"
+            ],
+            "b": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Then 6 more lanterns come. Which equation tells how many there are now?",
+          "answer": "4 + 6 + 6 = 16",
+          "wrong": [
+            {
+              "option": "4 + 6 − 6 = 4",
+              "text": "The 6 lanterns come: add them, do not take them away."
+            },
+            {
+              "option": "4 + 6 = 10",
+              "text": "That is before the 6 more come."
+            },
+            {
+              "option": "6 + 6 = 12",
+              "text": "It leaves out the first row of the picture."
+            }
+          ],
+          "right": "4 + 6 + 6 = 16. Add the rows, then the 6 more.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "lantern",
+                "lantern",
+                "lantern",
+                "lantern"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does NOT match the picture?",
+          "answer": "7 + 11 = 18",
+          "wrong": [
+            {
+              "option": "9 + 7 = 16",
+              "text": "It matches: it uses 7, 9 and 16, the numbers in the picture."
+            },
+            {
+              "option": "16 − 9 = 7",
+              "text": "It matches: it uses 7, 9 and 16, the numbers in the picture."
+            },
+            {
+              "option": "16 − 7 = 9",
+              "text": "It matches: it uses 7, 9 and 16, the numbers in the picture."
+            }
+          ],
+          "right": "7 + 11 = 18. It is true, but the picture shows 9, not 11.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation describes the picture?",
+          "answer": "6 + 4 + 3 + 6 = 19",
+          "wrong": [
+            {
+              "option": "6 + 4 + 3 + 6 = 18",
+              "text": "6 + 4 + 3 + 6 makes 19, not 18."
+            },
+            {
+              "option": "6 + 5 + 3 + 6 = 20",
+              "text": "It is true, but the model shows 4, not 5."
+            },
+            {
+              "option": "7 + 4 + 3 + 6 = 20",
+              "text": "It is true, but the model shows 6, not 7."
+            }
+          ],
+          "right": "6 + 4 + 3 + 6 = 19. The model shows 6, 4, 3, 6: 6 + 4 + 3 + 6 = 19.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "star",
+                "star",
+                "star",
+                "star",
+                "star",
+                "star"
+              ],
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin"
+              ],
+              [
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake",
+                "mooncake"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Then 4 more hearts come. Which equation tells how many there are now?",
+          "answer": "5 + 2 + 5 + 4 = 16",
+          "wrong": [
+            {
+              "option": "2 + 5 + 4 = 11",
+              "text": "It leaves out the first row of the picture."
+            },
+            {
+              "option": "5 + 2 + 5 + 4 = 17",
+              "text": "5 + 2 + 5 + 4 makes 16, not 17."
+            },
+            {
+              "option": "5 + 2 + 5 − 4 = 8",
+              "text": "The 4 hearts come: add them, do not take them away."
+            }
+          ],
+          "right": "5 + 2 + 5 + 4 = 16. Add the rows, then the 4 more.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "heart",
+                "heart",
+                "heart",
+                "heart",
+                "heart"
+              ],
+              [
+                "mooncake",
+                "mooncake"
+              ],
+              [
+                "coin",
+                "coin",
+                "coin",
+                "coin",
+                "coin"
+              ]
+            ],
+            "bg": "card"
+          }
+        }
+      ]
+    }
+  ]
+}

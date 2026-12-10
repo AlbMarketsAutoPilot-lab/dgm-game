@@ -1,0 +1,195 @@
+{
+  "id": "g2-4.7.1",
+  "number": "4.7.1",
+  "name": "Add four numbers up to two digits each",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three or four numbers",
+      "text": "Add them in any order. Look for ones that make 10 and add those numbers first. In a column, the ones of three or four numbers can make 20 or more: then 2 new tens go over the tens, not 1."
+    },
+    {
+      "heading": "Column addition",
+      "text": "Write the numbers one under another, ones under ones and tens under tens. Add the ones first. If they make 10 or more, write the ones digit under the ones and the new tens over the tens. Then add the tens and the new tens."
+    },
+    {
+      "heading": "Partial sums",
+      "text": "Add the tens: 46 + 46 has 40 and 40, which make 80. Add the ones: 6 and 6 make 12. Then add the two partial sums: 80 and 12 make 92."
+    },
+    {
+      "heading": "Complete the sentence",
+      "text": "Work out the side with no blank. Then find what makes the other side the same: count up, or take away what you know. Two blanks that are the same number: take away the rest, then halve."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the ones first, then the tens. What number goes in the box?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "69",
+              "text": "Ones: 8 + 2 + 6 + 2 = 18: write 8 and put 1 over the tens. The sum is 68, not 69."
+            },
+            {
+              "option": "78",
+              "text": "Tens: 1 + 1 + 1 + 2 and 1 new make 6. The sum is 68, not 78."
+            },
+            {
+              "option": "86",
+              "text": "The tens digit is on the left and the ones digit on the right."
+            }
+          ],
+          "right": "68. Ones: 8 + 2 + 6 + 2 = 18: write 8 and put 1 over the tens. Tens: 1 + 1 + 1 + 2 and 1 new make 6.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              18,
+              12,
+              16,
+              22
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 13 + 16 + 17 + 24, which two pairs have ones that make tens?",
+          "answer": "13 and 17, 16 and 24",
+          "wrong": [
+            {
+              "option": "13 and 16, 17 and 24",
+              "text": "The ones: 3 + 6 = 9 and 7 + 4 = 11; both must make 10."
+            },
+            {
+              "option": "No pairs do",
+              "text": "13 and 17, 16 and 24: 3 + 7 = 10 and 6 + 4 = 10."
+            },
+            {
+              "option": "13 and 24, 16 and 17",
+              "text": "The ones: 3 + 4 = 7 and 6 + 7 = 13; both must make 10."
+            }
+          ],
+          "right": "13 and 17, 16 and 24. The ones: 3 + 7 = 10 and 6 + 4 = 10. Add the pairs: 30 + 40 = 70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ones make 22. Which number goes in the small box over the tens?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "22 ones are 2 tens and 2 ones."
+            },
+            {
+              "option": "22",
+              "text": "22 is all the ones: only the new tens go over the tens, and 2 is written under the ones."
+            },
+            {
+              "option": "20",
+              "text": "22 ones are 2 tens and 2 ones: write 2, the number of new tens."
+            }
+          ],
+          "right": "2. 22 ones are 2 tens and 2 ones: write 2 under the ones and 2 over the tens.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              25,
+              23,
+              16,
+              18
+            ],
+            "below": [],
+            "carry": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Partial sums: add the tens, then the ones, then the two together. What number goes in the box?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "77",
+              "text": "77 is the sum; this box is the tens."
+            },
+            {
+              "option": "70",
+              "text": "The tens are 10 + 10 + 20 + 20 = 60, not 70."
+            },
+            {
+              "option": "50",
+              "text": "The tens are 10 + 10 + 20 + 20 = 60, not 50."
+            }
+          ],
+          "right": "60. Tens: 10 + 10 + 20 + 20 = 60. Ones: 7 + 4 + 4 + 2 = 17. 60 + 17 = 77.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              17,
+              14,
+              24,
+              22
+            ],
+            "below": [
+              "?",
+              17,
+              77
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "26 + 11 + ___ + 22 = 82",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "That leaves out the 22. 26 + 11 + 45 + 22 = 104, not 82."
+            },
+            {
+              "option": "60",
+              "text": "That leaves out the 26 and the 11. 26 + 11 + 60 + 22 = 119, not 82."
+            },
+            {
+              "option": "26",
+              "text": "With 26: 26 + 11 + 26 + 22 = 85, not 82."
+            }
+          ],
+          "right": "23. 26 + 11 + 22 = 59, and 82 − 59 = 23: 26 + 11 + 23 + 22 = 82.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam adds 28 + 14 + 18 + 11 in a column. The ones make 21, and Sam writes 1 over the tens. What is the right sum?",
+          "answer": "71",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "21 ones are 2 tens, not 3 tens: the sum is 71."
+            },
+            {
+              "option": "61",
+              "text": "21 ones are 2 tens and 1 one: write 2 over the tens, not 1."
+            },
+            {
+              "option": "51",
+              "text": "The 2 tens from the ones must be added to the tens."
+            }
+          ],
+          "right": "71. 21 ones are 2 tens and 1 one: write 1, put 2 over the tens, then 2 + 1 + 1 + 1 + 2 = 7 tens."
+        }
+      ]
+    }
+  ]
+}

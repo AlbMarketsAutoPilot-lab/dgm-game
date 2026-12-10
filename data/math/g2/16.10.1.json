@@ -1,0 +1,424 @@
+{
+  "id": "g2-16.10.1",
+  "number": "16.10.1",
+  "name": "Identify the fraction",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions",
+      "text": "A fraction names equal parts of a whole. 3/5 means 3 of 5 equal parts: the top number counts the shaded parts, the bottom number all the equal parts. The parts NOT shaded are the rest. To reach a bigger fraction of the same whole, count the parts still needed; parts eaten are taken from the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "A strip of 5 equal parts with 3 shaded: **3/5 shaded** and 2/5 not shaded. Eat 1/5 and then 2/5 more of it: **2/5 is left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction of the shape is shaded?",
+          "answer": "3/4",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is the part that is NOT shaded. 4 equal parts, 3 shaded and 1 not shaded: 3/4 is shaded."
+            },
+            {
+              "option": "4/3",
+              "text": "The top number is the parts you count, the bottom one all the parts. 4 equal parts, 3 shaded and 1 not shaded: 3/4 is shaded."
+            },
+            {
+              "option": "3/1",
+              "text": "The bottom number is every part, 4. 4 equal parts, 3 shaded and 1 not shaded: 3/4 is shaded."
+            }
+          ],
+          "right": "3/4. 4 equal parts, 3 shaded and 1 not shaded: 3/4 is shaded.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  0
+                ],
+                [
+                  0,
+                  90
+                ],
+                [
+                  90,
+                  180
+                ],
+                [
+                  180,
+                  270
+                ]
+              ],
+              "shade": [
+                2,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction of the shape is NOT shaded?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "That is the part that is shaded. 4 equal parts, 3 shaded and 1 not shaded: 1/4 is not shaded."
+            },
+            {
+              "option": "4/1",
+              "text": "The top number is the parts you count, the bottom one all the parts. 4 equal parts, 3 shaded and 1 not shaded: 1/4 is not shaded."
+            },
+            {
+              "option": "1/3",
+              "text": "The bottom number is every part, 4. 4 equal parts, 3 shaded and 1 not shaded: 1/4 is not shaded."
+            }
+          ],
+          "right": "1/4. 4 equal parts, 3 shaded and 1 not shaded: 1/4 is not shaded.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "shade": [
+                3,
+                2,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What fraction of the shape is shaded?",
+          "answer": "2/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "That is the part that is NOT shaded. 6 equal parts, 2 shaded and 4 not shaded: 2/6 is shaded."
+            },
+            {
+              "option": "6/2",
+              "text": "The top number is the parts you count, the bottom one all the parts. 6 equal parts, 2 shaded and 4 not shaded: 2/6 is shaded."
+            },
+            {
+              "option": "2/4",
+              "text": "The bottom number is every part, 6. 6 equal parts, 2 shaded and 4 not shaded: 2/6 is shaded."
+            }
+          ],
+          "right": "2/6. 6 equal parts, 2 shaded and 4 not shaded: 2/6 is shaded.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 6,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ]
+                ]
+              ],
+              "shade": [
+                3,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction means 3 of 8 equal parts?",
+          "answer": "3/8",
+          "wrong": [
+            {
+              "option": "8/3",
+              "text": "The numbers are swapped. The top number is the parts you count, 3; the bottom number is all the equal parts, 8."
+            },
+            {
+              "option": "3/5",
+              "text": "The bottom number is all the parts. The top number is the parts you count, 3; the bottom number is all the equal parts, 8."
+            },
+            {
+              "option": "5/8",
+              "text": "That is the other 5 parts. The top number is the parts you count, 3; the bottom number is all the equal parts, 8."
+            }
+          ],
+          "right": "3/8. The top number is the parts you count, 3; the bottom number is all the equal parts, 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2/6 of the shape is shaded. How many more sixths must be shaded to make 5/6?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is how many in all; 2 are shaded already. 2/6 is 2 parts; 5/6 is 5 parts: 5 − 2 = 3 more."
+            },
+            {
+              "option": "4",
+              "text": "That shades the whole shape. 2/6 is 2 parts; 5/6 is 5 parts: 5 − 2 = 3 more."
+            },
+            {
+              "option": "7",
+              "text": "Do not add; 2 are shaded already. 2/6 is 2 parts; 5/6 is 5 parts: 5 − 2 = 3 more."
+            }
+          ],
+          "right": "3. 2/6 is 2 parts; 5/6 is 5 parts: 5 − 2 = 3 more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  -30
+                ],
+                [
+                  -30,
+                  30
+                ],
+                [
+                  30,
+                  90
+                ],
+                [
+                  90,
+                  150
+                ],
+                [
+                  150,
+                  210
+                ],
+                [
+                  210,
+                  270
+                ]
+              ],
+              "shade": [
+                0,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cake is cut into 6 equal parts. Ana eats 1/6 of it and Kai eats 3/6. What fraction of the cake is left?",
+          "answer": "2/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "That is the part they eat. Ana and Kai eat 1 + 3 = 4 of the 6 parts; 6 − 4 = 2 parts are left: 2/6."
+            },
+            {
+              "option": "2/7",
+              "text": "The bottom number stays 6: all the parts. Ana and Kai eat 1 + 3 = 4 of the 6 parts; 6 − 4 = 2 parts are left: 2/6."
+            },
+            {
+              "option": "5/6",
+              "text": "Kai's part is eaten too. Ana and Kai eat 1 + 3 = 4 of the 6 parts; 6 − 4 = 2 parts are left: 2/6."
+            }
+          ],
+          "right": "2/6. Ana and Kai eat 1 + 3 = 4 of the 6 parts; 6 − 4 = 2 parts are left: 2/6."
+        }
+      ]
+    }
+  ]
+}

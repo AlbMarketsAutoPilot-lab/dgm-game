@@ -1,0 +1,178 @@
+{
+  "id": "g2-6.3.2",
+  "number": "6.3.2",
+  "name": "Subtract a one-digit number from a two-digit number - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract in a column",
+      "text": "Write tens under tens and ones under ones. Subtract the ones first, then the tens. If the ones on top are fewer, break a ten: cross out the tens digit and write 1 less over it, and write 10 more ones over the ones. 103 take away 8: 13 take away 8 is 5, and 9 tens are left: 95."
+    },
+    {
+      "heading": "Partial differences",
+      "text": "Take a one-digit number in parts to get to a ten: 105 take away 8 is 105 take away 5, 100, then 3 more, 97. The parts make the number taken. Numbers greater than the ones digit need a broken ten. A missing start: add back every number taken. Twice in a row: break a ten each time."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ten was broken. Subtract the ones, then the tens. What number goes in the box?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "The ones on top are fewer: break a ten, do not take 6 from 9."
+            },
+            {
+              "option": "47",
+              "text": "A ten was broken: 3 tens are left on top, not 4."
+            },
+            {
+              "option": "36",
+              "text": "Break a ten: 16 − 9 = 7 ones, and 3 tens stay."
+            }
+          ],
+          "right": "37. Break a ten: 16 − 9 = 7 ones, and 3 tens stay.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              46,
+              9
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−",
+            "trade": [
+              3,
+              16
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 6 from 42, a ten is broken. Which number goes in the small box over the ones?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "10 + 2 = 12, not 13."
+            },
+            {
+              "option": "6",
+              "text": "That is after taking away 6; the box shows the ones before."
+            },
+            {
+              "option": "11",
+              "text": "10 + 2 = 12, not 11."
+            }
+          ],
+          "right": "12. The broken ten is 10 ones: 10 + 2 = 12.",
+          "pic": {
+            "kind": "col",
+            "nums": [
+              42,
+              6
+            ],
+            "below": [],
+            "op": "−",
+            "trade": [
+              3,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To take 7 from 63, Lea first takes away 3 to get to 60. How much more must Lea take away?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 + 3 = 6, not 7."
+            },
+            {
+              "option": "5",
+              "text": "3 + 5 = 8, not 7."
+            },
+            {
+              "option": "6",
+              "text": "60 − 6 = 54, but 63 − 7 = 56."
+            }
+          ],
+          "right": "4. 7 is 3 and 4: 63 − 3 = 60, then 60 − 4 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of the numbers 2, 3, 4, 5, 6, 7, 8, 9 need a broken ten to be taken away from 72?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "72 has 2 ones: 3, 4, 5, 6, 7, 8 and 9 are more than 2."
+            },
+            {
+              "option": "1",
+              "text": "That counts the numbers that need no broken ten. 72 has 2 ones: 3, 4, 5, 6, 7, 8 and 9 are more than 2."
+            },
+            {
+              "option": "8",
+              "text": "72 has 2 ones: 3, 4, 5, 6, 7, 8 and 9 are more than 2."
+            }
+          ],
+          "right": "7. 72 has 2 ones: 3, 4, 5, 6, 7, 8 and 9 are more than 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 4 − 9 = 81",
+          "answer": "94",
+          "wrong": [
+            {
+              "option": "68",
+              "text": "Add back, do not take away again. 68 − 4 − 9 = 55, not 81."
+            },
+            {
+              "option": "85",
+              "text": "9 was taken away too: add back both. 85 − 4 − 9 = 72, not 81."
+            },
+            {
+              "option": "84",
+              "text": "The ones make a new ten when you add back: 81 + 4 + 9 = 94. 84 − 4 − 9 = 71, not 81."
+            }
+          ],
+          "right": "94. Add back both: 81 + 4 + 9 = 94: 94 − 4 − 9 = 81.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 94. Take away 6, then 9. Where do you end?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "That leaves out the last step: 94 − 6 = 88, 88 − 9 = 79."
+            },
+            {
+              "option": "78",
+              "text": "94 − 6 = 88, 88 − 9 = 79."
+            },
+            {
+              "option": "80",
+              "text": "94 − 6 = 88, 88 − 9 = 79."
+            }
+          ],
+          "right": "79. 94 − 6 = 88, 88 − 9 = 79."
+        }
+      ]
+    }
+  ]
+}

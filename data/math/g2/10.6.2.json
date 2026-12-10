@@ -1,0 +1,155 @@
+{
+  "id": "g2-10.6.2",
+  "number": "10.6.2",
+  "name": "Complete the addition sentence - up to three digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Complete the sentence",
+      "text": "If the sum is missing, add. If a part is missing, count on from the part you know to the sum: hundreds, then tens, then ones. Taking each digit smaller from bigger is a mistake when a digit of the sum is smaller. With three numbers, add the two you know first. The blank is never the total. Check: put the number in the blank and add."
+    },
+    {
+      "heading": "Example",
+      "text": "164 + ___ = 400: count on 36 to 200, then 200 more to 400, so **236 goes in the blank**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "243 + ___ = 394",
+          "answer": "151",
+          "wrong": [
+            {
+              "option": "394",
+              "text": "394 is the total; the blank is a part. 243 + 394 = 637, not 394."
+            },
+            {
+              "option": "161",
+              "text": "Count the tens again. 243 + 161 = 404, not 394."
+            },
+            {
+              "option": "251",
+              "text": "Check it: 243 + 251 = 494, not 394."
+            }
+          ],
+          "right": "151. Count on from 243: 343, 393, then 394, so 151. 243 + 151 = 394.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ + 255 = 498",
+          "answer": "243",
+          "wrong": [
+            {
+              "option": "498",
+              "text": "498 is the total; the blank is a part. 498 + 255 = 753, not 498."
+            },
+            {
+              "option": "253",
+              "text": "Count the tens again. 253 + 255 = 508, not 498."
+            },
+            {
+              "option": "233",
+              "text": "Check it: 233 + 255 = 488, not 498."
+            }
+          ],
+          "right": "243. Count on from 255: 455, 495, then 498, so 243. 243 + 255 = 498.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "383 + ___ = 500",
+          "answer": "117",
+          "wrong": [
+            {
+              "option": "283",
+              "text": "Each place was taken smaller from bigger, but 500 has 0 tens and 0 ones: count on instead. 383 + 283 = 666, not 500."
+            },
+            {
+              "option": "500",
+              "text": "500 is the total; the blank is the part added. 383 + 500 = 883, not 500."
+            },
+            {
+              "option": "217",
+              "text": "That counts one hundred too many. 383 + 217 = 600, not 500."
+            }
+          ],
+          "right": "117. Count on from 383: 483, 493, then 500, so 117. 383 + 117 = 500.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "637 + ___ = 950",
+          "answer": "313",
+          "wrong": [
+            {
+              "option": "327",
+              "text": "Each place was taken smaller from bigger; when a place of the total is smaller, count on instead. 637 + 327 = 964, not 950."
+            },
+            {
+              "option": "323",
+              "text": "Count on again: the ones make a new ten. 637 + 323 = 960, not 950."
+            },
+            {
+              "option": "303",
+              "text": "Check it: 637 + 303 = 940, not 950."
+            }
+          ],
+          "right": "313. Count on from 637: 937, 947, then 950, so 313. 637 + 313 = 950.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 278 = 821",
+          "answer": "543",
+          "wrong": [
+            {
+              "option": "657",
+              "text": "Each place was taken smaller from bigger; when a place of the total is smaller, count on instead. 657 + 278 = 935, not 821."
+            },
+            {
+              "option": "553",
+              "text": "Count on again: the ones make a new ten. 553 + 278 = 831, not 821."
+            },
+            {
+              "option": "542",
+              "text": "Check it: 542 + 278 = 820, not 821."
+            }
+          ],
+          "right": "543. Count on from 278: 778, 818, then 821, so 543. 543 + 278 = 821.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "334 + ___ + 81 = 648",
+          "answer": "233",
+          "wrong": [
+            {
+              "option": "314",
+              "text": "The 81 is not taken away yet. 334 + 314 + 81 = 729, not 648."
+            },
+            {
+              "option": "232",
+              "text": "Check it: 334 + 232 + 81 = 647, not 648."
+            },
+            {
+              "option": "333",
+              "text": "Check it: 334 + 333 + 81 = 748, not 648."
+            }
+          ],
+          "right": "233. 334 + 81 = 415. Count on from 415: 615, 645, then 648, so 233. 334 + 233 + 81 = 648.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

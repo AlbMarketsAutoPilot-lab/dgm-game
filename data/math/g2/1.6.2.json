@@ -1,0 +1,155 @@
+{
+  "id": "g2-1.6.2",
+  "number": "1.6.2",
+  "name": "Complete the subtraction sentence - up to 20",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtraction equations",
+      "text": "Work from left to right. A blank at the start is found by adding back what was taken away. When a side has three numbers, work it out first; then find the number that makes both sides the same."
+    },
+    {
+      "heading": "Example",
+      "text": "___ − 21 − 3 = 24: add back both, 24 + 21 + 3 = **48**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "12 − 2 − ___ = 9",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "2 is already taken away. 12 − 2 − 3 = 7, not 9."
+            },
+            {
+              "option": "9",
+              "text": "9 is what is left. 12 − 2 − 9 = 1, not 9."
+            },
+            {
+              "option": "2",
+              "text": "With 2: 12 − 2 − 2 = 8, not 9."
+            }
+          ],
+          "right": "1. 12 − 2 = 10, and 10 − 1 = 9. 12 − 2 − 1 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ − 4 − 4 = 3",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Add back the 4 too. 7 − 4 − 4 = -1, not 3."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 8 − 4 − 4 = 0, not 3."
+            },
+            {
+              "option": "9",
+              "text": "With 9: 9 − 4 − 4 = 1, not 3."
+            }
+          ],
+          "right": "11. Add back both: 3 + 4 + 4 = 11. 11 − 4 − 4 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "20 − ___ = 4 + 4 + 5",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "13 is the right side; find what takes 20 down to it. 20 − 13 = 7, but 4 + 4 + 5 = 13."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 20 − 8 = 12, but 4 + 4 + 5 = 13."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 20 − 5 = 15, but 4 + 4 + 5 = 13."
+            }
+          ],
+          "right": "7. The right side makes 13; 20 − 7 = 13. 20 − 7 = 13 and 4 + 4 + 5 = 13: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "11 − ___ = 6 + 8 − 9",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the right side; find what takes 11 down to it. 11 − 5 = 6, but 6 + 8 − 9 = 5."
+            },
+            {
+              "option": "8",
+              "text": "With 8: 11 − 8 = 3, but 6 + 8 − 9 = 5."
+            },
+            {
+              "option": "3",
+              "text": "With 3: 11 − 3 = 8, but 6 + 8 − 9 = 5."
+            }
+          ],
+          "right": "6. The right side makes 5. 11 − 6 = 5 and 6 + 8 − 9 = 5: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "19 − 4 − ___ = 11 − 4",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the right side. 19 − 4 − 7 = 8, but 11 − 4 = 7."
+            },
+            {
+              "option": "10",
+              "text": "With 10: 19 − 4 − 10 = 5, but 11 − 4 = 7."
+            },
+            {
+              "option": "5",
+              "text": "With 5: 19 − 4 − 5 = 10, but 11 − 4 = 7."
+            }
+          ],
+          "right": "8. 11 − 4 = 7, and 19 − 4 = 15: 15 − 8 = 7. 19 − 4 − 8 = 7 and 11 − 4 = 7: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "17 − ___ + 3 = 12",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "The 3 is added back after. 17 − 11 + 3 = 9, not 12."
+            },
+            {
+              "option": "5",
+              "text": "Take away first, then add 3. 17 − 5 + 3 = 15, not 12."
+            },
+            {
+              "option": "9",
+              "text": "With 9: 17 − 9 + 3 = 11, not 12."
+            }
+          ],
+          "right": "8. 12 − 3 = 9, and 17 − 8 = 9. 17 − 8 + 3 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

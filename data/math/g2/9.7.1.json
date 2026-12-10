@@ -1,0 +1,221 @@
+{
+  "id": "g2-9.7.1",
+  "number": "9.7.1",
+  "name": "Number lines up to 1,000: multiples of five and ten",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number lines",
+      "text": "A number line can count by fives, tens or hundreds. The ticks are equally far apart and each tick is the same amount more. When the step is not said, find it from two labels and the ticks between them. Then count on or back from the nearest label, one tick at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "Labels 150 and 170 are two ticks apart, so each tick is **10**. One tick after 170 is 180."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The number line counts by tens. Which number goes in the box?",
+          "answer": "630",
+          "wrong": [
+            {
+              "option": "640",
+              "text": "That is one tick too far. Each tick is 10 more. From 600, count on 3 ticks by tens: 630."
+            },
+            {
+              "option": "603",
+              "text": "Each tick is 10, not 1. Each tick is 10 more. From 600, count on 3 ticks by tens: 630."
+            },
+            {
+              "option": "620",
+              "text": "That is one tick too few. Each tick is 10 more. From 600, count on 3 ticks by tens: 630."
+            }
+          ],
+          "right": "630. Each tick is 10 more. From 600, count on 3 ticks by tens: 630.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 600,
+            "to": 660,
+            "labels": [
+              600,
+              660
+            ],
+            "box": 630,
+            "by": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The number line counts by fives. Which number goes in the box?",
+          "answer": "665",
+          "wrong": [
+            {
+              "option": "655",
+              "text": "The ticks count by fives. Each tick is 5 more. From 675, count back 2 ticks by fives: 665."
+            },
+            {
+              "option": "673",
+              "text": "Each tick is 5, not 1. Each tick is 5 more. From 675, count back 2 ticks by fives: 665."
+            },
+            {
+              "option": "660",
+              "text": "That is one tick too few. Each tick is 5 more. From 675, count back 2 ticks by fives: 665."
+            }
+          ],
+          "right": "665. Each tick is 5 more. From 675, count back 2 ticks by fives: 665.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 645,
+            "to": 675,
+            "labels": [
+              645,
+              675
+            ],
+            "box": 665,
+            "by": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number line counts by tens. Which number goes in the box?",
+          "answer": "530",
+          "wrong": [
+            {
+              "option": "515",
+              "text": "The ticks count by tens. Each tick is 10 more. From 500, count on 3 ticks by tens: 530."
+            },
+            {
+              "option": "520",
+              "text": "That is one tick too few. Each tick is 10 more. From 500, count on 3 ticks by tens: 530."
+            },
+            {
+              "option": "503",
+              "text": "Each tick is 10, not 1. Each tick is 10 more. From 500, count on 3 ticks by tens: 530."
+            }
+          ],
+          "right": "530. Each tick is 10 more. From 500, count on 3 ticks by tens: 530.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 500,
+            "to": 600,
+            "labels": [
+              500,
+              600
+            ],
+            "box": 530,
+            "by": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number line counts by fives. Which number goes in the box?",
+          "answer": "605",
+          "wrong": [
+            {
+              "option": "590",
+              "text": "The ticks count by fives. Each tick is 5 more. From 620, count back 3 ticks by fives: 605."
+            },
+            {
+              "option": "617",
+              "text": "Each tick is 5, not 1. Each tick is 5 more. From 620, count back 3 ticks by fives: 605."
+            },
+            {
+              "option": "600",
+              "text": "That is one tick too few. Each tick is 5 more. From 620, count back 3 ticks by fives: 605."
+            }
+          ],
+          "right": "605. Each tick is 5 more. From 620, count back 3 ticks by fives: 605.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 580,
+            "to": 620,
+            "labels": [
+              580,
+              620
+            ],
+            "box": 605,
+            "by": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ticks count by the same number. Which number goes in the box?",
+          "answer": "265",
+          "wrong": [
+            {
+              "option": "270",
+              "text": "That is one tick too far. Each tick is 5 more. From 250, count on 3 ticks by fives: 265."
+            },
+            {
+              "option": "253",
+              "text": "Each tick is 5, not 1. Each tick is 5 more. From 250, count on 3 ticks by fives: 265."
+            },
+            {
+              "option": "280",
+              "text": "The ticks count by fives. Each tick is 5 more. From 250, count on 3 ticks by fives: 265."
+            }
+          ],
+          "right": "265. Each tick is 5 more. From 250, count on 3 ticks by fives: 265.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 235,
+            "to": 270,
+            "labels": [
+              240,
+              250
+            ],
+            "box": 265,
+            "by": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ticks count by the same number. Which number goes in the box?",
+          "answer": "670",
+          "wrong": [
+            {
+              "option": "665",
+              "text": "That is one tick too few. Each tick is 5 more. From 685, count back 3 ticks by fives: 670."
+            },
+            {
+              "option": "675",
+              "text": "That is one tick too far. Each tick is 5 more. From 685, count back 3 ticks by fives: 670."
+            },
+            {
+              "option": "682",
+              "text": "Each tick is 5, not 1. Each tick is 5 more. From 685, count back 3 ticks by fives: 670."
+            }
+          ],
+          "right": "670. Each tick is 5 more. From 685, count back 3 ticks by fives: 670.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 665,
+            "to": 700,
+            "labels": [
+              685,
+              700
+            ],
+            "box": 670,
+            "by": 5
+          }
+        }
+      ]
+    }
+  ]
+}

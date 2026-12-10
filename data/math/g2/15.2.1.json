@@ -1,0 +1,260 @@
+{
+  "id": "g2-15.2.1",
+  "number": "15.2.1",
+  "name": "Create line plots",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making a line plot",
+      "text": "Draw a number line from the shortest length to the longest, with every whole number between them. Put one X over each length in the list. Check each length: the list and its column must have the same number."
+    },
+    {
+      "heading": "Missing or wrong X's",
+      "text": "X's rubbed out: take the X's you can see from the number measured. A mistake or a missing X: compare each length's count in the list with its column."
+    },
+    {
+      "heading": "Example",
+      "text": "Shoes of 24, 21, 24, 23, 21 and 24 centimeters: a line from 21 to 24, **three X's over 24**, two over 21, one over 23 and none over 22."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei measured 12 crayons to the nearest centimeter: 8, 11, 10, 6, 8, 10, 6, 6, 7, 6, 6, 7. How many X's go over 7 on the line plot?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is how many 6s. Count the 7s in the list: 2. One X for each."
+            },
+            {
+              "option": "7",
+              "text": "7 is the length, not how many. Count the 7s in the list: 2. One X for each."
+            },
+            {
+              "option": "12",
+              "text": "That is every crayon. Count the 7s in the list: 2. One X for each."
+            }
+          ],
+          "right": "2. Count the 7s in the list: 2. One X for each.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai measured 10 pencils to the nearest centimeter: 11, 13, 14, 15, 14, 14, 14, 13, 13, 14. The line plot starts at the shortest length and ends at the longest. Which numbers does it show?",
+          "answer": "From 11 to 15",
+          "wrong": [
+            {
+              "option": "From 0 to 15",
+              "text": "A ruler starts at 0, but this line plot starts at the shortest length. The shortest is 11 and the longest is 15; every whole number between them gets a place too."
+            },
+            {
+              "option": "From 12 to 15",
+              "text": "11 is in the list too. The shortest is 11 and the longest is 15; every whole number between them gets a place too."
+            },
+            {
+              "option": "From 11 to 14",
+              "text": "15 is in the list too. The shortest is 11 and the longest is 15; every whole number between them gets a place too."
+            }
+          ],
+          "right": "From 11 to 15. The shortest is 11 and the longest is 15; every whole number between them gets a place too."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai measured 12 leaves to the nearest inch: 4, 5, 6, 7, 4, 6, 5, 6, 8, 8, 7, 3. Which line plot shows them?",
+          "answer": "3: 1, 4: 2, 5: 2, 6: 3, 7: 2, 8: 2",
+          "wrong": [
+            {
+              "option": "3: 1, 4: 2, 5: 2, 6: 3, 7: 3, 8: 2",
+              "text": "This plot has 3 X's over 7, but 7 is in the list twice. Count each length in the list, then check every column."
+            },
+            {
+              "option": "3: 1, 4: 1, 5: 2, 6: 3, 7: 2, 8: 2",
+              "text": "This plot has 1 X over 4, but 4 is in the list twice. Count each length in the list, then check every column."
+            },
+            {
+              "option": "3: 0, 4: 3, 5: 2, 6: 3, 7: 2, 8: 2",
+              "text": "This plot has no X's over 3, but 3 is in the list once. Count each length in the list, then check every column."
+            }
+          ],
+          "right": "3: 1, 4: 2, 5: 2, 6: 3, 7: 2, 8: 2. Every length has as many X's as the list has of it.",
+          "optionPics": {
+            "3: 1, 4: 2, 5: 2, 6: 3, 7: 2, 8: 2": {
+              "kind": "lplot",
+              "from": 3,
+              "to": 8,
+              "xs": [
+                1,
+                2,
+                2,
+                3,
+                2,
+                2
+              ],
+              "unit": "in"
+            },
+            "3: 1, 4: 2, 5: 2, 6: 3, 7: 3, 8: 2": {
+              "kind": "lplot",
+              "from": 3,
+              "to": 8,
+              "xs": [
+                1,
+                2,
+                2,
+                3,
+                3,
+                2
+              ],
+              "unit": "in"
+            },
+            "3: 1, 4: 1, 5: 2, 6: 3, 7: 2, 8: 2": {
+              "kind": "lplot",
+              "from": 3,
+              "to": 8,
+              "xs": [
+                1,
+                1,
+                2,
+                3,
+                2,
+                2
+              ],
+              "unit": "in"
+            },
+            "3: 0, 4: 3, 5: 2, 6: 3, 7: 2, 8: 2": {
+              "kind": "lplot",
+              "from": 3,
+              "to": 8,
+              "xs": [
+                0,
+                3,
+                2,
+                3,
+                2,
+                2
+              ],
+              "unit": "in"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows 15 of the 16 lengths in Sam's list: 10, 9, 14, 14, 10, 10, 11, 9, 14, 14, 12, 8, 8, 14, 11, 8. Which length still needs an X?",
+          "answer": "8 inches",
+          "wrong": [
+            {
+              "option": "13 inches",
+              "text": "13 is not in the list, and the plot has no X's over 13. 8 is in the list 3 times, but the plot has 2 X's over 8."
+            },
+            {
+              "option": "12 inches",
+              "text": "12 is in the list once, and the plot has 1 X over 12. 8 is in the list 3 times, but the plot has 2 X's over 8."
+            },
+            {
+              "option": "11 inches",
+              "text": "11 is in the list twice, and the plot has 2 X's over 11. 8 is in the list 3 times, but the plot has 2 X's over 8."
+            }
+          ],
+          "right": "8 inches. 8 is in the list 3 times, but the plot has 2 X's over 8.",
+          "pic": {
+            "kind": "lplot",
+            "from": 8,
+            "to": 14,
+            "xs": [
+              2,
+              2,
+              3,
+              2,
+              1,
+              0,
+              5
+            ],
+            "unit": "in"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai measured 21 pencils. The X's over 14 are rubbed out. How many pencils are 14 centimeters long?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is the X's you can see. The X's you can see make 16; 21 − 16 = 5."
+            },
+            {
+              "option": "21",
+              "text": "That is all the pencils. The X's you can see make 16; 21 − 16 = 5."
+            },
+            {
+              "option": "2",
+              "text": "That is the column over 13. The X's you can see make 16; 21 − 16 = 5."
+            }
+          ],
+          "right": "5. The X's you can see make 16; 21 − 16 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 8,
+            "to": 15,
+            "xs": [
+              3,
+              4,
+              3,
+              2,
+              0,
+              2,
+              5,
+              2
+            ],
+            "unit": "cm",
+            "miss": 14
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam measured 12 shells to the nearest inch: 5, 3, 2, 5, 4, 2, 2, 2, 8, 3, 3, 8. Sam's line plot has one mistake. Which length has the wrong number of X's?",
+          "answer": "4 inches",
+          "wrong": [
+            {
+              "option": "2 inches",
+              "text": "2 is in the list 4 times, and the plot shows 4 X's over it. 4 is in the list once, but the plot shows 2 X's over 4."
+            },
+            {
+              "option": "5 inches",
+              "text": "5 is in the list twice, and the plot shows 2 X's over it. 4 is in the list once, but the plot shows 2 X's over 4."
+            },
+            {
+              "option": "3 inches",
+              "text": "3 is in the list 3 times, and the plot shows 3 X's over it. 4 is in the list once, but the plot shows 2 X's over 4."
+            }
+          ],
+          "right": "4 inches. 4 is in the list once, but the plot shows 2 X's over 4.",
+          "pic": {
+            "kind": "lplot",
+            "from": 2,
+            "to": 8,
+            "xs": [
+              4,
+              3,
+              2,
+              2,
+              0,
+              0,
+              2
+            ],
+            "unit": "in"
+          }
+        }
+      ]
+    }
+  ]
+}

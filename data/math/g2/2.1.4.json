@@ -1,0 +1,172 @@
+{
+  "id": "g2-2.1.4",
+  "number": "2.1.4",
+  "name": "Even or odd numbers on number lines",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Jumps of 2",
+      "text": "Jumps of 2, forward or back, from an even number land on even numbers; from an odd number, on odd numbers. Each jump is 2: count the jumps, not the numbers you land on."
+    },
+    {
+      "heading": "Even and odd numbers",
+      "text": "Even numbers: 0, 2, 4, 6, 8, 10, 12 and so on. Odd numbers are the ones between them. Even and odd numbers take turns, so even numbers are 2 apart, and odd numbers too."
+    },
+    {
+      "heading": "Example",
+      "text": "Jumps of 2 from 31: 33, 35, 37, all **odd**. From 31 to 37 is **3** jumps."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps of 2 start at 3. Where does the last jump land, and is that number even or odd?",
+          "answer": "9, odd",
+          "wrong": [
+            {
+              "option": "9, even",
+              "text": "Jumps of 2 from an odd number land on odd numbers: 9 is odd."
+            },
+            {
+              "option": "7, odd",
+              "text": "That is one jump short: there are 3 jumps of 2."
+            },
+            {
+              "option": "6, even",
+              "text": "Each jump is 2, not 1: 3 jumps of 2 from 3 land on 9."
+            }
+          ],
+          "right": "9, odd. 3, 5, 7, 9: odd numbers all the way.",
+          "pic": {
+            "kind": "open",
+            "start": 3,
+            "steps": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps of 2 go back from 20. Where does the last jump land, and is that number even or odd?",
+          "answer": "12, even",
+          "wrong": [
+            {
+              "option": "12, odd",
+              "text": "Jumps of 2 from an even number land on even numbers: 12 is even."
+            },
+            {
+              "option": "16, even",
+              "text": "Each jump is 2, not 1: 4 jumps of 2 from 20 land on 12."
+            },
+            {
+              "option": "14, even",
+              "text": "That is one jump short: there are 4 jumps of 2."
+            }
+          ],
+          "right": "12, even. 20, 18, 16, 14, 12: even numbers all the way.",
+          "pic": {
+            "kind": "open",
+            "start": 20,
+            "steps": [
+              -2,
+              -2,
+              -2,
+              -2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Jumps of 2 go from 4 to 14. How many jumps are there?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Too many: 4, 6, 8, 10, 12, 14."
+            },
+            {
+              "option": "10",
+              "text": "14 − 4 = 10 is how far it is; each jump is 2: 4, 6, 8, 10, 12, 14."
+            },
+            {
+              "option": "4",
+              "text": "One jump is missing: 4, 6, 8, 10, 12, 14."
+            }
+          ],
+          "right": "5. 4, 6, 8, 10, 12, 14: 5 jumps of 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 17 and jump back 2 at a time. Which number will you land on?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is even: jumps of 2 from 17 land only on odd numbers."
+            },
+            {
+              "option": "16",
+              "text": "16 is even: jumps of 2 from 17 land only on odd numbers."
+            },
+            {
+              "option": "12",
+              "text": "12 is even: jumps of 2 from 17 land only on odd numbers."
+            }
+          ],
+          "right": "13. 17, 15, 13: jumps of 2 land on odd numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 3 and jump 2 at a time. Which number will you land on?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is even: jumps of 2 from 3 land only on odd numbers."
+            },
+            {
+              "option": "12",
+              "text": "12 is even: jumps of 2 from 3 land only on odd numbers."
+            },
+            {
+              "option": "10",
+              "text": "10 is even: jumps of 2 from 3 land only on odd numbers."
+            }
+          ],
+          "right": "15. 3, 5, 7, 9, 11, 13, 15: jumps of 2 land on odd numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Jumps of 2 go from 4 to 16. How many jumps are there?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Too many: 4, 6, 8, 10, 12, 14, 16."
+            },
+            {
+              "option": "5",
+              "text": "One jump is missing: 4, 6, 8, 10, 12, 14, 16."
+            },
+            {
+              "option": "7",
+              "text": "That counts the numbers 4, 6, 8, 10, 12, 14, 16, with the start. Count the jumps between them."
+            }
+          ],
+          "right": "6. 4, 6, 8, 10, 12, 14, 16: 6 jumps of 2."
+        }
+      ]
+    }
+  ]
+}

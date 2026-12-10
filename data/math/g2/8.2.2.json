@@ -1,0 +1,149 @@
+{
+  "id": "g2-8.2.2",
+  "number": "8.2.2",
+  "name": "Add and subtract money up to $1: word problems",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Money stories",
+      "text": "Find what is known and what is asked. Buying several things or getting more: add. Spending, change or a lower price: subtract. When the start is missing, put back what was spent. Two steps: answer the first question, then use its answer."
+    },
+    {
+      "heading": "Example",
+      "text": "A kite costs 115¢. A ball costs 130¢ more than the kite: 245¢. Both cost 115¢ + 245¢ = **360¢**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai spends 59¢ on a pencil. Now Kai has 12¢ left. How much money did Kai have before?",
+          "answer": "71¢",
+          "wrong": [
+            {
+              "option": "47¢",
+              "text": "That is the other operation. Put back what Kai spent: 12¢ + 59¢ = 71¢."
+            },
+            {
+              "option": "61¢",
+              "text": "Check the tens. Put back what Kai spent: 12¢ + 59¢ = 71¢."
+            },
+            {
+              "option": "81¢",
+              "text": "Check the tens. Put back what Kai spent: 12¢ + 59¢ = 71¢."
+            }
+          ],
+          "right": "71¢. Put back what Kai spent: 12¢ + 59¢ = 71¢."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A notebook costs 52¢. A pen costs 25¢ less than the notebook. How much does the pen cost?",
+          "answer": "27¢",
+          "wrong": [
+            {
+              "option": "77¢",
+              "text": "That is the other operation. Less means take away: 52¢ − 25¢ = 27¢."
+            },
+            {
+              "option": "17¢",
+              "text": "Check the tens. Less means take away: 52¢ − 25¢ = 27¢."
+            },
+            {
+              "option": "37¢",
+              "text": "Check the tens. Less means take away: 52¢ − 25¢ = 27¢."
+            }
+          ],
+          "right": "27¢. Less means take away: 52¢ − 25¢ = 27¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "At the school fair, Lea buys a juice for 33¢, a cookie for 16¢ and a sticker for 17¢. How much does Lea spend in all?",
+          "answer": "66¢",
+          "wrong": [
+            {
+              "option": "49¢",
+              "text": "That is only the first step; there is one more. Add all three: 33¢ + 16¢ = 49¢, and 49¢ + 17¢ = 66¢."
+            },
+            {
+              "option": "56¢",
+              "text": "Check the tens. Add all three: 33¢ + 16¢ = 49¢, and 49¢ + 17¢ = 66¢."
+            },
+            {
+              "option": "76¢",
+              "text": "Check the tens. Add all three: 33¢ + 16¢ = 49¢, and 49¢ + 17¢ = 66¢."
+            }
+          ],
+          "right": "66¢. Add all three: 33¢ + 16¢ = 49¢, and 49¢ + 17¢ = 66¢."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 29¢. Grandpa gives Lea some money. Now Lea has 74¢. How much money did Grandpa give?",
+          "answer": "45¢",
+          "wrong": [
+            {
+              "option": "35¢",
+              "text": "Check the tens. Count up from 29¢ to 74¢: 74¢ − 29¢ = 45¢."
+            },
+            {
+              "option": "55¢",
+              "text": "Check the tens. Count up from 29¢ to 74¢: 74¢ − 29¢ = 45¢."
+            },
+            {
+              "option": "50¢",
+              "text": "Check it again. Count up from 29¢ to 74¢: 74¢ − 29¢ = 45¢."
+            }
+          ],
+          "right": "45¢. Count up from 29¢ to 74¢: 74¢ − 29¢ = 45¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 76¢. Lea buys a ruler for 33¢ and a pencil for 25¢. How much money does Lea have left?",
+          "answer": "18¢",
+          "wrong": [
+            {
+              "option": "43¢",
+              "text": "That is only the first step; there is one more. Two steps: 76¢ − 33¢ = 43¢, then 43¢ − 25¢ = 18¢."
+            },
+            {
+              "option": "8¢",
+              "text": "Check the tens. Two steps: 76¢ − 33¢ = 43¢, then 43¢ − 25¢ = 18¢."
+            },
+            {
+              "option": "28¢",
+              "text": "Check the tens. Two steps: 76¢ − 33¢ = 43¢, then 43¢ − 25¢ = 18¢."
+            }
+          ],
+          "right": "18¢. Two steps: 76¢ − 33¢ = 43¢, then 43¢ − 25¢ = 18¢."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ball costs 34¢. A kite costs 17¢ more than the ball. How much do the ball and the kite cost together?",
+          "answer": "85¢",
+          "wrong": [
+            {
+              "option": "51¢",
+              "text": "That is only the first step; there is one more. Two steps: the kite costs 34¢ + 17¢ = 51¢, then 34¢ + 51¢ = 85¢."
+            },
+            {
+              "option": "95¢",
+              "text": "Check the tens. Two steps: the kite costs 34¢ + 17¢ = 51¢, then 34¢ + 51¢ = 85¢."
+            },
+            {
+              "option": "75¢",
+              "text": "Check the tens. Two steps: the kite costs 34¢ + 17¢ = 51¢, then 34¢ + 51¢ = 85¢."
+            }
+          ],
+          "right": "85¢. Two steps: the kite costs 34¢ + 17¢ = 51¢, then 34¢ + 51¢ = 85¢."
+        }
+      ]
+    }
+  ]
+}

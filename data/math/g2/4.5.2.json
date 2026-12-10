@@ -1,0 +1,155 @@
+{
+  "id": "g2-4.5.2",
+  "number": "4.5.2",
+  "name": "Complete the addition sentence - up to two digits",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Complete the sentence",
+      "text": "Work out the side with no blank. Then find what makes the other side the same: count up, or take away what you know. Two blanks that are the same number: take away the rest, then halve."
+    },
+    {
+      "heading": "Example",
+      "text": "46 + ___ = 92: count up from 46 to 92, **46**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "49 + ___ = 66",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "With 20: 49 + 20 = 69, not 66."
+            },
+            {
+              "option": "14",
+              "text": "With 14: 49 + 14 = 63, not 66."
+            },
+            {
+              "option": "18",
+              "text": "With 18: 49 + 18 = 67, not 66."
+            }
+          ],
+          "right": "17. Count up from 49 to 66: 49 + 17 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ + 59 = 74",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "25 + 59 = 84: the ones made a new ten, so the tens of the blank are one fewer. 25 + 59 = 84, not 74."
+            },
+            {
+              "option": "18",
+              "text": "With 18: 18 + 59 = 77, not 74."
+            },
+            {
+              "option": "16",
+              "text": "With 16: 16 + 59 = 75, not 74."
+            }
+          ],
+          "right": "15. 74 − 59 = 15: 15 + 59 = 74.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "35 + 27 = ___ + 32",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "Both sides must make 62: take 32 away, do not add it. 35 + 27 = 62, but 94 + 32 = 126."
+            },
+            {
+              "option": "62",
+              "text": "62 + 32 is more than 62. 35 + 27 = 62, but 62 + 32 = 94."
+            },
+            {
+              "option": "29",
+              "text": "With 29: 35 + 27 = 62, but 29 + 32 = 61."
+            }
+          ],
+          "right": "30. 35 + 27 = 62, and 62 − 32 = 30: 35 + 27 = 62 and 30 + 32 = 62: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "12 + ___ + 24 = 74",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "That leaves out the 24. 12 + 62 + 24 = 98, not 74."
+            },
+            {
+              "option": "50",
+              "text": "That leaves out the 12. 12 + 50 + 24 = 86, not 74."
+            },
+            {
+              "option": "40",
+              "text": "With 40: 12 + 40 + 24 = 76, not 74."
+            }
+          ],
+          "right": "38. 12 + 24 = 36, and 74 − 36 = 38: 12 + 38 + 24 = 74.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "39 + 58 = 11 + 38 + ___",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "That leaves out the 38. 39 + 58 = 97, but 11 + 38 + 86 = 135."
+            },
+            {
+              "option": "59",
+              "text": "That leaves out the 11. 39 + 58 = 97, but 11 + 38 + 59 = 108."
+            },
+            {
+              "option": "47",
+              "text": "With 47: 39 + 58 = 97, but 11 + 38 + 47 = 96."
+            }
+          ],
+          "right": "48. 39 + 58 = 97, 11 + 38 = 49, and 97 − 49 = 48: 39 + 58 = 97 and 11 + 38 + 48 = 97: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Both blanks are the same number. ___ + ___ + 16 = 84",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "68",
+              "text": "The two blanks together make 68; each one is half of it. 68 + 68 + 16 = 152, not 84."
+            },
+            {
+              "option": "44",
+              "text": "Each blank is 34: 44 is 10 too many for each. 44 + 44 + 16 = 104, not 84."
+            },
+            {
+              "option": "32",
+              "text": "With 32: 32 + 32 + 16 = 80, not 84."
+            }
+          ],
+          "right": "34. 84 − 16 = 68, and 34 + 34 = 68: 34 + 34 + 16 = 84.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

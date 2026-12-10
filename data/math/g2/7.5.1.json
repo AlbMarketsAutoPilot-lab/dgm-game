@@ -1,0 +1,163 @@
+{
+  "id": "g2-7.5.1",
+  "number": "7.5.1",
+  "name": "Two-step addition and subtraction word problems - up to 100",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step stories",
+      "text": "A two-step story hides a first question. Answer it first, then use its answer in the second step. When the start is missing, work backwards: undo the last step first, then the one before it. Check by working the story forwards."
+    },
+    {
+      "heading": "Example",
+      "text": "A book has 190 pages. 30 are read, then 25 more: 190 take away 30 is 160, and 160 take away 25 leaves **135** to read."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A garden has 78 red flowers and 19 yellow flowers. Kai picks 29 of them. How many flowers are still in the garden?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "97 is only the first step; there is one more step to do. Two steps: 78 + 19 = 97 flowers, then take away the 29 picked."
+            },
+            {
+              "option": "49",
+              "text": "That leaves out the 19. Two steps: 78 + 19 = 97 flowers, then take away the 29 picked."
+            },
+            {
+              "option": "58",
+              "text": "Check it in the equation: 78 + 19 − 29 = 68, not 58."
+            }
+          ],
+          "right": "68. Two steps: 78 + 19 = 97 flowers, then take away the 29 picked: 78 + 19 − 29 = 68.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A book has 79 pages. Sam reads 18 pages on Monday and 33 pages on Tuesday. How many pages are still to read?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "61 is only the first step; there is one more step to do. Two steps: 79 − 18 = 61, then take away the 33 pages of Tuesday."
+            },
+            {
+              "option": "94",
+              "text": "Tuesday's 33 pages are read too: take them away. Two steps: 79 − 18 = 61, then take away the 33 pages of Tuesday."
+            },
+            {
+              "option": "46",
+              "text": "That leaves out Monday's 18 pages. Two steps: 79 − 18 = 61, then take away the 33 pages of Tuesday."
+            }
+          ],
+          "right": "28. Two steps: 79 − 18 = 61, then take away the 33 pages of Tuesday: 79 − 18 − 33 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bar",
+            "parts": [
+              18,
+              33,
+              28
+            ],
+            "ask": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "72 people sit on a bus. At the first stop, 18 people get on. At the next stop, 39 people get off. How many people are on the bus now? Which two steps solve the story?",
+          "answer": "72 + 18 = 90, then 90 − 39 = 51",
+          "wrong": [
+            {
+              "option": "72 + 18 = 90, then 90 + 39 = 129",
+              "text": "The second step must take away 39. Two steps: 72 + 18 = 90 after the first stop, then take away the 39 who get off."
+            },
+            {
+              "option": "72 − 18 = 54, then 54 − 39 = 15",
+              "text": "The first step must add 18. Two steps: 72 + 18 = 90 after the first stop, then take away the 39 who get off."
+            },
+            {
+              "option": "72 + 18 = 90, then 90 − 39 = 52",
+              "text": "The second step makes 51, not 52."
+            }
+          ],
+          "right": "72 + 18 = 90, then 90 − 39 = 51. Two steps: 72 + 18 = 90 after the first stop, then take away the 39 who get off."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The red team scores 51 points. The blue team scores 38 fewer points than the red team. How many points do the two teams score in all?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "13 is only the first step; there is one more step to do. Two steps: the blue team scores 51 − 38 = 13, then add the red team's 51."
+            },
+            {
+              "option": "65",
+              "text": "Check it in the equation: 51 − 38 + 51 = 64, not 65."
+            },
+            {
+              "option": "63",
+              "text": "Check it in the equation: 51 − 38 + 51 = 64, not 63."
+            }
+          ],
+          "right": "64. Two steps: the blue team scores 51 − 38 = 13, then add the red team's 51: 51 − 38 + 51 = 64.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some fish swam in a pond. 34 more fish swam in, then 35 fish swam away. Now 24 fish swim in the pond. How many fish swam in the pond at first?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "59 is only the first step; there is one more step to do. Work backwards: put back the 35 that swam away, 24 + 35 = 59, then take away the 34 that swam in."
+            },
+            {
+              "option": "23",
+              "text": "That does the story's steps again; work backwards instead. Work backwards: put back the 35 that swam away, 24 + 35 = 59, then take away the 34 that swam in."
+            },
+            {
+              "option": "93",
+              "text": "The 34 fish swam in, so there were fewer at first: take them away. Work backwards: put back the 35 that swam away, 24 + 35 = 59, then take away the 34 that swam in."
+            }
+          ],
+          "right": "25. Work backwards: put back the 35 that swam away, 24 + 35 = 59, then take away the 34 that swam in: 25 + 34 − 35 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box has 67 cookies. Tao eats 19 of them. Then Ana puts in some more cookies. Now the box has 87 cookies. How many cookies did Ana put in?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "48 is only the first step; there is one more step to do. Two steps: 67 − 19 = 48 were left, then count up from 48 to 87."
+            },
+            {
+              "option": "87",
+              "text": "87 is how many are in the box now; only some of them were put in. Two steps: 67 − 19 = 48 were left, then count up from 48 to 87."
+            },
+            {
+              "option": "20",
+              "text": "19 cookies were eaten first, so take them away before you count up. Two steps: 67 − 19 = 48 were left, then count up from 48 to 87."
+            }
+          ],
+          "right": "39. Two steps: 67 − 19 = 48 were left, then count up from 48 to 87: 67 − 19 + 39 = 87.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

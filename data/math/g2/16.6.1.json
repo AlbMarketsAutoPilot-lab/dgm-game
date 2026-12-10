@@ -1,0 +1,169 @@
+{
+  "id": "g2-16.6.1",
+  "number": "16.6.1",
+  "name": "Addition with three-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Regrouping to add",
+      "text": "When the ones make 10 or more, write the ones and carry a new ten to the tens. When the tens make 10 or more, carry a new hundred. Add each new ten or hundred to its place: forgetting it makes the sum 10 or 100 too small."
+    },
+    {
+      "heading": "Estimate and check",
+      "text": "To estimate, round each number to the nearest hundred: look at the tens, 5 or more rounds up. Then add or subtract the hundreds. The exact answer should be near the estimate. To check a sum, take one number back: the other comes back. To check a difference, add what is left and what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "168 and 157: the ones make 15, a new ten; the tens make 6, 5 and 1, which is 12, a new hundred; the hundreds make 1, 1 and 1: **the sum is 325**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work in columns, ones first. What number goes in the box?",
+          "answer": "875",
+          "wrong": [
+            {
+              "option": "865",
+              "text": "The new ten was forgotten. Ones: 9 + 6 = 15, a new ten. Tens: 6 + 0 + 1 = 7. Hundreds: 3 + 5 = 8."
+            },
+            {
+              "option": "885",
+              "text": "Check the tens. Ones: 9 + 6 = 15, a new ten. Tens: 6 + 0 + 1 = 7. Hundreds: 3 + 5 = 8."
+            },
+            {
+              "option": "975",
+              "text": "Check the hundreds. Ones: 9 + 6 = 15, a new ten. Tens: 6 + 0 + 1 = 7. Hundreds: 3 + 5 = 8."
+            }
+          ],
+          "right": "875. Ones: 9 + 6 = 15, a new ten. Tens: 6 + 0 + 1 = 7. Hundreds: 3 + 5 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              369,
+              506
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest hundred, then add: 226 + 414. What is the estimate?",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "640",
+              "text": "That is the exact sum, not the estimate. 226 rounds to 200 and 414 to 400 (look at the tens: 5 or more rounds up). 200 + 400 = 600."
+            },
+            {
+              "option": "800",
+              "text": "Round each number to the nearer hundred. 226 rounds to 200 and 414 to 400 (look at the tens: 5 or more rounds up). 200 + 400 = 600."
+            },
+            {
+              "option": "700",
+              "text": "226 rounds to 200 and 414 to 400 (look at the tens: 5 or more rounds up). 200 + 400 = 600."
+            }
+          ],
+          "right": "600. 226 rounds to 200 and 414 to 400 (look at the tens: 5 or more rounds up). 200 + 400 = 600.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 344 + 578?",
+          "answer": "922",
+          "wrong": [
+            {
+              "option": "912",
+              "text": "The new ten was forgotten. Ones: 4 + 8 = 12, a new ten. Tens: 4 + 7 + 1 = 12, a new hundred. Hundreds: 3 + 5 + 1 = 9."
+            },
+            {
+              "option": "822",
+              "text": "The new hundred was forgotten. Ones: 4 + 8 = 12, a new ten. Tens: 4 + 7 + 1 = 12, a new hundred. Hundreds: 3 + 5 + 1 = 9."
+            },
+            {
+              "option": "932",
+              "text": "Check the tens. Ones: 4 + 8 = 12, a new ten. Tens: 4 + 7 + 1 = 12, a new hundred. Hundreds: 3 + 5 + 1 = 9."
+            }
+          ],
+          "right": "922. Ones: 4 + 8 = 12, a new ten. Tens: 4 + 7 + 1 = 12, a new hundred. Hundreds: 3 + 5 + 1 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 246 + 265 + 183?",
+          "answer": "694",
+          "wrong": [
+            {
+              "option": "511",
+              "text": "Add the third number too. 246 + 265 = 511, then 511 + 183 = 694."
+            },
+            {
+              "option": "684",
+              "text": "Check the tens. 246 + 265 = 511, then 511 + 183 = 694."
+            },
+            {
+              "option": "704",
+              "text": "Check the tens. 246 + 265 = 511, then 511 + 183 = 694."
+            }
+          ],
+          "right": "694. 246 + 265 = 511, then 511 + 183 = 694.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A digit is hidden: 5?6 + 264 = 810. Which digit is it?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is the tens digit of the sum. Take 264 back from the sum: 810 − 264 = 546, so the tens digit is 4."
+            },
+            {
+              "option": "6",
+              "text": "6 is the tens digit of 264. Take 264 back from the sum: 810 − 264 = 546, so the tens digit is 4."
+            },
+            {
+              "option": "5",
+              "text": "Take 264 back from the sum: 810 − 264 = 546, so the tens digit is 4."
+            }
+          ],
+          "right": "4. Take 264 back from the sum: 810 − 264 = 546, so the tens digit is 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop has 213 red beads and 139 blue beads. Then it gets 108 more beads. How many beads does the shop have now?",
+          "answer": "460",
+          "wrong": [
+            {
+              "option": "352",
+              "text": "The 108 new beads count too. 213 + 139 = 352, then 352 + 108 = 460."
+            },
+            {
+              "option": "247",
+              "text": "The 213 red beads count too. 213 + 139 = 352, then 352 + 108 = 460."
+            },
+            {
+              "option": "450",
+              "text": "Check the tens. 213 + 139 = 352, then 352 + 108 = 460."
+            }
+          ],
+          "right": "460. 213 + 139 = 352, then 352 + 108 = 460.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

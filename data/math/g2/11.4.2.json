@@ -1,0 +1,154 @@
+{
+  "id": "g2-11.4.2",
+  "number": "11.4.2",
+  "name": "Use expanded form to subtract three-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Renaming to subtract",
+      "text": "When a top digit is too small, rename the number. Break a ten: the ones get 10 more and the tens 10 less. Break a hundred: the tens get 100 more and the hundreds 100 less. The number stays the same. Then take away place by place. To find the number taken away, count on from the difference to the start."
+    },
+    {
+      "heading": "Example",
+      "text": "152 take away 67: break a hundred and a ten, so 152 is 14 tens and 12 ones. 12 ones take away 7, 14 tens take away 6: **8 tens and 5 ones**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take away 5 ones, break a ten: 674 = 600 + 60 + ___",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "A ten was broken into 10 ones: the ones are 4 + 10. 600 + 60 + 4 = 664, not 674."
+            },
+            {
+              "option": "10",
+              "text": "The 4 ones are still there too. 600 + 60 + 10 = 670, not 674."
+            },
+            {
+              "option": "5",
+              "text": "A ten is 10 ones, not 1. 600 + 60 + 5 = 665, not 674."
+            }
+          ],
+          "right": "14. 70 is 60 + 10: the broken ten joins the ones, 4 + 10 = 14. 674 = 600 + 60 + 14.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take away 9 tens, break a hundred: 368 = 200 + ___ + 8",
+          "answer": "160",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "A hundred was broken into 10 tens: the tens are 60 + 100. 200 + 60 + 8 = 268, not 368."
+            },
+            {
+              "option": "16",
+              "text": "16 tens are worth 160. 200 + 16 + 8 = 224, not 368."
+            },
+            {
+              "option": "70",
+              "text": "A hundred is 10 tens, not 1 ten. 200 + 70 + 8 = 278, not 368."
+            }
+          ],
+          "right": "160. 300 is 200 + 100: the broken hundred joins the tens, 60 + 100 = 160. 368 = 200 + 160 + 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "524 − 165 needs a broken ten and a broken hundred. Which is 524 then?",
+          "answer": "400 + 110 + 14",
+          "wrong": [
+            {
+              "option": "400 + 20 + 14",
+              "text": "The broken hundred's 10 tens are missing. Break a hundred into 10 tens and a ten into 10 ones: 4 hundreds, 11 tens and 14 ones. 400 + 110 + 14 = 524."
+            },
+            {
+              "option": "400 + 120 + 14",
+              "text": "The broken ten is still counted in the tens. Break a hundred into 10 tens and a ten into 10 ones: 4 hundreds, 11 tens and 14 ones. 400 + 110 + 14 = 524."
+            },
+            {
+              "option": "500 + 110 + 14",
+              "text": "The broken hundred is still counted in the hundreds. Break a hundred into 10 tens and a ten into 10 ones: 4 hundreds, 11 tens and 14 ones. 400 + 110 + 14 = 524."
+            }
+          ],
+          "right": "400 + 110 + 14. Break a hundred into 10 tens and a ten into 10 ones: 4 hundreds, 11 tens and 14 ones. 400 + 110 + 14 = 524."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "382 − 265 = 100 + 10 + ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "5 − 2 takes the top digit from the bottom one; break a ten. 382 − 265 = 117, but 100 + 10 + 3 = 113."
+            },
+            {
+              "option": "12",
+              "text": "12 is the ones after the break; take away 5. 382 − 265 = 117, but 100 + 10 + 12 = 122."
+            },
+            {
+              "option": "8",
+              "text": "Take away the ones again. 382 − 265 = 117, but 100 + 10 + 8 = 118."
+            }
+          ],
+          "right": "7. Ones: 2 is less than 5: break a ten, 12 − 5 = 7. Tens: 8 − 1 = 7 after the break; 7 − 6 = 1. Hundreds: 3 − 2 = 1. So 117. 382 − 265 = 117 and 100 + 10 + 7 = 117: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "651 − 163 = ___ + 80 + 8",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the digit; it is worth 400. 651 − 163 = 488, but 4 + 80 + 8 = 92."
+            },
+            {
+              "option": "40",
+              "text": "The 4 is in the hundreds place: 400. 651 − 163 = 488, but 40 + 80 + 8 = 128."
+            },
+            {
+              "option": "500",
+              "text": "A hundred was broken: there is 1 hundred fewer. 651 − 163 = 488, but 500 + 80 + 8 = 588."
+            }
+          ],
+          "right": "400. Ones: 1 is less than 3: break a ten, 11 − 3 = 8. Tens: 5 − 1 = 4 after the break; 4 is less than 6: break a hundred, 14 − 6 = 8. Hundreds: 6 − 1 = 5 after the break; 5 − 1 = 4. So 488. 651 − 163 = 488 and 400 + 80 + 8 = 488: both sides are the same.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "741 − ___ = 400 + 80 + 4",
+          "answer": "257",
+          "wrong": [
+            {
+              "option": "484",
+              "text": "484 is what is left; the blank is what is taken away. 741 − 484 = 257, but 400 + 80 + 4 = 484."
+            },
+            {
+              "option": "343",
+              "text": "Each smaller digit was taken from the bigger one; count on from what is left instead. 741 − 343 = 398, but 400 + 80 + 4 = 484."
+            },
+            {
+              "option": "267",
+              "text": "Count the tens again. 741 − 267 = 474, but 400 + 80 + 4 = 484."
+            }
+          ],
+          "right": "257. 400 + 80 + 4 is 484. Count on from 484: 500, 700, 741. The jumps 16, 200, 41 make 257. 741 − 257 = 484 and 400 + 80 + 4 = 484: both sides are the same.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

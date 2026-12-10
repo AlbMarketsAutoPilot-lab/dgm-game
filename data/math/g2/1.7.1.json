@@ -1,0 +1,307 @@
+{
+  "id": "g2-1.7.1",
+  "number": "1.7.1",
+  "name": "Use ten frames to subtract",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Ten frames",
+      "text": "A teen number fills the top frame and part of the bottom one. Take away the bottom counters first to get to 10, then take the rest from the full frame. Put back means add."
+    },
+    {
+      "heading": "Use 10 to subtract",
+      "text": "Take away the ones to get to 10, then take away the rest. Or take the whole number away from the 10 and add the ones that were not used."
+    },
+    {
+      "heading": "Example",
+      "text": "26 − 8: 26 − 6 − 2 = **18**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The ten frames show 12. Take away 3. Which equation takes away to 10 first?",
+          "answer": "12 − 2 − 1 = 9",
+          "wrong": [
+            {
+              "option": "12 − 2 − 3 = 7",
+              "text": "2 of the 3 are already taken: take away only 1 more."
+            },
+            {
+              "option": "12 − 2 − 2 = 8",
+              "text": "2 + 2 = 4: one too many taken away."
+            },
+            {
+              "option": "12 − 1 − 2 = 9",
+              "text": "12 − 1 = 11: that does not reach 10."
+            }
+          ],
+          "right": "12 − 2 − 1 = 9. Take the 2 below first to reach 10, then 1 more: 2 + 1 = 3. 9 are left.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The ten frames show 12. Take away 2, then 4 more. How many are left?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Take away the 4 more too."
+            },
+            {
+              "option": "8",
+              "text": "Take away the 2 too."
+            },
+            {
+              "option": "7",
+              "text": "12 − 2 − 4 = 6, not 7."
+            }
+          ],
+          "right": "6. 12 − 2 = 10, and 10 − 4 = 6.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              "coin",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ten frames show 14. Take away 5, then put back 3. How many are there now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is before 3 are put back."
+            },
+            {
+              "option": "6",
+              "text": "Put back means add 3, not take away."
+            },
+            {
+              "option": "13",
+              "text": "14 − 5 + 3 = 12, not 13."
+            }
+          ],
+          "right": "12. 14 − 5 = 9, and 9 + 3 = 12.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ten frames show 13. Take away 6. Which equation takes away to 10 first?",
+          "answer": "13 − 3 − 3 = 7",
+          "wrong": [
+            {
+              "option": "13 − 3 − 4 = 6",
+              "text": "3 + 4 = 7: one too many taken away."
+            },
+            {
+              "option": "13 − 2 − 4 = 7",
+              "text": "13 − 2 = 11: that does not reach 10."
+            },
+            {
+              "option": "13 − 4 − 2 = 7",
+              "text": "13 − 4 = 9: that goes past 10."
+            }
+          ],
+          "right": "13 − 3 − 3 = 7. Take the 3 below first to reach 10, then 3 more: 3 + 3 = 6. 7 are left.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              "heart",
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ten frames show 15. Take away 4, then 5 more. How many are left?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Take away the 5 more too."
+            },
+            {
+              "option": "10",
+              "text": "Take away the 4 too."
+            },
+            {
+              "option": "7",
+              "text": "15 − 4 − 5 = 6, not 7."
+            }
+          ],
+          "right": "6. 15 − 4 = 11, and 11 − 5 = 6.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              "mooncake",
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The ten frames show 16. Kai takes away 8. Sam takes away 5. How many more are left for Sam than for Kai?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is what is left for Sam. Compare it with Kai's 8."
+            },
+            {
+              "option": "8",
+              "text": "8 is what is left for Kai. Compare it with Sam's 11."
+            },
+            {
+              "option": "4",
+              "text": "11 − 8 = 3, not 4."
+            }
+          ],
+          "right": "3. Sam has 16 − 5 = 11 left, Kai has 16 − 8 = 8: 11 − 8 = 3.",
+          "pic": {
+            "kind": "frame",
+            "cells": [
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              "lantern",
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
