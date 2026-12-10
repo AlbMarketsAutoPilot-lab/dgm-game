@@ -1061,7 +1061,7 @@ function threeStory1(rnd: Rnd, level: Level, i: number): Question {
   }
   const q = formOf(rnd, [`${N} picks ${of(a, x)}, ${M} picks ${b} and ${P} picks ${c}. How many ${x[1]} do they pick in all?`,
     `A string has ${a} red lanterns, ${b} yellow lanterns and ${c} green lanterns. How many lanterns are on the string?`], i);
-  return make(level, q, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === a + b ? `${o} is only the first two. Add the third too: ${a} + ${b} + ${c} = ${s}.` : `Add all three: ${a} + ${b} + ${c} = ${s}, not ${o}.`]),
+  return make(level, q, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === a + b ? `${o} is only the first two. Add the third too: ${a} + ${b} + ${c} = ${s}.` : o === a + c || o === b + c ? `${o} leaves out the ${o === a + c ? b : a}. Add all three: ${a} + ${b} + ${c} = ${s}.` : `${o} is ${Math.abs(o - s) === 1 ? "one" : Math.abs(o - s)} too ${o > s ? "many" : "few"}: add again. ${a} + ${b} + ${c} = ${s}.`]),
     `${s}. ${a === c ? `${a} + ${c} is a double, ${a + c}` : a + c === 10 ? `${a} + ${c} make 10` : `${a} + ${b} = ${a + b}`}; then add the third: ${s}.`, { shuffle: true });
 }
 /** "Which number sentence uses the right signs for 8, 5 and 13?" (one true sentence of four) */

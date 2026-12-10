@@ -111,7 +111,9 @@ function whichPic(rnd: Rnd, level: Level, question: string, noun: Noun, n: numbe
   const optionPics = Object.fromEntries(ks.map((k) => [label(k), picFor(k)]));
   const [, p] = noun;
   return make(level, question, label(n), ks.filter((k) => k !== n).map((k) => [label(k),
-    k === 0 ? `This ${word} has no ${p}. You need ${n}.` : k < n ? `This ${word} has only ${of(k, noun)}. You need ${n}: count again.` : n === 0 ? `This ${word} has ${of(k, noun)}. You need no ${p} at all: 0.` : `This ${word} has ${of(k, noun)}. That is more than ${n}.`]),
+    k === 0 ? `This ${word} has no ${p}. You need ${n}.` : n === 0 ? `This ${word} has ${of(k, noun)}. You need no ${p} at all: 0.`
+      : k < n ? `This ${word} has only ${of(k, noun)}. ${k === n - 1 ? `Maybe one ${noun[0]} was counted twice: touch each ${noun[0]} once.` : `Maybe a number was skipped: say the numbers in order, one for each ${noun[0]}.`} You need ${n}.`
+      : `This ${word} has ${of(k, noun)}. ${k === n + 1 ? `Maybe one ${noun[0]} was skipped: touch each ${noun[0]} as you count.` : `Maybe some ${p} were skipped: touch each ${noun[0]} as you count.`} You need ${n}.`]),
   n === 0 ? `${label(0)}. This ${word} has no ${p}, and no ${p} means 0.` : `${label(n)}. Point to each ${noun[0]} and count: ${counting(n)}.`, { optionPics, ...extra });
 }
 
@@ -134,7 +136,7 @@ function next(rnd: Rnd, level: Level, start: number, len: number, lo: number, hi
   const seq = Array.from({ length: len }, (_, i) => start + i), last = seq[len - 1], n = last + 1;
   const opts = four(rnd, n, lo, hi);
   return make(level, `What number comes next? ${seq.join(", ")}, ___`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    o >= start && o <= last ? `${o} is already in the line. The next number comes after ${last}.` : o < start ? `${o} comes before the line starts. The next number comes after ${last}.` : `You skipped a number. Count on by one: the next number comes right after ${last}.`]),
+    o >= start && o <= last ? `${o} is already in the line. The next number comes after ${last}.` : o < start ? `${o} comes before the line starts. The next number comes after ${last}.` : `You skipped ${o - last === 2 ? "a number" : `${W(o - last - 1)} numbers`}. Count on by one: the next number comes right after ${last}.`]),
   `${n}. When we count, ${W(n)} comes right after ${W(last)}.`);
 }
 
@@ -142,7 +144,7 @@ function next(rnd: Rnd, level: Level, start: number, len: number, lo: number, hi
 function before(rnd: Rnd, level: Level, k: number, lo: number, hi: number): Question {
   const n = k - 1, opts = four(rnd, n, lo, hi);
   return make(level, `What number comes right before ${k}? ___, ${k}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    o === k ? `${k} is the number in the line. Look for the number just before it.` : o > k ? `${o} comes after ${k}, not before it.` : `${o} comes before ${k}, but not right before it. Count up to ${k}: which number do you say just before ${W(k)}?`]),
+    o === k ? `${k} is the number in the line. Look for the number just before it.` : o > k ? `${o} comes after ${k}, not before it.` : `${o} comes ${W(k - o)} numbers before ${k}, not right before it. Count up to ${k}: which number do you say just before ${W(k)}?`]),
   `${n}. When we count, ${W(n)} comes right before ${W(k)}.`);
 }
 
@@ -337,7 +339,7 @@ function hearing(up: Up | 0): GkChapter["quiz"] {
     const [m1, m2] = up === 3 ? two(rnd, 1, 3) : two(rnd, 3, 5), [h1, h2] = up === 0 ? [int(rnd, 0, 2), int(rnd, 3, 5)] : up === 3 ? two(rnd, 1, 3) : two(rnd, 4, 5);
     const hearPic = (level: Level, n: number, t: Thing) => whichPic(rnd, level, `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row(t, k), lo, hi, "picture", { say: `n-${n}`, speak: `${cap(W(n))}.` });
     return [hear(rnd, "easy", e1, lo, hi), hear(rnd, "easy", e2, lo, hi), hear(rnd, "medium", m1, lo, hi), hear(rnd, "medium", m2, lo, hi), hearPic("hard", h1, "coin"), hearPic("hard", h2, "star")]
-      .map((q, i) => (i >= 4 ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d)(: count again)?|That is more than \d)\./, ` The voice said ${W(i === 4 ? h1 : h2)}.`) })) } : q));
+      .map((q, i) => (i >= 4 ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ You need (no \w+ at all: 0|\d+)\./, ` The voice said ${W(i === 4 ? h1 : h2)}.`) })) } : q));
   };
 }
 
@@ -866,7 +868,7 @@ function hearing10(up: Up10): GkChapter["quiz"] {
     const [e1, e2] = nums3(rnd, up, "easy"), [m1, m2] = nums3(rnd, up, "medium"), [h1, h2] = nums3(rnd, up, "hard");
     const hearPic = (n: number, t: Thing) => {
       const q = whichPic(rnd, "hard", `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row10(t, k), 1, up, "picture", { say: `n-${n}`, speak: `${cap(W(n))}.` });
-      return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ (You need (no \w+ at all: 0|\d+)(: count again)?|That is more than \d+)\./, ` The voice said ${W(n)}.`) })) };
+      return { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ You need (no \w+ at all: 0|\d+)\./, ` The voice said ${W(n)}.`) })) };
     };
     return [hear(rnd, "easy", e1, 1, up), hear(rnd, "easy", e2, 1, up), hear(rnd, "medium", m1, 1, up), hear(rnd, "medium", m2, 1, up), hearPic(h1, "coin"), hearPic(h2, "star")];
   };
@@ -1425,7 +1427,11 @@ const sumPic = (t: Thing, a: number, b: number, u: Thing = t): CountPic => ({ ki
 function addWrong(a: number, b: number, o: number, first: string, second: string): string {
   if (o === a) return `${a} is only ${first}. Add ${second} too: count on from ${a}, ${onFrom(a, b)}.`;
   if (o === b) return `${b} is only ${second}. Add ${first} too: count on from ${b}, ${onFrom(b, a)}.`;
-  return `${a} and ${b} make ${a + b}, not ${o}: count on from ${a}, ${onFrom(a, b)}.`;
+  const s = a + b, on = `count on from ${a}, ${onFrom(a, b)}`, d = Math.abs(o - s), many = d === 1 ? "one" : String(d);
+  if (o === Math.abs(a - b)) return `${o} is what is left when you take away. Adding makes more: ${on}.`;
+  if (o === s - 1) return `${o} is one too few: ${a} was said again as the first count. Start with the next number: ${on}.`;
+  if (o === s + 1) return `${o} is one too many: one number too many was said. Say one number for each of the ${b}: ${on}.`;
+  return o < s ? `${o} is ${many} too few: not all ${b} were counted on. ${cap(on)}.` : `${o} is ${many} too many: stop after ${b} ${b === 1 ? "number" : "numbers"}. ${cap(on)}.`;
 }
 /** "How many … in all?" (or another question) whose answer is a + b. */
 function addQ(rnd: Rnd, level: Level, question: string, a: number, b: number, first: string, second: string, extra: Partial<Question> = {}, hi = 10): Question {
@@ -1609,7 +1615,9 @@ function subQ(rnd: Rnd, level: Level, question: string, n: number, k: number, wh
   const r = n - k, opts = four(rnd, r, 0, hi), back = `count back from ${n}, ${countBack(n, k)}`;
   return make(level, question, String(r), opts.filter((o) => o !== r).map((o) => [String(o),
     o === n ? `${n} is ${wholeIs}. Take away ${k}: ${back}.` : o === k ? `${k} is ${awayIs}. Find how many are left: ${back}.`
-      : o === n + k ? `You added. Taking away leaves fewer: ${back}.` : `${n} take away ${k} leaves ${r}, not ${o}: ${back}.`]),
+      : o === n + k ? `You added. Taking away leaves fewer: ${back}.` : o === r + 1 ? `${o} is one too many: ${n} was said as the first count. Start with the number before it: ${back}.`
+      : o === r - 1 ? `${o} is one too few: one number too many was said. Say one number for each of the ${k}: ${back}.`
+      : `${n} take away ${k} leaves ${r}, not ${o}: that is ${Math.abs(o - r)} too ${o > r ? "many" : "few"}. Say one number for each of the ${k}: ${back}.`]),
   `${r}. ${n} take away ${k} leaves ${r}: ${back}.`, extra);
 }
 /** "7 − 3 = ___" */
@@ -1769,7 +1777,7 @@ function related(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1, with
   const s = a + b, opts = four(rnd, a, 0, hi);
   const question = form ? `${s} ${MINUS} ${a} = ${b}, so ${b} + ___ = ${s}` : `${a} + ${b} = ${s}, so ${s} ${MINUS} ${b} = ___`;
   return make(level, question, String(a), opts.filter((o) => o !== a).map((o) => [String(o),
-    o === s ? `${s} is the whole. The parts are ${a} and ${b}.` : o === b ? `${b} is the other part. The two parts are ${a} and ${b}, and together they make ${s}.` : `${o} is not one of the parts: ${a} and ${b} make ${s}.`]),
+    o === s ? `${s} is the whole. The parts are ${a} and ${b}.` : o === b ? `${b} is the other part. The two parts are ${a} and ${b}, and together they make ${s}.` : `${o} is not one of the parts: ${o} + ${b} = ${o + b}, not ${s}.`]),
   `${a}. ${a} and ${b} make ${s}, so ${form ? `${b} + ${a} = ${s}` : `${s} ${MINUS} ${b} = ${a}`}: the same three numbers.`, { shuffle: true, ...(withPic ? { pic: train2(rnd, a, b) } : {}) });
 }
 /** An addition or a subtraction (a story or a sentence) by turns. */
@@ -2068,7 +2076,8 @@ const sent = (form: Form, a: number, b: number, c: number) => (form === "make" ?
 function teenSum(rnd: Rnd, level: Level, k: number, pic?: CountPic): Question {
   const n = 10 + k, opts = four(rnd, n, 8, 20);
   return make(level, `10 + ${k} = ___`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o === 10 ? `10 is only the ten. Add the ${k} too: count on from ten, ${onFrom(10, k)}.`
-    : `10 and ${k} make ${n}, not ${o}: count on from ten, ${onFrom(10, k)}.`]), `${n}. Ten and ${k} more make ${n}: count on from ten, ${onFrom(10, k)}.`, pic ? { pic } : {});
+    : o === n - 1 ? `${o} is one too few: ten was said again as the first count. Start with the next number: count on from ten, ${onFrom(10, k)}.` : o === n + 1 ? `${o} is one too many: say one number for each of the ${k}: count on from ten, ${onFrom(10, k)}.`
+    : `10 and ${k} make ${n}: ${o} is ${Math.abs(o - n)} too ${o > n ? "many" : "few"}. Count on from ten, ${onFrom(10, k)}.`]), `${n}. Ten and ${k} more make ${n}: count on from ten, ${onFrom(10, k)}.`, pic ? { pic } : {});
 }
 /** "14 = 10 + ___" */
 function apartBlank(rnd: Rnd, level: Level, k: number, pic?: CountPic): Question {
@@ -3066,7 +3075,9 @@ function three(rnd: Rnd, level: Level, kind: "plain" | "ten" | "double", hi: num
   }
   const order = shuffled(rnd, [[a, b, c], [a, c, b], [c, a, b]])[0], s = a + b + c, opts = four(rnd, s, 0, 20);
   const how = kind === "ten" ? `${a} and ${b} make 10, then 10 and ${c} make ${s}` : kind === "double" ? `${a} and ${a} is a double: ${2 * a}, then ${2 * a} and ${c} make ${s}` : `${order[0]} and ${order[1]} make ${order[0] + order[1]}, then ${order[0] + order[1]} and ${order[2]} make ${s}`;
-  return make(level, `${order[0]} + ${order[1]} + ${order[2]} = ___`, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === order[0] + order[1] ? `${o} is only the first two numbers. Add the third one too: ${how}.` : `Add all three numbers: ${how}. That is ${s}, not ${o}.`]),
+  return make(level, `${order[0]} + ${order[1]} + ${order[2]} = ___`, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === order[0] + order[1] ? `${o} is only the first two numbers. Add the third one too: ${how}.`
+      : order.some((x) => o === s - x) ? `${o} leaves out the ${order.find((x) => o === s - x)}. Add all three numbers: ${how}.`
+      : `${o} is ${Math.abs(o - s) === 1 ? "one" : Math.abs(o - s)} too ${o > s ? "many" : "few"}: check each step. ${cap(how)}, not ${o}.`]),
     `${s}. ${cap(how)}.`, { shuffle: true });
 }
 /** "Which two numbers make 10? 7 + 2 + 3" / "Which two numbers are a double? 5 + 2 + 5" */
@@ -3088,7 +3099,7 @@ function threeStory(rnd: Rnd, level: Level): Question {
   const it = (x: number) => (x === 1 ? one : th), s = a + b + c, opts = four(rnd, s, 0, 20);
   const q = pick(rnd, [`${N} has ${a} ${it(a)}. ${M} has ${b} ${it(b)}. ${P} has ${c} ${it(c)}. How many ${th} do they have in all?`,
     `There ${isAre(a)} ${a} red, ${b} yellow and ${c} green lanterns. How many lanterns are there in all?`]);
-  return make(level, q, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === a + b ? `${o} is only the first two. Add the third group too: ${a} + ${b} + ${c} = ${s}.` : `Add all three: ${a} + ${b} + ${c} = ${s}, not ${o}.`]),
+  return make(level, q, String(s), opts.filter((o) => o !== s).map((o) => [String(o), o === a + b ? `${o} is only the first two. Add the third group too: ${a} + ${b} + ${c} = ${s}.` : o === a + c || o === b + c ? `${o} leaves out the ${o === a + c ? b : a}. Add all three: ${a} + ${b} + ${c} = ${s}.` : `${o} is ${Math.abs(o - s) === 1 ? "one" : Math.abs(o - s)} too ${o > s ? "many" : "few"}: add again. ${a} + ${b} + ${c} = ${s}.`]),
     `${s}. ${a} + ${b} + ${c} = ${s}: ${a} and ${b} make ${a + b}, and ${a + b} and ${c} make ${s}.`, { ...NO_VOICE, shuffle: true });
 }
 /** "There are 4 tens and 7 ones. What number is it?" */
