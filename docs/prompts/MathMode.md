@@ -601,6 +601,11 @@ M1 design only, not part of version 2.0 unless the owner asks for it again.
 10. **Plain words for the reader.** Kindergarten is read aloud by a parent; from Grade 1 on children read: short
     sentences, one idea each, the same words in questions and corrections.
 
+11. **Answer place (owner, 10 Dec 2026, from the audit).** For number answers, the right number is as often the
+    smallest, the second, the third or the biggest of the four options: the wrong numbers are real mistakes from both
+    sides of it (near numbers only where a side has too few, each correction saying how far off it is). Questions that
+    ask "which" or "could" keep their own mistakes. Checked by `test/math-place.test.ts`.
+
 **Checked by tests for every chapter** (`test/math-gk.test.ts`, `test/math-g1.test.ts`, `test/math-check.ts`): exactly
 one right answer, worked out again; no question repeated in a quiz; at least two kinds of question per quiz; no sum or
 difference of the introduction in a question or answer; the hard questions climb above the easy ones (larger numbers or
