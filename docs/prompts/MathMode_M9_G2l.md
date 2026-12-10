@@ -19,7 +19,7 @@ READ FIRST, before anything else:
 - docs/prompts/MathMode.md: "Pedagogical rules for every exercise" (all 10), Step M9 with "Working rules for every M9
   session", and "Done in M9" (above all the Grade 1 Topics and Grade 2 Topics 1-14, so each new Topic goes further
   than what is there; Grade 1 Topic 16 "Step Up to Grade 2" already previews Grade 2 work).
-- docs/prompts/MathMode_M9_G2k.md (the technical notes, "Building a Topic", the scratchpad scripts, pitfalls).
+- docs/prompts/MathMode_M9_G2l.md (the technical notes, "Building a Topic", the scratchpad scripts, pitfalls).
 - src/math/g2.ts (Topic 14 is the newest pattern), test/math-g2.test.ts, test/math-check.ts, test/math-quiz.test.ts,
   src/render/art-g2.ts, src/render/art-time.ts, src/render/art-count.ts, src/render/art-place.ts, src/render/art-measure.ts,
   src/render/art-geo.ts, src/render/art-shapes.ts, src/render/art-share.ts, src/math/g1.ts (what Grade 1 already asks),
@@ -93,7 +93,7 @@ CONTENT AND LOOK
 * Calm, zen screens built from the game's own pictures (no stripes, no loud bars); pictures at a grown-up, detailed
   level, never childish; Mr. Lin only as his picture in the introduction and the corrections.
 
-I send a Topic as images (Topic / Lessons / Chapters). Build it as docs/prompts/MathMode_M9_G2k.md, "Building a
+I send a Topic as images (Topic / Lessons / Chapters). Build it as docs/prompts/MathMode_M9_G2l.md, "Building a
 Topic", says. Grade 2 is already set up. If Lessons share one list of chapters in my images, split them by the
 titles' meaning and say so in the report (Topic 4: "without regrouping" to 4-1, "with regrouping" to 4-2; Topic 7:
 the models to 7-1, the word problems to 7-2, and 7-3 left with none got a created chapter; Topic 10: "without
