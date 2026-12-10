@@ -998,6 +998,168 @@ function checkT13(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 14 (lengths, perimeter, number lines, a measuring tape): every answer worked out again from the words and the
+ * picture's data; null for a question that is not Topic 14's. */
+const PL14: Record<string, string> = { inch: "inches", foot: "feet", yard: "yards", centimeter: "centimeters", meter: "meters" };
+const AB14: Record<string, string> = { inches: "in", feet: "ft", yards: "yd", centimeters: "cm", meters: "m" };
+/** The value of ? that makes an equation like "? − 17 = 85" true (null: none or more than one). */
+function solve14(eq: string): number | null {
+  const side = (s: string, x: number) => { const t = s.trim().split(" ").map((w) => (w === "?" ? String(x) : w)); let v = N(t[0]); for (let i = 1; i < t.length; i += 2) v += (t[i] === "+" ? 1 : -1) * N(t[i + 1]); return v; };
+  const [l, r] = eq.split(" = "), ok = [];
+  for (let x = 0; x <= 300; x++) if (side(l, x) === side(r, x)) ok.push(x);
+  return ok.length === 1 ? ok[0] : null;
+}
+function checkT14(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const unit = (u: string) => expect(Object.keys(AB14), Q).toContain(u);
+  const nums = (o: string) => (o.match(/\d+/g) ?? []).map(Number).sort((a, b) => a - b).join(",");
+  /** An equation with ? that gives `want` and is written with the story's two numbers. */
+  const eqFor = (want: number, x: number, y: number) => exactlyOne((o) => solve14(o) === want && nums(o) === [x, y].sort((a, b) => a - b).join(","));
+  const tri = (a: number, b: number, c: number) => expect(a + b > c && a + c > b && b + c > a, Q).toBe(true);
+  let m: RegExpExecArray | null;
+  // ---- 14-1: how much longer or shorter ----
+  if ((m = /^The (\w+) (\w+) is (\d+) (\w+) long\. The (\w+) \2 is (\d+) \4 long\. How many \4 shorter is the \5 \2\?$/.exec(Q))) {
+    unit(m[4]); const [a, b] = [N(m[3]), N(m[6])];
+    if (p) expect(p.kind === "barCmp" && p.big === a && p.small === b && p.ask === "diff" && p.names[0] === m[1] && p.names[1] === m[5], Q).toBe(true);
+    return is(a - b);
+  }
+  if ((m = /^(.+) is (\d+) (\w+) tall\. (.+) is (\d+) \3 tall\. How many \3 (taller|shorter) is (.+) than (.+)\?$/.exec(Q))) {
+    unit(m[3]); const h: Record<string, number> = { [m[1].toLowerCase()]: N(m[2]), [m[4].toLowerCase()]: N(m[5])}, [x, y] = [h[m[7].toLowerCase()], h[m[8].toLowerCase()]];
+    expect(x !== undefined && y !== undefined, Q).toBe(true);
+    return is(m[6] === "taller" ? x - y : y - x);
+  }
+  if ((m = /^The red (\w+) is (\d+) (\w+) long, the blue one (\d+), the green one (\d+) and the yellow one (\d+)\. Which two \1s differ by (\d+) \3\?$/.exec(Q))) {
+    unit(m[3]); const L: Record<string, number> = { red: N(m[2]), blue: N(m[4]), green: N(m[5]), yellow: N(m[6]) }, d = N(m[7]);
+    const all = Object.keys(L).flatMap((a, i) => Object.keys(L).slice(i + 1).map((b) => Math.abs(L[a] - L[b])));
+    expect(all.filter((x) => x === d).length, Q).toBe(1);
+    return exactlyOne((o) => { const [a, b] = o.toLowerCase().split(" and "); return Math.abs(L[a] - L[b]) === d; });
+  }
+  if ((m = /^The (\w+) is (\d+) (\w+) long\. Two (\w+), (\d+) \3 and (\d+) \3 long, lie end to end along it\. How many \3 shorter are the two \4 together than the \1\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[5]) - N(m[6])); }
+  if ((m = /^The red (\w+) is (\d+) (\w+) long\. The blue \1 is (\d+) \3 shorter than the red \1\. The green \1 is (\d+) \3 long\. How many \3 longer is the blue \1 than the green \1\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[4]) - N(m[5])); }
+  // ---- 14-1: length stories ----
+  if ((m = /^(\w+) has (an?) (\d+)-(\w+) (\w+) and (an?) (\d+)-\4 \5\. \1 joins them end to end\. How many (\w+) long are they together\?$/.exec(Q))) {
+    expect(PL14[m[4]], Q).toBe(m[8]); const art = (n: string) => (/^(8|11|18)/.test(n) && !/^1[^18]/.test(n) ? "an" : "a");
+    expect([m[2], m[6]], Q).toEqual([art(m[3]), art(m[7])]);
+    return is(N(m[3]) + N(m[7]));
+  }
+  if ((m = /^A (\w+) is (\d+) (\w+) long\. (\w+) cuts it into two pieces\. One piece is (\d+) \3 long\. How many \3 long is the other piece\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[5])); }
+  if ((m = /^(\w+) lays three pieces of ([\w ]+) end to end: (\d+) (\w+), (\d+) \4 and (\d+) \4\. How many \4 long are they in all\?$/.exec(Q))) { unit(m[4]); return is(N(m[3]) + N(m[5]) + N(m[6])); }
+  if ((m = /^A (\w+) is (\d+) (\w+) long\. (\w+) cuts off (\d+) \3\. Which equation can you use to find how long the rest is\?$/.exec(Q))) { unit(m[3]); return eqFor(N(m[2]) - N(m[5]), N(m[2]), N(m[5])); }
+  if ((m = /^(\w+) has (\d+) (\w+) of ([\w ]+)\. \1 buys (\d+) \3 more, then uses (\d+) \3\. How many \3 of \4 are left\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) + N(m[5]) - N(m[6])); }
+  if ((m = /^A ([\w ]+) has three parts\. Two of them are (\d+) (\w+) and (\d+) \3 long\. The whole \1 is (\d+) \3 long\. How many \3 long is the third part\?$/.exec(Q))) { unit(m[3]); return is(N(m[5]) - N(m[2]) - N(m[4])); }
+  // ---- 14-1: perimeter (pictures: the labels give the lengths) ----
+  const lab = (t: string) => { const x = /^(\d+) (\w+)$/.exec(t); return x ? [N(x[1]), x[2]] as [number, string] : null; };
+  const rectPts = (pts: [number, number][]) => pts.length === 4 && pts[0][1] === pts[1][1] && pts[1][0] === pts[2][0] && pts[2][1] === pts[3][1] && pts[3][0] === pts[0][0];
+  if ((m = /^How many (inches|centimeters) is the perimeter of the (rectangle|square|triangle|shape)\?$/.exec(Q))) {
+    if (p?.kind !== "peri") throw new Error(`no peri picture: ${Q}`);
+    const L = p.labels.map(lab), ab = AB14[m[1]];
+    for (const l of L) if (l) expect(l[1], Q).toBe(ab);
+    expect(p.labels.length, Q).toBe(p.pts.length);
+    if (m[2] === "rectangle") { expect(rectPts(p.pts), Q).toBe(true); const v = [0, 1, 2, 3].map((i) => (L[i] ?? L[(i + 2) % 4])![0]); expect(v[0] === v[2] && v[1] === v[3]).toBe(true); return is(v.reduce((a, b) => a + b, 0)); }
+    if (m[2] === "square") { expect(rectPts(p.pts) && p.pts[1][0] - p.pts[0][0] === p.pts[2][1] - p.pts[1][1], Q).toBe(true); const s = L.find((x) => x)!; return is(4 * s[0]); }
+    expect(L.every((x) => x), Q).toBe(true);
+    if (m[2] === "triangle") { expect(L.length).toBe(3); tri(L[0]![0], L[1]![0], L[2]![0]); }
+    return is(L.reduce((a, x) => a + x![0], 0));
+  }
+  if (Q === "Which addition finds the perimeter of the rectangle?") {
+    if (p?.kind !== "peri") throw new Error("no peri picture"); expect(rectPts(p.pts)).toBe(true);
+    const v = [0, 1, 2, 3].map((i) => (lab(p.labels[i]) ?? lab(p.labels[(i + 2) % 4]))![0]).sort((a, b) => a - b).join(",");
+    return exactlyOne((o) => /^\d+( \+ \d+)*$/.test(o) && o.split(" + ").map(Number).sort((a, b) => a - b).join(",") === v);
+  }
+  if ((m = /^The perimeter is (\d+) (inches|centimeters)\. How many \2 is the side with the question mark\?$/.exec(Q))) {
+    if (p?.kind !== "peri") throw new Error("no peri picture");
+    const P = N(m[1]), k = p.labels.indexOf("?"), L = p.labels.map(lab);
+    expect(k >= 0 && p.labels.filter((x) => x === "?").length === 1, Q).toBe(true);
+    for (const l of L) if (l) expect(l[1], Q).toBe(AB14[m[2]]);
+    if (p.labels.includes("")) { // a rectangle: each side equal to the one opposite it
+      expect(rectPts(p.pts), Q).toBe(true); const o = L[(k + 1) % 4] ?? L[(k + 3) % 4]; expect(o, Q).toBeTruthy();
+      expect(p.labels[(k + 2) % 4], Q).toBe(""); expect((P - 2 * o![0]) % 2).toBe(0);
+      return is((P - 2 * o![0]) / 2);
+    }
+    return is(P - L.reduce((a, x) => a + (x ? x[0] : 0), 0));
+  }
+  if (Q === "The dots are 1 centimeter apart. Find the perimeter in centimeters.") {
+    if (p?.kind !== "geo") throw new Error("no geo picture"); const pts = p.shape.pts;
+    expect(p.shape.over, Q).toBe(true);
+    return is(pts.reduce((a, pt, i) => { const n = pts[(i + 1) % pts.length]; expect(pt[0] === n[0] || pt[1] === n[1]).toBe(true); return a + Math.abs(n[0] - pt[0]) + Math.abs(n[1] - pt[1]); }, 0));
+  }
+  if ((m = /^A rectangle is (\d+) (\w+) long and (\d+) \2 wide\. A square has sides of (\d+) \2\. How many \2 longer is the square's perimeter than the rectangle's\?$/.exec(Q))) { unit(m[2]); return is(4 * N(m[4]) - 2 * (N(m[1]) + N(m[3]))); }
+  if ((m = /^A triangle has sides of (\d+), (\d+) and (\d+) (\w+)\. A square has sides of (\d+) \4\. Which has the longer perimeter, and by how much\?$/.exec(Q))) {
+    unit(m[4]); const [a, b, c, s] = [m[1], m[2], m[3], m[5]].map(N), T = a + b + c, S = 4 * s; tri(a, b, c); expect(S).not.toBe(T);
+    return exactlyOne((o) => o === `${S > T ? "The square" : "The triangle"}, by ${Math.abs(S - T)} ${AB14[m![4]]}`);
+  }
+  if ((m = /^A garden is a rectangle, (\d+) (\w+) long and (\d+) \2 wide\. How many \2 of fence go all the way around it\?$/.exec(Q))) { unit(m[2]); return is(2 * (N(m[1]) + N(m[3]))); }
+  if ((m = /^A flag is a triangle with sides of (\d+), (\d+) and (\d+) (\w+)\. How many \4 of trim go all the way around it\?$/.exec(Q))) { unit(m[4]); tri(N(m[1]), N(m[2]), N(m[3])); return is(N(m[1]) + N(m[2]) + N(m[3])); }
+  if ((m = /^(\w+) walks once around a park shaped like a rectangle, (\d+) (\w+) long and (\d+) \3 wide\. How many \3 does \1 walk\?$/.exec(Q))) { unit(m[3]); return is(2 * (N(m[2]) + N(m[4]))); }
+  if ((m = /^(\w+) puts tape all the way around a square tile with sides of (\d+) (\w+)\. How many \3 of tape does \1 use\?$/.exec(Q))) { unit(m[3]); return is(4 * N(m[2])); }
+  if ((m = /^(\w+) puts a fence around a rectangle garden, (\d+) (\w+) long and (\d+) \3 wide\. (\d+) \3 of fence are up already\. How many more \3 of fence are needed\?$/.exec(Q))) { unit(m[3]); return is(2 * (N(m[2]) + N(m[4])) - N(m[5])); }
+  if ((m = /^A flower bed is a triangle\. Its border, all the way around, is (\d+) (\w+) long\. Two sides are (\d+) \2 and (\d+) \2\. How many \2 long is the third side\?$/.exec(Q))) {
+    unit(m[2]); const c = N(m[1]) - N(m[3]) - N(m[4]); tri(N(m[3]), N(m[4]), c); return is(c);
+  }
+  // ---- 14-2: the bigger or the smaller length unknown ----
+  if ((m = /^The blue (\w+) is (\d+) (\w+) long\. The red \1 is (\d+) \3 longer than the blue \1\. How many \3 long is the red \1\?$/.exec(Q))) {
+    unit(m[3]); const [s, d] = [N(m[2]), N(m[4])];
+    if (p) expect(p.kind === "barCmp" && p.big === s + d && p.small === s && p.ask === "big" && p.names.join() === "red,blue", Q).toBe(true);
+    return is(s + d);
+  }
+  if ((m = /^The ([\w ]+) is (\d+) (\w+) tall\. The ([\w ]+) is (\d+) \3 shorter than the \1\. How many \3 tall is the \4\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[5])); }
+  if ((m = /^The red (\w+) is (\d+) (\w+) shorter than the blue \1\. The red \1 is (\d+) \3 long\. How many \3 long is the blue \1\?$/.exec(Q))) {
+    unit(m[3]); const [d, s] = [N(m[2]), N(m[4])];
+    if (p) expect(p.kind === "barCmp" && p.big === s + d && p.small === s && p.ask === "big" && p.names.join() === "blue,red", Q).toBe(true);
+    return is(s + d);
+  }
+  if ((m = /^The red (\w+) is (\d+) (\w+) shorter than the blue \1\. The red \1 is (\d+) \3 long\. Which equation can you use to find the blue \1's length\?$/.exec(Q))) { unit(m[3]); return eqFor(N(m[2]) + N(m[4]), N(m[2]), N(m[4])); }
+  if ((m = /^The green (\w+) is (\d+) (\w+) long\. The blue \1 is (\d+) \3 longer than the green \1\. The red \1 is (\d+) \3 shorter than the blue \1\. How many \3 long is the red \1\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) + N(m[4]) - N(m[5])); }
+  if ((m = /^(\w+) is (\d+) inches shorter than \1's dad\. \1 is (\d+) inches tall\. How many inches tall is \1's dad\?$/.exec(Q))) return is(N(m[2]) + N(m[3]));
+  // ---- 14-3: the change or the start unknown ----
+  if ((m = /^A ([\w ]+) was (\d+) (\w+) tall\. Now it is (\d+) \3 tall\. How many \3 did it grow\?$/.exec(Q))) {
+    unit(m[3]); const [a, b] = [N(m[2]), N(m[4])];
+    if (p) expect(p.kind === "bar" && p.parts.length === 2 && p.parts[0] === a && p.parts[0] + p.parts[1] === b && p.ask === 1, Q).toBe(true);
+    return is(b - a);
+  }
+  if ((m = /^A (\w+) was (\d+) (\w+) long\. (\w+) cut some off\. Now it is (\d+) \3 long\. How many \3 did \4 cut off\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[5])); }
+  if ((m = /^(\w+) cut (\d+) (\w+) off an? (\w+), then tied on (\d+) \3\. Now the \4 is (\d+) \3 long\. How many \3 long was the \4 at first\?$/.exec(Q))) { unit(m[3]); expect(N(m[6]) - N(m[5])).toBeGreaterThan(0); return is(N(m[6]) - N(m[5]) + N(m[2])); }
+  if ((m = /^(\w+) cut (\d+) (\w+) off an? (\w+)\. Now the \4 is (\d+) \3 long\. How many \3 long was the \4 at first\?$/.exec(Q))) { unit(m[3]); return is(N(m[5]) + N(m[2])); }
+  if ((m = /^Workers made a (\w+) (\d+) (\w+) longer\. Now it is (\d+) \3 long\. How many \3 long was the \1 before\?$/.exec(Q))) { unit(m[3]); return is(N(m[4]) - N(m[2])); }
+  if ((m = /^A (\w+) was (\d+) (\w+) long\. (\w+) cut off (\d+) \3, then cut off some more\. Now it is (\d+) \3 long\. How many \3 did \4 cut off the second time\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) - N(m[5]) - N(m[6])); }
+  // ---- 14-4: number lines with equal spaces ----
+  const line = () => {
+    if (p?.kind !== "nline") throw new Error(`no number line: ${Q}`);
+    const stops = p.steps.reduce((l, k) => [...l, l[l.length - 1] + k], [p.start]);
+    expect(Math.min(...stops) >= p.from && Math.max(...stops) <= p.to, Q).toBe(true);
+    return { ...p, endV: stops[stops.length - 1], sum: p.steps.reduce((a, b) => a + b, 0) };
+  };
+  if ((m = /^What is (\d+) ([+−]) (\d+)\? Use the number line\.$/.exec(Q))) {
+    const L = line(), [a, b] = [N(m[1]), N(m[3])], sg = m[2] === "+" ? 1 : -1;
+    expect(L.start === a && L.sum === sg * b && !L.end && L.askStep === undefined && L.steps.every((k) => Math.sign(k) === sg), Q).toBe(true);
+    expect(L.steps[0], Q).toBe(sg * 10 * Math.floor(b / 10));
+    return is(a + sg * b);
+  }
+  if (Q === "What number is the jump with the question mark?") { const L = line(); expect(L.end && L.askStep !== undefined, Q).toBe(true); return is(L.steps[L.askStep!]); }
+  if (Q === "Which equation does the number line show?") {
+    const L = line(); expect(L.end && L.sum > 0, Q).toBe(true);
+    return exactlyOne((o) => o === `${L.start} + ${L.sum} = ${L.endV}`);
+  }
+  if ((m = /^The number line counts up from (\d+) to (\d+)\. What is \2 − \1\?$/.exec(Q))) {
+    const L = line(); expect(L.start === N(m[1]) && L.endV === N(m[2]) && L.end && L.steps.every((k) => k > 0), Q).toBe(true);
+    return is(N(m[2]) - N(m[1]));
+  }
+  // ---- 14-5: a measuring tape ----
+  const tape = () => { if (p?.kind !== "tape") throw new Error(`no tape: ${Q}`); for (const it of p.items) expect(it.from >= p.from && it.from + it.len <= p.to && Number.isInteger(it.len), Q).toBe(true); return p; };
+  if ((m = /^How many (centimeters|inches) long is the ribbon\? Use the measuring tape\.$/.exec(Q))) { const T = tape(); expect(T.items.length === 1 && T.items[0].t === "ribbon" && AB14[m[1]] === T.unit, Q).toBe(true); return is(T.items[0].len); }
+  if ((m = /^How many centimeters longer is the ribbon than the (\w+)\?$/.exec(Q))) {
+    const T = tape(), r = T.items.find((x) => x.t === "ribbon"), o = T.items.find((x) => x.t === m![1]); expect(T.unit === "cm" && T.items.length === 2 && !!r && !!o, Q).toBe(true);
+    return is(r!.len - o!.len);
+  }
+  if (Q === "The two ribbons lie end to end on the measuring tape. How many centimeters long are they together?") {
+    const T = tape(), [a, b] = T.items; expect(T.items.length === 2 && b.from === a.from + a.len && T.unit === "cm", Q).toBe(true); return is(a.len + b.len);
+  }
+  if (Q === "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?") { const T = tape(); expect(T.items.length === 1 && T.unit === "cm", Q).toBe(true); return is(100 - T.items[0].len); }
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
@@ -1010,6 +1172,7 @@ function checkG2(q: Question, id = ""): boolean {
   if (id.startsWith("g2-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g2-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g2-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
+  if (id.startsWith("g2-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);

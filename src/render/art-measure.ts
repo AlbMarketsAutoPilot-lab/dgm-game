@@ -185,3 +185,24 @@ export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from:
   const said = (n: number) => (Number.isInteger(n) ? String(n) : `about ${Math.round(n)}`);
   return svg(W, H, `A ruler in ${unit === "in" ? "inches" : "centimeters"}, 0 to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${said(it.from + it.len)}`).join(", ")}.`, s);
 }
+
+/** Grade 2 Topic 14: a measuring tape in inches or centimeters from `from` to `to` (two-digit marks, a tens mark
+ * numbered, a fives mark longer, every unit a tick), things lying over it from the mark `from` for `len`
+ * units, thin dashed lines down from their ends. A tool for lengths past a ruler's. */
+export function tape(unit: "in" | "cm", from: number, to: number, items: { t: LenThing; from: number; len: number }[]): string {
+  const span = to - from, u = Math.max(9, Math.min(13, 440 / span)), x0 = 26, W = x0 + span * u + 26, rh = 34, top = 10, ry = top + items.length * rh + 10, RH = 58, H = ry + RH + 10;
+  const x = (n: number) => x0 + (n - from) * u;
+  let s = card(W, H);
+  items.forEach((it, i) => {
+    const y = top + i * rh + rh / 2, a = x(it.from), b = x(it.from + it.len);
+    s += `<path d="M${f2(a)} ${y + 7}V${ry}M${f2(b)} ${y + 7}V${ry}" stroke="${INK}" stroke-width="1.4" stroke-dasharray="3 3" opacity=".6"/>` + lenThing(it.t, a, y, it.len * u);
+  });
+  s += `<rect x="${x0 - 16}" y="${ry + 3}" width="${span * u + 32}" height="${RH}" rx="6" fill="#2b124822"/><rect x="${x0 - 16}" y="${ry}" width="${span * u + 32}" height="${RH}" rx="6" fill="#f2c230" ${S2}/>`
+    + `<path d="M${x0 - 12} ${ry + 2}H${x0 + span * u + 12}" stroke="#fff3c4" stroke-width="2"/>`;
+  for (let n = from; n <= to; n++) {
+    const ten = n % 10 === 0, five = n % 5 === 0;
+    s += `<path d="M${f2(x(n))} ${ry}v${ten ? 20 : five ? 14 : 8}" stroke="${INK}" stroke-width="${ten ? 2 : 1.3}"/>`;
+    if (ten) s += `<text x="${f2(x(n))}" y="${ry + 48}" text-anchor="middle" font-size="28" font-weight="800" fill="${INK}">${n}</text>`;
+  }
+  return svg(W, H, `A measuring tape in ${unit === "in" ? "inches" : "centimeters"}, ${from} to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${it.from + it.len}`).join(", ")}.`, s);
+}

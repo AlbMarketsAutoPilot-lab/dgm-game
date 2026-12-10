@@ -4,16 +4,16 @@
 // Owner, 30 Nov 2026: each lantern colour has its own shape too (red round, yellow tall, green wide), so colour is never
 // alone and children who cannot tell red from green can still count.
 import { A, C, INK, S, S2 } from "./art-kit";
-import { geo, geoMany, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
+import { geo, geoMany, peri, stack, tiles, turned, venn2, type GeoShape, type Piece, type Turned, type VennItem } from "./art-geo";
 export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
-import { bar, barCmp, col, io, open } from "./art-g2";
+import { bar, barCmp, col, io, nline, open } from "./art-g2";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
 import { cash, clock, coins, digital, type Coin } from "./art-time";
-import { fill, heights, lengths, measure, measure2, ruler, scale, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
+import { fill, heights, lengths, measure, measure2, ruler, scale, tape, type Container, type HThing, type Layout, type LenThing, type WeighThing } from "./art-measure";
 export type { Container, HThing, Layout, LenThing, WeighThing } from "./art-measure";
 
 export type LanternColour = "red" | "yellow" | "green";
@@ -87,6 +87,9 @@ export type CountPic =
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
   | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[] }
+  | { kind: "tape"; unit: "in" | "cm"; from: number; to: number; items: { t: LenThing; from: number; len: number }[] }
+  | { kind: "peri"; pts: [number, number][]; labels: string[]; c: number }
+  | { kind: "nline"; from: number; to: number; start: number; steps: number[]; end?: boolean; askStep?: number }
   | { kind: "clock"; hour: number; minute: number; nums?: "quarter"; hide?: "hour" | "minute" }
   | { kind: "digital"; h: number; m: number }
   | { kind: "coins"; list: Coin[] }
@@ -735,6 +738,9 @@ export function countPic(p: CountPic): string {
     case "measure": return measure(p.t, p.n, p.unit, p.layout, p.upto);
     case "measure2": return measure2(p.items, p.unit);
     case "ruler": return ruler(p.unit, p.to, p.items);
+    case "tape": return tape(p.unit, p.from, p.to, p.items);
+    case "peri": return peri(p.pts, p.labels, p.c);
+    case "nline": return nline(p.from, p.to, p.start, p.steps, !!p.end, p.askStep);
     case "clock": return clock(p.hour, p.minute, p.nums, p.hide);
     case "digital": return digital(p.h, p.m);
     case "coins": return coins(p.list);

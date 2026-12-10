@@ -1,0 +1,155 @@
+{
+  "id": "g2-14.1.6",
+  "number": "14.1.6",
+  "name": "Perimeter: word problems",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Perimeter stories",
+      "text": "Going all the way around something (a fence, a border, trim, tape, a walk around a park) is its perimeter: add all its sides. A rectangle's opposite sides are equal; a square's 4 sides are equal. When part is done already, take it away from the perimeter. When one side is missing, take the known sides away from the whole way around."
+    },
+    {
+      "heading": "Example",
+      "text": "A pool 40 meters long and 25 meters wide: 65 for two sides, 130 all around, so **130 meters of rope go around it**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A garden is a rectangle, 6 meters long and 4 meters wide. How many meters of fence go all the way around it?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "A rectangle has 4 sides: add all of them. All the way around: 6 + 4 + 6 + 4 = 20."
+            },
+            {
+              "option": "16",
+              "text": "One side was missed. All the way around: 6 + 4 + 6 + 4 = 20."
+            },
+            {
+              "option": "24",
+              "text": "Only 2 sides are 6 long. All the way around: 6 + 4 + 6 + 4 = 20."
+            }
+          ],
+          "right": "20. All the way around: 6 + 4 + 6 + 4 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A flag is a triangle with sides of 19, 9 and 16 inches. How many inches of trim go all the way around it?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "All 3 sides need trim. Add the 3 sides: 19 + 9 + 16 = 44."
+            },
+            {
+              "option": "25",
+              "text": "All 3 sides need trim. Add the 3 sides: 19 + 9 + 16 = 44."
+            },
+            {
+              "option": "54",
+              "text": "Check the tens: 10 too many. Add the 3 sides: 19 + 9 + 16 = 44."
+            }
+          ],
+          "right": "44. Add the 3 sides: 19 + 9 + 16 = 44.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana walks once around a park shaped like a rectangle, 28 meters long and 14 meters wide. How many meters does Ana walk?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "That is half the way around. Once around is the perimeter: 28 + 14 = 42, and the other two sides again: 42 + 42 = 84."
+            },
+            {
+              "option": "64",
+              "text": "28 + 14 makes a new ten. Once around is the perimeter: 28 + 14 = 42, and the other two sides again: 42 + 42 = 84."
+            },
+            {
+              "option": "70",
+              "text": "One side was missed. Once around is the perimeter: 28 + 14 = 42, and the other two sides again: 42 + 42 = 84."
+            }
+          ],
+          "right": "84. Once around is the perimeter: 28 + 14 = 42, and the other two sides again: 42 + 42 = 84.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea puts tape all the way around a square tile with sides of 18 centimeters. How many centimeters of tape does Lea use?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is one side. A square has 4 equal sides: 18 + 18 = 36, 36 + 18 = 54, 54 + 18 = 72."
+            },
+            {
+              "option": "36",
+              "text": "A square has 4 sides, not 2. A square has 4 equal sides: 18 + 18 = 36, 36 + 18 = 54, 54 + 18 = 72."
+            },
+            {
+              "option": "54",
+              "text": "One side was missed. A square has 4 equal sides: 18 + 18 = 36, 36 + 18 = 54, 54 + 18 = 72."
+            }
+          ],
+          "right": "72. A square has 4 equal sides: 18 + 18 = 36, 36 + 18 = 54, 54 + 18 = 72.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai puts a fence around a rectangle garden, 15 meters long and 13 meters wide. 16 meters of fence are up already. How many more meters of fence are needed?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "56 is the whole fence; some is up already. First the perimeter: 15 + 13 + 15 + 13 = 56. Then take away what is up: 56 − 16 = 40."
+            },
+            {
+              "option": "12",
+              "text": "The fence goes around all 4 sides. First the perimeter: 15 + 13 + 15 + 13 = 56. Then take away what is up: 56 − 16 = 40."
+            },
+            {
+              "option": "50",
+              "text": "Check the tens: 10 too many. First the perimeter: 15 + 13 + 15 + 13 = 56. Then take away what is up: 56 − 16 = 40."
+            }
+          ],
+          "right": "40. First the perimeter: 15 + 13 + 15 + 13 = 56. Then take away what is up: 56 − 16 = 40.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A flower bed is a triangle. Its border, all the way around, is 65 centimeters long. Two sides are 29 centimeters and 25 centimeters. How many centimeters long is the third side?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "Both known sides are taken away. The two sides together: 29 + 25 = 54. The third side is the rest: 65 − 54 = 11."
+            },
+            {
+              "option": "54",
+              "text": "54 is the two known sides. The two sides together: 29 + 25 = 54. The third side is the rest: 65 − 54 = 11."
+            },
+            {
+              "option": "21",
+              "text": "Check the tens: 10 too many. The two sides together: 29 + 25 = 54. The third side is the rest: 65 − 54 = 11."
+            }
+          ],
+          "right": "11. The two sides together: 29 + 25 = 54. The third side is the rest: 65 − 54 = 11.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

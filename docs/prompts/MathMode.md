@@ -1343,14 +1343,31 @@ rules for M9:
   `src/render/art-shapes.ts` now draws smaller cubes when a shape is too big for its card (a 3×3×3 cube), Grade 1's
   sizes unchanged. Seen at 390x844, 360x640 and 844x390: four polygons in one row were too small to judge square
   corners, so that question draws them in two rows on dot paper (`geoMany` option `two`).
-- **The next session** (Grade 2 from Topic 14): its prompt is `docs/prompts/MathMode_M9_G2k.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **Grade 2 Topic 14 "More Addition, Subtraction, and Length"** (owner's list, 5 lessons 14-1 to 14-5, 10 chapters
+  14.1.1 to 14.5.1). The "Also consider" items of Lesson 14-1 are 14.1.4 to 14.1.6 (perimeter); Lesson 14-5 "Problem
+  Solving: Use Appropriate Tools" shows no chapter, so 14.5.1 "Use tools to solve length problems" was created; no
+  image was cut. Grade 1 compares lengths by ordering and measures with cubes; Grade 2 Topic 12 measured with inch and
+  centimeter rulers, estimated and found how much longer with a ruler and a bar. Topic 14 goes further (Common Core
+  2.MD.B.5-6, 2.NBT.B.5): length stories in inches, feet, yards, centimeters and meters with every structure (join,
+  cut apart, three pieces, buy and use, the third part, the start and the change unknown, two cuts), comparison with
+  the bigger or the smaller length unknown and misleading words ("shorter" where the answer is the longer one), chains
+  of two comparisons, the equation that fits a story, which two of four lengths differ by an amount, perimeter of
+  rectangles, squares, triangles and 5-sided shapes by adding sides (opposite sides of a rectangle equal, a missing
+  side from the perimeter, shapes on dot paper, which perimeter is longer and by how much; perimeter is Common Core
+  grade 3 but in the owner's list, kept to adding sides), number lines with tens and ones jumps (adding, taking away,
+  counting up to find a difference, a missing jump, the equation a line shows) and a measuring tape read from any
+  mark (how long, how much longer, two things end to end, how much more makes 1 meter). New pictures: `tape`
+  (art-measure.ts), `peri` (art-geo.ts) and `nline` (art-g2.ts); `geo` shapes take `over` (dot paper over the shape).
+  Seen at 390x844, 360x640 and 844x390: number lines and tapes were made shorter and their numbers bigger, stop
+  numbers staggered so they never touch, perimeter labels kept off the card's edge.
+- **The next session** (Grade 2 from Topic 15): its prompt is `docs/prompts/MathMode_M9_G2l.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
   `docs/prompts/MathMode_M9_G2f.md` (Topic 9), `docs/prompts/MathMode_M9_G2g.md` (Topic 10),
   `docs/prompts/MathMode_M9_G2h.md` (Topic 11), `docs/prompts/MathMode_M9_G2i.md` (Topic 12),
-  `docs/prompts/MathMode_M9_G2j.md` (Topic 13).
+  `docs/prompts/MathMode_M9_G2j.md` (Topic 13), `docs/prompts/MathMode_M9_G2k.md` (Topic 14).
 - **The Grade 1 sessions before:** `docs/prompts/MathMode_M9_G1.md` (Topics 1–8) and `docs/prompts/MathMode_M9_G1b.md`
   (Topics 9–16).
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in

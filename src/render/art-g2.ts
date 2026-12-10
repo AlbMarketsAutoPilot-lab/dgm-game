@@ -154,3 +154,40 @@ export function col(nums: number[], carry?: number | "?", below: (number | "?")[
   const what = op ? `A column subtraction: ${nums.join(" minus ")}${trade ? `, a ten broken: over the tens ${trade[0] === "?" ? "a question mark" : trade[0]}, over the ones ${trade[1] === "?" ? "a question mark" : trade[1]}` : ""}` : `A column addition: ${nums.join(" plus ")}${carry === undefined ? "" : `, ${carry === "?" ? "a question mark" : carry} over the tens`}${carryH === undefined ? "" : `, ${carryH === "?" ? "a question mark" : carryH} over the hundreds`}`;
   return svg(W, H, `${what}; ${part ? "beside it" : "under the line"}: ${said || "nothing yet"}.`, card(W, H) + s);
 }
+
+/** Grade 2 Topic 14: a number line with equal spaces from `from` to `to` (a tick for every number, the tens numbered),
+ * a gold dot on `start`, then one jump for each step drawn to scale (forward to the right, back to the left, its size
+ * over it), the number of each stop under it in blue, the end a red question mark unless `end`; `askStep` puts a red
+ * question mark over that jump instead of its size. */
+export function nline(from: number, to: number, start: number, steps: number[], end = false, askStep?: number): string {
+  const span = to - from, u = Math.max(9, Math.min(20, 440 / span)), big = span > 30, x0 = 34, W = x0 + span * u + 34, y = 124;
+  const x = (n: number) => x0 + (n - from) * u, stops = steps.reduce((l, k) => [...l, l[l.length - 1] + k], [start]);
+  let body = `<path d="M14 ${y}H${W - 14}M22 ${y - 6}l-8 6l8 6M${W - 22} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let n = from; n <= to; n++) {
+    const ten = n % 10 === 0, five = n % 5 === 0;
+    body += `<path d="M${x(n)} ${y - (ten ? 10 : five ? 7 : 5)}V${y + (ten ? 10 : five ? 7 : 5)}" stroke="${INK}" stroke-width="${ten ? 2.2 : 1.3}"/>`;
+    if (ten) body += num(x(n), y + 38, n, big ? 30 : 26);
+  }
+  // jump sizes over the arcs; a label too close to the one before it goes higher
+  let prev = -1e9, lift = 0;
+  steps.forEach((k, i) => {
+    const a = x(stops[i]), b = x(stops[i + 1]), m = (a + b) / 2, d = k > 0 ? 1 : -1, top = Math.min(44, 14 + Math.abs(b - a) / 4);
+    lift = Math.abs(m - prev) < 48 ? lift + 32 : 0; prev = m;
+    body += `<path d="M${a} ${y - 6}Q${m} ${y - top - 12} ${b} ${y - 7}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<path d="M${b - d * 7} ${y - 15}L${b} ${y - 7}L${b - d} ${y - 17}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`
+      + (i === askStep ? ask(m, y - top - 30 - lift) : num(m, y - top - 14 - lift, sign(k), big ? 32 : 28, k > 0 ? "#2f5a9e" : "#a8322b"));
+  });
+  // the stops: a ten is already written under the line; the other stops in blue under it, a close one a row lower
+  let last = -1e9, row = 0, low = 0;
+  stops.forEach((v, i) => {
+    body += `<circle cx="${x(v)}" cy="${y}" r="${i ? 4.5 : 6.5}" fill="${i ? INK : C.gold}" ${S2} stroke-width="1.4"/>`;
+    const isEnd = i === stops.length - 1;
+    if (!isEnd && v % 10 === 0) return;
+    row = Math.abs(x(v) - last) < 46 ? row + 1 : 0; last = x(v); low = Math.max(low, row);
+    if (isEnd && !end) body += ask_(x(v), y + 70 + 36 * row);
+    else body += num(x(v), y + 80 + 36 * row, v, big ? 32 : 28, "#2f5a9e");
+  });
+  const H = y + 96 + 36 * low;
+  const label = `A number line from ${from} to ${to} with a tick for every number: it starts at ${start}, then ${steps.map((k, i) => (i === askStep ? "a jump of an unknown size" : `a jump of ${sign(k)}`)).join(", ")}; ${end ? `it ends at ${stops[stops.length - 1]}` : "the end is a question mark"}.`;
+  return svg(W, H, label, card(W, H) + body);
+}

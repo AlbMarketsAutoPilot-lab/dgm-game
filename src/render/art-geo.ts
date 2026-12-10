@@ -3,14 +3,15 @@
 // diagram with two labelled rings, pieces put together into a bigger shape (or with one piece missing), solid shapes
 // stacked into a new shape, and solids turned on their side. Every picture is drawn from its data, so the test can work
 // out every answer from that data. The game's style: the purple ink outline, soft shadows, paper cards.
-import { INK, S, S2 } from "./art-kit";
+import { C, INK, S, S2 } from "./art-kit";
 import { solid, solidDefs, type SolidKind } from "./art-shapes";
 
 export type Pt = [number, number];
 /** A shape on dot paper: its corners on the grid (x to the right, y down), in order; `open`: the last corner does not
  * join the first; `curve`: a smooth line through the points instead of straight sides; `hi`: the side from corner hi to
- * corner hi + 1 is drawn red. */
-export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number };
+ * corner hi + 1 is drawn red; `over` (Grade 2 Topic 14): the dots on and inside the shape are drawn over it, so the
+ * spaces along its sides can be counted. */
+export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number; over?: boolean };
 /** A piece of a shape put together: a polygon, or a part of a circle [cx, cy, r, from°, to°] (0° to the right, turning
  * down). */
 export type Piece = { name: string; pts?: Pt[]; arc?: [number, number, number, number, number] };
@@ -55,8 +56,14 @@ const SIDES = (s: GeoShape) => (s.curve ? "a curved shape" : `a shape with ${s.o
 export function geo(s: GeoShape): string {
   const [x0, y0, x1, y1] = box(s.pts), u = Math.min(34, 132 / Math.max(x1 - x0, y1 - y0, 2)), W = (x1 - x0 + 2) * u, H = (y1 - y0 + 2) * u;
   const ox = u - x0 * u, oy = u - y0 * u;
-  return svg(W, H, `On dot paper: ${SIDES(s)}${s.open ? ", open" : ", closed"}.`, card(W, H) + dots(ox, oy, u, x0 - 1, y0 - 1, x1 + 1, y1 + 1).replace(/<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)"[^>]*\/>/g, (m, cx, cy) => (Number(cx) < 4 || Number(cy) < 4 || Number(cx) > W - 4 || Number(cy) > H - 4 ? "" : m)) + shapeAt(s, ox, oy, u));
+  return svg(W, H, `On dot paper: ${SIDES(s)}${s.open ? ", open" : ", closed"}.`, card(W, H) + dots(ox, oy, u, x0 - 1, y0 - 1, x1 + 1, y1 + 1).replace(/<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)"[^>]*\/>/g, (m, cx, cy) => (Number(cx) < 4 || Number(cy) < 4 || Number(cx) > W - 4 || Number(cy) > H - 4 ? "" : m)) + shapeAt(s, ox, oy, u) + (s.over ? overDots(ox, oy, u, x0, y0, x1, y1) : ""));
 }
+/** Dots drawn over a shape (dark, so they show on its colour). */
+const overDots = (ox: number, oy: number, u: number, x0: number, y0: number, x1: number, y1: number) => {
+  let d = "";
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) d += `<circle cx="${f2(ox + x * u)}" cy="${f2(oy + y * u)}" r="${f2(Math.max(2.2, u / 11))}" fill="${INK}" opacity=".7"/>`;
+  return d;
+};
 
 export const LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 /** Several shapes on one card, each in its own cell (letters under them when `letters`). */
@@ -146,4 +153,24 @@ export function turned(t: Turned, c = 0): string {
   if (t === "box") { const w = 30, h = 64, d = 14, x0 = x - w / 2 - d / 2, y0 = y - h / 2 + d / 2;
     s += `<ellipse cx="${x + 3}" cy="${y + h / 2 + d / 2 + 1}" rx="${w / 2 + 12}" ry="5" fill="#2b124826"/><path d="M${x0} ${y0}l${d} ${-d}h${w}l${-d} ${d}z" fill="${light}" ${S2}/><path d="M${x0 + w} ${y0}l${d} ${-d}v${h}l${-d} ${d}z" fill="${dark}" ${S2}/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${base}" ${S2}/>`; }
   return svg(W, H, t === "cylinder" ? "A solid shape lying on its side." : t === "cone" ? "A solid shape with its point down." : "A solid shape standing on its end.", s);
+}
+
+/** Grade 2 Topic 14: a polygon (not on dot paper) with the length of each side written outside it ("12 cm"; "" no
+ * label; "?" a red box). The corners `pts` are only the shape's look, scaled to the card; the labels give the lengths. */
+export function peri(pts: Pt[], labels: string[], c: number): string {
+  const [x0, y0, x1, y1] = box(pts), sc = Math.min(210 / Math.max(x1 - x0, 1), 120 / Math.max(y1 - y0, 1)), m = 74, mx0 = 104;
+  const P = pts.map(([x, y]) => [mx0 + (x - x0) * sc, m - 12 + (y - y0) * sc] as Pt), W = (x1 - x0) * sc + 2 * mx0, H = (y1 - y0) * sc + 2 * m - 24;
+  const [base, light] = pal(c), d = "M" + P.map(([x, y]) => `${f2(x)} ${f2(y)}`).join("L") + "Z";
+  const cx = P.reduce((a, p) => a + p[0], 0) / P.length, cy = P.reduce((a, p) => a + p[1], 0) / P.length;
+  let s = card(W, H) + `<path d="${d}" fill="#2b124822" transform="translate(2 3)"/><path d="${d}" fill="${light}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`
+    + `<path d="${d}" fill="${base}" opacity=".25"/>`;
+  P.forEach((a, i) => {
+    const b = P[(i + 1) % P.length], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    let nx = (b[1] - a[1]) / l, ny = -(b[0] - a[0]) / l;
+    if (nx * (mx - cx) + ny * (my - cy) < 0) { nx = -nx; ny = -ny; }
+    const t = labels[i] ?? "", half = t === "?" ? 20 : t.length * 8.6, lx = mx + nx * (Math.abs(ny) > 0.7 ? 26 : half + 10), ly = my + ny * 30 + 11;
+    if (t === "?") s += `<rect x="${f2(lx - 19)}" y="${f2(ly - 29)}" width="38" height="38" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.6"/><text x="${f2(lx)}" y="${f2(ly)}" text-anchor="middle" font-size="30" font-weight="800" fill="${C.red}">?</text>`;
+    else if (t) s += `<text x="${f2(lx)}" y="${f2(ly)}" text-anchor="middle" font-size="32" font-weight="800" fill="${INK}" stroke="#fffaf0" stroke-width="5" paint-order="stroke">${t}</text>`;
+  });
+  return svg(W, H, `A shape with ${pts.length} sides: ${labels.map((t) => (t === "?" ? "a side with a question mark" : t || "a side with no label")).join(", ")}.`, s);
 }
