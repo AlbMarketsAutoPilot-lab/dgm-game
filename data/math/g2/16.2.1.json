@@ -1,0 +1,204 @@
+{
+  "id": "g2-16.2.1",
+  "number": "16.2.1",
+  "name": "Write multiplication sentences for arrays",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has equal rows: the rows are the groups. 2 rows of 12 is 2 × 12. Turn the array and the rows become columns: 12 rows of 2, 12 × 2, with the same things. So the order of the two numbers does not change the total. Rows under a card count too: use the number of rows you are told."
+    },
+    {
+      "heading": "Example",
+      "text": "An array of 2 rows of 12 shows **2 × 12 = 24**; turned around, it shows **12 × 2 = 24**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 3 rows. Which multiplication sentence tells how many dots there are?",
+          "answer": "3 × 6 = 18",
+          "wrong": [
+            {
+              "option": "3 × 6 = 9",
+              "text": "× is not +. 3 rows of 6: 3 × 6 = 18 (6, 12, 18)."
+            },
+            {
+              "option": "3 × 3 = 9",
+              "text": "Each row has 6, not 3. 3 rows of 6: 3 × 6 = 18 (6, 12, 18)."
+            },
+            {
+              "option": "4 × 6 = 24",
+              "text": "Count the rows again. 3 rows of 6: 3 × 6 = 18 (6, 12, 18)."
+            }
+          ],
+          "right": "3 × 6 = 18. 3 rows of 6: 3 × 6 = 18 (6, 12, 18).",
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 3,
+            "cols": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 2 × 5? Use the array.",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "× is not +. 2 rows of 5: 5, 10."
+            },
+            {
+              "option": "5",
+              "text": "A row was missed. 2 rows of 5: 5, 10."
+            },
+            {
+              "option": "15",
+              "text": "Count the rows again. 2 rows of 5: 5, 10."
+            }
+          ],
+          "right": "10. 2 rows of 5: 5, 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 2,
+            "cols": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 × 5 = 15. What is 5 × 3? Use the array.",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "× is not +. Turn the array: 3 rows of 5 become 5 rows of 3. The coins are the same, so 5 × 3 = 15."
+            },
+            {
+              "option": "12",
+              "text": "Turning the array keeps every coin. Turn the array: 3 rows of 5 become 5 rows of 3. The coins are the same, so 5 × 3 = 15."
+            },
+            {
+              "option": "20",
+              "text": "Turning the array adds nothing. Turn the array: 3 rows of 5 become 5 rows of 3. The coins are the same, so 5 × 3 = 15."
+            }
+          ],
+          "right": "15. Turn the array: 3 rows of 5 become 5 rows of 3. The coins are the same, so 5 × 3 = 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which array shows 3 × 6?",
+          "answer": "3 rows of 6",
+          "wrong": [
+            {
+              "option": "2 rows of 6",
+              "text": "It has 2 rows, not 3. 3 × 6 is 3 rows of 6."
+            },
+            {
+              "option": "3 rows of 7",
+              "text": "Each row has 7, not 6. 3 × 6 is 3 rows of 6."
+            },
+            {
+              "option": "3 rows of 5",
+              "text": "Each row has 5, not 6. 3 × 6 is 3 rows of 6."
+            }
+          ],
+          "right": "3 rows of 6. 3 × 6 is 3 rows with 6 in each.",
+          "optionPics": {
+            "3 rows of 6": {
+              "kind": "array",
+              "t": "star",
+              "rows": 3,
+              "cols": 6
+            },
+            "2 rows of 6": {
+              "kind": "array",
+              "t": "star",
+              "rows": 2,
+              "cols": 6
+            },
+            "3 rows of 7": {
+              "kind": "array",
+              "t": "star",
+              "rows": 3,
+              "cols": 7
+            },
+            "3 rows of 5": {
+              "kind": "array",
+              "t": "star",
+              "rows": 3,
+              "cols": 5
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The array has 5 rows of mooncakes, and a card hides some of them. How many mooncakes are in the whole array?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is only the rows you can see. 5 rows of 6, the hidden rows too: 5 × 6 = 30."
+            },
+            {
+              "option": "11",
+              "text": "× is not +. 5 rows of 6, the hidden rows too: 5 × 6 = 30."
+            },
+            {
+              "option": "36",
+              "text": "There are 5 rows. 5 rows of 6, the hidden rows too: 5 × 6 = 30."
+            }
+          ],
+          "right": "30. 5 rows of 6, the hidden rows too: 5 × 6 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 5,
+            "cols": 6,
+            "cover": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes in the blank? 3 × 8 = 8 × ___",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 × 8 is 64, not 24. An array of 3 rows of 8 turned around has 8 rows of 3: 3 × 8 = 8 × 3 = 24."
+            },
+            {
+              "option": "24",
+              "text": "24 is the total of each side. An array of 3 rows of 8 turned around has 8 rows of 3: 3 × 8 = 8 × 3 = 24."
+            },
+            {
+              "option": "4",
+              "text": "An array of 3 rows of 8 turned around has 8 rows of 3: 3 × 8 = 8 × 3 = 24."
+            }
+          ],
+          "right": "3. An array of 3 rows of 8 turned around has 8 rows of 3: 3 × 8 = 8 × 3 = 24.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

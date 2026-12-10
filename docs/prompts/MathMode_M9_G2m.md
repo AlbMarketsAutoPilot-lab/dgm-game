@@ -112,7 +112,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   Within 100" (17, 76898a9), Topic 5 "Subtract Within 100 Using Strategies" (13, 08c31eb), Topic 6 "Fluently Subtract
   Within 100" (15, f93acc7), Topic 7 "More Solving Problems Involving Addition and Subtraction" (12, 7e1e8f5), Topic
   8 "Work with Time and Money" (22, 2387d4a), Topic 9 "Numbers to 1,000" (18, 6af85a4), Topic 10 "Add Within 1,000
-  Using Models and Strategies" (12, c0c8f82), Topic 11 "Subtract Within 1,000 Using Models and Strategies" (12, 75b8cf9), Topic 12 "Measuring Length" (17, 470ba1c), Topic 13 "Shapes and Their Attributes" (19, 9f0cef6), Topic 14 "More Addition, Subtraction, and Length" (10, effe40c), Topic 15 "Graphs and Data" (10, c5a14a9). Each
+  Using Models and Strategies" (12, c0c8f82), Topic 11 "Subtract Within 1,000 Using Models and Strategies" (12, 75b8cf9), Topic 12 "Measuring Length" (17, 470ba1c), Topic 13 "Shapes and Their Attributes" (19, 9f0cef6), Topic 14 "More Addition, Subtraction, and Length" (10, effe40c), Topic 15 "Graphs and Data" (10, c5a14a9), Topic 16 "Step Up to Grade 3" (19, the commit "Math mode M9: Grade 2 Topic 16"). Each
   is recorded in MathMode.md "Done in M9" with what Grade 1 already had.
 - **Settled for Grade 2:** generators for every chapter, word problems and idea chapters too (owner, Topic 1). No audio.
 - **Still open (do not decide alone):** the stand-in rule and the voice credit wording (MathMode.md, "Still to
@@ -246,7 +246,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
   `placeSub` picture's breaks match the numbers and that the crossed-out blocks exist); Topic 12's `checkT12` (id test `g2-12.`;
   its `REAL12` table holds real lengths, so every estimate and unit is checked); Topic 13's `checkT13` (id test
   `g2-13.`; its own corner, side, square-corner and share-size helpers and a solid table, so every answer is worked out
-  from the picture data); Topic 14's `checkT14` (id test `g2-14.`; `solve14` finds the ? of an equation answer by trying 0-300, and the equation must use the story's two numbers; perimeters from the `peri` labels, a rectangle's blank side read from the side opposite it; number-line stops from `start` and `steps`; tape lengths from the items); Topic 15's `checkT15` (id test `g2-15.`; `votes15` reads "N for X" or "X N" lists, `clue15` solves the clue sentences, every answer recomputed from the `lplot`, `bars`, `table` and `graph` data); write Topic 16's the same way (`checkT16`, with an id test for `g2-16.`), with patterns specific enough to match no older question. The heavy test also checks, from Topic 8 on,
+  from the picture data); Topic 14's `checkT14` (id test `g2-14.`; `solve14` finds the ? of an equation answer by trying 0-300, and the equation must use the story's two numbers; perimeters from the `peri` labels, a rectangle's blank side read from the side opposite it; number-line stops from `start` and `steps`; tape lengths from the items); Topic 15's `checkT15` (id test `g2-15.`; `votes15` reads "N for X" or "X N" lists, `clue15` solves the clue sentences, every answer recomputed from the `lplot`, `bars`, `table` and `graph` data); Topic 16's `checkT16` (id test `g2-16.`, before `checkT8`; `ev16` works out sentences with × and ÷, the trays from `groups` `sizes`, arrays from `rows`, `cols`, `cover`, back jumps from `nline` `steps`; `regroup16` checks that 16-5 and 16-7 never regroup and 16-6 and 16-8 do); write a new Topic's the same way (`checkTN`, with an id test for `g2-N.`), with patterns specific enough to match no older question. The heavy test also checks, from Topic 8 on,
   that an intro's amounts of money (other than a coin's or bill's own value) are in no question or answer, and that
   an intro's times are never both in a question and its answer (whole matches: "$2" is not in "$20").
 - Topic 9: `checkG2(q, id)` takes the chapter id; for `g2-9.` chapters `checkT9(q)` must know every question (not
@@ -391,6 +391,9 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
 - Topic 15: four wide graphs as answers were unreadable on a 360x640 phone and sideways: answer graphs have 3 kinds,
   are flat and compact (a line plot 42 apart, bars 27 per number), tables lie across; the phone sideways shows them
   beside the question (`side`). The game reads `data/math/g2/*.json`: run make-gk before screenshots of new texts.
+- Topic 16: `nq9`'s last argument caps the wrong candidates: three-digit answers need 999, or every candidate is
+  dropped and `numQ` throws. Two wrong options built differently can be the same text (k + 1 = n, r = b): the stress
+  run finds them; give the clash its own other mistake.
 
 ## Scratchpad scripts (rewrite them in the new session's scratchpad; they import from /home/user/dgm-game)
 

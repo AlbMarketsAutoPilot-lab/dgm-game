@@ -1380,7 +1380,26 @@ rules for M9:
   flat and compact; in a quiz, `lplot` and `bars` answers are one per row upright and beside the question sideways
   (`side`). Seen at 390x844, 360x640 and 844x390: line plots, bar graphs and tables were made flatter with bigger
   numbers, tables turned to kinds across, the longest list question shortened.
-- **The next session** (Grade 2 from Topic 16): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **Grade 2 Topic 16 "Step Up to Grade 3"** (owner's list, 10 lessons 16-1 to 16-10, 19 chapters 16.1.1 to 16.10.2,
+  none created). The "Also consider" items of Lesson 16-1 are 16.1.2 to 16.1.4. The last image ends at 16.10.2 "Which
+  shape shows the fraction?", taken as the end of Lesson 16-10. Grade 1 Topic 16 and Grade 2 Topics 2, 10, 11 and 13
+  already have equal groups by repeated addition, arrays of rows, three-digit adding and subtracting, and halves,
+  thirds and fourths. Topic 16 previews Grade 3 (3.OA.A.1-2, 3.NBT.A.1-2, 3.NF.A.1) and goes further: × and ÷ are
+  written for the first time in any grade (k groups of n is "k × n", never "n × k" offered beside it); equal groups on
+  trays (unequal ones cannot be written as ×), mixed trays, who is right about a sum; arrays turned (4 × 7 = 7 × 4), a
+  card hiding part of an array; sharing (how many in each group) and grouping (how many groups) division, the
+  multiplication that helps, a blank whole, the division sentence that is not true; repeated subtraction as back jumps
+  on a number line; separating into equal groups, left over or not, separating twice, the group size that leaves none;
+  three-digit adding and subtracting in columns (first numbers from 201), rounding to the nearest hundred to estimate,
+  three addends, a hidden digit, the subtraction or addition that checks, two-step stories, a 0 in the tens; equal
+  parts up to sixths and eighths, unit fractions written 1/n (which is least or greatest, how many 1/8 make 1/4),
+  fractions k/n shaded and not shaded, how many more parts to shade, what is left of a cake, which shape shows a
+  fraction or does not. Group sizes and divisions stay at most 8 × 8 = 64 (most at most 48); the introductions use 9s,
+  11s, 12s, numbers from 101 to 199, fifths and tenths, so no question is answered there. New picture in
+  `src/render/art-count.ts`: `groups` (things on trays, 2 or 3 to a row, up to 4 trays a row, `loose` things below).
+  Seen at 390x844, 360x640 and 844x390: trays as answers were too small upright, so they stand two to a row (`wrap`);
+  back jumps of 2 piled their stop numbers up, so the jumps on a number line are at least 3.
+- **The next session** (Grade 2's next images, or its end checks): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),

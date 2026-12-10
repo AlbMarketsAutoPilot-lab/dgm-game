@@ -115,6 +115,7 @@ export type CountPic =
   | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"]; carryH?: number | "?" }
   | { kind: "pairs"; t: Thing; n: number }
   | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number }
+  | { kind: "groups"; t: Thing; sizes: number[]; loose?: number; wrap?: number }
   | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
   | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
   | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number };
@@ -604,6 +605,30 @@ function pairs(t: Thing, n: number): string {
 
 /** An array: `rows` rows of `cols` things in straight rows and columns (each row on a soft strip, so rows read first);
  * the last `cover` rows hidden under a paper card. */
+/** Equal (or unequal) groups (Grade 2 Topic 16): each group on its own tray, the things in a small grid on it; `loose`
+ * things lie in a row under the trays, in no group. Trays stand in one row up to 4, then in two rows; `wrap`: at most
+ * that many trays in a row (answers in small boxes). */
+function groups(t: Thing, sizes: number[], loose = 0, wrap = 0): string {
+  const m = Math.max(1, ...sizes), gc = m <= 4 ? 2 : 3, gr = Math.ceil(m / gc), cell = 33, gw = gc * cell + 14, gh = gr * cell + 14, gap = 14;
+  const k = sizes.length, per = wrap ? Math.min(k, wrap) : k <= 4 ? k : Math.ceil(k / 2), rows = Math.ceil(k / per), lw = Math.min(loose, 10) * cell;
+  const W = Math.max(per * gw + (per - 1) * gap, lw, 4 * cell) + 28, H = rows * gh + (rows - 1) * gap + (loose ? cell + 16 : 0) + 24;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  let n = 0;
+  sizes.forEach((z, g) => {
+    const r = Math.floor(g / per), inRow = r < rows - 1 ? per : k - per * (rows - 1), x0 = W / 2 - (inRow * gw + (inRow - 1) * gap) / 2 + (g % per) * (gw + gap), y0 = 12 + r * (gh + gap);
+    s += `<rect x="${x0 + 2}" y="${y0 + 4}" width="${gw}" height="${gh}" rx="16" fill="#2b12481c"/><rect x="${x0}" y="${y0}" width="${gw}" height="${gh}" rx="16" fill="#f2e6c8" stroke="#b89c6a" stroke-width="1.6"/>`
+      + `<rect x="${x0 + 5}" y="${y0 + 5}" width="${gw - 10}" height="${gh - 10}" rx="12" fill="none" stroke="#d9c69c" stroke-width="1.1"/>`;
+    const zr = Math.ceil(z / gc);
+    for (let i = 0; i < z; i++) {
+      const rr = Math.floor(i / gc), inR = rr < zr - 1 ? gc : z - gc * (zr - 1), c = i % gc;
+      s += thing(t, x0 + gw / 2 + (c - (inR - 1) / 2) * cell, y0 + gh / 2 + (rr - (zr - 1) / 2) * cell, 0.82, n++);
+    }
+  });
+  if (loose) { const y = 12 + rows * gh + (rows - 1) * gap + 8 + cell / 2, x0 = W / 2 - lw / 2; for (let i = 0; i < loose; i++) s += thing(t, x0 + cell / 2 + i * cell, y, 0.82, n++); }
+  const same = sizes.every((z) => z === sizes[0]);
+  const label = `${k} ${k === 1 ? "group" : "groups"} of ${NAME[t][1]}${same ? `, ${sizes[0]} in each` : `: ${sizes.join(", ")}`}${loose ? `, and ${loose} in no group` : ""}.`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+}
 function array(t: Thing, rows: number, cols: number, cover = 0): string {
   const cell = 46, W = Math.max(4, cols) * cell + 28, H = rows * cell + 22, x0 = W / 2 - (cols * cell) / 2;
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
@@ -771,6 +796,7 @@ export function countPic(p: CountPic): string {
     case "col": return col(p.nums, p.carry, p.below, p.op, p.trade, p.carryH);
     case "pairs": return pairs(p.t, p.n);
     case "array": return array(p.t, p.rows, p.cols, p.cover);
+    case "groups": return groups(p.t, p.sizes, p.loose, p.wrap);
     case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
     case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
     case "table": return table(p.head, p.rows, !!p.marks, p.ask);

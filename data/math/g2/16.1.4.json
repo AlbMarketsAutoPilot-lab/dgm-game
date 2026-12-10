@@ -1,0 +1,169 @@
+{
+  "id": "g2-16.1.4",
+  "number": "16.1.4",
+  "name": "Write multiplication sentences for equal groups",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication sentences",
+      "text": "4 × 9 = 36 says 4 groups of 9 make 36. Write the number of groups, ×, the number in each group, = and the total. Adding the same number again and again is a multiplication: count how many times it is added. A blank for the groups: count by the number in each until you reach the total."
+    },
+    {
+      "heading": "Example",
+      "text": "9 + 9 + 9 + 9 + 9 adds 9 five times: **5 × 9 = 45**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication sentence tells about the coins on the trays?",
+          "answer": "3 × 2 = 6",
+          "wrong": [
+            {
+              "option": "2 × 2 = 4",
+              "text": "There are 3 trays, not 2. 3 trays with 2 on each: 3 × 2 = 6 (2, 4, 6)."
+            },
+            {
+              "option": "3 × 2 = 5",
+              "text": "× is not +. 3 trays with 2 on each: 3 × 2 = 6 (2, 4, 6)."
+            },
+            {
+              "option": "4 × 2 = 8",
+              "text": "Count the trays again. 3 trays with 2 on each: 3 × 2 = 6 (2, 4, 6)."
+            }
+          ],
+          "right": "3 × 2 = 6. 3 trays with 2 on each: 3 × 2 = 6 (2, 4, 6).",
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication is the same as 5 + 5 + 5 + 5 + 5 + 5?",
+          "answer": "6 × 5",
+          "wrong": [
+            {
+              "option": "5 × 5",
+              "text": "Count the 5s again. 5 is added six times: 6 groups of 5, 6 × 5."
+            },
+            {
+              "option": "6 × 6",
+              "text": "Each number added is 5. 5 is added six times: 6 groups of 5, 6 × 5."
+            },
+            {
+              "option": "7 × 5",
+              "text": "Count the 5s again. 5 is added six times: 6 groups of 5, 6 × 5."
+            }
+          ],
+          "right": "6 × 5. 5 is added six times: 6 groups of 5, 6 × 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 3 × 5? Use the trays.",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "× is not +. 3 × 5 is 3 groups of 5: 5, 10, 15."
+            },
+            {
+              "option": "10",
+              "text": "One tray was missed. 3 × 5 is 3 groups of 5: 5, 10, 15."
+            },
+            {
+              "option": "20",
+              "text": "Count the trays again. 3 × 5 is 3 groups of 5: 5, 10, 15."
+            }
+          ],
+          "right": "15. 3 × 5 is 3 groups of 5: 5, 10, 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              5,
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 6 groups of 8. Which multiplication sentence is true?",
+          "answer": "6 × 8 = 48",
+          "wrong": [
+            {
+              "option": "6 × 8 = 14",
+              "text": "6 + 8 = 14, but × means groups. 6 groups of 8: 8, 16, 24, 32, 40, 48, so 6 × 8 = 48."
+            },
+            {
+              "option": "6 × 8 = 40",
+              "text": "That is one group too few. 6 groups of 8: 8, 16, 24, 32, 40, 48, so 6 × 8 = 48."
+            },
+            {
+              "option": "6 × 8 = 56",
+              "text": "That is one group too many. 6 groups of 8: 8, 16, 24, 32, 40, 48, so 6 × 8 = 48."
+            }
+          ],
+          "right": "6 × 8 = 48. 6 groups of 8: 8, 16, 24, 32, 40, 48, so 6 × 8 = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 5 baskets with 4 apples in each. Which multiplication sentence tells the story?",
+          "answer": "5 × 4 = 20",
+          "wrong": [
+            {
+              "option": "4 × 4 = 16",
+              "text": "There are 5 baskets. 5 baskets with 4 in each: 5 × 4 = 20."
+            },
+            {
+              "option": "5 + 4 = 9",
+              "text": "Equal groups: multiply, do not add the two numbers. 5 baskets with 4 in each: 5 × 4 = 20."
+            },
+            {
+              "option": "5 × 4 = 24",
+              "text": "5 × 4 is 20. 5 baskets with 4 in each: 5 × 4 = 20."
+            }
+          ],
+          "right": "5 × 4 = 20. 5 baskets with 4 in each: 5 × 4 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each box holds 6 pens, 18 pens in all. What number goes in the blank? ___ × 6 = 18",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Do not take 6 from 18. Count by 6s to 18: 6, 12, 18. That is 3 boxes."
+            },
+            {
+              "option": "6",
+              "text": "6 is how many in each box. Count by 6s to 18: 6, 12, 18. That is 3 boxes."
+            },
+            {
+              "option": "4",
+              "text": "Count by 6s to 18: 6, 12, 18. That is 3 boxes."
+            }
+          ],
+          "right": "3. Count by 6s to 18: 6, 12, 18. That is 3 boxes.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

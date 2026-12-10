@@ -1,0 +1,170 @@
+{
+  "id": "g2-16.8.1",
+  "number": "16.8.1",
+  "name": "Subtract from three-digit numbers - with regrouping",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Regrouping to subtract",
+      "text": "When a top digit is too small, break a ten into 10 ones, or a hundred into 10 tens. With 0 tens, break a hundred first, then a ten. Never take the smaller digit from the bigger one just to get past it. A hidden digit: add back what was taken away."
+    },
+    {
+      "heading": "Estimate and check",
+      "text": "To estimate, round each number to the nearest hundred: look at the tens, 5 or more rounds up. Then add or subtract the hundreds. The exact answer should be near the estimate. To check a sum, take one number back: the other comes back. To check a difference, add what is left and what was taken."
+    },
+    {
+      "heading": "Example",
+      "text": "Take 168 from 305: break a hundred, then a ten. 15 ones take 8 is 7, 9 tens take 6 is 3, 2 hundreds take 1 is 1: **137 is left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work in columns, ones first. What number goes in the box?",
+          "answer": "558",
+          "wrong": [
+            {
+              "option": "562",
+              "text": "That takes each smaller digit from the bigger one. Ones: break a ten, 16 − 8 = 8. Tens: 7 − 2 = 5. Hundreds: 9 − 4 = 5."
+            },
+            {
+              "option": "568",
+              "text": "The broken ten was not taken from the tens. Ones: break a ten, 16 − 8 = 8. Tens: 7 − 2 = 5. Hundreds: 9 − 4 = 5."
+            },
+            {
+              "option": "548",
+              "text": "Check the tens. Ones: break a ten, 16 − 8 = 8. Tens: 7 − 2 = 5. Hundreds: 9 − 4 = 5."
+            }
+          ],
+          "right": "558. Ones: break a ten, 16 − 8 = 8. Tens: 7 − 2 = 5. Hundreds: 9 − 4 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              986,
+              428
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest hundred, then subtract: 986 − 578. What is the estimate?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "408",
+              "text": "That is the exact difference, not the estimate. 986 rounds to 1000 and 578 to 600 (look at the tens: 5 or more rounds up). 1000 − 600 = 400."
+            },
+            {
+              "option": "500",
+              "text": "986 rounds to 1000 and 578 to 600 (look at the tens: 5 or more rounds up). 1000 − 600 = 400."
+            },
+            {
+              "option": "300",
+              "text": "986 rounds to 1000 and 578 to 600 (look at the tens: 5 or more rounds up). 1000 − 600 = 400."
+            }
+          ],
+          "right": "400. 986 rounds to 1000 and 578 to 600 (look at the tens: 5 or more rounds up). 1000 − 600 = 400.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 904 − 337?",
+          "answer": "567",
+          "wrong": [
+            {
+              "option": "633",
+              "text": "That takes each smaller digit from the bigger one. Ones: break a ten, 14 − 7 = 7. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 8 − 3 = 5."
+            },
+            {
+              "option": "577",
+              "text": "The broken ten was not taken from the tens. Ones: break a ten, 14 − 7 = 7. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 8 − 3 = 5."
+            },
+            {
+              "option": "667",
+              "text": "The broken hundred was not taken from the hundreds. Ones: break a ten, 14 − 7 = 7. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 8 − 3 = 5."
+            }
+          ],
+          "right": "567. Ones: break a ten, 14 − 7 = 7. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 8 − 3 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 501 − 139? The first number has 0 tens.",
+          "answer": "362",
+          "wrong": [
+            {
+              "option": "438",
+              "text": "That takes each smaller digit from the bigger one. Ones: break a ten, 11 − 9 = 2. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 4 − 1 = 3."
+            },
+            {
+              "option": "372",
+              "text": "The broken ten was not taken from the tens. Ones: break a ten, 11 − 9 = 2. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 4 − 1 = 3."
+            },
+            {
+              "option": "462",
+              "text": "The broken hundred was not taken from the hundreds. Ones: break a ten, 11 − 9 = 2. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 4 − 1 = 3."
+            }
+          ],
+          "right": "362. Ones: break a ten, 11 − 9 = 2. Tens: 9 − 3 = 6 (a hundred broken). Hundreds: 4 − 1 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A digit is hidden: 5?1 − 249 = 282. Which digit is it?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the tens digit of the difference. Add back what was taken away: 282 + 249 = 531, so the tens digit is 3."
+            },
+            {
+              "option": "4",
+              "text": "4 is the tens digit of 249. Add back what was taken away: 282 + 249 = 531, so the tens digit is 3."
+            },
+            {
+              "option": "2",
+              "text": "Add back what was taken away: 282 + 249 = 531, so the tens digit is 3."
+            }
+          ],
+          "right": "3. Add back what was taken away: 282 + 249 = 531, so the tens digit is 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school has 692 books. It gives away 177 books, then 162 more books. How many books are left?",
+          "answer": "353",
+          "wrong": [
+            {
+              "option": "515",
+              "text": "The second 162 books go too. 692 − 177 = 515, then 515 − 162 = 353."
+            },
+            {
+              "option": "530",
+              "text": "The first 177 books go too. 692 − 177 = 515, then 515 − 162 = 353."
+            },
+            {
+              "option": "363",
+              "text": "Check the tens. 692 − 177 = 515, then 515 − 162 = 353."
+            }
+          ],
+          "right": "353. 692 − 177 = 515, then 515 − 162 = 353.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

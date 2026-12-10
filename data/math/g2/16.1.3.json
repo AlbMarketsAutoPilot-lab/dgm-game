@@ -1,0 +1,154 @@
+{
+  "id": "g2-16.1.3",
+  "number": "16.1.3",
+  "name": "Solve word problems with equal groups using repeated addition",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal-group stories",
+      "text": "Find the number of groups and the number in each. Add the number in each group once for each group. How many groups: count by the number in each until you reach the total. Then a second step: add more, take some away, or compare two totals."
+    },
+    {
+      "heading": "Example",
+      "text": "6 boxes of 9 pens: 9, 18, 27, 36, 45, 54, so **54 pens**. Then 11 pens are given away: **43 pens are left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 3 packs. Each pack has 6 cards. How many cards are there?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Do not add 3 and 6. 3 packs of 6: 6 + 6 + 6 = 18."
+            },
+            {
+              "option": "12",
+              "text": "One pack was missed. 3 packs of 6: 6 + 6 + 6 = 18."
+            },
+            {
+              "option": "24",
+              "text": "There are 3 packs, not 4. 3 packs of 6: 6 + 6 + 6 = 18."
+            }
+          ],
+          "right": "18. 3 packs of 6: 6 + 6 + 6 = 18.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each vase holds 5 flowers. Ana fills 4 vases. Which addition finds how many flowers?",
+          "answer": "5 + 5 + 5 + 5",
+          "wrong": [
+            {
+              "option": "4 + 5",
+              "text": "That adds the vases and one vase. 4 vases of 5: add 5 four times, 5 + 5 + 5 + 5 = 20."
+            },
+            {
+              "option": "5 + 5 + 5",
+              "text": "That is 3 vases. 4 vases of 5: add 5 four times, 5 + 5 + 5 + 5 = 20."
+            },
+            {
+              "option": "5 + 5 + 5 + 5 + 5",
+              "text": "That is 5 vases. 4 vases of 5: add 5 four times, 5 + 5 + 5 + 5 = 20."
+            }
+          ],
+          "right": "5 + 5 + 5 + 5. 4 vases of 5: add 5 four times, 5 + 5 + 5 + 5 = 20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 20 cards and puts 4 in each pack. How many packs does Mei fill?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Do not take 4 from 20. Add 4 for each pack until you reach 20: 4, 8, 12, 16, 20. That is 5 packs."
+            },
+            {
+              "option": "4",
+              "text": "4 is how many go in each pack. Add 4 for each pack until you reach 20: 4, 8, 12, 16, 20. That is 5 packs."
+            },
+            {
+              "option": "6",
+              "text": "Add 4 for each pack until you reach 20: 4, 8, 12, 16, 20. That is 5 packs."
+            }
+          ],
+          "right": "5. Add 4 for each pack until you reach 20: 4, 8, 12, 16, 20. That is 5 packs.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 3 baskets with 4 apples in each, and 5 more apples. How many apples does Mei have?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The 5 more count too. 4 + 4 + 4 = 12, and 12 + 5 = 17."
+            },
+            {
+              "option": "13",
+              "text": "One basket was missed. 4 + 4 + 4 = 12, and 12 + 5 = 17."
+            },
+            {
+              "option": "21",
+              "text": "4 + 4 + 4 = 12, and 12 + 5 = 17."
+            }
+          ],
+          "right": "17. 4 + 4 + 4 = 12, and 12 + 5 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 5 baskets of 7 apples. Ana has 3 baskets of 4 apples. How many more apples does Kai have than Ana?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "Compare; do not add. Kai: 7 + 7 + 7 + 7 + 7 = 35. Ana: 4 + 4 + 4 = 12. 35 − 12 = 23."
+            },
+            {
+              "option": "35",
+              "text": "That is only Kai's apples. Kai: 7 + 7 + 7 + 7 + 7 = 35. Ana: 4 + 4 + 4 = 12. 35 − 12 = 23."
+            },
+            {
+              "option": "3",
+              "text": "Compare all the apples, not one basket. Kai: 7 + 7 + 7 + 7 + 7 = 35. Ana: 4 + 4 + 4 = 12. 35 − 12 = 23."
+            }
+          ],
+          "right": "23. Kai: 7 + 7 + 7 + 7 + 7 = 35. Ana: 4 + 4 + 4 = 12. 35 − 12 = 23.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 5 jars with 7 cookies in each. Lea gives away 4 cookies. How many cookies are left?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "4 were given away. 7 + 7 + 7 + 7 + 7 = 35, then 35 − 4 = 31."
+            },
+            {
+              "option": "39",
+              "text": "Take the 4 away; do not add. 7 + 7 + 7 + 7 + 7 = 35, then 35 − 4 = 31."
+            },
+            {
+              "option": "24",
+              "text": "7 + 7 + 7 + 7 + 7 = 35, then 35 − 4 = 31."
+            }
+          ],
+          "right": "31. 7 + 7 + 7 + 7 + 7 = 35, then 35 − 4 = 31.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+{
+  "id": "g2-16.9.1",
+  "number": "16.9.1",
+  "name": "Equal parts",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal parts",
+      "text": "Equal parts are the same size. A whole cut into 6 equal parts is cut into sixths; into 8 equal parts, eighths. Count the parts, not the cut lines. Parts that are not the same size are not sixths or eighths. Half of a shape is 2 equal groups of its parts. Sharing all the parts: divide them by the number of people."
+    },
+    {
+      "heading": "Example",
+      "text": "A shape cut into 10 equal parts is cut into **tenths**. 5 of the parts make **one half**; 2 friends share them, 5 parts each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Into how many equal parts is this shape cut?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "One part was not counted. Count every part once: 8 parts, all the same size."
+            },
+            {
+              "option": "4",
+              "text": "Count both halves of the shape. Count every part once: 8 parts, all the same size."
+            },
+            {
+              "option": "9",
+              "text": "Count every part once: 8 parts, all the same size."
+            }
+          ],
+          "right": "8. Count every part once: 8 parts, all the same size.",
+          "shuffle": true,
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 8,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    5,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    7,
+                    0
+                  ],
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    7,
+                    4
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This shape is cut into equal parts. What are the parts called?",
+          "answer": "eighths",
+          "wrong": [
+            {
+              "option": "sixths",
+              "text": "Sixths are 6 equal parts; count the parts. 8 equal parts are called eighths: each part is one eighth."
+            },
+            {
+              "option": "fourths",
+              "text": "Fourths are 4 equal parts; count the parts. 8 equal parts are called eighths: each part is one eighth."
+            },
+            {
+              "option": "thirds",
+              "text": "Thirds are 3 equal parts; count the parts. 8 equal parts are called eighths: each part is one eighth."
+            }
+          ],
+          "right": "eighths. 8 equal parts are called eighths: each part is one eighth.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  -45
+                ],
+                [
+                  -45,
+                  0
+                ],
+                [
+                  0,
+                  45
+                ],
+                [
+                  45,
+                  90
+                ],
+                [
+                  90,
+                  135
+                ],
+                [
+                  135,
+                  180
+                ],
+                [
+                  180,
+                  225
+                ],
+                [
+                  225,
+                  270
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape is cut into eighths?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has 8 parts, but they are not the same size."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 6 equal parts: sixths."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has 4 equal parts: fourths."
+            }
+          ],
+          "right": "the yellow shape. It has 8 parts, all the same size: eighths.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      5,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      5,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      7,
+                      0
+                    ],
+                    [
+                      7,
+                      4
+                    ],
+                    [
+                      6,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      7,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      7,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the green shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.6,
+                      0
+                    ],
+                    [
+                      1.6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1.6,
+                      0
+                    ],
+                    [
+                      2.4000000000000004,
+                      0
+                    ],
+                    [
+                      2.4000000000000004,
+                      4
+                    ],
+                    [
+                      1.6,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2.4000000000000004,
+                      0
+                    ],
+                    [
+                      3.2,
+                      0
+                    ],
+                    [
+                      3.2,
+                      4
+                    ],
+                    [
+                      2.4000000000000004,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3.2,
+                      0
+                    ],
+                    [
+                      4.4,
+                      0
+                    ],
+                    [
+                      4.4,
+                      4
+                    ],
+                    [
+                      3.2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      4.4,
+                      0
+                    ],
+                    [
+                      5.2,
+                      0
+                    ],
+                    [
+                      5.2,
+                      4
+                    ],
+                    [
+                      4.4,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      5.2,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      5.2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      7.2,
+                      0
+                    ],
+                    [
+                      7.2,
+                      4
+                    ],
+                    [
+                      6,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      7.2,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      7.2,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 6,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      2,
+                      6
+                    ],
+                    [
+                      0,
+                      6
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      2,
+                      6
+                    ]
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this shape cut into equal parts?",
+          "answer": "Yes, sixths",
+          "wrong": [
+            {
+              "option": "No, not equal",
+              "text": "Count the parts and compare their sizes. 6 parts, all the same size: sixths."
+            },
+            {
+              "option": "Yes, eighths",
+              "text": "Count the parts and compare their sizes. 6 parts, all the same size: sixths."
+            },
+            {
+              "option": "Yes, fourths",
+              "text": "Count the parts and compare their sizes. 6 parts, all the same size: sixths."
+            }
+          ],
+          "right": "Yes, sixths. 6 parts, all the same size: sixths.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 6,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    6
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This shape is cut into 6 equal parts. How many of the parts make one half of it?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 halves make the whole; count the parts in one half. Half is 1 of 2 equal parts: 6 parts in 2 equal groups is 3 and 3."
+            },
+            {
+              "option": "6",
+              "text": "That is the whole shape. Half is 1 of 2 equal parts: 6 parts in 2 equal groups is 3 and 3."
+            },
+            {
+              "option": "4",
+              "text": "Half is 1 of 2 equal parts: 6 parts in 2 equal groups is 3 and 3."
+            }
+          ],
+          "right": "3. Half is 1 of 2 equal parts: 6 parts in 2 equal groups is 3 and 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    5.999999999999999,
+                    0
+                  ],
+                  [
+                    5.999999999999999,
+                    4
+                  ],
+                  [
+                    5,
+                    4
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam cuts a pie into 8 equal parts. 2 friends share all of it equally. How many parts does each friend get?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the whole pie. 8 parts shared equally by 2 friends: 8 ÷ 2 = 4, because 2 × 4 = 8."
+            },
+            {
+              "option": "2",
+              "text": "2 is the number of friends. 8 parts shared equally by 2 friends: 8 ÷ 2 = 4, because 2 × 4 = 8."
+            },
+            {
+              "option": "6",
+              "text": "Share; do not take away. 8 parts shared equally by 2 friends: 8 ÷ 2 = 4, because 2 × 4 = 8."
+            }
+          ],
+          "right": "4. 8 parts shared equally by 2 friends: 8 ÷ 2 = 4, because 2 × 4 = 8.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

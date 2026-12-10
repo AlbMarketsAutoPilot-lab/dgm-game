@@ -1317,11 +1317,182 @@ function checkT15(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 16: equal groups, arrays, division, three-digit adding and subtracting, fractions; every answer worked out
+ * again from the trays, the array, the jumps, the columns, the parts of a shape, or the words. */
+const ev16 = (e: string): number => {
+  const t = e.trim().split(" ");
+  let v = N(t[0]);
+  for (let i = 1; i < t.length; i += 2) {
+    const b = N(t[i + 1]);
+    expect(Number.isInteger(b), e).toBe(true);
+    if (t[i] === "+") v += b; else if (t[i] === "−") v -= b; else if (t[i] === "×") v *= b; else if (t[i] === "÷") { expect(v % b, e).toBe(0); v /= b; } else throw new Error(`no expression: ${e}`);
+  }
+  return v;
+};
+/** A sentence "L = R" that is true. */
+const true16 = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && /^\d+$/.test(r) && /^\d+( [+−×] \d+)+$/.test(l) && ev16(l) === N(r); };
+const terms16 = (e: string) => e.split(" = ")[0].split(/ [+−] /).map(N);
+const FR16: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, sixths: 6, eighths: 8, half: 2, third: 3, fourth: 4 };
+const NAME16: Record<number, string> = { 2: "halves", 3: "thirds", 4: "fourths", 6: "sixths", 8: "eighths" };
+/** A new ten or hundred in a + b, or a ten or hundred broken in a − b. */
+const regroup16 = (a: number, b: number, op: string) => {
+  const da = [a % 10, Math.floor(a / 10) % 10], db = [b % 10, Math.floor(b / 10) % 10];
+  return op === "+" ? da[0] + db[0] >= 10 || da[1] + db[1] + (da[0] + db[0] >= 10 ? 1 : 0) >= 10 : da[0] < db[0] || da[1] - (da[0] < db[0] ? 1 : 0) < db[1];
+};
+
+function checkT16(q: Question, id: string): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const grp = (x: CountPic | undefined = p) => { if (x?.kind !== "groups") throw new Error(`no trays: ${Q}`); expect(x.sizes.every((z) => z >= 1)).toBe(true); return { sizes: x.sizes, loose: x.loose ?? 0, all: sum(x.sizes) + (x.loose ?? 0), k: x.sizes.length, eq: x.sizes.every((z) => z === x.sizes[0]) && !x.loose }; };
+  const equalG = (k: number, n: number, x: CountPic | undefined = p) => { const g = grp(x); expect([g.eq, g.k, g.sizes[0]], Q).toEqual([true, k, n]); return g; };
+  const arr = (x: CountPic | undefined = p) => { if (x?.kind !== "array") throw new Error(`no array: ${Q}`); return x; };
+  const shOf = (x: CountPic | undefined = p) => { if (x?.kind !== "share") throw new Error(`no share: ${Q}`); return x.s; };
+  const shd = (s: Sh13) => (s.shade ?? []).length;
+  const fr = (k: number, n: number) => `${k}/${n}`;
+  const div = (s: number, n: number) => { expect(s % n, Q).toBe(0); return s / n; };
+  const mulIs = (k: number, n: number) => exactlyOne((o) => o === `${k} × ${n} = ${k * n}`);
+  let m: RegExpExecArray | null;
+  // ---- 16-1: equal groups, repeated addition, multiplication ----
+  if ((m = /^The groups show ([\d +]+) = (\d+)\. Which multiplication sentence means the same\?$/.exec(Q))) {
+    const t = terms16(m[1]); expect(sum(t)).toBe(N(m[2])); equalG(t.length, t[0]); expect(opts.filter((o) => o === `${t[0]} × ${t.length} = ${N(m![2])}`), Q).toEqual([]); return exactlyOne((o) => true16(o) && o.startsWith(`${t.length} × ${t[0]} =`));
+  }
+  if ((m = /^What does (\d+) × (\d+) mean\?$/.exec(Q))) { expect(opts).not.toContain(`${m[2]} groups of ${m[1]}`); return exactlyOne((o) => o === `${m![1]} groups of ${m![2]}`); }
+  if ((m = /^Which addition is the same as (\d+) × (\d+)\?$/.exec(Q))) { const [k, n] = [N(m[1]), N(m[2])]; expect(terms16(q.answer).every((x) => x === n)).toBe(true); return exactlyOne((o) => /^\d+( \+ \d+)+$/.test(o) && ev16(o) === k * n); }
+  if (Q === "Can you write a multiplication sentence for these groups?") { const g = grp(); return exactlyOne((o) => o === (g.eq ? `Yes, ${g.k} × ${g.sizes[0]}` : "No, not equal")); }
+  if ((m = /^(\d+) × (\d+) = (\d+)\. What is (\d+) × (\d+)\?( Use the array\.)?$/.exec(Q))) {
+    expect(N(m[1]) * N(m[2])).toBe(N(m[3])); const [a, b] = [N(m[4]), N(m[5])];
+    if (m[6]) { const A = arr(); expect(new Set([A.rows, A.cols])).toEqual(new Set([a, b])); expect(A.cover).toBeUndefined(); } return is(a * b);
+  }
+  if ((m = /^What number goes in the blank\? ([\d +]+) = (\d+|___) × (\d+|___)$/.exec(Q))) { const t = terms16(m[1]); expect(t.every((x) => x === t[0])).toBe(true); return is(div(sum(t), N(m[2] === "___" ? m[3] : m[2]))); }
+  if ((m = /^Which addition sentence tells how many (\w+) there are in all\?$/.exec(Q))) { const g = grp(); return exactlyOne((o) => true16(o) && JSON.stringify(terms16(o).sort()) === JSON.stringify([...g.sizes].sort())); }
+  if ((m = /^There are (\d+) trays of (\d+) and (\d+) trays of (\d+)\. Which addition sentence tells how many (\w+) there are in all\?$/.exec(Q))) {
+    const g = grp(), want = [...Array(N(m[1])).fill(N(m[2])), ...Array(N(m[3])).fill(N(m[4]))].sort(); expect([...g.sizes].sort()).toEqual(want);
+    return exactlyOne((o) => true16(o) && JSON.stringify(terms16(o).sort()) === JSON.stringify(want));
+  }
+  if ((m = /^How many (\w+) are on the trays in all\?$/.exec(Q))) return is(grp().all);
+  if ((m = /^There are (\d+) (\w+) in groups of (\d+)\. Which addition sentence shows it\?$/.exec(Q))) { const [s, n] = [N(m[1]), N(m[3])]; return exactlyOne((o) => true16(o) && terms16(o).every((x) => x === n) && N(o.split(" = ")[1]) === s); }
+  if ((m = /^(\w+) says the trays show ([\d +]+) = (\d+)\. Is \1 right\?$/.exec(Q))) {
+    const g = grp(), t = terms16(m[2]); expect(g.eq && t.every((x) => x === g.sizes[0])).toBe(true);
+    const say = t.length > g.k ? "No, a group too many" : t.length < g.k ? "No, a group is missing" : sum(t) !== N(m[3]) ? "No, the total is wrong" : "Yes, it is right";
+    if (t.length !== g.k) expect(sum(t), Q).toBe(N(m[3])); return exactlyOne((o) => o === say);
+  }
+  if ((m = /^(\w+) adds (\d+) \+ \2 \+ \2 \+ … and gets (\d+)\. How many \2s does \1 add\?$/.exec(Q))) return is(div(N(m[3]), N(m[2])));
+  if ((m = /^There are (\d+) (\w+)\. Each \w+ has (\d+) (\w+)\. How many \4 are there\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
+  if ((m = /^Each (\w+) holds (\d+) (\w+)\. (\w+) fills (\d+) \w+\. Which addition finds how many \3\?$/.exec(Q))) { const [n, k] = [N(m[2]), N(m[5])]; return exactlyOne((o) => /^\d+( \+ \d+)+$/.test(o) && terms16(o).length === k && terms16(o).every((x) => x === n)); }
+  if ((m = /^(\w+) has (\d+) (\w+) and puts (\d+) in each (\w+)\. How many \w+ does \1 fill\?$/.exec(Q))) return is(div(N(m[2]), N(m[4])));
+  if ((m = /^(\w+) has (\d+) \w+ with (\d+) (\w+) in each, and (\d+) more \4\. How many \4 does \1 have\?$/.exec(Q))) return is(N(m[2]) * N(m[3]) + N(m[5]));
+  if ((m = /^(\w+) has (\d+) \w+ of (\d+) (\w+)\. (\w+) has (\d+) \w+ of (\d+) \4\. How many more \4 does \1 have than \5\?$/.exec(Q))) return is(N(m[2]) * N(m[3]) - N(m[6]) * N(m[7]));
+  if ((m = /^There are (\d+) \w+ with (\d+) (\w+) in each\. (\w+) gives away (\d+) \3\. How many \3 are left\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) - N(m[5]));
+  if ((m = /^Which multiplication sentence tells about the (\w+) on the trays\?$/.exec(Q))) { const g = grp(); expect(g.eq).toBe(true); return mulIs(g.k, g.sizes[0]); }
+  if ((m = /^Which multiplication is the same as ([\d +]+)\?$/.exec(Q))) { const t = terms16(m[1]); expect(t.every((x) => x === t[0])).toBe(true); expect(opts).not.toContain(`${t[0]} × ${t.length}`); return exactlyOne((o) => o === `${t.length} × ${t[0]}`); }
+  if ((m = /^What is (\d+) × (\d+)\? Use the (trays|array)\.$/.exec(Q))) {
+    const [a, b] = [N(m[1]), N(m[2])]; if (m[3] === "trays") equalG(a, b); else { const A = arr(); expect([A.rows, A.cols, A.cover]).toEqual([a, b, undefined]); } return is(a * b);
+  }
+  if ((m = /^There are (\d+) groups of (\d+)\. Which multiplication sentence is true\?$/.exec(Q))) return exactlyOne((o) => true16(o) && o.startsWith(`${m![1]} × ${m![2]} =`));
+  if ((m = /^(\w+) has (\d+) \w+ with (\d+) (\w+) in each\. Which multiplication sentence tells the story\?$/.exec(Q))) return mulIs(N(m[2]), N(m[3]));
+  if ((m = /^Each (\w+) holds (\d+) (\w+), (\d+) \3 in all\. What number goes in the blank\? ___ × \2 = \4$/.exec(Q))) return is(div(N(m[4]), N(m[2])));
+  // ---- 16-2: arrays ----
+  if ((m = /^The array has (\d+) rows\. Which multiplication sentence tells how many (\w+) there are\?$/.exec(Q))) { const A = arr(); expect(A.rows).toBe(N(m[1])); return mulIs(A.rows, A.cols); }
+  if ((m = /^Which array shows (\d+) × (\d+)\?$/.exec(Q))) {
+    for (const o of opts) { const A = arr(OP(o)); expect(o).toBe(`${A.rows} rows of ${A.cols}`); } return exactlyOne((o) => { const A = arr(OP(o)); return A.rows === N(m![1]) && A.cols === N(m![2]); });
+  }
+  if ((m = /^The array has (\d+) rows of (\w+), and a card hides some of them\. How many \2 are in the whole array\?$/.exec(Q))) { const A = arr(); expect([A.rows, (A.cover ?? 0) > 0]).toEqual([N(m[1]), true]); return is(A.rows * A.cols); }
+  if ((m = /^What number goes in the blank\? (\d+) × (\d+) = (\d+) × ___$/.exec(Q))) return is(div(N(m[1]) * N(m[2]), N(m[3])));
+  if ((m = /^(\w+) puts (\w+) in (\d+) rows, (\d+) in each row\. How many \2 are there\?$/.exec(Q))) return is(N(m[3]) * N(m[4]));
+  if ((m = /^(\w+) are set out in (\d+) rows of (\d+)\. Which addition finds how many \w+\?$/.exec(Q))) { const [k, n] = [N(m[2]), N(m[3])]; return exactlyOne((o) => /^\d+( \+ \d+)+$/.test(o) && terms16(o).length === k && terms16(o).every((x) => x === n)); }
+  if ((m = /^(\w+) puts (\d+) (\w+) in rows of (\d+)\. How many rows are there\?$/.exec(Q))) return is(div(N(m[2]), N(m[4])));
+  if ((m = /^A room has (\d+) rows of (\d+) chairs\. (\d+) chairs are empty\. How many children sit on chairs\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) - N(m[3]));
+  if ((m = /^(\w+) puts (\w+) in (\d+) rows of (\d+)\. (\w+) puts \2 in (\d+) rows of (\d+)\. How many more \2 does \1 have than \5\?$/.exec(Q))) return is(N(m[3]) * N(m[4]) - N(m[6]) * N(m[7]));
+  if ((m = /^(\w+) has (\d+) rows of (\d+) (\w+)\. Then each row gets (\d+) more \w+\. How many \4 are there now\?$/.exec(Q))) return is(N(m[2]) * (N(m[3]) + N(m[5])));
+  // ---- 16-3: how many in each group ----
+  if ((m = /^(\d+) (\w+) are shared equally on (\d+) trays\. (?:How many \2 are on each tray|What is \1 ÷ \3)\?$/.exec(Q))) { const [s, k] = [N(m[1]), N(m[3])]; equalG(k, div(s, k)); return is(s / k); }
+  if ((m = /^(\w+) shares (\d+) (\w+) equally among (\d+) friends\. How many \3 does each friend get\?$/.exec(Q))) return is(div(N(m[2]), N(m[4])));
+  if ((m = /^Which picture shows (\d+) shared equally on (\d+) trays\?$/.exec(Q))) return exactlyOne((o) => { const g = grp(OP(o)); return g.eq && g.k === N(m![2]) && g.all === N(m![1]); });
+  if ((m = /^(\w+) has (\d+) (\w+) and gets (\d+) more\. Then \1 shares them equally into (\d+) (\w+)\. How many \3 are in each \w+\?$/.exec(Q))) return is(div(N(m[2]) + N(m[4]), N(m[5])));
+  if ((m = /^The (\w+) are shared equally on (\d+) trays\. Which division sentence tells how many are on each tray\?$/.exec(Q))) { const g = grp(); expect([g.eq, g.k]).toEqual([true, N(m[2])]); return exactlyOne((o) => o === `${g.all} ÷ ${g.k} = ${g.sizes[0]}`); }
+  if ((m = /^The trays share (\d+) (\w+) equally\. What number goes in the blank\? \1 ÷ (\d+) = ___$/.exec(Q))) { const [s, k] = [N(m[1]), N(m[3])]; equalG(k, div(s, k)); return is(s / k); }
+  if ((m = /^(\w+) puts (\d+) (\w+) equally into (\d+) (\w+)\. Which division sentence finds how many \3 are in each \w+\?$/.exec(Q))) { const [s, k] = [N(m[2]), N(m[4])]; return exactlyOne((o) => o === `${s} ÷ ${k} = ${div(s, k)}`); }
+  if ((m = /^Which multiplication helps to find (\d+) ÷ (\d+)\?$/.exec(Q))) { const [s, k] = [N(m[1]), N(m[2])]; return exactlyOne((o) => o === `${k} × ${div(s, k)} = ${s}`); }
+  if ((m = /^(\d+) equal groups have (\d+) in each\. What number goes in the blank\? ___ ÷ \1 = \2$/.exec(Q))) return is(N(m[1]) * N(m[2]));
+  if (Q === "Which division sentence is NOT true?") return exactlyOne((o) => { const [l, r] = o.split(" = "), [a, b] = l.split(" ÷ ").map(N); return a !== b * N(r); });
+  // ---- 16-4: how many groups, repeated subtraction, separating ----
+  if ((m = /^(?:There are (\d+) (\w+) in groups of (\d+)\. How many groups are there|What is (\d+) ÷ (\d+)\? The trays hold \4 (\w+) in groups of \5\.)\??$/.exec(Q))) {
+    const [s, n] = m[1] ? [N(m[1]), N(m[3])] : [N(m[4]), N(m[5])]; equalG(div(s, n), n); return is(s / n);
+  }
+  if ((m = /^There are (\d+) (\w+)\. Each (\w+) holds (\d+) \2\. How many \w+ are needed\?$/.exec(Q))) return is(div(N(m[1]), N(m[4])));
+  if ((m = /^How many groups of (\d+) can you make from (\d+)\?$/.exec(Q))) return is(div(N(m[2]), N(m[1])));
+  if ((m = /^There are (\d+) (\w+), (\d+) in each (\w+)\. Which division sentence tells how many \w+ there are\?$/.exec(Q))) { const [s, n] = [N(m[1]), N(m[3])]; return exactlyOne((o) => o === `${s} ÷ ${n} = ${div(s, n)}`); }
+  if ((m = /^(\w+) has (\d+) bags of (\d+) (\w+)\. \1 makes bracelets of (\d+) \4 each, using every bead\. How many bracelets does \1 make\?$/.exec(Q))) return is(div(N(m[2]) * N(m[3]), N(m[5])));
+  if ((m = /^The jumps take away (\d+) each time, from (\d+) to 0\. How many jumps are there\?$/.exec(Q))) {
+    if (p?.kind !== "nline") throw new Error(`no jumps: ${Q}`); const n = N(m[1]), s = N(m[2]); expect([p.start, p.start + sum(p.steps), p.steps.every((x) => x === -n)]).toEqual([s, 0, true]); return is(p.steps.length);
+  }
+  if ((m = /^Which repeated subtraction shows (\d+) ÷ (\d+)\?$/.exec(Q))) { const [s, n] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const t = terms16(o); return /= 0$/.test(o) && true16(o) && t[0] === s && t.slice(1).every((x) => x === n); }); }
+  if ((m = /^(\d+)((?: − \d+)+) = 0\. Which division sentence does it show\?$/.exec(Q))) { const t = terms16(`${m[1]}${m[2]}`); expect(sum(t.slice(1))).toBe(t[0]); expect(t.slice(1).every((x) => x === t[1])).toBe(true); return exactlyOne((o) => o === `${t[0]} ÷ ${t[1]} = ${t.length - 1}`); }
+  if ((m = /^Take away (\d+) again and again from (\d+) until you reach 0\. What is \2 ÷ \1\?$/.exec(Q))) return is(div(N(m[2]), N(m[1])));
+  if ((m = /^(\w+) takes away (\d+) again and again from (\d+)\. After (\d+) times, \1 is at (\d+)\. How many more times does \1 take away \2 to reach 0\?$/.exec(Q))) { const [n, s, t, r] = [2, 3, 4, 5].map((i) => N(m![i])); expect(s - t * n).toBe(r); return is(div(r, n)); }
+  if ((m = /^Which picture shows (\d+) separated into equal groups of (\d+)\?$/.exec(Q))) return exactlyOne((o) => { const g = grp(OP(o)); return g.eq && g.sizes[0] === N(m![2]) && g.all === N(m![1]); });
+  if ((m = /^Can (\d+) be separated into (\d+) equal groups\?$/.exec(Q))) {
+    const [s, k] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const y = /^Yes, (\d+) in each$/.exec(o), n = /^No, (\d+) (?:is|are) left over$/.exec(o); return y ? s % k === 0 && N(y[1]) === s / k : n ? s % k !== 0 && N(n[1]) === s % k : false; });
+  }
+  if ((m = /^(\d+) (\w+) are separated into groups of (\d+)\. How many groups are there\?$/.exec(Q))) return is(div(N(m[1]), N(m[3])));
+  if ((m = /^Which number can be separated into groups of (\d+) with none left over\?$/.exec(Q))) return exactlyOne((o) => N(o) % N(m![1]) === 0);
+  if ((m = /^(\d+) (\w+) are separated into (\d+) equal groups\. Then each group is separated into (\d+) equal groups\. How many \2 are in each small group\?$/.exec(Q))) return is(div(div(N(m[1]), N(m[3])), N(m[4])));
+  if ((m = /^(\d+) (\w+) are separated into equal groups\. Which group size leaves none over\?$/.exec(Q))) return exactlyOne((o) => N(/^Groups of (\d+)$/.exec(o)![1]) > 1 && N(m![1]) % N(/^Groups of (\d+)$/.exec(o)![1]) === 0);
+  if ((m = /^(\d+) (\w+) are separated into (\d+) equal groups\. How many \2 are in each group\?$/.exec(Q))) return is(div(N(m[1]), N(m[3])));
+  // ---- 16-5 to 16-8: three-digit numbers (without regrouping in 16-5 and 16-7, with it in 16-6 and 16-8) ----
+  const want = /^g2-16\.[68]\./.test(id), plus = /^g2-16\.[56]\./.test(id), reg = (a: number, b: number, op: string) => { expect([a, b].every((x) => x >= 100 && x <= 999), Q).toBe(true); expect(op, Q).toBe(plus ? "+" : "−"); expect(regroup16(a, b, op), `${Q}: ${a} ${op} ${b}`).toBe(want); };
+  if (Q === "Work in columns, ones first. What number goes in the box?") {
+    if (p?.kind !== "col") throw new Error(`no columns: ${Q}`); expect([p.nums.length, p.below]).toEqual([2, ["?"]]); const [a, b] = p.nums, op = p.op ?? "+"; reg(a, b, op); return is(op === "+" ? a + b : a - b);
+  }
+  if ((m = /^What is (\d+) ([+−]) (\d+)\?( The first number has 0 tens\.)?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[3])]; reg(a, b, m[2]); if (m[4]) expect(Math.floor(a / 10) % 10).toBe(0); return is(m[2] === "+" ? a + b : a - b); }
+  if ((m = /^What is (\d+) \+ (\d+) \+ (\d+)\?$/.exec(Q))) { const [a, b, c] = [1, 2, 3].map((i) => N(m![i])); expect(plus).toBe(true); expect(regroup16(a, b, "+") || regroup16(a + b, c, "+")).toBe(want); return is(a + b + c); }
+  if ((m = /^Round each number to the nearest hundred, then (add|subtract): (\d+) ([+−]) (\d+)\. What is the estimate\?$/.exec(Q))) {
+    const r = (x: number) => Math.round(x / 100) * 100, [a, b] = [N(m[2]), N(m[4])]; expect(m[1] === "add").toBe(m[3] === "+"); return is(m[3] === "+" ? r(a) + r(b) : r(a) - r(b));
+  }
+  if ((m = /^A digit is hidden: (\d*\?\d*) ([+−]) (\d+) = (\d+)\. Which digit is it\?$/.exec(Q))) {
+    const ok = [...Array(10).keys()].filter((d) => { const a = N(m![1].replace("?", String(d))); return a >= 100 && (m![2] === "+" ? a + N(m![3]) : a - N(m![3])) === N(m![4]); });
+    expect(ok.length, Q).toBe(1); return is(ok[0]);
+  }
+  if ((m = /^(\w+) finds (\d+) \+ (\d+) = (\d+)\. Which subtraction checks it\?$/.exec(Q))) {
+    const [a, b, s] = [N(m[2]), N(m[3]), N(m[4])]; expect(a + b).toBe(s); return exactlyOne((o) => { const t = terms16(o); return / − /.test(o) && true16(o) && t[0] === s && [a, b].includes(t[1]); });
+  }
+  if ((m = /^Which addition checks (\d+) − (\d+) = (\d+)\?$/.exec(Q))) {
+    const [a, b, r] = [N(m[1]), N(m[2]), N(m[3])]; expect(a - b).toBe(r); return exactlyOne((o) => { const t = terms16(o); return / \+ /.test(o) && true16(o) && N(o.split(" = ")[1]) === a && t.length === 2 && t.includes(b) && t.includes(r); });
+  }
+  if ((m = /^A shop has (\d+) red (\w+) and (\d+) blue \2\. Then it gets (\d+) more \2\. How many \2 does the shop have now\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a + b + c); }
+  if ((m = /^A school has (\d+) (\w+)\. It gives away (\d+) \2, then (\d+) more \2\. How many \2 are left\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a - b - c); }
+  if ((m = /^One hill is (\d+) meters high and another hill is (\d+) meters high\. How many meters higher is the first hill\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  // ---- 16-9 and 16-10: equal parts and fractions ----
+  if (Q === "Into how many equal parts is this shape cut?") { const s = shOf(); expect(eq13(s)).toBe(true); return is(s.parts.length); }
+  if (Q === "This shape is cut into equal parts. What are the parts called?") { const s = shOf(); expect(eq13(s)).toBe(true); return exactlyOne((o) => o === NAME16[s.parts.length]); }
+  if ((m = /^Which shape is cut into (\w+)\?$/.exec(Q))) return exactlyOne((o) => fair13(shOf(OP(o)), FR16[m![1]]));
+  if (Q === "Is this shape cut into equal parts?") { const s = shOf(); return exactlyOne((o) => o === (eq13(s) ? `Yes, ${NAME16[s.parts.length]}` : "No, not equal")); }
+  if ((m = /^This shape is cut into (\d+) equal parts\. How many of the parts make one (half|third|fourth) of it\?$/.exec(Q))) { const s = shOf(), n = N(m[1]); expect(fair13(s, n)).toBe(true); return is(div(n, FR16[m[2]])); }
+  if ((m = /^(\w+) cuts an? (\w+) into (\d+) equal parts\. (\d+) friends share all of it equally\. How many parts does each friend get\?$/.exec(Q))) return is(div(N(m[3]), N(m[4])));
+  if ((m = /^What fraction of the shape is (NOT )?shaded\?$/.exec(Q))) { const s = shOf(), n = s.parts.length; expect(eq13(s)).toBe(true); return exactlyOne((o) => o === fr(m![1] ? n - shd(s) : shd(s), n)); }
+  if ((m = /^What does 1\/(\d+) mean\?$/.exec(Q))) return exactlyOne((o) => o === `1 of ${m![1]} equal parts`);
+  if ((m = /^Which shape has (\d+)\/(\d+) (NOT )?shaded\?$/.exec(Q))) { const [k, n] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const s = shOf(OP(o)); return fair13(s, n) && (m![3] ? n - shd(s) : shd(s)) === k; }); }
+  if ((m = /^Which shape does NOT show (\d+)\/(\d+) shaded\?$/.exec(Q))) { const [k, n] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const s = shOf(OP(o)); return !(fair13(s, n) && shd(s) === k); }); }
+  if ((m = /^Which fraction is the (least|greatest): ((?:1\/\d+, )+1\/\d+)\?$/.exec(Q))) {
+    const ds = m[2].split(", ").map((f) => N(f.slice(2))), d = m[1] === "least" ? Math.max(...ds) : Math.min(...ds); expect(new Set(ds).size).toBe(ds.length); return exactlyOne((o) => o === `1/${d}`);
+  }
+  if ((m = /^How many 1\/(\d+) parts make 1\/(\d+) of the same shape\?$/.exec(Q))) { const n = N(m[1]); expect(fair13(shOf(), n)).toBe(true); return is(div(n, N(m[2]))); }
+  if ((m = /^Which fraction means (\d+) of (\d+) equal parts\?$/.exec(Q))) return exactlyOne((o) => o === fr(N(m![1]), N(m![2])));
+  if ((m = /^(\d+)\/(\d+) of the shape is shaded\. How many more (\w+) must be shaded to make (\d+)\/\2\?$/.exec(Q))) {
+    const s = shOf(), n = N(m[2]); expect([fair13(s, n), shd(s), FR16[m[3]] ?? n]).toEqual([true, N(m[1]), n]); return is(N(m[4]) - N(m[1]));
+  }
+  if ((m = /^An? (\w+) is cut into (\d+) equal parts\. (\w+) eats (\d+)\/\2 of it and (\w+) eats (\d+)\/\2\. What fraction of the \1 is left\?$/.exec(Q))) { const n = N(m[2]); return exactlyOne((o) => o === fr(n - N(m![4]) - N(m![6]), n)); }
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
   const is = (n: number) => exactlyOne((o) => N(o) === n);
   let m: RegExpExecArray | null;
+  if (id.startsWith("g2-16.")) { const t16 = checkT16(q, id); expect(t16, `a Topic 16 question this test does not know: ${q.question}`).not.toBeNull(); return t16!; }
   const t8 = checkT8(q);
   if (t8 !== null) return t8;
   if (id.startsWith("g2-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
