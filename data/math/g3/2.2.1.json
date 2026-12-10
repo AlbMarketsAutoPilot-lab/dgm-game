@@ -1,0 +1,160 @@
+{
+  "id": "g3-2.2.1",
+  "number": "2.2.1",
+  "name": "Multiply 9 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "9 as a factor",
+      "text": "9 × a number is one group less than 10 × that number: find 10 × the number, then take the number away. In a 9s product up to 9 × 10, the two digits add up to 9, and the tens digit is one less than the other factor. Do not swap the digits. A missing factor: count by 9s. Money: find the cost first, then take it away from what was paid."
+    },
+    {
+      "heading": "Example",
+      "text": "9 × 12 is 10 × 12 take away 12: 120 and 12 less, **108**. 11 tickets at 9 dollars cost 99 dollars; paid with 100 dollars, **1 dollar back**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 3 rows of 9 mooncakes. What is 3 × 9?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "× is not +. 3 rows of 9: 9, 18, 27. 3 × 9 = 27."
+            },
+            {
+              "option": "36",
+              "text": "There are 3 rows. 3 rows of 9: 9, 18, 27. 3 × 9 = 27."
+            },
+            {
+              "option": "30",
+              "text": "Each row has 9, not 10. 3 rows of 9: 9, 18, 27. 3 × 9 = 27."
+            }
+          ],
+          "right": "27. 3 rows of 9: 9, 18, 27. 3 × 9 = 27.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 9
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10 × 7 = 70. 9 × 7 is one group of 7 less. What is 9 × 7?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "Take away 7, not 10. 9 groups of 7 are 10 groups take away one group: 70 − 7 = 63."
+            },
+            {
+              "option": "69",
+              "text": "Take away one group of 7, not 1. 9 groups of 7 are 10 groups take away one group: 70 − 7 = 63."
+            },
+            {
+              "option": "70",
+              "text": "That is 10 × 7. 9 groups of 7 are 10 groups take away one group: 70 − 7 = 63."
+            }
+          ],
+          "right": "63. 9 groups of 7 are 10 groups take away one group: 70 − 7 = 63.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the product: 4 × 9",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. 10 × 4 = 40, take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "63",
+              "text": "The digits are swapped: 63 is 9 × 7. 10 × 4 = 40, take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "45",
+              "text": "That is one 9 too many. 10 × 4 = 40, take away one 4: 40 − 4 = 36."
+            }
+          ],
+          "right": "36. 10 × 4 = 40, take away one 4: 40 − 4 = 36.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 9 × ___ = 54",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Count by 9s to 54: 9, 18, 27, 36, 45, 54. That is 6 groups of 9, so 9 × 6 = 54."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. Count by 9s to 54: 9, 18, 27, 36, 45, 54. That is 6 groups of 9, so 9 × 6 = 54."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. Count by 9s to 54: 9, 18, 27, 36, 45, 54. That is 6 groups of 9, so 9 × 6 = 54."
+            }
+          ],
+          "right": "6. Count by 9s to 54: 9, 18, 27, 36, 45, 54. That is 6 groups of 9, so 9 × 6 = 54.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tickets cost 9 dollars each. Kai buys 6 tickets and pays with 100 dollars. How many dollars does Kai get back?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "That is 7 tickets. The tickets cost 6 × 9 = 54 dollars. 100 − 54 = 46."
+            },
+            {
+              "option": "45",
+              "text": "Too few by 1. The tickets cost 6 × 9 = 54 dollars. 100 − 54 = 46."
+            },
+            {
+              "option": "44",
+              "text": "Too few by 2. The tickets cost 6 × 9 = 54 dollars. 100 − 54 = 46."
+            }
+          ],
+          "right": "46. The tickets cost 6 × 9 = 54 dollars. 100 − 54 = 46.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which 9s fact is true?",
+          "answer": "9 × 4 = 36",
+          "wrong": [
+            {
+              "option": "9 × 7 = 36",
+              "text": "9 × 7 = 63: the digits are swapped. 9 × 4 is 10 × 4 take away 4: 40 − 4 = 36."
+            },
+            {
+              "option": "9 × 9 = 89",
+              "text": "9 × 9 = 81: take away 9, not 1. 9 × 4 is 10 × 4 take away 4: 40 − 4 = 36."
+            },
+            {
+              "option": "9 × 8 = 81",
+              "text": "9 × 8 = 72; 81 is 9 × 9. 9 × 4 is 10 × 4 take away 4: 40 − 4 = 36."
+            }
+          ],
+          "right": "9 × 4 = 36. 9 × 4 is 10 × 4 take away 4: 40 − 4 = 36."
+        }
+      ]
+    }
+  ]
+}

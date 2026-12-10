@@ -1,0 +1,167 @@
+{
+  "id": "g3-2.1.1",
+  "number": "2.1.1",
+  "name": "Multiply 2 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "2 as a factor",
+      "text": "2 × a number is 2 groups of that number: its double. Count by 2s, or add the number to itself. Every product of 2 is even: it ends in 0, 2, 4, 6 or 8. A missing factor: count by 2s up to the product and count how many 2s you said. In stories, look for pairs: 2 socks, 2 wheels. Two steps: find how many are left first, then double it."
+    },
+    {
+      "heading": "Example",
+      "text": "2 × 12 is the double of 12: **24**. ___ × 2 = 26: count by 2s to 26, **13 twos**. 15 bikes and 4 ride away: 11 bikes, **22 wheels**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 6 trays with 2 mooncakes on each. What is 6 × 2?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "× is not +. 6 trays of 2: count by 2s, 2, 4, 6, 8, 10, 12. 6 × 2 = 12."
+            },
+            {
+              "option": "10",
+              "text": "One tray was missed. 6 trays of 2: count by 2s, 2, 4, 6, 8, 10, 12. 6 × 2 = 12."
+            },
+            {
+              "option": "14",
+              "text": "There are 6 trays, not 7. 6 trays of 2: count by 2s, 2, 4, 6, 8, 10, 12. 6 × 2 = 12."
+            }
+          ],
+          "right": "12. 6 trays of 2: count by 2s, 2, 4, 6, 8, 10, 12. 6 × 2 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 2 × 8? Think of the double of 8.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "× is not +: double 8. 2 × 8 is 2 groups of 8, the double of 8: 8 + 8 = 16."
+            },
+            {
+              "option": "18",
+              "text": "That is the double of 9. 2 × 8 is 2 groups of 8, the double of 8: 8 + 8 = 16."
+            },
+            {
+              "option": "17",
+              "text": "Too many by 1. 2 × 8 is 2 groups of 8, the double of 8: 8 + 8 = 16."
+            }
+          ],
+          "right": "16. 2 × 8 is 2 groups of 8, the double of 8: 8 + 8 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 2 × ___ = 20",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the factor you know. Count by 2s to 20: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. That is 10 groups of 2, so 2 × 10 = 20."
+            },
+            {
+              "option": "9",
+              "text": "Count by 2s to 20: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. That is 10 groups of 2, so 2 × 10 = 20."
+            },
+            {
+              "option": "20",
+              "text": "20 is the product; the blank is a factor. Count by 2s to 20: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. That is 10 groups of 2, so 2 × 10 = 20."
+            }
+          ],
+          "right": "10. Count by 2s to 20: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20. That is 10 groups of 2, so 2 × 10 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number can be 2 × a number from 1 to 10?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 ends in 9. Every product of 2 is even: it ends in 0, 2, 4, 6 or 8. 2 × 5 = 10."
+            },
+            {
+              "option": "7",
+              "text": "7 ends in 7. Every product of 2 is even: it ends in 0, 2, 4, 6 or 8. 2 × 5 = 10."
+            },
+            {
+              "option": "13",
+              "text": "13 ends in 3. Every product of 2 is even: it ends in 0, 2, 4, 6 or 8. 2 × 5 = 10."
+            }
+          ],
+          "right": "10. Every product of 2 is even: it ends in 0, 2, 4, 6 or 8. 2 × 5 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Socks come in pairs. Kai has 8 pairs of socks. How many socks does Kai have?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the number of pairs. A pair is 2: 8 pairs are 8 × 2 = 16 (2, 4, 6, 8, 10, 12, 14, 16)."
+            },
+            {
+              "option": "10",
+              "text": "× is not +. A pair is 2: 8 pairs are 8 × 2 = 16 (2, 4, 6, 8, 10, 12, 14, 16)."
+            },
+            {
+              "option": "18",
+              "text": "That is 9 pairs. A pair is 2: 8 pairs are 8 × 2 = 16 (2, 4, 6, 8, 10, 12, 14, 16)."
+            }
+          ],
+          "right": "16. A pair is 2: 8 pairs are 8 × 2 = 16 (2, 4, 6, 8, 10, 12, 14, 16).",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bike has 2 wheels. There are 8 bikes in the yard, and 2 of them ride away. How many wheels are still in the yard?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That counts the bikes, not the wheels. 8 − 2 = 6 bikes stay, with 2 wheels each: 6 × 2 = 12."
+            },
+            {
+              "option": "11",
+              "text": "Too few by 1. 8 − 2 = 6 bikes stay, with 2 wheels each: 6 × 2 = 12."
+            },
+            {
+              "option": "10",
+              "text": "Too few by 2. 8 − 2 = 6 bikes stay, with 2 wheels each: 6 × 2 = 12."
+            }
+          ],
+          "right": "12. 8 − 2 = 6 bikes stay, with 2 wheels each: 6 × 2 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -723,6 +723,17 @@
   left over), and Lesson 1-6 stories with one factor from 2 to 5 and the other from 6 to 10 (which of × or ÷ solves
   it). The introductions use 11s, 12s and products over 100, so no question is answered there. No new picture kind
   (`groups`, `array`, `nline` as in Grade 2), so no screenshots.
+- **Grade 3 Topic 2 "Multiplication Facts: Use Patterns" (M9, 10 Dec 2026), 12 chapters, 2.1.1 to 2.6.1, none
+  created ("Skip-count" and "find the missing factor" are the "Also consider" chapters 2.1.3 and 2.4.2):** one file,
+  `src/math/g3/t02.ts`; `checkT2` in `test/math-g3.test.ts`. What goes past Grade 2 and Grade 3 Topic 1: the facts of 0,
+  1, 2, 5, 9 and 10 through their patterns: doubles and even products, which number can be a product of 2 or 5, 5s as
+  half of 10s and as minutes on a clock, 9s as 10s take away one group (the swapped-digit mistake as a distractor), 10s
+  with a 0 after the number, the missing factor on either side, skip-counting to the nth number, counting back and on
+  past 100, the numbers said both by 2s and by 5s, the zero and identity properties with numbers up to 99 (true
+  sentences, who is right, a × 1 + b × 0, completing sentences with words and with reasons), trays with 1 or 0 on each,
+  coins (pennies, nickels, dimes), change from 50 or 100 dollars, two kinds of packs, comparing dimes and nickels, and
+  Lesson 2-6 equations with ? that model a story (one factor at most 5, as Lesson 1-6). The introductions use 11s, 12s
+  and numbers past 100. No new picture kind (`groups` with empty trays, `array`), so no screenshots.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

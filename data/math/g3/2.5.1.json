@@ -1,0 +1,152 @@
+{
+  "id": "g3-2.5.1",
+  "number": "2.5.1",
+  "name": "Multiply by 0, 1, 2, 5, 9, and 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Facts for 0, 1, 2, 5, 9 and 10",
+      "text": "Times 0 is 0; times 1 keeps the number; times 2 doubles; times 5 ends in 0 or 5; times 9 is times 10 take away one group; times 10 puts a 0 after the number. Changing the order of the factors does not change the product. A number that counting by a factor skips is not its product. Work out each product to compare. In a longer expression, multiply first, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "2 × 12 = 24 and 12 × 2 = 24. 9 × 12 and 0 × 12 together make **108 in all**. **12 × 10 = 120**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the product: 3 × 9",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "× is not +. 10 × 3 = 30, take away one 3: 30 − 3 = 27."
+            },
+            {
+              "option": "18",
+              "text": "That is one 9 too few. 10 × 3 = 30, take away one 3: 30 − 3 = 27."
+            },
+            {
+              "option": "26",
+              "text": "Too few by 1. 10 × 3 = 30, take away one 3: 30 − 3 = 27."
+            }
+          ],
+          "right": "27. 10 × 3 = 30, take away one 3: 30 − 3 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10 × 5 = 50. Which fact has the same product?",
+          "answer": "5 × 10",
+          "wrong": [
+            {
+              "option": "5 + 10",
+              "text": "5 + 10 = 15. The order of the factors does not change the product: 5 × 10 = 50 too."
+            },
+            {
+              "option": "5 × 9",
+              "text": "5 × 9 = 45. The order of the factors does not change the product: 5 × 10 = 50 too."
+            },
+            {
+              "option": "6 × 10",
+              "text": "6 × 10 = 60. The order of the factors does not change the product: 5 × 10 = 50 too."
+            }
+          ],
+          "right": "5 × 10. The order of the factors does not change the product: 5 × 10 = 50 too."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is NOT a product of 9 and a number from 0 to 10?",
+          "answer": "67",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 is 9 × 8. Count by 9s: 67 is skipped."
+            },
+            {
+              "option": "45",
+              "text": "45 is 9 × 5. Count by 9s: 67 is skipped."
+            },
+            {
+              "option": "54",
+              "text": "54 is 9 × 6. Count by 9s: 67 is skipped."
+            }
+          ],
+          "right": "67. Counting by 9s says 63 and 72, but not 67.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product is the greatest?",
+          "answer": "10 × 10",
+          "wrong": [
+            {
+              "option": "9 × 6",
+              "text": "9 × 6 = 54, less than 10 × 10 = 100. Work out each product, then compare."
+            },
+            {
+              "option": "1 × 8",
+              "text": "1 × 8 = 8, less than 10 × 10 = 100. Work out each product, then compare."
+            },
+            {
+              "option": "9 × 10",
+              "text": "9 × 10 = 90, less than 10 × 10 = 100. Work out each product, then compare."
+            }
+          ],
+          "right": "10 × 10. 9 × 6 = 54, 1 × 8 = 8, 10 × 10 = 100, 9 × 10 = 90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 2 × 5 + 1 × 10?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "Multiply 1 × 10 first. Multiply first: 2 × 5 = 10 and 1 × 10 = 10. Then 10 + 10 = 20."
+            },
+            {
+              "option": "22",
+              "text": "Too many by 2. Multiply first: 2 × 5 = 10 and 1 × 10 = 10. Then 10 + 10 = 20."
+            },
+            {
+              "option": "30",
+              "text": "That is 10 too many. Multiply first: 2 × 5 = 10 and 1 × 10 = 10. Then 10 + 10 = 20."
+            }
+          ],
+          "right": "20. Multiply first: 2 × 5 = 10 and 1 × 10 = 10. Then 10 + 10 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true?",
+          "answer": "9 × 8 = 72",
+          "wrong": [
+            {
+              "option": "0 × 3 = 3",
+              "text": "0 groups of 3 are 0. 9 × 8 = 72 is true."
+            },
+            {
+              "option": "1 × 6 = 7",
+              "text": "1 × 6 = 6: times 1 keeps the number. 9 × 8 = 72 is true."
+            },
+            {
+              "option": "5 × 3 = 20",
+              "text": "5 × 3 = 15; 20 is 5 × 4. 9 × 8 = 72 is true."
+            }
+          ],
+          "right": "9 × 8 = 72. Check each fact with its pattern."
+        }
+      ]
+    }
+  ]
+}

@@ -7,5 +7,6 @@
 // Written one file per Topic from the start (audit T2): src/math/g3/tNN.ts; what several Topics use is in g3/shared.ts.
 import type { GkChapter } from "./gk";
 import { CHAPTERS as T1 } from "./g3/t01";
+import { CHAPTERS as T2 } from "./g3/t02";
 
-export const G3: GkChapter[] = [...T1];
+export const G3: GkChapter[] = [...T1, ...T2];

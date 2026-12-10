@@ -1,0 +1,161 @@
+{
+  "id": "g3-2.1.2",
+  "number": "2.1.2",
+  "name": "Multiply 5 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "5 as a factor",
+      "text": "5 × a number: count by 5s. Every product of 5 ends in 0 or 5. 5 is half of 10, so 5 × a number is half of 10 × that number. On a clock, the minute hand moves 5 minutes from one number to the next. A missing factor: count by 5s up to the product. A nickel is 5 cents: find how many nickels are left, then count their cents."
+    },
+    {
+      "heading": "Example",
+      "text": "5 × 12: 10 × 12 is 120, and half of it is **60**. From the 12 around to the 12 again: 12 steps of 5 minutes, **60 minutes**. 14 nickels and 3 spent: 11 nickels, **55 cents**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 5 rows of 6 mooncakes. What is 5 × 6?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "× is not +. 5 rows of 6: 6, 12, 18, 24, 30. 5 × 6 = 30."
+            },
+            {
+              "option": "24",
+              "text": "A row was missed. 5 rows of 6: 6, 12, 18, 24, 30. 5 × 6 = 30."
+            },
+            {
+              "option": "25",
+              "text": "Count the rows, then count by 6s. 5 rows of 6: 6, 12, 18, 24, 30. 5 × 6 = 30."
+            }
+          ],
+          "right": "30. 5 rows of 6: 6, 12, 18, 24, 30. 5 × 6 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 5,
+            "cols": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "On a clock, the minute hand takes 5 minutes to go from one number to the next. How many minutes does it take from the 12 to the 7?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Each step is 5 minutes, not 1. From the 12 to the 7 is 7 steps of 5 minutes: 7 × 5 = 35 (5, 10, 15, 20, 25, 30, 35)."
+            },
+            {
+              "option": "40",
+              "text": "That goes one number too far. From the 12 to the 7 is 7 steps of 5 minutes: 7 × 5 = 35 (5, 10, 15, 20, 25, 30, 35)."
+            },
+            {
+              "option": "36",
+              "text": "Too many by 1. From the 12 to the 7 is 7 steps of 5 minutes: 7 × 5 = 35 (5, 10, 15, 20, 25, 30, 35)."
+            }
+          ],
+          "right": "35. From the 12 to the 7 is 7 steps of 5 minutes: 7 × 5 = 35 (5, 10, 15, 20, 25, 30, 35).",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 10 × 10 = 100 to find 5 × 10.",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "× is not +. 5 is half of 10, so 5 × 10 is half of 10 × 10: half of 100 is 50."
+            },
+            {
+              "option": "100",
+              "text": "That is 10 × 10. 5 is half of 10, so 5 × 10 is half of 10 × 10: half of 100 is 50."
+            },
+            {
+              "option": "95",
+              "text": "Take half; do not take away 5. 5 is half of 10, so 5 × 10 is half of 10 × 10: half of 100 is 50."
+            }
+          ],
+          "right": "50. 5 is half of 10, so 5 × 10 is half of 10 × 10: half of 100 is 50.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number can be 5 × a number from 1 to 10?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "47 ends in 7. Every product of 5 ends in 0 or 5. 5 × 10 = 50."
+            },
+            {
+              "option": "52",
+              "text": "52 ends in 2. Every product of 5 ends in 0 or 5. 5 × 10 = 50."
+            },
+            {
+              "option": "54",
+              "text": "54 ends in 4. Every product of 5 ends in 0 or 5. 5 × 10 = 50."
+            }
+          ],
+          "right": "50. Every product of 5 ends in 0 or 5. 5 × 10 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing factor: ___ × 5 = 50",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the factor you know. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            },
+            {
+              "option": "50",
+              "text": "50 is the product; the blank is a factor. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            },
+            {
+              "option": "45",
+              "text": "Do not take 5 away from 50. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            }
+          ],
+          "right": "10. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A nickel is 5 cents. Ana has 8 nickels and spends 2 of them. How many cents does Ana have left?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That counts the nickels, not the cents. 8 − 2 = 6 nickels are left: 6 × 5 = 30 cents."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. 8 − 2 = 6 nickels are left: 6 × 5 = 30 cents."
+            },
+            {
+              "option": "40",
+              "text": "That is before Ana spends 2 nickels. 8 − 2 = 6 nickels are left: 6 × 5 = 30 cents."
+            }
+          ],
+          "right": "30. 8 − 2 = 6 nickels are left: 6 × 5 = 30 cents.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

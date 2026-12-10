@@ -212,11 +212,110 @@ function checkT1(q: Question): boolean | null {
   }
   return null;
 }
+/** The one number that makes an equation with ___ true (0 to 230), or null. */
+const solve = (eq: string) => { const s = Array.from({ length: 231 }, (_, x) => x).filter((x) => holds(fill(eq, x))); return s.length === 1 ? s[0] : null; };
+/** The stories of m groups of f in Lesson 2-5. */
+const STORY2: [RegExp, number][] = [[/^Each child in \w+'s group has 1 lunch box\. There are (\d+) children\. /, 1], [/^A pair of mittens is 2 mittens\. \w+ has (\d+) pairs\. /, 2],
+  [/^A star has 5 points\. \w+ draws (\d+) stars\. /, 5], [/^A tray holds 9 muffins\. \w+ bakes (\d+) full trays\. /, 9], [/^A pack holds 10 markers\. \w+ buys (\d+) packs\. /, 10]];
+
+/** Topic 2: Multiplication Facts: Use Patterns. */
+function checkT2(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 230, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const isNum = (o: string) => /^\d+$/.test(o);
+  for (const [re, f] of STORY2) {
+    const m = re.exec(Q);
+    if (!m) continue;
+    const k = N(m[1]), rest = Q.slice(m[0].length);
+    if (/^How many [\w ]+ are there in all\?$/.test(rest)) return is(k * f);
+    if (/^Which multiplication finds how many [\w ]+ there are\?$/.test(rest)) return exactlyOne((o) => o === `${k} × ${f}`);
+    return null;
+  }
+  const R: [RegExp, (m: number[], w: string[]) => boolean][] = [
+    // ---- 2s, 5s, 9s and 10s ----
+    [/^There are (\d+) trays with 2 (\w+) on each\. What is \1 × 2\?$/, ([k], [, t]) => { const g = grpOf(p); thingIs(p, t); expect([g.k, g.n, g.equal]).toEqual([k, 2, true]); return is(2 * k); }],
+    [/^What is 2 × (\d+)\? Think of the double of \1\.$/, ([n]) => is(2 * n)],
+    [/^Which number can be (\d+) × a number from 1 to 10\?$/, ([f]) => exactlyOne((o) => isNum(o) && N(o) % f === 0 && N(o) / f >= 1 && N(o) / f <= 10)],
+    [/^Socks come in pairs\. (\w+) has (\d+) pairs of socks\. How many socks does \1 have\?$/, ([, n]) => is(2 * n)],
+    [/^A bike has 2 wheels\. There are (\d+) bikes in the yard, and (\d+) of them ride away\. How many wheels are still in the yard\?$/, ([k, j]) => is(2 * (k - j))],
+    [/^The array has (\d+) rows of (\d+) (\w+)\. What is \1 × \2\?$/, ([r, c], [, , t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.c, a.cover]).toEqual([r, c, 0]); return is(r * c); }],
+    [/^On a clock, the minute hand takes 5 minutes to go from one number to the next\. How many minutes does it take from the 12 to the (\d+)\?$/, ([k]) => { expect(k).toBeLessThan(12); return is(5 * k); }],
+    [/^Use 10 × (\d+) = (\d+) to find 5 × \1\.$/, ([a, b]) => { expect(b).toBe(10 * a); return is(5 * a); }],
+    [/^A nickel is 5 cents\. (\w+) has (\d+) nickels and spends (\d+) of them\. How many cents does \1 have left\?$/, ([, k, j]) => is(5 * (k - j))],
+    [/^10 × (\d+) = (\d+)\. 9 × \1 is one group of \1 less\. What is 9 × \1\?$/, ([k, t]) => { expect(t).toBe(10 * k); return is(9 * k); }],
+    [/^Find the product: (\d+) × (\d+)$/, ([a, b]) => is(a * b)],
+    [/^Tickets cost 9 dollars each\. (\w+) buys (\d+) tickets and pays with 100 dollars\. How many dollars does \1 get back\?$/, ([, k]) => is(100 - 9 * k)],
+    [/^Crayons come in boxes of 10\. (\w+) buys (\d+) boxes\. How many crayons does \1 buy\?$/, ([, k]) => is(10 * k)],
+    [/^A dime is 10 cents and a penny is 1 cent\. (\w+) has (\d+) dimes and (\d+) pennies\. How many cents does \1 have\?$/, ([, k, j]) => is(10 * k + j)],
+    [/^How much more is 10 × (\d+) than 9 × \1\?$/, ([k]) => is(k)],
+    // ---- skip-counting ----
+    [/^Skip-count by (\d+)s: (\d+), (\d+), (\d+), ___\. What number comes next\?$/, ([f, a, b, c]) => { expect([b - a, c - b]).toEqual([f, f]); return is(c + f); }],
+    [/^Count by (\d+)s, starting at \1\. What is the (\d+)th number you say\?$/, ([f, k]) => is(f * k)],
+    [/^What number is missing\? (\d+), (\d+), ___, (\d+)$/, ([a, b, c]) => { const f = b - a; expect(c - a).toBe(3 * f); return is(a + 2 * f); }],
+    [/^Count back by (\d+)s: (\d+), (\d+), (\d+), ___\. What number comes next\?$/, ([f, a, b, c]) => { expect([a - b, b - c]).toEqual([f, f]); return is(c - f); }],
+    [/^Which number do you say when you count by 2s from 0, and also when you count by 5s from 0\?$/, () => exactlyOne((o) => isNum(o) && N(o) % 10 === 0)],
+    [/^Start at (\d+) and count on by (\d+)s\. Say (\d+) more numbers\. What is the last number you say\?$/, ([a, f, k]) => { expect(a % f).toBe(0); return is(a + k * f); }],
+    // ---- 0 and 1 ----
+    [/^Each tray has 1 (\w+)\. Which multiplication sentence tells how many (\w+) there are\?$/, (_, [, t]) => { const g = grpOf(p); thingIs(p, t); expect([g.equal, g.n]).toEqual([true, 1]); return exactlyOne((o) => o === `${g.k} × 1 = ${g.k}`); }],
+    [/^The trays are empty\. Which multiplication sentence tells how many (\w+) are on them\?$/, (_, [t]) => { const g = grpOf(p); thingIs(p, t); expect([g.equal, g.n]).toEqual([true, 0]); return exactlyOne((o) => o === `${g.k} × 0 = 0`); }],
+    [/^There is 1 tray with (\d+) (\w+)\. What is 1 × \1\?$/, ([n], [, t]) => { const g = grpOf(p); thingIs(p, t); expect([g.k, g.n]).toEqual([1, n]); return is(n); }],
+    [/^(\d+) children each have 1 kite\. Which multiplication tells how many kites there are\?$/, ([k]) => exactlyOne((o) => o === `${k} × 1`)],
+    [/^Some trays hold 1 (\w+) and some are empty\. Which number sentence tells how many (\w+) there are\?$/, (_, [, t]) => {
+      const g = grpOf(p); thingIs(p, t); const a = g.sizes.filter((z) => z === 1).length, b = g.sizes.filter((z) => z === 0).length; expect(a + b).toBe(g.k);
+      return exactlyOne((o) => o === `${a} × 1 + ${b} × 0 = ${a}`);
+    }],
+    [/^(\w+) has (\d+) boxes\. (\d+) boxes hold 1 ball each, and the other boxes are empty\. How many balls are in the boxes\?$/, ([, k, j]) => { expect(j).toBeLessThan(k); return is(j); }],
+    [/^What is the product of (\d+) and 1\?$/, ([n]) => is(n)],
+    [/^Which product is 0\?$/, () => exactlyOne((o) => val(o) === 0)],
+    [/^What is (\d+ × \d+ \+ \d+ × \d+)\?$/, (_, [e]) => is(val(e))],
+    [/^(\w+) says (.+)\. (\w+) says (.+)\. Who is right\?$/, (_, [a, s1, b, s2]) => { expect(holds(s1) !== holds(s2), Q).toBe(true); return exactlyOne((o) => o === (holds(s1) ? a : b)); }],
+    [/^Which words complete the sentence\? (\d+) × 1 = \1, so any number times 1 is ___\.$/, () => exactlyOne((o) => o === "the same number")],
+    [/^Which words complete the sentence\? (\d+) × 0 = 0, so any number times 0 is ___\.$/, () => exactlyOne((o) => o === "0")],
+    [/^(\w+) has (\d+) boxes with 1 marble in each\. Complete the sentence: \2 × 1 = ___ marbles\.$/, ([, k]) => is(k)],
+    [/^\w+ has (\d+) empty jars and (\d+) jars with 1 cookie in each\. Complete the sentence: the empty jars hold \1 × 0 = ___ cookies, and the other jars hold \2 × 1 = ___ cookies\.$/, ([, b]) => exactlyOne((o) => o === `0 and ${b}`)],
+    [/^Complete the sentence: (\d+) × ([01]) = (\d+) because ___\.$/, ([n, f, s]) => { expect(s).toBe(n * f); return exactlyOne((o) => o === (f ? `${n} groups of 1 make ${n}` : `${n} groups of 0 have nothing in them`)); }],
+    // ---- missing factors ----
+    [/^(?:Find the missing factor|Complete the sentence): (.+)$/, (_, [eq]) => { expect(eq).toContain("___"); const x = solve(eq); expect(x, eq).not.toBeNull(); return is(x!); }],
+    [/^\w+ has (\d+) cents in (pennies|nickels|dimes)\. A (penny|nickel|dime) is (\d+) cents?\. How many \2 does \w+ have\?$/, ([p, , , v]) => { expect(v).toBe({ penny: 1, nickel: 5, dime: 10 }[/A (\w+) is/.exec(Q)![1]]); return is(p / v); }],
+    [/^\w+ has (\d+) socks\. Socks come in pairs of 2\. How many pairs does \w+ have\?$/, ([p]) => is(p / 2)],
+    [/^(\d+) players make teams of 9\. How many teams are there\?$/, ([p]) => is(p / 9)],
+    [/^Which has (\d+) as its missing factor\?$/, ([m]) => exactlyOne((o) => solve(o) === m)],
+    [/^The same number goes in both blanks\. What is it\? (.+) and (.+)$/, (_, [a, b]) => { const x = solve(a); expect(solve(b)).toBe(x); return is(x!); }],
+    [/^Find the missing factor in (.+)\. Then multiply it by (\d+)\. What number do you get\?$/, ([, g], [eq]) => is(solve(eq)! * g)],
+    // ---- mixed facts ----
+    [/^(\d+) × (\d+) = (\d+)\. Which fact has the same product\?$/, ([a, b, s]) => { expect(s).toBe(a * b); return exactlyOne((o) => o.includes("×") && val(o) === s); }],
+    [/^Which number is NOT a product of (\d+) and a number from 0 to 10\?$/, ([f]) => exactlyOne((o) => isNum(o) && (N(o) % f !== 0 || N(o) / f > 10))],
+    [/^Which product is the greatest\?$/, () => { const v = opts.map(val); return exactlyOne((o) => val(o) === Math.max(...v)); }],
+    [/^Which (?:9s fact|number sentence) is true\?$/, () => exactlyOne(holds)],
+    // ---- stories ----
+    [/^\w+ has (\d+) mittens\. How many pairs of mittens is that\?$/, ([p]) => is(p / 2)],
+    [/^\w+ draws stars with 5 points each, (\d+) points in all\. How many stars does \w+ draw\?$/, ([p]) => is(p / 5)],
+    [/^\w+ bakes (\d+) muffins on trays of 9\. How many trays does \w+ fill\?$/, ([p]) => is(p / 9)],
+    [/^\w+ buys (\d+) markers in packs of 10\. How many packs does \w+ buy\?$/, ([p]) => is(p / 10)],
+    [/^\w+ has (\d+) dollars and buys (\d+) books for (\d+) dollars each\. How many dollars are left\?$/, ([b, m, f]) => is(b - m * f)],
+    [/^\w+ buys (\d+) packs of (\d+) pens and (\d+) packs of (\d+) pens\. How many pens does \w+ buy\?$/, ([a, f, b, g]) => is(a * f + b * g)],
+    [/^(\w+) has (\d+) dimes\. (\w+) has (\d+) nickels\. How many more cents does \1 have than \3\?$/, ([, a, , b]) => is(10 * a - 5 * b)],
+    // ---- models, one factor at most 5 ----
+    [/^\w+ puts (\d+) marbles in each of (\d+) bags\. Which equation models the story\?$/, ([n, k]) => { expect(Math.min(n, k)).toBeLessThanOrEqual(5); return exactlyOne((o) => o === `${k} × ${n} = ?`); }],
+    [/^(\d+) trays hold (\d+) (\w+) each\. Use the picture as a model\. How many \3 are there\?$/, ([k, n], [, , t]) => { const g = grpOf(p); thingIs(p, t); expect([g.k, g.n, g.equal]).toEqual([k, n, true]); expect(Math.min(k, n)).toBeLessThanOrEqual(5); return is(k * n); }],
+    [/^A class sets out (\d+) rows of (\d+) chairs\. Which number sentence models it and tells how many chairs there are\?$/, ([r, c]) => { expect(Math.min(r, c)).toBeLessThanOrEqual(5); return exactlyOne((o) => o === `${r} × ${c} = ${r * c}`); }],
+    [/^\w+ has (\d+) stickers and puts them in (\d+) equal rows\. Which equation models how many stickers go in each row\?$/, ([s, k]) => { expect(s % k).toBe(0); expect(Math.min(k, s / k)).toBeLessThanOrEqual(5); return exactlyOne((o) => o === `${k} × ? = ${s}`); }],
+    [/^(\w+) has (\d+) bags with (\d+) marbles in each\. \1 gives (\d+) marbles to a friend\. How many marbles does \1 have now\?$/, ([, k, n, j]) => { expect(Math.min(k, n)).toBeLessThanOrEqual(5); return is(k * n - j); }],
+    [/^\w+ reads (\d+) pages a day for (\d+) days\. \w+ reads (\d+) pages a day for (\d+) days\. How many pages do they read in all\?$/, ([n, a, m, b]) => { expect(Math.max(Math.min(n, a), Math.min(m, b))).toBeLessThanOrEqual(5); return is(n * a + m * b); }],
+  ];
+  for (const [re, f] of R) {
+    const m = re.exec(Q);
+    if (m) return f(m.slice(1).map((x) => (x === undefined ? NaN : N(x))), m.slice(1));
+  }
+  return null;
+}
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
+  if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   return false;
 }
 
