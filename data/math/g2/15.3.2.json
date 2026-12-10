@@ -1,0 +1,349 @@
+{
+  "id": "g2-15.3.2",
+  "number": "15.3.2",
+  "name": "Create bar graphs",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making a bar graph",
+      "text": "Write the kinds along one side and a scale along the other, from 0 to past the biggest number. Draw each bar to its number, then check every bar against the votes. A missing bar: the total take away the bars you see."
+    },
+    {
+      "heading": "Tables and tally charts",
+      "text": "A table gives each kind its number. A tally chart uses marks: each bundle is 5, then count on by ones. A bar graph, a table and a tally chart of the same votes show the same number for each kind."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites got 21 votes and boats 4 fewer than kites, so **the boat bar ends at 17**. With 40 votes in all and 33 already drawn, **the last bar ends at 7**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows how the class voted for a favorite sport. Kai makes a bar graph of it. Up to which number does the tennis bar go?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Each bundle is 5, not 1. 1 bundle of 5 makes 5, and 4 more make 9."
+            },
+            {
+              "option": "8",
+              "text": "The mark across a bundle counts too. 1 bundle of 5 makes 5, and 4 more make 9."
+            },
+            {
+              "option": "10",
+              "text": "10 is the tally for running. 1 bundle of 5 makes 5, and 4 more make 9."
+            }
+          ],
+          "right": "9. 1 bundle of 5 makes 5, and 4 more make 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Sport",
+              "Tally"
+            ],
+            "rows": [
+              [
+                "Biking",
+                5
+              ],
+              [
+                "Tennis",
+                9
+              ],
+              [
+                "Running",
+                10
+              ],
+              [
+                "Swimming",
+                7
+              ]
+            ],
+            "marks": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The class voted for a favorite sport: running 6, swimming 2 and biking 5. Lea draws a bar graph. Which bar graph is correct?",
+          "answer": "Running 6, Swimming 2, Biking 5",
+          "wrong": [
+            {
+              "option": "Running 6, Swimming 2, Biking 4",
+              "text": "In this graph the biking bar ends at 4, but biking got 5 votes. Check each bar against the votes."
+            },
+            {
+              "option": "Running 6, Swimming 2, Biking 7",
+              "text": "In this graph the biking bar ends at 7, but biking got 5 votes. Check each bar against the votes."
+            },
+            {
+              "option": "Running 6, Swimming 2, Biking 6",
+              "text": "In this graph the biking bar ends at 6, but biking got 5 votes. Check each bar against the votes."
+            }
+          ],
+          "right": "Running 6, Swimming 2, Biking 5. Every bar ends at its number. Check each bar against the votes.",
+          "optionPics": {
+            "Running 6, Swimming 2, Biking 5": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                6,
+                2,
+                5
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Running 6, Swimming 2, Biking 4": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                6,
+                2,
+                4
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Running 6, Swimming 2, Biking 7": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                6,
+                2,
+                7
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Running 6, Swimming 2, Biking 6": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                6,
+                2,
+                6
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei drew a bar graph of these votes: pears 6, plums 5, peaches 13 and apples 11. Which bar is wrong?",
+          "answer": "Plums",
+          "wrong": [
+            {
+              "option": "Pears",
+              "text": "The pears bar ends at 6, its number of votes. Plums got 5 votes, but the bar ends at 6."
+            },
+            {
+              "option": "Peaches",
+              "text": "The peaches bar ends at 13, its number of votes. Plums got 5 votes, but the bar ends at 6."
+            },
+            {
+              "option": "Apples",
+              "text": "The apples bar ends at 11, its number of votes. Plums got 5 votes, but the bar ends at 6."
+            }
+          ],
+          "right": "Plums. Plums got 5 votes, but the bar ends at 6.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Pears",
+              "Plums",
+              "Peaches",
+              "Apples"
+            ],
+            "vals": [
+              6,
+              6,
+              13,
+              11
+            ],
+            "max": 14,
+            "by": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The class voted for a favorite sport: running 9, tennis 7 and swimming 13. Kai draws a bar graph. Which bar graph is correct?",
+          "answer": "Running 9, Tennis 7, Swimming 13",
+          "wrong": [
+            {
+              "option": "Running 9, Tennis 13, Swimming 7",
+              "text": "In this graph the tennis bar ends at 13, but tennis got 7 votes. An odd number ends halfway between two numbers on the scale."
+            },
+            {
+              "option": "Running 9, Tennis 7, Swimming 14",
+              "text": "In this graph the swimming bar ends at 14, but swimming got 13 votes. An odd number ends halfway between two numbers on the scale."
+            },
+            {
+              "option": "Running 9, Tennis 8, Swimming 13",
+              "text": "In this graph the tennis bar ends at 8, but tennis got 7 votes. An odd number ends halfway between two numbers on the scale."
+            }
+          ],
+          "right": "Running 9, Tennis 7, Swimming 13. Every bar ends at its number. An odd number ends halfway between two numbers on the scale.",
+          "optionPics": {
+            "Running 9, Tennis 7, Swimming 13": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Tennis",
+                "Swimming"
+              ],
+              "vals": [
+                9,
+                7,
+                13
+              ],
+              "max": 14,
+              "by": 2,
+              "across": true
+            },
+            "Running 9, Tennis 13, Swimming 7": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Tennis",
+                "Swimming"
+              ],
+              "vals": [
+                9,
+                13,
+                7
+              ],
+              "max": 14,
+              "by": 2,
+              "across": true
+            },
+            "Running 9, Tennis 7, Swimming 14": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Tennis",
+                "Swimming"
+              ],
+              "vals": [
+                9,
+                7,
+                14
+              ],
+              "max": 14,
+              "by": 2,
+              "across": true
+            },
+            "Running 9, Tennis 8, Swimming 13": {
+              "kind": "bars",
+              "labels": [
+                "Running",
+                "Tennis",
+                "Swimming"
+              ],
+              "vals": [
+                9,
+                8,
+                13
+              ],
+              "max": 14,
+              "by": 2,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "45 children voted for a favorite fruit. Sam has drawn every bar but plums. Up to which number does the plums bar go?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is the bars you can see, added. The bars you can see make 35; 45 − 35 = 10."
+            },
+            {
+              "option": "45",
+              "text": "That is all the votes. The bars you can see make 35; 45 − 35 = 10."
+            },
+            {
+              "option": "9",
+              "text": "9 is another bar. The bars you can see make 35; 45 − 35 = 10."
+            }
+          ],
+          "right": "10. The bars you can see make 35; 45 − 35 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Plums",
+              "Grapes",
+              "Pears",
+              "Apples"
+            ],
+            "vals": [
+              10,
+              9,
+              14,
+              12
+            ],
+            "max": 16,
+            "by": 2,
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Birds got 11 votes. Fish got 5 more votes than birds. Cats got 2 fewer votes than fish. Up to which number does the cats bar go?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Start from fish, not birds. Fish: 11 + 5 = 16. Cats: 16 − 2 = 14."
+            },
+            {
+              "option": "18",
+              "text": "\"2 fewer\" was read the wrong way round. Fish: 11 + 5 = 16. Cats: 16 − 2 = 14."
+            },
+            {
+              "option": "16",
+              "text": "16 is the fish bar. Fish: 11 + 5 = 16. Cats: 16 − 2 = 14."
+            }
+          ],
+          "right": "14. Fish: 11 + 5 = 16. Cats: 16 − 2 = 14.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

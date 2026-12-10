@@ -1,0 +1,262 @@
+{
+  "id": "g2-15.6.3",
+  "number": "15.6.3",
+  "name": "Interpret bar graphs II",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar graphs",
+      "text": "A bar graph has one bar for each kind; read where the bar ends on the scale. When the scale counts by 2, a bar ending halfway between two numbers shows the odd number between them."
+    },
+    {
+      "heading": "Two steps",
+      "text": "First add two kinds together, then compare with another kind or pair. To make one kind as big as two others together: add the two, then count on from the smaller number. Check a sentence by working out its numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites 21, boats 14, drums 17 and fans 7: **boats and fans together got as many votes as kites**. Kites and boats make 35, so **drums need 18 more votes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows how the class voted for a favorite sport. Which sentence about the bar graph is true?",
+          "answer": "Running got 4 more votes than biking.",
+          "wrong": [
+            {
+              "option": "Running and swimming got the same number of votes.",
+              "text": "No two bars are the same. Biking 4, tennis 7, running 8 and swimming 5."
+            },
+            {
+              "option": "26 children voted in all.",
+              "text": "4 + 7 + 8 + 5 = 24. Biking 4, tennis 7, running 8 and swimming 5."
+            },
+            {
+              "option": "Running got 5 more votes than biking.",
+              "text": "8 − 4 = 4, not 5. Biking 4, tennis 7, running 8 and swimming 5."
+            }
+          ],
+          "right": "Running got 4 more votes than biking. 8 − 4 = 4.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Biking",
+              "Tennis",
+              "Running",
+              "Swimming"
+            ],
+            "vals": [
+              4,
+              7,
+              8,
+              5
+            ],
+            "max": 10,
+            "by": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows how the class voted for a favorite sport. Then 5 more children vote for biking. Which sport has the most votes now?",
+          "answer": "Biking",
+          "wrong": [
+            {
+              "option": "Swimming",
+              "text": "Swimming has 7. Biking now: 5 + 5 = 10. The most is 10, biking."
+            },
+            {
+              "option": "Soccer",
+              "text": "Soccer has 9. Biking now: 5 + 5 = 10. The most is 10, biking."
+            },
+            {
+              "option": "Tennis",
+              "text": "Tennis has 4. Biking now: 5 + 5 = 10. The most is 10, biking."
+            }
+          ],
+          "right": "Biking. Biking now: 5 + 5 = 10. The most is 10, biking.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Biking",
+              "Swimming",
+              "Soccer",
+              "Tennis"
+            ],
+            "vals": [
+              5,
+              7,
+              9,
+              4
+            ],
+            "max": 10,
+            "by": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows how the class voted for a favorite sport. 50 children voted in all. The tennis bar is not drawn. How many children voted for tennis?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is the bars you can see, added. The bars you can see make 36; 50 − 36 = 14."
+            },
+            {
+              "option": "50",
+              "text": "That is all the votes. The bars you can see make 36; 50 − 36 = 14."
+            },
+            {
+              "option": "16",
+              "text": "16 is another bar. The bars you can see make 36; 50 − 36 = 14."
+            }
+          ],
+          "right": "14. The bars you can see make 36; 50 − 36 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Tennis",
+              "Biking",
+              "Swimming",
+              "Soccer"
+            ],
+            "vals": [
+              14,
+              16,
+              7,
+              13
+            ],
+            "max": 18,
+            "by": 2,
+            "ask": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows how the class voted for a favorite fruit. How many more children voted for pears and peaches together than for apples?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is the two together; now compare. Pears and peaches: 5 + 11 = 16. Then 16 − 4 = 12."
+            },
+            {
+              "option": "1",
+              "text": "The votes for peaches count too. Pears and peaches: 5 + 11 = 16. Then 16 − 4 = 12."
+            },
+            {
+              "option": "20",
+              "text": "Compare; do not add. Pears and peaches: 5 + 11 = 16. Then 16 − 4 = 12."
+            }
+          ],
+          "right": "12. Pears and peaches: 5 + 11 = 16. Then 16 − 4 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Peaches",
+              "Pears",
+              "Grapes",
+              "Apples"
+            ],
+            "vals": [
+              11,
+              5,
+              7,
+              4
+            ],
+            "max": 12,
+            "by": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows how the class voted for a favorite pet. How many more votes would fish need to have as many as cats and rabbits together?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That is cats and rabbits together; now compare. Cats and rabbits together: 6 + 18 = 24. From 16 to 24 is 8."
+            },
+            {
+              "option": "10",
+              "text": "The votes for rabbits count too. Cats and rabbits together: 6 + 18 = 24. From 16 to 24 is 8."
+            },
+            {
+              "option": "40",
+              "text": "Compare; do not add. Cats and rabbits together: 6 + 18 = 24. From 16 to 24 is 8."
+            }
+          ],
+          "right": "8. Cats and rabbits together: 6 + 18 = 24. From 16 to 24 is 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Fish",
+              "Rabbits",
+              "Cats",
+              "Dogs"
+            ],
+            "vals": [
+              16,
+              18,
+              6,
+              5
+            ],
+            "max": 20,
+            "by": 2,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows how the class voted for a favorite sport. Which two sports together got as many votes as swimming?",
+          "answer": "Running and biking",
+          "wrong": [
+            {
+              "option": "Tennis and biking",
+              "text": "Tennis and biking: 8 + 10 = 18, not 13. Swimming got 13: running and biking, 3 + 10 = 13."
+            },
+            {
+              "option": "Running and soccer",
+              "text": "Running and soccer: 3 + 7 = 10, not 13. Swimming got 13: running and biking, 3 + 10 = 13."
+            },
+            {
+              "option": "Soccer and biking",
+              "text": "Soccer and biking: 7 + 10 = 17, not 13. Swimming got 13: running and biking, 3 + 10 = 13."
+            }
+          ],
+          "right": "Running and biking. Swimming got 13: running and biking, 3 + 10 = 13.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Running",
+              "Tennis",
+              "Soccer",
+              "Swimming",
+              "Biking"
+            ],
+            "vals": [
+              3,
+              8,
+              7,
+              13,
+              10
+            ],
+            "max": 14,
+            "by": 2
+          }
+        }
+      ]
+    }
+  ]
+}

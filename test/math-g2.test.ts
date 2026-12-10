@@ -1160,6 +1160,163 @@ function checkT14(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 15: votes and lengths read back from the words (lists, clues) and the pictures (line plots, bars, tables,
+ * picture graphs), every answer worked out again. */
+const lenW15 = (v: number, u: string) => `${v} ${u === "in" ? (v === 1 ? "inch" : "inches") : v === 1 ? "centimeter" : "centimeters"}`;
+const UNIT15: Record<string, string> = { inch: "in", inches: "in", centimeter: "cm", centimeters: "cm" };
+const PL15 = new Map(Object.entries(NOUN).map(([t, [one, pl]]) => [pl, [t, one]]));
+/** "pears 17, peaches 13, grapes 9 and plums 6" or "6 for lanterns, 4 for coins and 8 for stars" → kind → number. */
+const votes15 = (s: string) => {
+  const v = new Map<string, number>();
+  if (/\d+ for /.test(s)) for (const x of s.matchAll(/(\d+) for ([a-z]+)/g)) v.set(x[2], N(x[1]));
+  else for (const x of s.matchAll(/([a-z]+) (\d+)/g)) { expect(x[1]).not.toBe("and"); v.set(x[1], N(x[2])); }
+  return v;
+};
+/** Clue sentences → kind → number (worked out in any order). */
+function clue15(text: string): Map<string, number> {
+  const v = new Map<string, number>(), rules: (() => boolean)[] = []; let all: number | undefined, rest: string | undefined;
+  const lo = (s: string) => s.toLowerCase();
+  for (const s of text.split(/\. |\.$/).filter(Boolean)) {
+    let m: RegExpExecArray | null;
+    if ((m = /^The class voted: (.+)$/.exec(s))) { for (const [k, x] of votes15(m[1])) v.set(k, x); continue; }
+    if ((m = /^(\d+) children voted$/.exec(s))) { all = N(m[1]); continue; }
+    if ((m = /^The rest voted for (\w+)$/.exec(s))) { rest = m[1]; continue; }
+    if ((m = /^(\w+) got (\d+) votes?$/.exec(s))) { v.set(lo(m[1]), N(m[2])); continue; }
+    if ((m = /^(\w+) got as many votes as (\w+) and (\w+) together$/.exec(s))) { const [a, b, c] = [lo(m[1]), m[2], m[3]]; rules.push(() => (v.has(b) && v.has(c) ? (v.set(a, v.get(b)! + v.get(c)!), true) : false)); continue; }
+    if ((m = /^(\w+) got as many votes as (\w+)$/.exec(s))) { const [a, b] = [lo(m[1]), m[2]]; rules.push(() => (v.has(b) ? (v.set(a, v.get(b)!), true) : false)); continue; }
+    if ((m = /^(\w+) got (\d+) (more|fewer) votes than (\w+)$/.exec(s))) { const [a, k, b] = [lo(m[1]), N(m[2]) * (m[3] === "more" ? 1 : -1), m[4]]; rules.push(() => (v.has(b) ? (v.set(a, v.get(b)! + k), true) : false)); continue; }
+    throw new Error(`a clue this test cannot read: ${s}`);
+  }
+  for (let pass = 0; pass < 4; pass++) for (let i = rules.length - 1; i >= 0; i--) if (rules[i]()) rules.splice(i, 1);
+  expect(rules.length, text).toBe(0);
+  if (rest) { expect(all, text).toBeDefined(); v.set(rest, all! - sum([...v.values()])); }
+  for (const x of v.values()) expect(x >= 1, text).toBe(true);
+  return v;
+}
+/** What a data picture shows: kind → number (bars by their words, picture graphs and tally charts by their things). */
+const dataOf15 = (p: CountPic): Map<string, number> => {
+  if (p.kind === "bars") return new Map(p.labels.map((l, i) => [l.toLowerCase(), p.vals[i]]));
+  if (p.kind === "table") return new Map(p.rows.map(([l, n]) => [l.toLowerCase(), n]));
+  if (p.kind === "graph" || p.kind === "tally") return new Map(p.rows.map(([t, n]) => [NOUN[t][1], n]));
+  throw new Error(`no data in ${p.kind}`);
+};
+const sameData15 = (a: Map<string, number>, b: Map<string, number>) => a.size === b.size && [...a].every(([k, x]) => b.get(k) === x);
+
+function checkT15(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const pickData = (want: Map<string, number>) => { expect(q.optionPics, Q).toBeDefined(); return exactlyOne((o) => sameData15(dataOf15(q.optionPics![o] as CountPic), want)); };
+  let m: RegExpExecArray | null;
+  // ---- line plots: the X's of the picture, or a list of lengths in the words ----
+  if (p?.kind === "lplot" || /measured \d+ \w+ to the nearest|lengths in \w+'s list/.test(Q)) {
+    const lp = p?.kind === "lplot" ? p : undefined, at = (v: number) => (lp && v >= lp.from && v <= lp.to ? lp.xs[v - lp.from] : 0), vs = lp ? lp.xs.map((_, i) => lp.from + i) : [];
+    const list = (m = /: ([\d, ]+)\. /.exec(Q)) ? m[1].split(", ").map(N) : [], inL = (v: number) => list.filter((x) => x === v).length;
+    const unitOf = (w: string) => { const u = UNIT15[w]; expect(u, Q).toBeDefined(); if (lp) expect(lp.unit, Q).toBe(u); return u; };
+    if ((m = /^The line plot shows the lengths of \w+'s (\w+)\. How many \1 are (\d+) (\w+) long\?$/.exec(Q))) { unitOf(m[3]); return is(at(N(m[2]))); }
+    if ((m = /^The line plot shows the lengths of \w+'s (\w+)\. Which length do the most \1 have\?$/.exec(Q))) {
+      const top = Math.max(...lp!.xs); expect(lp!.xs.filter((x) => x === top).length, Q).toBe(1); return exactlyOne((o) => o === lenW15(vs[lp!.xs.indexOf(top)], lp!.unit));
+    }
+    if ((m = /^The line plot shows the lengths of (\w+)'s (\w+)\. How many \2 did \1 measure in all\?$/.exec(Q))) return is(sum(lp!.xs));
+    if ((m = /^The line plot shows the lengths of \w+'s (\w+)\. How many \1 are longer than (\d+) (\w+)\?$/.exec(Q))) { unitOf(m[3]); return is(sum(vs.filter((v) => v > N(m![2])).map(at))); }
+    if ((m = /^The line plot shows the lengths of \w+'s (\w+)\. How many (\w+) longer is the longest (\w+) than the shortest \3\?$/.exec(Q))) {
+      unitOf(m[2]); const has = vs.filter((v) => at(v) > 0); return is(has[has.length - 1] - has[0]);
+    }
+    if ((m = /^The line plot shows the lengths of \w+'s (\w+)\. How many more \1 are (shorter|longer) than (\d+) (\w+) than are (longer|shorter) than \3 \4\?$/.exec(Q))) {
+      unitOf(m[4]); expect(m[2]).not.toBe(m[5]); const v = N(m[3]), side = (s: string) => sum(vs.filter((x) => (s === "shorter" ? x < v : x > v)).map(at));
+      expect(side(m[2]) > side(m[5]), Q).toBe(true); return is(side(m[2]) - side(m[5]));
+    }
+    if ((m = /^\w+ measured (\d+) (\w+) to the nearest (inch|centimeter): [\d, ]+\. (.+)$/.exec(Q))) {
+      expect(list.length, Q).toBe(N(m[1])); const rest = m[4];
+      if ((m = /^How many X's go over (\d+) on the line plot\?$/.exec(rest))) return is(inL(N(m[1])));
+      if (rest === "The line plot starts at the shortest length and ends at the longest. Which numbers does it show?") return exactlyOne((o) => o === `From ${Math.min(...list)} to ${Math.max(...list)}`);
+      if (rest === "Which line plot shows them?") return exactlyOne((o) => { const P = q.optionPics![o] as CountPic; if (P.kind !== "lplot") return false; return list.every((x) => x >= P.from && x <= P.to) && P.xs.every((k, i) => k === inL(P.from + i)); });
+      if ((m = /^(\w+)'s line plot has one mistake\. Which length has the wrong number of X's\?$/.exec(rest))) {
+        const bad = vs.filter((v) => at(v) !== inL(v)); expect(bad.length, Q).toBe(1); expect(list.every((x) => x >= lp!.from && x <= lp!.to), Q).toBe(true); return exactlyOne((o) => o === lenW15(bad[0], lp!.unit));
+      }
+    }
+    if ((m = /^The line plot shows (\d+) of the (\d+) lengths in \w+'s list: [\d, ]+\. Which length still needs an X\?$/.exec(Q))) {
+      expect([N(m[1]) + 1, N(m[2]), sum(lp!.xs) + 1]).toEqual([list.length, list.length, list.length]);
+      const bad = vs.filter((v) => at(v) !== inL(v)); expect(bad.length, Q).toBe(1); expect(inL(bad[0]) - at(bad[0]), Q).toBe(1); return exactlyOne((o) => o === lenW15(bad[0], lp!.unit));
+    }
+    if ((m = /^\w+ measured (\d+) (\w+)\. The X's over (\d+) are rubbed out\. How many \2 are \3 (\w+) long\?$/.exec(Q))) {
+      unitOf(m[4]); const v = N(m[3]); expect(lp!.miss, Q).toBe(v); const n = N(m[1]) - sum(vs.filter((x) => x !== v).map(at)); expect(n).toBe(at(v)); return is(n);
+    }
+    return null;
+  }
+  // ---- clues: votes worked out from the sentences, then the picture answers (or one bar or row) ----
+  if ((m = /^(.+\.) Which (picture|bar) graph is correct\?$/.exec(Q)) && !/^(?:The class voted for a favorite|\w+'s table)/.test(Q)) {
+    const want = clue15(m[1]); expect(want.size, Q).toBe(3);
+    for (const o of opts) expect((q.optionPics![o] as CountPic).kind, Q).toBe(m[2] === "picture" ? "graph" : "bars");
+    return pickData(want);
+  }
+  if ((m = /^(.+\.) (?:Up to which number does the (\w+) bar go|How many pictures go in the (\w+) row)\?$/.exec(Q)) && !p) {
+    const want = clue15(m[1]), name = m[2] ?? [...PL15].find(([, [, one]]) => one === m![3])![0]; expect(want.has(name), Q).toBe(true); return is(want.get(name)!);
+  }
+  // ---- votes in a list, and the graph or table made from them ----
+  if ((m = /^(?:\w+'s table of votes for a favorite \w+|The class voted for a favorite \w+): ([a-z\d, ]+)\. (?:Which bar graph shows the same votes|\w+ draws a bar graph\. Which bar graph is correct)\?$/.exec(Q))) return pickData(votes15(m[1]));
+  if ((m = /^\w+ drew a bar graph of these votes: ([a-z\d, ]+)\. Which bar is wrong\?$/.exec(Q)) || (m = /^The class voted: ([a-z\d, ]+)\. \w+ drew this picture graph\. Which row is wrong\?$/.exec(Q))) {
+    const want = votes15(m[1]), have = dataOf15(p!), bad = [...want.keys()].filter((k) => want.get(k) !== have.get(k)); expect(bad.length, Q).toBe(1); expect(have.size, Q).toBe(want.size);
+    return exactlyOne((o) => o === cap(bad[0]));
+  }
+  if ((m = /^The bar graph shows how the class voted for a favorite \w+\. \w+ made a table from it: ([a-z\d, ]+)\. Which number in the table is wrong\?$/.exec(Q))) {
+    const want = votes15(m[1]), have = dataOf15(p!), bad = [...want.keys()].filter((k) => want.get(k) !== have.get(k)); expect(bad.length, Q).toBe(1); return exactlyOne((o) => o === cap(bad[0]));
+  }
+  if ((m = /^The class voted: ([a-z\d, ]+)\. \w+ has drawn three rows of the picture graph\. How many pictures go in the empty row\?$/.exec(Q))) {
+    const want = votes15(m[1]), have = dataOf15(p!), empty = [...have].filter(([, n]) => n === 0); expect(empty.length, Q).toBe(1);
+    for (const [k, n] of have) if (n) expect(want.get(k), Q).toBe(n);
+    return is(want.get(empty[0][0])!);
+  }
+  // ---- a missing row or bar from the total ----
+  if ((m = /^(\d+) children voted for a favorite festival thing\. \w+ has drawn three rows of the picture graph\. How many pictures go in the empty row\?$/.exec(Q))) {
+    const have = [...dataOf15(p!).values()]; expect(have.filter((n) => n === 0).length, Q).toBe(1); return is(N(m[1]) - sum(have));
+  }
+  if ((m = /^(\d+) children voted for a favorite \w+\. \w+ has drawn every bar but (\w+)\. Up to which number does the \2 bar go\?$/.exec(Q))
+    || (m = /^The bar graph shows how the class voted for a favorite \w+\. (\d+) children voted in all\. The (\w+) bar is not drawn\. How many children voted for \2\?$/.exec(Q))) {
+    if (p?.kind !== "bars") throw new Error(`no bars: ${Q}`); expect(p.labels[p.ask!].toLowerCase(), Q).toBe(m[2]);
+    return is(N(m[1]) - sum(p.vals.filter((_, j) => j !== p.ask)));
+  }
+  if ((m = /^(\d+) children voted for a favorite \w+\. The table lost the number for (\w+)\. Up to which number does the \2 bar go\?$/.exec(Q))) {
+    if (p?.kind !== "table") throw new Error(`no table: ${Q}`); expect(p.rows[p.ask!][0].toLowerCase(), Q).toBe(m[2]);
+    return is(N(m[1]) - sum(p.rows.filter((_, j) => j !== p.ask).map(([, n]) => n)));
+  }
+  // ---- tally charts turned into tables, bar graphs and picture graphs ----
+  if ((m = /^The tally chart shows how the class voted for a favorite [\w ]+\. \w+ (?:turns it into a table\. Which number goes next to (\w+) in the table|makes a bar graph of it\. Up to which number does the (\w+) bar go|makes a picture graph of it, one picture for each vote\. How many pictures go in the (\w+) row)\?$/.exec(Q))) {
+    const d = dataOf15(p!); if (p!.kind === "table") expect(p!.marks, Q).toBe(true);
+    const name = m[1] ? m[1].toLowerCase() : m[2] ?? [...PL15].find(([, [, one]]) => one === m![3])![0]; expect(d.has(name), Q).toBe(true); return is(d.get(name)!);
+  }
+  if ((m = /^The tally chart shows how the class voted for a favorite festival thing\. (\w+) makes a picture graph of it, one picture for each vote\. How many pictures does \1 draw in all\?$/.exec(Q))) return is(sum([...dataOf15(p!).values()]));
+  // ---- reading a bar graph or a picture graph ----
+  if ((m = /^The (?:bar graph|picture graph) shows how the class voted for a favorite ([\w ]+)\. (.+)$/.exec(Q))) {
+    const d = dataOf15(p!), what = m[1], rest = m[2], v = (k: string) => { expect(d.has(k), `${Q}: ${k}`).toBe(true); return d.get(k)!; }, all = sum([...d.values()]);
+    if (p!.kind === "bars") expect(p!.ask, Q).toBeUndefined();
+    if ((m = /^\w+ makes a table of the votes\. Which number goes next to (\w+)\?$/.exec(rest))) return is(v(m[1].toLowerCase()));
+    if ((m = /^How many children voted for (\w+)\?$/.exec(rest))) return is(v(m[1]));
+    if ((m = new RegExp(`^Which ${what} got the (most|fewest) votes\\?$`).exec(rest))) {
+      const t = m[1] === "most" ? Math.max(...d.values()) : Math.min(...d.values()), ks = [...d].filter(([, n]) => n === t); expect(ks.length, Q).toBe(1); return exactlyOne((o) => o === cap(ks[0][0]));
+    }
+    if (rest === "How many children voted in all?") return is(all);
+    if ((m = /^How many more children voted for (\w+) than for (\w+)\?$/.exec(rest))) return is(v(m[1]) - v(m[2]));
+    if ((m = /^How many fewer children voted for (\w+) than for (\w+)\?$/.exec(rest))) return is(v(m[2]) - v(m[1]));
+    if ((m = /^How many children did not vote for (\w+)\?$/.exec(rest))) return is(all - v(m[1]));
+    if ((m = /^How many more children voted for (\w+) and (\w+) together than for (\w+) and (\w+) together\?$/.exec(rest))) return is(v(m[1]) + v(m[2]) - v(m[3]) - v(m[4]));
+    if ((m = /^How many more children voted for (\w+) and (\w+) together than for (\w+)\?$/.exec(rest))) return is(v(m[1]) + v(m[2]) - v(m[3]));
+    if ((m = /^How many more votes would (\w+) need to have as many as (\w+) and (\w+) together\?$/.exec(rest))) return is(v(m[2]) + v(m[3]) - v(m[1]));
+    if ((m = new RegExp(`^Then (\\d+) more children vote for (\\w+)\\. Which ${what} has the most votes now\\?$`).exec(rest))) {
+      const now = new Map(d); now.set(m[2], v(m[2]) + N(m[1])); const t = Math.max(...now.values()), ks = [...now].filter(([, n]) => n === t); expect(ks.length, Q).toBe(1); return exactlyOne((o) => o === cap(ks[0][0]));
+    }
+    if ((m = /^Which two (\w+) together got as many votes as (\w+)\?$/.exec(rest))) return exactlyOne((o) => { const [a, b] = o.toLowerCase().split(" and "); return a !== m![2] && b !== m![2] && v(a) + v(b) === v(m![2]); });
+    if (/^Which sentence about the (?:bar|picture) graph is true\?$/.test(rest)) return exactlyOne((o) => {
+      let s: RegExpExecArray | null;
+      if ((s = /^(\w+) got (\d+) more votes? than (\w+)\.$/.exec(o))) return v(s[1].toLowerCase()) - v(s[3]) === N(s[2]);
+      if ((s = /^(\w+) and (\w+) got the same number of votes\.$/.exec(o))) return v(s[1].toLowerCase()) === v(s[2]);
+      if ((s = /^(\d+) children voted in all\.$/.exec(o))) return N(s[1]) === all;
+      throw new Error(`a sentence this test cannot read: ${o}`);
+    });
+  }
+  return null;
+}
+
 function checkG2(q: Question, id = ""): boolean {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
@@ -1173,6 +1330,7 @@ function checkG2(q: Question, id = ""): boolean {
   if (id.startsWith("g2-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g2-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   if (id.startsWith("g2-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
+  if (id.startsWith("g2-15.")) { const t15 = checkT15(q); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----
   const story = storyAnswer(Q);

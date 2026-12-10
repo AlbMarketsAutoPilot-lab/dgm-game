@@ -1360,7 +1360,27 @@ rules for M9:
   (art-measure.ts), `peri` (art-geo.ts) and `nline` (art-g2.ts); `geo` shapes take `over` (dot paper over the shape).
   Seen at 390x844, 360x640 and 844x390: number lines and tapes were made shorter and their numbers bigger, stop
   numbers staggered so they never touch, perimeter labels kept off the card's edge.
-- **The next session** (Grade 2 from Topic 15): its prompt is `docs/prompts/MathMode_M9_G2l.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **Grade 2 Topic 15 "Graphs and Data"** (owner's list, 6 lessons 15-1 to 15-6, 10 chapters 15.1.1 to 15.6.3, none
+  created). The image of Lesson 15-5 is cut at its bottom: its one chapter shown, 15.5.1 "Interpret bar graphs I", was
+  taken as the whole Lesson. Grade 1 Topic 6 already has tally charts, picture graphs and tables of three kinds (2-10
+  each, at most 20 in all), how many more or fewer, a rubbed-out row and graphs from clues. Topic 15 goes further
+  (Common Core 2.MD.D.9-10): line plots of lengths measured to the nearest inch or centimeter (read a length, the
+  tallest column, all of them, longer or shorter than a length, how far apart the shortest and the longest are, how
+  many more shorter than longer; make one from a list: the scale, the column a length needs, which plot shows the list,
+  a rubbed-out column, the length with the wrong number of X's), bar graphs with a scale counted by 1 or by 2 (a bar
+  ending between two numbers), standing or lying across, up to 4 kinds and 50 votes: bar graph to table and back,
+  tally charts read with bundles of 5, which bar graph shows a table, which bar is wrong, a missing bar from the total;
+  picture graphs with a key (each picture = 1 vote) made from tally charts and lists; reading bar graphs and picture
+  graphs (did not vote for, two kinds together, compare two sums, how many more votes would make one bar as long as two
+  others together, which two kinds together match a third, which sentence is true, then more children vote); which
+  picture graph or bar graph is correct from clues (a list, "as many as", "k more/fewer than", the rest of a total, a
+  two-step chain, "as many as A and B together"). New pictures in `src/render/art-data.ts`: `lplot` (line plot, the
+  unit's word at the right of the numbers), `bars` (standing or across, a line for every vote, the `ask` bar not drawn)
+  and `table` (kinds across, numbers or tally marks under them); `graph` takes `key`. Picture answers have 3 kinds,
+  flat and compact; in a quiz, `lplot` and `bars` answers are one per row upright and beside the question sideways
+  (`side`). Seen at 390x844, 360x640 and 844x390: line plots, bar graphs and tables were made flatter with bigger
+  numbers, tables turned to kinds across, the longest list question shortened.
+- **The next session** (Grade 2 from Topic 16): its prompt is `docs/prompts/MathMode_M9_G2l.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),

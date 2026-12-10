@@ -9,6 +9,7 @@ export type { GeoShape, Piece, Pt, Turned, VennItem } from "./art-geo";
 import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
+import { bars, lplot, table } from "./art-data";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -60,7 +61,7 @@ export type CountPic =
   | { kind: "pair"; top: Thing[]; bottom: Thing[]; match: boolean }
   | { kind: "one"; t: Thing; big?: boolean }
   | { kind: "venn"; items: { t: Thing; big: boolean }[] }
-  | { kind: "graph"; rows: [Thing, number][] }
+  | { kind: "graph"; rows: [Thing, number][]; key?: boolean }
   | { kind: "tally"; rows: [Thing, number][]; numbers?: boolean; hide?: number }
   | { kind: "sum"; a: Thing[]; b: Thing[] }
   | { kind: "away"; t: Thing; n: number; k: number }
@@ -113,7 +114,10 @@ export type CountPic =
   | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" }
   | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"]; carryH?: number | "?" }
   | { kind: "pairs"; t: Thing; n: number }
-  | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number };
+  | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number }
+  | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
+  | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
+  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -402,8 +406,8 @@ function venn(items: { t: Thing; big: boolean }[]): string {
 }
 
 /** A picture graph: one row per kind, its picture at the start, then one picture per thing, lined up in columns. */
-function graph(rows: [Thing, number][]): string {
-  const cols = Math.max(6, ...rows.map(([, n]) => n)), cw = 40, lw = 58, W = lw + cols * cw + 16, H = rows.length * 50 + 16;
+function graph(rows: [Thing, number][], key = false): string {
+  const cols = Math.max(6, ...rows.map(([, n]) => n)), cw = 40, lw = 58, W = lw + cols * cw + 16, H = rows.length * 50 + 16 + (key ? 34 : 0);
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   rows.forEach(([t, n], ri) => {
     const y = 8 + ri * 50;
@@ -411,7 +415,9 @@ function graph(rows: [Thing, number][]): string {
     for (let c = 0; c < cols; c++) s += `<rect x="${lw + 8 + c * cw}" y="${y}" width="${cw - 2}" height="44" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
     for (let c = 0; c < n; c++) s += thing(t, lw + 8 + c * cw + (cw - 2) / 2, y + 22, 0.82, ri * 20 + c + 1);
   });
-  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
+  // Grade 2 Topic 15: the key under the graph (each picture is one vote)
+  if (key) s += `<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="19" font-weight="600" fill="${INK}">Key: each picture = 1 vote</text>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph${key ? ", each picture 1 vote" : ""}: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
 }
 
 /** A tally chart (Grade 1): one row per kind, its picture at the start, then its tally marks (four strokes and a fifth
@@ -711,7 +717,7 @@ export function countPic(p: CountPic): string {
     case "pair": return pair(p.top, p.bottom, p.match);
     case "one": return one(p.t, p.big ?? true);
     case "venn": return venn(p.items);
-    case "graph": return graph(p.rows);
+    case "graph": return graph(p.rows, !!p.key);
     case "tally": return tally(p.rows, p.numbers, p.hide);
     case "sum": return sum(p.a, p.b);
     case "away": return away(p.t, p.n, p.k);
@@ -765,5 +771,8 @@ export function countPic(p: CountPic): string {
     case "col": return col(p.nums, p.carry, p.below, p.op, p.trade, p.carryH);
     case "pairs": return pairs(p.t, p.n);
     case "array": return array(p.t, p.rows, p.cols, p.cover);
+    case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
+    case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
+    case "table": return table(p.head, p.rows, !!p.marks, p.ask);
   }
 }

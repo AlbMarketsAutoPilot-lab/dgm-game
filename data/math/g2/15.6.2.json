@@ -1,0 +1,549 @@
+{
+  "id": "g2-15.6.2",
+  "number": "15.6.2",
+  "name": "Which bar graph is correct?",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Clues",
+      "text": "\"4 more than\" means add 4; \"4 fewer than\" means take 4 away. \"As many as\" means the same number. \"The rest\" means the total take away the others. Work out each kind first, then check every row or bar of each graph."
+    },
+    {
+      "heading": "Bar graphs",
+      "text": "A bar graph has one bar for each kind; read where the bar ends on the scale. When the scale counts by 2, a bar ending halfway between two numbers shows the odd number between them."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites got 21 votes, boats as many as kites, and drums 5 fewer than boats: **the drum bar ends at 16**. Then check each graph bar by bar."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The class voted: 3 for biking, 2 for running and 6 for tennis. Which bar graph is correct?",
+          "answer": "Biking 3, Tennis 6, Running 2",
+          "wrong": [
+            {
+              "option": "Biking 3, Tennis 6, Running 1",
+              "text": "In this graph the running bar ends at 1, but running got 2 votes. Find each kind's number in the list."
+            },
+            {
+              "option": "Biking 3, Tennis 6, Running 4",
+              "text": "In this graph the running bar ends at 4, but running got 2 votes. Find each kind's number in the list."
+            },
+            {
+              "option": "Biking 3, Tennis 6, Running 3",
+              "text": "In this graph the running bar ends at 3, but running got 2 votes. Find each kind's number in the list."
+            }
+          ],
+          "right": "Biking 3, Tennis 6, Running 2. Every bar ends at its number. Find each kind's number in the list.",
+          "optionPics": {
+            "Biking 3, Tennis 6, Running 2": {
+              "kind": "bars",
+              "labels": [
+                "Biking",
+                "Tennis",
+                "Running"
+              ],
+              "vals": [
+                3,
+                6,
+                2
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Biking 3, Tennis 6, Running 1": {
+              "kind": "bars",
+              "labels": [
+                "Biking",
+                "Tennis",
+                "Running"
+              ],
+              "vals": [
+                3,
+                6,
+                1
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Biking 3, Tennis 6, Running 4": {
+              "kind": "bars",
+              "labels": [
+                "Biking",
+                "Tennis",
+                "Running"
+              ],
+              "vals": [
+                3,
+                6,
+                4
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Biking 3, Tennis 6, Running 3": {
+              "kind": "bars",
+              "labels": [
+                "Biking",
+                "Tennis",
+                "Running"
+              ],
+              "vals": [
+                3,
+                6,
+                3
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Peaches got 7 votes. Pears got 4 votes. Plums got as many votes as peaches. Which bar graph is correct?",
+          "answer": "Pears 4, Plums 7, Peaches 7",
+          "wrong": [
+            {
+              "option": "Pears 5, Plums 7, Peaches 7",
+              "text": "In this graph the pears bar ends at 5, but pears got 4 votes. Plums: the same as peaches, 7."
+            },
+            {
+              "option": "Pears 3, Plums 7, Peaches 7",
+              "text": "In this graph the pears bar ends at 3, but pears got 4 votes. Plums: the same as peaches, 7."
+            },
+            {
+              "option": "Pears 4, Plums 4, Peaches 7",
+              "text": "In this graph the plums bar ends at 4, but plums got 7 votes. Plums: the same as peaches, 7."
+            }
+          ],
+          "right": "Pears 4, Plums 7, Peaches 7. Every bar ends at its number. Plums: the same as peaches, 7.",
+          "optionPics": {
+            "Pears 4, Plums 7, Peaches 7": {
+              "kind": "bars",
+              "labels": [
+                "Pears",
+                "Plums",
+                "Peaches"
+              ],
+              "vals": [
+                4,
+                7,
+                7
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Pears 5, Plums 7, Peaches 7": {
+              "kind": "bars",
+              "labels": [
+                "Pears",
+                "Plums",
+                "Peaches"
+              ],
+              "vals": [
+                5,
+                7,
+                7
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Pears 3, Plums 7, Peaches 7": {
+              "kind": "bars",
+              "labels": [
+                "Pears",
+                "Plums",
+                "Peaches"
+              ],
+              "vals": [
+                3,
+                7,
+                7
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            },
+            "Pears 4, Plums 4, Peaches 7": {
+              "kind": "bars",
+              "labels": [
+                "Pears",
+                "Plums",
+                "Peaches"
+              ],
+              "vals": [
+                4,
+                4,
+                7
+              ],
+              "max": 10,
+              "by": 1,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Grapes got 5 votes. Pears got 6 votes. Apples got 9 more votes than grapes. Which bar graph is correct?",
+          "answer": "Apples 14, Pears 6, Grapes 5",
+          "wrong": [
+            {
+              "option": "Apples 9, Pears 6, Grapes 5",
+              "text": "In this graph the apples bar ends at 9, but apples got 14 votes. Apples: 5 + 9 = 14."
+            },
+            {
+              "option": "Apples 14, Pears 6, Grapes 4",
+              "text": "In this graph the grapes bar ends at 4, but grapes got 5 votes. Apples: 5 + 9 = 14."
+            },
+            {
+              "option": "Apples 5, Pears 6, Grapes 14",
+              "text": "In this graph the apples bar ends at 5, but apples got 14 votes. Apples: 5 + 9 = 14."
+            }
+          ],
+          "right": "Apples 14, Pears 6, Grapes 5. Every bar ends at its number. Apples: 5 + 9 = 14.",
+          "optionPics": {
+            "Apples 14, Pears 6, Grapes 5": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Pears",
+                "Grapes"
+              ],
+              "vals": [
+                14,
+                6,
+                5
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 9, Pears 6, Grapes 5": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Pears",
+                "Grapes"
+              ],
+              "vals": [
+                9,
+                6,
+                5
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 14, Pears 6, Grapes 4": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Pears",
+                "Grapes"
+              ],
+              "vals": [
+                14,
+                6,
+                4
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 5, Pears 6, Grapes 14": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Pears",
+                "Grapes"
+              ],
+              "vals": [
+                5,
+                6,
+                14
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "35 children voted. Plums got 15 votes. Peaches got 13 votes. The rest voted for apples. Which bar graph is correct?",
+          "answer": "Apples 7, Peaches 13, Plums 15",
+          "wrong": [
+            {
+              "option": "Apples 8, Peaches 13, Plums 15",
+              "text": "In this graph the apples bar ends at 8, but apples got 7 votes. Apples: 35 − 15 − 13 = 7."
+            },
+            {
+              "option": "Apples 7, Peaches 15, Plums 15",
+              "text": "In this graph the peaches bar ends at 15, but peaches got 13 votes. Apples: 35 − 15 − 13 = 7."
+            },
+            {
+              "option": "Apples 7, Peaches 14, Plums 15",
+              "text": "In this graph the peaches bar ends at 14, but peaches got 13 votes. Apples: 35 − 15 − 13 = 7."
+            }
+          ],
+          "right": "Apples 7, Peaches 13, Plums 15. Every bar ends at its number. Apples: 35 − 15 − 13 = 7.",
+          "optionPics": {
+            "Apples 7, Peaches 13, Plums 15": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Peaches",
+                "Plums"
+              ],
+              "vals": [
+                7,
+                13,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 8, Peaches 13, Plums 15": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Peaches",
+                "Plums"
+              ],
+              "vals": [
+                8,
+                13,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 7, Peaches 15, Plums 15": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Peaches",
+                "Plums"
+              ],
+              "vals": [
+                7,
+                15,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Apples 7, Peaches 14, Plums 15": {
+              "kind": "bars",
+              "labels": [
+                "Apples",
+                "Peaches",
+                "Plums"
+              ],
+              "vals": [
+                7,
+                14,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Fish got 3 votes. Cats got 12 more votes than fish. Birds got 11 fewer votes than cats. Which bar graph is correct?",
+          "answer": "Birds 4, Fish 3, Cats 15",
+          "wrong": [
+            {
+              "option": "Birds 4, Fish 5, Cats 15",
+              "text": "In this graph the fish bar ends at 5, but fish got 3 votes. Cats: 3 + 12 = 15. Birds: 15 − 11 = 4."
+            },
+            {
+              "option": "Birds 4, Fish 1, Cats 15",
+              "text": "In this graph the fish bar ends at 1, but fish got 3 votes. Cats: 3 + 12 = 15. Birds: 15 − 11 = 4."
+            },
+            {
+              "option": "Birds 5, Fish 3, Cats 15",
+              "text": "In this graph the birds bar ends at 5, but birds got 4 votes. Cats: 3 + 12 = 15. Birds: 15 − 11 = 4."
+            }
+          ],
+          "right": "Birds 4, Fish 3, Cats 15. Every bar ends at its number. Cats: 3 + 12 = 15. Birds: 15 − 11 = 4.",
+          "optionPics": {
+            "Birds 4, Fish 3, Cats 15": {
+              "kind": "bars",
+              "labels": [
+                "Birds",
+                "Fish",
+                "Cats"
+              ],
+              "vals": [
+                4,
+                3,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Birds 4, Fish 5, Cats 15": {
+              "kind": "bars",
+              "labels": [
+                "Birds",
+                "Fish",
+                "Cats"
+              ],
+              "vals": [
+                4,
+                5,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Birds 4, Fish 1, Cats 15": {
+              "kind": "bars",
+              "labels": [
+                "Birds",
+                "Fish",
+                "Cats"
+              ],
+              "vals": [
+                4,
+                1,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Birds 5, Fish 3, Cats 15": {
+              "kind": "bars",
+              "labels": [
+                "Birds",
+                "Fish",
+                "Cats"
+              ],
+              "vals": [
+                5,
+                3,
+                15
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Biking got 9 votes. Tennis got 4 fewer votes than biking. Swimming got as many votes as biking and tennis together. Which bar graph is correct?",
+          "answer": "Tennis 5, Swimming 14, Biking 9",
+          "wrong": [
+            {
+              "option": "Tennis 3, Swimming 14, Biking 9",
+              "text": "In this graph the tennis bar ends at 3, but tennis got 5 votes. Tennis: 9 − 4 = 5. Swimming: 9 + 5 = 14."
+            },
+            {
+              "option": "Tennis 5, Swimming 9, Biking 9",
+              "text": "In this graph the swimming bar ends at 9, but swimming got 14 votes. Tennis: 9 − 4 = 5. Swimming: 9 + 5 = 14."
+            },
+            {
+              "option": "Tennis 5, Swimming 4, Biking 9",
+              "text": "In this graph the swimming bar ends at 4, but swimming got 14 votes. Tennis: 9 − 4 = 5. Swimming: 9 + 5 = 14."
+            }
+          ],
+          "right": "Tennis 5, Swimming 14, Biking 9. Every bar ends at its number. Tennis: 9 − 4 = 5. Swimming: 9 + 5 = 14.",
+          "optionPics": {
+            "Tennis 5, Swimming 14, Biking 9": {
+              "kind": "bars",
+              "labels": [
+                "Tennis",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                14,
+                9
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Tennis 3, Swimming 14, Biking 9": {
+              "kind": "bars",
+              "labels": [
+                "Tennis",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                3,
+                14,
+                9
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Tennis 5, Swimming 9, Biking 9": {
+              "kind": "bars",
+              "labels": [
+                "Tennis",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                9,
+                9
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            },
+            "Tennis 5, Swimming 4, Biking 9": {
+              "kind": "bars",
+              "labels": [
+                "Tennis",
+                "Swimming",
+                "Biking"
+              ],
+              "vals": [
+                5,
+                4,
+                9
+              ],
+              "max": 16,
+              "by": 2,
+              "across": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

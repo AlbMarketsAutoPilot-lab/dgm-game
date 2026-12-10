@@ -1,0 +1,248 @@
+{
+  "id": "g2-15.1.1",
+  "number": "15.1.1",
+  "name": "Interpret line plots",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Line plots",
+      "text": "A line plot shows measured lengths. The number line holds the lengths, and each X is one thing measured, over its length. Count the X's over a number to see how many things have that length; count every X for how many in all."
+    },
+    {
+      "heading": "Questions about a line plot",
+      "text": "The most common length has the tallest column. Longer than a length: add the X's to its right, not the ones over it; shorter: to its left. The first and last X's are the shortest and longest (not the ends of the line): subtract them to compare. Two groups: add each, then compare."
+    },
+    {
+      "heading": "Example",
+      "text": "Shoes of 20 to 25 centimeters with 2, 4, 3, 1, 0 and 2 X's: **12 shoes in all**, and the tallest column is over 22. Longer than 22: the X's over 23 and 25, **3 shoes**. The first X is over 20 and the last over 25: **5 centimeters apart**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the lengths of Mei's crayons. How many crayons are 8 centimeters long?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is the column over 9. Find 8 under the line and count the X's over it: 2."
+            },
+            {
+              "option": "8",
+              "text": "8 is the length, not how many. Find 8 under the line and count the X's over it: 2."
+            },
+            {
+              "option": "12",
+              "text": "That is every crayon on the plot. Find 8 under the line and count the X's over it: 2."
+            }
+          ],
+          "right": "2. Find 8 under the line and count the X's over it: 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 6,
+            "to": 11,
+            "xs": [
+              5,
+              2,
+              2,
+              0,
+              2,
+              1
+            ],
+            "unit": "cm"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the lengths of Tao's leaves. Which length do the most leaves have?",
+          "answer": "11 inches",
+          "wrong": [
+            {
+              "option": "10 inches",
+              "text": "Over 10 there are only 3 X's. The tallest column of X's is over 11: 4 leaves."
+            },
+            {
+              "option": "9 inches",
+              "text": "Over 9 there are only 2 X's. The tallest column of X's is over 11: 4 leaves."
+            },
+            {
+              "option": "6 inches",
+              "text": "Over 6 there is only 1 X. The tallest column of X's is over 11: 4 leaves."
+            }
+          ],
+          "right": "11 inches. The tallest column of X's is over 11: 4 leaves.",
+          "pic": {
+            "kind": "lplot",
+            "from": 6,
+            "to": 11,
+            "xs": [
+              1,
+              1,
+              0,
+              2,
+              3,
+              4
+            ],
+            "unit": "in"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the lengths of Ana's shells. How many shells did Ana measure in all?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That counts the lengths on the line, not the X's. Each X is one shell: 2 + 4 + 5 + 1 + 4 + 1 = 17."
+            },
+            {
+              "option": "9",
+              "text": "9 is the last number on the line. Each X is one shell: 2 + 4 + 5 + 1 + 4 + 1 = 17."
+            },
+            {
+              "option": "14",
+              "text": "The X's over the first and last lengths count too. Each X is one shell: 2 + 4 + 5 + 1 + 4 + 1 = 17."
+            }
+          ],
+          "right": "17. Each X is one shell: 2 + 4 + 5 + 1 + 4 + 1 = 17.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 3,
+            "to": 9,
+            "xs": [
+              2,
+              4,
+              5,
+              1,
+              4,
+              0,
+              1
+            ],
+            "unit": "in"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the lengths of Tao's leaves. How many leaves are longer than 6 inches?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The leaves of 6 inches are not longer than 6. Add the X's to the right of 6: 3 + 5 = 8."
+            },
+            {
+              "option": "7",
+              "text": "That counts the shorter ones, to the left of 6. Add the X's to the right of 6: 3 + 5 = 8."
+            },
+            {
+              "option": "3",
+              "text": "The column over 9 counts too. Add the X's to the right of 6: 3 + 5 = 8."
+            }
+          ],
+          "right": "8. Add the X's to the right of 6: 3 + 5 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 3,
+            "to": 9,
+            "xs": [
+              4,
+              3,
+              0,
+              1,
+              0,
+              3,
+              5
+            ],
+            "unit": "in"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the lengths of Kai's crayons. How many centimeters longer is the longest crayon than the shortest crayon?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That compares how many X's, not the lengths. The shortest X is over 5 and the longest over 12: 12 − 5 = 7."
+            },
+            {
+              "option": "12",
+              "text": "12 is the longest length; take the shortest away. The shortest X is over 5 and the longest over 12: 12 − 5 = 7."
+            },
+            {
+              "option": "6",
+              "text": "That counts the lengths with X's. The shortest X is over 5 and the longest over 12: 12 − 5 = 7."
+            }
+          ],
+          "right": "7. The shortest X is over 5 and the longest over 12: 12 − 5 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 5,
+            "to": 12,
+            "xs": [
+              3,
+              3,
+              0,
+              4,
+              5,
+              1,
+              0,
+              1
+            ],
+            "unit": "cm"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the lengths of Tao's leaves. How many more leaves are shorter than 6 inches than are longer than 6 inches?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "That is only the shorter ones. Shorter than 6: 13. Longer than 6: 5. Then compare: 13 − 5 = 8."
+            },
+            {
+              "option": "18",
+              "text": "Compare the two groups; do not add them. Shorter than 6: 13. Longer than 6: 5. Then compare: 13 − 5 = 8."
+            },
+            {
+              "option": "5",
+              "text": "That is only the longer ones. Shorter than 6: 13. Longer than 6: 5. Then compare: 13 − 5 = 8."
+            }
+          ],
+          "right": "8. Shorter than 6: 13. Longer than 6: 5. Then compare: 13 − 5 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lplot",
+            "from": 3,
+            "to": 10,
+            "xs": [
+              5,
+              4,
+              4,
+              1,
+              0,
+              0,
+              2,
+              3
+            ],
+            "unit": "in"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": "g2-15.5.1",
+  "number": "15.5.1",
+  "name": "Interpret bar graphs I",
+  "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar graphs",
+      "text": "A bar graph has one bar for each kind; read where the bar ends on the scale. When the scale counts by 2, a bar ending halfway between two numbers shows the odd number between them."
+    },
+    {
+      "heading": "Questions about data",
+      "text": "In all: add every row or bar. How many more or fewer: take the smaller from the bigger. Did not vote for one kind: add all the others. The most or fewest: the longest or shortest row or bar."
+    },
+    {
+      "heading": "Example",
+      "text": "Kites 21, boats 14 and drums 17: **52 votes in all**, kites got **7 more votes than boats**, and **35 children did not vote for drums**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows how the class voted for a favorite sport. How many children voted for swimming?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is for another sport. The swimming bar ends at 5."
+            },
+            {
+              "option": "4",
+              "text": "4 is for another sport. The swimming bar ends at 5."
+            },
+            {
+              "option": "7",
+              "text": "7 is for another sport. The swimming bar ends at 5."
+            }
+          ],
+          "right": "5. The swimming bar ends at 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Biking",
+              "Tennis",
+              "Running",
+              "Swimming"
+            ],
+            "vals": [
+              4,
+              7,
+              8,
+              5
+            ],
+            "max": 10,
+            "by": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows how the class voted for a favorite fruit. Which fruit got the most votes?",
+          "answer": "Grapes",
+          "wrong": [
+            {
+              "option": "Pears",
+              "text": "Pears got 2 votes. Pears 2, peaches 5, grapes 8 and apples 4: the most is 8, grapes."
+            },
+            {
+              "option": "Peaches",
+              "text": "Peaches got 5 votes. Pears 2, peaches 5, grapes 8 and apples 4: the most is 8, grapes."
+            },
+            {
+              "option": "Apples",
+              "text": "Apples got 4 votes. Pears 2, peaches 5, grapes 8 and apples 4: the most is 8, grapes."
+            }
+          ],
+          "right": "Grapes. Pears 2, peaches 5, grapes 8 and apples 4: the most is 8, grapes.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Pears",
+              "Peaches",
+              "Grapes",
+              "Apples"
+            ],
+            "vals": [
+              2,
+              5,
+              8,
+              4
+            ],
+            "max": 10,
+            "by": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows how the class voted for a favorite fruit. How many children voted in all?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "The votes for peaches count too. Add every bar: 4 + 6 + 7 + 5 = 22."
+            },
+            {
+              "option": "4",
+              "text": "That counts the kinds, not the votes. Add every bar: 4 + 6 + 7 + 5 = 22."
+            },
+            {
+              "option": "7",
+              "text": "That is only the biggest. Add every bar: 4 + 6 + 7 + 5 = 22."
+            }
+          ],
+          "right": "22. Add every bar: 4 + 6 + 7 + 5 = 22.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Peaches",
+              "Plums",
+              "Grapes",
+              "Pears"
+            ],
+            "vals": [
+              4,
+              6,
+              7,
+              5
+            ],
+            "max": 10,
+            "by": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows how the class voted for a favorite pet. How many more children voted for cats than for dogs?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Compare; do not add. Cats 14, dogs 10: 14 − 10 = 4."
+            },
+            {
+              "option": "14",
+              "text": "That is all the cats. Cats 14, dogs 10: 14 − 10 = 4."
+            },
+            {
+              "option": "10",
+              "text": "That is all the dogs. Cats 14, dogs 10: 14 − 10 = 4."
+            }
+          ],
+          "right": "4. Cats 14, dogs 10: 14 − 10 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Dogs",
+              "Rabbits",
+              "Birds",
+              "Cats"
+            ],
+            "vals": [
+              10,
+              13,
+              5,
+              14
+            ],
+            "max": 16,
+            "by": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows how the class voted for a favorite pet. How many children did not vote for birds?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 did vote for birds. Add the others: 16 + 18 + 6 = 40."
+            },
+            {
+              "option": "45",
+              "text": "That is every child. Add the others: 16 + 18 + 6 = 40."
+            },
+            {
+              "option": "24",
+              "text": "Add all the others. Add the others: 16 + 18 + 6 = 40."
+            }
+          ],
+          "right": "40. Add the others: 16 + 18 + 6 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Cats",
+              "Dogs",
+              "Fish",
+              "Birds"
+            ],
+            "vals": [
+              16,
+              18,
+              6,
+              5
+            ],
+            "max": 20,
+            "by": 2,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows how the class voted for a favorite fruit. How many fewer children voted for pears than for grapes?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "Compare; do not add. Grapes 19, pears 15: 19 − 15 = 4."
+            },
+            {
+              "option": "19",
+              "text": "That is all the grapes. Grapes 19, pears 15: 19 − 15 = 4."
+            },
+            {
+              "option": "15",
+              "text": "That is all the pears. Grapes 19, pears 15: 19 − 15 = 4."
+            }
+          ],
+          "right": "4. Grapes 19, pears 15: 19 − 15 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Grapes",
+              "Plums"
+            ],
+            "vals": [
+              7,
+              15,
+              19,
+              6
+            ],
+            "max": 20,
+            "by": 2,
+            "across": true
+          }
+        }
+      ]
+    }
+  ]
+}
