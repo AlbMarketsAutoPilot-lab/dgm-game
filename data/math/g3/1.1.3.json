@@ -1,0 +1,154 @@
+{
+  "id": "g3-1.1.3",
+  "number": "1.1.3",
+  "name": "Use equal groups to solve multiplication word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal-group stories",
+      "text": "Find how many groups and how many in each. Multiply them: groups × how many in each. Then read on: is there a second step? Some more are given, some go away, each group grows, or two people's groups are put together."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop has 11 boxes of 12 cups: **11 × 12 = 132 cups**. 12 cups break: **120 cups are left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop has 3 plates. Each plate holds 8 dumplings. How many dumplings does the shop have?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Equal groups: multiply, do not add. 3 plates of 8: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "16",
+              "text": "One plate was missed. 3 plates of 8: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "32",
+              "text": "There are 3 plates, not 4. 3 plates of 8: 3 × 8 = 24 (8, 16, 24)."
+            }
+          ],
+          "right": "24. 3 plates of 8: 3 × 8 = 24 (8, 16, 24).",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam fills 8 nets with 7 balls in each. Which multiplication finds how many balls there are?",
+          "answer": "8 × 7",
+          "wrong": [
+            {
+              "option": "8 + 7",
+              "text": "Equal groups: multiply, do not add. 8 nets with 7 in each: 8 groups of 7, 8 × 7 = 56."
+            },
+            {
+              "option": "7 × 7",
+              "text": "There are 8 nets, not 7. 8 nets with 7 in each: 8 groups of 7, 8 × 7 = 56."
+            },
+            {
+              "option": "9 × 7",
+              "text": "There are 8 nets, not 9. 8 nets with 7 in each: 8 groups of 7, 8 × 7 = 56."
+            }
+          ],
+          "right": "8 × 7. 8 nets with 7 in each: 8 groups of 7, 8 × 7 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea buys 4 packs of 10 cards. A friend gives Lea 6 more cards. How many cards does Lea have now?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The 6 more cards count too. 4 packs of 10: 4 × 10 = 40. Then 40 + 6 = 46."
+            },
+            {
+              "option": "20",
+              "text": "Multiply the packs by 10 first. 4 packs of 10: 4 × 10 = 40. Then 40 + 6 = 46."
+            },
+            {
+              "option": "50",
+              "text": "The 6 cards are not a full pack. 4 packs of 10: 4 × 10 = 40. Then 40 + 6 = 46."
+            }
+          ],
+          "right": "46. 4 packs of 10: 4 × 10 = 40. Then 40 + 6 = 46.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One ticket costs 8 dollars. Ana buys 3 tickets. How many dollars does Ana pay?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Each ticket costs 8: multiply, do not add. 3 tickets of 8 dollars: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "16",
+              "text": "That is 2 tickets. 3 tickets of 8 dollars: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "8",
+              "text": "That is one ticket. 3 tickets of 8 dollars: 3 × 8 = 24 (8, 16, 24)."
+            }
+          ],
+          "right": "24. 3 tickets of 8 dollars: 3 × 8 = 24 (8, 16, 24).",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 6 teams with 5 players on each team. 8 players go home. How many players are still at the game?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "8 players went home. 6 teams of 5: 6 × 5 = 30. Then 30 − 8 = 22."
+            },
+            {
+              "option": "38",
+              "text": "The players go home: take them away. 6 teams of 5: 6 × 5 = 30. Then 30 − 8 = 22."
+            },
+            {
+              "option": "25",
+              "text": "8 players go, not a whole team. 6 teams of 5: 6 × 5 = 30. Then 30 − 8 = 22."
+            }
+          ],
+          "right": "22. 6 teams of 5: 6 × 5 = 30. Then 30 − 8 = 22.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 3 shelves of 6 books. Ana has 4 shelves of 8 books. How many books do they have in all?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is only Lea's books. Lea: 3 × 6 = 18. Ana: 4 × 8 = 32. 18 + 32 = 50."
+            },
+            {
+              "option": "51",
+              "text": "Too many by 1. Lea: 3 × 6 = 18. Ana: 4 × 8 = 32. 18 + 32 = 50."
+            },
+            {
+              "option": "52",
+              "text": "Too many by 2. Lea: 3 × 6 = 18. Ana: 4 × 8 = 32. 18 + 32 = 50."
+            }
+          ],
+          "right": "50. Lea: 3 × 6 = 18. Ana: 4 × 8 = 32. 18 + 32 = 50.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

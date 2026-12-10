@@ -1,0 +1,151 @@
+{
+  "id": "g3-1.1.4",
+  "number": "1.1.4",
+  "name": "Relate addition and multiplication",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding and multiplying",
+      "text": "Adding the same number again and again is multiplying. Count how many times the number is added: that is the first factor; the number added is the second. 3 × 12 means 3 groups of 12. One group more adds one more of that number; one group less takes one away. A blank before × is how many groups."
+    },
+    {
+      "heading": "Example",
+      "text": "12 + 12 + 12 + 12 + 12 adds 12 five times: **5 × 12**. 4 × 12 and 12 more is also 5 × 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is true?",
+          "answer": "6 + 6 + 6 + 6 = 4 × 6",
+          "wrong": [
+            {
+              "option": "6 + 6 + 6 = 4 × 6",
+              "text": "The left side adds only 3 6s. 4 × 6 is 4 groups of 6: 6 + 6 + 6 + 6, 6 added 4 times."
+            },
+            {
+              "option": "4 + 6 = 4 × 6",
+              "text": "4 + 6 is 10, but 4 × 6 is 24. 4 × 6 is 4 groups of 6: 6 + 6 + 6 + 6, 6 added 4 times."
+            },
+            {
+              "option": "6 + 6 + 6 + 6 + 6 = 4 × 6",
+              "text": "The left side adds 5 6s. 4 × 6 is 4 groups of 6: 6 + 6 + 6 + 6, 6 added 4 times."
+            }
+          ],
+          "right": "6 + 6 + 6 + 6 = 4 × 6. 4 × 6 is 4 groups of 6: 6 + 6 + 6 + 6, 6 added 4 times."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition has the same total as 4 × 10?",
+          "answer": "10 + 10 + 10 + 10",
+          "wrong": [
+            {
+              "option": "4 + 10",
+              "text": "That is 14, not 4 groups of 10. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            },
+            {
+              "option": "10 + 10 + 10",
+              "text": "That is 3 groups, one too few. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            },
+            {
+              "option": "10 + 10 + 10 + 10 + 10",
+              "text": "That is 5 groups, one too many. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            }
+          ],
+          "right": "10 + 10 + 10 + 10. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number goes in the blank? 9 + 9 + 9 + 9 + 9 + 9 = ___ × 9",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Count the 9s again. 9 is added 6 times: 6 groups of 9, 6 × 9 = 54."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 9 is added 6 times: 6 groups of 9, 6 × 9 = 54."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. 9 is added 6 times: 6 groups of 9, 6 × 9 = 54."
+            }
+          ],
+          "right": "6. 9 is added 6 times: 6 groups of 9, 6 × 9 = 54.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 8 + 8 + 8 + 8 + 8 + 8 adds 8 again and again. Which multiplication has the same total?",
+          "answer": "7 × 8",
+          "wrong": [
+            {
+              "option": "6 × 8",
+              "text": "Count the 8s again: there are 7. 8 is added 7 times: 7 groups of 8, 7 × 8 = 56."
+            },
+            {
+              "option": "8 × 8",
+              "text": "8 is added 7 times, not 8 times. 8 is added 7 times: 7 groups of 8, 7 × 8 = 56."
+            },
+            {
+              "option": "7 × 7",
+              "text": "The number added is 8. 8 is added 7 times: 7 groups of 8, 7 × 8 = 56."
+            }
+          ],
+          "right": "7 × 8. 8 is added 7 times: 7 groups of 8, 7 × 8 = 56."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes in the blank? 4 × 7 − 7 = ___ × 7",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "4 groups of 7, one group taken away, leave 3 groups: 28 − 7 = 21 = 3 × 7."
+            },
+            {
+              "option": "4",
+              "text": "The taken group changes the number of groups. 4 groups of 7, one group taken away, leave 3 groups: 28 − 7 = 21 = 3 × 7."
+            },
+            {
+              "option": "21",
+              "text": "21 is the total; the blank is how many groups. 4 groups of 7, one group taken away, leave 3 groups: 28 − 7 = 21 = 3 × 7."
+            }
+          ],
+          "right": "3. 4 groups of 7, one group taken away, leave 3 groups: 28 − 7 = 21 = 3 × 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT the same as 3 × 6?",
+          "answer": "3 + 6",
+          "wrong": [
+            {
+              "option": "6 + 6 + 6",
+              "text": "It is the same: 6 added 3 times = 18. 3 + 6 is 9."
+            },
+            {
+              "option": "2 × 6 + 6",
+              "text": "It is the same: 2 groups of 6 and one more group = 18. 3 + 6 is 9."
+            },
+            {
+              "option": "4 × 6 − 6",
+              "text": "It is the same: 4 groups of 6 and one group taken away = 18. 3 + 6 is 9."
+            }
+          ],
+          "right": "3 + 6. It is 9, but 3 × 6 = 18. × is not +."
+        }
+      ]
+    }
+  ]
+}

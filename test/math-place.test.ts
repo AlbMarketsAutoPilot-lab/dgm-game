@@ -5,13 +5,16 @@
 import { describe, expect, it } from "vitest";
 import { G1 } from "../src/math/g1";
 import { G2 } from "../src/math/g2";
+import { G3 } from "../src/math/g3";
 import { seeded } from "../src/math/gk";
 
 describe("where the right number stands among the 4", () => {
-  for (const [grade, list] of [["Grade 1", G1], ["Grade 2", G2]] as const) {
+  for (const [grade, list] of [["Grade 1", G1], ["Grade 2", G2], ["Grade 3", G3]] as const) {
     it(`${grade}: each of the 4 places holds the right number in 20% to 30% of number questions`, () => {
       const place = [0, 0, 0, 0];
-      for (const c of list) for (let s = 1; s <= 5; s++) for (const q of c.quiz(seeded(s))) {
+      // a grade with few chapters yet gets more seeds, so that it has enough number questions
+      const seeds = Math.max(5, Math.ceil(1200 / list.length));
+      for (const c of list) for (let s = 1; s <= seeds; s++) for (const q of c.quiz(seeded(s))) {
         const o = [q.answer, ...q.wrong.map((w) => w.option)];
         if (o.every((x) => /^\d+$/.test(x))) place[o.map(Number).sort((a, b) => a - b).indexOf(Number(q.answer))]++;
       }

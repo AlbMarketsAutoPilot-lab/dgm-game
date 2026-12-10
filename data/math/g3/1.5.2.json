@@ -1,0 +1,154 @@
+{
+  "id": "g3-1.5.2",
+  "number": "1.5.2",
+  "name": "Division word problems: how many equal groups?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How many groups?",
+      "text": "Division also finds how many groups: the whole ÷ the size of each group. Count by the group size until you reach the whole. Two steps: find the whole first (crates of pears, eggs that are left, boys and girls), then make the groups."
+    },
+    {
+      "heading": "Example",
+      "text": "132 children in teams of 11: 11, 22, 33 … 132, so **12 teams**. 2 crates of 66 apples in bags of 12: 132 ÷ 12, **11 bags**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "42 players are split into teams of 6. How many teams are there?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many on each team. Teams of 6: 6, 12, 18, 24, 30, 36, 42, so 7 teams. 42 ÷ 6 = 7."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 2. Teams of 6: 6, 12, 18, 24, 30, 36, 42, so 7 teams. 42 ÷ 6 = 7."
+            },
+            {
+              "option": "36",
+              "text": "Make teams; do not take 6 away. Teams of 6: 6, 12, 18, 24, 30, 36, 42, so 7 teams. 42 ÷ 6 = 7."
+            }
+          ],
+          "right": "7. Teams of 6: 6, 12, 18, 24, 30, 36, 42, so 7 teams. 42 ÷ 6 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "60 people take boats. Each boat takes 10 people. Which division finds how many boats are needed?",
+          "answer": "60 ÷ 10",
+          "wrong": [
+            {
+              "option": "60 − 10",
+              "text": "That fills only one boat. Groups of 10 out of 60: 60 ÷ 10 = 6 boats."
+            },
+            {
+              "option": "60 × 10",
+              "text": "× makes more, not groups. Groups of 10 out of 60: 60 ÷ 10 = 6 boats."
+            },
+            {
+              "option": "60 + 10",
+              "text": "Make groups; do not add. Groups of 10 out of 60: 60 ÷ 10 = 6 boats."
+            }
+          ],
+          "right": "60 ÷ 10. Groups of 10 out of 60: 60 ÷ 10 = 6 boats."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A farm picks 5 crates of 8 pears. The pears are packed into bags of 10. How many bags are filled?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. 5 × 8 = 40 pears. Bags of 10: 40 ÷ 10 = 4, because 4 × 10 = 40."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. 5 × 8 = 40 pears. Bags of 10: 40 ÷ 10 = 4, because 4 × 10 = 40."
+            },
+            {
+              "option": "40",
+              "text": "That is all the pears. 5 × 8 = 40 pears. Bags of 10: 40 ÷ 10 = 4, because 4 × 10 = 40."
+            }
+          ],
+          "right": "4. 5 × 8 = 40 pears. Bags of 10: 40 ÷ 10 = 4, because 4 × 10 = 40.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box has 50 eggs. 2 eggs break. The rest go into cartons of 8. How many cartons are filled?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "48 eggs are left; put them in cartons. 50 − 2 = 48 eggs. Cartons of 8: 48 ÷ 8 = 6."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many go in each carton. 50 − 2 = 48 eggs. Cartons of 8: 48 ÷ 8 = 6."
+            },
+            {
+              "option": "7",
+              "text": "Too many by 1. 50 − 2 = 48 eggs. Cartons of 8: 48 ÷ 8 = 6."
+            }
+          ],
+          "right": "6. 50 − 2 = 48 eggs. Cartons of 8: 48 ÷ 8 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "60 cards can go in packs of 5 or in packs of 10. How many more packs are there with packs of 5?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Compare the packs, not the pack sizes. 60 ÷ 5 = 12 packs and 60 ÷ 10 = 6 packs: 12 − 6 = 6. Smaller packs, more of them."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 60 ÷ 5 = 12 packs and 60 ÷ 10 = 6 packs: 12 − 6 = 6. Smaller packs, more of them."
+            },
+            {
+              "option": "12",
+              "text": "That is the packs of 5 only. 60 ÷ 5 = 12 packs and 60 ÷ 10 = 6 packs: 12 − 6 = 6. Smaller packs, more of them."
+            }
+          ],
+          "right": "6. 60 ÷ 5 = 12 packs and 60 ÷ 10 = 6 packs: 12 − 6 = 6. Smaller packs, more of them.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A class has 22 boys and 6 girls. They make teams of 4. How many teams are there?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The girls make teams too. 22 + 6 = 28 children. Teams of 4: 28 ÷ 4 = 7."
+            },
+            {
+              "option": "4",
+              "text": "4 is how many on each team. 22 + 6 = 28 children. Teams of 4: 28 ÷ 4 = 7."
+            },
+            {
+              "option": "6",
+              "text": "Too few by 1. 22 + 6 = 28 children. Teams of 4: 28 ÷ 4 = 7."
+            }
+          ],
+          "right": "7. 22 + 6 = 28 children. Teams of 4: 28 ÷ 4 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

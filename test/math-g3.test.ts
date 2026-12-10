@@ -1,0 +1,277 @@
+// Math mode M9: every Grade 3 chapter (src/math/g3.ts, one file per Topic in src/math/g3/). Set 1 in its file is the
+// generator with seed 1; thousands of quizzes per chapter of the newest Topic are checked: 2 easy, 2 medium, 2 hard; 4
+// different answers, exactly one right, worked out here again from the question's numbers, words and picture; no voice
+// at all (children read); nothing Grade 2 or Grade 1 asks with the same numbers (pedagogical rule 2).
+import { appendFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
+import { NOUN, seeded } from "../src/math/gk";
+import { G1 } from "../src/math/g1";
+import { G2 } from "../src/math/g2";
+import { G3 } from "../src/math/g3";
+import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
+import type { CountPic } from "../src/render/art-count";
+
+const N = (x: string) => Number(x);
+const sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
+const bag = (l: number[]) => [...l].sort((x, y) => x - y).join();
+/** The value of "5 × 9 + 9", "72 ÷ 8", "56 − 8 − 8" (× and ÷ before + and −). */
+const val = (s: string): number => {
+  const t = s.trim().split(" "); let total = 0, sign = 1, term = N(t[0]);
+  expect(Number.isFinite(term), s).toBe(true);
+  for (let i = 1; i < t.length; i += 2) {
+    const op = t[i], x = N(t[i + 1]); expect(["+", "−", "×", "÷"], s).toContain(op); expect(Number.isFinite(x), s).toBe(true);
+    if (op === "×") term *= x; else if (op === "÷") term /= x; else { total += sign * term; sign = op === "+" ? 1 : -1; term = x; }
+  }
+  return total + sign * term;
+};
+const holds = (eq: string) => { const p = eq.split(" = "); return p.length === 2 && val(p[0]) === val(p[1]); };
+const fill = (eq: string, x: number) => eq.split("___").join(String(x));
+/** The products of a sentence "a × b = s": its two factors. */
+const factors = (eq: string) => { const m = /^(\d+) × (\d+) = (\d+)$/.exec(eq); return m ? [N(m[1]), N(m[2])] : null; };
+const THING = new Map(Object.entries(NOUN).map(([t, [, pl]]) => [pl, t]));
+
+/** What a picture shows, from its data. */
+const grpOf = (p: CountPic | undefined) => { if (p?.kind !== "groups") throw new Error("no trays"); return { t: p.t, sizes: p.sizes, k: p.sizes.length, n: p.sizes[0], equal: p.sizes.every((z) => z === p.sizes[0]), loose: p.loose ?? 0 }; };
+const arrOf = (p: CountPic | undefined) => { if (p?.kind !== "array") throw new Error("no array"); return { t: p.t, r: p.rows, c: p.cols, cover: p.cover ?? 0 }; };
+const lineOf = (p: CountPic | undefined) => { if (p?.kind !== "nline") throw new Error("no number line"); const n = p.steps[0]; expect(p.steps.every((x) => x === n)).toBe(true); return { start: p.start, n, k: p.steps.length, end: p.start + sum(p.steps), shown: !!p.end }; };
+/** The things a plural word names in a picture of trays or an array. */
+const thingIs = (p: CountPic | undefined, pl: string) => { expect(THING.get(pl), pl).toBeDefined(); expect((p as { t: string }).t).toBe(THING.get(pl)); };
+
+/** Topic 1: Understand Multiplication and Division of Whole Numbers. */
+function checkT1(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 200, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const eqG = () => { const g = grpOf(p); expect(g.equal, Q).toBe(true); return g; };
+  const R: [RegExp, (m: number[], w: string[]) => boolean][] = [
+    // ---- equal groups ----
+    [/^How many trays are there, and how many (\w+) are on each tray\?$/, (_, [t]) => { const g = eqG(); thingIs(p, t); return exactlyOne((o) => o === `${g.k} trays of ${g.n}`); }],
+    [/^How many (\w+) are on the trays in all\? Count by (\d+)s\.$/, ([, n], [t]) => { const g = eqG(); thingIs(p, t); expect(g.n).toBe(n); return is(g.k * g.n); }],
+    [/^How many (\w+) are there in all, on the trays and below them\?$/, (_, [t]) => { const g = eqG(); thingIs(p, t); expect(g.loose).toBeGreaterThan(0); return is(g.k * g.n + g.loose); }],
+    [/^(\w+) counts by (\d+)s: (\d+), (\d+), (\d+), … and stops at (\d+)\. How many groups of \2 has \1 counted\?$/, ([, n, a, b, c, s]) => { expect([a, b, c]).toEqual([n, 2 * n, 3 * n]); expect(s % n).toBe(0); return is(s / n); }],
+    [/^\w+ has (\d+) ([\w ]+) of (\d+) ([\w ]+) and (\d+) more \2 of \3 \4\. How many \4 are there in all\?$/, ([a, , n, , b]) => is((a + b) * n)],
+    [/^(\d+) \w+ hold (\d+) [\w ]+ each\. Then 1 more [\w ]+ goes on each \w+\. How many [\w ]+ are there now\?$/, ([k, n]) => is(k * (n + 1))],
+    [/^How many (\w+) are on all the trays\?$/, (_, [t]) => { const g = grpOf(p); thingIs(p, t); expect(g.equal).toBe(false); return is(sum(g.sizes)); }],
+    [/^Each tray holds (\d+) (\w+)\. How many \2 are on (\d+) trays\? Use the picture\.$/, ([n, , k], [, t]) => { const g = eqG(); thingIs(p, t); expect([g.k, g.n]).toEqual([k, n]); return is(k * n); }],
+    [/^(\w+) needs (\d+) (\w+)\. The trays hold \1's \3 now\. How many more \3 does \1 need\?$/, ([, need], [, , t]) => { const g = eqG(); thingIs(p, t); return is(need - g.k * g.n); }],
+    // ---- addition and multiplication ----
+    [/^The trays show (.+)\. Which multiplication is the same\?$/, (_, [e]) => { const g = eqG(); const tt = e.split(" + ").map(N); expect(tt).toEqual(Array(g.k).fill(g.n)); return exactlyOne((o) => o === `${g.k} × ${g.n}`); }],
+    [/^(.+) adds (\d+) again and again\. Which multiplication has the same total\?$/, ([, n], [e]) => { const tt = e.split(" + ").map(N); expect(tt.every((x) => x === n)).toBe(true); return exactlyOne((o) => o === `${tt.length} × ${n}`); }],
+    [/^Which addition has the same total as (\d+) × (\d+)\?$/, ([k, n]) => exactlyOne((o) => val(o) === k * n && o.split(" + ").every((x) => N(x) === n))],
+    [/^(.+) = (\d+)\. Use it to find (\d+) × (\d+)\.$/, ([, s, a, b], [e]) => { expect(val(e)).toBe(s); return is(a * b); }],
+    [/^\w+ adds (\d+) again and again: \1 \+ \1 \+ … = (\d+)\. Which multiplication sentence shows it\?$/, ([n, s]) => exactlyOne((o) => holds(o) && /^\d+ × (\d+) = (\d+)$/.test(o) && factors(o)![1] === n && val(o.split(" = ")[1]) === s)],
+    [/^Which equation is true\?$/, () => exactlyOne(holds)],
+    [/^Which is NOT the same as (\d+) × (\d+)\?$/, ([k, n]) => exactlyOne((o) => val(o) !== k * n)],
+    // ---- stories with equal groups ----
+    [/^A shop has (\d+) \w+\. Each \w+ holds (\d+) \w+\. How many \w+ does the shop have\?$/, ([k, n]) => is(k * n)],
+    [/^\w+ fills (\d+) \w+ with (\d+) \w+ in each\. Which multiplication finds how many \w+ there are\?$/, ([k, n]) => exactlyOne((o) => o === `${k} × ${n}`)],
+    [/^(\w+) buys (\d+) packs of (\d+) cards\. A friend gives \1 (\d+) more cards\. How many cards does \1 have now\?$/, ([, k, n, e]) => is(k * n + e)],
+    [/^One ticket costs (\d+) dollars\. \w+ buys (\d+) tickets\. How many dollars does \w+ pay\?$/, ([n, k]) => is(n * k)],
+    [/^There are (\d+) teams with (\d+) players on each team\. (\d+) players go home\. How many players are still at the game\?$/, ([k, n, e]) => is(k * n - e)],
+    [/^(\w+) has (\d+) ([\w ]+) of (\d+) ([\w ]+)\. (\w+) has (\d+) \3 of (\d+) \5\. How many \5 do they have in all\?$/, ([, a, , n, , , b, m]) => is(a * n + b * m)],
+    [/^(\w+) has (\d+) boxes of (\d+) crayons\. (\w+) has (\d+) boxes of (\d+) crayons\. How many more crayons does \4 have than \1\?$/, ([, a, n, , b, m]) => { expect([a, b].every((x) => x <= 5)).toBe(true); return is(b * m - a * n); }],
+    // ---- expressions and sentences for groups ----
+    [/^Which expression tells how many (\w+) are on the trays\?$/, (_, [t]) => { const g = eqG(); thingIs(p, t); return exactlyOne((o) => o === `${g.k} × ${g.n}`); }],
+    [/^Which expression means (\d+) groups of (\d+)\?$/, ([k, n]) => exactlyOne((o) => o === `${k} × ${n}`)],
+    [/^Which expression tells how many (\w+) there are in all\?$/, (_, [t]) => {
+      const g = grpOf(p); thingIs(p, t);
+      if (g.loose) { expect(g.equal).toBe(true); return exactlyOne((o) => o === `${g.k} × ${g.n} + ${g.loose}`); }
+      const m = g.sizes[0], a = g.sizes.filter((z) => z === m).length, z = g.sizes[g.k - 1], b = g.k - a; expect(g.sizes).toEqual([...Array(a).fill(m), ...Array(b).fill(z)]);
+      return exactlyOne((o) => o === `${a} × ${m} + ${b} × ${z}`);
+    }],
+    [/^Which expression has the same value as (\d+) × (\d+)\?$/, ([k, n]) => exactlyOne((o) => val(o) === k * n)],
+    [/^Which expression shows the most\?$/, () => { const v = opts.map(val); return exactlyOne((o) => val(o) === Math.max(...v)); }],
+    [/^Which multiplication sentence matches the trays\?$/, () => { const g = eqG(); return exactlyOne((o) => o === `${g.k} × ${g.n} = ${g.k * g.n}`); }],
+    [/^\w+ puts (\d+) photos on each of (\d+) pages\. Which multiplication sentence tells how many photos there are\?$/, ([n, k]) => exactlyOne((o) => o === `${k} × ${n} = ${k * n}`)],
+    [/^There are (\d+) (\w+) in (\d+) equal groups\. Which multiplication sentence tells about them\?$/, ([s, , k]) => { expect(s % k).toBe(0); return exactlyOne((o) => o === `${k} × ${s / k} = ${s}`); }],
+    [/^Which number sentence tells how many (\w+) there are in all\?$/, (_, [t]) => { const g = eqG(); thingIs(p, t); expect(g.loose).toBeGreaterThan(0); return exactlyOne((o) => o === `${g.k} × ${g.n} + ${g.loose} = ${g.k * g.n + g.loose}`); }],
+    [/^(\w+) makes (\d+) groups of (\d+) (\w+)\. Then \1 makes (\d+) more groups of \3\. Which multiplication sentence tells how many \4 \1 has now\?$/, ([, a, n, , b]) => exactlyOne((o) => o === `${a + b} × ${n} = ${(a + b) * n}`)],
+    // ---- number lines ----
+    [/^Which multiplication sentence does the number line show\?$/, () => { const l = lineOf(p); expect([l.start, l.shown]).toEqual([0, true]); return exactlyOne((o) => o === `${l.k} × ${l.n} = ${l.end}`); }],
+    [/^How many jumps are there, and how long is each jump\?$/, () => { const l = lineOf(p); expect(l.start).toBe(0); return exactlyOne((o) => o === `${l.k} jumps of ${l.n}`); }],
+    [/^A frog jumps (\d+) spaces at a time on a number line\. It starts at 0 and lands on (\d+)\. Which multiplication sentence tells about its jumps\?$/, ([n, s]) => { expect(s % n).toBe(0); return exactlyOne((o) => o === `${s / n} × ${n} = ${s}`); }],
+    [/^Each jump is (\d+)\. Which multiplication sentence tells where the jumps end\?$/, ([n]) => { const l = lineOf(p); expect([l.start, l.n, l.shown]).toEqual([0, n, false]); return exactlyOne((o) => o === `${l.k} × ${n} = ${l.end}`); }],
+    [/^A frog makes (\d+) jumps of (\d+) from 0, then 1 more jump of \2\. Which multiplication sentence tells where it lands\?$/, ([k, n]) => exactlyOne((o) => o === `${k + 1} × ${n} = ${(k + 1) * n}`)],
+    [/^What is (\d+) × (\d+)\? Use the number line\.$/, ([k, n]) => { const l = lineOf(p); expect([l.start, l.k, l.n, l.shown]).toEqual([0, k, n, false]); return is(k * n); }],
+    [/^Start at 0 and make (\d+) jumps of (\d+) on a number line\. Where do you land\?$/, ([k, n]) => is(k * n)],
+    [/^On a number line, (\d+) jumps of (\d+) from 0 land on (\d+)\. Where do (\d+) jumps of \2 land\?$/, ([k, n, s, k2]) => { expect(k * n).toBe(s); return is(k2 * n); }],
+    [/^Jumps of (\d+) start at 0\. Which number does a jump land on\?$/, ([n]) => exactlyOne((o) => N(o) > 0 && N(o) % n === 0)],
+    [/^(\w+) makes (\d+) jumps of (\d+) from 0\. (\w+) makes (\d+) jumps of (\d+) from 0\. How much farther does \1 land than \4\?$/, ([, a, n, , b, m]) => is(a * n - b * m)],
+    [/^A frog starts at 0\. It makes (\d+) jumps of (\d+), then (\d+) jumps of (\d+)\. Where does it land\?$/, ([a, n, b, m]) => is(a * n + b * m)],
+    // ---- arrays ----
+    [/^Which multiplication sentence matches the array\?$/, () => { const a = arrOf(p); expect(a.cover).toBe(0); return exactlyOne((o) => o === `${a.r} × ${a.c} = ${a.r * a.c}`); }],
+    [/^The array shows (\d+) × (\d+)\. How many (\w+) are there\?$/, ([r, c], [, , t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.c, a.cover]).toEqual([r, c, 0]); return is(r * c); }],
+    [/^A card hides some rows of (\w+)\. The whole array has (\d+) rows\. Which multiplication sentence tells about the whole array\?$/, ([, r], [t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.cover > 0]).toEqual([r, true]); return exactlyOne((o) => o === `${r} × ${a.c} = ${r * a.c}`); }],
+    [/^\w+ adds 1 more row of (\d+) to the array\. Which multiplication sentence tells about the array now\?$/, ([c]) => { const a = arrOf(p); expect(a.c).toBe(c); return exactlyOne((o) => o === `${a.r + 1} × ${c} = ${(a.r + 1) * c}`); }],
+    [/^An array has (\d+) rows and (\d+) (\w+) in all\. Which multiplication sentence tells about it\?$/, ([r, s]) => { expect(s % r).toBe(0); return exactlyOne((o) => o === `${r} × ${s / r} = ${s}`); }],
+    [/^An array has (\d+) rows of (\d+)\. \w+ splits it into (\d+) rows and (\d+) rows\. Which sentence shows the split\?$/, ([r, c, a, b]) => { expect(a + b).toBe(r); return exactlyOne((o) => o === `${a} × ${c} + ${b} × ${c} = ${r * c}`); }],
+    [/^Which two multiplications tell how many are in the array\?$/, () => { const a = arrOf(p); return exactlyOne((o) => o === `${a.r} × ${a.c}, ${a.c} × ${a.r}`); }],
+    [/^An array shows (\d+) × (\d+) = (\d+)\. Which other multiplication sentence tells about the same array\?$/, ([r, c, s]) => { expect(r * c).toBe(s); return exactlyOne((o) => o === `${c} × ${r} = ${s}`); }],
+    [/^Turn the array so that its rows become columns\. Which multiplication sentence tells about it then\?$/, () => { const a = arrOf(p); return exactlyOne((o) => o === `${a.c} × ${a.r} = ${a.r * a.c}`); }],
+    [/^Which two sentences can tell about one array\?$/, () => exactlyOne((o) => { const [x, y] = o.split(" and "), f = factors(x), g = factors(y); return !!f && !!g && holds(x) && holds(y) && bag(f) === bag(g) && f.join() !== g.join(); })],
+    [/^An array has (\d+) rows of (\d+)\. (\w+) writes (.+)\. (\w+) writes (.+)\. Who is right\?$/, ([r, c], [, , p1, s1, p2, s2]) => {
+      const ok = (s: string) => holds(s) && bag(factors(s) ?? []) === bag([r, c]), a = ok(s1), b = ok(s2);
+      return exactlyOne((o) => o === (a && b ? "Both of them" : a ? `Only ${p1}` : b ? `Only ${p2}` : "Neither of them"));
+    }],
+    [/^\w+ sets out ([\w ]+) in (\d+) rows with (\d+) in each row\. How many \1 are there\?$/, ([, r, c]) => is(r * c)],
+    [/^([\w ]+) are set out in (\d+) rows of (\d+)\. Which multiplication finds how many [\w ]+ there are\?$/, ([, r, c]) => exactlyOne((o) => o === `${r} × ${c}`)],
+    [/^A hall has (\d+) rows of (\d+) chairs\. (\d+) more rows of \2 chairs are added\. How many chairs are there now\?$/, ([r, c, b]) => is((r + b) * c)],
+    [/^A theater has (\d+) rows of (\d+) seats\. (\d+) seats are empty\. How many people sit in the theater\?$/, ([r, c, e]) => is(r * c - e)],
+    [/^(\w+)'s wall has (\d+) rows of (\d+) tiles\. (\w+)'s wall has (\d+) rows of (\d+) tiles\. How many more tiles does \1's wall have\?$/, ([, a, n, , b, m]) => is(a * n - b * m)],
+    [/^A box of eggs has (\d+) rows of (\d+) eggs\. How many eggs are in (\d+) boxes\?$/, ([r, c, b]) => is(r * c * b)],
+    [/^A hall has (\d+) rows of (\d+) chairs\. A second hall is just the same\. How many chairs are in the two halls\?$/, ([r, c]) => is(2 * r * c)],
+    [/^Which expression tells how many (\w+) are in the array\?$/, (_, [t]) => { const a = arrOf(p); thingIs(p, t); return exactlyOne((o) => o === `${a.r} × ${a.c}`); }],
+    [/^The array shows (\d+) × (\d+)\. Which other expression tells how many (\w+) there are\?$/, ([r, c]) => { const a = arrOf(p); expect([a.r, a.c]).toEqual([r, c]); return exactlyOne((o) => o === `${c} × ${r}`); }],
+    [/^A card hides some rows of the array\. It has (\d+) rows in all\. Which expression tells how many (\w+) are in the whole array\?$/, ([r]) => { const a = arrOf(p); expect([a.r, a.cover > 0]).toEqual([r, true]); return exactlyOne((o) => o === `${r} × ${a.c}`); }],
+    [/^Which expression does NOT tell how many (\w+) are in the array\?$/, () => { const a = arrOf(p); return exactlyOne((o) => val(o) !== a.r * a.c); }],
+    [/^An array has (\d+) rows of (\d+)\. Which expression splits it into two smaller arrays\?$/, ([r, c]) => exactlyOne((o) => val(o) === r * c && new RegExp(`^\\d+ × ${c} \\+ \\d+ × ${c}$`).test(o))],
+    [/^Which expression shows an array with 1 more row than (\d+) × (\d+)\?$/, ([r, c]) => exactlyOne((o) => o === `${r + 1} × ${c}`)],
+    [/^Which array shows (\d+) × (\d+)\?$/, ([r, c]) => { for (const o of opts) { const a = arrOf(q.optionPics![o]); expect(o).toBe(`${a.r} rows of ${a.c}`); } return exactlyOne((o) => o === `${r} rows of ${c}`); }],
+    [/^Which array shows (\d+) (\w+) in rows of (\d+)\?$/, ([s, , c]) => { for (const o of opts) { const a = arrOf(q.optionPics![o]); expect(o).toBe(`${a.r} rows of ${a.c}`); } return exactlyOne((o) => { const a = arrOf(q.optionPics![o]); return a.r * a.c === s && a.c === c; }); }],
+    [/^You make an array for (\d+) × (\d+)\. How many rows do you make, and how many go in each row\?$/, ([r, c]) => exactlyOne((o) => o === `${r} rows of ${c}`)],
+    [/^\w+ has (\d+) counters and makes an array of (\d+) rows of (\d+)\. How many counters are left\?$/, ([t, r, c]) => is(t - r * c)],
+    [/^\w+ makes an array with (\d+) counters, (\d+) in each row\. How many rows are there\?$/, ([s, c]) => is(s / c)],
+    [/^Which array can you make with exactly (\d+) counters\?$/, ([s]) => exactlyOne((o) => { const m = /^(\d+) rows of (\d+)$/.exec(o)!; return N(m[1]) * N(m[2]) === s; })],
+    [/^(\w+) makes an array of (\d+) rows of (\d+) counters\. \1 wants (\d+) rows of (\d+)\. How many more counters does \1 need\?$/, ([, r, c, r2, c2]) => is(r2 * c2 - r * c)],
+    [/^Some rows of the (\w+) are under a card\. There are (\d+) rows in all\. How many \1 are there\?$/, ([, r], [t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.cover > 0]).toEqual([r, true]); return is(r * a.c); }],
+    [/^The (\w+) stand in (\d+) rows of (\d+)\. How many \1 are there\? Use the array\.$/, ([, r, c], [t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.c]).toEqual([r, c]); return is(r * c); }],
+    // ---- sharing: how many in each group ----
+    [/^The trays share (\d+) (\w+) equally\. How many \2 does each tray get\?$/, ([s], [, t]) => { const g = eqG(); thingIs(p, t); expect(g.k * g.n).toBe(s); return is(s / g.k); }],
+    [/^What is (\d+) ÷ (\d+)\? Count the (\w+) on one tray\.$/, ([s, k], [, , t]) => { const g = eqG(); thingIs(p, t); expect([g.k, g.k * g.n]).toEqual([k, s]); return is(s / k); }],
+    [/^(\d+) ÷ (\d+) = (\d+)\. Which multiplication checks it\?$/, ([s, k, n]) => { expect(k * n).toBe(s); return exactlyOne((o) => o === `${k} × ${n} = ${s}`); }],
+    [/^The trays share (\d+) (\w+) equally\. Then (\d+) more \2 are shared equally on the same trays\. How many \2 are on each tray now\?$/, ([s, , e]) => { const g = eqG(); expect(g.k * g.n).toBe(s); expect((s + e) % g.k).toBe(0); return is((s + e) / g.k); }],
+    [/^(\d+) (\w+) are shared equally on (\d+) trays, or on (\d+) trays\. How many more \2 does each tray get with \3 trays than with \4 trays\?$/, ([s, , a, b]) => is(s / a - s / b)],
+    [/^There are (\d+) trays with (\d+) (\w+) on each\. All the \3 are shared again, equally, on (\d+) trays\. How many \3 are on each tray now\?$/, ([k, n, , j]) => is((k * n) / j)],
+    [/^Which division sentence tells how many (\w+) each tray gets\?$/, (_, [t]) => { const g = eqG(); thingIs(p, t); return exactlyOne((o) => o === `${g.k * g.n} ÷ ${g.k} = ${g.n}`); }],
+    [/^The trays show (\d+) ÷ ___ = (\d+)\. What number goes in the blank\?$/, ([s, n]) => { const g = eqG(); expect([g.k * g.n, g.n]).toEqual([s, n]); return is(g.k); }],
+    [/^Which division sentence goes with (\d+) × (\d+) = (\d+)\?$/, ([k, n, s]) => exactlyOne((o) => o === `${s} ÷ ${k} = ${n}`)],
+    [/^\w+ packs (\d+) \w+ equally into (\d+) \w+\. Which division sentence tells how many go in each \w+\?$/, ([s, k]) => exactlyOne((o) => o === `${s} ÷ ${k} = ${s / k}`)],
+    [/^Which division sentence is true\?$/, () => exactlyOne(holds)],
+    [/^(\d+) children are split into (\d+) equal teams\. How many children are on each team\?$/, ([s, k]) => is(s / k)],
+    [/^\w+ shares (\d+) photos equally among (\d+) friends\. Which division finds how many photos each friend gets\?$/, ([s, k]) => exactlyOne((o) => o === `${s} ÷ ${k}`)],
+    [/^(\w+) has (\d+) bags of (\d+) marbles\. \1 shares all the marbles equally among (\d+) friends\. How many marbles does each friend get\?$/, ([, a, b, k]) => is((a * b) / k)],
+    [/^A baker makes (\d+) rolls and sells (\d+) of them\. The rest are put equally into (\d+) boxes\. How many rolls are in each box\?$/, ([t, e, k]) => is((t - e) / k)],
+    [/^(\w+) shares (\d+) cards equally among (\d+) friends\. (\w+) shares (\d+) cards equally among (\d+) friends\. How many more cards does each of \1's friends get\?$/, ([, a, x, , b, y]) => is(a / x - b / y)],
+    [/^\w+ and (\d+) friends share (\d+) stickers equally\. How many stickers does each of them get\?$/, ([f, s]) => is(s / (f + 1))],
+    // ---- division and arrays ----
+    [/^The array has (\d+) (\w+) in (\d+) equal rows\. Which division sentence tells how many are in each row\?$/, ([s, , r], [, t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.r * a.c]).toEqual([r, s]); return exactlyOne((o) => o === `${s} ÷ ${r} = ${a.c}`); }],
+    [/^The array has (\d+) (\w+) with (\d+) in each row\. Which division sentence tells how many rows there are\?$/, ([s, , c], [, t]) => { const a = arrOf(p); thingIs(p, t); expect([a.c, a.r * a.c]).toEqual([c, s]); return exactlyOne((o) => o === `${s} ÷ ${c} = ${a.r}`); }],
+    [/^The array shows (\d+) ÷ ___ = (\d+)\. What number goes in the blank\?$/, ([s, c]) => { const a = arrOf(p); expect([a.r * a.c, a.c]).toEqual([s, c]); return is(a.r); }],
+    [/^An array has (\d+) rows of (\d+)\. Which two division sentences tell about it\?$/, ([r, c]) => exactlyOne((o) => o === `${r * c} ÷ ${r} = ${c} and ${r * c} ÷ ${c} = ${r}`)],
+    [/^(\d+) chairs stand in rows of (\d+)\. Which division sentence tells how many rows there are\?$/, ([s, c]) => exactlyOne((o) => o === `${s} ÷ ${c} = ${s / c}`)],
+    [/^Which sentence does NOT tell about an array of (\d+) rows of (\d+)\?$/, ([r, c]) => exactlyOne((o) => !holds(o) || !numsOk(o, r, c))],
+    [/^(\d+) ([\w ]+) are set out in (\d+) equal rows\. How many \2 are in each row\?$/, ([s, , r]) => is(s / r)],
+    [/^(\w+) puts (\d+) ([\w ]+) in rows of (\d+)\. How many rows does \1 make\?$/, ([, s, , c]) => is(s / c)],
+    [/^(\d+) ([\w ]+) are set out in (\d+) equal rows\. Which division sentence tells how many \2 are in each row\?$/, ([s, , r]) => exactlyOne((o) => o === `${s} ÷ ${r} = ${s / r}`)],
+    [/^A hall has (\d+) seats in (\d+) equal rows\. One more row of the same size is added\. How many seats are there now\?$/, ([s, r]) => is(s + s / r)],
+    [/^A wall has (\d+) rows of (\d+) tiles\. \w+ moves all the tiles into rows of (\d+)\. How many rows are there now\?$/, ([r, c, d]) => is((r * c) / d)],
+    [/^(\w+) plants (\d+) trees in (\d+) equal rows\. (\w+) plants (\d+) trees in (\d+) equal rows\. How many more trees are in each of \1's rows than in each of \4's\?$/, ([, a, x, , b, y]) => is(a / x - b / y)],
+    // ---- how many groups: repeated subtraction, stories, arrays, number lines ----
+    [/^(.+) = 0\. How many times is (\d+) taken away\?$/, ([, n], [e]) => { const [s, ...rest] = e.split(" − ").map(N); expect(rest.every((x) => x === n) && s === n * rest.length).toBe(true); return is(rest.length); }],
+    [/^(.+) = 0 shows a division\. Which division sentence is it\?$/, (_, [e]) => { const [s, ...rest] = e.split(" − ").map(N); expect(s).toBe(sum(rest)); return exactlyOne((o) => o === `${s} ÷ ${rest[0]} = ${rest.length}`); }],
+    [/^(\w+) takes away (\d+) again and again, starting at (\d+)\. After (\d+) times, \1 has (\d+) left\. How many more times can \1 take away \2\?$/, ([, n, s, j, at]) => { expect(s - j * n).toBe(at); return is(at / n); }],
+    [/^Which repeated subtraction finds (\d+) ÷ (\d+)\?$/, ([s, n]) => exactlyOne((o) => { const [l, r] = o.split(" = "), [a, ...rest] = l.split(" − ").map(N); return r === "0" && a === s && rest.length > 1 && rest.every((x) => x === n) && holds(o); })],
+    [/^A bag has (\d+) nuts\. Each day \w+ eats (\d+) of them\. After how many days is the bag empty\?$/, ([s, n]) => is(s / n)],
+    [/^(\w+) takes away (\d+) again and again from (\d+) until 0\. (\w+) takes away (\d+) again and again from \3 until 0\. How many more times does \1 take away than \4\?$/, ([, a, s, , b]) => is(s / a - s / b)],
+    [/^(\d+) players are split into teams of (\d+)\. How many teams are there\?$/, ([s, n]) => is(s / n)],
+    [/^(\d+) people take boats\. Each boat takes (\d+) people\. Which division finds how many boats are needed\?$/, ([s, n]) => exactlyOne((o) => o === `${s} ÷ ${n}`)],
+    [/^A farm picks (\d+) crates of (\d+) pears\. The pears are packed into bags of (\d+)\. How many bags are filled\?$/, ([a, b, n]) => is((a * b) / n)],
+    [/^A box has (\d+) eggs\. (\d+) eggs break\. The rest go into cartons of (\d+)\. How many cartons are filled\?$/, ([t, e, n]) => is((t - e) / n)],
+    [/^(\d+) cards can go in packs of (\d+) or in packs of (\d+)\. How many more packs are there with packs of \2\?$/, ([s, a, b]) => is(s / a - s / b)],
+    [/^A class has (\d+) boys and (\d+) girls\. They make teams of (\d+)\. How many teams are there\?$/, ([a, b, n]) => is((a + b) / n)],
+    [/^This array has (\d+) (\w+), (\d+) in each row\. What is \1 ÷ \3\?$/, ([s, , c], [, t]) => { const a = arrOf(p); thingIs(p, t); expect([a.r * a.c, a.c]).toEqual([s, c]); return is(s / c); }],
+    [/^You make an array for (\d+) ÷ (\d+) with \2 rows\. How many counters go in each row\?$/, ([s, r]) => is(s / r)],
+    [/^Which array can be made with (\d+) counters in (\d+) equal rows\?$/, ([s, r]) => exactlyOne((o) => o === `${r} rows of ${s / r}`)],
+    [/^An array for (\d+) ÷ (\d+) has \2 rows\. Which other division sentence does the same array show\?$/, ([s, r]) => exactlyOne((o) => o === `${s} ÷ ${s / r} = ${r}`)],
+    [/^Can (\d+) counters make an array with (\d+) in each row\?$/, ([s, n]) => exactlyOne((o) => o === (s % n ? `No, ${s % n} left over` : `Yes, ${s / n} rows`))],
+    [/^The jumps go from 0 to (\d+)\. What is \1 ÷ (\d+)\?$/, ([s, n]) => { const l = lineOf(p); expect([l.start, l.n, l.end, l.shown]).toEqual([0, n, s, true]); return is(s / n); }],
+    [/^The jumps go back from (\d+) to 0\. What is \1 ÷ (\d+)\?$/, ([s, n]) => { const l = lineOf(p); expect([l.start, l.n, l.end]).toEqual([s, -n, 0]); return is(s / n); }],
+    [/^On a number line, \w+ jumps back by (\d+) from (\d+)\. How many jumps reach 0\?$/, ([n, s]) => is(s / n)],
+    [/^Which division sentence does the number line show\?$/, () => { const l = lineOf(p); expect(l.start).toBe(0); return exactlyOne((o) => o === `${l.end} ÷ ${l.n} = ${l.k}`); }],
+    [/^\w+ jumps back by (\d+) from (\d+) and is at (\d+)\. How many more jumps reach 0\?$/, ([n, s, at]) => { const l = lineOf(p); expect([l.start, l.n, l.end]).toEqual([s, -n, at]); return is(at / n); }],
+    [/^From 0 to (\d+) on a number line, how many more jumps of (\d+) are there than jumps of (\d+)\?$/, ([s, a, b]) => is(s / a - s / b)],
+    // ---- Lesson 1-6: × and ÷ with a factor of at most 5 ----
+    [/^One pack has (\d+) juice boxes\. How many juice boxes are in (\d+) packs\?$/, ([n, k]) => { expect(Math.min(n, k)).toBeLessThanOrEqual(5); return is(n * k); }],
+    [/^(\d+) crayons are shared equally by (\d+) children\. How many crayons does each child get\?$/, ([s, k]) => { expect(Math.min(k, s / k)).toBeLessThanOrEqual(5); return is(s / k); }],
+    [/^(\w+) puts (\d+) stickers on each page and uses (\d+) stickers\. How many pages does \1 fill\?$/, ([, n, s]) => { expect(Math.min(n, s / n)).toBeLessThanOrEqual(5); return is(s / n); }],
+    [/^Each bag has (\d+) apples\. How many apples are in (\d+) bags\? Which shows how to solve it\?$/, ([m, f]) => exactlyOne((o) => o === `${f} × ${m}`)],
+    [/^(\d+) apples are put equally into (\d+) bags\. How many apples are in each bag\? Which shows how to solve it\?$/, ([s, f]) => exactlyOne((o) => o === `${s} ÷ ${f}`)],
+    [/^\w+ buys (\d+) packs of (\d+) pens and shares all the pens equally among (\d+) friends\. How many pens does each friend get\?$/, ([f, m, j]) => is((f * m) / j)],
+    // ---- any blank ----
+    [/(?:What number goes in the blank\? (.+)|^The number line shows (.+)\. What number goes in the blank\?)$/, (_, [a, b]) => {
+      const eq = a ?? b, sols = Array.from({ length: 201 }, (_, x) => x).filter((x) => holds(fill(eq, x)));
+      expect(sols.length, eq).toBe(1);
+      if (b !== undefined) { const l = lineOf(p); expect(eq).toBe(`___ × ${l.n} = ${l.end}`); }
+      return is(sols[0]);
+    }],
+  ];
+  for (const [re, f] of R) {
+    const m = re.exec(Q);
+    if (m) return f(m.slice(1).map((x) => (x === undefined ? NaN : N(x))), m.slice(1));
+  }
+  return null;
+}
+/** A sentence about an array of r rows of c: only its two factors and their product. */
+const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
+
+function checkG3(q: Question, id: string): boolean {
+  if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
+  return false;
+}
+
+/** The heavy check runs on the newest Grade 3 Topic only; G3_TOPIC=<n> another, MATH_ALL=1 every chapter. */
+const NEWEST = String(Math.max(...G3.map((c) => Number(c.id.slice(3).split(".")[0]))));
+const TOPIC = process.env.MATH_ALL ? "" : (process.env.G3_TOPIC ?? NEWEST);
+const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}`));
+const RUNS = Number(process.env.G3_RUNS ?? 2000);
+
+describe("Grade 3 chapters", () => {
+  it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
+    const g3 = COURSE.filter((e) => e.grade.id === "g3");
+    expect(g3.map((e) => e.id)).toEqual(G3.map((c) => c.id));
+    for (const c of G3) {
+      const e = g3.find((x) => x.id === c.id)!, ch = loadChapter(e)!;
+      expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
+      expect(ch.intro).toEqual(c.intro);
+      expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
+      expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
+    }
+  });
+
+  it("thousands of quizzes per chapter: 4 different answers, one right (worked out again), no voice", () => {
+    const below = kindsOfGrade(G2, seeded), g1 = kindsOfGrade(G1, seeded), repeats = new Set<string>(), rules = new Set<string>();
+    for (const [k, v] of g1) { if (!below.has(k)) below.set(k, new Set()); for (const x of v) below.get(k)!.add(x); }
+    for (const c of CHECKED) {
+      const all: Question[][] = [];
+      const rnd = seeded(2026);
+      // the introduction never answers a question: no sum or difference written in it is in a question or an answer,
+      // and no worked result in bold is an answer
+      const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
+      const bolds = [...c.intro.map((p) => p.text).join(" ").matchAll(/\*\*(.+?)\*\*/g)].map((x) => x[1]);
+      for (let k = 0; k < RUNS; k++) {
+        const qs = c.quiz(rnd);
+        expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
+        expect(new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size, c.id).toBe(6);
+        // pedagogical rules: mixed practice (two kinds at least), nothing Grade 2 or Grade 1 asks with the same numbers
+        if (new Set(qs.map(questionKind)).size < 2) rules.add(`${c.id}: one kind of question only`);
+        if (all.length < 300) all.push(qs);
+        for (const q of qs) if (repeatsBelow(q, below, 10)) repeats.add(`${c.id}: ${kindOf(q.question)}`);
+        for (const q of qs) {
+          expect([q.say, q.speak], q.question).toEqual([undefined, undefined]);
+          expect(new Set([q.answer, ...q.wrong.map((w) => w.option)]).size, q.question).toBe(4);
+          expect(q.right.startsWith(q.answer), q.right).toBe(true);
+          for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
+          for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
+          expect(checkG3(q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
+          for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
+        }
+      }
+      if (!climbs(all)) rules.add(`${c.id}: the hard questions do not climb above the easy ones`);
+    }
+    const kinds = [...repeats];
+    if (process.env.RULES_LOG && (rules.size || kinds.length)) appendFileSync(process.env.RULES_LOG, [...rules, ...kinds].join("\n") + "\n");
+    expect([...rules, ...kinds].slice(0, 80), "pedagogical rules broken").toEqual([]);
+  }, 1_200_000);
+});

@@ -77,6 +77,7 @@ interface CourseFile {
 const files = import.meta.glob<Chapter>("../../data/math/*/*.json", { import: "default" });
 const CODE: Record<string, () => Promise<GkChapter[]>> = {
   gk: () => import("./gk").then((m) => m.GK), g1: () => import("./g1").then((m) => m.G1), g2: () => import("./g2").then((m) => m.G2),
+  g3: () => import("./g3").then((m) => m.G3),
 };
 const texts: Record<string, Chapter> = {};
 

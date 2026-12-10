@@ -710,6 +710,19 @@
   unit tests on every chapter of every grade passed with an empty rules log; the full browser checks passed, 35 of 35
   (1,100 screen / size combinations). Grade 2 (16 Topics, 262 chapters, no voice) was merged to main at the owner's
   request.
+- **Grade 3 set up, Topic 1 "Understand Multiplication and Division of Whole Numbers" (M9, 10 Dec 2026), 24
+  chapters, 1.1.1 to 1.6.2, none created (owner's list):** Grade 3 is loaded like Grade 2 (`src/math/g3.ts`, one file
+  per Topic in `src/math/g3/`, `g3` in `src/math/course.ts`, `tools/math/make-gk.mjs`, `tools/math/dev/all.ts`,
+  `test/math-g3.test.ts` checked against Grade 2 and Grade 1, `test/math-place.test.ts`, `test/math-quiz.test.ts`); no
+  voice. What goes past Grade 2 Topic 16 (groups and divisions at most 8 × 8, most at most 48): facts up to 10 × 10,
+  the unknown factor anywhere, sentences and expressions for groups, number lines and arrays, an equal-groups total
+  plus loose things, mixed trays as a × m + b × z, splitting an array (a × c + b × c), the turned array and the
+  sentence that is not true of it, who is right, two-step stories (packs plus more, rows minus empty seats, two kinds,
+  sharing after selling, sharing again on other trays), comparing two products or two quotients, repeated subtraction
+  written out to 0, back jumps on a number line to 0, whether s counters make an array with n in a row (or how many are
+  left over), and Lesson 1-6 stories with one factor from 2 to 5 and the other from 6 to 10 (which of × or ÷ solves
+  it). The introductions use 11s, 12s and products over 100, so no question is answered there. No new picture kind
+  (`groups`, `array`, `nline` as in Grade 2), so no screenshots.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

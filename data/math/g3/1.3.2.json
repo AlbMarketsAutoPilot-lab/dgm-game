@@ -1,0 +1,162 @@
+{
+  "id": "g3-1.3.2",
+  "number": "1.3.2",
+  "name": "Write two multiplication sentences for an array",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One array, two sentences",
+      "text": "Read an array by rows or by columns: 3 rows of 12 is 3 × 12, and its 12 columns of 3 are 12 × 3. Both make 36. Changing the order of the factors does not change the product. Turned around, the rows become the columns."
+    },
+    {
+      "heading": "Example",
+      "text": "An array of 11 rows of 12 shows **11 × 12 = 132** and **12 × 11 = 132**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two multiplications tell how many are in the array?",
+          "answer": "3 × 8, 8 × 3",
+          "wrong": [
+            {
+              "option": "3 × 8, 8 × 8",
+              "text": "There are 3 rows, not 8: 8 × 8 is 64. 3 rows of 8 is 3 × 8; its 8 columns of 3 are 8 × 3. Both are 24."
+            },
+            {
+              "option": "3 × 8, 3 + 8",
+              "text": "3 + 8 is 11. 3 rows of 8 is 3 × 8; its 8 columns of 3 are 8 × 3. Both are 24."
+            },
+            {
+              "option": "3 × 7, 7 × 3",
+              "text": "Each row has 8, not 7. 3 rows of 8 is 3 × 8; its 8 columns of 3 are 8 × 3. Both are 24."
+            }
+          ],
+          "right": "3 × 8, 8 × 3. 3 rows of 8 is 3 × 8; its 8 columns of 3 are 8 × 3. Both are 24.",
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An array shows 9 × 10 = 90. Which other multiplication sentence tells about the same array?",
+          "answer": "10 × 9 = 90",
+          "wrong": [
+            {
+              "option": "10 × 10 = 90",
+              "text": "10 × 10 is 100. Read the array by columns: 10 columns of 9, 10 × 9 = 90. The order of the factors does not change the product."
+            },
+            {
+              "option": "9 × 9 = 90",
+              "text": "9 × 9 is 81. Read the array by columns: 10 columns of 9, 10 × 9 = 90. The order of the factors does not change the product."
+            },
+            {
+              "option": "10 × 9 = 100",
+              "text": "10 × 9 is 90. Read the array by columns: 10 columns of 9, 10 × 9 = 90. The order of the factors does not change the product."
+            }
+          ],
+          "right": "10 × 9 = 90. Read the array by columns: 10 columns of 9, 10 × 9 = 90. The order of the factors does not change the product."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number goes in the blank? ___ × 8 = 8 × 9",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 × 8 is 64, not 72. An array of 8 rows of 9 turned around has 9 rows of 8: the same 72 things, so 8 × 9 = 9 × 8."
+            },
+            {
+              "option": "7",
+              "text": "Too few by 2. An array of 8 rows of 9 turned around has 9 rows of 8: the same 72 things, so 8 × 9 = 9 × 8."
+            },
+            {
+              "option": "72",
+              "text": "72 is the product of each side. An array of 8 rows of 9 turned around has 9 rows of 8: the same 72 things, so 8 × 9 = 9 × 8."
+            }
+          ],
+          "right": "9. An array of 8 rows of 9 turned around has 9 rows of 8: the same 72 things, so 8 × 9 = 9 × 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Turn the array so that its rows become columns. Which multiplication sentence tells about it then?",
+          "answer": "7 × 5 = 35",
+          "wrong": [
+            {
+              "option": "7 × 7 = 49",
+              "text": "Each new row has 5, not 7. Turned, the array has 7 rows of 5: 7 × 5 = 35, the same things as 5 × 7."
+            },
+            {
+              "option": "7 × 5 = 40",
+              "text": "Turning adds nothing: 7 × 5 is 35. Turned, the array has 7 rows of 5: 7 × 5 = 35, the same things as 5 × 7."
+            },
+            {
+              "option": "5 × 5 = 25",
+              "text": "There are 7 new rows, not 5. Turned, the array has 7 rows of 5: 7 × 5 = 35, the same things as 5 × 7."
+            }
+          ],
+          "right": "7 × 5 = 35. Turned, the array has 7 rows of 5: 7 × 5 = 35, the same things as 5 × 7.",
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 5,
+            "cols": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two sentences can tell about one array?",
+          "answer": "7 × 6 = 42 and 6 × 7 = 42",
+          "wrong": [
+            {
+              "option": "7 × 6 = 42 and 6 × 6 = 36",
+              "text": "6 × 6 is another array. One array of 7 rows of 6 has 6 columns of 7: 7 × 6 = 42 and 6 × 7 = 42, the same two factors."
+            },
+            {
+              "option": "7 × 6 = 42 and 7 + 6 = 13",
+              "text": "An array is not a sum of its sides. One array of 7 rows of 6 has 6 columns of 7: 7 × 6 = 42 and 6 × 7 = 42, the same two factors."
+            },
+            {
+              "option": "7 × 6 = 42 and 7 × 7 = 49",
+              "text": "7 × 7 is another array. One array of 7 rows of 6 has 6 columns of 7: 7 × 6 = 42 and 6 × 7 = 42, the same two factors."
+            }
+          ],
+          "right": "7 × 6 = 42 and 6 × 7 = 42. One array of 7 rows of 6 has 6 columns of 7: 7 × 6 = 42 and 6 × 7 = 42, the same two factors."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 6 rows of 9. Kai writes 6 × 9 = 54. Sam writes 9 × 6 = 54. Who is right?",
+          "answer": "Both of them",
+          "wrong": [
+            {
+              "option": "Only Kai",
+              "text": "Work out each product. 6 × 9 = 54 and 9 × 6 = 54: the rows and the columns of one array."
+            },
+            {
+              "option": "Only Sam",
+              "text": "Work out each product. 6 × 9 = 54 and 9 × 6 = 54: the rows and the columns of one array."
+            },
+            {
+              "option": "Neither of them",
+              "text": "Work out each product. 6 × 9 = 54 and 9 × 6 = 54: the rows and the columns of one array."
+            }
+          ],
+          "right": "Both of them. 6 × 9 = 54 and 9 × 6 = 54: the rows and the columns of one array."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "g3-1.1.2",
+  "number": "1.1.2",
+  "name": "Relate addition and multiplication for equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Adding and multiplying",
+      "text": "Adding the same number again and again is multiplying. Count how many times the number is added: that is the first factor; the number added is the second. 3 × 12 means 3 groups of 12. One group more adds one more of that number; one group less takes one away. A blank before × is how many groups."
+    },
+    {
+      "heading": "Example",
+      "text": "12 + 12 + 12 adds 12 three times: **3 × 12 = 36**. One group more: 36 and 12 more, so **4 × 12 = 48**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The trays show 8 + 8 + 8. Which multiplication is the same?",
+          "answer": "3 × 8",
+          "wrong": [
+            {
+              "option": "8 × 8",
+              "text": "There are 3 trays, not 8. 8 is added 3 times, one for each tray: 3 × 8 = 24."
+            },
+            {
+              "option": "4 × 8",
+              "text": "Count the 8s again: there are 3. 8 is added 3 times, one for each tray: 3 × 8 = 24."
+            },
+            {
+              "option": "3 × 9",
+              "text": "Each tray has 8, not 9. 8 is added 3 times, one for each tray: 3 × 8 = 24."
+            }
+          ],
+          "right": "3 × 8. 8 is added 3 times, one for each tray: 3 × 8 = 24.",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which addition has the same total as 4 × 10?",
+          "answer": "10 + 10 + 10 + 10",
+          "wrong": [
+            {
+              "option": "4 + 10",
+              "text": "That is 14, not 4 groups of 10. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            },
+            {
+              "option": "10 + 10 + 10",
+              "text": "That is 3 groups, one too few. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            },
+            {
+              "option": "10 + 10 + 10 + 10 + 10",
+              "text": "That is 5 groups, one too many. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+            }
+          ],
+          "right": "10 + 10 + 10 + 10. 4 × 10 is 4 groups of 10: add 10 4 times, 10 + 10 + 10 + 10 = 40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 + 8 + 8 + 8 = 32. Use it to find 3 × 8.",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is two groups less. 8 + 8 + 8 + 8 is 4 × 8. 3 × 8 has one group less: 32 − 8 = 24."
+            },
+            {
+              "option": "31",
+              "text": "One group less takes away 8, not 1. 8 + 8 + 8 + 8 is 4 × 8. 3 × 8 has one group less: 32 − 8 = 24."
+            },
+            {
+              "option": "32",
+              "text": "The number of groups changed. 8 + 8 + 8 + 8 is 4 × 8. 3 × 8 has one group less: 32 − 8 = 24."
+            }
+          ],
+          "right": "24. 8 + 8 + 8 + 8 is 4 × 8. 3 × 8 has one group less: 32 − 8 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana adds 10 again and again: 10 + 10 + … = 70. Which multiplication sentence shows it?",
+          "answer": "7 × 10 = 70",
+          "wrong": [
+            {
+              "option": "6 × 10 = 70",
+              "text": "6 × 10 is 60. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. 10 is added 7 times, so 7 × 10 = 70."
+            },
+            {
+              "option": "10 × 10 = 70",
+              "text": "10 × 10 is 100. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. 10 is added 7 times, so 7 × 10 = 70."
+            },
+            {
+              "option": "8 × 10 = 70",
+              "text": "8 × 10 is 80. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. 10 is added 7 times, so 7 × 10 = 70."
+            }
+          ],
+          "right": "7 × 10 = 70. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. 10 is added 7 times, so 7 × 10 = 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes in the blank? 6 × 7 + 7 + 7 = ___ × 7",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "56 is the total; the blank is how many groups. 6 groups of 7 and 2 more groups of 7 make 8 groups of 7: 42 + 14 = 56 = 8 × 7."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 1. 6 groups of 7 and 2 more groups of 7 make 8 groups of 7: 42 + 14 = 56 = 8 × 7."
+            },
+            {
+              "option": "10",
+              "text": "Too many by 2. 6 groups of 7 and 2 more groups of 7 make 8 groups of 7: 42 + 14 = 56 = 8 × 7."
+            }
+          ],
+          "right": "8. 6 groups of 7 and 2 more groups of 7 make 8 groups of 7: 42 + 14 = 56 = 8 × 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes in the blank? 4 × 6 − 6 = ___ × 6",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "4 groups of 6, one group taken away, leave 3 groups: 24 − 6 = 18 = 3 × 6."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 4 groups of 6, one group taken away, leave 3 groups: 24 − 6 = 18 = 3 × 6."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. 4 groups of 6, one group taken away, leave 3 groups: 24 − 6 = 18 = 3 × 6."
+            }
+          ],
+          "right": "3. 4 groups of 6, one group taken away, leave 3 groups: 24 − 6 = 18 = 3 × 6.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

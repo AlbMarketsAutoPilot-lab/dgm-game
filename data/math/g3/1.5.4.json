@@ -1,0 +1,208 @@
+{
+  "id": "g3-1.5.4",
+  "number": "1.5.4",
+  "name": "Divide using number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dividing on a number line",
+      "text": "Jumps of the same length from 0 to a number, or back from it to 0, show a division: the number of jumps is the answer. Count the arcs, not the stops. Part of the way: count the jumps still needed from where you are."
+    },
+    {
+      "heading": "Example",
+      "text": "Jumps of 12 from 0 to 132: 12, 24 … 132, **11 jumps**, so 132 ÷ 12 = 11. Back from 132 by 11s: **12 jumps**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps go from 0 to 30. What is 30 ÷ 6?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the length of each jump. Count the jumps of 6 from 0 to 30: 5. 30 ÷ 6 = 5."
+            },
+            {
+              "option": "24",
+              "text": "÷ is not −. Count the jumps of 6 from 0 to 30: 5. 30 ÷ 6 = 5."
+            },
+            {
+              "option": "7",
+              "text": "Too many by 2. Count the jumps of 6 from 0 to 30: 5. 30 ÷ 6 = 5."
+            }
+          ],
+          "right": "5. Count the jumps of 6 from 0 to 30: 5. 30 ÷ 6 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 30,
+            "start": 0,
+            "steps": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The jumps go back from 45 to 0. What is 45 ÷ 9?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count the jumps of 9 back from 45 to 0: 5. 45 ÷ 9 = 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. Count the jumps of 9 back from 45 to 0: 5. 45 ÷ 9 = 5."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too few. Count the jumps of 9 back from 45 to 0: 5. 45 ÷ 9 = 5."
+            }
+          ],
+          "right": "5. Count the jumps of 9 back from 45 to 0: 5. 45 ÷ 9 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 45,
+            "steps": [
+              -9,
+              -9,
+              -9,
+              -9,
+              -9
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On a number line, Kai jumps back by 9 from 63. How many jumps reach 0?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is the length of each jump. Each jump back is 9: 7 jumps reach 0, because 7 × 9 = 63. 63 ÷ 9 = 7."
+            },
+            {
+              "option": "54",
+              "text": "That is where the first jump lands. Each jump back is 9: 7 jumps reach 0, because 7 × 9 = 63. 63 ÷ 9 = 7."
+            },
+            {
+              "option": "8",
+              "text": "Each jump back is 9: 7 jumps reach 0, because 7 × 9 = 63. 63 ÷ 9 = 7."
+            }
+          ],
+          "right": "7. Each jump back is 9: 7 jumps reach 0, because 7 × 9 = 63. 63 ÷ 9 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division sentence does the number line show?",
+          "answer": "42 ÷ 7 = 6",
+          "wrong": [
+            {
+              "option": "42 ÷ 7 = 7",
+              "text": "Count the jumps, not the stops. 6 jumps of 7 cover 0 to 42: 42 ÷ 7 = 6."
+            },
+            {
+              "option": "42 − 7 = 35",
+              "text": "That is one jump only. 6 jumps of 7 cover 0 to 42: 42 ÷ 7 = 6."
+            },
+            {
+              "option": "42 + 7 = 49",
+              "text": "Make jumps of 7; do not add. 6 jumps of 7 cover 0 to 42: 42 ÷ 7 = 6."
+            }
+          ],
+          "right": "42 ÷ 7 = 6. 6 jumps of 7 cover 0 to 42: 42 ÷ 7 = 6.",
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 0,
+            "steps": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai jumps back by 7 from 42 and is at 28. How many more jumps reach 0?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 jumps are done already. From 28, jumps of 7 back to 0: 28 ÷ 7 = 4. In all 6 jumps, so 42 ÷ 7 = 6."
+            },
+            {
+              "option": "6",
+              "text": "6 is all the jumps, from 42. From 28, jumps of 7 back to 0: 28 ÷ 7 = 4. In all 6 jumps, so 42 ÷ 7 = 6."
+            },
+            {
+              "option": "28",
+              "text": "28 is where Kai is now. From 28, jumps of 7 back to 0: 28 ÷ 7 = 4. In all 6 jumps, so 42 ÷ 7 = 6."
+            }
+          ],
+          "right": "4. From 28, jumps of 7 back to 0: 28 ÷ 7 = 4. In all 6 jumps, so 42 ÷ 7 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 42,
+            "steps": [
+              -7,
+              -7
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "From 0 to 30 on a number line, how many more jumps of 6 are there than jumps of 10?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Too few by 1. Jumps of 6: 30 ÷ 6 = 5. Jumps of 10: 30 ÷ 10 = 3. 5 − 3 = 2."
+            },
+            {
+              "option": "4",
+              "text": "Compare the jumps, not their lengths. Jumps of 6: 30 ÷ 6 = 5. Jumps of 10: 30 ÷ 10 = 3. 5 − 3 = 2."
+            },
+            {
+              "option": "5",
+              "text": "That is the jumps of 6 only. Jumps of 6: 30 ÷ 6 = 5. Jumps of 10: 30 ÷ 10 = 3. 5 − 3 = 2."
+            }
+          ],
+          "right": "2. Jumps of 6: 30 ÷ 6 = 5. Jumps of 10: 30 ÷ 10 = 3. 5 − 3 = 2.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

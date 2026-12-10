@@ -1,0 +1,11 @@
+// Math mode M9: Grade 3 (docs/prompts/MathMode.md, Step M9; session card docs/prompts/MathMode_M9_G3.md). Same method as
+// Kindergarten, Grade 1 and Grade 2: every chapter has a generator, its pictures drawn from its numbers, and the tests work
+// every answer out again (test/math-g3.test.ts). No audio in Grade 3 (children read): no question has `say` or `speak`.
+// Word problems use generators, with Grade 3's own story sentences (only names, things and numbers change). Set 1 of each
+// chapter (data/math/g3/<number>.json, written by tools/math/make-gk.mjs) is its generator with seed 1. Each chapter goes
+// past Grade 2 (pedagogical rule 2): facts to 10 × 10, the unknown in every place, two steps, models chosen and compared.
+// Written one file per Topic from the start (audit T2): src/math/g3/tNN.ts; what several Topics use is in g3/shared.ts.
+import type { GkChapter } from "./gk";
+import { CHAPTERS as T1 } from "./g3/t01";
+
+export const G3: GkChapter[] = [...T1];

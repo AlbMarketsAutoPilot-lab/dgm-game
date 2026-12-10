@@ -1,0 +1,175 @@
+{
+  "id": "g3-1.3.1",
+  "number": "1.3.1",
+  "name": "Write multiplication sentences for arrays",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays",
+      "text": "An array has equal rows. Rows × how many in each row = how many in all. Rows under a card count too. A new row adds one row length. An array can be split into two smaller arrays: the two parts add up to the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "An array of 11 rows of 12: **11 × 12 = 132**. Split into 5 rows and 6 rows: 5 × 12 + 6 × 12 = 132."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication sentence matches the array?",
+          "answer": "3 × 8 = 24",
+          "wrong": [
+            {
+              "option": "3 × 8 = 11",
+              "text": "× is not +. 3 rows of 8: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "3 × 3 = 9",
+              "text": "Each row has 8, not 3. 3 rows of 8: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "4 × 8 = 32",
+              "text": "Count the rows again. 3 rows of 8: 3 × 8 = 24 (8, 16, 24)."
+            }
+          ],
+          "right": "3 × 8 = 24. 3 rows of 8: 3 × 8 = 24 (8, 16, 24).",
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array shows 5 × 7. How many dots are there?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "× is not +. 5 rows of 7: count by 7s, 7, 14, 21, 28, 35."
+            },
+            {
+              "option": "28",
+              "text": "A row was missed. 5 rows of 7: count by 7s, 7, 14, 21, 28, 35."
+            },
+            {
+              "option": "34",
+              "text": "Too few by 1. 5 rows of 7: count by 7s, 7, 14, 21, 28, 35."
+            }
+          ],
+          "right": "35. 5 rows of 7: count by 7s, 7, 14, 21, 28, 35.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 5,
+            "cols": 7
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A card hides some rows of mooncakes. The whole array has 5 rows. Which multiplication sentence tells about the whole array?",
+          "answer": "5 × 7 = 35",
+          "wrong": [
+            {
+              "option": "3 × 7 = 21",
+              "text": "That is only the rows you can see. 5 rows of 7, the hidden rows too: 5 × 7 = 35."
+            },
+            {
+              "option": "5 × 7 = 12",
+              "text": "× is not +. 5 rows of 7, the hidden rows too: 5 × 7 = 35."
+            },
+            {
+              "option": "5 × 5 = 25",
+              "text": "Each row has 7, not 5. 5 rows of 7, the hidden rows too: 5 × 7 = 35."
+            }
+          ],
+          "right": "5 × 7 = 35. 5 rows of 7, the hidden rows too: 5 × 7 = 35.",
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 5,
+            "cols": 7,
+            "cover": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana adds 1 more row of 7 to the array. Which multiplication sentence tells about the array now?",
+          "answer": "4 × 7 = 28",
+          "wrong": [
+            {
+              "option": "3 × 8 = 24",
+              "text": "A new row is added; the rows do not get longer. 3 rows and 1 more row are 4 rows of 7: 4 × 7 = 28."
+            },
+            {
+              "option": "3 × 7 = 21",
+              "text": "That is before the new row. 3 rows and 1 more row are 4 rows of 7: 4 × 7 = 28."
+            },
+            {
+              "option": "4 × 7 = 29",
+              "text": "4 × 7 is 28. 3 rows and 1 more row are 4 rows of 7: 4 × 7 = 28."
+            }
+          ],
+          "right": "4 × 7 = 28. 3 rows and 1 more row are 4 rows of 7: 4 × 7 = 28.",
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 3,
+            "cols": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 6 rows and 48 hearts in all. Which multiplication sentence tells about it?",
+          "answer": "6 × 8 = 48",
+          "wrong": [
+            {
+              "option": "6 × 7 = 48",
+              "text": "6 × 7 is 42. 6 equal rows make 48: 8 in each row, because 6 × 8 = 48."
+            },
+            {
+              "option": "6 × 9 = 48",
+              "text": "6 × 9 is 54. 6 equal rows make 48: 8 in each row, because 6 × 8 = 48."
+            },
+            {
+              "option": "6 × 48 = 288",
+              "text": "48 is the whole array, not one row. 6 equal rows make 48: 8 in each row, because 6 × 8 = 48."
+            }
+          ],
+          "right": "6 × 8 = 48. 6 equal rows make 48: 8 in each row, because 6 × 8 = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 6 rows of 9. Mei splits it into 2 rows and 4 rows. Which sentence shows the split?",
+          "answer": "2 × 9 + 4 × 9 = 54",
+          "wrong": [
+            {
+              "option": "2 × 9 + 4 = 22",
+              "text": "The 4 rows have 9 in each, not 1. 2 rows of 9 and 4 rows of 9 are all 6 rows: 18 + 36 = 54."
+            },
+            {
+              "option": "2 × 9 + 4 × 9 = 63",
+              "text": "18 + 36 is 54. 2 rows of 9 and 4 rows of 9 are all 6 rows: 18 + 36 = 54."
+            },
+            {
+              "option": "2 + 4 × 9 = 38",
+              "text": "The 2 rows have 9 in each too. 2 rows of 9 and 4 rows of 9 are all 6 rows: 18 + 36 = 54."
+            }
+          ],
+          "right": "2 × 9 + 4 × 9 = 54. 2 rows of 9 and 4 rows of 9 are all 6 rows: 18 + 36 = 54."
+        }
+      ]
+    }
+  ]
+}
