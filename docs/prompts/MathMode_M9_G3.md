@@ -12,8 +12,9 @@
    `awk '/^### Working rules for every M9 session/,/^### Done in M9/' docs/prompts/MathMode.md`.
 3. Your memory notes for this repository: `project_math_g3.md` (create it with Topic 1) and the feedback notes whose
    index lines touch the task.
-4. The newest Topic's code only, found with `grep -n "==== Topic" src/math/g3.ts` and read by line range. Never read
-   g1.ts, g2.ts, the tests or the art files whole: grep for the helper or picture you need and read that part.
+4. The newest Topic's code only: its own file `src/math/g3/tNN.ts` (audit T2: one file per Topic; what several Topics
+   use is in `src/math/g3/shared.ts`). Never read the other grades' files, the tests or the art files whole: grep
+   `src/math/gk/`, `src/math/g1/`, `src/math/g2/` for the helper or picture you need and read that part.
 
 Read only when a step needs it:
 - What a lower grade already asks about a subject (step 2 of "Building a Topic"): `grep -n "<word>"
@@ -26,20 +27,25 @@ Read only when a step needs it:
 
 - Kindergarten (15 Topics, 290 chapters, voice for questions), Grade 1 (16 Topics, 275 chapters) and Grade 2
   (16 Topics, 262 chapters) are merged to main (PR #69, #70, #71). No audio from Grade 1 on.
-- Audit of 10 Dec 2026, done: P1, number answers are spread evenly over the 4 places (`numQ` in g1.ts; test
-  `test/math-place.test.ts`). Not yet decided by the owner: P2 (question length), P3 (Kindergarten voice gaps),
-  P4 (corrections), P5 (one-kind quizzes), T1 (load a grade only when opened), T2 (one file per Topic). Do not start
-  them unless the owner asks.
+- Audit of 10 Dec 2026, all closed: P1, number answers are spread evenly over the 4 places (`numQ`; rule 11; test
+  `test/math-place.test.ts`); P4, each wrong answer's correction names its mistake (rule 7); T1, a grade loads only
+  when it is opened (`loadGrades` in course.ts); T2, one file per Topic (`src/math/<grade>/tNN.ts`, checked to give
+  exactly the same chapters). P2 (shorter questions) declined by the owner; P3 and P5 needed no change.
 - Work on branch `claude/math-M9` (fetch it; if it is behind main, `git merge --ff-only origin/main`). Push only with
   `git push -u origin claude/math-M9`. No pull request, no merge unless the owner asks.
 
 ## Setting up Grade 3 (once, with Topic 1)
 
 As Grade 2 was set up (`docs/prompts/MathMode_M9_G2.md`, "Setting up Grade 2"):
-1. `src/math/g3.ts`: header comment like g2.ts's (Grade 3, no audio, generators, set 1 = seed 1), imports from `./gk`,
-   `./g1` (`numQ`, `textQ`, ...) and `./g2` (export what Grade 3 needs, never change what it returns: `git status
-   data/math` must show no changed g1 or g2 file), one `// ==== Topic N ====` part per Topic, `export const G3:
-   GkChapter[] = [...]` at the end.
+1. Grade 3 is written one file per Topic, like the split grades (audit T2): `src/math/g3/tNN.ts` (t01, t02, ...)
+   starts with `// Math mode M9, Grade 3 Topic N` and the Topic's `// ==== Topic N: <name>. ... ====` comment (what
+   the grades below already ask, what this Topic adds, Common Core codes), imports from `../gk`, `../g1`, `../g2`
+   (`numQ`, `textQ`, ...; export what Grade 3 needs from their `gk/`, `g1/`, `g2/` files, never change what it
+   returns: `git status data/math` must show no changed file below Grade 3) and from `./shared`, and ends with
+   `export const CHAPTERS: GkChapter[] = [...]`. `src/math/g3/shared.ts` holds what several Topics use (`C`, `M`,
+   ...); a Topic file never imports a later Topic. `src/math/g3.ts` is the entry: header comment like g2.ts's (Grade
+   3, no audio, generators, set 1 = seed 1), `import { CHAPTERS as T1 } from "./g3/t01";` per Topic, the exports
+   other files need, and `export const G3: GkChapter[] = [...T1, ...]`.
 2. `data/math/course.json`: a grade `{ "id": "g3", "name": "Grade 3", "topics": [...] }` between `g2` and `g5`, in the
    file's compact style (never rewritten with `json.dump`).
 3. `src/math/course.ts`: add `g3: () => import("./g3").then((m) => m.G3)` to `CODE` (audit T1: a grade's texts and code load
@@ -62,7 +68,7 @@ As Grade 2 was set up (`docs/prompts/MathMode_M9_G2.md`, "Setting up Grade 2"):
    elsewhere, larger numbers, more steps; grep `MathMode_done.md` for what Grade 2 and Grade 1 already ask.
 3. **course.json:** insert the Topic as text after the last chapter line; check JSON validity and that `git diff
    --stat` adds lines only.
-4. **Generators and introductions** in g3.ts (written in a scratchpad file first, then inserted).
+4. **Generators and introductions** in the Topic's own file `src/math/g3/tNN.ts`, its chapters added to the entry.
 5. `timeout -s KILL 300 npx tsc --noEmit -p .`; then
    `timeout -s KILL 120 npx tsx tools/math/dev/show.ts g3-N. 1 brief` (add the wrong options only where needed:
    leave out `brief`, one chapter at a time) and read the math, wording, grammar, one defensible answer;
@@ -93,17 +99,17 @@ session card for the next grade if needed, one commit, and the merge only when t
 
 ## Code you will use
 
-- `gk.ts`: `make`, `six((i, level) => ...)` (2 easy, 2 medium, 2 hard), `pick`, `int`, `shuffled`, `many`, `cap`,
+- Kindergarten (`src/math/gk/`, all exported from `src/math/gk.ts`): `make`, `six((i, level) => ...)` (2 easy, 2 medium, 2 hard), `pick`, `int`, `shuffled`, `many`, `cap`,
   `pickOne` (picture or text options from a list of `Opt`), `ex()` and `IntroPart` (introductions), `NAMES`, `NOUN`,
   `W` (number words), `seeded`.
-- `g1.ts`: `numQ(level, question, n, [[wrong, correction], ...], right, extra, hi)`: the wrong numbers keep their order
+- Grade 1 (`src/math/g1/`, from `src/math/g1.ts`): `numQ(level, question, n, [[wrong, correction], ...], right, extra, hi)`: the wrong numbers keep their order
   on each side of the answer, and how many come from below or above is chosen so that the right number is as often
   1st, 2nd, 3rd or 4th; a short side gets near numbers (n±1, ±2, ±10, ±3) whose correction says how far off it is.
   Give each question mistakes on both sides. Questions that ask "which" or "could" (any case) can have more
   right numbers than one: they keep their own first 3 mistakes, in order, with no near numbers; any other question with
   several right numbers must filter its own mistakes (the tests catch a second right answer).
   `textQ(level, question, answer, [[wrong, correction], ...], right)`.
-- `g2.ts` patterns: `nqN` wrappers around `numQ` (set `hi` to the Topic's range: a cap below the answers drops every
+- Grade 2 patterns (`src/math/g2/tNN.ts`): `nqN` wrappers around `numQ` (set `hi` to the Topic's range: a cap below the answers drops every
   candidate and `numQ` throws), `re9(() => ... | undefined)` retries inside one question, `C("N.L.C", TNI.x, TN.x)`.
 - Pictures (`src/render/art-*.ts`, `CountPic` in art-count.ts): grep `kind: "` to see them. A new kind needs its case in
   `countPic`, a `countIn` case in `test/math-check.ts`, and screenshots.
