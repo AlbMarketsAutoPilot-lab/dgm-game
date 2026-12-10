@@ -29,7 +29,7 @@ import { TIPS, Tips, type TipId } from "./tips";
 import { standingWords } from "./standing";
 import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "./turn-info";
 import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
-import { COURSE, loadChapter } from "../math/course";
+import { COURSE, loadChapter, loadGrades } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
 import { askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
 import { showQuiz } from "./quiz";
@@ -485,7 +485,9 @@ export class GameScreen {
     this.guide.close();
     let t = 0; // ?fast (tests only): the 15-second rule off
     const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
-    const r = await showQuiz(this.screen, offerFor(p), { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+    const offered = offerFor(p);
+    await loadGrades(offered);
+    const r = await showQuiz(this.screen, offered, { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
       gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;
     const after = withGifts(afterQuiz(p, r, kind(r.chapter))); // M7: the gifts its points now reach are kept

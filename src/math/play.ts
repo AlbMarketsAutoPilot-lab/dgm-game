@@ -1,7 +1,7 @@
 // Math mode, the quiz in the game (M5, docs/prompts/MathMode.md §4): which chapters a nickname is offered and what is
 // kept after a quiz. No DOM, no game engine. Owner, 29 Nov 2026: a quiz dismissed before its 6th answer keeps nothing
 // (no bonus, nothing in Math Quizzes) and its chapter is offered again, from the beginning.
-import { COURSE, loadChapter, type ChapterEntry } from "./course";
+import { COURSE, hasTexts, type ChapterEntry } from "./course";
 import { courseFor, nextBlock, type MathPerson } from "./progress";
 import { chapterPoints } from "./records";
 
@@ -17,7 +17,7 @@ export const SAMPLE = "g5-1.1.3";
 export function offerFor(p: MathPerson, course: ChapterEntry[] = COURSE): ChapterEntry[] {
   const grades = courseFor(p.age);
   const next = course.filter((e) => grades.includes(e.grade.id) && !(e.id in p.done)).slice(0, OFFER);
-  if (next.some((e) => loadChapter(e))) return next;
+  if (next.some(hasTexts)) return next;
   const s = course.find((e) => e.id === SAMPLE);
   return s ? course.filter((e) => e.grade.id === s.grade.id && e.lesson.number === s.lesson.number).slice(0, OFFER) : next;
 }

@@ -4,9 +4,7 @@ import courseJson from "../../data/math/course.json";
 import { powerOfTenQuiz } from "./gen-power-of-ten";
 import { countLanternsQuiz } from "./gen-count-lanterns";
 import type { CountPic } from "../render/art-count";
-import { GK } from "./gk";
-import { G1 } from "./g1";
-import { G2 } from "./g2";
+import type { GkChapter } from "./gk";
 
 export type Level = "easy" | "medium" | "hard";
 
@@ -74,7 +72,13 @@ interface CourseFile {
   }[];
 }
 
-const files = import.meta.glob<Chapter>("../../data/math/*/*.json", { eager: true, import: "default" });
+// Audit T1 (owner, 10 Dec 2026): a grade's chapter texts and question code load only when a player of that grade opens a
+// quiz or the Quizzes page (one file per grade in the build, vite.config.ts); the game starts without them.
+const files = import.meta.glob<Chapter>("../../data/math/*/*.json", { import: "default" });
+const CODE: Record<string, () => Promise<GkChapter[]>> = {
+  gk: () => import("./gk").then((m) => m.GK), g1: () => import("./g1").then((m) => m.G1), g2: () => import("./g2").then((m) => m.G2),
+};
+const texts: Record<string, Chapter> = {};
 
 /** Every chapter of the course, in course order (never served out of it). */
 export const COURSE: ChapterEntry[] = [];
@@ -84,17 +88,36 @@ for (const g of (courseJson as CourseFile).grades)
       for (const c of l.chapters)
         COURSE.push({ ...c, lesson: { number: l.number, name: l.name, short: l.short }, topic: { number: t.number, name: t.name, short: t.short }, grade: { id: g.id, name: g.name } });
 
-/** The chapter's texts, or null while it has none yet. */
+/** The chapter's texts (its grade loaded first: `loadGrades`), or null while it has none yet. */
 export function loadChapter(e: ChapterEntry): Chapter | null {
-  return e.file ? files[`../../data/math/${e.file}`] ?? null : null;
+  return e.file ? texts[e.file] ?? null : null;
 }
+/** Whether the chapter has its texts (without loading them). */
+export const hasTexts = (e: ChapterEntry): boolean => !!e.file && `../../data/math/${e.file}` in files;
 
 /** Number chapters with a question generator (new numbers every time, answers worked out by the code; M2/M3b). */
 const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
   "g5-1.1.3": powerOfTenQuiz,
   "gk-1.1.1": countLanternsQuiz,
-  ...Object.fromEntries([...GK, ...G1, ...G2].map((c) => [c.id, c.quiz])),
 };
+
+const loading = new Map<string, Promise<void>>();
+/** Loads the texts and question code of the grades of these chapters (once per grade). */
+export function loadGrades(entries: ChapterEntry[]): Promise<void> {
+  return Promise.all([...new Set(entries.map((e) => e.grade.id))].map((id) => {
+    let p = loading.get(id);
+    if (!p) {
+      const own = COURSE.filter((e) => e.grade.id === id && e.file && `../../data/math/${e.file}` in files);
+      p = Promise.all([
+        ...own.map((e) => files[`../../data/math/${e.file}`]().then((c) => { texts[e.file!] = c; })),
+        CODE[id]?.().then((l) => { for (const c of l) GENERATORS[c.id] = c.quiz; }),
+      ]).then(() => undefined);
+      p.catch(() => loading.delete(id)); // a failed load can be tried again
+      loading.set(id, p);
+    }
+    return p;
+  })).then(() => undefined);
+}
 
 /** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter
  * gives the nickname's block (1–5, in turn: Content safety); else a fixed set at random. */
