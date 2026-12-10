@@ -12,7 +12,7 @@ import { artCss, artFor } from "../render/art";
 import { PUNISH, REWARD } from "../render/palette";
 import { A, C, INK } from "../render/art-kit";
 import face from "../assets/guide/mr-lin.webp";
-import { loadChapter, questionsFor, type ChapterEntry, type Level, type Question } from "../math/course";
+import { hasTexts, loadChapter, questionsFor, type ChapterEntry, type Level, type Question } from "../math/course";
 import { Quiz } from "../math/quiz";
 import { countPic } from "../render/art-count";
 import { switchIcon } from "./sound-switch";
@@ -176,7 +176,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
 
     function choose(): void {
       const cards = offered.map((e, i) => {
-        const ready = !!loadChapter(e);
+        const ready = hasTexts(e);
         return `<button class="qz-chapter" data-i="${i}" ${ready ? "" : 'aria-disabled="true"'}>
           <span class="qz-num">${esc(e.number)}</span>
           <span class="qz-cname">${esc(e.short)}</span>

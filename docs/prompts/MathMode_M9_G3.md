@@ -42,7 +42,8 @@ As Grade 2 was set up (`docs/prompts/MathMode_M9_G2.md`, "Setting up Grade 2"):
    GkChapter[] = [...]` at the end.
 2. `data/math/course.json`: a grade `{ "id": "g3", "name": "Grade 3", "topics": [...] }` between `g2` and `g5`, in the
    file's compact style (never rewritten with `json.dump`).
-3. `src/math/course.ts`: import `G3`, add it to `GENERATORS`.
+3. `src/math/course.ts`: add `g3: () => import("./g3").then((m) => m.G3)` to `CODE` (audit T1: a grade's texts and code load
+   only when it is opened, one file per grade in the build; never import a grade file statically).
 4. `tools/math/make-gk.mjs`: load `G3` with its own Grade 3 `description`, and count it.
 5. `tools/math/dev/all.ts`: add `G3` to `ALL`.
 6. `test/math-g3.test.ts`, modelled on `test/math-g2.test.ts` (read its first 120 lines and its last 80, not all):

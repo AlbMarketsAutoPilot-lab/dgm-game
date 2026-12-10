@@ -41,14 +41,18 @@ const offline = (): Plugin => {
   };
 };
 
+// Audit T1 (owner, 10 Dec 2026): one file per grade for its chapter texts, loaded only when that grade is opened.
+const mathChunks = (id: string) => { const m = /data[\\/]math[\\/](\w+)[\\/][^\\/]+\.json$/.exec(id); return m ? `math-${m[1]}` : undefined; };
+
 export default defineConfig({
   // Relative asset paths, so the build works on GitHub Pages and inside the Android app (Steps 7–8).
   base: "./",
   plugins: [csp(), offline()],
   // Sounds are always separate files in the package (never written into the script): the offline worker stores them,
   // and the security policy loads only the game's own files.
-  build: { assetsInlineLimit: (file) => (file.endsWith(".mp3") ? false : undefined) },
+  build: { assetsInlineLimit: (file) => (file.endsWith(".mp3") ? false : undefined), rollupOptions: { output: { manualChunks: mathChunks } } },
   test: {
     include: ["test/**/*.test.ts"],
+    setupFiles: ["test/setup-math.ts"], // audit T1: every grade's chapters loaded before the tests
   },
 });

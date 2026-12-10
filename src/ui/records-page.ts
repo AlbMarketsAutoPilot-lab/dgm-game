@@ -8,7 +8,7 @@ import { loadPeople, type MathPerson } from "../math/progress";
 import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
 import { GRADES, blockFor, deletePerson, findPerson, updatePerson } from "../math/progress";
 import { afterQuiz } from "../math/play";
-import { COURSE, loadChapter, type ChapterEntry } from "../math/course";
+import { COURSE, hasTexts, loadChapter, loadGrades, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
 import { lantern, mark, showQuiz } from "./quiz";
 import { confirmDelete, newNickname } from "./math-mode";
@@ -60,7 +60,7 @@ const summary = (sc: ReturnType<typeof scoreOf>) =>
  * lanterns, "Practise this chapter"), or locked (the lanterns dimmed, and when it opens). Until M9 most chapters have no
  * questions yet: "Coming soon". */
 function chapterCard(p: MathPerson, e: ChapterEntry): string {
-  const state = chapterState(p, e), ready = !!loadChapter(e), done = p.done[e.id];
+  const state = chapterState(p, e), ready = hasTexts(e), done = p.done[e.id];
   let body: string, link = "";
   if (done) {
     const tiles = [...done].map((x, i) => `<span class="qz-tile ${LEVELS[i]}">${mark(x === "1")}<b>${esc(pts(x === "1" ? POINTS[LEVELS[i]] : 0))}</b></span>`).join("");
@@ -135,7 +135,9 @@ const fast = import.meta.env.MODE !== "production" && new URLSearchParams(locati
  * introduction", Mr. Lin's corrections, the 15-second rule), straight into the chapter. A finished quiz counts: the
  * chapter keeps its best result; a word or idea chapter moves on to its next block. A quiz stopped early keeps nothing. */
 async function takeQuiz(nick: string, chapter: string): Promise<void> {
-  const p = findPerson(nick), e = COURSE.find((c) => c.id === chapter), ch = e ? loadChapter(e) : null;
+  const p = findPerson(nick), e = COURSE.find((c) => c.id === chapter);
+  if (e) await loadGrades([e]); // audit T1: the grade's chapters load when one is opened
+  const ch = e ? loadChapter(e) : null;
   if (!p || !e || !ch) return;
   let t = 0;
   const r = await showQuiz(document.body, [e], {
