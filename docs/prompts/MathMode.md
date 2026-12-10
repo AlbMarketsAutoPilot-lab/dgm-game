@@ -1399,7 +1399,11 @@ rules for M9:
   `src/render/art-count.ts`: `groups` (things on trays, 2 or 3 to a row, up to 4 trays a row, `loose` things below).
   Seen at 390x844, 360x640 and 844x390: trays as answers were too small upright, so they stand two to a row (`wrap`);
   back jumps of 2 piled their stop numbers up, so the jumps on a number line are at least 3.
-- **The next session** (Grade 2's next images, or its end checks): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
+- **Grade 2 finished, end-of-grade checks (10 Dec 2026):** Topic 16 is Grade 2's last Topic (owner's words). `MATH_ALL=1`
+  unit tests on every chapter of every grade passed with an empty rules log; the full browser checks passed, 35 of 35
+  (1,100 screen / size combinations). Grade 2 (16 Topics, 262 chapters, no voice) was merged to main at the owner's
+  request.
+- **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),

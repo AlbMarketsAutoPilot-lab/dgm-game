@@ -2,7 +2,8 @@
 
 > Prepared on 10 Dec 2026 at the end of the session that built Grade 2 Topic 15 (Topics 1-15: 243 chapters; last Topic
 > commit c5a14a9)
-> on branch `claude/math-M9`. Grade 1 is merged to main (PR #70); Grade 2 is NOT merged and has no PR. The owner's
+> on branch `claude/math-M9`. Grade 1 is merged to main (PR #70). Update, 10 Dec 2026: Topic 16 was Grade 2's last;
+> Grade 2 (262 chapters) passed its end checks and was merged to main at the owner's request. The owner's
 > working rules are all in `docs/prompts/MathMode.md` (Step M9, "Working rules for every M9 session", "Pedagogical
 > rules for every exercise"); the block below repeats every one, with the owner's decisions kept in Claude's memory.
 > The rest of this file is the technical notes. Paste the block below into the new session.
