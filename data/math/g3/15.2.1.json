@@ -1,0 +1,401 @@
+{
+  "id": "g3-15.2.1",
+  "number": "15.2.1",
+  "name": "Classify squares, rectangles, rhombuses, parallelograms, and trapezoids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Kinds of quadrilaterals",
+      "text": "A rectangle has 4 right angles. A rhombus has 4 sides of the same length. A square has both. A parallelogram has 2 pairs of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+    },
+    {
+      "heading": "The best name",
+      "text": "The best name tells the most. A square is also a rectangle and a rhombus, but square tells more. Check the right angles, then the side lengths, then the parallel sides."
+    },
+    {
+      "heading": "Example",
+      "text": "A shape with 4 equal sides and 4 right angles: the best name is square."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the best name for this quadrilateral?",
+          "answer": "a square",
+          "wrong": [
+            {
+              "option": "a rectangle",
+              "text": "It is a rectangle, but that is not the best name: it has 4 right angles and 4 sides of the same length, so it is a square."
+            },
+            {
+              "option": "a parallelogram",
+              "text": "It is a parallelogram, but that is not the best name: it has 4 right angles and 4 sides of the same length, so it is a square."
+            },
+            {
+              "option": "a rhombus",
+              "text": "It is a rhombus, but that is not the best name: it has 4 right angles and 4 sides of the same length, so it is a square."
+            }
+          ],
+          "right": "a square. It has 4 right angles and 4 sides of the same length.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  4,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ]
+              ],
+              "c": 5,
+              "ticks": true,
+              "rt": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the best name for this quadrilateral?",
+          "answer": "a parallelogram",
+          "wrong": [
+            {
+              "option": "a rhombus",
+              "text": "It is not a rhombus: a rhombus has 4 sides of the same length and no right angles. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            },
+            {
+              "option": "a rectangle",
+              "text": "It is not a rectangle: a rectangle has 4 right angles, and its sides are not all the same length. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            },
+            {
+              "option": "a square",
+              "text": "It is not a square: a square has 4 right angles and 4 sides of the same length. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            }
+          ],
+          "right": "a parallelogram. It has 2 pairs of parallel sides, no right angles, and sides that are not all the same length.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "c": 0,
+              "ticks": true,
+              "rt": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A quadrilateral has 4 right angles, and its sides are not all the same length. What is its best name?",
+          "answer": "a rectangle",
+          "wrong": [
+            {
+              "option": "a parallelogram",
+              "text": "It is a parallelogram, but that is not the best name: it has 4 right angles, and its sides are not all the same length, so it is a rectangle."
+            },
+            {
+              "option": "a trapezoid",
+              "text": "It is not a trapezoid: a trapezoid has exactly 1 pair of parallel sides. This one has 4 right angles, and its sides are not all the same length."
+            },
+            {
+              "option": "a rhombus",
+              "text": "It is not a rhombus: a rhombus has 4 sides of the same length and no right angles. This one has 4 right angles, and its sides are not all the same length."
+            }
+          ],
+          "right": "a rectangle. A rectangle has 4 right angles, and its sides are not all the same length."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A quadrilateral has 2 pairs of parallel sides, no right angles, and sides that are not all the same length. What is its best name?",
+          "answer": "a parallelogram",
+          "wrong": [
+            {
+              "option": "a trapezoid",
+              "text": "It is not a trapezoid: a trapezoid has exactly 1 pair of parallel sides. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            },
+            {
+              "option": "a square",
+              "text": "It is not a square: a square has 4 right angles and 4 sides of the same length. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            },
+            {
+              "option": "a rectangle",
+              "text": "It is not a rectangle: a rectangle has 4 right angles, and its sides are not all the same length. This one has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+            }
+          ],
+          "right": "a parallelogram. A parallelogram has 2 pairs of parallel sides, no right angles, and sides that are not all the same length."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which quadrilateral is a parallelogram but not a rhombus?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "This one is not a parallelogram: it is a trapezoid. It has 1 pair of parallel sides and 2 right angles."
+            },
+            {
+              "option": "the green shape",
+              "text": "This one is a rhombus. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "This one is not a parallelogram: it is a quadrilateral. It has no parallel sides and no right angles."
+            }
+          ],
+          "right": "the orange shape. It has 2 pairs of parallel sides and no right angles. So it is a parallelogram, but not a rhombus.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which quadrilateral is a parallelogram but not a rectangle?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "This one is not a parallelogram: it is a quadrilateral. It has no parallel sides and no right angles."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "This one is not a parallelogram: it is a trapezoid. It has 1 pair of parallel sides and no right angles."
+            },
+            {
+              "option": "the blue shape",
+              "text": "This one is a rectangle. It has 2 pairs of parallel sides and 4 right angles."
+            }
+          ],
+          "right": "the pink shape. It has 2 pairs of parallel sides and no right angles. So it is a parallelogram, but not a rectangle.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

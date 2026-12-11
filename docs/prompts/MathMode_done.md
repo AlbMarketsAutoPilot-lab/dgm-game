@@ -964,6 +964,24 @@
   seen at 390x844, 360x640 and 844x390: a tall beaker and a round dial were too small on the small phone and
   sideways, so the beaker is wide and low and the scale has a half-round dial, with numbers every 200 g on a 1,000 g
   dial; readings stay 3 marks from either end, so every wrong number is a whole number of marks away.
+- **Grade 3 Topic 15 "Attributes of Two-Dimensional Shapes" (M9, 11 Dec 2026), 13 chapters, 15.1.1 to 15.4.1, none
+  created:** one file, `src/math/g3/t15.ts`; the "Also consider" items are 15.1.6, 15.1.7 and 15.2.2 to 15.2.4.
+  `checkT15` in `test/math-g3.test.ts` works every answer out again from the corners of the shapes on the grid (right
+  angles, pairs of parallel sides, equal sides, the best name, crossing sides, angles beside a right angle). Grade 1
+  names polygons and counts square corners; Grade 2 uses the words polygon, quadrilateral and angle. Topic 15 goes
+  further (Common Core 3.G.A.1, with 3.OA in the counting stories): right angles, parallel and equal sides define
+  rectangles, parallelograms, rhombuses, squares and trapezoids (exactly 1 pair of parallel sides, as Grade 3 books
+  define it, so a parallelogram is never a trapezoid); which shape is one, is this one (yes or no with the deciding
+  reason), how many on a card, which is NOT; attributes of polygons; what is and is not a polygon (open, curved, sides
+  that cross; a pushed-in corner still is one); the best name and names from attributes; more than one name and
+  "Every ... is a ..." sentences; sides and vertices of many polygons multiplied, compared and found in two steps;
+  angles smaller than, equal to or larger than a right angle; drawings finished (the last corner) or checked (what is
+  wrong), and quadrilaterals that are not rectangles, rhombuses or squares. The shapes come from every parallelogram
+  on a 4 by 4 grid, flat-based trapezoids, kites and other quadrilaterals, turned or flipped. The `geo` picture gets
+  two marks in `src/render/art-geo.ts` (older pictures unchanged): ticks on equal sides and squares in right angles,
+  drawn where they help and left out where the question asks for that attribute. Seen at 390x844, 360x640 and
+  844x390: sentence answers shrank the picture on the small phone and overflowed sideways, so every answer is a short
+  phrase ("4 right angles", "Yes: 4 equal sides", "No: sides cross").
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

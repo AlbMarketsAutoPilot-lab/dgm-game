@@ -1,0 +1,735 @@
+{
+  "id": "g3-15.1.7",
+  "number": "15.1.7",
+  "name": "Is it a polygon?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is a polygon?",
+      "text": "A polygon is a closed shape with straight sides that meet only at their ends. It is not a polygon if it is open, if a side is curved, or if two sides cross. A corner pushed in is still a corner: such a shape is a polygon."
+    },
+    {
+      "heading": "Example",
+      "text": "A circle is closed but curved: not a polygon. The letter Z is made of straight lines but is open: not a polygon."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a polygon?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "Not a polygon: two of its sides cross. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Not a polygon: its sides are curved. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "Not a polygon: it is not closed. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "the pink shape. It is closed, and its sides are straight. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "curve": true,
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "open": true,
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a polygon?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "Not a polygon: it is not closed. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "the blue shape",
+              "text": "Not a polygon: its sides are curved. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "the orange shape",
+              "text": "Not a polygon: two of its sides cross. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "the purple shape. It is closed, and its sides are straight. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "open": true,
+                "c": 4
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "curve": true,
+                "c": 0
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this shape a polygon?",
+          "answer": "No: curved sides",
+          "wrong": [
+            {
+              "option": "No: a corner is pushed in",
+              "text": "A corner pushed in is still a corner; that does not stop a shape from being a polygon. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "No: sides cross",
+              "text": "That is not what the picture shows: its sides are curved. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "Yes: it is closed",
+              "text": "That is not enough: its sides are curved. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "No: curved sides. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "curve": true,
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this shape a polygon?",
+          "answer": "No: it is open",
+          "wrong": [
+            {
+              "option": "No: sides not all equal",
+              "text": "A polygon's sides can have any lengths. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "Yes: straight sides",
+              "text": "That is not enough: it is not closed. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "No: curved sides",
+              "text": "That is not what the picture shows: it is not closed. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "No: it is open. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "open": true,
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these shapes are polygons?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "A shape with a corner pushed in is still a polygon: it is closed and its sides are straight."
+            },
+            {
+              "option": "5",
+              "text": "A curved shape is not a polygon, even when it is closed."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too many. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "4. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "curve": true,
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "open": true,
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these shapes are polygons?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "A shape with a corner pushed in is still a polygon: it is closed and its sides are straight."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too few. A polygon is a closed shape with straight sides that meet only at their ends."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. A polygon is a closed shape with straight sides that meet only at their ends."
+            }
+          ],
+          "right": "3. A polygon is a closed shape with straight sides that meet only at their ends.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "curve": true,
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "open": true,
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        }
+      ]
+    }
+  ]
+}

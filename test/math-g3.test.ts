@@ -1625,6 +1625,108 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^The bus to the lantern fair leaves at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? The ride takes (.+?), and the walk after it takes (\d+) minutes\. When do the riders reach the fair\?$/.exec(Q))) return time(T(m[1]) + D(m[2]) + N(m[3]), true);
   return null;
 }
+/** Topic 15: shapes on the grid, worked out again from their corners. */
+type Pt = [number, number];
+const vOf = (a: Pt, b: Pt): Pt => [b[0] - a[0], b[1] - a[1]];
+const cx = (u: Pt, v: Pt) => u[0] * v[1] - u[1] * v[0], dx = (u: Pt, v: Pt) => u[0] * v[0] + u[1] * v[1];
+/** Corners where the outline turns (points in the middle of a straight side dropped). */
+const cornersOf = (p: Pt[]) => p.filter((b, i) => { const a = p[(i - 1 + p.length) % p.length], c = p[(i + 1) % p.length]; return cx(vOf(a, b), vOf(b, c)) !== 0 || dx(vOf(a, b), vOf(b, c)) < 0; });
+const geoAt = (pic: unknown) => { const g = pic as CountPic; expect(g.kind, "a geo picture").toBe("geo"); return (g as { shape: { pts: Pt[]; open?: boolean; curve?: boolean } }).shape; };
+function att(p0: Pt[]) {
+  const p = cornersOf(p0), n = p.length, sv = p.map((a, i) => vOf(a, p[(i + 1) % n])), area = p.reduce((t, a, i) => t + cx(a, p[(i + 1) % n]), 0);
+  let k = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (cx(sv[i], sv[j]) === 0) k++;
+  const turns = p.map((_, i) => [sv[(i - 1 + n) % n], sv[i]] as [Pt, Pt]);
+  const r = turns.filter(([u, v]) => dx(u, v) === 0 && Math.sign(cx(u, v)) === Math.sign(area)).length, convex = new Set(turns.map(([u, v]) => Math.sign(cx(u, v)))).size === 1;
+  const lens = sv.map((v) => dx(v, v)), e = new Set(lens).size === 1;
+  // inside angles of a convex polygon, compared with a right angle
+  const ang = p.map((b, i) => { const d = dx(vOf(b, p[(i - 1 + n) % n]), vOf(b, p[(i + 1) % n])); return d === 0 ? "right" : d > 0 ? "smaller" : "larger"; });
+  const cat = n !== 4 || !convex ? "" : r === 4 ? (e ? "square" : "rectangle") : e ? "rhombus" : k === 2 ? "parallelogram" : k === 1 ? "trapezoid" : "quadrilateral";
+  return { n, k, r, e, convex, ang, cat };
+}
+const FITS: Record<string, string[]> = { square: ["quadrilateral", "parallelogram", "rectangle", "rhombus", "square"], rectangle: ["quadrilateral", "parallelogram", "rectangle"], rhombus: ["quadrilateral", "parallelogram", "rhombus"], parallelogram: ["quadrilateral", "parallelogram"], trapezoid: ["quadrilateral", "trapezoid"], quadrilateral: ["quadrilateral"] };
+const isKind = (p: Pt[], c: string) => { const t = att(p); expect(t.cat, `${p}`).not.toBe(""); return FITS[t.cat].includes(c); };
+/** Two sides of a closed outline cross (not at a shared end). */
+const crosses = (p: Pt[]) => { const n = p.length, seg = (i: number) => [p[i], p[(i + 1) % n]]; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const [a, b] = seg(i), [c, d] = seg(j); const s1 = Math.sign(cx(vOf(a, b), vOf(a, c))), s2 = Math.sign(cx(vOf(a, b), vOf(a, d))), s3 = Math.sign(cx(vOf(c, d), vOf(c, a))), s4 = Math.sign(cx(vOf(c, d), vOf(c, b))); if (s1 * s2 < 0 && s3 * s4 < 0) return true; } return false; };
+const polygonOf = (s: { pts: Pt[]; open?: boolean; curve?: boolean }) => !s.open && !s.curve && !crosses(s.pts);
+/** A short answer about a shape ("4 right angles", "only 1 pair of parallel sides"): true, false, or null if unknown. */
+function stTrue(s0: string, p: Pt[]): boolean | null {
+  const t = att(p), s = s0.replace(/^(only|exactly) /, "");
+  let m: RegExpExecArray | null;
+  if (s === "no right angles") return t.r === 0;
+  if ((m = /^(\d) right angles?$/.exec(s))) return t.r === N(m[1]);
+  if (s === "no parallel sides") return t.k === 0;
+  if ((m = /^(\d) pairs? of parallel sides$/.exec(s))) return t.k === N(m[1]);
+  if (s === "each side parallel to the next") return false;
+  if (s === "all sides equal" || s === "4 equal sides") return t.e;
+  if (s === "sides not all equal") return !t.e;
+  if ((m = /^(\d) sides, (\d) vertices$/.exec(s))) return N(m[1]) === t.n && N(m[2]) === t.n;
+  if ((m = /^(\d) sides$/.exec(s))) return N(m[1]) === t.n;
+  return null;
+}
+/** What a phrase of "Which quadrilateral has … and …?" asks. */
+const phraseOk = (ph: string, p: Pt[]) => { const r = stTrue(ph, p); expect(r, ph).not.toBeNull(); return r!; };
+const DEFS: Record<string, { yes: string; no: RegExp }> = { rectangle: { yes: "4 right angles", no: /^(no right angles|only \d right angles?)$/ }, parallelogram: { yes: "2 pairs of parallel sides", no: /^(no parallel sides|only 1 pair of parallel sides)$/ },
+  rhombus: { yes: "4 equal sides", no: /^sides not all equal$/ }, trapezoid: { yes: "only 1 pair of parallel sides", no: /^(2 pairs of parallel sides|no parallel sides)$/ } };
+const nAngT = (n: number) => (n === 0 ? "none" : `${n} ${n === 1 ? "angle" : "angles"}`);
+const rtT = (n: number) => (n === 0 ? "no right angles" : `${n} right ${n === 1 ? "angle" : "angles"}`);
+const EVERY: [string, string][] = Object.entries(FITS).flatMap(([x, ys]) => ys.filter((y) => y !== x).map((y): [string, string] => [x, y]));
+const SIDES: Record<string, number> = { triangles: 3, quadrilaterals: 4, pentagons: 5, hexagons: 6, octagons: 8 };
+function checkT15(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], Q = q.question, OP = (o: string) => q.optionPics![o] as CountPic;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const optPts = (o: string) => geoAt(OP(o)).pts;
+  const card = () => { const g = q.pic as CountPic; expect(g.kind).toBe("geoMany"); return (g as { items: { pts: Pt[]; open?: boolean; curve?: boolean }[] }).items; };
+  const stmts = (p: Pt[]) => { for (const o of opts) expect(stTrue(o, p), `${Q}: ${o}`).not.toBeNull(); return exactlyOne((o) => stTrue(o, p)!); };
+  let m: RegExpExecArray | null;
+  if ((m = /^How many right angles does this (quadrilateral|polygon) have\?$/.exec(Q))) { const p = geoAt(q.pic).pts; if (m[1] === "quadrilateral") expect(att(p).n).toBe(4); return exactlyOne((o) => o === rtT(att(p).r)); }
+  if (/^What do(es)? (this quadrilateral|this polygon|the sides of this quadrilateral) have\?$/.test(Q)) return stmts(geoAt(q.pic).pts);
+  if ((m = /^Which (quadrilateral|polygon) has (.+) and (.+)\?$/.exec(Q))) { const [x, y] = [m[2], m[3]]; return exactlyOne((o) => phraseOk(x, optPts(o)) && phraseOk(y, optPts(o)) && (m![1] === "polygon" || att(optPts(o)).n === 4)); }
+  if (Q === "Which shape is a polygon?") return exactlyOne((o) => polygonOf(geoAt(OP(o))));
+  if ((m = /^Which shape is a (\w+)\?$/.exec(Q))) { const k = m[1]; return exactlyOne((o) => isKind(optPts(o), k)); }
+  if ((m = /^Which shape is NOT a (\w+)\?$/.exec(Q))) { const k = m[1]; return exactlyOne((o) => !isKind(optPts(o), k)); }
+  if ((m = /^Is this quadrilateral a (\w+)\?$/.exec(Q))) {
+    const k = m[1], p = geoAt(q.pic).pts, truth = isKind(p, k), d = DEFS[k];
+    return exactlyOne((o) => { const r = /^(Yes|No): (.+)$/.exec(o); expect(r, o).not.toBeNull(); const yes = r![1] === "Yes", why = r![2]; if (yes !== truth) return false; if (yes ? why !== d.yes : !d.no.test(why)) return false; return stTrue(why, p) === true; });
+  }
+  if ((m = /^How many of these quadrilaterals are (\w+)\?$/.exec(Q))) { const k = Object.keys(FITS).find((c) => Q.includes(c === "rhombus" ? "rhombuses" : `${c}s`))!; void m; return is(card().filter((s) => isKind(s.pts, k)).length); }
+  if (Q === "Is this shape a polygon?") {
+    const s = geoAt(q.pic), poly = polygonOf(s), why: Record<string, boolean> = { "it is open": !!s.open, "curved sides": !!s.curve && !s.open, "sides cross": !s.open && !s.curve && crosses(s.pts) };
+    return exactlyOne((o) => { const r = /^(Yes|No): (.+)$/.exec(o)!; return poly ? o === "Yes: closed, straight sides" : r[1] === "No" && why[r[2]] === true; });
+  }
+  if (Q === "How many of these shapes are polygons?") return is(card().filter(polygonOf).length);
+  if (Q === "What is the best name for this quadrilateral?") return exactlyOne((o) => o === `a ${att(geoAt(q.pic).pts).cat}`);
+  if ((m = /^A quadrilateral has (.+)\. What is its best name\?$/.exec(Q))) {
+    const d = m[1], r = /4 right angles/.test(d) ? 4 : /no right angles/.test(d) ? 0 : -1, e = /4 sides of the same length/.test(d) ? true : /not all the same length/.test(d) ? false : null, k = /2 pairs of parallel sides/.test(d) ? 2 : /exactly 1 pair/.test(d) ? 1 : -1;
+    const c = r === 4 && e === true ? "square" : r === 4 && e === false ? "rectangle" : e === true && r === 0 ? "rhombus" : k === 2 && r === 0 && e === false ? "parallelogram" : k === 1 && r === -1 && e === null ? "trapezoid" : "";
+    expect(c, Q).not.toBe(""); return exactlyOne((o) => o === `a ${c}`);
+  }
+  if ((m = /^Which quadrilateral is a (\w+) but not a (\w+)\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => isKind(optPts(o), x) && !isKind(optPts(o), y)); }
+  if ((m = /^(\w+) draws (\d+) (\w+)\. How many sides do the \3 have in all\?$/.exec(Q))) return is(N(m[2]) * SIDES[m[3]]);
+  if ((m = /^How many more vertices do (\d+) (\w+) have than (\d+) (\w+)\?$/.exec(Q))) return is(N(m[1]) * SIDES[m[2]] - N(m[3]) * SIDES[m[4]]);
+  if ((m = /^(\w+) draws (\d+) (\w+) and some (\w+)\. The shapes have (\d+) sides in all\. How many \4 did \1 draw\?$/.exec(Q))) { const b = (N(m[5]) - N(m[2]) * SIDES[m[3]]) / SIDES[m[4]]; return is(b); }
+  if ((m = /^Which shape has (.+)\?$/.exec(Q))) { const ph = m[1]; return exactlyOne((o) => phraseOk(ph, optPts(o))); }
+  if ((m = /^Which angle is (a right angle|smaller than a right angle|larger than a right angle)\?$/.exec(Q))) {
+    const want = m[1] === "a right angle" ? "right" : m[1].split(" ")[0];
+    return exactlyOne((o) => { const s = geoAt(OP(o)); expect(s.open && s.pts.length === 3, o).toBe(true); const [A, B, Cc] = s.pts, d = dx(vOf(B, A), vOf(B, Cc)); return (d === 0 ? "right" : d > 0 ? "smaller" : "larger") === want; });
+  }
+  if ((m = /^How many angles of this polygon are (smaller|larger) than a right angle\?$/.exec(Q))) { const t = att(geoAt(q.pic).pts); expect(t.convex).toBe(true); return exactlyOne((o) => o === nAngT(t.ang.filter((x) => x === m![1]).length)); }
+  if ((m = /^This shape is a (\w+)\. Which other name also fits it\?$/.exec(Q))) { const c = m[1]; expect(att(geoAt(q.pic).pts).cat).toBe(c); return exactlyOne((o) => o !== `a ${c}` && FITS[c].includes(o.slice(2))); }
+  if (Q === "Which name does NOT fit this quadrilateral?") { const c = att(geoAt(q.pic).pts).cat; return exactlyOne((o) => !FITS[c].includes(o.slice(2))); }
+  if (Q === "Which sentence is true?" || Q === "Which sentence is NOT true?") {
+    const holdsE = (o: string) => { const r = /^Every (\w+) is a (\w+)\.$/.exec(o); expect(r, o).not.toBeNull(); return EVERY.some(([x, y]) => x === r![1] && y === r![2]); };
+    return exactlyOne((o) => holdsE(o) === (Q === "Which sentence is true?"));
+  }
+  if ((m = /^(\w+) started a (\w+)\. Which drawing finishes it\?$/.exec(Q))) {
+    const c = m[2], s = geoAt(q.pic); expect(s.open && s.pts.length === 3).toBe(true); const [A, B, Cc] = s.pts, D: Pt = [A[0] + Cc[0] - B[0], A[1] + Cc[1] - B[1]];
+    expect(isKind([A, B, Cc, D], c), Q).toBe(true);
+    return exactlyOne((o) => { const p = optPts(o); return p.length === 4 && JSON.stringify(p.slice(0, 3)) === JSON.stringify([A, B, Cc]) && p[3][0] === D[0] && p[3][1] === D[1]; });
+  }
+  if ((m = /^(\w+) tried to draw a (\w+) but drew this\. What is wrong\? It has …$/.exec(Q))) { const p = geoAt(q.pic).pts; expect(isKind(p, m[2]), Q).toBe(false); return stmts(p); }
+  if (Q === "Which drawing is a quadrilateral that is NOT a rectangle, a rhombus or a square?") return exactlyOne((o) => !["rectangle", "rhombus", "square"].some((c) => isKind(optPts(o), c)));
+  if (Q === "Which drawing is a parallelogram that is NOT a rectangle or a rhombus?") return exactlyOne((o) => isKind(optPts(o), "parallelogram") && !isKind(optPts(o), "rectangle") && !isKind(optPts(o), "rhombus"));
+  return null;
+}
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1640,6 +1742,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g3-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   if (id.startsWith("g3-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
+  if (id.startsWith("g3-15.")) { const t15 = checkT15(q); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
   return false;
 }
 

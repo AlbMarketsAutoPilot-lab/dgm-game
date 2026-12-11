@@ -1,0 +1,635 @@
+{
+  "id": "g3-15.4.1",
+  "number": "15.4.1",
+  "name": "Draw squares, rectangles, rhombuses, parallelograms, and trapezoids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Kinds of quadrilaterals",
+      "text": "A rectangle has 4 right angles. A rhombus has 4 sides of the same length. A square has both. A parallelogram has 2 pairs of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+    },
+    {
+      "heading": "Draw with precision",
+      "text": "On dot paper, count the dots for each side and check every attribute. In a parallelogram, the last corner is as far across and up from one corner as the next corner is from the one before. One dot off changes the shape."
+    },
+    {
+      "heading": "Example",
+      "text": "To draw a quadrilateral that is not a rectangle, a rhombus or a square, give it no right angles and sides of different lengths, like a kite."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao started a square. Which drawing finishes it?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "The last corner is 1 dot off, so the shape is a trapezoid, not a square. It has 1 pair of parallel sides and 2 right angles."
+            },
+            {
+              "option": "the blue shape",
+              "text": "The last corner is 1 dot off, so the shape is a trapezoid, not a square. It has 1 pair of parallel sides and 2 right angles."
+            },
+            {
+              "option": "the pink shape",
+              "text": "The last corner is 1 dot off, so the shape is a trapezoid, not a square. It has 1 pair of parallel sides and 2 right angles."
+            }
+          ],
+          "right": "the purple shape. The last corner makes a square. It has 2 pairs of parallel sides and 4 right angles, and all 4 sides are equal.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    -1,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          },
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "open": true,
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao started a rectangle. Which drawing finishes it?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "The last corner is 1 dot off, so the shape is a quadrilateral, not a rectangle. It has no parallel sides and 1 right angle."
+            },
+            {
+              "option": "the blue shape",
+              "text": "The last corner is 1 dot off, so the shape is a trapezoid, not a rectangle. It has 1 pair of parallel sides and 2 right angles."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "The last corner is 1 dot off, so the shape is a quadrilateral, not a rectangle. It has no parallel sides and 1 right angle."
+            }
+          ],
+          "right": "the green shape. The last corner makes a rectangle. It has 2 pairs of parallel sides and 4 right angles.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            }
+          },
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "open": true,
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao tried to draw a square but drew this. What is wrong? It has …",
+          "answer": "no right angles",
+          "wrong": [
+            {
+              "option": "only 2 right angles",
+              "text": "Look again: the drawing does not show that. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            },
+            {
+              "option": "sides not all equal",
+              "text": "Look again: the drawing does not show that. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            },
+            {
+              "option": "no parallel sides",
+              "text": "Look again: the drawing does not show that. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            }
+          ],
+          "right": "no right angles. A square has 4 right angles and 4 sides of the same length.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai tried to draw a parallelogram but drew this. What is wrong? It has …",
+          "answer": "only 1 pair of parallel sides",
+          "wrong": [
+            {
+              "option": "only 2 right angles",
+              "text": "Look again: the drawing does not show that. It has 1 pair of parallel sides and no right angles."
+            },
+            {
+              "option": "no parallel sides",
+              "text": "Look again: the drawing does not show that. It has 1 pair of parallel sides and no right angles."
+            },
+            {
+              "option": "2 pairs of parallel sides",
+              "text": "Look again: the drawing does not show that. It has 1 pair of parallel sides and no right angles."
+            }
+          ],
+          "right": "only 1 pair of parallel sides. A parallelogram is a quadrilateral with 2 pairs of parallel sides.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 5
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which drawing is a parallelogram that is NOT a rectangle or a rhombus?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "This is a rhombus. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            },
+            {
+              "option": "the pink shape",
+              "text": "This is a trapezoid. It has 1 pair of parallel sides and 2 right angles."
+            },
+            {
+              "option": "the green shape",
+              "text": "This is a rectangle. It has 2 pairs of parallel sides and 4 right angles."
+            }
+          ],
+          "right": "the orange shape. It has 2 pairs of parallel sides and no right angles. Its sides are not all equal.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which drawing is a quadrilateral that is NOT a rectangle, a rhombus or a square?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "This is a rectangle. It has 2 pairs of parallel sides and 4 right angles."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "This is a square. It has 2 pairs of parallel sides and 4 right angles, and all 4 sides are equal."
+            },
+            {
+              "option": "the purple shape",
+              "text": "This is a rhombus. It has 2 pairs of parallel sides and no right angles, and all 4 sides are equal."
+            }
+          ],
+          "right": "the pink shape. It is a parallelogram. It has 2 pairs of parallel sides and no right angles.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "c": 5
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
