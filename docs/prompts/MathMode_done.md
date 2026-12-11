@@ -881,6 +881,22 @@
   carried, the smaller digit taken from the bigger, a broken ten or hundred not made one less, a two-digit number not
   lined up, one addend or one step only, adding instead of subtracting. No new picture kind (`place2`, `placeSub`,
   `col`, `open` and `io`, the tables now with three-digit numbers).
+- **Grade 3 Topic 10 "Multiply by Multiples of 10" (M9, 11 Dec 2026), 4 chapters, 10.1.1 to 10.4.1, one created
+  (Lesson 10-3 "Use Properties to Multiply" has no chapter in the owner's image, so 10.3.1 "Use properties to multiply"
+  was made for it; the owner confirmed it):** one file, `src/math/g3/t10.ts`; `checkT10` in `test/math-g3.test.ts`
+  works every answer out again from the question or the picture graph. Grade 2 skip-counts by tens; Grade 3 Topics 1 to
+  5 know the facts to 10 × 10. Topic 10 multiplies a one-digit number by a multiple of 10 from 20 to 90 (Common Core
+  3.NBT.A.3, 3.OA.B.5, 3.MD.B.3): the basic fact and one zero (a fact that ends in 0 keeps its zero: the hard level),
+  counting by the multiple, a missing factor (tens or ones), one more ten in the factor; the product as a number of tens,
+  which is the same (ones, tens, hundreds), Grade 3's own equal-group stories (crayon boxes, buses to the lantern show,
+  sticker pages, bead strings), the greatest product, two-step marble stories within 1,000; the associative,
+  commutative and distributive properties (the fact times 10, the factors turned, the multiple split in two, which
+  expression is NOT equal, other names such as 9 × 80 and 10 × 72); picture graphs whose picture stands for 20 to 90
+  (a row, which row, how many more, two rows together, how many pictures a row needs, the hidden key; Grade 3's own
+  stories: lanterns sold, boat riders, cans collected, paper cranes). The wrong answers are real mistakes: the zero left
+  out, one zero too many, the numbers added, a group too many or too few, a split part not multiplied, pictures counted
+  instead of read with the key; near mistakes go in steps of 10 (or of the key). Introductions use hundreds and a key of
+  200, past every question. No new picture kind (`pgraph`).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

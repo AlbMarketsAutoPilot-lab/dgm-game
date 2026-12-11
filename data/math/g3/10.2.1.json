@@ -1,0 +1,153 @@
+{
+  "id": "g3-10.2.1",
+  "number": "10.2.1",
+  "name": "Multiply by a multiple of ten using place value",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply with place value",
+      "text": "Think of the multiple of ten as tens: ninety is 9 tens. Then the product is the basic fact counted in tens, and that many tens is the fact's product with one zero after it. Do not add the digits, and do not count the tens as ones or as hundreds. To compare products, count each one in tens. In a story with two kinds of groups, find each product, then add them."
+    },
+    {
+      "heading": "Example",
+      "text": "6 × 400 is 6 × 4 hundreds: 24 hundreds, which is 2400. 3 bags of 500 and 2 bags of 300: 15 hundreds and 6 hundreds, which is 21 hundreds: 2100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 × 20 is 7 × 2 tens. How many tens is that?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "7 + 2 adds; 7 groups of 2 tens multiply. 7 × 2 tens is 7 × 2 = 14 tens, which is 140."
+            },
+            {
+              "option": "12",
+              "text": "That is 6 groups of 2 tens. 7 × 2 tens is 7 × 2 = 14 tens, which is 140."
+            },
+            {
+              "option": "140",
+              "text": "140 is the product; count it in tens. 7 × 2 tens is 7 × 2 = 14 tens, which is 140."
+            }
+          ],
+          "right": "14. 7 × 2 tens is 7 × 2 = 14 tens, which is 140.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Think of 50 as 5 tens. What is 3 × 50?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is 3 × 5. 50 is 5 tens, so write the zero too. 3 × 5 = 15, so 3 × 50 is 15 tens: 150."
+            },
+            {
+              "option": "200",
+              "text": "That is 4 × 50: one group too many. 3 × 5 = 15, so 3 × 50 is 15 tens: 150."
+            },
+            {
+              "option": "160",
+              "text": "That is 10 too many. 3 × 5 = 15, so 3 × 50 is 15 tens: 150."
+            }
+          ],
+          "right": "150. 3 × 5 = 15, so 3 × 50 is 15 tens: 150.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same as 6 × 80?",
+          "answer": "48 tens",
+          "wrong": [
+            {
+              "option": "48 hundreds",
+              "text": "Hundreds are too big: 48 hundreds is 4800. 6 × 80 is 6 × 8 tens, which is 48 tens: 480."
+            },
+            {
+              "option": "56 tens",
+              "text": "That is 7 × 8 tens: one group too many. 6 × 80 is 6 × 8 tens, which is 48 tens: 480."
+            },
+            {
+              "option": "48 ones",
+              "text": "Ones are too small: 48 ones is only 48. 6 × 80 is 6 × 8 tens, which is 48 tens: 480."
+            }
+          ],
+          "right": "48 tens. 6 × 80 is 6 × 8 tens, which is 48 tens: 480."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each bus takes 20 children to the lantern show. 5 buses go. How many children ride the buses?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is 5 × 2. 20 is 2 tens, so write the zero too. 5 × 2 = 10, so 5 × 20 is 10 tens: 100."
+            },
+            {
+              "option": "25",
+              "text": "That adds 5 and 20; multiply instead. 5 × 2 = 10, so 5 × 20 is 10 tens: 100."
+            },
+            {
+              "option": "80",
+              "text": "That is 4 × 20: one group too few. 5 × 2 = 10, so 5 × 20 is 10 tens: 100."
+            }
+          ],
+          "right": "100. 5 × 2 = 10, so 5 × 20 is 10 tens: 100.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is the greatest?",
+          "answer": "6 × 80",
+          "wrong": [
+            {
+              "option": "9 × 50",
+              "text": "9 × 50 is 45 tens: 450. 6 × 80 is 48 tens: 480, the greatest."
+            },
+            {
+              "option": "5 × 40",
+              "text": "5 × 40 is 20 tens: 200. 6 × 80 is 48 tens: 480, the greatest."
+            },
+            {
+              "option": "5 × 60",
+              "text": "5 × 60 is 30 tens: 300. 6 × 80 is 48 tens: 480, the greatest."
+            }
+          ],
+          "right": "6 × 80. 6 × 80 is 48 tens: 480, the greatest."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 9 bags of 70 marbles and 2 bags of 40 marbles. How many marbles does Tao have?",
+          "answer": "710",
+          "wrong": [
+            {
+              "option": "630",
+              "text": "That is only the bags of 70. 9 × 70 = 630 and 2 × 40 = 80; 630 + 80 = 710."
+            },
+            {
+              "option": "80",
+              "text": "That is only the bags of 40. 9 × 70 = 630 and 2 × 40 = 80; 630 + 80 = 710."
+            },
+            {
+              "option": "770",
+              "text": "The bags of 40 hold 40, not 70. 9 × 70 = 630 and 2 × 40 = 80; 630 + 80 = 710."
+            }
+          ],
+          "right": "710. 9 × 70 = 630 and 2 × 40 = 80; 630 + 80 = 710.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

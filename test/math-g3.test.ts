@@ -1068,6 +1068,48 @@ function checkT9(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 10: Multiply by Multiples of 10. */
+function checkT10(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const tens = (m: number) => { expect(m % 10 === 0 && m >= 20 && m <= 90, `${Q}: ${m}`).toBe(true); return m; };
+  const blank = (l: string, r: string) => exactlyOne((o) => /^\d+$/.test(o) && val(fill(l, N(o))) === val(fill(r, N(o))));
+  const g = () => { if (p?.kind !== "pgraph") throw new Error("no picture graph"); tens(p.key); for (const [, v] of p.rows) expect(v % p.key).toBe(0); return p; };
+  const row = (l: string) => { const r = g().rows.find(([x]) => x === l); expect(r, `${Q}: ${l}`).toBeDefined(); return r![1]; };
+  let m: RegExpExecArray | null;
+  // ---- patterns and place value ----
+  if ((m = /^Use the fact (\d) × (\d) = (\d+)\. What is \1 × (\d+)\?$/.exec(Q))) { expect(N(m[1]) * N(m[2])).toBe(N(m[3])); expect(tens(N(m[4]))).toBe(10 * N(m[2])); return is(N(m[1]) * N(m[4])); }
+  if ((m = /^Count by (\d+)s: \1, (\d+), (\d+), … What is (\d) × \1\?$/.exec(Q))) { const k = tens(N(m[1])); expect([N(m[2]), N(m[3])]).toEqual([2 * k, 3 * k]); return is(N(m[4]) * k); }
+  if ((m = /^(\d+ × ___|___ × \d+) = (\d+)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1], m[2]);
+  if ((m = /^(\d) × (\d+) = (\d+)\. Use it to find \1 × (\d+)\.$/.exec(Q))) { expect(N(m[1]) * tens(N(m[2]))).toBe(N(m[3])); expect(N(m[4])).toBe(N(m[2]) + 10); return is(N(m[1]) * tens(N(m[4]))); }
+  if ((m = /^What is (\d+) × (\d+)\?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[2])]; tens(Math.max(a, b)); expect(Math.min(a, b)).toBeLessThan(10); return is(a * b); }
+  if ((m = /^(\d) × (\d+) is \1 × (\d) tens\. How many tens is that\?$/.exec(Q))) { expect(tens(N(m[2]))).toBe(10 * N(m[3])); return is(N(m[1]) * N(m[3])); }
+  if ((m = /^Think of (\d+) as (\d) tens\. What is (\d) × \1\?$/.exec(Q))) { expect(tens(N(m[1]))).toBe(10 * N(m[2])); return is(N(m[3]) * N(m[1])); }
+  if ((m = /^Which is the same as (\d) × (\d+)\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => { const r = /^(\d+) (ones|tens|hundreds)$/.exec(o); return !!r && N(r[1]) * { ones: 1, tens: 10, hundreds: 100 }[r[2] as "ones"] === P; }); }
+  if ((m = /^A box holds (\d+) crayons\. The art room has (\d) boxes\. How many crayons are in the boxes\?$/.exec(Q))
+    || (m = /^Each bus takes (\d+) children to the lantern show\. (\d) buses go\. How many children ride the buses\?$/.exec(Q))
+    || (m = /^A page of a sticker book holds (\d+) stickers\. \w+ fills (\d) pages\. How many stickers are on the pages\?$/.exec(Q))
+    || (m = /^One string has (\d+) beads\. \w+ makes (\d) strings\. How many beads are on the strings\?$/.exec(Q))) return is(tens(N(m[1])) * N(m[2]));
+  if (Q === "Which product is the greatest?") { const v = opts.map(val); return exactlyOne((o) => val(o) === Math.max(...v)); }
+  if ((m = /^(\w+) has (\d) bags of (\d+) marbles and (\d) bags of (\d+) marbles\. How many marbles does \1 have\?$/.exec(Q))) return is(N(m[2]) * tens(N(m[3])) + N(m[4]) * tens(N(m[5])));
+  // ---- properties ----
+  if ((m = /^Which shows (\d) × (\d+) as a basic fact times 10\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => /^\(\d × \d\) × 10$/.test(o) && val(o) === P); }
+  if ((m = /^(\d) × (\d+) = \(\1 × (\d)\) × 10 = ___ × 10\. What number goes in the blank\?$/.exec(Q))) { expect(tens(N(m[2]))).toBe(10 * N(m[3])); return blank(`${m[1]} × ${m[2]}`, "___ × 10"); }
+  if ((m = /^([\d ×]+) = ([\d ×+]+___)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1], m[2]);
+  if ((m = /^Which is NOT equal to (\d) × (\d+)\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => val(o) !== P); }
+  // ---- picture graphs ----
+  const G = "(?:the lanterns a shop sold each day|the people who rode the boat each day|the cans each class collected|the paper cranes each team folded)";
+  const V = "(lanterns|people|cans|paper cranes) (were sold|rode the boat|were collected|were folded) (?:on|by the|by)";
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. Which row stands for (\\d+)\\?$`).exec(Q))) { g(); return exactlyOne((o) => row(o) === N(m![1])); }
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. How many more ${V} ([\\w ]+) than (?:on|by the|by) ([\\w ]+)\\?$`).exec(Q))) return is(row(m[3]) - row(m[4]));
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. How many ${V} ([\\w ]+) and (?:on|by the|by) ([\\w ]+) together\\?$`).exec(Q))) return is(row(m[3]) + row(m[4]));
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. How many ${V} ([\\w ]+)\\?$`).exec(Q))) return is(row(m[3]));
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. (\\d+) ${V} ([\\w ]+)\\. How many pictures go in the \\4 row\\?$`).exec(Q))) { const P = g(); expect(P.rows[P.ask!][0]).toBe(m[4]); expect(row(m[4])).toBe(N(m[1])); return is(N(m[1]) / P.key); }
+  if ((m = new RegExp(`^The picture graph shows ${G}\\. Its key is hidden\\. The ([\\w ]+) row stands for (\\d+)\\. How many [\\w ]+ does each picture stand for\\?$`).exec(Q))) { const P = g(); expect(P.keyHide).toBe(true); expect(row(m[1])).toBe(N(m[2])); return is(P.key); }
+  return null;
+}
+
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -1081,6 +1123,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   if (id.startsWith("g3-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   if (id.startsWith("g3-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
+  if (id.startsWith("g3-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   return false;
 }
 

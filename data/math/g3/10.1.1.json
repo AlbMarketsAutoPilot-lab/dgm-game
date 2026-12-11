@@ -1,0 +1,155 @@
+{
+  "id": "g3-10.1.1",
+  "number": "10.1.1",
+  "name": "Multiply by a multiple of ten",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply by a multiple of ten",
+      "text": "A multiple of ten is a number of tens: ninety is 9 tens. To multiply by it, use the basic fact, then write one zero: the product is that many tens. If the fact already ends in 0, keep its zero and write one more. Counting by the multiple gives the same product. For a missing factor, find the basic fact first, then decide if the factor is ones or tens. One more ten in the factor adds one more ten to each group."
+    },
+    {
+      "heading": "Example",
+      "text": "Hundreds work the same way. 7 × 3 = 21, so 7 × 300 is 21 hundreds: 2100. 5 × 4 = 20, so 5 × 400 is 20 hundreds: 2000. 8 × ___ = 2400: 8 × 3 = 24, so the blank is 300. 4 × 400 is 4 hundreds more than 4 × 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the fact 7 × 2 = 14. What is 7 × 20?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "160",
+              "text": "That is 8 × 20: one group too many. 7 × 2 = 14, so 7 × 20 is 14 tens: 140."
+            },
+            {
+              "option": "150",
+              "text": "That is 10 too many. 7 × 2 = 14, so 7 × 20 is 14 tens: 140."
+            },
+            {
+              "option": "170",
+              "text": "That is 30 too many. 7 × 2 = 14, so 7 × 20 is 14 tens: 140."
+            }
+          ],
+          "right": "140. 7 × 2 = 14, so 7 × 20 is 14 tens: 140.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count by 30s: 30, 60, 90, … What is 4 × 30?",
+          "answer": "120",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "That is 3 × 30: one group too few. Count 4 times by 30: 30, 60, 90, 120. So 4 × 30 = 120."
+            },
+            {
+              "option": "150",
+              "text": "That is 5 × 30: one group too many. Count 4 times by 30: 30, 60, 90, 120. So 4 × 30 = 120."
+            },
+            {
+              "option": "130",
+              "text": "That is 10 too many. Count 4 times by 30: 30, 60, 90, 120. So 4 × 30 = 120."
+            }
+          ],
+          "right": "120. Count 4 times by 30: 30, 60, 90, 120. So 4 × 30 = 120.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 × ___ = 480. What number goes in the blank?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "6 × 8 is only 48. 6 × 8 = 48, and 480 is 48 tens, so the blank is 8 tens: 80."
+            },
+            {
+              "option": "70",
+              "text": "6 × 70 = 420. 6 × 8 = 48, and 480 is 48 tens, so the blank is 8 tens: 80."
+            },
+            {
+              "option": "60",
+              "text": "That is 20 too few. 6 × 8 = 48, and 480 is 48 tens, so the blank is 8 tens: 80."
+            }
+          ],
+          "right": "80. 6 × 8 = 48, and 480 is 48 tens, so the blank is 8 tens: 80.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 × 60 = 420. Use it to find 7 × 70.",
+          "answer": "490",
+          "wrong": [
+            {
+              "option": "430",
+              "text": "One more ten in each group makes 7 more tens, not 1. 7 × 70 is one more ten in each of the 7 groups: 420 + 70 = 490."
+            },
+            {
+              "option": "520",
+              "text": "7 more tens, not 1 more hundred. 7 × 70 is one more ten in each of the 7 groups: 420 + 70 = 490."
+            },
+            {
+              "option": "500",
+              "text": "That is 10 too many. 7 × 70 is one more ten in each of the 7 groups: 420 + 70 = 490."
+            }
+          ],
+          "right": "490. 7 × 70 is one more ten in each of the 7 groups: 420 + 70 = 490.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 40 × 5?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 is 5 × 4, and its zero is not the zero of the tens. 5 × 4 = 20, which ends in 0 already. 5 × 40 is 20 tens: keep that zero and write one more, 200."
+            },
+            {
+              "option": "240",
+              "text": "That is 6 × 40: one group too many. 5 × 4 = 20, which ends in 0 already. 5 × 40 is 20 tens: keep that zero and write one more, 200."
+            },
+            {
+              "option": "210",
+              "text": "That is 10 too many. 5 × 4 = 20, which ends in 0 already. 5 × 40 is 20 tens: keep that zero and write one more, 200."
+            }
+          ],
+          "right": "200. 5 × 4 = 20, which ends in 0 already. 5 × 40 is 20 tens: keep that zero and write one more, 200.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ × 60 = 420. What number goes in the blank?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 × 60 = 360. ___ × 6 tens = 42 tens, and 7 × 6 = 42: the blank is 7."
+            },
+            {
+              "option": "70",
+              "text": "70 × 60 would be 42 hundreds. ___ × 6 tens = 42 tens, and 7 × 6 = 42: the blank is 7."
+            },
+            {
+              "option": "8",
+              "text": "8 × 60 = 480. ___ × 6 tens = 42 tens, and 7 × 6 = 42: the blank is 7."
+            }
+          ],
+          "right": "7. ___ × 6 tens = 42 tens, and 7 × 6 = 42: the blank is 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
