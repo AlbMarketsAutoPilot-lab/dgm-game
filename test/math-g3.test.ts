@@ -1344,6 +1344,171 @@ function checkT12(q: Question): boolean | null {
   if ((m = /^\w+ shares a \w+ equally with (\d+) friends\. What fraction of the \w+ does each person get\?$/.exec(Q))) return fr(1, N(m[1]) + 1);
   return null;
 }
+/** Topic 13: Fraction Equivalence and Comparison. Fractions are compared by value (top × other bottom). */
+const v13 = (o: string) => { const r = rat12(o); expect(r, o).not.toBeNull(); return r![0] / r![1]; };
+const eq13 = (a: string, b: string) => { const x = rat12(a)!, y = rat12(b)!; return x[0] * y[1] === y[0] * x[1]; };
+const holds13 = (o: string) => { const m = /^(\S+) ([<>=]) (\S+)$/.exec(o); if (!m || !rat12(m[1]) || !rat12(m[3])) return null; const [x, y] = [rat12(m[1])!, rat12(m[3])!], c = x[0] * y[1] - y[0] * x[1]; return m[2] === "=" ? c === 0 : m[2] === ">" ? c > 0 : c < 0; };
+const fl13 = (p: CountPic | undefined) => { if (p?.kind !== "flines") throw new Error("no number lines"); return p.ls; };
+const at13 = (L: { n: number }, t: number) => `${t}/${L.n}`;
+const ptAt13 = (L: { n: number; pts?: [number, string][] }, o: string) => { const m = /^Point ([A-D])$/.exec(o); if (!m) return null; const t = L.pts!.find(([, l]) => l === m[1]); return t ? at13(L, t[0]) : null; };
+const NEAR13 = (o: string) => { const v = v13(o); expect(v === 0.25 || v === 0.75 || v === 0.5, o).toBe(false); return v < 0.25 ? 0 : v > 0.75 ? 2 : 1; };
+function checkT13(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 200, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const frx = (k: number, n: number) => { expect(Number.isInteger(k) && Number.isInteger(n), `${Q}: ${k}/${n}`).toBe(true); expect(q.answer, Q).toBe(`${k}/${n}`); return exactlyOne((o) => !!rat12(o) && eq13(o, `${k}/${n}`)); };
+  const one = (text: string) => exactlyOne((o) => o === text);
+  const trueOne = () => exactlyOne((o) => holds13(o) === true);
+  const pair = (o: string) => o.split(" and ");
+  const list = (o: string) => o.split(", ");
+  const sorted = (l: string[], up: boolean) => l.every((x, i) => i === 0 || (up ? v13(l[i - 1]) < v13(x) : v13(l[i - 1]) > v13(x)));
+  const bag13 = (l: string[]) => [...l].sort().join();
+  const who = (map: Record<string, string>, sameLabel: string) => exactlyOne((o) => { const m = /^(.+): (\S+ [<>=] \S+)$/.exec(o); if (!m || !holds13(m[2])) return false; const [x, r] = m[2].split(" "); return r === "=" ? m[1] === sameLabel : r === ">" && map[m[1]] === x; });
+  const dots = (x: string, y: string, to = 1) => { const L = fl13(p); expect([at13(L[0], L[0].dot!), at13(L[1], L[1].dot!), L[0].to, L[1].to]).toEqual([x, y, to, to]); };
+  let m: RegExpExecArray | null;
+  // 13-1: equivalent fractions with models
+  if ((m = /^The strips are the same length, and their shaded parts are the same length\. The top strip shows (\S+)\. What fraction does the bottom strip show\?$/.exec(Q))) { const [a, b] = bar12(p); expect(`${a.k}/${a.n}`).toBe(m[1]); expect(eq13(m[1], `${b.k}/${b.n}`)).toBe(true); return frx(b.k, b.n); }
+  if ((m = /^The top strip shows (\d+)\/(\d+)\. How many 1\/(\d+) parts of the bottom strip are as long as the shaded part\?$/.exec(Q))) { const [a, b] = bar12(p); expect([a.k, a.n, b.n, b.k]).toEqual([N(m[1]), N(m[2]), N(m[3]), 0]); return is((N(m[1]) * N(m[3])) / N(m[2])); }
+  if ((m = /^Which strip shows a fraction equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => { const b = bar12(OP(o)); return b.length === 1 && `${b[0].n}` !== m![1].split("/")[1] && eq13(`${b[0].k}/${b[0].n}`, m![1]); });
+  if ((m = /^Which model shows a fraction equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => { const s = sh12(OP(o)); return s.fair && `${s.n}` !== m![1].split("/")[1] && eq13(`${s.k}/${s.n}`, m![1]); });
+  if ((m = /^Use the strips: (\d+)\/(\d+) = (\d+)\/___\. What number goes in the blank\?$/.exec(Q))) { const [, b] = bar12(p); expect(b.k).toBe(N(m[3])); return is((N(m[3]) * N(m[2])) / N(m[1])); }
+  if ((m = /^The three strips are the same length\. Which two fractions are both equivalent to (\S+)\?$/.exec(Q))) { const bs = bar12(p); expect(`${bs[0].k}/${bs[0].n}`).toBe(m[1]); return exactlyOne((o) => { const [a, b] = pair(o); return eq13(a, m![1]) && eq13(b, m![1]) && a.endsWith(`/${bs[1].n}`) && b.endsWith(`/${bs[2].n}`); }); }
+  if ((m = /^\w+ says (\S+ = \S+) because the top numbers are the same\. Use the strips\. What is right\?$/.exec(Q))) { const claim = m[1]; return exactlyOne((o) => { const r = /^(Yes|No): (.+)$/.exec(o)!; return r[1] === "Yes" ? r[2] === claim && !!holds13(claim) : !holds13(claim) && !!holds13(r[2]) && r[2].startsWith(claim.split(" ")[0]); }); }
+  if ((m = /^Models A and B are the same size, and the same amount of each is shaded\. Model A shows (\S+)\. What fraction does model B show\?$/.exec(Q))) { if (p?.kind !== "shares") throw new Error("no shares"); const [a, b] = p.items.map((it) => sh12({ kind: "share", s: it })); expect(`${a.k}/${a.n}`).toBe(m[1]); expect(eq13(m[1], `${b.k}/${b.n}`)).toBe(true); return frx(b.k, b.n); }
+  if ((m = /^Models A and B are the same size\. Model A shows (\d+)\/(\d+)\. How many parts of model B must be shaded to show the same amount\?$/.exec(Q))) { if (p?.kind !== "shares") throw new Error("no shares"); const [a, b] = p.items.map((it) => sh12({ kind: "share", s: it })); expect([a.k, a.n, b.k]).toEqual([N(m[1]), N(m[2]), 0]); return is((N(m[1]) * b.n) / N(m[2])); }
+  if ((m = /^Models A and B are the same size\. Model A shows (\S+) and model B shows (\S+)\. Which comparison is true\?$/.exec(Q)) || (m = /^Model A shows (\S+) and model B shows (\S+)\. Which comparison is true\?$/.exec(Q))) { if (p?.kind !== "shares") throw new Error("no shares"); const [a, b] = p.items.map((it) => sh12({ kind: "share", s: it })); expect([`${a.k}/${a.n}`, `${b.k}/${b.n}`]).toEqual([m[1], m[2]]); return trueOne(); }
+  if (/^Which two models show equivalent fractions\?$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const fs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return `${s.k}/${s.n}`; }); return exactlyOne((o) => { const [a, b] = pair(o).map((l) => fs["ABCD".indexOf(l)]); return eq13(a, b); }); }
+  if ((m = /^\w+ shades (\d+)\/(\d+) of this rectangle\. Then \w+ cuts every part into (\d+) equal pieces\. What fraction of the rectangle is shaded now\?$/.exec(Q))) { const s = sh12(p); expect([s.k, s.n]).toEqual([N(m[1]), N(m[2])]); return frx(N(m[1]) * N(m[3]), N(m[2]) * N(m[3])); }
+  if (p?.kind === "share" && p.s.shape === "rect") {
+    const s = sh12(p), A = s.A, r = A / s.n, grid = !!p.s.grid;
+    expect(s.fair && Number.isInteger(r), Q).toBe(true);
+    const sh = `${s.k}/${s.n}`, sq = `${s.k * r}/${A}`, wh = `${s.n - s.k}/${s.n}`, wsq = `${(s.n - s.k) * r}/${A}`;
+    if (/^Thick lines cut this rectangle into equal parts, and thin lines cut each part into small squares\. Which two fractions name the shaded part\?$/.test(Q)) { expect(grid).toBe(true); return one(`${sh} and ${sq}`); }
+    if ((m = /^The shaded part is (\S+) of the rectangle\. What fraction of the small squares is shaded\?$/.exec(Q))) { expect(m[1]).toBe(sh); return frx(s.k * r, A); }
+    if ((m = /^The model shows (\S+) = (\S+)\. How many small squares are in each of the (\d+) parts\?$/.exec(Q))) { expect([m[1], m[2], N(m[3])]).toEqual([sh, sq, s.n]); return is(r); }
+    if (/^Which number sentence is true for the shaded part of this model\?$/.test(Q)) return exactlyOne((o) => o.startsWith(`${sh} = `) && holds13(o) === true);
+    if (/^Which two fractions name the part that is NOT shaded\?$/.test(Q)) return one(`${wh} and ${wsq}`);
+    if ((m = /^\w+ shades the (\d+) small squares of one more part of this model\. Which two fractions name the shaded part now\?$/.exec(Q))) { expect(N(m[1])).toBe(r); return one(`${s.k + 1}/${s.n} and ${(s.k + 1) * r}/${A}`); }
+    if ((m = /^Use the model: (\S+) = ___\/(\d+)\. What number goes in the blank\?$/.exec(Q))) { expect([m[1], N(m[2])]).toEqual([sh, A]); return is(s.k * r); }
+    if ((m = /^Use the model: (\S+) = (\d+)\/___\. What number goes in the blank\?$/.exec(Q))) { expect([m[1], N(m[2])]).toEqual([sh, s.k * r]); return is(A); }
+    if ((m = /^\w+ cuts each part of this model into (\d+) equal pieces\. (How many of the pieces are shaded|Which fraction names the shaded part) then\?$/.exec(Q))) { expect(grid).toBe(false); const c = N(m[1]); return m[2].startsWith("How") ? is(s.k * c) : frx(s.k * c, s.n * c); }
+    if ((m = /^This model shows (\S+)\. The thick lines cut it into (\d+) equal parts\. Which fraction with \2 as its bottom number is equal to \1\?$/.exec(Q))) { expect([m[1], N(m[2])]).toEqual([sq, s.n]); return frx(s.k, s.n); }
+    if ((m = /^Use the model: the part NOT shaded is (\S+) = ___\/(\d+)\. What number goes in the blank\?$/.exec(Q))) { expect([m[1], N(m[2])]).toEqual([wh, A]); return is((s.n - s.k) * r); }
+    return null;
+  }
+  if ((m = /^(?:Use the number lines\. )?Which fraction is equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => o !== m![1] && eq13(o, m![1]));
+  if (/^Which pair of fractions is equivalent\?$/.test(Q)) return exactlyOne((o) => { const [a, b] = pair(o); return eq13(a, b); });
+  if ((m = /^Which fraction is NOT equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => !eq13(o, m![1]));
+  if (/^Which list shows three fractions that are all equivalent\?$/.test(Q)) return exactlyOne((o) => { const l = list(o); return l.length === 3 && l.every((x) => eq13(x, l[0])); });
+  if ((m = /^(\w+) says (\S+) and (\S+) are equivalent\. Is \1 right\?$/.exec(Q))) { const [a, b] = [m[2], m[3]]; return exactlyOne((o) => (eq13(a, b) ? o === "Yes: they are the same size" : (() => { const r = /^No: (\S+) is (less|more) than (\S+)$/.exec(o); return !!r && r[1] === b && r[3] === a && (r[2] === "less" ? v13(b) < v13(a) : v13(b) > v13(a)); })())); }
+  // 13-2: equivalent fractions on number lines
+  if ((m = /^(?:The red dots on the two number lines are at the same place\.|These number lines go from 0 to 2\.) The top dot is at (\S+)\. What fraction is at the bottom dot\?$/.exec(Q))) { const L = fl13(p); expect(at13(L[0], L[0].dot!)).toBe(m[1]); expect(eq13(m[1], at13(L[1], L[1].dot!))).toBe(true); if (Q.startsWith("These")) expect(L[0].to).toBe(2); return frx(L[1].dot!, L[1].n); }
+  if ((m = /^(?:Which point on the bottom line is at the same place as (\S+)|\w+ graphed (\S+) on the top line\. Which point should \w+ mark on the bottom line for an equivalent fraction)\?$/.exec(Q))) { const L = fl13(p), x = m[1] ?? m[2]; expect(at13(L[0], L[0].dot!)).toBe(x); return exactlyOne((o) => { const t = ptAt13(L[1], o); return !!t && eq13(t, x); }); }
+  if ((m = /^(\w+) says the two red dots show equivalent fractions: (\S+) and (\S+)\. Is \1 right\?$/.exec(Q))) { dots(m[2], m[3]); const [a, b] = [m[2], m[3]]; return exactlyOne((o) => (eq13(a, b) ? o === "Yes: the dots are at the same place" : o === `No: ${b} is ${v13(b) > v13(a) ? "greater" : "less"}`)); }
+  if ((m = /^The three number lines are the same length\. Which fractions on the other lines are at the same place as (\S+)\?$/.exec(Q))) { const L = fl13(p); expect(at13(L[0], L[0].dot!)).toBe(m[1]); return exactlyOne((o) => { const [a, b] = pair(o); return eq13(a, m![1]) && eq13(b, m![1]) && a.endsWith(`/${L[1].n}`) && b.endsWith(`/${L[2].n}`); }); }
+  if ((m = /^Use the number lines: (\d+)\/(\d+) = ___\/(\d+)\. What number goes in the blank\?$/.exec(Q))) { const L = fl13(p); expect([L[0].n, L[1].n]).toEqual([N(m[2]), N(m[3])]); return is((N(m[1]) * N(m[3])) / N(m[2])); }
+  if ((m = /^The box on the bottom line is under (\S+)\. What fraction goes in the box\?$/.exec(Q))) { const L = fl13(p); expect(eq13(m[1], at13(L[1], L[1].ask!))).toBe(true); return frx(L[1].ask!, L[1].n); }
+  if ((m = /^Use the number lines: (\d+)\/(\d+) = (\d+)\/___\. What number goes in the blank\?$/.exec(Q))) { const L = fl13(p); expect(L[1].dot).toBe(N(m[3])); return is((N(m[3]) * N(m[2])) / N(m[1])); }
+  if ((m = /^(?:Use the number lines: )?(\d+)\/(\d+) = ___\/(\d+) = ___\/(\d+)\. Which numbers go in the blanks\?$/.exec(Q))) { const k = N(m[1]), n = N(m[2]); return one(`${(k * N(m[3])) / n} and ${(k * N(m[4])) / n}`); }
+  if ((m = /^\w+ hops from 0 along the bottom line to the place of (\d+)\/(\d+)\. How many hops of 1\/(\d+) does \w+ make\?$/.exec(Q))) { expect(fl13(p)[1].n).toBe(N(m[3])); return is((N(m[1]) * N(m[3])) / N(m[2])); }
+  if ((m = /^\w+ wants to graph a fraction equivalent to (\S+) on this number line(?: from 0 to 2)?\. Which point should \w+ mark\?$/.exec(Q))) { const L = fl12(p); return exactlyOne((o) => { const t = ptAt13(L, o); return !!t && eq13(t, m![1]); }); }
+  if ((m = /^\w+ graphs a fraction equivalent to (\d+)\/(\d+) on the bottom line\. What did \w+ do\?$/.exec(Q))) {
+    const L = fl13(p), k = N(m[1]), n = N(m[2]), d = L[1].n, c = (k * d) / n; expect(Number.isInteger(c)).toBe(true);
+    const D: Record<string, number> = { "Kept the same top number": k, "Went one space too far": c + 1, "Counted back from 1": d - c, "Nothing: the dot is right": c };
+    expect(new Set(Object.values(D)).size).toBe(4); return exactlyOne((o) => D[o] === L[1].dot);
+  }
+  if ((m = /^\w+ graphs (\S+) and (\S+) on the same number line from 0 to 1\. What does \w+ see\?$/.exec(Q))) { expect(eq13(m[1], m[2])).toBe(true); return one("The two points are at the same place"); }
+  if ((m = /^(\d+)\/(\d+) = ___\/(\d+)\. What number goes in the blank\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
+  if ((m = /^___\/(\d+) = (\d+)\/(\d+)\. What number goes in the blank\?$/.exec(Q))) return is((N(m[2]) * N(m[1])) / N(m[3]));
+  if ((m = /^(\d+)\/(\d+) = (\d+)\/___\. What number goes in the blank\?$/.exec(Q))) return is((N(m[3]) * N(m[2])) / N(m[1]));
+  if ((m = /^\w+ eats (\d+)\/(\d+) of a (\w+)\. \w+ eats the same amount of a \3 of the same size, cut into (\d+) equal pieces\. How many pieces does \w+ eat\?$/.exec(Q))) return is((N(m[1]) * N(m[4])) / N(m[2]));
+  if ((m = /^Which fraction is equivalent to (\d+)\/(\d+) and has (\d+) as its top number\?$/.exec(Q))) return frx(N(m[3]), (N(m[3]) * N(m[2])) / N(m[1]));
+  // 13-3 to 13-6: comparing and ordering
+  if ((m = /^The top bar shows (\S+) and the bottom bar shows (\S+)\. Which comparison is true\?$/.exec(Q))) { const [a, b] = bar12(p); expect([`${a.k}/${a.n}`, `${b.k}/${b.n}`]).toEqual([m[1], m[2]]); return trueOne(); }
+  if ((m = /^Which model shows a fraction (greater|less) than (\S+)\?$/.exec(Q))) return exactlyOne((o) => { const s = sh12(OP(o)); return s.fair && (m![1] === "greater" ? s.k / s.n > v13(m![2]) : s.k / s.n < v13(m![2])); });
+  if ((m = /^The bars are the same length\. How many more parts of 1\/(\d+) must be shaded on the (top|bottom) bar to make it equal to the (top|bottom) bar\?$/.exec(Q))) { const [a, b] = bar12(p), [lo, hi] = m[2] === "top" ? [a, b] : [b, a]; expect([lo.n, hi.n]).toEqual([N(m[1]), N(m[1])]); return is(hi.k - lo.k); }
+  if ((m = /^Why is (\S+) greater than (\S+)\?$/.exec(Q))) { const [x, y] = [rat12(m[1])!, rat12(m[2])!]; expect(v13(m[1]) > v13(m[2])).toBe(true); return one(x[1] === y[1] ? `The parts are the same size, and ${x[0]} > ${y[0]}` : `Both have ${x[0]} part${x[0] === 1 ? "" : "s"} shaded, and 1/${x[1]} parts are bigger`); }
+  if ((m = /^Which bar shows a fraction between (\S+) and (\S+)\?$/.exec(Q))) return exactlyOne((o) => { const [b] = bar12(OP(o)); return b.k / b.n > v13(m![1]) && b.k / b.n < v13(m![2]); });
+  if ((m = /^(\w+) (paints|reads|eats|uses|drinks) (\S+) of an? ([\w ]+)\. (\w+) \2 (\S+) of (?:the same \4|an? \w+ of the same (?:size|length)|an? bottle of the same size)\. Who \w+ more\?$/.exec(Q)) || (m = /^(\w+) (drinks) (\S+) of a (bottle of juice)\. (\w+) \2 (\S+) of a bottle of the same size\. Who drinks more\?$/.exec(Q))) { const vb = { paints: "paints", reads: "reads", eats: "eats", uses: "uses", drinks: "drinks" }[m[2]]!; return who({ [`${m[1]} ${vb} more`]: m[3], [`${m[5]} ${vb} more`]: m[6] }, "They are the same"); }
+  if ((m = /^Which fraction is (greater|less) than (\S+)\?$/.exec(Q))) return exactlyOne((o) => (m![1] === "greater" ? v13(o) > v13(m![2]) : v13(o) < v13(m![2])));
+  if ((m = /^___\/(\d+) > (\d+)\/\1\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) > N(m![2]));
+  if (/^Which comparison is NOT true\?$/.test(Q)) return exactlyOne((o) => holds13(o) === false);
+  if ((m = /^(\d+)\/(\d+) < ___\/\2 < (\d+)\/\2\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) > N(m![1]) && N(o) < N(m![3]));
+  if ((m = /^Point A is at (\S+) and point B is at (\S+)\. Which comparison is true\?$/.exec(Q))) { const L = fl12(p); expect([ptAt13(L, "Point A"), ptAt13(L, "Point B")]).toEqual([m[1], m[2]]); return trueOne(); }
+  if ((m = /^The red dot is at (\S+)\. Which point shows a fraction (greater|less) than \1\?$/.exec(Q))) { const L = fl12(p); expect(at13(L, L.dot!)).toBe(m[1]); return exactlyOne((o) => { const t = ptAt13(L, o); return !!t && (m![2] === "greater" ? v13(t) > v13(m![1]) : v13(t) < v13(m![1])); }); }
+  if ((m = /^\w+ graphs (\S+) and (\S+) on this number line\. Which comparison is true\?$/.exec(Q))) { expect(fl12(p).n).toBe(rat12(m[1])![1]); return trueOne(); }
+  if (/^Which of these fractions would be farthest from 0 on this number line\?$/.test(Q)) { const L = fl12(p); expect(opts.every((o) => rat12(o)![1] === L.n)).toBe(true); return exactlyOne((o) => opts.every((x) => v13(x) <= v13(o))); }
+  if ((m = /^Which point is between (\S+) and (\S+)\?$/.exec(Q))) { const L = fl12(p); return exactlyOne((o) => { const t = ptAt13(L, o); return !!t && v13(t) > v13(m![1]) && v13(t) < v13(m![2]); }); }
+  if ((m = /^\w+ graphs (\d+)\/(\d+) and (\d+)\/\2 on this number line\. How many spaces of 1\/\2 is \3\/\2 to the right of \1\/\2\?$/.exec(Q))) return is(N(m[3]) - N(m[1]));
+  if ((m = /^Order from (least to greatest|greatest to least): (.+)\.$/.exec(Q))) { const g = list(m[2]); return exactlyOne((o) => bag13(list(o)) === bag13(g) && sorted(list(o), m![1].startsWith("least"))); }
+  if ((m = /^Order (.+) from least to greatest\. Which fraction comes second\?$/.exec(Q))) { const g = [...list(m[1])].sort((a, b) => v13(a) - v13(b)); return one(g[1]); }
+  if (/^The models are the same size\. Order their shaded parts from least to greatest\.$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }); return exactlyOne((o) => { const l = list(o).map((x) => "ABCD".indexOf(x)); return l.length === 4 && new Set(l).size === 4 && l.every((x, i) => i === 0 || vs[l[i - 1]] < vs[x]); }); }
+  if ((m = /^(\w+) (runs|walks) (\S+) of a mile, (\w+) \2 (\S+) of a mile and (\w+) \2 (\S+) of a mile\. Which list orders them from least to most\?$/.exec(Q))) { const f: Record<string, string> = { [m[1]]: m[3], [m[4]]: m[5], [m[6]]: m[7] }; return exactlyOne((o) => { const l = list(o); return bag13(l) === bag13(Object.keys(f)) && sorted(l.map((x) => f[x]), true); }); }
+  if (/^Models A, B and C are the same size\. Which model shows the greatest fraction\?$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }), i = vs.indexOf(Math.max(...vs)); expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(`Model ${"ABC"[i]}`); }
+  if ((m = /^\d+\/___ > (\d+)\/(\d+)\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) < N(m![2]) && N(o) > N(m![1]));
+  if ((m = /^(\w+) writes (\S+) < (\S+) because (\d+) < (\d+)\. Is \1 right\?$/.exec(Q))) { expect(holds13(`${m[2]} < ${m[3]}`)).toBe(false); return one(`No: 1/${m[4]} parts are bigger, so ${m[2]} > ${m[3]}`); }
+  if ((m = /^Which unit fraction is the (greatest|least): (.+)\?$/.exec(Q))) { const g = list(m[2]).sort((a, b) => v13(a) - v13(b)); return one(m[1] === "greatest" ? g[g.length - 1] : g[0]); }
+  if ((m = /^1\/___ < 1\/(\d+)\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) > N(m![1]));
+  if ((m = /^(\d+) friends share one pizza equally\. (\d+) friends share another pizza of the same size equally\. In which group does each friend get more\?$/.exec(Q))) return who({ [`In the group of ${m[1]} each gets more`]: `1/${m[1]}`, [`In the group of ${m[2]} each gets more`]: `1/${m[2]}` }, "It is the same");
+  if ((m = /^(?:These number lines go from 0 to 2\. )?The top dot is at (\S+) and the bottom dot is at (\S+)\. Which comparison is true\?$/.exec(Q))) { dots(m[1], m[2], Q.startsWith("These") ? 2 : 1); return trueOne(); }
+  if ((m = /^The top dot is at (\S+) and the bottom dot is at (\S+)\. Which fraction is greater\?$/.exec(Q))) { dots(m[1], m[2]); return one(v13(m[1]) > v13(m[2]) ? m[1] : m[2]); }
+  if ((m = /^\w+ graphs (\S+) on the top line and (\S+) on the bottom line\. (Which comparison is true|Which is closer to 1)\?$/.exec(Q))) { const L = fl13(p); expect([L[0].n, L[1].n]).toEqual([rat12(m[1])![1], rat12(m[2])![1]]); return m[3].startsWith("Which comparison") ? trueOne() : one(v13(m[1]) > v13(m[2]) ? m[1] : m[2]); }
+  if ((m = /^Each line has a dot (\d+) spaces? from 0\. Which dot is closest to 0\?$/.exec(Q))) { const L = fl13(p); expect(L.every((l) => l.dot === N(m![1]))).toBe(true); const n = Math.max(...L.map((l) => l.n)); return one(`The dot on the line of ${Object.keys(DEN12).find((w) => DEN12[w] === n)}`); }
+  if ((m = /^\w+ graphs (\S+) and (\S+) on two number lines of the same length\. Which is farther from 0, and why\?$/.exec(Q))) { const g = v13(m[1]) > v13(m[2]) ? m[1] : m[2]; return one(`${g}: spaces of 1/${rat12(g)![1]} are longer`); }
+  if ((m = /^Which is the greatest: (.+)\?$/.exec(Q))) { const g = list(m[1]).sort((a, b) => v13(a) - v13(b)); return one(g[g.length - 1]); }
+  if ((m = /^To compare (\S+) and (\S+), what should you look at\?$/.exec(Q))) { const [x, y] = [rat12(m[1])!, rat12(m[2])!]; expect(x[0] === y[0] || x[1] === y[1]).toBe(true); return one(x[1] === y[1] ? "The top numbers: the parts are the same size" : "The size of the parts: the top numbers are the same"); }
+  if ((m = /^Is (\S+) less than, equal to or greater than 1\/2\?$/.exec(Q))) { const v = v13(m[1]); return one(v < 0.5 ? "Less than 1/2" : v === 0.5 ? "Equal to 1/2" : v > 1 ? "Greater than 1" : "Greater than 1/2"); }
+  if (/^Which fraction is between 1\/2 and 1\?$/.test(Q)) return exactlyOne((o) => v13(o) > 0.5 && v13(o) < 1);
+  if ((m = /^(?:Is (\S+)|The red dot is at (\S+)\. Is it) closer to 0, to 1\/2 or to 1\?$/.exec(Q))) { const x = m[1] ?? m[2]; if (m[2]) { const L = fl12(p); expect(at13(L, L.dot!)).toBe(x); } return one(["Closer to 0", "Closer to 1/2", "Closer to 1"][NEAR13(x)]); }
+  if ((m = /^Which fraction is closest to (0|1): (.+)\?$/.exec(Q))) { const t = N(m[1]), ds = list(m[2]).map((o) => Math.abs(v13(o) - t)), b = Math.min(...ds); expect(ds.filter((d) => d === b).length).toBe(1); return one(list(m[2])[ds.indexOf(b)]); }
+  if ((m = /^(\w+) says (\S+) is nearest to (0|1\/2|1)\. Is \1 right\?$/.exec(Q))) { const W = ["0", "1/2", "1"], k = NEAR13(m[2]); return one(`${W[k] === m[3] ? "Yes" : "No"}: it is nearest to ${W[k]}`); }
+  if ((m = /^\w+ has (\S+) of a \w+ left\. About how much of the \w+ is left\?$/.exec(Q))) return one(["About none: close to 0", "About half: close to 1/2", "About all: close to 1"][NEAR13(m[1])]);
+  if (/^Which red dot shows the greater fraction\?$/.test(Q)) { const L = fl13(p); return one(L[0].dot! / L[0].n > L[1].dot! / L[1].n ? "The top dot" : "The bottom dot"); }
+  if ((m = /^On two number lines of the same length, (\S+) is to the right of (\S+)\. Which comparison is true\?$/.exec(Q))) { expect(v13(m[1]) > v13(m[2])).toBe(true); return trueOne(); }
+  if ((m = /^Which point on the bottom line shows a fraction (greater|less) than the top dot\?$/.exec(Q))) { const L = fl13(p), x = at13(L[0], L[0].dot!); return exactlyOne((o) => { const t = ptAt13(L[1], o); return !!t && (m![1] === "greater" ? v13(t) > v13(x) : v13(t) < v13(x)); }); }
+  if (/^(?:These number lines go from 0 to 2\. )?Point A is on the top line and point B is on the bottom line\. Which comparison is true for the fractions at A and B\?$/.test(Q)) { const L = fl13(p), a = ptAt13(L[0], "Point A")!, b = ptAt13(L[1], "Point B")!; return exactlyOne((o) => holds13(o) === true && o.startsWith(`${a} `) && o.endsWith(` ${b}`)); }
+  if (/^Which dot shows the greatest fraction\?$/.test(Q)) { const L = fl13(p), vs = L.map((l) => l.dot! / l.n), i = vs.indexOf(Math.max(...vs)); return one(["The top dot", "The middle dot", "The bottom dot"][i]); }
+  if ((m = /^(?:\w+ graphs (.+) on this number line\.|Graph (.+) on this number line(?: from 0 to 2)?\.) Which list orders them from (least to greatest|greatest to least)\?$/.exec(Q))) { const g = list(m[1] ?? m[2]); return exactlyOne((o) => bag13(list(o)) === bag13(g) && sorted(list(o), m![3].startsWith("least"))); }
+  if ((m = /^(.+) are graphed on this number line\. Which one is farthest to the right\?$/.exec(Q))) { const g = list(m[1]).sort((a, b) => v13(a) - v13(b)); return one(g[g.length - 1]); }
+  // 13-7: whole numbers
+  if ((m = /^Which point shows (\d+)\/\1\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return exactlyOne((o) => { const t = ptAt13(L, o); return !!t && v13(t) === 1; }); }
+  if (/^The red dot is at 1\. Which fraction names it on this number line\?$/.test(Q)) { const L = fl12(p); expect(L.dot).toBe(L.n); return frx(L.n, L.n); }
+  if ((m = /^How many hops of 1\/(\d+) from 0 reach 1\?$/.exec(Q))) return is(N(m[1]));
+  if (/^Use the number line\. Which fraction is equal to 1\?$/.test(Q)) { const L = fl12(p); return exactlyOne((o) => v13(o) === 1 && o === `${L.n}/${L.n}`); }
+  if (/^\w+ writes a fraction at 1 on each number line, top to bottom\. Which fractions does \w+ write\?$/.test(Q)) return one(fl13(p).map((l) => `${l.n}/${l.n}`).join(", "));
+  if ((m = /^\w+ says (\d+)\/(\d+) is at 1, because there are \1 ticks from 0 to 1\. Which fraction is at 1\?$/.exec(Q))) { const L = fl12(p); expect(N(m[1])).toBe(L.n + 1); return frx(L.n, L.n); }
+  if ((m = /^(\d+) = ___\/(\d+)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1]) * N(m[2]));
+  if ((m = /^(\d+)\/(\d+) is equal to which whole number\?$/.exec(Q))) return is(N(m[1]) / N(m[2]));
+  if ((m = /^Which fraction is equal to (\d+)\?$/.exec(Q))) return exactlyOne((o) => v13(o) === N(m![1]));
+  if ((m = /^\w+ cuts (\d+) \w+s into (\w+)\. How many \2 are there in all\?$/.exec(Q))) return is(N(m[1]) * DEN12[m[2]]);
+  if (/^Which fraction is NOT equal to a whole number\?$/.test(Q)) return exactlyOne((o) => !Number.isInteger(v13(o)));
+  if (/^Which number sentence is true\?$/.test(Q)) return trueOne();
+  if (p?.kind === "fbar" && Q.startsWith("Each bar is 1 whole.")) {
+    const bs = bar12(p), n = bs[0].n, tot = sum(bs.map((b) => b.k)); expect(bs.every((b) => b.n === n && b.k === n)).toBe(true);
+    if (/^Each bar is 1 whole\. Which fraction names all the shaded parts\?$/.test(Q)) return frx(tot, n);
+    if (/^Each bar is 1 whole\. What whole number do the shaded parts show\?$/.test(Q)) return is(tot / n);
+    if ((m = /^Each bar is 1 whole\. (\w+) says the model shows (\d+)\/\2\. Is \1 right\?$/.exec(Q))) { expect(N(m[2])).toBe(tot); return one(`No: it shows ${tot}/${n} = ${tot / n}`); }
+    if ((m = /^Each bar is 1 whole\. \w+ shades (\d+) more parts of 1\/\1 on a new bar\. Which fraction names all the shaded parts now\?$/.exec(Q))) { expect(N(m[1])).toBe(n); return frx(tot + n, n); }
+    return null;
+  }
+  if ((m = /^Each bar is 1 whole\. Which model shows (\d+)\/(\d+)\?$/.exec(Q))) return exactlyOne((o) => { const bs = bar12(OP(o)); return bs.every((b) => b.n === N(m![2])) && sum(bs.map((b) => b.k)) === N(m![1]); });
+  if (/^Each circle is 1 whole\. Which two fractions both name the shaded part\?$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const ss = p.items.map((it) => sh12({ kind: "share", s: it })); expect(ss.every((s) => s.k === s.n && s.n === ss[0].n)).toBe(true); return one(`${ss.length}/1 and ${ss.length * ss[0].n}/${ss[0].n}`); }
+  // 13-8: arguments and recipes
+  if ((m = /^(\w+) says (\S+) > (\S+)\. (\w+) says \2 < \3\. Who is right, and why\?$/.exec(Q))) { const [x, y] = [rat12(m[2])!, rat12(m[3])!]; expect(holds13(`${m[2]} > ${m[3]}`)).toBe(true); return one(`${m[1]}: ${x[1] === y[1] ? `the parts are the same size, and ${x[0]} > ${y[0]}` : `1/${x[1]} parts are bigger than 1/${y[1]} parts`}`); }
+  if ((m = /^Which reason shows that (\S+) > (\S+)\?$/.exec(Q))) { const [x, y] = [rat12(m[1])!, rat12(m[2])!]; expect(holds13(`${m[1]} > ${m[2]}`)).toBe(true); return one(x[1] === y[1] ? `The parts are the same size, and ${x[0]} > ${y[0]}` : `1/${x[1]} parts are bigger than 1/${y[1]} parts`); }
+  if ((m = /^Which reason shows that (\S+) < (\S+)\?$/.exec(Q))) { expect(v13(m[1]) < 0.5 && v13(m[2]) > 0.5).toBe(true); return one(`${m[1]} is less than 1/2 and ${m[2]} is more than 1/2`); }
+  if (/^\w+ shows \S+ on a long strip and \S+ on a short strip to compare them\. What is wrong\?$/.test(Q)) return one("The wholes must be the same size");
+  if ((m = /^(\w+) says (\S+) > (\S+) because \d+ > \d+ and \d+ > \d+\. Is \1 right\?$/.exec(Q))) { expect(eq13(m[2], m[3])).toBe(true); return one(`No: they are equal, ${m[3]} = ${m[2]}`); }
+  if ((m = /^(\w+) says (\S+) < (\S+)\. Which reason shows \1 is right\?$/.exec(Q))) { expect(v13(m[2]) < 1 && v13(m[3]) > 1).toBe(true); return one(`${m[2]} is less than 1 and ${m[3]} is more than 1`); }
+  if ((m = /^A recipe needs (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which is true\?$/.exec(Q))) return who({ [`More ${m[2]}`]: m[1], [`More ${m[4]}`]: m[3] }, "The same of each");
+  if ((m = /^A recipe needs (\d+)\/(\d+) cup of \w+\. \w+ has only a 1\/(\d+) cup scoop\. How many full scoops does \w+ need\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
+  if ((m = /^A recipe needs (\S+) cup of \w+\. Is that more or less than 1\/2 cup\?$/.exec(Q))) { const v = v13(m[1]); return one(v < 0.5 ? "Less than 1/2 cup" : v === 0.5 ? "Exactly 1/2 cup" : v > 1 ? "More than 1 cup" : "More than 1/2 cup"); }
+  if ((m = /^A recipe needs (\S+) cup of (\w+), (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which does it need the most of\?$/.exec(Q))) { const vs = [m[1], m[3], m[5]].map(v13), i = vs.indexOf(Math.max(...vs)), g = [m[2], m[4], m[6]][i]; expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(g[0].toUpperCase() + g.slice(1)); }
+  if ((m = /^A recipe needs (\S+) cup of \w+\. \w+ uses (\S+) cup\. Which is true\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => { const r = /^It is (just right|too much|too little): (\S+ [<>=] \S+)$/.exec(o); if (!r || !holds13(r[2])) return false; const [a, s, b] = r[2].split(" "); return a === y && b === x && ({ "=": "just right", ">": "too much", "<": "too little" } as Record<string, string>)[s] === r[1]; }); }
+  // the comparisons without a picture
+  if (/^(?:Which comparison is true|Compare \S+ and \S+\. Which is true|Use (?:1\/2|1) to compare \S+ and \S+\. Which is true)\?$/.test(Q)) { expect(opts.every((o) => holds13(o) !== null), Q).toBe(true); return trueOne(); }
+  return null;
+}
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1357,6 +1522,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g3-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g3-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
+  if (id.startsWith("g3-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   return false;
 }
 

@@ -6,6 +6,7 @@
 //   taller and numbered), fractions written under some ticks (`labs`), letters over some ticks (`pts`), a red dot
 //   (`dot`), a coloured stretch from tick a to tick b (`seg`), a red question mark under a tick (`ask`), hops of one part
 //   each from 0 (`hops`);
+// - flines (Topic 13): fraction number lines of the same length one under the other, so equal fractions line up;
 // - flplot: a line plot of lengths in halves or fourths of an inch, an X for each thing over its length, the X's of
 //   `miss` rubbed out (a red question mark).
 // Fractions in a picture are written stacked (top number over the bottom number), as in a book.
@@ -55,11 +56,10 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
 }
 
 export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number };
-/** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
-export function fline(p: FLine): string {
-  const T = p.n * p.to, u = Math.max(24, Math.min(60, 360 / T)), x0 = 26, W = x0 * 2 + T * u, top = p.hops ? 40 : p.pts?.length ? 30 : 16, y = top + 14, H = y + 58;
-  const X = (t: number) => x0 + t * u;
-  let s = card(W, H);
+/** One number line drawn on a card W wide, its axis at height y, tick t at X(t). */
+function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): string {
+  const T = p.n * p.to;
+  let s = "";
   if (p.seg) s += `<path d="M${f2(X(p.seg[0]))} ${y}H${f2(X(p.seg[1]))}" stroke="#f2a23a" stroke-width="9" stroke-linecap="butt" opacity=".9"/>`;
   s += `<path d="M10 ${y}H${W - 10}M18 ${y - 6}l-8 6l8 6M${W - 18} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
   for (let t = 0; t <= T; t++) {
@@ -72,9 +72,27 @@ export function fline(p: FLine): string {
   if (p.hops) for (let i = 0; i < p.hops; i++) s += `<path d="M${f2(X(i) + 2)} ${y - 4}Q${f2(X(i + 0.5))} ${y - 30} ${f2(X(i + 1) - 2)} ${y - 4}" fill="none" stroke="#5b8fd9" stroke-width="2.2"/><path d="M${f2(X(i + 1) - 2)} ${y - 4}l-7 -4M${f2(X(i + 1) - 2)} ${y - 4}l-2 -8" stroke="#5b8fd9" stroke-width="2.2" stroke-linecap="round"/>`;
   for (const [t, l] of p.pts ?? []) s += `<circle cx="${f2(X(t))}" cy="${y}" r="5.5" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(t), y - 14, l, 17, "#3d6db3");
   if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="7.5" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
+  return s;
+}
+const lineTop = (p: FLine) => (p.hops ? 40 : p.pts?.length ? 30 : 16);
+const lineLabel = (p: FLine) => {
   const at = (t: number) => mixedText(t, p.n);
-  const label = `A number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} hops from 0` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
-  return svg(W, H, label, s);
+  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} hops from 0` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
+};
+/** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
+export function fline(p: FLine): string {
+  const T = p.n * p.to, u = Math.max(24, Math.min(60, 360 / T)), x0 = 26, W = x0 * 2 + T * u, y = lineTop(p) + 14, H = y + 58;
+  const label = lineLabel(p);
+  return svg(W, H, label[0].toUpperCase() + label.slice(1) + ".", card(W, H) + lineBody(p, (t) => x0 + t * u, y, W));
+}
+/** Grade 3 Topic 13: number lines one under the other, all the same length from 0 to the same whole, so equal
+ * fractions stand one over the other (each line cut into its own number of parts). */
+export function flines(ls: FLine[]): string {
+  const L = Math.max(480, ...ls.map((p) => { const T = p.n * p.to; return T * Math.max(24, Math.min(60, 360 / T)); })), x0 = 26, W = x0 * 2 + L;
+  let s = "", y = 0;
+  for (const p of ls) { y += lineTop(p) + 14; s += lineBody(p, (t) => x0 + (t * L) / (p.n * p.to), y, W); y += 42; }
+  const H = y + 8;
+  return svg(W, H, `${ls.length} number lines of the same length, one under the other: ${ls.map(lineLabel).join("; ")}.`, card(W, H) + s);
 }
 
 /** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length

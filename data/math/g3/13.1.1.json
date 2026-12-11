@@ -1,0 +1,273 @@
+{
+  "id": "g3-13.1.1",
+  "number": "13.1.1",
+  "name": "Find equivalent fractions using fraction strips",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equivalent fractions with strips",
+      "text": "Equivalent fractions are the same size. Put fraction strips of the same length one under the other. If the shaded part of one strip ends exactly where the shaded part of the other ends, the fractions are equivalent. Count the parts of each strip: the bottom number. Count its shaded parts: the top number. The same top number is NOT enough: smaller parts make less."
+    },
+    {
+      "heading": "Example",
+      "text": "A strip of fifths with 2 shaded ends where 4 tenths end: **2/5 = 4/10**. But 2/10 is shorter than 2/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strips are the same length, and their shaded parts are the same length. The top strip shows 2/4. What fraction does the bottom strip show?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "2/6",
+              "text": "Keeping the top number does not keep the size: 1/6 parts are smaller. 2/4 and 3/6 are the same size: they end at the same place."
+            },
+            {
+              "option": "4/6",
+              "text": "Adding the same number to the top and the bottom changes the size. 2/4 and 3/6 are the same size: they end at the same place."
+            },
+            {
+              "option": "3/4",
+              "text": "The bottom number counts all 6 parts. 2/4 and 3/6 are the same size: they end at the same place."
+            }
+          ],
+          "right": "3/6. 2/4 and 3/6 are the same size: they end at the same place.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 2,
+                "lab": true
+              },
+              {
+                "n": 6,
+                "k": 3,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The top strip shows 1/2. How many 1/4 parts of the bottom strip are as long as the shaded part?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the whole bottom strip. The strips are the same length, so 1/2 = 2/4. Count the 1/4 parts under the shaded part: 2."
+            },
+            {
+              "option": "3",
+              "text": "Too many by 1. The strips are the same length, so 1/2 = 2/4. Count the 1/4 parts under the shaded part: 2."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 3. The strips are the same length, so 1/2 = 2/4. Count the 1/4 parts under the shaded part: 2."
+            }
+          ],
+          "right": "2. The strips are the same length, so 1/2 = 2/4. Count the 1/4 parts under the shaded part: 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 2,
+                "k": 1,
+                "lab": true
+              },
+              {
+                "n": 4,
+                "k": 0,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which strip shows a fraction equivalent to 1/4?",
+          "answer": "the green bar",
+          "wrong": [
+            {
+              "option": "the blue bar",
+              "text": "It shows 1/8: the same top number, but 1/8 parts are smaller."
+            },
+            {
+              "option": "the pink bar",
+              "text": "It shows 6/8, the size of the white part."
+            },
+            {
+              "option": "the orange bar",
+              "text": "It shows 3/8: one part too many."
+            }
+          ],
+          "right": "the green bar. It shows 2/8. 1/4 and 2/8 are the same size: each 1/4 is 2 parts of 1/8, so 1 of them is 2 parts of 1/8.",
+          "optionPics": {
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 2
+                }
+              ],
+              "c": 1
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 1
+                }
+              ],
+              "c": 0
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 6
+                }
+              ],
+              "c": 3
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 3
+                }
+              ],
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the strips: 2/3 = 4/___. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Count the parts, not the lines. The strips are the same length, so 2/3 = 4/6. The bottom strip has 6 equal parts, so the bottom number is 6."
+            },
+            {
+              "option": "8",
+              "text": "Too many by 2. The strips are the same length, so 2/3 = 4/6. The bottom strip has 6 equal parts, so the bottom number is 6."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 3. The strips are the same length, so 2/3 = 4/6. The bottom strip has 6 equal parts, so the bottom number is 6."
+            }
+          ],
+          "right": "6. The strips are the same length, so 2/3 = 4/6. The bottom strip has 6 equal parts, so the bottom number is 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 2,
+                "lab": true
+              },
+              {
+                "n": 6,
+                "k": 4,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The three strips are the same length. Which two fractions are both equivalent to 4/8?",
+          "answer": "2/4 and 3/6",
+          "wrong": [
+            {
+              "option": "3/4 and 4/6",
+              "text": "3/4 and 4/6 are not equivalent to 4/8. Each of 2/4 and 3/6 is half of its strip, like 4/8."
+            },
+            {
+              "option": "3/4 and 2/6",
+              "text": "3/4 and 2/6 are not equivalent to 4/8. Each of 2/4 and 3/6 is half of its strip, like 4/8."
+            },
+            {
+              "option": "1/4 and 4/6",
+              "text": "1/4 and 4/6 are not equivalent to 4/8. Each of 2/4 and 3/6 is half of its strip, like 4/8."
+            }
+          ],
+          "right": "2/4 and 3/6. Each of 2/4 and 3/6 is half of its strip, like 4/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 4,
+                "lab": true
+              },
+              {
+                "n": 4,
+                "k": 0,
+                "lab": true
+              },
+              {
+                "n": 6,
+                "k": 0,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says 2/3 = 2/6 because the top numbers are the same. Use the strips. What is right?",
+          "answer": "No: 2/3 = 4/6",
+          "wrong": [
+            {
+              "option": "Yes: 2/3 = 2/6",
+              "text": "The same top number does not make equal fractions: 1/6 parts are smaller. 2/3 and 4/6 are the same size: each 1/3 is 2 parts of 1/6, so 2 of them are 4 parts of 1/6."
+            },
+            {
+              "option": "No: 2/3 = 5/6",
+              "text": "5/6 ends at another place on the strip. 2/3 and 4/6 are the same size: each 1/3 is 2 parts of 1/6, so 2 of them are 4 parts of 1/6."
+            },
+            {
+              "option": "No: 2/3 = 3/6",
+              "text": "3/6 ends at another place on the strip. 2/3 and 4/6 are the same size: each 1/3 is 2 parts of 1/6, so 2 of them are 4 parts of 1/6."
+            }
+          ],
+          "right": "No: 2/3 = 4/6. 2/3 and 4/6 are the same size: each 1/3 is 2 parts of 1/6, so 2 of them are 4 parts of 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 2,
+                "lab": true
+              },
+              {
+                "n": 6,
+                "k": 0,
+                "lab": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

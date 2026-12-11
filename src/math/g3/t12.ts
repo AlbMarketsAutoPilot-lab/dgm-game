@@ -20,31 +20,31 @@ import { C, re } from "./shared";
 import type { CountPic, LenThing, Share } from "../../render/art-count";
 import { mixedText } from "../../render/art-frac";
 
-type Gen = (rnd: Rnd, level: Level) => Question;
-type Cand = [number, string];
-type TCand = [string, string];
+export type Gen = (rnd: Rnd, level: Level) => Question;
+export type Cand = [number, string];
+export type TCand = [string, string];
 type Pt = [number, number];
 const Q6 = (...f: Gen[]) => (rnd: Rnd): Question[] => six((i, level) => f[i](rnd, level));
-const who = (rnd: Rnd) => pick(rnd, NAMES);
-const two = (rnd: Rnd) => shuffled(rnd, NAMES).slice(0, 2);
-const f = (k: number, n: number) => `${k}/${n}`;
-const FN: Record<number, [string, string]> = { 2: ["half", "halves"], 3: ["third", "thirds"], 4: ["fourth", "fourths"], 6: ["sixth", "sixths"], 8: ["eighth", "eighths"] };
-const DEN = [2, 3, 4, 6, 8];
-const COL = ["blue", "green", "orange", "yellow", "pink", "purple"];
-const BCOL = ["blue", "green", "orange", "pink"];
+export const who = (rnd: Rnd) => pick(rnd, NAMES);
+export const two = (rnd: Rnd) => shuffled(rnd, NAMES).slice(0, 2);
+export const f = (k: number, n: number) => `${k}/${n}`;
+export const FN: Record<number, [string, string]> = { 2: ["half", "halves"], 3: ["third", "thirds"], 4: ["fourth", "fourths"], 6: ["sixth", "sixths"], 8: ["eighth", "eighths"] };
+export const DEN = [2, 3, 4, 6, 8];
+export const COL = ["blue", "green", "orange", "yellow", "pink", "purple"];
+export const BCOL = ["blue", "green", "orange", "pink"];
 /** The value of "3/4", "2 1/2" or "3". */
-const fv = (s: string): number => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s); if (m) return (m[1] ? Number(m[1]) : 0) + Number(m[2]) / Number(m[3]); return /^\d+$/.test(s) ? Number(s) : NaN; };
+export const fv = (s: string): number => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s); if (m) return (m[1] ? Number(m[1]) : 0) + Number(m[2]) / Number(m[3]); return /^\d+$/.test(s) ? Number(s) : NaN; };
 /** A number answer (mistakes of 0 or less dropped; numQ adds near numbers where a side is short). */
-const nq = (level: Level, question: string, n: number, cands: Cand[], right: string, extra: Partial<Question> = {}) => {
+export const nq = (level: Level, question: string, n: number, cands: Cand[], right: string, extra: Partial<Question> = {}) => {
   const how = right.replace(/^\d+\. /, ""), near = [1, -1, 2, -2, 3].map((d): Cand => [n + d, `${d > 0 ? "Too many" : "Too few"} by ${Math.abs(d)}. ${how}`]);
   return numQ(level, question, n, [...cands, ...near].filter(([x]) => x > 0), right, { shuffle: true, ...extra }, 200);
 };
 /** A text answer; wrong options worth the same as the answer (4/8 for 1/2) are dropped. */
-const tq = (level: Level, question: string, answer: string, cands: TCand[], why: string, extra: Partial<Question> = {}) => {
+export const tq = (level: Level, question: string, answer: string, cands: TCand[], why: string, extra: Partial<Question> = {}) => {
   const v = fv(answer);
   return textQ(level, question, answer, cands.filter(([o]) => o !== answer && !(Number.isFinite(v) && fv(o) === v) && !/(^|\D)0\//.test(o) && !/\/0$/.test(o)), `${answer}. ${why}`, extra);
 };
-const sumOf = (k: number, n: number) => Array.from({ length: k }, () => f(1, n)).join(" + ");
+export const sumOf = (k: number, n: number) => Array.from({ length: k }, () => f(1, n)).join(" + ");
 
 // ---- shapes ----
 /** The outline of a group of unit squares (x to the right, y down), going round it once. */
@@ -85,10 +85,10 @@ const unfairL = (rnd: Rnd, n: number, z = pick(rnd, sizesFor(n))) => lay(UNFAIR[
 const cellArea = (p: Pt[]) => Math.abs(p.reduce((a, q, i) => { const r = p[(i + 1) % p.length]; return a + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2;
 const areas = (s: Share) => (s.shape === "rect" ? s.parts.map((p) => cellArea(p as Pt[])) : []);
 /** n strips across (or one above the other), n parts around a circle, or a grid of n squares. */
-const stripsS = (n: number, across = true): Share => ({ shape: "rect", w: across ? 8 : 6, h: across ? 4 : 4, parts: Array.from({ length: n }, (_, i): Pt[] => (across ? [[(8 * i) / n, 0], [(8 * (i + 1)) / n, 0], [(8 * (i + 1)) / n, 4], [(8 * i) / n, 4]] : [[0, (4 * i) / n], [6, (4 * i) / n], [6, (4 * (i + 1)) / n], [0, (4 * (i + 1)) / n]])) });
-const circleS = (n: number): Share => ({ shape: "circle", parts: Array.from({ length: n }, (_, i): [number, number] => [-90 + (360 * i) / n, -90 + (360 * (i + 1)) / n]) });
+export const stripsS = (n: number, across = true): Share => ({ shape: "rect", w: across ? 8 : 6, h: across ? 4 : 4, parts: Array.from({ length: n }, (_, i): Pt[] => (across ? [[(8 * i) / n, 0], [(8 * (i + 1)) / n, 0], [(8 * (i + 1)) / n, 4], [(8 * i) / n, 4]] : [[0, (4 * i) / n], [6, (4 * i) / n], [6, (4 * (i + 1)) / n], [0, (4 * (i + 1)) / n]])) });
+export const circleS = (n: number): Share => ({ shape: "circle", parts: Array.from({ length: n }, (_, i): [number, number] => [-90 + (360 * i) / n, -90 + (360 * (i + 1)) / n]) });
 const cells = (c: number, r: number): Pt[][] => Array.from({ length: c * r }, (_, i) => { const x = i % c, y = Math.floor(i / c); return [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]] as Pt[]; });
-const gridS = (c: number, r: number): Share => ({ shape: "rect", w: c, h: r, parts: cells(c, r) });
+export const gridS = (c: number, r: number): Share => ({ shape: "rect", w: c, h: r, parts: cells(c, r) });
 const GRID: Record<number, [number, number]> = { 4: [2, 2], 6: [3, 2], 8: [4, 2] };
 /** A model cut into n equal parts: strips, a circle, a grid, or parts of different shapes on grid paper. */
 function model(rnd: Rnd, n: number): Share {
@@ -99,25 +99,25 @@ function model(rnd: Rnd, n: number): Share {
   if (fm === "lay") return fairL(rnd, n);
   return stripsS(n, true);
 }
-const shade = (rnd: Rnd, s: Share, k: number): Share => ({ ...s, shade: shuffled(rnd, s.parts.map((_, i) => i)).slice(0, k) } as Share);
-const SP = (s: Share): CountPic => ({ kind: "share", s });
+export const shade = (rnd: Rnd, s: Share, k: number): Share => ({ ...s, shade: shuffled(rnd, s.parts.map((_, i) => i)).slice(0, k) } as Share);
+export const SP = (s: Share): CountPic => ({ kind: "share", s });
 /** "Which model …?" with models as answers, each its own colour. */
-function pickS(rnd: Rnd, level: Level, question: string, right: Share, why: string, wrongs: [Share, string][], word = "model"): Question {
+export function pickS(rnd: Rnd, level: Level, question: string, right: Share, why: string, wrongs: [Share, string][], word = "model"): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]);
   const opt = (s: Share, i: number, ok: boolean, w: string): Opt => ({ label: `the ${COL[cs[i]]} ${word}`, pic: SP({ ...s, c: cs[i] } as Share), ok, why: w });
   return pickOne(rnd, level, question, [opt(right, 0, true, why), ...wrongs.slice(0, 3).map(([s, w], i) => opt(s, i + 1, false, w))]);
 }
-const BP = (n: number, k: number, c = 0, lab = false): CountPic => ({ kind: "fbar", bars: [{ n, k, ...(lab ? { lab: true } : {}) }], c });
+export const BP = (n: number, k: number, c = 0, lab = false): CountPic => ({ kind: "fbar", bars: [{ n, k, ...(lab ? { lab: true } : {}) }], c });
 /** "Which bar …?" with fraction bars as answers ([n, k] each). */
-function pickB(rnd: Rnd, level: Level, question: string, right: [number, number], why: string, wrongs: [[number, number], string][]): Question {
+export function pickB(rnd: Rnd, level: Level, question: string, right: [number, number], why: string, wrongs: [[number, number], string][]): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3]), seen = new Set([right.join()]), ws = wrongs.filter(([b]) => { const k = b.join(); if (seen.has(k) || b[1] < 0 || b[1] > b[0]) return false; seen.add(k); return true; });
   const opt = (b: [number, number], i: number, ok: boolean, w: string): Opt => ({ label: `the ${BCOL[cs[i]]} bar`, pic: BP(b[0], b[1], cs[i]), ok, why: w });
   return pickOne(rnd, level, question, [opt(right, 0, true, why), ...ws.slice(0, 3).map(([b, w], i) => opt(b, i + 1, false, w))]);
 }
-type Food = "pizza" | "pie" | "cake";
-const FOODS: Food[] = ["pizza", "pie", "cake"];
-const foodS = (food: Food, n: number): Share => ({ ...(food === "cake" ? stripsS(n, true) : circleS(n)), look: food } as Share);
-const kOf = (rnd: Rnd, n: number, lo = 1) => re(() => { const k = int(rnd, lo, n - 1); return 2 * k !== n || n <= 3 ? k : undefined; });
+export type Food = "pizza" | "pie" | "cake";
+export const FOODS: Food[] = ["pizza", "pie", "cake"];
+export const foodS = (food: Food, n: number): Share => ({ ...(food === "cake" ? stripsS(n, true) : circleS(n)), look: food } as Share);
+export const kOf = (rnd: Rnd, n: number, lo = 1) => re(() => { const k = int(rnd, lo, n - 1); return 2 * k !== n || n <= 3 ? k : undefined; });
 const shapeWord = (s: Share) => (s.shape === "circle" ? "circle" : "rectangle");
 
 // ---- 12-1: equal parts ----
@@ -413,7 +413,7 @@ const fwBoth: Gen = (rnd, level) => {
 };
 
 // ---- 12-4 and 12-5: number lines ----
-const FL = (n: number, to: number, x: Partial<Extract<CountPic, { kind: "fline" }>> = {}): CountPic => ({ kind: "fline", n, to, ...x });
+export const FL = (n: number, to: number, x: Partial<Extract<CountPic, { kind: "fline" }>> = {}): CountPic => ({ kind: "fline", n, to, ...x });
 const dotWhy = (k: number, n: number) => `From 0 to 1 is cut into ${n} equal spaces; the dot is ${k} ${k === 1 ? "space" : "spaces"} from 0: ${f(k, n)}. Count the spaces, not the ticks.`;
 const dotC = (k: number, n: number, why: string): TCand[] => [[f(k, n + 1), `Count the spaces, not the ticks. ${why}`], [f(n - k, n), `Count from 0, not back from 1. ${why}`], [f(k + 1, n), `0 is not a space; count the spaces. ${why}`], [f(n, k), `The numbers are swapped. ${why}`], [f(k - 1, n), why]];
 const nlDot = (ns: number[]): Gen => (rnd, level) => {

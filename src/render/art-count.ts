@@ -11,7 +11,7 @@ import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
-import { type FBar, fbar, type FLine, fline, flplot } from "./art-frac";
+import { type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -131,6 +131,7 @@ export type CountPic =
   | { kind: "tally3"; rows: [string, number][] }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
+  | { kind: "flines"; ls: FLine[] }
   | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -851,6 +852,7 @@ export function countPic(p: CountPic): string {
     case "tally3": return tally3(p.rows);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
+    case "flines": return flines(p.ls);
     case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss);
   }
 }

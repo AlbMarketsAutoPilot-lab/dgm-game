@@ -932,6 +932,20 @@
   mixed numbers stacked); `ruler` takes `q` (fourth-inch marks, a wider ruler); a share takes `grid` (unit lines, so
   squares can be counted). Seen at 390x844, 360x640 and 844x390: fraction bars as answers were too thin, so a single
   bar is shorter and taller.
+- **Grade 3 Topic 13 "Fraction Equivalence and Comparison" (M9, 11 Dec 2026), 29 chapters, 13.1.1 to 13.8.2, none
+  created:** one file, `src/math/g3/t13.ts` (Topic 12's helpers in `t12.ts` exported, unchanged); `checkT13` in
+  `test/math-g3.test.ts` works every answer out again from the words and the picture's data (bars, shaded parts and
+  grid squares, the dots, points and boxes of number lines). Grade 2 Topic 16 compares unit fractions and halves to
+  eighths in pictures; Topic 13 goes further (Common Core 3.NF.A.3): equivalent fractions with strips, two models and
+  one model cut again (thick and thin lines), blanks, lists, a child's claim; equivalent fractions on number lines of
+  the same length (from 0 to 1 and 0 to 2, three lines, hops, a box, a child's graphing mistake); comparing with the
+  same bottom or the same top number (models, stories, blanks, orders, unit fractions, sharing); benchmarks 0, 1/2 and
+  1; comparing and ordering on number lines; whole numbers as fractions (n/n, w = wn/n, wholes in bars and circles);
+  arguments (who is right and why, wholes of the same size) and recipes (scoops, the most, too much or too little).
+  "Which is the greatest" of four same-top fractions uses 2 as the top number (Grade 2 asks it for unit fractions).
+  Denominators 2, 3, 4, 6 and 8; introductions use fifths and tenths. New picture `flines` in `src/render/art-frac.ts` (number lines one under
+  the other, the same length). Seen at 390x844, 360x640 and 844x390: three stacked lines were small on screens wider
+  than tall, so the lines are longer and closer together.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

@@ -1,0 +1,263 @@
+{
+  "id": "g3-13.2.1",
+  "number": "13.2.1",
+  "name": "Identify equivalent fractions on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equivalent fractions on number lines",
+      "text": "Draw number lines of the same length, one under the other, from 0 to 1. Cut each into its own number of equal spaces. Fractions at the same place, one over the other, are equivalent. Count spaces, not ticks, from 0. Past 1, the lines go on the same way."
+    },
+    {
+      "heading": "Example",
+      "text": "A line of fifths and a line of tenths: 2/5 is 2 spaces, right over 4 spaces of tenths. **2/5 = 4/10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The red dots on the two number lines are at the same place. The top dot is at 2/4. What fraction is at the bottom dot?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "2/6",
+              "text": "Count the spaces of the bottom line. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            },
+            {
+              "option": "3/7",
+              "text": "Count the spaces, not the ticks. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            },
+            {
+              "option": "4/6",
+              "text": "0 is not a space; count the spaces. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            }
+          ],
+          "right": "3/6. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1,
+                "dot": 2
+              },
+              {
+                "n": 6,
+                "to": 1,
+                "dot": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point on the bottom line is at the same place as 1/2?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0. The lines are the same length. 1/2 is 1 space of 1/2 from 0, the same place as 2 spaces of 1/4: 1/2 = 2/4."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is at 1/4. The lines are the same length. 1/2 is 1 space of 1/2 from 0, the same place as 2 spaces of 1/4: 1/2 = 2/4."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 3/4. The lines are the same length. 1/2 is 1 space of 1/2 from 0, the same place as 2 spaces of 1/4: 1/2 = 2/4."
+            }
+          ],
+          "right": "Point C. The lines are the same length. 1/2 is 1 space of 1/2 from 0, the same place as 2 spaces of 1/4: 1/2 = 2/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 1,
+                "dot": 1,
+                "labs": [
+                  1
+                ]
+              },
+              {
+                "n": 4,
+                "to": 1,
+                "pts": [
+                  [
+                    0,
+                    "A"
+                  ],
+                  [
+                    1,
+                    "B"
+                  ],
+                  [
+                    2,
+                    "C"
+                  ],
+                  [
+                    3,
+                    "D"
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the number lines. Which fraction is equivalent to 2/4?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "2/6",
+              "text": "Keeping the top number does not keep the size: 1/6 parts are smaller. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            },
+            {
+              "option": "4/6",
+              "text": "Adding the same number to the top and the bottom changes the size. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            },
+            {
+              "option": "3/4",
+              "text": "The bottom number counts all 6 parts. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6."
+            }
+          ],
+          "right": "3/6. The lines are the same length. 2/4 is 2 spaces of 1/4 from 0, the same place as 3 spaces of 1/6: 2/4 = 3/6.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1,
+                "labs": [
+                  2
+                ]
+              },
+              {
+                "n": 6,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana says the two red dots show equivalent fractions: 2/4 and 3/8. Is Ana right?",
+          "answer": "No: 3/8 is less",
+          "wrong": [
+            {
+              "option": "Yes: the dots are at the same place",
+              "text": "They are not at the same place. The bottom dot is to the left of the top dot, so 3/8 < 2/4. 2/4 = 4/8."
+            },
+            {
+              "option": "No: 3/8 is greater",
+              "text": "Look which dot is farther to the right. The bottom dot is to the left of the top dot, so 3/8 < 2/4. 2/4 = 4/8."
+            },
+            {
+              "option": "Yes: 3/8 is close to 2/4",
+              "text": "Close is not the same place. The bottom dot is to the left of the top dot, so 3/8 < 2/4. 2/4 = 4/8."
+            }
+          ],
+          "right": "No: 3/8 is less. The bottom dot is to the left of the top dot, so 3/8 < 2/4. 2/4 = 4/8.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1,
+                "dot": 2
+              },
+              {
+                "n": 8,
+                "to": 1,
+                "dot": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The three number lines are the same length. Which fractions on the other lines are at the same place as 2/4?",
+          "answer": "3/6 and 4/8",
+          "wrong": [
+            {
+              "option": "2/6 and 2/8",
+              "text": "2/6 and 2/8 are not equivalent to 2/4. 3/6 and 4/8 are halfway from 0 to 1, at the same place as 2/4."
+            },
+            {
+              "option": "2/6 and 5/8",
+              "text": "2/6 and 5/8 are not equivalent to 2/4. 3/6 and 4/8 are halfway from 0 to 1, at the same place as 2/4."
+            },
+            {
+              "option": "2/6 and 3/8",
+              "text": "2/6 and 3/8 are not equivalent to 2/4. 3/6 and 4/8 are halfway from 0 to 1, at the same place as 2/4."
+            }
+          ],
+          "right": "3/6 and 4/8. 3/6 and 4/8 are halfway from 0 to 1, at the same place as 2/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1,
+                "dot": 2
+              },
+              {
+                "n": 6,
+                "to": 1
+              },
+              {
+                "n": 8,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These number lines go from 0 to 2. The top dot is at 3/2. What fraction is at the bottom dot?",
+          "answer": "6/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "Count the spaces of the bottom line. Each 1/2 of the top line is 2 spaces of 1/4 below it, so 3/2 = 6/4."
+            },
+            {
+              "option": "2/4",
+              "text": "Count from 0, not from 1. Each 1/2 of the top line is 2 spaces of 1/4 below it, so 3/2 = 6/4."
+            },
+            {
+              "option": "6/8",
+              "text": "The bottom number counts the parts of ONE whole: 4. Each 1/2 of the top line is 2 spaces of 1/4 below it, so 3/2 = 6/4."
+            }
+          ],
+          "right": "6/4. Each 1/2 of the top line is 2 spaces of 1/4 below it, so 3/2 = 6/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 2,
+                "dot": 3
+              },
+              {
+                "n": 4,
+                "to": 2,
+                "dot": 6
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
