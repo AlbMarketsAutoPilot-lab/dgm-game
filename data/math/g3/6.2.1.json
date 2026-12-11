@@ -1,0 +1,181 @@
+{
+  "id": "g3-6.2.1",
+  "number": "6.2.1",
+  "name": "Tile a rectangle and find the area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Other units of area",
+      "text": "Area can be measured with any unit that covers a figure with no gaps and no overlaps: squares, triangles or small rectangles. Count the units. When each square is cut into 2 triangles, the area in triangles is double the area in squares, and the area in squares is half the area in triangles. Smaller units make a bigger number. A big tile that covers the same as 4 small tiles counts as 4 small tiles. To put two areas together, change them to the same unit first."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle of 45 squares is 90 triangles. 104 triangles make 52 squares. 13 big tiles of 4 small tiles each cover 52 small tiles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rectangle is covered with triangles, with no gaps and no overlaps. What is its area in triangles?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is the number of squares. Each square is cut into 2 triangles: 9 squares make 18 triangles."
+            },
+            {
+              "option": "12",
+              "text": "That leaves one row out. Each square is cut into 2 triangles: 9 squares make 18 triangles."
+            },
+            {
+              "option": "24",
+              "text": "That counts one row twice. Each square is cut into 2 triangles: 9 squares make 18 triangles."
+            }
+          ],
+          "right": "18. Each square is cut into 2 triangles: 9 squares make 18 triangles.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###"
+                ]
+              }
+            ],
+            "unit": "tri"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rectangle is covered with small rectangles, with no gaps and no overlaps. What is its area in small rectangles?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the number of squares. Each square is cut into 2 small rectangles: 12 squares make 24 small rectangles."
+            },
+            {
+              "option": "16",
+              "text": "That leaves one row out. Each square is cut into 2 small rectangles: 12 squares make 24 small rectangles."
+            },
+            {
+              "option": "32",
+              "text": "That counts one row twice. Each square is cut into 2 small rectangles: 12 squares make 24 small rectangles."
+            }
+          ],
+          "right": "24. Each square is cut into 2 small rectangles: 12 squares make 24 small rectangles.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####",
+                  "####",
+                  "####"
+                ]
+              }
+            ],
+            "unit": "half"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle has an area of 30 squares. Each square is cut into 2 triangles. What is its area in triangles?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the area in squares. Each square is 2 triangles, so the area in triangles is double: 30 squares make 60 triangles."
+            },
+            {
+              "option": "32",
+              "text": "Each square gives 2 triangles, not 2 more in all. Each square is 2 triangles, so the area in triangles is double: 30 squares make 60 triangles."
+            },
+            {
+              "option": "61",
+              "text": "Too many by 1. Each square is 2 triangles, so the area in triangles is double: 30 squares make 60 triangles."
+            }
+          ],
+          "right": "60. Each square is 2 triangles, so the area in triangles is double: 30 squares make 60 triangles.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle is covered by 20 triangles. Two triangles make one square. What is its area in squares?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 is the area in triangles. Two triangles make one square, so the area in squares is half: 20 triangles make 10 squares."
+            },
+            {
+              "option": "40",
+              "text": "Squares are bigger than triangles, so there are fewer squares. Two triangles make one square, so the area in squares is half: 20 triangles make 10 squares."
+            },
+            {
+              "option": "18",
+              "text": "Taking 2 away does not change the unit. Two triangles make one square, so the area in squares is half: 20 triangles make 10 squares."
+            }
+          ],
+          "right": "10. Two triangles make one square, so the area in squares is half: 20 triangles make 10 squares.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea's rug is covered by 9 big tiles. Each big tile covers the same area as 4 small tiles. What is the area of the rug in small tiles?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Multiply, do not add. Each big tile is 4 small tiles: 9 × 4 = 36 small tiles."
+            },
+            {
+              "option": "37",
+              "text": "Too many by 1. Each big tile is 4 small tiles: 9 × 4 = 36 small tiles."
+            },
+            {
+              "option": "38",
+              "text": "Too many by 2. Each big tile is 4 small tiles: 9 × 4 = 36 small tiles."
+            }
+          ],
+          "right": "36. Each big tile is 4 small tiles: 9 × 4 = 36 small tiles.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Rectangle A is covered by 12 triangles. Rectangle B is covered by 12 squares. Two triangles make one square. How many triangles cover both rectangles?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "12 squares are not 12 triangles. Change B to triangles first: 12 squares are 24 triangles. 12 and 24 make 36 triangles."
+            },
+            {
+              "option": "18",
+              "text": "18 is the area in squares. Change B to triangles first: 12 squares are 24 triangles. 12 and 24 make 36 triangles."
+            },
+            {
+              "option": "48",
+              "text": "A is already in triangles: do not double it. Change B to triangles first: 12 squares are 24 triangles. 12 and 24 make 36 triangles."
+            }
+          ],
+          "right": "36. Change B to triangles first: 12 squares are 24 triangles. 12 and 24 make 36 triangles.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

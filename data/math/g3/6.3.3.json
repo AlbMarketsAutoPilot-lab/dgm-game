@@ -1,0 +1,247 @@
+{
+  "id": "g3-6.3.3",
+  "number": "6.3.3",
+  "name": "Area of figures on grids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area on grids",
+      "text": "On grid paper each square is 1 square unit, such as 1 square centimeter. Count the squares inside the figure. A square cut from corner to corner gives 2 half squares: 2 halves make 1 whole square unit, so count the halves and halve that number. The white part of a grid is the whole grid take away the figure: the grid's area is its rows × columns."
+    },
+    {
+      "heading": "Example",
+      "text": "21 whole squares and 6 half squares: an area of 24 square units. On a grid of 11 rows of 12, the white part around it is 108 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid is 1 square centimeter. What is the area of the yellow figure in square centimeters?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Too few by 1. Count the yellow squares: 9, each 1 square centimeter."
+            },
+            {
+              "option": "30",
+              "text": "30 is the whole grid. Count the yellow squares: 9, each 1 square centimeter."
+            },
+            {
+              "option": "21",
+              "text": "21 is the white part. Count the yellow squares: 9, each 1 square centimeter."
+            }
+          ],
+          "right": "9. Count the yellow squares: 9, each 1 square centimeter.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "...##.",
+                  ".####.",
+                  "..###.",
+                  "......",
+                  "......"
+                ]
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid is 1 square foot. What is the area of the yellow figure in square feet?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Too few by 1. Count the yellow squares: 8, each 1 square foot."
+            },
+            {
+              "option": "6",
+              "text": "Too few by 2. Count the yellow squares: 8, each 1 square foot."
+            },
+            {
+              "option": "5",
+              "text": "That is 3 too few. Count the yellow squares: 8, each 1 square foot."
+            }
+          ],
+          "right": "8. Count the yellow squares: 8, each 1 square foot.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "......",
+                  "......",
+                  "...###",
+                  "...###",
+                  "..##.."
+                ]
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square of the grid is 1 square inch. What is the area of the yellow figure in square inches?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The 2 half squares make 1 more. 8 whole squares and 2 half squares: 2 halves make 1 whole, so 9 square inches."
+            },
+            {
+              "option": "10",
+              "text": "Each triangle is half a square: you counted it as a whole one. 8 whole squares and 2 half squares: 2 halves make 1 whole, so 9 square inches."
+            },
+            {
+              "option": "11",
+              "text": "Too many by 2. 8 whole squares and 2 half squares: 2 halves make 1 whole, so 9 square inches."
+            }
+          ],
+          "right": "9. 8 whole squares and 2 half squares: 2 halves make 1 whole, so 9 square inches.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  ".......",
+                  "...##.4",
+                  "....###",
+                  "....###",
+                  "....1.."
+                ]
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square of the grid is 1 square centimeter. What is the area of the white part of the grid in square centimeters?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the yellow figure. The grid is 5 × 7 = 35 square centimeters; the yellow figure is 7. 35 − 7 = 28."
+            },
+            {
+              "option": "35",
+              "text": "35 is the whole grid. The grid is 5 × 7 = 35 square centimeters; the yellow figure is 7. 35 − 7 = 28."
+            },
+            {
+              "option": "29",
+              "text": "Too many by 1. The grid is 5 × 7 = 35 square centimeters; the yellow figure is 7. 35 − 7 = 28."
+            }
+          ],
+          "right": "28. The grid is 5 × 7 = 35 square centimeters; the yellow figure is 7. 35 − 7 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "..##...",
+                  "..##...",
+                  ".###...",
+                  ".......",
+                  "......."
+                ]
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square of the grid is 1 square inch. What is the area of the yellow figure in square inches?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Each triangle is half a square: you counted it as a whole one. 14 whole squares and 4 half squares: 4 halves make 2 whole, so 16 square inches."
+            },
+            {
+              "option": "17",
+              "text": "Too many by 1. 14 whole squares and 4 half squares: 4 halves make 2 whole, so 16 square inches."
+            },
+            {
+              "option": "26",
+              "text": "That is 10 too many. 14 whole squares and 4 half squares: 4 halves make 2 whole, so 16 square inches."
+            }
+          ],
+          "right": "16. 14 whole squares and 4 half squares: 4 halves make 2 whole, so 16 square inches.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "........",
+                  ".....4..",
+                  ".3#####4",
+                  "..#####.",
+                  "..###4..",
+                  "....#..."
+                ]
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square of the grid is 1 square meter. What is the area of the white part of the grid in square meters?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is the yellow figure. The grid is 6 × 8 = 48 square meters; the yellow figure is 15 (2 halves make 1). 48 − 15 = 33."
+            },
+            {
+              "option": "32",
+              "text": "The half squares are halves, not whole squares. The grid is 6 × 8 = 48 square meters; the yellow figure is 15 (2 halves make 1). 48 − 15 = 33."
+            },
+            {
+              "option": "31",
+              "text": "Too few by 2. The grid is 6 × 8 = 48 square meters; the yellow figure is 15 (2 halves make 1). 48 − 15 = 33."
+            }
+          ],
+          "right": "33. The grid is 6 × 8 = 48 square meters; the yellow figure is 15 (2 halves make 1). 48 − 15 = 33.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "........",
+                  "........",
+                  "..##....",
+                  "3####...",
+                  "3.###...",
+                  "#####..."
+                ]
+              }
+            ],
+            "grid": true
+          }
+        }
+      ]
+    }
+  ]
+}

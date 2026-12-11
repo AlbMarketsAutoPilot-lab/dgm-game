@@ -1,0 +1,362 @@
+{
+  "id": "g3-6.2.2",
+  "number": "6.2.2",
+  "name": "Select figures with a given area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choosing figures by area",
+      "text": "To find a figure with a given area, find the area of each figure in the unit asked. When each square is cut into 2 triangles or 2 small rectangles, count those units, or count the squares and double. A figure with as many squares as the number asked does not have that many triangles: it has twice as many. Figures with the same number of units have the same area, even with different shapes. For two figures together, put their areas together."
+    },
+    {
+      "heading": "Example",
+      "text": "A figure of 13 squares has an area of 26 triangles. Figures of 13 and 14 squares together cover 54 triangles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is cut into 2 triangles. Which figure has an area of 8 triangles?",
+          "answer": "Figure D",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 3 squares: that is 6 triangles, not 8. Figure D has 4 squares, and each square is 2 triangles: 8 triangles."
+            },
+            {
+              "option": "Figure B",
+              "text": "Figure B has 5 squares: that is 10 triangles, not 8. Figure D has 4 squares, and each square is 2 triangles: 8 triangles."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 8 squares: that is 16 triangles. Count triangles, or double the squares. Figure D has 4 squares, and each square is 2 triangles: 8 triangles."
+            }
+          ],
+          "right": "Figure D. Figure D has 4 squares, and each square is 2 triangles: 8 triangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "# ",
+                  "##"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  " ##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  " ##",
+                  "###",
+                  "###"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "####"
+                ],
+                "name": "D"
+              }
+            ],
+            "unit": "tri"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is cut into 2 small rectangles. Which figure has an area of 6 small rectangles?",
+          "answer": "Figure A",
+          "wrong": [
+            {
+              "option": "Figure B",
+              "text": "Figure B has 6 squares: that is 12 small rectangles. Count small rectangles, or double the squares. Figure A has 3 squares, and each square is 2 small rectangles: 6 small rectangles."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 4 squares: that is 8 small rectangles, not 6. Figure A has 3 squares, and each square is 2 small rectangles: 6 small rectangles."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 2 squares: that is 4 small rectangles, not 6. Figure A has 3 squares, and each square is 2 small rectangles: 6 small rectangles."
+            }
+          ],
+          "right": "Figure A. Figure A has 3 squares, and each square is 2 small rectangles: 6 small rectangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "#",
+                  "#"
+                ],
+                "name": "D"
+              }
+            ],
+            "unit": "half"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two triangles make one square. Which figure has an area of 12 triangles?",
+          "answer": "Figure C",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 7 squares: that is 14 triangles, not 12. Figure C has 6 squares, and each square is 2 triangles: 12 triangles."
+            },
+            {
+              "option": "Figure B",
+              "text": "Figure B has 5 squares: that is 10 triangles, not 12. Figure C has 6 squares, and each square is 2 triangles: 12 triangles."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 12 squares: that is 24 triangles. Count triangles, or double the squares. Figure C has 6 squares, and each square is 2 triangles: 12 triangles."
+            }
+          ],
+          "right": "Figure C. Figure C has 6 squares, and each square is 2 triangles: 12 triangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####",
+                  " ###"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "# ",
+                  "##",
+                  "##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  " ##",
+                  "###",
+                  "#  "
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  " ####",
+                  " ####",
+                  "### #"
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is cut into 2 triangles. Which figure does NOT have an area of 8 triangles?",
+          "answer": "Figure B",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 4 squares, 8 triangles: it has that area, even with another shape. Figure B has 3 squares: 6 triangles. The others have 4 squares each: 8 triangles."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 4 squares, 8 triangles: it has that area, even with another shape. Figure B has 3 squares: 6 triangles. The others have 4 squares each: 8 triangles."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 4 squares, 8 triangles: it has that area, even with another shape. Figure B has 3 squares: 6 triangles. The others have 4 squares each: 8 triangles."
+            }
+          ],
+          "right": "Figure B. Figure B has 3 squares: 6 triangles. The others have 4 squares each: 8 triangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "# ",
+                  "##",
+                  "# "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "##",
+                  "# "
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  " ##",
+                  "## "
+                ],
+                "name": "D"
+              }
+            ],
+            "unit": "tri"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is cut into 2 triangles. Which two figures together have an area of 22 triangles?",
+          "answer": "B and C",
+          "wrong": [
+            {
+              "option": "A and C",
+              "text": "A and C have 18 triangles together, not 22. B has 5 squares and C has 6: 11 squares, which is 22 triangles."
+            },
+            {
+              "option": "A and D",
+              "text": "A and D have 14 triangles together, not 22. B has 5 squares and C has 6: 11 squares, which is 22 triangles."
+            },
+            {
+              "option": "C and D",
+              "text": "C and D have 20 triangles together, not 22. B has 5 squares and C has 6: 11 squares, which is 22 triangles."
+            }
+          ],
+          "right": "B and C. B has 5 squares and C has 6: 11 squares, which is 22 triangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "##",
+                  " #"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "# ",
+                  "##",
+                  "##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "#  ",
+                  "###"
+                ],
+                "name": "D"
+              }
+            ],
+            "unit": "tri"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is cut into 2 triangles. Which figure does NOT have an area of 12 triangles?",
+          "answer": "Figure C",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 6 squares, 12 triangles: it has that area, even with another shape. Figure C has 7 squares: 14 triangles. The others have 6 squares each: 12 triangles."
+            },
+            {
+              "option": "Figure B",
+              "text": "Figure B has 6 squares, 12 triangles: it has that area, even with another shape. Figure C has 7 squares: 14 triangles. The others have 6 squares each: 12 triangles."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 6 squares, 12 triangles: it has that area, even with another shape. Figure C has 7 squares: 14 triangles. The others have 6 squares each: 12 triangles."
+            }
+          ],
+          "right": "Figure C. Figure C has 7 squares: 14 triangles. The others have 6 squares each: 12 triangles.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#   ",
+                  "####",
+                  " #  "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "#  ",
+                  "#  ",
+                  "## ",
+                  " ##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "#  ",
+                  "###",
+                  "###"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "###",
+                  " ##",
+                  " # "
+                ],
+                "name": "D"
+              }
+            ],
+            "unit": "tri"
+          }
+        }
+      ]
+    }
+  ]
+}

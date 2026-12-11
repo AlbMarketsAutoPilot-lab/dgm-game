@@ -10,7 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
-import { area, mtable, strip } from "./art-g3";
+import { area, type Fig, figs, mtable, type Rlab, rlab, strip } from "./art-g3";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -122,7 +122,9 @@ export type CountPic =
   | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number }
   | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
-  | { kind: "strip"; k: number; size: number | "?"; total: number | "?" };
+  | { kind: "strip"; k: number; size: number | "?"; total: number | "?" }
+  | { kind: "figs"; figs: Fig[]; unit?: "tri" | "half"; grid?: boolean; outline?: boolean }
+  | ({ kind: "rlab" } & Rlab);
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -807,5 +809,7 @@ export function countPic(p: CountPic): string {
     case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
     case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
     case "strip": return strip(p.k, p.size, p.total);
+    case "figs": return figs(p.figs, p.unit, p.grid, p.outline);
+    case "rlab": return rlab(p);
   }
 }

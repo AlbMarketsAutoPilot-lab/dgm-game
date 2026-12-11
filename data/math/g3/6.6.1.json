@@ -1,0 +1,325 @@
+{
+  "id": "g3-6.6.1",
+  "number": "6.6.1",
+  "name": "Find the area of complex figures by dividing them into rectangles",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Split figures into rectangles",
+      "text": "A figure made of rectangles can be split into rectangles that do not overlap. Find each rectangle's area, length × width, then put the areas together. A missing side comes from the others: the whole bottom take away the left part's top gives the right part's width. The rectangle around the figure is too big: its cut-out is not part of the figure. With three rectangles, put all three areas together."
+    },
+    {
+      "heading": "Example",
+      "text": "A figure split into 12 by 11 and 3 by 4: 132 and 12 make 144 square units. A bottom of 15 with a left part 12 long leaves a right part 3 long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The figure is split into a yellow rectangle and a blue rectangle. What is the area of the whole figure in square units?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is only the yellow rectangle. Yellow 3 × 4 = 12 and blue 3 × 3 = 9 make 21."
+            },
+            {
+              "option": "9",
+              "text": "9 is only the blue rectangle. Yellow 3 × 4 = 12 and blue 3 × 3 = 9 make 21."
+            },
+            {
+              "option": "24",
+              "text": "24 is the rectangle around the figure; its empty corner is not part of it. Yellow 3 × 4 = 12 and blue 3 × 3 = 9 make 21."
+            }
+          ],
+          "right": "21. Yellow 3 × 4 = 12 and blue 3 × 3 = 9 make 21.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "xxx ",
+                  "xxx ",
+                  "xxx ",
+                  "####",
+                  "####",
+                  "####"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows the area of the figure?",
+          "answer": "2 × 5 + 3 × 3",
+          "wrong": [
+            {
+              "option": "5 × 5",
+              "text": "That is the rectangle around the figure, with its empty corner. Yellow is 2 × 5 and blue is 3 × 3: together 19."
+            },
+            {
+              "option": "2 × 5 + 3",
+              "text": "The blue part has 3 rows. Yellow is 2 × 5 and blue is 3 × 3: together 19."
+            },
+            {
+              "option": "2 × 5 + 3 × 5",
+              "text": "The blue part is 3 wide, not 5. Yellow is 2 × 5 and blue is 3 × 3: together 19."
+            }
+          ],
+          "right": "2 × 5 + 3 × 3. Yellow is 2 × 5 and blue is 3 × 3: together 19.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "xxx  ",
+                  "xxx  ",
+                  "xxx  ",
+                  "#####",
+                  "#####"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The figure is split into rectangles A and B. What is the area of the figure in square meters?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "28 is the rectangle around it; the cut-out corner is not part of the figure. A is 4 × 4 = 16. B is 7 − 4 = 3 wide and 3 tall: 3 × 3 = 9."
+            },
+            {
+              "option": "37",
+              "text": "B is 3 meters wide, not 7. A is 4 × 4 = 16. B is 7 − 4 = 3 wide and 3 tall: 3 × 3 = 9. Together 25."
+            },
+            {
+              "option": "26",
+              "text": "Too many by 1. A is 4 × 4 = 16. B is 7 − 4 = 3 wide and 3 tall: 3 × 3 = 9. Together 25."
+            }
+          ],
+          "right": "25. A is 4 × 4 = 16. B is 7 − 4 = 3 wide and 3 tall: 3 × 3 = 9. Together 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 4,
+            "notch": [
+              4,
+              3,
+              1
+            ],
+            "labels": [
+              "4 m",
+              null,
+              null,
+              "3 m",
+              "7 m",
+              "4 m"
+            ],
+            "cuts": [
+              [
+                4,
+                1,
+                4,
+                4
+              ]
+            ],
+            "marks": [
+              [
+                2,
+                2,
+                "A"
+              ],
+              [
+                5.5,
+                2.5,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The figure is split into rectangles A and B. What is the area of rectangle B in square centimeters?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. A is 5 × 4 = 20. B is 7 − 5 = 2 wide and 2 tall: 2 × 2 = 4."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. A is 5 × 4 = 20. B is 7 − 5 = 2 wide and 2 tall: 2 × 2 = 4."
+            },
+            {
+              "option": "14",
+              "text": "B is 2 centimeters wide, not 7. A is 5 × 4 = 20. B is 7 − 5 = 2 wide and 2 tall: 2 × 2 = 4."
+            }
+          ],
+          "right": "4. A is 5 × 4 = 20. B is 7 − 5 = 2 wide and 2 tall: 2 × 2 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 4,
+            "notch": [
+              5,
+              2,
+              2
+            ],
+            "labels": [
+              "5 cm",
+              null,
+              null,
+              "2 cm",
+              "7 cm",
+              "4 cm"
+            ],
+            "cuts": [
+              [
+                5,
+                2,
+                5,
+                4
+              ]
+            ],
+            "marks": [
+              [
+                2.5,
+                2,
+                "A"
+              ],
+              [
+                6,
+                3,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The figure is split into three rectangles. What is its area in square units?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The pink rectangle is part of the figure too. Yellow 2 × 5 = 10, blue 2 × 3 = 6, pink 2 × 1 = 2: together 18."
+            },
+            {
+              "option": "30",
+              "text": "That is the rectangle around the figure, with its empty squares. Yellow 2 × 5 = 10, blue 2 × 3 = 6, pink 2 × 1 = 2: together 18."
+            },
+            {
+              "option": "19",
+              "text": "Too many by 1. Yellow 2 × 5 = 10, blue 2 × 3 = 6, pink 2 × 1 = 2: together 18."
+            }
+          ],
+          "right": "18. Yellow 2 × 5 = 10, blue 2 × 3 = 6, pink 2 × 1 = 2: together 18.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "    o",
+                  "    o",
+                  "  xxx",
+                  "  xxx",
+                  "#####",
+                  "#####"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The figure is split into rectangles A, B and C. What is its area in square centimeters?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "Rectangle B is part of the figure too. A is 3 × 6 = 18 and C is 3 × 6 = 18. B is 3 wide (9 take away 3 and 3) and 3 tall: 3 × 3 = 9. Together 45."
+            },
+            {
+              "option": "44",
+              "text": "Too few by 1. A is 3 × 6 = 18 and C is 3 × 6 = 18. B is 3 wide (9 take away 3 and 3) and 3 tall: 3 × 3 = 9. Together 45."
+            },
+            {
+              "option": "54",
+              "text": "54 is the rectangle around it; the cut-out is not part of the figure. A is 3 × 6 = 18 and C is 3 × 6 = 18. B is 3 wide (9 take away 3 and 3) and 3 tall: 3 × 3 = 9. Together 45."
+            }
+          ],
+          "right": "45. A is 3 × 6 = 18 and C is 3 × 6 = 18. B is 3 wide (9 take away 3 and 3) and 3 tall: 3 × 3 = 9. Together 45.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 9,
+            "h": 6,
+            "notch": [
+              3,
+              3,
+              3
+            ],
+            "labels": [
+              "3 cm",
+              "3 cm",
+              null,
+              null,
+              "3 cm",
+              null,
+              "9 cm",
+              "6 cm"
+            ],
+            "cuts": [
+              [
+                3,
+                3,
+                3,
+                6
+              ],
+              [
+                6,
+                3,
+                6,
+                6
+              ]
+            ],
+            "marks": [
+              [
+                1.5,
+                3,
+                "A"
+              ],
+              [
+                4.5,
+                4.5,
+                "B"
+              ],
+              [
+                7.5,
+                3,
+                "C"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

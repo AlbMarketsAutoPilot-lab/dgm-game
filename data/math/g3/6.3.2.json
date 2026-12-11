@@ -1,0 +1,374 @@
+{
+  "id": "g3-6.3.2",
+  "number": "6.3.2",
+  "name": "Select two figures with the same area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same area",
+      "text": "Two figures have the same area when they cover the same number of unit squares, even with different shapes. Find the area of each figure, then compare. Two half squares make one whole square. A rectangle has an area of rows × squares in each row: look for a figure with that many squares, not with the rows and squares added. To give a figure the same area as another, add the difference."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle of 11 rows of 12 and a figure of 132 squares have the same area. A figure of 130 squares needs 2 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two figures have the same area?",
+          "answer": "B and C",
+          "wrong": [
+            {
+              "option": "C and D",
+              "text": "Figure C has an area of 8 square units and figure D has 5. A has 6, B has 8, C has 8, D has 5 square units."
+            },
+            {
+              "option": "A and D",
+              "text": "Figure A has an area of 6 square units and figure D has 5. A has 6, B has 8, C has 8, D has 5 square units."
+            },
+            {
+              "option": "A and B",
+              "text": "Figure A has an area of 6 square units and figure B has 8. A has 6, B has 8, C has 8, D has 5 square units."
+            }
+          ],
+          "right": "B and C. A has 6, B has 8, C has 8, D has 5 square units.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  " #",
+                  " #",
+                  "##",
+                  "##"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "##",
+                  "##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  " ##",
+                  "## ",
+                  "###",
+                  " # "
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "# "
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more unit squares does figure B need to have the same area as figure A?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Too few by 1. Figure A has 11 square units and figure B has 9: B needs 2 more."
+            },
+            {
+              "option": "0",
+              "text": "Too few by 2. Figure A has 11 square units and figure B has 9: B needs 2 more."
+            },
+            {
+              "option": "11",
+              "text": "11 is the area of figure A. Figure A has 11 square units and figure B has 9: B needs 2 more."
+            }
+          ],
+          "right": "2. Figure A has 11 square units and figure B has 9: B needs 2 more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  " ###",
+                  "####",
+                  "####"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  " ###",
+                  "### ",
+                  " ## ",
+                  "  # "
+                ],
+                "name": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two figures have the same area?",
+          "answer": "B and D",
+          "wrong": [
+            {
+              "option": "B and C",
+              "text": "Figure B has an area of 12 square units and figure C has 10. A has 9, B has 12, C has 10, D has 12 square units."
+            },
+            {
+              "option": "A and D",
+              "text": "Figure A has an area of 9 square units and figure D has 12. A has 9, B has 12, C has 10, D has 12 square units."
+            },
+            {
+              "option": "A and C",
+              "text": "Figure A has an area of 9 square units and figure C has 10. A has 9, B has 12, C has 10, D has 12 square units."
+            }
+          ],
+          "right": "B and D. A has 9, B has 12, C has 10, D has 12 square units.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####",
+                  "##  ",
+                  "##  ",
+                  " #  "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "## ",
+                  "## "
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  " ## ",
+                  "####",
+                  "####",
+                  "##  "
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which figure has the same area as a rectangle of 2 rows of 4 unit squares?",
+          "answer": "Figure A",
+          "wrong": [
+            {
+              "option": "Figure B",
+              "text": "Figure B has 7 square units, not 8. 2 rows of 4 unit squares is 2 × 4 = 8 square units, and figure A has 8."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 9 square units, not 8. 2 rows of 4 unit squares is 2 × 4 = 8 square units, and figure A has 8."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 6 squares: that is 2 and 4 added, not 2 × 4. 2 rows of 4 unit squares is 2 × 4 = 8 square units, and figure A has 8."
+            }
+          ],
+          "right": "Figure A. 2 rows of 4 unit squares is 2 × 4 = 8 square units, and figure A has 8.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "  ##",
+                  "  ##",
+                  "####"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "##",
+                  "# ",
+                  "##",
+                  "##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "####",
+                  " ###",
+                  "  ##"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###"
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two figures have the same area?",
+          "answer": "C and D",
+          "wrong": [
+            {
+              "option": "A and C",
+              "text": "Figure A has an area of 9 square units and figure C has 10. A has 9, B has 12, C has 10, D has 10 square units. Two half squares make one square unit."
+            },
+            {
+              "option": "A and B",
+              "text": "Figure A has an area of 9 square units and figure B has 12. A has 9, B has 12, C has 10, D has 10 square units. Two half squares make one square unit."
+            },
+            {
+              "option": "B and D",
+              "text": "Figure B has an area of 12 square units and figure D has 10. A has 9, B has 12, C has 10, D has 10 square units. Two half squares make one square unit."
+            }
+          ],
+          "right": "C and D. A has 9, B has 12, C has 10, D has 10 square units. Two half squares make one square unit.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "44 ",
+                  "###",
+                  "###",
+                  "## "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "##  ",
+                  "####",
+                  " ###",
+                  " ###"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  " ###",
+                  "####",
+                  " ## ",
+                  " #  "
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "43  ",
+                  "### ",
+                  "####",
+                  "# # "
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which figure has the same area as a rectangle of 4 rows of 5 unit squares?",
+          "answer": "Figure B",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 21 square units, not 20. 4 rows of 5 unit squares is 4 × 5 = 20 square units, and figure B has 20."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 19 square units, not 20. 4 rows of 5 unit squares is 4 × 5 = 20 square units, and figure B has 20."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 9 squares: that is 4 and 5 added, not 4 × 5. 4 rows of 5 unit squares is 4 × 5 = 20 square units, and figure B has 20."
+            }
+          ],
+          "right": "Figure B. 4 rows of 5 unit squares is 4 × 5 = 20 square units, and figure B has 20.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#### ",
+                  "#####",
+                  "#### ",
+                  "#### ",
+                  "#### "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  " ## #",
+                  "#####",
+                  " ####",
+                  " ####",
+                  " ####"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "####",
+                  "####",
+                  "####",
+                  "####",
+                  "# ##"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "#    ",
+                  "#### ",
+                  " ####"
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

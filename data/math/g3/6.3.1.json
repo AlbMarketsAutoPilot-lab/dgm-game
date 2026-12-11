@@ -1,0 +1,174 @@
+{
+  "id": "g3-6.3.1",
+  "number": "6.3.1",
+  "name": "Tile a rectangle and find the area: customary and metric units",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Square units",
+      "text": "Area is measured in square units. A square centimeter (sq cm) has sides of 1 cm, a square meter (sq m) sides of 1 m, a square inch (sq in.) sides of 1 inch, a square foot (sq ft) sides of 1 foot. Small things are measured in square centimeters or square inches; big ones, like floors, in square meters or square feet. Centimeters, meters, inches and feet measure length, not area. A tiled rectangle: rows × tiles in each row, with the square unit. One more row adds a whole row of tiles."
+    },
+    {
+      "heading": "Example",
+      "text": "A wall with 11 rows of 12 tiles of 1 sq ft: 132 sq ft. A 12th row makes 144 sq ft."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is 1 square inch. What is the area of the rectangle?",
+          "answer": "10 sq in.",
+          "wrong": [
+            {
+              "option": "10 in.",
+              "text": "Area is measured in square inches: write sq in.. 2 rows of 5 squares: 2 × 5 = 10, and each square is 1 square inch."
+            },
+            {
+              "option": "14 in.",
+              "text": "14 in. is the length around the rectangle. Area counts the squares. 2 rows of 5 squares: 2 × 5 = 10, and each square is 1 square inch."
+            },
+            {
+              "option": "7 sq in.",
+              "text": "Adding 2 and 5 does not count the squares. 2 rows of 5 squares: 2 × 5 = 10, and each square is 1 square inch."
+            }
+          ],
+          "right": "10 sq in. 2 rows of 5 squares: 2 × 5 = 10, and each square is 1 square inch.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#####",
+                  "#####"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which unit is best to measure the area of a porch floor?",
+          "answer": "square feet",
+          "wrong": [
+            {
+              "option": "square inches",
+              "text": "A square inch is far too small for a porch floor. A porch floor is big: square feet fit best."
+            },
+            {
+              "option": "feet",
+              "text": "Feet measure length, not area: area needs square units. A porch floor is big: square feet fit best."
+            },
+            {
+              "option": "inches",
+              "text": "Inches measure length, and area needs square units. A porch floor is big: square feet fit best."
+            }
+          ],
+          "right": "square feet. A porch floor is big: square feet fit best."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is 1 square meter. What is the area of the rectangle?",
+          "answer": "35 sq m",
+          "wrong": [
+            {
+              "option": "35 m",
+              "text": "Area is measured in square meters: write sq m. 5 rows of 7 squares: 5 × 7 = 35, and each square is 1 square meter."
+            },
+            {
+              "option": "24 m",
+              "text": "24 m is the length around the rectangle. Area counts the squares. 5 rows of 7 squares: 5 × 7 = 35, and each square is 1 square meter."
+            },
+            {
+              "option": "12 sq m",
+              "text": "Adding 5 and 7 does not count the squares. 5 rows of 7 squares: 5 × 7 = 35, and each square is 1 square meter."
+            }
+          ],
+          "right": "35 sq m. 5 rows of 7 squares: 5 × 7 = 35, and each square is 1 square meter.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#######",
+                  "#######",
+                  "#######",
+                  "#######",
+                  "#######"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana covers a rectangle with tiles of 1 square meter: 8 rows of 7 tiles. What is the area of the rectangle?",
+          "answer": "56 sq m",
+          "wrong": [
+            {
+              "option": "15 sq m",
+              "text": "Adding 8 and 7 does not count the tiles. 8 rows of 7 tiles: 8 × 7 = 56 tiles of 1 square meter."
+            },
+            {
+              "option": "56 m",
+              "text": "Area is measured in square meters. 8 rows of 7 tiles: 8 × 7 = 56 tiles of 1 square meter."
+            },
+            {
+              "option": "30 m",
+              "text": "That is the length around, not the area. 8 rows of 7 tiles: 8 × 7 = 56 tiles of 1 square meter."
+            }
+          ],
+          "right": "56 sq m. 8 rows of 7 tiles: 8 × 7 = 56 tiles of 1 square meter."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Floor A is covered with 8 rows of 5 tiles of 1 square foot. Floor B has 4 rows of 6 of the same tiles. How much greater is the area of floor A?",
+          "answer": "16 sq ft",
+          "wrong": [
+            {
+              "option": "40 sq ft",
+              "text": "40 sq ft is the area of floor A. Floor A is 8 × 5 = 40 sq ft and floor B is 4 × 6 = 24 sq ft: 40 − 24 = 16."
+            },
+            {
+              "option": "16 ft",
+              "text": "Area is measured in square feet. Floor A is 8 × 5 = 40 sq ft and floor B is 4 × 6 = 24 sq ft: 40 − 24 = 16."
+            },
+            {
+              "option": "3 sq ft",
+              "text": "Compare the areas, not the rows and tiles added. Floor A is 8 × 5 = 40 sq ft and floor B is 4 × 6 = 24 sq ft: 40 − 24 = 16."
+            }
+          ],
+          "right": "16 sq ft. Floor A is 8 × 5 = 40 sq ft and floor B is 4 × 6 = 24 sq ft: 40 − 24 = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea covers a rectangle with tiles of 1 square inch: 7 rows of 5 tiles. Then Lea adds one more row. What is the new area?",
+          "answer": "40 sq in.",
+          "wrong": [
+            {
+              "option": "36 sq in.",
+              "text": "One more row is 5 tiles, not 1. Now there are 8 rows of 5 tiles: 8 × 5 = 40."
+            },
+            {
+              "option": "35 sq in.",
+              "text": "That is the area before the new row. Now there are 8 rows of 5 tiles: 8 × 5 = 40."
+            },
+            {
+              "option": "40 in.",
+              "text": "Area is measured in square inches. Now there are 8 rows of 5 tiles: 8 × 5 = 40."
+            }
+          ],
+          "right": "40 sq in. Now there are 8 rows of 5 tiles: 8 × 5 = 40."
+        }
+      ]
+    }
+  ]
+}

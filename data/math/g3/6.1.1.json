@@ -1,0 +1,264 @@
+{
+  "id": "g3-6.1.1",
+  "number": "6.1.1",
+  "name": "Find the area of figures made of unit squares",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area of figures made of unit squares",
+      "text": "Area is how much space a flat figure covers. A unit square has sides of 1 unit; its area is 1 square unit. A figure made of unit squares, with no gaps and no overlaps, has an area of as many square units as it has squares. Count row by row so each square is counted once. The sides around the figure and the empty squares of a rectangle around it are not its area. For a part of one colour, count only its squares. To compare figures, find each area: the one with more squares is greater, and the difference says by how much."
+    },
+    {
+      "heading": "Example",
+      "text": "A figure has rows of 11, 12 and 13 squares: 36 squares, so its area is 36 square units. A figure of 40 squares is 4 square units greater."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The figure is made of unit squares. What is its area in square units?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Too few by 1. Count the squares row by row: 3, 3, 2. 8 unit squares cover 8 square units."
+            },
+            {
+              "option": "6",
+              "text": "Too few by 2. Count the squares row by row: 3, 3, 2. 8 unit squares cover 8 square units."
+            },
+            {
+              "option": "12",
+              "text": "12 is the number of unit sides around the figure. Area counts the squares that cover it. Count the squares row by row: 3, 3, 2. 8 unit squares cover 8 square units."
+            }
+          ],
+          "right": "8. Count the squares row by row: 3, 3, 2. 8 unit squares cover 8 square units.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "## "
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of the blue part of the figure, in square units?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Too few by 1. Count only the blue squares: 2 blue unit squares cover 2 square units."
+            },
+            {
+              "option": "8",
+              "text": "8 is the area of the whole figure. Count only the blue squares: 2 blue unit squares cover 2 square units."
+            },
+            {
+              "option": "6",
+              "text": "6 is the area of the yellow part. Count only the blue squares: 2 blue unit squares cover 2 square units."
+            }
+          ],
+          "right": "2. Count only the blue squares: 2 blue unit squares cover 2 square units.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "##x#",
+                  "##x#"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The figure is made of unit squares. What is its area in square units?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is the number of unit sides around the figure. Area counts the squares that cover it. Count the squares row by row: 2, 2, 2, 3, 2. 11 unit squares cover 11 square units."
+            },
+            {
+              "option": "15",
+              "text": "15 is the area of the whole rectangle around the figure, empty squares too. Count the squares row by row: 2, 2, 2, 3, 2. 11 unit squares cover 11 square units."
+            },
+            {
+              "option": "12",
+              "text": "Too many by 1. Count the squares row by row: 2, 2, 2, 3, 2. 11 unit squares cover 11 square units."
+            }
+          ],
+          "right": "11. Count the squares row by row: 2, 2, 2, 3, 2. 11 unit squares cover 11 square units.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "## ",
+                  "## ",
+                  "## ",
+                  "###",
+                  " ##"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which figure has the greatest area?",
+          "answer": "Figure A",
+          "wrong": [
+            {
+              "option": "Figure B",
+              "text": "Figure B has an area of 8 square units, less than figure A's 9. Count the squares, not how wide or tall a figure looks."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has an area of 6 square units, less than figure A's 9. Count the squares, not how wide or tall a figure looks."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has an area of 7 square units, less than figure A's 9. Count the squares, not how wide or tall a figure looks."
+            }
+          ],
+          "right": "Figure A. Figure A has 9, figure B has 8, figure C has 6, figure D has 7 square units.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "## ",
+                  "## ",
+                  "## ",
+                  "###"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  " ##"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "## ",
+                  "## ",
+                  "###"
+                ],
+                "name": "D"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is the area of figure A than the area of figure B, in square units?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. Figure A has 11 square units and figure B has 8: 11 − 8 = 3."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. Figure A has 11 square units and figure B has 8: 11 − 8 = 3."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. Figure A has 11 square units and figure B has 8: 11 − 8 = 3."
+            }
+          ],
+          "right": "3. Figure A has 11 square units and figure B has 8: 11 − 8 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  " # ##",
+                  "## ##",
+                  " ####"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  " # ",
+                  "###",
+                  "###",
+                  "  #"
+                ],
+                "name": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The figure is made of unit squares. What is its area in square units?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Too few by 1. Count the squares row by row: 4, 5, 5, 5, 1. 20 unit squares cover 20 square units."
+            },
+            {
+              "option": "18",
+              "text": "Too few by 2. Count the squares row by row: 4, 5, 5, 5, 1. 20 unit squares cover 20 square units."
+            },
+            {
+              "option": "26",
+              "text": "26 is the number of unit sides around the figure. Area counts the squares that cover it. Count the squares row by row: 4, 5, 5, 5, 1. 20 unit squares cover 20 square units."
+            }
+          ],
+          "right": "20. Count the squares row by row: 4, 5, 5, 5, 1. 20 unit squares cover 20 square units.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####  ",
+                  "##### ",
+                  "### ##",
+                  "##### ",
+                  "  #   "
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

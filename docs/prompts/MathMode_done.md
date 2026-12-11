@@ -787,6 +787,31 @@
   part of the multiplication table, a cell or a factor asked), `area` (the grid of squares split into 10 and the ones)
   and `strip` (equal parts, the parts or the whole asked); screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at
   (the strip's total moved down from the card's edge, the one-column table made wider with the column for 1).
+- **Grade 3 Topic 6 "Connect Area to Multiplication and Addition" (M9, 11 Dec 2026), 18 chapters, 6.1.1 to 6.7.2, none
+  created (the "Also consider" items are 6.1.2, 6.2.2, 6.2.3, 6.3.2, 6.3.3, 6.4.4 and 6.4.5):** one file,
+  `src/math/g3/t06.ts`; `checkT6` in `test/math-g3.test.ts` works every area out again from the picture (the squares of a
+  figure, the corners of a drawn figure with every written side checked against its true length). Owner's answer, 11
+  Dec 2026, at this first Grade 3 measurement Topic: idea chapters use generators, like Kindergarten, Grade 1 and Grade
+  2 (Grade 3's own story sentences). Grade 2 Topic 13 tiles rectangles and counts squares by rows and columns; Topic 6
+  goes further (Common Core 3.MD.C.5-7): area as unit squares (a coloured part, the greatest area, how much greater),
+  figures made or changed to a given area (add, take away, nothing, rows already used, figures from many squares),
+  other units (triangles, small rectangles, big tiles of 4) and changing between them, figures picked by their area
+  (not, two together, squares counted as triangles as the trap), rectangles with a given area (how many, not, made
+  again, the same area; numbers that only add up to the area as the trap), square centimeters, meters, inches and feet
+  and the best unit, the same area (half squares too), half squares on grid paper and the white part of a grid, length
+  × width for rectangles and squares (the length around as the trap, the same length around with different areas),
+  missing sides (a square's side, sides 1 apart, the same area as another rectangle), area stories and missing-side
+  stories (tiles, boxes of tiles, two lawns, a greater area), multiplying rows by squares, the distributive property
+  with a split rectangle (the whole, a part, a blank, a side, the split that fits), figures split into 2 or 3
+  rectangles or a rectangle take away its cut-out (L and U shapes), rectangles with missing squares (the corner counted
+  once) and the area between two rectangles (a missing side, a path all around). The introductions use sides of 11 to
+  15 and areas past 100, with no sum or difference written with + or − and no result in bold. Two new picture kinds in
+  `src/render/art-g3.ts`: `figs` (figures of unit squares, one or four with letters, colours, half squares, squares cut
+  into 2 units, grid paper, a rectangle's outline with missing squares) and `rlab` (a figure drawn to scale with its
+  sides written outside: a corner or the middle cut out of the top, a rectangle inside, dashed cuts, letters); `area`
+  from Topic 5. Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (the side labels made bigger and the
+  figures flatter for the sideways screen; the inside rectangle at least 3 squares each way so its labels fit inside;
+  the gap of the U shape at least 3 wide).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

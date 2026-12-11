@@ -4,7 +4,12 @@
 // - area: a grid of squares split into a ten and the ones (Topic 5: a one-digit number times a teen number), the
 //   sides written on top and on the left, the product of each part (or a question mark) in a box inside it;
 // - strip: a strip model (Topic 5): one strip cut into equal parts, each part's size (or a question mark) inside it,
-//   the whole (or a question mark) over a bracket on top.
+//   the whole (or a question mark) over a bracket on top;
+// - figs: figures made of unit squares (Topic 6), one or several (letters A, B, C, D under them): yellow, blue or pink
+//   squares, half squares (triangles), squares cut into 2 triangles or 2 halves (other units), on grid paper or with the
+//   outline of a rectangle whose missing squares are left blank;
+// - rlab: a rectangle or a figure made of rectangles (Topic 6), drawn to scale with its side lengths written outside: a
+//   corner or a middle cut out of the top, a rectangle inside (a hole), dashed cuts into rectangles, letters inside.
 // The game's own style: paper card, purple ink outline, soft festival colours.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -83,4 +88,80 @@ export function strip(k: number, size: number | "?", total: number | "?"): strin
   }
   const say = (v: number | "?") => (v === "?" ? "a question mark" : String(v));
   return svg(W, H, `A strip model: ${k} equal parts, each ${say(size)}; the whole is ${say(total)}.`, s);
+}
+
+/** A figure of unit squares: one string per row; "#", "x", "o" a yellow, blue or pink square, "1" to "4" a yellow half
+ * square with its square corner top left, top right, bottom right or bottom left, "." an empty square, " " outside. */
+export type Fig = { cells: string[]; name?: string };
+const TILE: Record<string, string> = { "#": FILL[0], x: FILL[1], o: FILL[2] };
+export function figs(list: Fig[], unit?: "tri" | "half", grid?: boolean, outline?: boolean): string {
+  const cols = (f: Fig) => Math.max(...f.cells.map((r) => r.length)), rows = (f: Fig) => f.cells.length;
+  const named = list.some((f) => f.name), wide = list.reduce((a, f) => a + cols(f), 0) + (list.length - 1) * 1.4;
+  const two = list.length === 4 && wide > 15;
+  const lines: Fig[][] = two ? [list.slice(0, 2), list.slice(2)] : [list];
+  const lineW = (l: Fig[]) => l.reduce((a, f) => a + cols(f), 0) + (l.length - 1) * 1.4;
+  const maxW = Math.max(...lines.map(lineW)), maxH = lines.reduce((a, l) => a + Math.max(...l.map(rows)), 0);
+  const u = Math.max(12, Math.min(30, Math.floor(330 / maxW), Math.floor((two ? 300 : 230) / maxH))), pad = 16, lab = named ? 30 : 0;
+  const W = pad * 2 + maxW * u, H = pad + lines.reduce((a, l) => a + Math.max(...l.map(rows)) * u + lab + 10, 0) + 6;
+  let s = card(W, H), y = pad;
+  for (const l of lines) {
+    let x = pad + ((maxW - lineW(l)) * u) / 2;
+    const lh = Math.max(...l.map(rows));
+    for (const f of l) {
+      const fc = cols(f), fr = rows(f), fy = y + ((lh - fr) * u) / 2;
+      if (grid) for (let r = 0; r < fr; r++) for (let c = 0; c < fc; c++) s += `<rect x="${x + c * u}" y="${fy + r * u}" width="${u}" height="${u}" fill="#ffffff" stroke="#9c8bb0" stroke-width="0.8"/>`;
+      f.cells.forEach((row, r) => [...row].forEach((ch, c) => {
+        const X0 = x + c * u, Y0 = fy + r * u, X1 = X0 + u, Y1 = Y0 + u;
+        if (TILE[ch]) {
+          s += `<rect x="${X0}" y="${Y0}" width="${u}" height="${u}" fill="${TILE[ch]}" ${S2}/>`;
+          if (unit === "tri") s += `<path d="M${X0} ${Y0}L${X1} ${Y1}" stroke="${INK}" stroke-width="1.6"/>`;
+          if (unit === "half") s += `<path d="M${X0 + u / 2} ${Y0}V${Y1}" stroke="${INK}" stroke-width="1.6"/>`;
+        } else if ("1234".includes(ch)) {
+          const pts = { 1: [[X0, Y0], [X1, Y0], [X0, Y1]], 2: [[X0, Y0], [X1, Y0], [X1, Y1]], 3: [[X1, Y0], [X1, Y1], [X0, Y1]], 4: [[X0, Y0], [X1, Y1], [X0, Y1]] }[ch as "1"]!;
+          s += `<path d="M${pts.map((p) => p.join(" ")).join("L")}Z" fill="${FILL[0]}" ${S2}/>`;
+        }
+      }));
+      if (outline) s += `<rect x="${x}" y="${fy}" width="${fc * u}" height="${fr * u}" fill="none" stroke="${INK}" stroke-width="2.8"/>`;
+      if (f.name) s += num(x + (fc * u) / 2, y + lh * u + 26, f.name, 24);
+      x += (fc + 1.4) * u;
+    }
+    y += lh * u + lab + 10;
+  }
+  const what = unit === "tri" ? "squares cut into 2 triangles" : unit === "half" ? "squares cut into 2 halves" : "unit squares";
+  return svg(W, H, list.length > 1 ? `Figures ${list.map((f) => f.name).join(", ")}, made of ${what}${grid ? " on grid paper" : ""}.` : `A figure made of ${what}${grid ? " on grid paper" : ""}${outline ? ", inside the outline of a rectangle" : ""}.`, s);
+}
+
+/** The corners of a w × h rectangle with [x, width, depth] cut out of its top, clockwise from the top left. */
+export function rlabPts(w: number, h: number, notch?: [number, number, number]): [number, number][] {
+  if (!notch) return [[0, 0], [w, 0], [w, h], [0, h]];
+  const [nx, nw, nh] = notch;
+  if (nx === 0) return [[nw, 0], [w, 0], [w, h], [0, h], [0, nh], [nw, nh]];
+  if (nx + nw === w) return [[0, 0], [nx, 0], [nx, nh], [w, nh], [w, h], [0, h]];
+  return [[0, 0], [nx, 0], [nx, nh], [nx + nw, nh], [nx + nw, 0], [w, 0], [w, h], [0, h]];
+}
+export type Rlab = { w: number; h: number; labels: (string | null)[]; notch?: [number, number, number]; hole?: [number, number, number, number]; holeLabels?: [string | null, string | null]; cuts?: [number, number, number, number][]; marks?: [number, number, string][] };
+/** A figure drawn to scale, each side's length (`labels`, one per side from the top left, clockwise; null for none) outside it. */
+export function rlab(p: Rlab): string {
+  const u = Math.max(12, Math.min(32, Math.floor(280 / p.w), Math.floor(160 / p.h))), lx = 86, ty = 42, W = lx * 2 + p.w * u, H = ty * 2 + p.h * u;
+  const P = rlabPts(p.w, p.h, p.notch), X = (x: number) => lx + x * u, Y = (y: number) => ty + y * u;
+  let s = card(W, H);
+  s += `<path d="M${P.map(([x, y]) => `${X(x)} ${Y(y)}`).join("L")}Z" fill="${FILL[0]}" ${S}/>`;
+  if (p.hole) { const [hx, hy, hw, hh] = p.hole; s += `<rect x="${X(hx)}" y="${Y(hy)}" width="${hw * u}" height="${hh * u}" fill="#ffffff" ${S}/>`; }
+  for (const [x1, y1, x2, y2] of p.cuts ?? []) s += `<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  P.forEach(([x1, y1], i) => {
+    const t = p.labels[i];
+    if (!t) return;
+    const [x2, y2] = P[(i + 1) % P.length], nx = Math.sign(y2 - y1), ny = -Math.sign(x2 - x1), mx = X((x1 + x2) / 2), my = Y((y1 + y2) / 2);
+    const color = t === "?" ? C.red : INK, anchor = nx > 0 ? "start" : nx < 0 ? "end" : "middle";
+    s += `<text x="${mx + nx * 9}" y="${my + (ny < 0 ? -11 : ny > 0 ? 31 : 9)}" text-anchor="${anchor}" font-size="${t === "?" ? 32 : 26}" font-weight="700" fill="${color}">${t}</text>`;
+  });
+  if (p.hole && p.holeLabels) {
+    const [hx, hy, hw, hh] = p.hole, [a, b] = p.holeLabels;
+    // inside the white rectangle (at least 3 squares each way): its width along the top, its height at the left
+    if (a) s += `<text x="${X(hx + hw / 2)}" y="${Y(hy) + 28}" text-anchor="middle" font-size="${a === "?" ? 32 : 26}" font-weight="700" fill="${a === "?" ? C.red : INK}">${a}</text>`;
+    if (b) s += `<text x="${X(hx) + 6}" y="${Y(hy + hh / 2) + 20}" text-anchor="start" font-size="${b === "?" ? 32 : 26}" font-weight="700" fill="${b === "?" ? C.red : INK}">${b}</text>`;
+  }
+  for (const [x, y, t] of p.marks ?? []) s += num(X(x), Y(y) + 9, t, 26);
+  const shape = p.notch ? "A figure made of rectangles" : "A rectangle";
+  return svg(W, H, `${shape}, its sides marked ${p.labels.filter(Boolean).join(", ")}${p.hole ? `, with a white rectangle inside${p.holeLabels ? ` marked ${p.holeLabels.filter(Boolean).join(", ")}` : ""}` : ""}.`, s);
 }

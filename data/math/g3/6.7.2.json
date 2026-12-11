@@ -1,0 +1,239 @@
+{
+  "id": "g3-6.7.2",
+  "number": "6.7.2",
+  "name": "Find the area between two rectangles",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area between two rectangles",
+      "text": "To find the area between a big rectangle and a smaller one inside it, find both areas and take the small one from the big one. Taking away the sides does not work. To find a missing side of the inside rectangle, find its area first, the big area take away the part between, then divide by the side you know. A path 1 wide all around a rectangle makes it 2 longer each way."
+    },
+    {
+      "heading": "Example",
+      "text": "A pool 12 m by 11 m in a yard 15 m by 14 m: 210 take away 132 leaves 78 sq m. A path 1 m wide around it: 14 by 13 is 182, so the path is 50 sq m."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of the yellow part, between the two rectangles, in square inches?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the white rectangle. The big rectangle is 6 × 6 = 36 and the white one 4 × 3 = 12: 36 − 12 = 24."
+            },
+            {
+              "option": "6",
+              "text": "Taking away the sides does not give the area between: take away the areas. The big rectangle is 6 × 6 = 36 and the white one 4 × 3 = 12: 36 − 12 = 24."
+            },
+            {
+              "option": "36",
+              "text": "36 is the whole big rectangle. The big rectangle is 6 × 6 = 36 and the white one 4 × 3 = 12: 36 − 12 = 24."
+            }
+          ],
+          "right": "24. The big rectangle is 6 × 6 = 36 and the white one 4 × 3 = 12: 36 − 12 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 6,
+            "h": 6,
+            "labels": [
+              "6 in.",
+              null,
+              null,
+              "6 in."
+            ],
+            "hole": [
+              1,
+              1,
+              4,
+              3
+            ],
+            "holeLabels": [
+              "4 in.",
+              "3 in."
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of the yellow part, between the two rectangles, in square meters?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "35 is the whole big rectangle. The big rectangle is 7 × 5 = 35 and the white one 4 × 3 = 12: 35 − 12 = 23."
+            },
+            {
+              "option": "24",
+              "text": "Too many by 1. The big rectangle is 7 × 5 = 35 and the white one 4 × 3 = 12: 35 − 12 = 23."
+            },
+            {
+              "option": "25",
+              "text": "Too many by 2. The big rectangle is 7 × 5 = 35 and the white one 4 × 3 = 12: 35 − 12 = 23."
+            }
+          ],
+          "right": "23. The big rectangle is 7 × 5 = 35 and the white one 4 × 3 = 12: 35 − 12 = 23.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 5,
+            "labels": [
+              "7 m",
+              null,
+              null,
+              "5 m"
+            ],
+            "hole": [
+              1,
+              1,
+              4,
+              3
+            ],
+            "holeLabels": [
+              "4 m",
+              "3 m"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the area of the yellow part, between the two rectangles, in square centimeters?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is the white rectangle. The big rectangle is 8 × 7 = 56 and the white one 6 × 3 = 18: 56 − 18 = 38."
+            },
+            {
+              "option": "8",
+              "text": "Taking away the sides does not give the area between: take away the areas. The big rectangle is 8 × 7 = 56 and the white one 6 × 3 = 18: 56 − 18 = 38."
+            },
+            {
+              "option": "37",
+              "text": "Too few by 1. The big rectangle is 8 × 7 = 56 and the white one 6 × 3 = 18: 56 − 18 = 38."
+            }
+          ],
+          "right": "38. The big rectangle is 8 × 7 = 56 and the white one 6 × 3 = 18: 56 − 18 = 38.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 8,
+            "h": 7,
+            "labels": [
+              "8 cm",
+              null,
+              null,
+              "7 cm"
+            ],
+            "hole": [
+              1,
+              2,
+              6,
+              3
+            ],
+            "holeLabels": [
+              "6 cm",
+              "3 cm"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai's garden is 9 m by 8 m. A pond in it is 3 m by 5 m, and the rest is grass. How many square meters are grass?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is the pond. The garden is 9 × 8 = 72 and the pond 3 × 5 = 15: 72 − 15 = 57."
+            },
+            {
+              "option": "72",
+              "text": "72 is the whole garden. The garden is 9 × 8 = 72 and the pond 3 × 5 = 15: 72 − 15 = 57."
+            },
+            {
+              "option": "58",
+              "text": "Too many by 1. The garden is 9 × 8 = 72 and the pond 3 × 5 = 15: 72 − 15 = 57."
+            }
+          ],
+          "right": "57. The garden is 9 × 8 = 72 and the pond 3 × 5 = 15: 72 − 15 = 57.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The yellow part has an area of 48 square centimeters. What is the length of the side with the question mark, in centimeters?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. The white rectangle is 60 − 48 = 12, and 12 ÷ 4 = 3."
+            },
+            {
+              "option": "12",
+              "text": "12 is the white rectangle's area; divide it by its width. The white rectangle is 60 − 48 = 12, and 12 ÷ 4 = 3."
+            },
+            {
+              "option": "60",
+              "text": "60 is the big rectangle. The white rectangle is 60 − 48 = 12, and 12 ÷ 4 = 3."
+            }
+          ],
+          "right": "3. The white rectangle is 60 − 48 = 12, and 12 ÷ 4 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 10,
+            "h": 6,
+            "labels": [
+              "10 cm",
+              null,
+              null,
+              "6 cm"
+            ],
+            "hole": [
+              2,
+              1,
+              4,
+              3
+            ],
+            "holeLabels": [
+              "4 cm",
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pool is 8 m by 4 m. A path 1 meter wide goes all around it. What is the area of the path in square meters?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The path is on both sides: add 2 to each side, not 1. With the path the pool and path are 10 m by 6 m: 10 × 6 = 60, take away the pool 8 × 4 = 32, leaves 28."
+            },
+            {
+              "option": "24",
+              "text": "The 4 corners of the path are part of it too. With the path the pool and path are 10 m by 6 m: 10 × 6 = 60, take away the pool 8 × 4 = 32, leaves 28."
+            },
+            {
+              "option": "60",
+              "text": "60 is the pool and the path together. With the path the pool and path are 10 m by 6 m: 10 × 6 = 60, take away the pool 8 × 4 = 32, leaves 28."
+            }
+          ],
+          "right": "28. With the path the pool and path are 10 m by 6 m: 10 × 6 = 60, take away the pool 8 × 4 = 32, leaves 28.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

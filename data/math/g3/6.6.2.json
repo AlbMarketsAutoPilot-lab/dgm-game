@@ -1,0 +1,264 @@
+{
+  "id": "g3-6.6.2",
+  "number": "6.6.2",
+  "name": "Find the area of complex figures",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area of complex figures",
+      "text": "There are two ways. Split the figure into rectangles and put their areas together, or find the rectangle around it and take away the cut-out part's area. Both give the same area. Missing sides come from the others: the whole side take away the part you know. Taking away side lengths does not give the area: take away the cut-out's length × width."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle 12 by 11 with a 3 by 4 corner cut out: 132 take away 12 leaves 120. Split instead: 12 by 7 and 9 by 4 are 84 and 36, also 120."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of the figure in square inches?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Too few by 1. The rectangle around it is 4 × 5 = 20; the cut-out corner is 2 × 3 = 6: 20 − 6 = 14."
+            },
+            {
+              "option": "12",
+              "text": "Too few by 2. The rectangle around it is 4 × 5 = 20; the cut-out corner is 2 × 3 = 6: 20 − 6 = 14."
+            },
+            {
+              "option": "20",
+              "text": "20 is the rectangle around it, with the cut-out corner. The rectangle around it is 4 × 5 = 20; the cut-out corner is 2 × 3 = 6: 20 − 6 = 14."
+            }
+          ],
+          "right": "14. The rectangle around it is 4 × 5 = 20; the cut-out corner is 2 × 3 = 6: 20 − 6 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 4,
+            "h": 5,
+            "notch": [
+              2,
+              2,
+              3
+            ],
+            "labels": [
+              "2 in.",
+              "3 in.",
+              "2 in.",
+              "2 in.",
+              "4 in.",
+              "5 in."
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of the figure in square meters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the rectangle around it, with the cut-out corner. The rectangle around it is 6 × 5 = 30; the cut-out corner is 2 × 3 = 6: 30 − 6 = 24."
+            },
+            {
+              "option": "25",
+              "text": "Take away the corner's area, not its sides. The rectangle around it is 6 × 5 = 30; the cut-out corner is 2 × 3 = 6: 30 − 6 = 24."
+            },
+            {
+              "option": "26",
+              "text": "Too many by 2. The rectangle around it is 6 × 5 = 30; the cut-out corner is 2 × 3 = 6: 30 − 6 = 24."
+            }
+          ],
+          "right": "24. The rectangle around it is 6 × 5 = 30; the cut-out corner is 2 × 3 = 6: 30 − 6 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 6,
+            "h": 5,
+            "notch": [
+              0,
+              2,
+              3
+            ],
+            "labels": [
+              "4 m",
+              "5 m",
+              "6 m",
+              "2 m",
+              "2 m",
+              "3 m"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the area of the figure in square meters?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is only the part 4 meters wide. The cut-out corner is 7 − 4 = 3 wide and 4 − 3 = 1 tall: 7 × 4 = 28, take away 3 × 1 = 3, leaves 25."
+            },
+            {
+              "option": "28",
+              "text": "28 is the rectangle around it, with the cut-out corner. The cut-out corner is 7 − 4 = 3 wide and 4 − 3 = 1 tall: 7 × 4 = 28, take away 3 × 1 = 3, leaves 25."
+            },
+            {
+              "option": "37",
+              "text": "The two parts overlap: the bottom part is under the top one. The cut-out corner is 7 − 4 = 3 wide and 4 − 3 = 1 tall: 7 × 4 = 28, take away 3 × 1 = 3, leaves 25."
+            }
+          ],
+          "right": "25. The cut-out corner is 7 − 4 = 3 wide and 4 − 3 = 1 tall: 7 × 4 = 28, take away 3 × 1 = 3, leaves 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 4,
+            "notch": [
+              4,
+              3,
+              1
+            ],
+            "labels": [
+              "4 m",
+              null,
+              null,
+              "3 m",
+              "7 m",
+              "4 m"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows the area of the figure?",
+          "answer": "7 × 4 − 2 × 2",
+          "wrong": [
+            {
+              "option": "7 × 4",
+              "text": "That keeps the cut-out corner. The rectangle around it, take away the cut-out corner: 28 − 4 = 24."
+            },
+            {
+              "option": "7 × 4 − 2 × 4",
+              "text": "The corner is 2 tall, not 4. The rectangle around it, take away the cut-out corner: 28 − 4 = 24."
+            },
+            {
+              "option": "7 × 4 − 2",
+              "text": "Take away the corner's area, not one side. The rectangle around it, take away the cut-out corner: 28 − 4 = 24."
+            }
+          ],
+          "right": "7 × 4 − 2 × 2. The rectangle around it, take away the cut-out corner: 28 − 4 = 24.",
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 4,
+            "notch": [
+              5,
+              2,
+              2
+            ],
+            "labels": [
+              "5 cm",
+              "2 cm",
+              "2 cm",
+              "2 cm",
+              "7 cm",
+              "4 cm"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the area of the figure in square meters?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "The cut-out is 3 tall, not 7. The rectangle around it is 7 × 7 = 49; the cut-out is 3 × 3 = 9: 49 − 9 = 40."
+            },
+            {
+              "option": "49",
+              "text": "49 keeps the cut-out. The rectangle around it is 7 × 7 = 49; the cut-out is 3 × 3 = 9: 49 − 9 = 40."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. The rectangle around it is 7 × 7 = 49; the cut-out is 3 × 3 = 9: 49 − 9 = 40."
+            }
+          ],
+          "right": "40. The rectangle around it is 7 × 7 = 49; the cut-out is 3 × 3 = 9: 49 − 9 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 7,
+            "notch": [
+              2,
+              3,
+              3
+            ],
+            "labels": [
+              "2 m",
+              "3 m",
+              "3 m",
+              null,
+              "2 m",
+              "7 m",
+              "7 m",
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the area of the figure in square centimeters?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "28 is only the part 4 centimeters wide. The cut-out corner is 7 − 4 = 3 wide and 7 − 6 = 1 tall: 7 × 7 = 49, take away 3 × 1 = 3, leaves 46."
+            },
+            {
+              "option": "45",
+              "text": "Too few by 1. The cut-out corner is 7 − 4 = 3 wide and 7 − 6 = 1 tall: 7 × 7 = 49, take away 3 × 1 = 3, leaves 46."
+            },
+            {
+              "option": "44",
+              "text": "Too few by 2. The cut-out corner is 7 − 4 = 3 wide and 7 − 6 = 1 tall: 7 × 7 = 49, take away 3 × 1 = 3, leaves 46."
+            }
+          ],
+          "right": "46. The cut-out corner is 7 − 4 = 3 wide and 7 − 6 = 1 tall: 7 × 7 = 49, take away 3 × 1 = 3, leaves 46.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 7,
+            "notch": [
+              0,
+              3,
+              1
+            ],
+            "labels": [
+              "4 cm",
+              "7 cm",
+              "7 cm",
+              "6 cm",
+              null,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@ import { G2 } from "../src/math/g2";
 import { G3 } from "../src/math/g3";
 import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
 import type { CountPic } from "../src/render/art-count";
+import { rlabPts } from "../src/render/art-g3";
 
 const N = (x: string) => Number(x);
 const sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
@@ -615,6 +616,130 @@ function checkT5(q: Question): boolean | null {
   }
   return null;
 }
+/** Topic 6: Connect Area to Multiplication and Addition. Areas are worked out here from the pictures' squares and corners. */
+const figsP = (p: CountPic | undefined) => { if (p?.kind !== "figs") throw new Error("no figures"); return p; };
+const cellArea = (cells: string[]) => sum([...cells.join("")].map((ch) => ("#xo".includes(ch) ? 1 : "1234".includes(ch) ? 0.5 : 0)));
+const countOf = (cells: string[], ch: string) => [...cells.join("")].filter((x) => x === ch).length;
+const isRect = (cells: string[]) => cells.every((r) => r === "#".repeat(cells[0].length));
+const AB: Record<string, string> = { centimeters: "cm", centimeter: "cm", meters: "m", meter: "m", inches: "in.", inch: "in.", feet: "ft", foot: "ft" };
+/** A figure drawn to scale: every written side is its true length in the question's unit; its area, a hole taken away. */
+const rlabOf = (p: CountPic | undefined, unit?: string) => {
+  if (p?.kind !== "rlab") throw new Error("no figure with sides");
+  const P = rlabPts(p.w, p.h, p.notch), sides = P.map(([x1, y1], i) => { const [x2, y2] = P[(i + 1) % P.length]; return Math.abs(x2 - x1) + Math.abs(y2 - y1); });
+  expect(p.labels.length).toBe(P.length);
+  p.labels.forEach((l, i) => { if (l && l !== "?") { const m = /^(\d+) (cm|m|in\.|ft)$/.exec(l)!; expect(m, l).not.toBeNull(); expect(N(m[1])).toBe(sides[i]); if (unit) expect(m[2]).toBe(AB[unit]); } });
+  let a2 = 0;
+  P.forEach(([x1, y1], i) => { const [x2, y2] = P[(i + 1) % P.length]; a2 += x1 * y2 - x2 * y1; });
+  const hole = p.hole ? p.hole[2] * p.hole[3] : 0;
+  if (p.hole && p.holeLabels) p.holeLabels.forEach((l, i) => { if (l && l !== "?") expect(N(l.split(" ")[0])).toBe(p.hole![2 + i]); });
+  return { p, sides, area: Math.abs(a2) / 2 - hole, ask: p.labels.indexOf("?") };
+};
+const rowsPair = (o: string) => { const m = /^(\d+) rows? of (\d+)$/.exec(o); expect(m, o).not.toBeNull(); return [N(m![1]), N(m![2])]; };
+const SMALL6 = ["a stamp", "a sticky note", "a playing card", "a bookmark", "a photo", "a postcard", "a coaster"];
+function checkT6(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 230, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const one = () => { const f = figsP(p); expect(f.figs.length).toBe(1); return f.figs[0].cells; };
+  const named = (o: string) => { const m = /^Figure ([A-D])$/.exec(o)!; return cellArea(figsP(p).figs.find((f) => f.name === m[1])!.cells); };
+  const areaOf = (n: string) => cellArea(figsP(p).figs.find((f) => f.name === n)!.cells);
+  const rect = () => { const c = one(); expect(isRect(c), Q).toBe(true); return [c.length, c[0].length]; };
+  const sqIs = (n: number, unit: string) => exactlyOne((o) => o === `${n} sq ${AB[unit]}`);
+  const g = () => { if (p?.kind !== "area") throw new Error("no grid"); expect(p.parts.length).toBe(2); expect(p.side).toBe(p.rows); p.top.forEach((t, i) => { if (t !== "?") expect(t).toBe(p.parts[i]); }); p.inner.forEach((v, i) => { if (typeof v === "number") expect(v).toBe(p.rows * p.parts[i]); }); return p; };
+  const R: [RegExp, (m: number[], w: string[]) => boolean][] = [
+    // ---- 6-1 ----
+    [/^The figure is made of unit squares\. What is its area in square units\?$/, () => is(cellArea(one()))],
+    [/^What is the area of the blue part of the figure, in square units\?$/, () => is(countOf(one(), "x"))],
+    [/^Which figure has the greatest area\?$/, () => { const a = figsP(p).figs.map((f) => cellArea(f.cells)); expect(a.filter((x) => x === Math.max(...a)).length).toBe(1); return exactlyOne((o) => named(o) === Math.max(...a)); }],
+    [/^How much greater is the area of figure A than the area of figure B, in square units\?$/, () => is(areaOf("A") - areaOf("B"))],
+    [/^\w+ wants a figure with an area of (\d+) square units\. \w+ has used (\d+) rows? of (\d+) unit squares\. How many more unit squares does \w+ need\?$/, ([n, r, c]) => { expect(rect()).toEqual([r, c]); return is(n - r * c); }],
+    [/^\w+ wants a figure with an area of (\d+) square units\. How many more unit squares must \w+ add to this figure\?$/, ([n]) => is(n - cellArea(one()))],
+    [/^\w+ wants a figure with an area of (\d+) square units\. How many unit squares must \w+ take away from this figure\?$/, ([n]) => is(cellArea(one()) - n)],
+    [/^\w+ wants a figure with an area of (\d+) square units\. What must \w+ do to this figure\?$/, ([n]) => { const a = cellArea(one()), d = Math.abs(a - n); return exactlyOne((o) => o === (a === n ? "Nothing: the area is right" : `${a < n ? "Add" : "Take away"} ${d} square${d === 1 ? "" : "s"}`)); }],
+    [/^\w+ has (\d+) unit squares and uses all of them to make figures with an area of (\d+) square units each\. How many figures does \w+ make\?$/, ([n, k]) => is(n / k)],
+    // ---- 6-2 ----
+    [/^The rectangle is covered with (triangles|small rectangles), with no gaps and no overlaps\. What is its area in \1\?$/, (_, [t]) => { expect(figsP(p).unit).toBe(t === "triangles" ? "tri" : "half"); return is(2 * cellArea(one())); }],
+    [/^A rectangle has an area of (\d+) squares\. Each square is cut into 2 triangles\. What is its area in triangles\?$/, ([n]) => is(2 * n)],
+    [/^A rectangle is covered by (\d+) triangles\. Two triangles make one square\. What is its area in squares\?$/, ([t]) => is(t / 2)],
+    [/^\w+'s rug is covered by (\d+) big tiles\. Each big tile covers the same area as 4 small tiles\. What is the area of the rug in small tiles\?$/, ([k]) => is(4 * k)],
+    [/^Rectangle A is covered by (\d+) triangles\. Rectangle B is covered by (\d+) squares\. Two triangles make one square\. How many triangles cover both rectangles\?$/, ([a, b]) => is(a + 2 * b)],
+    [/^Each square is cut into 2 (triangles|small rectangles)\. Which figure has an area of (\d+) \1\?$/, ([, t], [u]) => { expect(figsP(p).unit).toBe(u === "triangles" ? "tri" : "half"); return exactlyOne((o) => 2 * named(o) === t); }],
+    [/^Two triangles make one square\. Which figure has an area of (\d+) triangles\?$/, ([t]) => { expect(figsP(p).unit).toBeUndefined(); return exactlyOne((o) => 2 * named(o) === t); }],
+    [/^Each square is cut into 2 triangles\. Which figure does NOT have an area of (\d+) triangles\?$/, ([t]) => { expect(figsP(p).unit).toBe("tri"); return exactlyOne((o) => 2 * named(o) !== t); }],
+    [/^Each square is cut into 2 triangles\. Which two figures together have an area of (\d+) triangles\?$/, ([t]) => exactlyOne((o) => { const m = /^([A-D]) and ([A-D])$/.exec(o)!; return 2 * (areaOf(m[1]) + areaOf(m[2])) === t; })],
+    [/^Which rectangle has an area of (\d+) square units\?$/, ([n]) => exactlyOne((o) => { const [r, c] = rowsPair(o); return r * c === n; })],
+    [/^A rectangle of unit squares has (\d+) rows and an area of (\d+) square units\. How many unit squares are in each row\?$/, ([r, n]) => is(n / r)],
+    [/^How many different rectangles of unit squares have an area of (\d+) square units\? Count (\d+) rows? of (\d+) and \3 rows? of \2 as the same rectangle\.$/, ([n, a, b]) => { expect(a * b).toBe(n); let k = 0; for (let r = 1; r * r <= n; r++) if (n % r === 0) k++; return is(k); }],
+    [/^Which is NOT a rectangle with an area of (\d+) square units\?$/, ([n]) => exactlyOne((o) => { const [r, c] = rowsPair(o); return r * c !== n; })],
+    [/^A rectangle of (\d+) rows? of (\d+) unit squares is made again with the same squares in (\d+) rows\. How many squares are in each row now\?$/, ([r, c, r2]) => is((r * c) / r2)],
+    [/^Which rectangle has the same area as a rectangle of (\d+) rows? of (\d+) unit squares\?$/, ([r, c]) => exactlyOne((o) => { const [x, y] = rowsPair(o); return x * y === r * c && !(x === r && y === c); })],
+    // ---- 6-3 ----
+    [/^Each square is 1 square (\w+)\. What is the area of the rectangle\?$/, (_, [u]) => { const [r, c] = rect(); return sqIs(r * c, u); }],
+    [/^Which unit is best to measure the area of (.+)\?$/, (_, [t]) => { const metric = opts.includes("square meters"); const small = SMALL6.includes(t); return exactlyOne((o) => o === (metric ? (small ? "square centimeters" : "square meters") : small ? "square inches" : "square feet")); }],
+    [/^\w+ covers a rectangle with tiles of 1 square (\w+): (\d+) rows? of (\d+) tiles\. What is the area of the rectangle\?$/, ([, r, c], [u]) => sqIs(r * c, u)],
+    [/^Floor A is covered with (\d+) rows? of (\d+) tiles of 1 square (\w+)\. Floor B has (\d+) rows? of (\d+) of the same tiles\. How much greater is the area of floor A\?$/, ([a, b, , c, d], [, , u]) => sqIs(a * b - c * d, u)],
+    [/^\w+ covers a rectangle with tiles of 1 square (\w+): (\d+) rows? of (\d+) tiles\. Then \w+ adds one more row\. What is the new area\?$/, ([, r, c], [u]) => sqIs((r + 1) * c, u)],
+    [/^Which two figures have the same area\?$/, () => exactlyOne((o) => { const m = /^([A-D]) and ([A-D])$/.exec(o)!; return areaOf(m[1]) === areaOf(m[2]); })],
+    [/^How many more unit squares does figure B need to have the same area as figure A\?$/, () => is(areaOf("A") - areaOf("B"))],
+    [/^Which figure has the same area as a rectangle of (\d+) rows? of (\d+) unit squares\?$/, ([r, c]) => exactlyOne((o) => named(o) === r * c)],
+    [/^Each square of the grid is 1 square (\w+)\. What is the area of the yellow figure in square (\w+)\?$/, (_, [a, b]) => { expect(AB[a]).toBe(AB[b]); expect(figsP(p).grid).toBe(true); return is(cellArea(one())); }],
+    [/^Each square of the grid is 1 square (\w+)\. What is the area of the white part of the grid in square (\w+)\?$/, (_, [a, b]) => { expect(AB[a]).toBe(AB[b]); expect(figsP(p).grid).toBe(true); const c = one(); return is(c.length * c[0].length - cellArea(c)); }],
+    // ---- 6-4 ----
+    [/^What is the area of the rectangle in square (\w+)\?$/, (_, [u]) => { const f = rlabOf(p, u); expect(f.p.notch).toBeUndefined(); expect(f.p.labels.filter(Boolean).length).toBe(2); return is(f.area); }],
+    [/^The figure is a square\. What is its area in square (\w+)\?$/, (_, [u]) => { const f = rlabOf(p, u); expect(f.p.w).toBe(f.p.h); return is(f.area); }],
+    [/^Rectangle A is (\d+) (\w+) by (\d+) \2\. Rectangle B is (\d+) \2 by (\d+) \2\. How much greater is the area of rectangle A, in square \2\?$/, ([a, , b, c, d]) => is(a * b - c * d)],
+    [/^Which rectangle has an area of (\d+) square (\w+)\?$/, ([n], [, u]) => exactlyOne((o) => { const m = /^(\d+) (\S+) by (\d+) (\S+)$/.exec(o)!; expect([m[2], m[4]]).toEqual([AB[u], AB[u]]); return N(m[1]) * N(m[3]) === n; })],
+    [/^A square has sides of (\d+) (\w+)\. A rectangle is (\d+) \2 by (\d+) \2\. How much greater is the area of the square, in square \2\?$/, ([s, , a, b]) => is(s * s - a * b)],
+    [/^The area of the rectangle is (\d+) square (\w+)\. What is the length of the side with the question mark, in \2\?$/, ([a], [, u]) => { const f = rlabOf(p, u); expect(f.area).toBe(a); expect(f.ask).toBeGreaterThanOrEqual(0); return is(f.sides[f.ask]); }],
+    [/^A square has an area of (\d+) square (\w+)\. How long is each side, in \2\?$/, ([a]) => is(Math.sqrt(a))],
+    [/^Rectangles A and B have the same area\. Rectangle A is (\d+) (\w+) by (\d+) \2\. Rectangle B is (\d+) \2 wide\. How long is rectangle B, in \2\?$/, ([a, , b, c]) => is((a * b) / c)],
+    [/^A rectangle has an area of (\d+) square (\w+)\. One side is 1 (\w+) longer than the other\. What are its side lengths\?$/, ([n]) => exactlyOne((o) => { const m = /^(\d+) \S+ and (\d+) \S+$/.exec(o)!; return N(m[1]) * N(m[2]) === n && N(m[2]) - N(m[1]) === 1; })],
+    [/^A square and a rectangle have the same area\. The square has sides of (\d+) (\w+)\. The rectangle is (\d+) \2 wide\. How long is the rectangle, in \2\?$/, ([s, , a]) => is((s * s) / a)],
+    [/^\w+'s \w+ is a rectangle (\d+) (\w+) long and (\d+) \2 wide\. What is its area in square \2\?$/, ([a, , b]) => is(a * b)],
+    [/^\w+'s \w+ is a square with sides of (\d+) (\w+)\. What is its area in square \2\?$/, ([s]) => is(s * s)],
+    [/^\w+ covers a floor (\d+) (\w+) by (\d+) \2 with tiles of 1 square (\w+)\. How many tiles does \w+ need\?$/, ([a, , b], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(a * b); }],
+    [/^\w+'s garden is (\d+) m by (\d+) m\. \w+'s garden is (\d+) m by (\d+) m\. How much greater is the area of \w+'s garden, in square meters\?$/, ([a, b, c, d]) => is(c * d - a * b)],
+    [/^\w+ covers a floor (\d+) feet by (\d+) feet with tiles of 1 square foot\. The tiles come in boxes of (\d+)\. How many boxes does \w+ need\?$/, ([a, b, k]) => is((a * b) / k)],
+    [/^A park has two lawns shaped like rectangles\. One is (\d+) m by (\d+) m, the other (\d+) m by (\d+) m\. What is their total area in square meters\?$/, ([a, b, c, d]) => is(a * b + c * d)],
+    [/^\w+'s \w+ is a rectangle with an area of (\d+) square (\w+)\. It is (\d+) \2 wide\. How long is it, in \2\?$/, ([a, , w]) => is(a / w)],
+    [/^\w+'s \w+ is a square with an area of (\d+) square (\w+)\. How long is each side, in \2\?$/, ([a]) => is(Math.sqrt(a))],
+    [/^\w+ uses all of (\d+) tiles of 1 square (\w+) to make a rectangle (\d+) (\w+) wide\. How long is the rectangle, in \4\?$/, ([n, , w], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(n / w); }],
+    [/^\w+'s table top is (\d+) feet by (\d+) feet\. \w+'s mat has the same area and is (\d+) feet wide\. How long is \w+'s mat, in feet\?$/, ([a, b, c]) => is((a * b) / c)],
+    [/^A garden (\d+) m wide has an area of (\d+) square meters\. A second garden is also \1 m wide, and its area is (\d+) square meters greater\. How long is the second garden, in meters\?$/, ([w, a, d]) => is((a + d) / w)],
+    [/^Which multiplication gives the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return exactlyOne((o) => val(o) === r * c); }],
+    [/^Multiply the number of rows by the number of squares in a row\. What is the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return is(r * c); }],
+    [/^The rectangle gets one more row of unit squares\. What is its new area in square units\?$/, () => { const [r, c] = rect(); return is((r + 1) * c); }],
+    [/^How many more unit squares does rectangle A have than rectangle B\?$/, () => { for (const f of figsP(p).figs) expect(isRect(f.cells)).toBe(true); return is(areaOf("A") - areaOf("B")); }],
+    // ---- 6-5 ----
+    [/^The rectangle is split into two parts\. What is the area of the whole rectangle in square units\?$/, () => { const a = g(); return is(a.rows * sum(a.parts)); }],
+    [/^Which shows the area of the whole rectangle\?$/, () => { const a = g(); return exactlyOne((o) => val(o) === a.rows * sum(a.parts)); }],
+    [/^The area of the whole rectangle is (\d+) square units\. What is the area of the part with the question mark\?$/, ([t]) => { const a = g(); expect(a.rows * sum(a.parts)).toBe(t); return is(a.rows * a.parts[a.inner.indexOf("?")]); }],
+    [/^(\d+) × (\d+) = \1 × (\d+) \+ \1 × ___\. What number goes in the blank\?$/, ([a, t, b]) => { const x = g(); expect([x.rows, sum(x.parts), x.parts[0]]).toEqual([a, t, b]); const eq = Q.replace(" What number goes in the blank?", "").replace(/\.$/, ""); return exactlyOne((o) => /^\d+$/.test(o) && holds(fill(eq, N(o)))); }],
+    [/^What number goes where the question mark is\?$/, () => { const a = g(); return is(a.parts[a.top.indexOf("?")]); }],
+    [/^Which split gives the area of a rectangle of (\d+) rows? of (\d+) unit squares\?$/, ([a, t]) => exactlyOne((o) => { const m = /^(\d+) × (\d+) \+ (\d+) × (\d+)$/.exec(o); return !!m && N(m[1]) === a && N(m[3]) === a && N(m[2]) + N(m[4]) === t; })],
+    // ---- 6-6 ----
+    [/^The figure is split into a yellow rectangle and a blue rectangle\. What is the area of the whole figure in square units\?$/, () => is(cellArea(one()))],
+    [/^Which shows the area of the figure\?$/, () => { const a = p?.kind === "rlab" ? rlabOf(p).area : cellArea(one()); return exactlyOne((o) => val(o) === a); }],
+    [/^The figure is split into rectangles A and B\. What is the area of the figure in square (\w+)\?$/, (_, [u]) => is(rlabOf(p, u).area)],
+    [/^The figure is split into rectangles A and B\. What is the area of rectangle B in square (\w+)\?$/, (_, [u]) => { const f = rlabOf(p, u), x = f.p.cuts![0][0]; return is(f.area - x * f.p.h); }],
+    [/^The figure is split into three rectangles\. What is its area in square units\?$/, () => is(cellArea(one()))],
+    [/^The figure is split into rectangles A, B and C\. What is its area in square (\w+)\?$/, (_, [u]) => is(rlabOf(p, u).area)],
+    [/^What is the area of the figure in square (\w+)\?$/, (_, [u]) => is(rlabOf(p, u).area)],
+    // ---- 6-7 ----
+    [/^Some unit squares are missing from the rectangle\. What is the area of the whole rectangle in square units\?$/, () => { const c = one(); expect(figsP(p).outline).toBe(true); expect(c.some((r) => r === "#".repeat(r.length))).toBe(true); expect([...c[0]].some((_, j) => c.every((r) => r[j] === "#"))).toBe(true); return is(c.length * c[0].length); }],
+    [/^How many unit squares are missing from the rectangle\?$/, () => is(countOf(one(), "."))],
+    [/^How many more unit squares are needed to cover the whole rectangle\?$/, () => is(countOf(one(), "."))],
+    [/^What is the area of the yellow part, between the two rectangles, in square (\w+)\?$/, (_, [u]) => is(rlabOf(p, u).area)],
+    [/^\w+'s garden is (\d+) m by (\d+) m\. A pond in it is (\d+) m by (\d+) m, and the rest is grass\. How many square meters are grass\?$/, ([a, b, c, d]) => is(a * b - c * d)],
+    [/^The yellow part has an area of (\d+) square (\w+)\. What is the length of the side with the question mark, in \2\?$/, ([n], [, u]) => { const f = rlabOf(p, u); expect(f.area).toBe(n); expect(f.p.holeLabels![1]).toBe("?"); return is(f.p.hole![3]); }],
+    [/^A pool is (\d+) m by (\d+) m\. A path 1 meter wide goes all around it\. What is the area of the path in square meters\?$/, ([a, b]) => is((a + 2) * (b + 2) - a * b)],
+  ];
+  for (const [re, f] of R) {
+    const m = re.exec(Q);
+    if (m) return f(m.slice(1).map((x) => (x === undefined ? NaN : N(x))), m.slice(1));
+  }
+  return null;
+}
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -624,6 +749,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
   if (id.startsWith("g3-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   if (id.startsWith("g3-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
+  if (id.startsWith("g3-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   return false;
 }
 

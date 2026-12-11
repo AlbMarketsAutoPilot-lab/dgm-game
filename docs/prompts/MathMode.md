@@ -699,6 +699,8 @@ rules for M9:
   again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
   Grade 2 answer (owner, 3 Dec 2026, at Topic 1): word problems and the other idea chapters use generators, like
   Kindergarten and Grade 1 (Grade 2's own story sentences; only names, things and numbers change).
+  Grade 3 answer (owner, 11 Dec 2026, at Topic 6 "Connect Area to Multiplication and Addition"): generators, like the
+  grades below (Grade 3's own story sentences).
 
 
 ### Done in M9 (owner, 30 Nov 2026)
