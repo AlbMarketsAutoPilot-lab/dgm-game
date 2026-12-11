@@ -1,0 +1,151 @@
+{
+  "id": "g3-11.2.2",
+  "number": "11.2.2",
+  "name": "Write equations with unknown numbers to represent word problems: multiplication and division only",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equations for multiplying and dividing",
+      "text": "An equation can tell a story. A letter such as n stands for the unknown number, in any place. Groups × size = the whole. The whole ÷ the groups = the size; the whole ÷ the size = the groups. Put the number in place of n to check: the equation must be true. With two steps, write step 1 in brackets: it is done first."
+    },
+    {
+      "heading": "Example",
+      "text": "11 bags of 12 apples: 11 × 12 = n, so n is 132. 144 pens in boxes of 12: n × 12 = 144, so n is 12 boxes. 2 boxes of 12 pens for 3 children: (2 × 12) ÷ 3 = n, so n is 8."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "21 apples are put in bags of 7. Which equation finds n, the number of bags?",
+          "answer": "21 ÷ 7 = n",
+          "wrong": [
+            {
+              "option": "21 × 7 = n",
+              "text": "Splitting into bags divides. The apples are split into bags of 7: 21 ÷ 7 = 3 bags."
+            },
+            {
+              "option": "n ÷ 7 = 21",
+              "text": "21 is the apples in all, not a quotient. The apples are split into bags of 7: 21 ÷ 7 = 3 bags."
+            },
+            {
+              "option": "7 × 21 = n",
+              "text": "Splitting into bags divides. The apples are split into bags of 7: 21 ÷ 7 = 3 bags."
+            }
+          ],
+          "right": "21 ÷ 7 = n. The apples are split into bags of 7: 21 ÷ 7 = 3 bags."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Some boxes hold 6 crayons each. There are 54 crayons in all. n is the number of boxes. Which equation shows the story?",
+          "answer": "n × 6 = 54",
+          "wrong": [
+            {
+              "option": "n ÷ 6 = 54",
+              "text": "Boxes of 6 put together multiply. n boxes of 6 make 54: n × 6 = 54, and n is 9."
+            },
+            {
+              "option": "54 × 6 = n",
+              "text": "54 is the crayons in all already. n boxes of 6 make 54: n × 6 = 54, and n is 9."
+            },
+            {
+              "option": "n × 54 = 6",
+              "text": "6 is the crayons in one box, not the total. n boxes of 6 make 54: n × 6 = 54, and n is 9."
+            }
+          ],
+          "right": "n × 6 = 54. n boxes of 6 make 54: n × 6 = 54, and n is 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 vans carry 45 children, the same number in each van. In 9 × n = 45, what is n?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "45 is the children in all. 9 × 5 = 45, so n is 5: 45 ÷ 9 = 5 children in each van."
+            },
+            {
+              "option": "36",
+              "text": "The unknown n is a factor: divide, do not subtract. 9 × 5 = 45, so n is 5: 45 ÷ 9 = 5 children in each van."
+            },
+            {
+              "option": "9",
+              "text": "9 is the number of vans. 9 × 5 = 45, so n is 5: 45 ÷ 9 = 5 children in each van."
+            }
+          ],
+          "right": "5. 9 × 5 = 45, so n is 5: 45 ÷ 9 = 5 children in each van.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 shelves hold 50 books, the same number on each shelf. Sam writes n × 10 = 50. What does n stand for?",
+          "answer": "The number of shelves",
+          "wrong": [
+            {
+              "option": "The books on each shelf",
+              "text": "That number is given in the story. In n × 10 = 50, n is 5: the number of shelves."
+            },
+            {
+              "option": "The books in all",
+              "text": "That number is given in the story. In n × 10 = 50, n is 5: the number of shelves."
+            },
+            {
+              "option": "The shelves for each book",
+              "text": "Nothing in the story is that. In n × 10 = 50, n is 5: the number of shelves."
+            }
+          ],
+          "right": "The number of shelves. In n × 10 = 50, n is 5: the number of shelves."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 boxes hold 8 pens each. The pens are shared equally by 3 children. Which equation finds n, the pens each child gets?",
+          "answer": "(6 × 8) ÷ 3 = n",
+          "wrong": [
+            {
+              "option": "(6 × 8) × 3 = n",
+              "text": "Sharing divides. Step 1 in brackets: 6 × 8 = 48 pens. Step 2: 48 ÷ 3 = 16."
+            },
+            {
+              "option": "(6 × 3) ÷ 8 = n",
+              "text": "The boxes and the pens in each box make step 1. Step 1 in brackets: 6 × 8 = 48 pens. Step 2: 48 ÷ 3 = 16."
+            },
+            {
+              "option": "n × 6 × 8 = 3",
+              "text": "3 is the children, not the pens. Step 1 in brackets: 6 × 8 = 48 pens. Step 2: 48 ÷ 3 = 16."
+            }
+          ],
+          "right": "(6 × 8) ÷ 3 = n. Step 1 in brackets: 6 × 8 = 48 pens. Step 2: 48 ÷ 3 = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 20 cards in 5 equal piles. Mei has 3 times as many cards as one pile. In (20 ÷ 5) × 3 = n, what is n?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "Divide first: the brackets come first. Step 1: 20 ÷ 5 = 4 cards in one pile. Step 2: 4 × 3 = 12."
+            },
+            {
+              "option": "13",
+              "text": "Too many by 1. Step 1: 20 ÷ 5 = 4 cards in one pile. Step 2: 4 × 3 = 12."
+            },
+            {
+              "option": "14",
+              "text": "Too many by 2. Step 1: 20 ÷ 5 = 4 cards in one pile. Step 2: 4 × 3 = 12."
+            }
+          ],
+          "right": "12. Step 1: 20 ÷ 5 = 4 cards in one pile. Step 2: 4 × 3 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

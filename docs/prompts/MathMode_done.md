@@ -897,6 +897,22 @@
   out, one zero too many, the numbers added, a group too many or too few, a split part not multiplied, pictures counted
   instead of read with the key; near mistakes go in steps of 10 (or of the key). Introductions use hundreds and a key of
   200, past every question. No new picture kind (`pgraph`).
+- **Grade 3 Topic 11 "Use Operations with Whole Numbers to Solve Problems" (M9, 11 Dec 2026), 6 chapters, 11.1.1 to
+  11.4.1, none created (the "Also consider" items are 11.2.2 and 11.3.2):** one file, `src/math/g3/t11.ts`; `checkT11` in
+  `test/math-g3.test.ts` works every answer out again from the story, and checks each equation by putting the answer in
+  place of n. Grade 2 and Grade 3 Topic 8 solve two-step + and − stories to 100; Topics 1 to 4 have one kind of two-step
+  × story (groups and some more). Topic 11 goes further (Common Core 3.OA.D.8, 3.OA.A.3, 3.OA.A.4, 3.NBT.A.2): two-step
+  + and − stories within 1,000 (two sales, bought then lent, "fewer" or "more" then the total, a total compared, a goal,
+  the start unknown after two changes, worked back); two-step × and ÷ stories (multiply then divide, divide then
+  multiply, multiply twice, divide twice, "times as many" then rows, the cost of one ticket first); equations with n for
+  × and ÷ stories (which equation, which shows the story, n found, what n stands for, two steps in brackets); two-step
+  stories with all four operations and their equations (× before + and −, brackets that must be there, the start
+  unknown, n in the middle); reasonable answers (an estimate with hundreds, which answer is reasonable, yes or no with
+  the estimate, what a child did wrong, a multiple of 10 then a sale). Wrong answers are real mistakes: one step only,
+  adding instead of subtracting, a change undone the wrong way, brackets left out, the size and the groups swapped, the
+  numbers added instead of multiplied. Grade 3's own stories (bakery buns, a library, team points, pages read, cans for a
+  goal, farm eggs, rolls in bags, beads, cookie jars, crayon cups, stickers, tickets, vans, lanterns, pencils, cupcakes,
+  cups, a train, a cinema, candles). Introductions use numbers past 1,000 and 11s and 12s. No picture.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

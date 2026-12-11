@@ -1,0 +1,151 @@
+{
+  "id": "g3-11.3.2",
+  "number": "11.3.2",
+  "name": "Write equations with unknown numbers to represent word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equations for any story",
+      "text": "Write the steps as the story tells them, with n for the unknown. × and ÷ come before + and −, so 12 × 11 + 13 means 132 + 13. Brackets come first: (120 + 24) ÷ 12 adds before it divides. n can be at the start, in the middle or at the end. To find it, work out what you can, then undo the step around n."
+    },
+    {
+      "heading": "Example",
+      "text": "n + 5 × 12 = 150 means n + 60 = 150, so n is 90. 11 × 12 − n = 100 means 132 − n = 100, so n is 32."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop has 7 boxes of 8 lanterns and 23 more lanterns on a shelf. Which equation finds n, the lanterns the shop has?",
+          "answer": "7 × 8 + 23 = n",
+          "wrong": [
+            {
+              "option": "7 + 8 + 23 = n",
+              "text": "Boxes of 8 multiply. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            },
+            {
+              "option": "7 × 8 − 23 = n",
+              "text": "The lanterns on the shelf are added. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            },
+            {
+              "option": "7 × (8 + 23) = n",
+              "text": "Only the boxes hold 8 each. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            }
+          ],
+          "right": "7 × 8 + 23 = n. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "21 children and 3 adults go on a trip. Each van holds 4 people, and every van is full. Which equation finds n, the number of vans?",
+          "answer": "(21 + 3) ÷ 4 = n",
+          "wrong": [
+            {
+              "option": "21 + 3 ÷ 4 = n",
+              "text": "Without brackets only the adults would be divided. Step 1: 21 + 3 = 24 people. Step 2: 24 ÷ 4 = 6 vans."
+            },
+            {
+              "option": "(21 + 3) × 4 = n",
+              "text": "Vans of 4 divide. Step 1: 21 + 3 = 24 people. Step 2: 24 ÷ 4 = 6 vans."
+            },
+            {
+              "option": "21 + 3 − 4 = n",
+              "text": "Vans of 4 divide. Step 1: 21 + 3 = 24 people. Step 2: 24 ÷ 4 = 6 vans."
+            }
+          ],
+          "right": "(21 + 3) ÷ 4 = n. Step 1: 21 + 3 = 24 people. Step 2: 24 ÷ 4 = 6 vans."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana had some stickers. Ana bought 2 packs of 6 stickers and now has 71. Which equation finds n, the stickers Ana had at first?",
+          "answer": "n + 2 × 6 = 71",
+          "wrong": [
+            {
+              "option": "n − 2 × 6 = 71",
+              "text": "Buying adds stickers. n plus the 2 packs of 6 makes 71: n + 2 × 6 = 71, and n is 71 − 12 = 59."
+            },
+            {
+              "option": "n + 2 + 6 = 71",
+              "text": "2 packs of 6 multiply. n plus the 2 packs of 6 makes 71: n + 2 × 6 = 71, and n is 71 − 12 = 59."
+            },
+            {
+              "option": "71 + 2 × 6 = n",
+              "text": "71 is what Ana has now, after buying. n plus the 2 packs of 6 makes 71: n + 2 × 6 = 71, and n is 71 − 12 = 59."
+            }
+          ],
+          "right": "n + 2 × 6 = 71. n plus the 2 packs of 6 makes 71: n + 2 × 6 = 71, and n is 71 − 12 = 59."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea had some stickers. Lea bought 7 packs of 6 stickers and now has 84. In n + 7 × 6 = 84, what is n?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "Too few by 1. 7 × 6 = 42, so n + 42 = 84: n is 84 − 42 = 42."
+            },
+            {
+              "option": "40",
+              "text": "Too few by 2. 7 × 6 = 42, so n + 42 = 84: n is 84 − 42 = 42."
+            },
+            {
+              "option": "32",
+              "text": "That is 10 too few. 7 × 6 = 42, so n + 42 = 84: n is 84 − 42 = 42."
+            }
+          ],
+          "right": "42. 7 × 6 = 42, so n + 42 = 84: n is 84 − 42 = 42.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai had 4 bags of 9 marbles and gave some away. Now Kai has 23. In 4 × 9 − n = 23, what is n?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Too few by 1. 4 × 9 = 36, so 36 − n = 23: n is 36 − 23 = 13."
+            },
+            {
+              "option": "11",
+              "text": "Too few by 2. 4 × 9 = 36, so 36 − n = 23: n is 36 − 23 = 13."
+            },
+            {
+              "option": "36",
+              "text": "36 is all the marbles. 4 × 9 = 36, so 36 − n = 23: n is 36 − 23 = 13."
+            }
+          ],
+          "right": "13. 4 × 9 = 36, so 36 − n = 23: n is 36 − 23 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each box had 5 cupcakes. 3 cupcakes were eaten from each box. There are 7 boxes. Which equation finds n, the cupcakes left?",
+          "answer": "(5 − 3) × 7 = n",
+          "wrong": [
+            {
+              "option": "5 − 3 × 7 = n",
+              "text": "Without brackets 3 × 7 is done first. Step 1 in brackets: 5 − 3 = 2 left in each box. Step 2: 2 × 7 = 14."
+            },
+            {
+              "option": "5 × 7 − 3 = n",
+              "text": "3 were eaten from each box, not 3 in all. Step 1 in brackets: 5 − 3 = 2 left in each box. Step 2: 2 × 7 = 14."
+            },
+            {
+              "option": "(5 + 3) × 7 = n",
+              "text": "Eaten cupcakes are taken away. Step 1 in brackets: 5 − 3 = 2 left in each box. Step 2: 2 × 7 = 14."
+            }
+          ],
+          "right": "(5 − 3) × 7 = n. Step 1 in brackets: 5 − 3 = 2 left in each box. Step 2: 2 × 7 = 14."
+        }
+      ]
+    }
+  ]
+}

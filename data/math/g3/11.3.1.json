@@ -1,0 +1,155 @@
+{
+  "id": "g3-11.3.1",
+  "number": "11.3.1",
+  "name": "Two-step mixed operation word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step problems: all operations",
+      "text": "Plan both steps. Equal groups and some more: multiply, then add. Equal groups and some given away: multiply, then subtract. Two groups put together and shared: add, then divide. Shared, then more for each: divide, then add. Some broken or used first: subtract, then divide. \"Times as many\" and \"together\": multiply, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "12 boxes of 11 pens and 20 more pens: 132 pens, then 152. 130 children and 14 adults in full buses of 12: 144 people, so 12 buses."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop has 7 boxes of 8 lanterns and 23 more lanterns on a shelf. How many lanterns does the shop have?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "217",
+              "text": "Only the boxes hold 8 each. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            },
+            {
+              "option": "80",
+              "text": "Too many by 1. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            },
+            {
+              "option": "81",
+              "text": "Too many by 2. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79."
+            }
+          ],
+          "right": "79. Step 1: 7 × 8 = 56. Step 2: 56 + 23 = 79.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai buys 4 packs of 7 stickers and gives 3 stickers away. How many stickers does Kai have now?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "3 stickers in all are given away, not 3 from each pack. Step 1: 4 × 7 = 28. Step 2: 28 − 3 = 25."
+            },
+            {
+              "option": "8",
+              "text": "4 packs of 7 multiply. Step 1: 4 × 7 = 28. Step 2: 28 − 3 = 25."
+            },
+            {
+              "option": "28",
+              "text": "28 is step 1 only. Step 1: 4 × 7 = 28. Step 2: 28 − 3 = 25."
+            }
+          ],
+          "right": "25. Step 1: 4 × 7 = 28. Step 2: 28 − 3 = 25.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "51 children and 5 adults go on a trip. Each van holds 7 people, and every van is full. How many vans go on the trip?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "56 is the people: step 1 only. Step 1: 51 + 5 = 56 people. Step 2: 56 ÷ 7 = 8 vans."
+            },
+            {
+              "option": "49",
+              "text": "Vans of 7 divide; do not subtract. Step 1: 51 + 5 = 56 people. Step 2: 56 ÷ 7 = 8 vans."
+            },
+            {
+              "option": "46",
+              "text": "The adults ride too: add them. Step 1: 51 + 5 = 56 people. Step 2: 56 ÷ 7 = 8 vans."
+            }
+          ],
+          "right": "8. Step 1: 51 + 5 = 56 people. Step 2: 56 ÷ 7 = 8 vans.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "36 pencils are shared equally by 4 children. Then the teacher gives each child 3 more pencils. How many pencils does each child have now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is step 1 only. Step 1: 36 ÷ 4 = 9 each. Step 2: 9 + 3 = 12."
+            },
+            {
+              "option": "11",
+              "text": "Too few by 1. Step 1: 36 ÷ 4 = 9 each. Step 2: 9 + 3 = 12."
+            },
+            {
+              "option": "10",
+              "text": "Too few by 2. Step 1: 36 ÷ 4 = 9 each. Step 2: 9 + 3 = 12."
+            }
+          ],
+          "right": "12. Step 1: 36 ÷ 4 = 9 each. Step 2: 9 + 3 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm collects 23 eggs. 3 eggs are broken. The other eggs go into cartons of 4. How many cartons are filled?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Too few by 1. Step 1: 23 − 3 = 20 eggs. Step 2: 20 ÷ 4 = 5 cartons."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. Step 1: 23 − 3 = 20 eggs. Step 2: 20 ÷ 4 = 5 cartons."
+            },
+            {
+              "option": "20",
+              "text": "20 is the eggs: step 1 only. Step 1: 23 − 3 = 20 eggs. Step 2: 20 ÷ 4 = 5 cartons."
+            }
+          ],
+          "right": "5. Step 1: 23 − 3 = 20 eggs. Step 2: 20 ÷ 4 = 5 cartons.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 6 cards. Mei has 7 times as many cards as Lea. How many cards do they have together?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "42 is Mei's cards only. Step 1: Mei has 6 × 7 = 42. Step 2: 6 + 42 = 48."
+            },
+            {
+              "option": "13",
+              "text": "\"7 times as many\" multiplies. Step 1: Mei has 6 × 7 = 42. Step 2: 6 + 42 = 48."
+            },
+            {
+              "option": "49",
+              "text": "Too many by 1. Step 1: Mei has 6 × 7 = 42. Step 2: 6 + 42 = 48."
+            }
+          ],
+          "right": "48. Step 1: Mei has 6 × 7 = 42. Step 2: 6 + 42 = 48.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

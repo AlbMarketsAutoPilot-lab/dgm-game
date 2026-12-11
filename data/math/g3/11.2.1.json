@@ -1,0 +1,155 @@
+{
+  "id": "g3-11.2.1",
+  "number": "11.2.1",
+  "name": "Two-step multiplication and division word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step problems: multiply and divide",
+      "text": "Equal groups put together: multiply. A whole shared equally, or split into groups of a size: divide. In two steps, the answer of step 1 is a number in step 2. Rows of jars with cookies in each jar: multiply twice. \"Times as many\": multiply. To find the cost of some tickets, find the cost of one ticket first."
+    },
+    {
+      "heading": "Example",
+      "text": "12 trays of 11 buns make 132 buns; in bags of 12 they fill 11 bags. 144 cards in 12 equal piles is 12 in each pile, so 11 piles hold 132 cards."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A baker makes 5 trays of 8 rolls. The rolls go into bags of 4. How many bags are filled?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Too few by 1. Step 1: 5 × 8 = 40 rolls. Step 2: 40 ÷ 4 = 10 bags."
+            },
+            {
+              "option": "40",
+              "text": "40 is the rolls: step 1 only. Step 1: 5 × 8 = 40 rolls. Step 2: 40 ÷ 4 = 10 bags."
+            },
+            {
+              "option": "160",
+              "text": "Bags of 4 divide; do not multiply. Step 1: 5 × 8 = 40 rolls. Step 2: 40 ÷ 4 = 10 bags."
+            }
+          ],
+          "right": "10. Step 1: 5 × 8 = 40 rolls. Step 2: 40 ÷ 4 = 10 bags.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 18 beads and makes 3 strings with the same number of beads on each. How many beads are on 2 of the strings?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is one string: step 1 only. Step 1: 18 ÷ 3 = 6 beads on each string. Step 2: 2 × 6 = 12."
+            },
+            {
+              "option": "18",
+              "text": "18 is all 3 strings. Step 1: 18 ÷ 3 = 6 beads on each string. Step 2: 2 × 6 = 12."
+            },
+            {
+              "option": "13",
+              "text": "Too many by 1. Step 1: 18 ÷ 3 = 6 beads on each string. Step 2: 2 × 6 = 12."
+            }
+          ],
+          "right": "12. Step 1: 18 ÷ 3 = 6 beads on each string. Step 2: 2 × 6 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shelf has 5 rows of 6 jars. Each jar holds 3 cookies. How many cookies are on the shelf?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "30 is the jars: step 1 only. Step 1: 5 × 6 = 30 jars. Step 2: 30 × 3 = 90 cookies."
+            },
+            {
+              "option": "18",
+              "text": "18 is one row's cookies. Step 1: 5 × 6 = 30 jars. Step 2: 30 × 3 = 90 cookies."
+            },
+            {
+              "option": "91",
+              "text": "Too many by 1. Step 1: 5 × 6 = 30 jars. Step 2: 30 × 3 = 90 cookies."
+            }
+          ],
+          "right": "90. Step 1: 5 × 6 = 30 jars. Step 2: 30 × 3 = 90 cookies.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "72 crayons are packed equally into 4 boxes. The crayons of one box go into cups of 6. How many cups does one box fill?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. Step 1: 72 ÷ 4 = 18 crayons in one box. Step 2: 18 ÷ 6 = 3 cups."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. Step 1: 72 ÷ 4 = 18 crayons in one box. Step 2: 18 ÷ 6 = 3 cups."
+            },
+            {
+              "option": "18",
+              "text": "18 is the crayons in one box: step 1 only. Step 1: 72 ÷ 4 = 18 crayons in one box. Step 2: 18 ÷ 6 = 3 cups."
+            }
+          ],
+          "right": "3. Step 1: 72 ÷ 4 = 18 crayons in one box. Step 2: 18 ÷ 6 = 3 cups.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 8 stickers. Lea has 9 times as many stickers. Lea puts them in 2 equal rows. How many stickers are in each row?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 is all of Lea's stickers: step 1 only. Step 1: Lea has 8 × 9 = 72. Step 2: 72 ÷ 2 = 36 in each row."
+            },
+            {
+              "option": "70",
+              "text": "Equal rows divide; do not subtract. Step 1: Lea has 8 × 9 = 72. Step 2: 72 ÷ 2 = 36 in each row."
+            },
+            {
+              "option": "37",
+              "text": "Too many by 1. Step 1: Lea has 8 × 9 = 72. Step 2: 72 ÷ 2 = 36 in each row."
+            }
+          ],
+          "right": "36. Step 1: Lea has 8 × 9 = 72. Step 2: 72 ÷ 2 = 36 in each row.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 tickets cost 72 dollars. How many dollars do 4 tickets cost?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 dollars is one ticket: step 1 only. Step 1: one ticket costs 72 ÷ 8 = 9 dollars. Step 2: 4 × 9 = 36."
+            },
+            {
+              "option": "35",
+              "text": "Too few by 1. Step 1: one ticket costs 72 ÷ 8 = 9 dollars. Step 2: 4 × 9 = 36."
+            },
+            {
+              "option": "76",
+              "text": "Find the cost of one ticket, then multiply. Step 1: one ticket costs 72 ÷ 8 = 9 dollars. Step 2: 4 × 9 = 36."
+            }
+          ],
+          "right": "36. Step 1: one ticket costs 72 ÷ 8 = 9 dollars. Step 2: 4 × 9 = 36.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

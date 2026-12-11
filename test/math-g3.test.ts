@@ -1110,6 +1110,79 @@ function checkT10(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 11: Use Operations with Whole Numbers to Solve Problems. */
+function checkT11(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const eqN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => / = /.test(o) && /\bn\b/.test(o) && holds(o.replace(/\bn\b/g, String(n)))); };
+  const end = (rest: string, n: number) => (/^Which equation finds n, [\w ]+\?$/.test(rest) ? eqN(n) : /^How many [\w ]+\?$/.test(rest) ? is(n) : null);
+  const r100 = (x: number) => Math.round(x / 100) * 100;
+  let m: RegExpExecArray | null;
+  // ---- 11-1 ----
+  if ((m = /^A bakery baked (\d+) buns\. It sold (\d+) in the morning and (\d+) in the afternoon\. How many buns are left\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]));
+  if ((m = /^A library had (\d+) books\. It bought (\d+) more, then lent out (\d+)\. How many books are in the library now\?$/.exec(Q))) return is(N(m[1]) + N(m[2]) - N(m[3]));
+  if ((m = /^(\w+)'s team scored (\d+) points\. (\w+)'s team scored (\d+) (fewer|more) points\. How many points did the two teams score in all\?$/.exec(Q))) { const a = N(m[2]), b = N(m[4]); return is(a + (m[5] === "fewer" ? a - b : a + b)); }
+  if ((m = /^(\w+) read (\d+) pages in May and (\d+) pages in June\. (\w+) read (\d+) pages\. How many more pages did \4 read than \1\?$/.exec(Q))) return is(N(m[5]) - N(m[2]) - N(m[3]));
+  if ((m = /^A school wants to collect (\d+) cans\. Class A collected (\d+) cans and Class B collected (\d+) cans\. How many more cans do they need\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]));
+  if ((m = /^A farm had some eggs\. It sold (\d+) eggs, then its hens laid (\d+) more\. Now it has (\d+) eggs\. How many eggs did the farm have at first\?$/.exec(Q))) return is(N(m[3]) - N(m[2]) + N(m[1]));
+  // ---- 11-2 ----
+  if ((m = /^A baker makes (\d) trays of (\d+) rolls\. The rolls go into bags of (\d)\. How many bags are filled\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) / N(m[3]));
+  if ((m = /^\w+ has (\d+) beads and makes (\d) strings with the same number of beads on each\. How many beads are on (\d) of the strings\?$/.exec(Q))) return is(N(m[1]) / N(m[2]) * N(m[3]));
+  if ((m = /^A shelf has (\d) rows of (\d) jars\. Each jar holds (\d) cookies\. How many cookies are on the shelf\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) * N(m[3]));
+  if ((m = /^(\d+) crayons are packed equally into (\d) boxes\. The crayons of one box go into cups of (\d)\. How many cups does one box fill\?$/.exec(Q))) return is(N(m[1]) / N(m[2]) / N(m[3]));
+  if ((m = /^\w+ has (\d) stickers\. \w+ has (\d) times as many stickers\. \w+ puts them in (\d) equal rows\. How many stickers are in each row\?$/.exec(Q))) return is(N(m[1]) * N(m[2]) / N(m[3]));
+  if ((m = /^(\d) tickets cost (\d+) dollars\. How many dollars do (\d) tickets cost\?$/.exec(Q))) return is(N(m[2]) / N(m[1]) * N(m[3]));
+  if ((m = /^(\d+) apples are put in bags of (\d)\. Which equation finds n, the number of bags\?$/.exec(Q))) return eqN(N(m[1]) / N(m[2]));
+  if ((m = /^Some boxes hold (\d) crayons each\. There are (\d+) crayons in all\. n is the number of boxes\. Which equation shows the story\?$/.exec(Q))) return eqN(N(m[2]) / N(m[1]));
+  if ((m = /^(\d) vans carry (\d+) children, the same number in each van\. In \1 × n = \2, what is n\?$/.exec(Q))) return is(N(m[2]) / N(m[1]));
+  if ((m = /^(\d) (?:vans carry|shelves hold) (\d+) (?:children|books), the same number (?:in each van|on each shelf)\. \w+ writes (.+)\. What does n stand for\?$/.exec(Q))) {
+    const k = N(m[1]), T = N(m[2]), eq = m[3];
+    const v = (o: string) => (/ in each | on each /.test(o) ? T / k : /^The number of /.test(o) ? k : / in all$/.test(o) ? T : NaN);
+    return exactlyOne((o) => Number.isFinite(v(o)) && holds(eq.replace(/\bn\b/g, String(v(o)))));
+  }
+  if ((m = /^(\d) boxes hold (\d+) pens each\. The pens are shared equally by (\d) children\. Which equation finds n, the pens each child gets\?$/.exec(Q))) return eqN(N(m[1]) * N(m[2]) / N(m[3]));
+  if ((m = /^\w+ has (\d+) cards in (\d) equal piles\. \w+ has (\d) times as many cards as one pile\. In \(\1 ÷ \2\) × \3 = n, what is n\?$/.exec(Q))) return is(N(m[1]) / N(m[2]) * N(m[3]));
+  // ---- 11-3 ----
+  if ((m = /^A shop has (\d) boxes of (\d+) lanterns and (\d+) more lanterns on a shelf\. (.+)$/.exec(Q))) return end(m[4], N(m[1]) * N(m[2]) + N(m[3]));
+  if ((m = /^(\w+) buys (\d) packs of (\d+) stickers and gives (\d+) stickers away\. (.+)$/.exec(Q))) return end(m[5], N(m[2]) * N(m[3]) - N(m[4]));
+  if ((m = /^(\d+) children and (\d+) adults go on a trip\. Each van holds (\d) people, and every van is full\. (.+)$/.exec(Q))) return end(m[4], (N(m[1]) + N(m[2])) / N(m[3]));
+  if ((m = /^(\d+) pencils are shared equally by (\d) children\. Then the teacher gives each child (\d) more pencils\. (.+)$/.exec(Q))) return end(m[4], N(m[1]) / N(m[2]) + N(m[3]));
+  if ((m = /^A farm collects (\d+) eggs\. (\d+) eggs are broken\. The other eggs go into cartons of (\d)\. (.+)$/.exec(Q))) return end(m[4], (N(m[1]) - N(m[2])) / N(m[3]));
+  if ((m = /^(\w+) has (\d+) cards\. (\w+) has (\d) times as many cards as \1\. (.+)$/.exec(Q))) return end(m[5], N(m[2]) + N(m[2]) * N(m[4]));
+  if ((m = /^(\w+) had some stickers\. \1 bought (\d) packs of (\d+) stickers and now has (\d+)\. (Which equation finds n, the stickers \1 had at first\?|In n \+ \2 × \3 = \4, what is n\?)$/.exec(Q))) { const n = N(m[4]) - N(m[2]) * N(m[3]); return m[5].startsWith("Which") ? eqN(n) : is(n); }
+  if ((m = /^(\w+) had (\d) bags of (\d+) marbles and gave some away\. Now \1 has (\d+)\. In \2 × \3 − n = \4, what is n\?$/.exec(Q))) return is(N(m[2]) * N(m[3]) - N(m[4]));
+  if ((m = /^Each box had (\d+) cupcakes\. (\d) cupcakes were eaten from each box\. There are (\d) boxes\. Which equation finds n, the cupcakes left\?$/.exec(Q))) return eqN((N(m[1]) - N(m[2])) * N(m[3]));
+  // ---- 11-4 ----
+  const rs = (m = /^A shop had (\d+) cups\. It got (\d+) more cups and sold (\d+)\. (.+)$/.exec(Q)) ? [1, -1] : (m = /^A train had (\d+) people on it\. At a station (\d+) people got off and (\d+) people got on\. (.+)$/.exec(Q)) ? [-1, 1] : null;
+  if (rs && m) {
+    const [a, b, c] = [N(m[1]), N(m[2]), N(m[3])], n = a + rs[0] * b + rs[1] * c, E = r100(a) + rs[0] * r100(b) + rs[1] * r100(c), rest = m[4];
+    if (/^Estimate with hundreds\. Which answer is reasonable for [\w ]+\?$/.test(rest)) { for (const o of opts) if (N(o) !== n) expect(Math.abs(N(o) - E), Q).toBeGreaterThanOrEqual(200); return is(n); }
+    if (/^About how many [\w ]+\? Round each number to the nearest hundred\.$/.test(rest)) return is(E);
+    let r: RegExpExecArray | null;
+    if ((r = /^How many [\w ]+\? \w+ says (\d+)\. Estimate with hundreds\. Is \1 reasonable\?$/.exec(rest))) {
+      const A = N(r[1]), d = Math.abs(A - E); expect(d < 150 || d >= 200, Q).toBe(true);
+      return exactlyOne((o) => o === `${d < 150 ? "Yes" : "No"}: the estimate is ${E}`);
+    }
+    return null;
+  }
+  const crit = (A: number, v: Record<string, number>) => exactlyOne((o) => v[o] === A);
+  if ((m = /^A cinema had (\d+) tickets\. It printed (\d+) more, then sold (\d+)\. How many tickets does the cinema have now\? (\w+) says (\d+)\. What did \4 do\?$/.exec(Q))) {
+    const [a, b, c] = [N(m[1]), N(m[2]), N(m[3])];
+    return crit(N(m[5]), { "Nothing: the answer is right": a + b - c, "Did only the first step": a + b, "Added the tickets sold": a + b + c, "Took away the tickets printed": a - b - c });
+  }
+  if ((m = /^A gift shop had (\d) boxes of (\d+) candles and sold (\d) candles\. How many candles are left\? (\w+) says (\d+)\. What did \4 do\?$/.exec(Q))) {
+    const [a, b, c] = [N(m[1]), N(m[2]), N(m[3])];
+    return crit(N(m[5]), { "Did only the first step": a * b, "Added the candles sold": a * b + c, "Took the sold candles from each box": a * (b - c), "Added the boxes instead of multiplying": a + b - c });
+  }
+  if ((m = /^A store has (\d) boxes of (\d+) cups and sells (\d+) cups\. Which answer is reasonable for the cups left\?$/.exec(Q))) {
+    const [a, b, c] = [N(m[1]), N(m[2]), N(m[3])], E = a * b - r100(c);
+    for (const o of opts) if (N(o) !== a * b - c) expect(Math.abs(N(o) - E), Q).toBeGreaterThanOrEqual(150);
+    return is(a * b - c);
+  }
+  return null;
+}
+
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -1124,6 +1197,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   if (id.startsWith("g3-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g3-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
+  if (id.startsWith("g3-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   return false;
 }
 
