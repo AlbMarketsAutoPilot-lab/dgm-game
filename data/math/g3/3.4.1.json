@@ -1,0 +1,161 @@
+{
+  "id": "g3-3.4.1",
+  "number": "3.4.1",
+  "name": "Multiply 8 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "8 as a factor",
+      "text": "8 × a number is the double of 4 × the number. In a row of 8, think of 4 and 4. A spider has 8 legs and an octopus 8 arms. Use a fact you know and add the groups that are missing. A missing factor: count by 8s up to the product, or use the fact you know. One more group of 8 adds 8 to the product, and one less group takes 8 away. In two-step stories, find the groups first, then add or take away."
+    },
+    {
+      "heading": "Example",
+      "text": "8 × 12: 4 × 12 is 48, and 48 doubled is 96. 8 × 13 is one 8 more: 104. 12 spiders have 96 legs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 3 rows of 8 mooncakes. Each row is 4 mooncakes and 4 mooncakes. What is 3 × 8?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Add the 4 in each row too. 3 × 4 + 3 × 4 = 12 + 12 = 24."
+            },
+            {
+              "option": "16",
+              "text": "Every row has 4 more, not only one row. 3 × 4 + 3 × 4 = 12 + 12 = 24."
+            },
+            {
+              "option": "32",
+              "text": "There are 3 rows, not 4. 3 × 4 + 3 × 4 = 12 + 12 = 24."
+            }
+          ],
+          "right": "24. 3 × 4 + 3 × 4 = 12 + 12 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A spider has 8 legs. How many legs do 7 spiders have?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the number of spiders. 7 groups of 8: 8 × 7 is the double of 4 × 7: 28 + 28 = 56."
+            },
+            {
+              "option": "15",
+              "text": "× is not +. 7 groups of 8: 8 × 7 is the double of 4 × 7: 28 + 28 = 56."
+            },
+            {
+              "option": "48",
+              "text": "That is 6 spiders. 7 groups of 8: 8 × 7 is the double of 4 × 7: 28 + 28 = 56."
+            }
+          ],
+          "right": "56. 7 groups of 8: 8 × 7 is the double of 4 × 7: 28 + 28 = 56.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 × 10 = 40. Use it to find 8 × 10.",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is 4 × 10, the fact you know. 8 is the double of 4: 40 + 40 = 80."
+            },
+            {
+              "option": "90",
+              "text": "That is 9 × 10. 8 is the double of 4: 40 + 40 = 80."
+            },
+            {
+              "option": "81",
+              "text": "Too many by 1. 8 is the double of 4: 40 + 40 = 80."
+            }
+          ],
+          "right": "80. 8 is the double of 4: 40 + 40 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 8 × ___ = 40",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "8 × 4 = 32. 8 × 5 is the double of 4 × 5: 20 + 20 = 40. So the missing factor is 5."
+            },
+            {
+              "option": "40",
+              "text": "40 is the product; the blank is a factor. 8 × 5 is the double of 4 × 5: 20 + 20 = 40. So the missing factor is 5."
+            },
+            {
+              "option": "32",
+              "text": "Do not take 8 away from 40. 8 × 5 is the double of 4 × 5: 20 + 20 = 40. So the missing factor is 5."
+            }
+          ],
+          "right": "5. 8 × 5 is the double of 4 × 5: 20 + 20 = 40. So the missing factor is 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An octopus has 8 arms and a starfish has 5. How many arms do 5 octopuses and 7 starfish have?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "Add the starfish too. 5 × 8 = 40 and 7 × 5 = 35. 40 + 35 = 75."
+            },
+            {
+              "option": "96",
+              "text": "A starfish has 5 arms, not 8. 5 × 8 = 40 and 7 × 5 = 35. 40 + 35 = 75."
+            },
+            {
+              "option": "76",
+              "text": "Too many by 1. 5 × 8 = 40 and 7 × 5 = 35. 40 + 35 = 75."
+            }
+          ],
+          "right": "75. 5 × 8 = 40 and 7 × 5 = 35. 40 + 35 = 75.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You know 8 × 6 = 48. What is 8 × 7?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "The product changes by 8, not by 1. 8 × 7 is one 8 more than 8 × 6: 48 + 8 = 56."
+            },
+            {
+              "option": "54",
+              "text": "That is 9 × 6. 8 × 7 is one 8 more than 8 × 6: 48 + 8 = 56."
+            },
+            {
+              "option": "64",
+              "text": "That is 8 × 8. 8 × 7 is one 8 more than 8 × 6: 48 + 8 = 56."
+            }
+          ],
+          "right": "56. 8 × 7 is one 8 more than 8 × 6: 48 + 8 = 56.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

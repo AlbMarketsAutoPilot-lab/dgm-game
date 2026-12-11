@@ -1,0 +1,149 @@
+{
+  "id": "g3-3.2.4",
+  "number": "3.2.4",
+  "name": "Multiplication facts for 2, 3, 4, 5, and 10: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or false: 2, 3, 4, 5 and 10",
+      "text": "A number sentence is true when both sides are worth the same. Work out each side. If a fact is false, say its right product. Changing the order of the factors keeps the product. Two different facts can have the same product. > means greater than and < means less than. Two products with the same factor can be joined: the other factors are added."
+    },
+    {
+      "heading": "Example",
+      "text": "3 × 12 = 36 is true. 4 × 12 = 44 is false: 4 × 12 = 48. 4 × 12 > 3 × 15 is true, because 48 > 45."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 5 × 3 = 18",
+          "answer": "False, it is 15",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "5 × 3 is not 18. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            },
+            {
+              "option": "False, it is 10",
+              "text": "It is false, but 5 × 3 is not 10. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            },
+            {
+              "option": "False, it is 20",
+              "text": "It is false, but 5 × 3 is not 20. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            }
+          ],
+          "right": "False, it is 15. 5 × 3 is half of 10 × 3: half of 30 is 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence is true? Think about the order of the factors.",
+          "answer": "4 × 9 = 9 × 4",
+          "wrong": [
+            {
+              "option": "4 × 9 = 9 + 4",
+              "text": "9 + 4 is 13, not 36. The order of the factors does not change the product: both are 36."
+            },
+            {
+              "option": "4 × 9 = 9 × 5",
+              "text": "9 × 5 is 45. The order of the factors does not change the product: both are 36."
+            },
+            {
+              "option": "4 × 9 = 8 × 4",
+              "text": "8 × 4 is 32. The order of the factors does not change the product: both are 36."
+            }
+          ],
+          "right": "4 × 9 = 9 × 4. The order of the factors does not change the product: both are 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these facts are true. Which fact is false?",
+          "answer": "4 × 6 = 28",
+          "wrong": [
+            {
+              "option": "4 × 4 = 16",
+              "text": "4 × 4 = 16 is true. 4 × 6 = 24, not 28."
+            },
+            {
+              "option": "4 × 2 = 8",
+              "text": "4 × 2 = 8 is true. 4 × 6 = 24, not 28."
+            },
+            {
+              "option": "5 × 4 = 20",
+              "text": "5 × 4 = 20 is true. 4 × 6 = 24, not 28."
+            }
+          ],
+          "right": "4 × 6 = 28. 4 × 6 = 24, not 28."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence is true? Work out both sides.",
+          "answer": "2 × 8 = 4 × 4",
+          "wrong": [
+            {
+              "option": "2 × 8 = 3 × 4",
+              "text": "2 × 8 = 16 but 3 × 4 = 12. 2 × 8 = 4 × 4: both are 16."
+            },
+            {
+              "option": "2 × 8 = 5 × 4",
+              "text": "2 × 8 = 16 but 5 × 4 = 20. 2 × 8 = 4 × 4: both are 16."
+            },
+            {
+              "option": "2 × 8 = 4 × 5",
+              "text": "2 × 8 = 16 but 4 × 5 = 20. 2 × 8 = 4 × 4: both are 16."
+            }
+          ],
+          "right": "2 × 8 = 4 × 4. Both are 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is true?",
+          "answer": "4 × 5 > 6 × 3",
+          "wrong": [
+            {
+              "option": "2 × 2 > 2 × 5",
+              "text": "It is false: 2 × 2 = 4 and 2 × 5 = 10, so 4 < 10."
+            },
+            {
+              "option": "3 × 9 < 10 × 2",
+              "text": "It is false: 3 × 9 = 27 and 10 × 2 = 20, so 27 > 20."
+            },
+            {
+              "option": "2 × 9 > 7 × 3",
+              "text": "It is false: 2 × 9 = 18 and 7 × 3 = 21, so 18 < 21."
+            }
+          ],
+          "right": "4 × 5 > 6 × 3. 4 × 5 = 20 and 6 × 3 = 18, so 20 > 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true? Think of breaking apart.",
+          "answer": "3 × 5 + 3 × 2 = 3 × 7",
+          "wrong": [
+            {
+              "option": "3 × 5 + 3 × 2 = 3 × 10",
+              "text": "Add 5 and 2; do not multiply them. 3 groups of 5 and 3 groups of 2 are 3 groups of 7: 15 + 6 = 21."
+            },
+            {
+              "option": "3 × 5 + 2 = 3 × 7",
+              "text": "The 2 must be multiplied by 3 too. 3 groups of 5 and 3 groups of 2 are 3 groups of 7: 15 + 6 = 21."
+            },
+            {
+              "option": "3 × 5 + 3 × 2 = 6 × 7",
+              "text": "There are 3 groups, not 6. 3 groups of 5 and 3 groups of 2 are 3 groups of 7: 15 + 6 = 21."
+            }
+          ],
+          "right": "3 × 5 + 3 × 2 = 3 × 7. 3 groups of 5 and 3 groups of 2 are 3 groups of 7: 15 + 6 = 21."
+        }
+      ]
+    }
+  ]
+}

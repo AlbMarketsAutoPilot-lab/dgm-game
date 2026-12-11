@@ -1,0 +1,154 @@
+{
+  "id": "g3-3.6.3",
+  "number": "3.6.3",
+  "name": "Multiply three numbers: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three-factor stories",
+      "text": "Find the three numbers: how many big groups, how many small groups in each, and how many things in each small group. Multiply all three. A seat on each side of an aisle is 2 groups in each row. If some things are bad or the total is known, use the product to take away or to find a missing factor."
+    },
+    {
+      "heading": "Example",
+      "text": "2 shelves of 6 boxes of 11 cups: 2 × 6 × 11 = 132 cups. 132 cups in boxes of 2 rows of 6: 12 in a box, 11 boxes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 5 shelves. Each shelf has 2 boxes, and each box has 4 cups. How many cups are there?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That counts the boxes. 5 × 2 = 10 boxes, and 10 × 4 = 40 cups."
+            },
+            {
+              "option": "44",
+              "text": "That is one box too many. 5 × 2 = 10 boxes, and 10 × 4 = 40 cups."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. 5 × 2 = 10 boxes, and 10 × 4 = 40 cups."
+            }
+          ],
+          "right": "40. 5 × 2 = 10 boxes, and 10 × 4 = 40 cups.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana buys 5 packs of stickers. Each pack has 2 rows of 3 stickers. How many stickers does Ana buy?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "Too many by 1. A pack has 2 × 3 = 6 stickers, and 5 × 6 = 30."
+            },
+            {
+              "option": "32",
+              "text": "Too many by 2. A pack has 2 × 3 = 6 stickers, and 5 × 6 = 30."
+            },
+            {
+              "option": "40",
+              "text": "That is 10 too many. A pack has 2 × 3 = 6 stickers, and 5 × 6 = 30."
+            }
+          ],
+          "right": "30. A pack has 2 × 3 = 6 stickers, and 5 × 6 = 30.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bus has 7 rows. Each row has 2 seats on each side of the aisle. How many seats are on the bus?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "There are 2 sides in each row. Each row has 2 sides of 2 seats: 2 × 2 = 4. 7 × 4 = 28, the same as 7 × 2 × 2."
+            },
+            {
+              "option": "32",
+              "text": "That is 8 rows. Each row has 2 sides of 2 seats: 2 × 2 = 4. 7 × 4 = 28, the same as 7 × 2 × 2."
+            },
+            {
+              "option": "29",
+              "text": "Too many by 1. Each row has 2 sides of 2 seats: 2 × 2 = 4. 7 × 4 = 28, the same as 7 × 2 × 2."
+            }
+          ],
+          "right": "28. Each row has 2 sides of 2 seats: 2 × 2 = 4. 7 × 4 = 28, the same as 7 × 2 × 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 2 bags. Each bag has 8 boxes of 4 crayons. Which expression finds how many crayons there are?",
+          "answer": "2 × 8 × 4",
+          "wrong": [
+            {
+              "option": "2 × 8 + 4",
+              "text": "Each box holds 4: multiply. 2 bags, 8 boxes in each, 4 crayons in each box: 2 × 8 × 4 = 64."
+            },
+            {
+              "option": "2 + 8 + 4",
+              "text": "× is not +. 2 bags, 8 boxes in each, 4 crayons in each box: 2 × 8 × 4 = 64."
+            },
+            {
+              "option": "8 × 4",
+              "text": "That is one bag. 2 bags, 8 boxes in each, 4 crayons in each box: 2 × 8 × 4 = 64."
+            }
+          ],
+          "right": "2 × 8 × 4. 2 bags, 8 boxes in each, 4 crayons in each box: 2 × 8 × 4 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A crate holds 5 boxes of 6 apples. Kai has 2 crates, and 3 apples are bad. How many good apples are there?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "There are 2 crates. A crate holds 5 × 6 = 30 apples. 2 × 30 = 60, and 60 − 3 = 57."
+            },
+            {
+              "option": "60",
+              "text": "Take away the bad apples. A crate holds 5 × 6 = 30 apples. 2 × 30 = 60, and 60 − 3 = 57."
+            },
+            {
+              "option": "63",
+              "text": "Take away the bad apples; do not add them. A crate holds 5 × 6 = 30 apples. 2 × 30 = 60, and 60 − 3 = 57."
+            }
+          ],
+          "right": "57. A crate holds 5 × 6 = 30 apples. 2 × 30 = 60, and 60 − 3 = 57.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai packs 24 muffins in boxes. Each box has 2 rows of 3 muffins. How many boxes does Kai fill?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 boxes hold 18. A box holds 2 × 3 = 6 muffins. ___ × 6 = 24: 4 × 6 = 24, so 4 boxes."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. A box holds 2 × 3 = 6 muffins. ___ × 6 = 24: 4 × 6 = 24, so 4 boxes."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. A box holds 2 × 3 = 6 muffins. ___ × 6 = 24: 4 × 6 = 24, so 4 boxes."
+            }
+          ],
+          "right": "4. A box holds 2 × 3 = 6 muffins. ___ × 6 = 24: 4 × 6 = 24, so 4 boxes.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

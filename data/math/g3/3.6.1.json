@@ -1,0 +1,153 @@
+{
+  "id": "g3-3.6.1",
+  "number": "3.6.1",
+  "name": "Multiply three numbers using properties",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The associative property",
+      "text": "With three factors, multiply two of them first, then multiply by the third. The associative property: you can group them either way, and the product is the same. Parentheses show what to multiply first. A 2 and a 5 make 10, which is easy to multiply. To find a missing third factor, multiply the two you know first. Adding two factors is not the same as multiplying them."
+    },
+    {
+      "heading": "Example",
+      "text": "(2 × 6) × 11 = 2 × (6 × 11) = 132. 2 × 11 × 5: 2 × 5 = 10, then 10 × 11 = 110. 2 × 6 × 11 is not 8 × 11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing factor: (4 × 5) × 3 = 4 × (5 × ___)",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. The factors can be grouped either way: (4 × 5) × 3 = 4 × (5 × 3) = 60."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. The factors can be grouped either way: (4 × 5) × 3 = 4 × (5 × 3) = 60."
+            },
+            {
+              "option": "4",
+              "text": "4 is already outside. The factors can be grouped either way: (4 × 5) × 3 = 4 × (5 × 3) = 60."
+            }
+          ],
+          "right": "3. The factors can be grouped either way: (4 × 5) × 3 = 4 × (5 × 3) = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is equal to (2 × 4) × 4?",
+          "answer": "2 × (4 × 4)",
+          "wrong": [
+            {
+              "option": "2 + (4 × 4)",
+              "text": "That is 18: keep ×. Grouping the factors another way keeps the product: both are 32."
+            },
+            {
+              "option": "(2 × 4) + 4",
+              "text": "That is 12: keep ×. Grouping the factors another way keeps the product: both are 32."
+            },
+            {
+              "option": "2 × (4 + 4)",
+              "text": "That is 16: keep ×. Grouping the factors another way keeps the product: both are 32."
+            }
+          ],
+          "right": "2 × (4 × 4). Grouping the factors another way keeps the product: both are 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 5 × 8 × 2? Multiply 5 × 2 first.",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "× is not +. 5 × 2 = 10, and 10 × 8 = 80."
+            },
+            {
+              "option": "88",
+              "text": "5 × 2 is 10, not 11. 5 × 2 = 10, and 10 × 8 = 80."
+            },
+            {
+              "option": "81",
+              "text": "Too many by 1. 5 × 2 = 10, and 10 × 8 = 80."
+            }
+          ],
+          "right": "80. 5 × 2 = 10, and 10 × 8 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 8 × (2 × 5)?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Multiply by 8 too. First 2 × 5 = 10, then 8 × 10 = 80."
+            },
+            {
+              "option": "18",
+              "text": "× is not +. First 2 × 5 = 10, then 8 × 10 = 80."
+            },
+            {
+              "option": "21",
+              "text": "Multiply all three. First 2 × 5 = 10, then 8 × 10 = 80."
+            }
+          ],
+          "right": "80. First 2 × 5 = 10, then 8 × 10 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing factor: 2 × 3 × ___ = 24",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "6 × 3 = 18. 2 × 3 = 6, and 6 × 4 = 24."
+            },
+            {
+              "option": "6",
+              "text": "6 is 2 × 3. 2 × 3 = 6, and 6 × 4 = 24."
+            },
+            {
+              "option": "12",
+              "text": "Use both factors, 2 and 3. 2 × 3 = 6, and 6 × 4 = 24."
+            }
+          ],
+          "right": "4. 2 × 3 = 6, and 6 × 4 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT equal to 2 × 5 × 4?",
+          "answer": "7 × 4",
+          "wrong": [
+            {
+              "option": "10 × 4",
+              "text": "10 is 2 × 5: 10 × 4 = 40."
+            },
+            {
+              "option": "2 × 20",
+              "text": "20 is 5 × 4: 2 × 20 = 40."
+            },
+            {
+              "option": "8 × 5",
+              "text": "8 is 2 × 4: 8 × 5 = 40."
+            }
+          ],
+          "right": "7 × 4. 7 is 2 + 5, not 2 × 5: 7 × 4 = 28, but 2 × 5 × 4 = 40."
+        }
+      ]
+    }
+  ]
+}

@@ -734,6 +734,23 @@
   coins (pennies, nickels, dimes), change from 50 or 100 dollars, two kinds of packs, comparing dimes and nickels, and
   Lesson 2-6 equations with ? that model a story (one factor at most 5, as Lesson 1-6). The introductions use 11s, 12s
   and numbers past 100. No new picture kind (`groups` with empty trays, `array`), so no screenshots.
+- **Grade 3 Topic 3 "Apply Properties: Multiplication Facts for 3, 4, 6, 7, 8" (M9, 11 Dec 2026), 21 chapters, 3.1.1
+  to 3.7.1, none created (the "Also consider" items are 3.2.4 to 3.2.6, 3.4.3 to 3.4.5 and 3.5.2):** one file,
+  `src/math/g3/t03.ts`; `checkT3` in `test/math-g3.test.ts` (its number sentences may hold parentheses, > and <). What
+  goes past Grade 2 and Grade 3 Topics 1 and 2: the distributive property with the missing factor in every place (a
+  part, the whole factor, inside parentheses, a part taken away from 10 groups, three parts), breaking apart 6 to 9
+  as 5 and the rest and a number from 13 to 19 as 10 and its ones, two products whose other factors make 10; the facts
+  of 3, 4, 6, 7 and 8 from known facts (2 and one more group, doubles, 5 and one more group, 5 and 2), each with an
+  array split into two, a story, the missing factor, a two-step story and the next fact from a known one; mixed facts
+  (pattern rows, equal products, comparing and taking away amounts, the multiplication table); true or false (one fact
+  answered "True" or "False, it is ...", the order of the factors, the false sentence, both sides equal, > and <, the
+  distributive property); sorting into boxes (a product, more than, from ... to, odd products, the least product, how
+  many facts have a product); missing factors on both sides, with a number added, and in money stories; three factors
+  (the associative property with parentheses, a 2 and a 5 made into 10, times 0 and 1, the missing third factor, which
+  grouping is not equal, the greatest product, three-factor stories); grids of squares (`array` of `square`: rows
+  under a card, one more row, split into 5 rows and the rest, the number of rows). The introductions use 11s, 12s,
+  teens and numbers past 100, with no result in bold. No new picture kind, so no screenshots. `tools/math/dev/hang.ts`
+  now also names lines in the grade folders (`src/math/g3/t03.ts`).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

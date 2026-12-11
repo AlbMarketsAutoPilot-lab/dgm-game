@@ -16,7 +16,9 @@ const N = (x: string) => Number(x);
 const sum = (l: number[]) => l.reduce((a, b) => a + b, 0);
 const bag = (l: number[]) => [...l].sort((x, y) => x - y).join();
 /** The value of "5 × 9 + 9", "72 ÷ 8", "56 − 8 − 8" (× and ÷ before + and −). */
-const val = (s: string): number => {
+const val = (s0: string): number => {
+  let s = s0;
+  for (let m = /\(([^()]+)\)/.exec(s); m; m = /\(([^()]+)\)/.exec(s)) s = s.replace(m[0], String(val(m[1])));
   const t = s.trim().split(" "); let total = 0, sign = 1, term = N(t[0]);
   expect(Number.isFinite(term), s).toBe(true);
   for (let i = 1; i < t.length; i += 2) {
@@ -25,7 +27,8 @@ const val = (s: string): number => {
   }
   return total + sign * term;
 };
-const holds = (eq: string) => { const p = eq.split(" = "); return p.length === 2 && val(p[0]) === val(p[1]); };
+/** A number sentence with =, > or < (and parentheses) is true. */
+const holds = (eq: string) => { const r = / ([=<>]) /.exec(eq); if (!r) return false; const p = eq.split(r[0]); if (p.length !== 2) return false; const [x, y] = [val(p[0]), val(p[1])]; return r[1] === "=" ? x === y : r[1] === ">" ? x > y : x < y; };
 const fill = (eq: string, x: number) => eq.split("___").join(String(x));
 /** The products of a sentence "a × b = s": its two factors. */
 const factors = (eq: string) => { const m = /^(\d+) × (\d+) = (\d+)$/.exec(eq); return m ? [N(m[1]), N(m[2])] : null; };
@@ -310,12 +313,96 @@ function checkT2(q: Question): boolean | null {
   }
   return null;
 }
+/** Topic 3: Apply Properties: Multiplication Facts for 3, 4, 6, 7, 8. */
+function checkT3(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 230, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const isNum = (o: string) => /^\d+$/.test(o);
+  const missing = (eq: string) => { expect(eq.split("___").length, Q).toBe(2); return exactlyOne((o) => isNum(o) && holds(fill(eq, N(o)))); };
+  const arrIs = (r: number, c: number, t: string, cover = 0) => { const a = arrOf(p); thingIs(p, t); expect([a.r, a.c, a.cover]).toEqual([r, c, cover]); };
+  const grid = () => { const a = arrOf(p); expect(a.t).toBe("square"); return a; };
+  const fact = (o: string) => /^\d+ × \d+$/.test(o);
+  const R: [RegExp, (m: number[], w: string[]) => boolean][] = [
+    // ---- 3-1: the distributive property ----
+    [/^The array has (\d+) rows of (\d+) (\w+)\. Find the missing factor: (.+)$/, ([r, c], [, , t, eq]) => { arrIs(r, c, t); expect(eq.startsWith(`${r} × ${c} = `)).toBe(true); return missing(eq); }],
+    [/^Find the missing factor: (.+)$/, (_, [eq]) => missing(eq)],
+    [/^The array has (\d+) rows of (\d+) (\w+)\. Split it into (\d+) rows? and (\d+) rows?\. How many \3 are there\?$/, ([r, c, , a, b], [, , t]) => { arrIs(r, c, t); expect(a + b).toBe(r); return is(r * c); }],
+    [/^Which shows a way to break apart (\d+) × (\d+)\?$/, ([f, n]) => exactlyOne((o) => { const m = /^(\d+) × (\d+) \+ (\d+) × (\d+)$/.exec(o); return !!m && N(m[2]) === n && N(m[4]) === n && N(m[1]) + N(m[3]) === f; })],
+    [/^Use (\d+) × (\d+) \+ (\d+) × \2 to find (\d+) × \2\. What is \4 × \2\?$/, ([a, n, b, f]) => { expect(a + b).toBe(f); return is(f * n); }],
+    [/^What is (\d+) × (\d+) \+ (\d+) × (\d+)\?$/, ([a, b, c, d]) => is(a * b + c * d)],
+    [/^What is (\d+) × (\d+) − (\d+) × (\d+)\?$/, ([a, b, c, d]) => is(a * b - c * d)],
+    [/^Break apart (\d+) as 10 and (\d+) to find (\d+) × \1\. What is \3 × \1\?$/, ([n, o, f]) => { expect(n - 10).toBe(o); return is(f * n); }],
+    [/^(\w+) reads (\d+) pages each day\. \1 reads for (\d+) days one week and (\d+) days the next\. How many pages does \1 read\?$/, ([, p, a, b]) => is(p * (a + b))],
+    // ---- one factor at a time ----
+    [/^The array has (\d+) rows of (\d+) (\w+)\. Think of (\d+) rows? and (\d+) rows?\. What is \1 × \2\?$/, ([r, c, , a, b], [, , t]) => { arrIs(r, c, t); expect(a + b).toBe(r); return is(r * c); }],
+    [/^The array has (\d+) rows of (\d+) (\w+)\. Each row is (\d+) \3 and (\d+) \3\. What is \1 × \2\?$/, ([r, c, , a, b], [, , t]) => { arrIs(r, c, t); expect(a + b).toBe(c); return is(r * c); }],
+    [/^An? \w+ has (\d+) (\w+)\. How many \2 do (\d+) \w+ have\?$/, ([f, , k]) => is(f * k)],
+    [/^A week has 7 days\. How many days are in (\d+) weeks\?$/, ([k]) => is(7 * k)],
+    [/^(\d+) × (\d+) = (\d+)\. Use it to find (\d+) × \2\.$/, ([g, m, s, f]) => { expect(s).toBe(g * m); return is(f * m); }],
+    [/^5 × (\d+) = (\d+) and 2 × \1 = (\d+)\. Use them to find 7 × \1\.$/, ([m, a, b]) => { expect([a, b]).toEqual([5 * m, 2 * m]); return is(7 * m); }],
+    [/^An? (\w+) has (\d+) (\w+) and a (\w+) has (\d+)\. How many \3 do (\d+) \w+ and (\d+) \w+ have\?$/, ([, f, , , g, a, b]) => is(a * f + b * g)],
+    [/^Each table has 4 chairs\. There are (\d+) tables, and (\d+) chairs are empty\. How many children sit at the tables\?$/, ([k, j]) => is(4 * k - j)],
+    [/^A box holds 6 eggs\. \w+ has (\d+) full boxes and uses (\d+) eggs\. How many eggs are left\?$/, ([k, j]) => is(6 * k - j)],
+    [/^\w+ saves 7 dollars each week for (\d+) weeks, then spends (\d+) dollars\. How many dollars are left\?$/, ([k, j]) => is(7 * k - j)],
+    [/^You know (\d+) × (\d+) = (\d+)\. What is \1 × (\d+)\?$/, ([f, m, s, n]) => { expect([s, Math.abs(n - m)]).toEqual([f * m, 1]); return is(f * n); }],
+    // ---- facts ----
+    [/^Multiply: (\d+) × (\d+) = ___$/, ([a, b]) => is(a * b)],
+    [/^(\d+) trays hold (\d+) (\w+) each\. What is \1 × \2\?$/, ([k, n], [, , t]) => { const g = grpOf(p); thingIs(p, t); expect([g.k, g.n, g.equal]).toEqual([k, n, true]); return is(k * n); }],
+    [/^What number is missing\? (\d+) × (\d+) = (\d+), \1 × (\d+) = ___, \1 × (\d+) = (\d+)$/, ([f, a, pa, m, b, pb]) => { expect([pa, pb, m - a, b - m]).toEqual([f * a, f * b, 1, 1]); return is(f * m); }],
+    [/^(\d+) × (\d+) = (\d+)\. Which other fact also has a product of \3\?$/, ([a, b, s]) => { expect(s).toBe(a * b); return exactlyOne((o) => fact(o) && val(o) === s && bag(o.split(" × ").map(N)) !== bag([a, b])); }],
+    [/^How many more stickers are on (\d+) sheets of (\d+) than on (\d+) sheets of (\d+)\?$/, ([a, n, b, m]) => is(a * n - b * m)],
+    [/^\w+ buys (\d+) packs of (\d+) pens, then gives (\d+) pens to each of (\d+) friends\. How many pens does \w+ have left\?$/, ([a, n, g, k]) => is(a * n - g * k)],
+    [/^A box holds (\d+) crayons\. \w+ has (\d+) boxes and \w+ has (\d+) boxes\. How many more crayons does \w+ have than \w+\?$/, ([f, a, b]) => is(f * (a - b))],
+    [/^In a multiplication table, what number is where the row for (\d+) meets the column for (\d+)\?$/, ([a, b]) => is(a * b)],
+    // ---- true or false ----
+    [/^True or false\? (\d+) × (\d+) = (\d+)$/, ([a, b, s]) => exactlyOne((o) => o === (a * b === s ? "True" : `False, it is ${a * b}`))],
+    [/^Which number sentence is (true|false)\?/, (_, [w]) => exactlyOne((o) => holds(o) === (w === "true"))],
+    [/^Three of these facts are true\. Which fact is false\?$/, () => exactlyOne((o) => !holds(o))],
+    [/^Which comparison is true\?$/, () => exactlyOne((o) => /[<>]/.test(o) && holds(o))],
+    // ---- sorting ----
+    [/^Which fact belongs in the box "Product is (\d+)"\?$/, ([s]) => exactlyOne((o) => fact(o) && val(o) === s)],
+    [/^Three facts belong in the box "More than (\d+)"\. Which fact does not\?$/, ([t]) => { expect(opts.every((o) => fact(o) && val(o) !== t)).toBe(true); return exactlyOne((o) => val(o) < t); }],
+    [/^Which fact belongs in the box "From (\d+) to (\d+)"\?$/, ([lo, hi]) => exactlyOne((o) => fact(o) && val(o) >= lo && val(o) <= hi)],
+    [/^Put the facts in order from the least product to the greatest\. Which fact comes first\?$/, () => { const m = Math.min(...opts.map(val)); return exactlyOne((o) => val(o) === m); }],
+    [/^Which fact belongs in the box "Odd product"\?$/, () => exactlyOne((o) => fact(o) && val(o) % 2 === 1)],
+    [/^How many of these facts have a product of (\d+)\? (.+)$/, ([s], [, l]) => { const f = l.split(", "); expect(f.every(fact)).toBe(true); return is(f.filter((o) => val(o) === s).length); }],
+    // ---- missing factors ----
+    [/^\w+ puts (\d+) cards in (\d+) equal rows\. How many cards are in each row\?$/, ([s, f]) => { expect(s % f).toBe(0); return is(s / f); }],
+    [/^Tickets cost (\d+) dollars each\. (\w+) has (\d+) dollars and keeps (\d+) of them\. \2 spends the rest on tickets\. How many tickets does \2 buy\?$/, ([f, , t, k]) => { expect((t - k) % f).toBe(0); return is((t - k) / f); }],
+    // ---- three factors ----
+    [/^Which is equal to (.+)\?$/, (_, [e]) => exactlyOne((o) => val(o) === val(e))],
+    [/^Which is NOT equal to (.+)\?$/, (_, [e]) => exactlyOne((o) => val(o) !== val(e))],
+    [/^What is (\d+) × (\d+) × (\d+)\?( Multiply (\d+) × (\d+) first\.)?$/, ([a, b, c, , x, y]) => { if (!Number.isNaN(x)) expect(bag([x, y])).toBe(bag([a, c])); return is(a * b * c); }],
+    [/^What is (\d+) × \((\d+) × (\d+)\)\?$/, ([a, b, c]) => is(a * b * c)],
+    [/^Which product is the greatest\?$/, () => { const m = Math.max(...opts.map(val)); return exactlyOne((o) => val(o) === m); }],
+    [/^There are (\d+) shelves\. Each shelf has (\d+) boxes, and each box has (\d+) cups\. How many cups are there\?$/, ([a, b, c]) => is(a * b * c)],
+    [/^\w+ buys (\d+) packs of stickers\. Each pack has (\d+) rows of (\d+) stickers\. How many stickers does \w+ buy\?$/, ([a, b, c]) => is(a * b * c)],
+    [/^A bus has (\d+) rows\. Each row has 2 seats on each side of the aisle\. How many seats are on the bus\?$/, ([r]) => is(4 * r)],
+    [/^\w+ has (\d+) bags\. Each bag has (\d+) boxes of (\d+) crayons\. Which expression finds how many crayons there are\?$/, ([a, b, c]) => exactlyOne((o) => val(o) === a * b * c)],
+    [/^A crate holds (\d+) boxes of (\d+) apples\. \w+ has (\d+) crates, and (\d+) apples are bad\. How many good apples are there\?$/, ([a, b, k, j]) => is(k * a * b - j)],
+    [/^\w+ packs (\d+) muffins in boxes\. Each box has (\d+) rows of (\d+) muffins\. How many boxes does \w+ fill\?$/, ([s, a, b]) => { expect(s % (a * b)).toBe(0); return is(s / (a * b)); }],
+    // ---- grids ----
+    [/^Count the rows and the squares in each row\. How many squares are in the grid\?$/, () => { const g = grid(); expect(g.cover).toBe(0); return is(g.r * g.c); }],
+    [/^Which multiplication sentence does the grid show\?$/, () => { const g = grid(); return exactlyOne((o) => o === `${g.r} × ${g.c} = ${g.r * g.c}` || o === `${g.c} × ${g.r} = ${g.r * g.c}`); }],
+    [/^The grid has (\d+) rows of squares\. Some rows are under a card\. How many squares are in the whole grid\?$/, ([r]) => { const g = grid(); expect([g.r, g.cover > 0 && g.cover < r]).toEqual([r, true]); return is(g.r * g.c); }],
+    [/^The grid has (\d+) rows of (\d+) squares\. One more row is added\. How many squares are there now\?$/, ([r, c]) => { const g = grid(); expect([g.r, g.c, g.cover]).toEqual([r, c, 0]); return is((r + 1) * c); }],
+    [/^The grid has (\d+) rows of (\d+) squares\. Split it into (\d+) rows and (\d+) rows?\. How many squares are in the grid\?$/, ([r, c, a, b]) => { const g = grid(); expect([g.r, g.c, a + b]).toEqual([r, c, r]); return is(r * c); }],
+    [/^The grid has (\d+) squares, (\d+) in each row\. Some rows are under a card\. How many rows does the grid have\?$/, ([s, c]) => { const g = grid(); expect([g.c, g.r * g.c, g.cover > 0]).toEqual([c, s, true]); return is(s / c); }],
+  ];
+  for (const [re, f] of R) {
+    const m = re.exec(Q);
+    if (m) return f(m.slice(1).map((x) => (x === undefined ? NaN : N(x))), m.slice(1));
+  }
+  return null;
+}
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
+  if (id.startsWith("g3-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
   return false;
 }
 

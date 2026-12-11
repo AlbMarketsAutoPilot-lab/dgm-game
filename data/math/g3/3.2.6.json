@@ -1,0 +1,155 @@
+{
+  "id": "g3-3.2.6",
+  "number": "3.2.6",
+  "name": "Multiplication facts for 2, 3, 4, 5, and 10: find the missing factor",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing factors: 2, 3, 4, 5 and 10",
+      "text": "A missing factor is the number of groups or the size of each group. Count by the factor you know up to the product, or think of the fact. When both sides are products, work out the side you know first. If a number is added, take it away first. In money stories, take away what is kept, then find how many."
+    },
+    {
+      "heading": "Example",
+      "text": "___ × 4 = 48: it is 12. ___ × 3 = 4 × 12: 48 is 16 × 3, so 16. 5 × ___ + 2 = 62: take away 2, and 60 is 5 × 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing factor: 5 × ___ = 15",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is the product; the blank is a factor. 5 × 3 is half of 10 × 3: half of 30 is 15. So the missing factor is 3."
+            },
+            {
+              "option": "10",
+              "text": "Do not take 5 away from 15. 5 × 3 is half of 10 × 3: half of 30 is 15. So the missing factor is 3."
+            },
+            {
+              "option": "5",
+              "text": "5 is the factor you know. 5 × 3 is half of 10 × 3: half of 30 is 15. So the missing factor is 3."
+            }
+          ],
+          "right": "3. 5 × 3 is half of 10 × 3: half of 30 is 15. So the missing factor is 3.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing factor: 10 × ___ = 50",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is the product; the blank is a factor. 10 × 5 is 5 with a 0 after it: 50. So the missing factor is 5."
+            },
+            {
+              "option": "40",
+              "text": "Do not take 10 away from 50. 10 × 5 is 5 with a 0 after it: 50. So the missing factor is 5."
+            },
+            {
+              "option": "10",
+              "text": "10 is the factor you know. 10 × 5 is 5 with a 0 after it: 50. So the missing factor is 5."
+            }
+          ],
+          "right": "5. 10 × 5 is 5 with a 0 after it: 50. So the missing factor is 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea puts 30 cards in 3 equal rows. How many cards are in each row?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of rows. 3 × ___ = 30. 3 × 10 = 30, so 10."
+            },
+            {
+              "option": "27",
+              "text": "Make 3 equal rows; do not take 3 away. 3 × ___ = 30. 3 × 10 = 30, so 10."
+            },
+            {
+              "option": "11",
+              "text": "3 × 11 = 33. 3 × ___ = 30. 3 × 10 = 30, so 10."
+            }
+          ],
+          "right": "10. 3 × ___ = 30. 3 × 10 = 30, so 10.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: ___ × 4 = 3 × 8",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "24 is the product; the blank is a factor. 3 × 8 = 24, and 6 × 4 = 24 too."
+            },
+            {
+              "option": "8",
+              "text": "8 is a factor on the other side. 3 × 8 = 24, and 6 × 4 = 24 too."
+            },
+            {
+              "option": "7",
+              "text": "7 × 4 = 28. 3 × 8 = 24, and 6 × 4 = 24 too."
+            }
+          ],
+          "right": "6. 3 × 8 = 24, and 6 × 4 = 24 too.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing factor: 4 × ___ + 2 = 26",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number added, not the factor. 26 − 2 = 24, and 4 × 6 = 24."
+            },
+            {
+              "option": "5",
+              "text": "4 × 5 + 2 = 22. 26 − 2 = 24, and 4 × 6 = 24."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 26 − 2 = 24, and 4 × 6 = 24."
+            }
+          ],
+          "right": "6. 26 − 2 = 24, and 4 × 6 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tickets cost 2 dollars each. Ana has 10 dollars and keeps 4 of them. Ana spends the rest on tickets. How many tickets does Ana buy?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 tickets cost 4 dollars; 2 dollars are left over. 10 − 4 = 6 dollars for tickets. 3 × 2 = 6, so 3 tickets."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 10 − 4 = 6 dollars for tickets. 3 × 2 = 6, so 3 tickets."
+            },
+            {
+              "option": "6",
+              "text": "6 is the dollars spent, not the tickets. 10 − 4 = 6 dollars for tickets. 3 × 2 = 6, so 3 tickets."
+            }
+          ],
+          "right": "3. 10 − 4 = 6 dollars for tickets. 3 × 2 = 6, so 3 tickets.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

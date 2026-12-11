@@ -1,0 +1,149 @@
+{
+  "id": "g3-3.4.3",
+  "number": "3.4.3",
+  "name": "Multiplication facts for 6, 7, 8, and 9: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or false: 6, 7, 8 and 9",
+      "text": "A number sentence is true when both sides are worth the same. Work out each side. If a fact is false, say its right product. Changing the order of the factors keeps the product. Two different facts can have the same product. > means greater than and < means less than. Two products with the same factor can be joined: the other factors are added."
+    },
+    {
+      "heading": "Example",
+      "text": "7 × 12 = 84 is true. 8 × 12 = 94 is false: 8 × 12 = 96. 6 × 12 < 7 × 11 is true, because 72 < 77."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 8 × 3 = 27",
+          "answer": "False, it is 24",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "8 × 3 is not 27. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            },
+            {
+              "option": "False, it is 16",
+              "text": "It is false, but 8 × 3 is not 16. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            },
+            {
+              "option": "False, it is 32",
+              "text": "It is false, but 8 × 3 is not 32. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            }
+          ],
+          "right": "False, it is 24. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence is true? Think about the order of the factors.",
+          "answer": "7 × 9 = 9 × 7",
+          "wrong": [
+            {
+              "option": "7 × 9 = 9 + 7",
+              "text": "9 + 7 is 16, not 63. The order of the factors does not change the product: both are 63."
+            },
+            {
+              "option": "7 × 9 = 9 × 8",
+              "text": "9 × 8 is 72. The order of the factors does not change the product: both are 63."
+            },
+            {
+              "option": "7 × 9 = 8 × 7",
+              "text": "8 × 7 is 56. The order of the factors does not change the product: both are 63."
+            }
+          ],
+          "right": "7 × 9 = 9 × 7. The order of the factors does not change the product: both are 63."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these facts are true. Which fact is false?",
+          "answer": "7 × 6 = 49",
+          "wrong": [
+            {
+              "option": "7 × 4 = 28",
+              "text": "7 × 4 = 28 is true. 7 × 6 = 42, not 49."
+            },
+            {
+              "option": "7 × 2 = 14",
+              "text": "7 × 2 = 14 is true. 7 × 6 = 42, not 49."
+            },
+            {
+              "option": "9 × 4 = 36",
+              "text": "9 × 4 = 36 is true. 7 × 6 = 42, not 49."
+            }
+          ],
+          "right": "7 × 6 = 49. 7 × 6 = 42, not 49."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence is true? Work out both sides.",
+          "answer": "9 × 4 = 6 × 6",
+          "wrong": [
+            {
+              "option": "9 × 4 = 7 × 6",
+              "text": "9 × 4 = 36 but 7 × 6 = 42. 9 × 4 = 6 × 6: both are 36."
+            },
+            {
+              "option": "9 × 4 = 6 × 5",
+              "text": "9 × 4 = 36 but 6 × 5 = 30. 9 × 4 = 6 × 6: both are 36."
+            },
+            {
+              "option": "9 × 4 = 5 × 6",
+              "text": "9 × 4 = 36 but 5 × 6 = 30. 9 × 4 = 6 × 6: both are 36."
+            }
+          ],
+          "right": "9 × 4 = 6 × 6. Both are 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is true?",
+          "answer": "8 × 7 > 6 × 9",
+          "wrong": [
+            {
+              "option": "4 × 8 > 6 × 7",
+              "text": "It is false: 4 × 8 = 32 and 6 × 7 = 42, so 32 < 42."
+            },
+            {
+              "option": "6 × 2 > 2 × 8",
+              "text": "It is false: 6 × 2 = 12 and 2 × 8 = 16, so 12 < 16."
+            },
+            {
+              "option": "7 × 9 < 10 × 6",
+              "text": "It is false: 7 × 9 = 63 and 10 × 6 = 60, so 63 > 60."
+            }
+          ],
+          "right": "8 × 7 > 6 × 9. 8 × 7 = 56 and 6 × 9 = 54, so 56 > 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true? Think of breaking apart.",
+          "answer": "6 × 6 + 6 × 2 = 6 × 8",
+          "wrong": [
+            {
+              "option": "6 × 6 + 6 × 2 = 6 × 12",
+              "text": "Add 6 and 2; do not multiply them. 6 groups of 6 and 6 groups of 2 are 6 groups of 8: 36 + 12 = 48."
+            },
+            {
+              "option": "6 × 6 + 2 = 6 × 8",
+              "text": "The 2 must be multiplied by 6 too. 6 groups of 6 and 6 groups of 2 are 6 groups of 8: 36 + 12 = 48."
+            },
+            {
+              "option": "6 × 6 + 6 × 2 = 12 × 8",
+              "text": "There are 6 groups, not 12. 6 groups of 6 and 6 groups of 2 are 6 groups of 8: 36 + 12 = 48."
+            }
+          ],
+          "right": "6 × 6 + 6 × 2 = 6 × 8. 6 groups of 6 and 6 groups of 2 are 6 groups of 8: 36 + 12 = 48."
+        }
+      ]
+    }
+  ]
+}

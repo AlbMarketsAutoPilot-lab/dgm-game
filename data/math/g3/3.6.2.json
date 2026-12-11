@@ -1,0 +1,154 @@
+{
+  "id": "g3-3.6.2",
+  "number": "3.6.2",
+  "name": "Multiply three numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplying three numbers",
+      "text": "Multiply two of the numbers, then multiply the product by the third. Look for a 2 and a 5: together they make 10. Times 0 makes 0; times 1 keeps the number. To compare, work out each product."
+    },
+    {
+      "heading": "Example",
+      "text": "2 × 6 × 11: 2 × 6 = 12, then 12 × 11 = 132. 5 × 11 × 2 = 10 × 11 = 110. 11 × 1 × 12 = 132."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 3 × 2 × 3?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "6 × 3 is 18. 3 × 2 = 6, then 6 × 3 = 18."
+            },
+            {
+              "option": "19",
+              "text": "Too many by 1. 3 × 2 = 6, then 6 × 3 = 18."
+            },
+            {
+              "option": "20",
+              "text": "Too many by 2. 3 × 2 = 6, then 6 × 3 = 18."
+            }
+          ],
+          "right": "18. 3 × 2 = 6, then 6 × 3 = 18.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 9 × 1 × 4?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "× is not +. Times 1 keeps the number: 9 × 4 = 36."
+            },
+            {
+              "option": "32",
+              "text": "That is 8 × 4. Times 1 keeps the number: 9 × 4 = 36."
+            },
+            {
+              "option": "35",
+              "text": "Too few by 1. Times 1 keeps the number: 9 × 4 = 36."
+            }
+          ],
+          "right": "36. Times 1 keeps the number: 9 × 4 = 36.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 4 × 4 × 3?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "16 × 3 is 48. 4 × 4 = 16, then 16 × 3 = 48."
+            },
+            {
+              "option": "49",
+              "text": "Too many by 1. 4 × 4 = 16, then 16 × 3 = 48."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 2. 4 × 4 = 16, then 16 × 3 = 48."
+            }
+          ],
+          "right": "48. 4 × 4 = 16, then 16 × 3 = 48.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 5 × 9 × 2?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "× is not +. 5 × 2 = 10, and 10 × 9 = 90."
+            },
+            {
+              "option": "99",
+              "text": "5 × 2 is 10, not 11. 5 × 2 = 10, and 10 × 9 = 90."
+            },
+            {
+              "option": "91",
+              "text": "Too many by 1. 5 × 2 = 10, and 10 × 9 = 90."
+            }
+          ],
+          "right": "90. 5 × 2 = 10, and 10 × 9 = 90.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 5 × 3 × 5?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. 5 × 3 = 15, then 15 × 5 = 75."
+            },
+            {
+              "option": "20",
+              "text": "Multiply by 5 too. 5 × 3 = 15, then 15 × 5 = 75."
+            },
+            {
+              "option": "15",
+              "text": "Multiply by 5 too. 5 × 3 = 15, then 15 × 5 = 75."
+            }
+          ],
+          "right": "75. 5 × 3 = 15, then 15 × 5 = 75.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is the greatest?",
+          "answer": "5 × 4 × 5",
+          "wrong": [
+            {
+              "option": "4 × 5 × 2",
+              "text": "4 × 5 × 2 = 40, less than 100. Work out each product, then compare."
+            },
+            {
+              "option": "6 × 3 × 5",
+              "text": "6 × 3 × 5 = 90, less than 100. Work out each product, then compare."
+            },
+            {
+              "option": "2 × 3 × 4",
+              "text": "2 × 3 × 4 = 24, less than 100. Work out each product, then compare."
+            }
+          ],
+          "right": "5 × 4 × 5. 4 × 5 × 2 = 40, 5 × 4 × 5 = 100, 6 × 3 × 5 = 90, 2 × 3 × 4 = 24."
+        }
+      ]
+    }
+  ]
+}

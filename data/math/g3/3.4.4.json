@@ -1,0 +1,150 @@
+{
+  "id": "g3-3.4.4",
+  "number": "3.4.4",
+  "name": "Multiplication facts for 6, 7, 8, and 9: sorting",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sorting facts: 6, 7, 8 and 9",
+      "text": "To sort a fact into a box, work out its product first, then read the box: a product, more than a number, a range of numbers, or odd. A product is odd only when both factors are odd. To put facts in order, compare their products. To count the facts with one product, check each fact, the order of its factors included."
+    },
+    {
+      "heading": "Example",
+      "text": "6 × 20, 8 × 15 and 12 × 10 belong in the box \"Product is 120\". 7 × 11 = 77 is odd; 6 × 11 = 66 is even."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which fact belongs in the box \"Product is 24\"?",
+          "answer": "3 × 8",
+          "wrong": [
+            {
+              "option": "2 × 8",
+              "text": "2 × 8 = 16, not 24. 3 × 8 = 24."
+            },
+            {
+              "option": "4 × 8",
+              "text": "4 × 8 = 32, not 24. 3 × 8 = 24."
+            },
+            {
+              "option": "9 × 3",
+              "text": "9 × 3 = 27, not 24. 3 × 8 = 24."
+            }
+          ],
+          "right": "3 × 8. 3 × 8 = 24."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three facts belong in the box \"More than 20\". Which fact does not?",
+          "answer": "7 × 2",
+          "wrong": [
+            {
+              "option": "7 × 4",
+              "text": "7 × 4 = 28, more than 20: it belongs. 7 × 2 = 14, less than 20."
+            },
+            {
+              "option": "9 × 4",
+              "text": "9 × 4 = 36, more than 20: it belongs. 7 × 2 = 14, less than 20."
+            },
+            {
+              "option": "7 × 6",
+              "text": "7 × 6 = 42, more than 20: it belongs. 7 × 2 = 14, less than 20."
+            }
+          ],
+          "right": "7 × 2. 7 × 2 = 14, less than 20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fact belongs in the box \"From 20 to 29\"?",
+          "answer": "7 × 3",
+          "wrong": [
+            {
+              "option": "6 × 6",
+              "text": "6 × 6 = 36, more than the numbers in the box. 7 × 3 = 21."
+            },
+            {
+              "option": "2 × 8",
+              "text": "2 × 8 = 16, less than the numbers in the box. 7 × 3 = 21."
+            },
+            {
+              "option": "4 × 8",
+              "text": "4 × 8 = 32, more than the numbers in the box. 7 × 3 = 21."
+            }
+          ],
+          "right": "7 × 3. 7 × 3 = 21, from 20 to 29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put the facts in order from the least product to the greatest. Which fact comes first?",
+          "answer": "6 × 7",
+          "wrong": [
+            {
+              "option": "9 × 5",
+              "text": "9 × 5 = 45, more than 42. Work out each product: 6 × 7 = 42, 9 × 5 = 45, 7 × 7 = 49, 8 × 7 = 56."
+            },
+            {
+              "option": "7 × 7",
+              "text": "7 × 7 = 49, more than 42. Work out each product: 6 × 7 = 42, 9 × 5 = 45, 7 × 7 = 49, 8 × 7 = 56."
+            },
+            {
+              "option": "8 × 7",
+              "text": "8 × 7 = 56, more than 42. Work out each product: 6 × 7 = 42, 9 × 5 = 45, 7 × 7 = 49, 8 × 7 = 56."
+            }
+          ],
+          "right": "6 × 7. 6 × 7 = 42, 9 × 5 = 45, 7 × 7 = 49, 8 × 7 = 56."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fact belongs in the box \"Odd product\"?",
+          "answer": "7 × 3",
+          "wrong": [
+            {
+              "option": "6 × 4",
+              "text": "6 × 4 = 24, an even number. A product is odd only when both factors are odd."
+            },
+            {
+              "option": "6 × 6",
+              "text": "6 × 6 = 36, an even number. A product is odd only when both factors are odd."
+            },
+            {
+              "option": "3 × 8",
+              "text": "3 × 8 = 24, an even number. A product is odd only when both factors are odd."
+            }
+          ],
+          "right": "7 × 3. 7 × 3 = 21: odd × odd is odd."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these facts have a product of 36? 5 × 9, 8 × 4, 9 × 3, 8 × 5, 9 × 4, 4 × 9",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That counts the facts that do not. 9 × 4, 4 × 9: 2 facts have a product of 36."
+            },
+            {
+              "option": "3",
+              "text": "One fact too many. 9 × 4, 4 × 9: 2 facts have a product of 36."
+            },
+            {
+              "option": "6",
+              "text": "Not every fact has a product of 36. 9 × 4, 4 × 9: 2 facts have a product of 36."
+            }
+          ],
+          "right": "2. 9 × 4, 4 × 9: 2 facts have a product of 36.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "g3-3.1.2",
+  "number": "3.1.2",
+  "name": "Multiply using the distributive property",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplying by breaking apart",
+      "text": "To find a fact you do not know, break a factor into parts whose facts you know, often 5 and the rest, or 10 and the rest. Multiply each part, then add. When two parts make 10, the sum is the other factor times 10. In a story, days in two weeks or rows planted at two times are the two parts of one multiplication."
+    },
+    {
+      "heading": "Example",
+      "text": "11 × 13: 11 × 10 = 110 and 11 × 3 = 33, so 143. 11 × 4 + 11 × 6 = 11 × 10 = 110."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 6 rows of 8 mooncakes. Split it into 5 rows and 1 row. How many mooncakes are there?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "There are 6 rows, not 7. 5 × 8 + 1 × 8 = 40 + 8 = 48."
+            },
+            {
+              "option": "49",
+              "text": "Too many by 1. 5 × 8 + 1 × 8 = 40 + 8 = 48."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 2. 5 × 8 + 1 × 8 = 40 + 8 = 48."
+            }
+          ],
+          "right": "48. 5 × 8 + 1 × 8 = 40 + 8 = 48.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 6,
+            "cols": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows a way to break apart 9 × 4?",
+          "answer": "5 × 4 + 4 × 4",
+          "wrong": [
+            {
+              "option": "5 × 4 + 4",
+              "text": "The second part is 4 groups of 4, not 4. 9 is 5 and 4, so 9 × 4 = 5 × 4 + 4 × 4 = 20 + 16 = 36."
+            },
+            {
+              "option": "5 + 4 × 4",
+              "text": "The first part is 5 groups of 4, not 5. 9 is 5 and 4, so 9 × 4 = 5 × 4 + 4 × 4 = 20 + 16 = 36."
+            },
+            {
+              "option": "5 × 4 + 9 × 4",
+              "text": "5 and 9 make 14, not 9. 9 is 5 and 4, so 9 × 4 = 5 × 4 + 4 × 4 = 20 + 16 = 36."
+            }
+          ],
+          "right": "5 × 4 + 4 × 4. 9 is 5 and 4, so 9 × 4 = 5 × 4 + 4 × 4 = 20 + 16 = 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 4 × 6 + 4 × 6 to find 8 × 6. What is 8 × 6?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "That is 9 × 6. 4 × 6 = 24 and 4 × 6 = 24. 24 + 24 = 48."
+            },
+            {
+              "option": "49",
+              "text": "Too many by 1. 4 × 6 = 24 and 4 × 6 = 24. 24 + 24 = 48."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 2. 4 × 6 = 24 and 4 × 6 = 24. 24 + 24 = 48."
+            }
+          ],
+          "right": "48. 4 × 6 = 24 and 4 × 6 = 24. 24 + 24 = 48.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 6 × 7 + 6 × 3?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Add 6 × 3 too. 6 groups of 7 and 6 groups of 3 are 6 groups of 10: 6 × 10 = 60."
+            },
+            {
+              "option": "61",
+              "text": "Too many by 1. 6 groups of 7 and 6 groups of 3 are 6 groups of 10: 6 × 10 = 60."
+            },
+            {
+              "option": "62",
+              "text": "Too many by 2. 6 groups of 7 and 6 groups of 3 are 6 groups of 10: 6 × 10 = 60."
+            }
+          ],
+          "right": "60. 6 groups of 7 and 6 groups of 3 are 6 groups of 10: 6 × 10 = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Break apart 15 as 10 and 5 to find 3 × 15. What is 3 × 15?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "Add 3 × 5 too. 3 × 10 = 30 and 3 × 5 = 15. 30 + 15 = 45."
+            },
+            {
+              "option": "46",
+              "text": "Too many by 1. 3 × 10 = 30 and 3 × 5 = 15. 30 + 15 = 45."
+            },
+            {
+              "option": "47",
+              "text": "Too many by 2. 3 × 10 = 30 and 3 × 5 = 15. 30 + 15 = 45."
+            }
+          ],
+          "right": "45. 3 × 10 = 30 and 3 × 5 = 15. 30 + 15 = 45.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao reads 6 pages each day. Tao reads for 4 days one week and 2 days the next. How many pages does Tao read?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Add the second week too. 6 × 4 + 6 × 2 = 24 + 12 = 36, the same as 6 × 6."
+            },
+            {
+              "option": "12",
+              "text": "Add the first week too. 6 × 4 + 6 × 2 = 24 + 12 = 36, the same as 6 × 6."
+            },
+            {
+              "option": "42",
+              "text": "That is one day too many. 6 × 4 + 6 × 2 = 24 + 12 = 36, the same as 6 × 6."
+            }
+          ],
+          "right": "36. 6 × 4 + 6 × 2 = 24 + 12 = 36, the same as 6 × 6.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

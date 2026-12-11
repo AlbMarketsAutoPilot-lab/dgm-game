@@ -1,0 +1,161 @@
+{
+  "id": "g3-3.2.2",
+  "number": "3.2.2",
+  "name": "Multiply 4 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "4 as a factor",
+      "text": "4 × a number is the double of 2 × the number: double it, then double again. In an array of 4 rows, think of 2 rows and 2 rows. A dog has 4 legs and a table 4 chairs. Use a fact you know and add the groups that are missing. A missing factor: count by 4s up to the product, or use the fact you know. One more group of 4 adds 4 to the product, and one less group takes 4 away. In two-step stories, find the groups first, then add or take away."
+    },
+    {
+      "heading": "Example",
+      "text": "4 × 12: 2 × 12 is 24, and 24 doubled is 48. 4 × 13 is one 4 more: 52. 12 tables, 5 chairs empty: 48 take away 5 is 43 children."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 4 rows of 5 mooncakes. Think of 2 rows and 2 rows. What is 4 × 5?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only the first 2 rows. 2 × 5 + 2 × 5 = 10 + 10 = 20."
+            },
+            {
+              "option": "9",
+              "text": "× is not +. 2 × 5 + 2 × 5 = 10 + 10 = 20."
+            },
+            {
+              "option": "15",
+              "text": "That is 3 × 5, one row too few. 2 × 5 + 2 × 5 = 10 + 10 = 20."
+            }
+          ],
+          "right": "20. 2 × 5 + 2 × 5 = 10 + 10 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 4,
+            "cols": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A dog has 4 legs. How many legs do 7 dogs have?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the number of dogs. 7 groups of 4: 4 × 7 is the double of 2 × 7: 14 + 14 = 28."
+            },
+            {
+              "option": "11",
+              "text": "× is not +. 7 groups of 4: 4 × 7 is the double of 2 × 7: 14 + 14 = 28."
+            },
+            {
+              "option": "32",
+              "text": "That is 8 dogs. 7 groups of 4: 4 × 7 is the double of 2 × 7: 14 + 14 = 28."
+            }
+          ],
+          "right": "28. 7 groups of 4: 4 × 7 is the double of 2 × 7: 14 + 14 = 28.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 × 10 = 20. Use it to find 4 × 10.",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is 2 × 10, the fact you know. 4 is the double of 2: 20 + 20 = 40."
+            },
+            {
+              "option": "22",
+              "text": "Add 2 groups of 10, not 2. 4 is the double of 2: 20 + 20 = 40."
+            },
+            {
+              "option": "50",
+              "text": "That is 5 × 10. 4 is the double of 2: 20 + 20 = 40."
+            }
+          ],
+          "right": "40. 4 is the double of 2: 20 + 20 = 40.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 4 × ___ = 20",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the factor you know. 4 × 5 is the double of 2 × 5: 10 + 10 = 20. So the missing factor is 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 4 × 5 is the double of 2 × 5: 10 + 10 = 20. So the missing factor is 5."
+            },
+            {
+              "option": "20",
+              "text": "20 is the product; the blank is a factor. 4 × 5 is the double of 2 × 5: 10 + 10 = 20. So the missing factor is 5."
+            }
+          ],
+          "right": "5. 4 × 5 is the double of 2 × 5: 10 + 10 = 20. So the missing factor is 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each table has 4 chairs. There are 6 tables, and 7 chairs are empty. How many children sit at the tables?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Multiply first: 6 groups of 4. 6 × 4 = 24 chairs. 24 − 7 = 17."
+            },
+            {
+              "option": "16",
+              "text": "Too few by 1. 6 × 4 = 24 chairs. 24 − 7 = 17."
+            },
+            {
+              "option": "15",
+              "text": "Too few by 2. 6 × 4 = 24 chairs. 24 − 7 = 17."
+            }
+          ],
+          "right": "17. 6 × 4 = 24 chairs. 24 − 7 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You know 4 × 6 = 24. What is 4 × 7?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "The product changes by 4, not by 1. 4 × 7 is one 4 more than 4 × 6: 24 + 4 = 28."
+            },
+            {
+              "option": "24",
+              "text": "That is 4 × 6, the fact you know. 4 × 7 is one 4 more than 4 × 6: 24 + 4 = 28."
+            },
+            {
+              "option": "30",
+              "text": "That is 5 × 6. 4 × 7 is one 4 more than 4 × 6: 24 + 4 = 28."
+            }
+          ],
+          "right": "28. 4 × 7 is one 4 more than 4 × 6: 24 + 4 = 28.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
