@@ -1,0 +1,197 @@
+{
+  "id": "g3-12.5.1",
+  "number": "12.5.1",
+  "name": "Graph fractions greater than 1 on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions greater than 1",
+      "text": "A number line can go past 1. Each whole is cut into the same number of equal spaces. Count every space from 0: past 1, the top number is bigger than the bottom number. A whole number can be named as a fraction too: 1 is 5/5, 2 is 10/5."
+    },
+    {
+      "heading": "Example",
+      "text": "On a line cut into fifths, the point 2 spaces past 1 is 5 + 2 = 7 spaces from 0: **7/5**. 3 is 15/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction is at the red dot on the number line?",
+          "answer": "4/3",
+          "wrong": [
+            {
+              "option": "1/3",
+              "text": "That is the part past 1; count from 0. Each whole is 3 equal spaces of 1/3. The dot is 4 spaces from 0: 4/3."
+            },
+            {
+              "option": "4/6",
+              "text": "The bottom number counts the spaces of ONE whole: 3. Each whole is 3 equal spaces of 1/3. The dot is 4 spaces from 0: 4/3."
+            },
+            {
+              "option": "5/3",
+              "text": "0 is not a space. Each whole is 3 equal spaces of 1/3. The dot is 4 spaces from 0: 4/3."
+            }
+          ],
+          "right": "4/3. Each whole is 3 equal spaces of 1/3. The dot is 4 spaces from 0: 4/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 2,
+            "dot": 4
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point shows 7/4?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 3/4. 7/4 is 7 spaces of 1/4 from 0: 3/4 past 1."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is at 6/4. 7/4 is 7 spaces of 1/4 from 0: 3/4 past 1."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 2. 7/4 is 7 spaces of 1/4 from 0: 3/4 past 1."
+            }
+          ],
+          "right": "Point C. 7/4 is 7 spaces of 1/4 from 0: 3/4 past 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 2,
+            "pts": [
+              [
+                3,
+                "A"
+              ],
+              [
+                6,
+                "B"
+              ],
+              [
+                7,
+                "C"
+              ],
+              [
+                8,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many halves is it from 0 to the red dot?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count the spaces, not the ticks. Each whole is 2 halves. Count every space from 0 to the dot: 3."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 2. Each whole is 2 halves. Count every space from 0 to the dot: 3."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 3. Each whole is 2 halves. Count every space from 0 to the dot: 3."
+            }
+          ],
+          "right": "3. Each whole is 2 halves. Count every space from 0 to the dot: 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 2,
+            "to": 2,
+            "dot": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction names the number in the box?",
+          "answer": "9/3",
+          "wrong": [
+            {
+              "option": "3/3",
+              "text": "3 is the wholes, not the thirds. 3 wholes of 3 thirds each: 3 × 3 = 9 thirds, so 3 is 9/3."
+            },
+            {
+              "option": "8/3",
+              "text": "Count every space. 3 wholes of 3 thirds each: 3 × 3 = 9 thirds, so 3 is 9/3."
+            },
+            {
+              "option": "9/10",
+              "text": "3 wholes of 3 thirds each: 3 × 3 = 9 thirds, so 3 is 9/3."
+            }
+          ],
+          "right": "9/3. 3 wholes of 3 thirds each: 3 × 3 = 9 thirds, so 3 is 9/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 3,
+            "ask": 9
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What fraction is at the red dot on the number line?",
+          "answer": "5/2",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "That is the part past 2; count from 0. Each whole is 2 equal spaces of 1/2. The dot is 5 spaces from 0: 5/2."
+            },
+            {
+              "option": "5/6",
+              "text": "The bottom number counts the spaces of ONE whole: 2. Each whole is 2 equal spaces of 1/2. The dot is 5 spaces from 0: 5/2."
+            },
+            {
+              "option": "6/2",
+              "text": "0 is not a space. Each whole is 2 equal spaces of 1/2. The dot is 5 spaces from 0: 5/2."
+            }
+          ],
+          "right": "5/2. Each whole is 2 equal spaces of 1/2. The dot is 5 spaces from 0: 5/2.",
+          "pic": {
+            "kind": "fline",
+            "n": 2,
+            "to": 3,
+            "dot": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A point is 2/3 past 1 on a number line. Which fraction names it?",
+          "answer": "5/3",
+          "wrong": [
+            {
+              "option": "3/3",
+              "text": "1 is 3 thirds, not 1. 1 whole is 3 thirds, and 2 more: 3 + 2 = 5, so 5/3."
+            },
+            {
+              "option": "2/3",
+              "text": "That is only the part past 1. 1 whole is 3 thirds, and 2 more: 3 + 2 = 5, so 5/3."
+            },
+            {
+              "option": "1/3",
+              "text": "Go past 1, not back from it. 1 whole is 3 thirds, and 2 more: 3 + 2 = 5, so 5/3."
+            }
+          ],
+          "right": "5/3. 1 whole is 3 thirds, and 2 more: 3 + 2 = 5, so 5/3."
+        }
+      ]
+    }
+  ]
+}

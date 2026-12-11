@@ -1,0 +1,206 @@
+{
+  "id": "g3-12.4.4",
+  "number": "12.4.4",
+  "name": "Fractions of number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions of a number line",
+      "text": "A stretch of a number line is a fraction of the way from 0 to 1: count its equal spaces and the spaces of the whole. A stretch that does not start at 0: take its start from its end. The rest of the way is the whole minus the stretch."
+    },
+    {
+      "heading": "Example",
+      "text": "A line from 0 to 1 in 10 spaces, coloured from 0 to 7/10: that is 7/10 of the way, and 3/10 is left. From 2/10 to 9/10 is **7/10** long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction of the way from 0 to 1 is orange?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That is the rest. 0 to 1 is 3 equal spaces; the orange part covers 1: 1/3."
+            },
+            {
+              "option": "1/4",
+              "text": "Count the spaces, not the ticks. 0 to 1 is 3 equal spaces; the orange part covers 1: 1/3."
+            },
+            {
+              "option": "1/2",
+              "text": "The bottom number counts all the spaces. 0 to 1 is 3 equal spaces; the orange part covers 1: 1/3."
+            }
+          ],
+          "right": "1/3. 0 to 1 is 3 equal spaces; the orange part covers 1: 1/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 1,
+            "seg": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction of the way from 0 to 1 is NOT orange?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "That is the orange part. 0 to 1 is 4 equal spaces; the orange part covers 3, so 1 is not orange: 1/4."
+            },
+            {
+              "option": "1/5",
+              "text": "Count the spaces, not the ticks. 0 to 1 is 4 equal spaces; the orange part covers 3, so 1 is not orange: 1/4."
+            },
+            {
+              "option": "1/3",
+              "text": "The bottom number counts all the spaces. 0 to 1 is 4 equal spaces; the orange part covers 3, so 1 is not orange: 1/4."
+            }
+          ],
+          "right": "1/4. 0 to 1 is 4 equal spaces; the orange part covers 3, so 1 is not orange: 1/4.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1,
+            "seg": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What fraction of the way from 0 to 1 is orange?",
+          "answer": "2/8",
+          "wrong": [
+            {
+              "option": "6/8",
+              "text": "That is the rest. 0 to 1 is 8 equal spaces; the orange part covers 2: 2/8."
+            },
+            {
+              "option": "2/9",
+              "text": "Count the spaces, not the ticks. 0 to 1 is 8 equal spaces; the orange part covers 2: 2/8."
+            },
+            {
+              "option": "2/6",
+              "text": "The bottom number counts all the spaces. 0 to 1 is 8 equal spaces; the orange part covers 2: 2/8."
+            }
+          ],
+          "right": "2/8. 0 to 1 is 8 equal spaces; the orange part covers 2: 2/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "seg": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How long is the orange part, as a fraction of the way from 0 to 1?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "That is where it ends; it does not start at 0. The orange part starts at 3/6 and ends at 4/6: 4 − 3 = 1 space of 1/6, so 1/6."
+            },
+            {
+              "option": "3/6",
+              "text": "That is where it starts. The orange part starts at 3/6 and ends at 4/6: 4 − 3 = 1 space of 1/6, so 1/6."
+            },
+            {
+              "option": "2/6",
+              "text": "Count the spaces, not the ticks. The orange part starts at 3/6 and ends at 4/6: 4 − 3 = 1 space of 1/6, so 1/6."
+            }
+          ],
+          "right": "1/6. The orange part starts at 3/6 and ends at 4/6: 4 − 3 = 1 space of 1/6, so 1/6.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "seg": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A trail from 0 to 1 is 1 mile, cut into 8 equal parts. Ana has walked from 0 to the red dot. What fraction of the mile is still ahead?",
+          "answer": "7/8",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "That is the part walked. The mile is 8 equal parts; Ana walked 1, so 8 − 1 = 7 are ahead: 7/8."
+            },
+            {
+              "option": "7/1",
+              "text": "The bottom number counts all the parts. The mile is 8 equal parts; Ana walked 1, so 8 − 1 = 7 are ahead: 7/8."
+            },
+            {
+              "option": "7/9",
+              "text": "Count the spaces, not the ticks. The mile is 8 equal parts; Ana walked 1, so 8 − 1 = 7 are ahead: 7/8."
+            }
+          ],
+          "right": "7/8. The mile is 8 equal parts; Ana walked 1, so 8 − 1 = 7 are ahead: 7/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "dot": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The number line shows 1 mile. Mei walks from point A to point B. What fraction of a mile is that?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "That is from 0 to B. A is at 1/6 and B at 4/6: 4 − 1 = 3 spaces of 1/6, so 3/6 of a mile."
+            },
+            {
+              "option": "1/6",
+              "text": "That is from 0 to A. A is at 1/6 and B at 4/6: 4 − 1 = 3 spaces of 1/6, so 3/6 of a mile."
+            },
+            {
+              "option": "3/7",
+              "text": "Count the spaces, not the ticks. A is at 1/6 and B at 4/6: 4 − 1 = 3 spaces of 1/6, so 3/6 of a mile."
+            }
+          ],
+          "right": "3/6. A is at 1/6 and B at 4/6: 4 − 1 = 3 spaces of 1/6, so 3/6 of a mile.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "pts": [
+              [
+                1,
+                "A"
+              ],
+              [
+                4,
+                "B"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

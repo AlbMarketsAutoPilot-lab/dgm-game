@@ -1,0 +1,944 @@
+{
+  "id": "g3-12.1.3",
+  "number": "12.1.3",
+  "name": "Match unit fractions to models",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Unit fractions and models",
+      "text": "A unit fraction is 1 of the equal parts of a whole: 1/5 is 1 of 5 equal parts. The bottom number counts the equal parts, the top number the part shaded. The parts must be equal in area, or the fraction is wrong. If only one part is drawn, find how many parts like it fill the whole. If you know a part is 1/5, the whole is 5 parts like it."
+    },
+    {
+      "heading": "Example",
+      "text": "A strip of 10 squares with 2 shaded at one end: 5 parts of 2 squares fill it, so the shaded part is **1/5**. A piece of 7 squares that is 1/5 of a tray: the tray has 35 squares."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which unit fraction of the rectangle is shaded?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "Count every part, the shaded one too. 1 of 6 equal parts is shaded: 1/6."
+            },
+            {
+              "option": "6/1",
+              "text": "The numbers are swapped. 1 of 6 equal parts is shaded: 1/6."
+            },
+            {
+              "option": "1/7",
+              "text": "Count the parts again. 1 of 6 equal parts is shaded: 1/6."
+            }
+          ],
+          "right": "1/6. 1 of 6 equal parts is shaded: 1/6.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 8,
+              "h": 4,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.3333333333333333,
+                    0
+                  ],
+                  [
+                    1.3333333333333333,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    1.3333333333333333,
+                    0
+                  ],
+                  [
+                    2.6666666666666665,
+                    0
+                  ],
+                  [
+                    2.6666666666666665,
+                    4
+                  ],
+                  [
+                    1.3333333333333333,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    2.6666666666666665,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2.6666666666666665,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    5.333333333333333,
+                    0
+                  ],
+                  [
+                    5.333333333333333,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    5.333333333333333,
+                    0
+                  ],
+                  [
+                    6.666666666666667,
+                    0
+                  ],
+                  [
+                    6.666666666666667,
+                    4
+                  ],
+                  [
+                    5.333333333333333,
+                    4
+                  ]
+                ],
+                [
+                  [
+                    6.666666666666667,
+                    0
+                  ],
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    6.666666666666667,
+                    4
+                  ]
+                ]
+              ],
+              "shade": [
+                2
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which model shows 1/6 shaded?",
+          "answer": "the green model",
+          "wrong": [
+            {
+              "option": "the orange model",
+              "text": "It has 6 parts, but they are not equal."
+            },
+            {
+              "option": "the blue model",
+              "text": "It shows 5/6: 5 parts shaded."
+            },
+            {
+              "option": "the yellow model",
+              "text": "It shows 1/3: 3 equal parts."
+            }
+          ],
+          "right": "the green model. It has 6 equal parts and 1 is shaded: 1/6.",
+          "optionPics": {
+            "the green model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 3,
+                "grid": true,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                ],
+                "shade": [
+                  3
+                ],
+                "c": 1
+              }
+            },
+            "the orange model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 3,
+                "grid": true,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                ],
+                "shade": [
+                  4
+                ],
+                "c": 2
+              }
+            },
+            "the blue model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 3,
+                "grid": true,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                ],
+                "shade": [
+                  5,
+                  0,
+                  4,
+                  2,
+                  3
+                ],
+                "c": 0
+              }
+            },
+            "the yellow model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 8,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2.6666666666666665,
+                      0
+                    ],
+                    [
+                      2.6666666666666665,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      2.6666666666666665,
+                      0
+                    ],
+                    [
+                      5.333333333333333,
+                      0
+                    ],
+                    [
+                      5.333333333333333,
+                      4
+                    ],
+                    [
+                      2.6666666666666665,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      5.333333333333333,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      5.333333333333333,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Parts the same size as the shaded part would fill this rectangle. What unit fraction of the rectangle is shaded?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "2 is the squares in the part. The shaded part has 2 squares and the rectangle 12. 6 parts of 2 squares fill it, so the shaded part is 1/6."
+            },
+            {
+              "option": "1/12",
+              "text": "That is one square. The shaded part has 2 squares and the rectangle 12. 6 parts of 2 squares fill it, so the shaded part is 1/6."
+            },
+            {
+              "option": "1/7",
+              "text": "The shaded part has 2 squares and the rectangle 12. 6 parts of 2 squares fill it, so the shaded part is 1/6."
+            }
+          ],
+          "right": "1/6. The shaded part has 2 squares and the rectangle 12. 6 parts of 2 squares fill it, so the shaded part is 1/6.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 6,
+              "h": 2,
+              "grid": true,
+              "shade": [
+                0
+              ],
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar is 1 whole cut into equal parts. Which unit fraction is shaded?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "Count every part, the shaded one too. The bar is cut into 3 equal parts and 1 is shaded: 1/3."
+            },
+            {
+              "option": "3/1",
+              "text": "The numbers are swapped. The bar is cut into 3 equal parts and 1 is shaded: 1/3."
+            },
+            {
+              "option": "1/4",
+              "text": "Count the parts again. The bar is cut into 3 equal parts and 1 is shaded: 1/3."
+            }
+          ],
+          "right": "1/3. The bar is cut into 3 equal parts and 1 is shaded: 1/3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 1
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This shaded piece is 1/3 of a whole garden. How many squares is the whole garden?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Multiply, do not add. The whole is 3 pieces like this one: 3 × 4 = 12 squares."
+            },
+            {
+              "option": "4",
+              "text": "That is only the piece. The whole is 3 pieces like this one: 3 × 4 = 12 squares."
+            },
+            {
+              "option": "13",
+              "text": "Too many by 1. The whole is 3 pieces like this one: 3 × 4 = 12 squares."
+            }
+          ],
+          "right": "12. The whole is 3 pieces like this one: 3 × 4 = 12 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 2,
+              "h": 2,
+              "grid": true,
+              "shade": [
+                0
+              ],
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai says the shaded part is 1/6 of the rectangle. Is Kai right?",
+          "answer": "No: the parts are not equal",
+          "wrong": [
+            {
+              "option": "Yes: the 6 parts are equal",
+              "text": "Count the squares of each part. The parts have 3, 2, 2, 2, 1, 2 squares: not equal, so the shaded part is not 1/6."
+            },
+            {
+              "option": "No: it is 6/1",
+              "text": "The top number counts the shaded part. The parts have 3, 2, 2, 2, 1, 2 squares: not equal, so the shaded part is not 1/6."
+            },
+            {
+              "option": "No: it is 1/7",
+              "text": "There are 6 parts. The parts have 3, 2, 2, 2, 1, 2 squares: not equal, so the shaded part is not 1/6."
+            }
+          ],
+          "right": "No: the parts are not equal. The parts have 3, 2, 2, 2, 1, 2 squares: not equal, so the shaded part is not 1/6.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "rect",
+              "w": 4,
+              "h": 3,
+              "grid": true,
+              "parts": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "shade": [
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

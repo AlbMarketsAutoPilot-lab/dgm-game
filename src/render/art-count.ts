@@ -11,6 +11,7 @@ import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
+import { type FBar, fbar, type FLine, fline, flplot } from "./art-frac";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -88,7 +89,7 @@ export type CountPic =
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
-  | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[] }
+  | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[]; q?: boolean }
   | { kind: "tape"; unit: "in" | "cm"; from: number; to: number; items: { t: LenThing; from: number; len: number }[] }
   | { kind: "peri"; pts: [number, number][]; labels: string[]; c: number }
   | { kind: "nline"; from: number; to: number; start: number; steps: number[]; end?: boolean; askStep?: number }
@@ -127,7 +128,10 @@ export type CountPic =
   | ({ kind: "rlab" } & Rlab)
   | { kind: "pgraph"; rows: [string, number][]; key: number; t: Thing; ask?: number; keyHide?: boolean }
   | { kind: "sbars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
-  | { kind: "tally3"; rows: [string, number][] };
+  | { kind: "tally3"; rows: [string, number][] }
+  | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
+  | ({ kind: "fline" } & FLine)
+  | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -805,7 +809,7 @@ export function countPic(p: CountPic): string {
     case "scale": return scale(p.left, p.right, p.heavier);
     case "measure": return measure(p.t, p.n, p.unit, p.layout, p.upto);
     case "measure2": return measure2(p.items, p.unit);
-    case "ruler": return ruler(p.unit, p.to, p.items);
+    case "ruler": return ruler(p.unit, p.to, p.items, !!p.q);
     case "tape": return tape(p.unit, p.from, p.to, p.items);
     case "peri": return peri(p.pts, p.labels, p.c);
     case "nline": return nline(p.from, p.to, p.start, p.steps, !!p.end, p.askStep);
@@ -845,5 +849,8 @@ export function countPic(p: CountPic): string {
     case "pgraph": return pgraph(p.rows, p.key, p.t, p.ask, !!p.keyHide);
     case "sbars": return sbars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
     case "tally3": return tally3(p.rows);
+    case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
+    case "fline": return fline(p);
+    case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss);
   }
 }

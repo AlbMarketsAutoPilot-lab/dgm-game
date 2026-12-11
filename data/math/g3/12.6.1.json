@@ -1,0 +1,241 @@
+{
+  "id": "g3-12.6.1",
+  "number": "12.6.1",
+  "name": "Measure using an inch ruler: nearest 1/2 inch",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measuring to the nearest half inch",
+      "text": "An inch ruler has a mark halfway between the whole numbers: the half inch. Put the end of the thing at 0, or take its start from its end. Find the mark nearest its other end: a whole number or a half past it. Read the whole number before it, then the half."
+    },
+    {
+      "heading": "Example",
+      "text": "A ribbon from 0 that ends just before the half mark past 7 is **7 1/2 inches** long. A crayon from 1 to 8 1/2 is 7 1/2 inches."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the chopstick?",
+          "answer": "3 1/2 inches",
+          "wrong": [
+            {
+              "option": "4 inches",
+              "text": "One mark too far. Each inch has 2 equal parts; the end is nearest the mark 3 1/2."
+            },
+            {
+              "option": "3 inches",
+              "text": "One mark too short. Each inch has 2 equal parts; the end is nearest the mark 3 1/2."
+            },
+            {
+              "option": "7 inches",
+              "text": "Those are halves, not inches. Each inch has 2 equal parts; the end is nearest the mark 3 1/2."
+            }
+          ],
+          "right": "3 1/2 inches. Each inch has 2 equal parts; the end is nearest the mark 3 1/2.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 4,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 3.5
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To the nearest 1/2 inch, how long is the chopstick?",
+          "answer": "2 1/2 inches",
+          "wrong": [
+            {
+              "option": "3 inches",
+              "text": "One mark too far. Each inch has 2 equal parts; the end is nearest the mark 2 1/2."
+            },
+            {
+              "option": "2 inches",
+              "text": "One mark too short. Each inch has 2 equal parts; the end is nearest the mark 2 1/2."
+            },
+            {
+              "option": "5 inches",
+              "text": "Those are halves, not inches. Each inch has 2 equal parts; the end is nearest the mark 2 1/2."
+            }
+          ],
+          "right": "2 1/2 inches. Each inch has 2 equal parts; the end is nearest the mark 2 1/2.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 4,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 2.61
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To the nearest 1/2 inch, how long is the ribbon?",
+          "answer": "1 1/2 inches",
+          "wrong": [
+            {
+              "option": "2 1/2 inches",
+              "text": "That is where the end is; it starts at 1. The ribbon starts at 1, not at 0. Each inch has 2 equal parts; the end is nearest the mark 2 1/2, so it is 1 1/2."
+            },
+            {
+              "option": "2 inches",
+              "text": "One mark too far. The ribbon starts at 1, not at 0. Each inch has 2 equal parts; the end is nearest the mark 2 1/2, so it is 1 1/2."
+            },
+            {
+              "option": "1 inch",
+              "text": "One mark too short. The ribbon starts at 1, not at 0. Each inch has 2 equal parts; the end is nearest the mark 2 1/2, so it is 1 1/2."
+            }
+          ],
+          "right": "1 1/2 inches. The ribbon starts at 1, not at 0. Each inch has 2 equal parts; the end is nearest the mark 2 1/2, so it is 1 1/2.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 4,
+            "items": [
+              {
+                "t": "ribbon",
+                "from": 1,
+                "len": 1.39
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which thing is 1 1/2 inches long, to the nearest 1/2 inch?",
+          "answer": "the chopstick",
+          "wrong": [
+            {
+              "option": "the paintbrush",
+              "text": "To the nearest 1/2 inch: the chopstick is 1 1/2 inches, the paintbrush is 2 1/2 inches, the ribbon is 3 1/2 inches."
+            },
+            {
+              "option": "the ribbon",
+              "text": "To the nearest 1/2 inch: the chopstick is 1 1/2 inches, the paintbrush is 2 1/2 inches, the ribbon is 3 1/2 inches."
+            },
+            {
+              "option": "the pencil",
+              "text": "There is no pencil over the ruler. To the nearest 1/2 inch: the chopstick is 1 1/2 inches, the paintbrush is 2 1/2 inches, the ribbon is 3 1/2 inches."
+            }
+          ],
+          "right": "the chopstick. To the nearest 1/2 inch: the chopstick is 1 1/2 inches, the paintbrush is 2 1/2 inches, the ribbon is 3 1/2 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 4,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 1.6
+              },
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 2.37
+              },
+              {
+                "t": "ribbon",
+                "from": 0,
+                "len": 3.64
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To the nearest 1/2 inch, how much longer is the pencil than the paintbrush?",
+          "answer": "1 1/2 inches",
+          "wrong": [
+            {
+              "option": "4 1/2 inches",
+              "text": "That is the pencil's length. The pencil is 4 1/2 inches and the paintbrush 3 inches: count the 1/2 inch marks between them, 3, which is 1 1/2 inches."
+            },
+            {
+              "option": "2 inches",
+              "text": "The pencil is 4 1/2 inches and the paintbrush 3 inches: count the 1/2 inch marks between them, 3, which is 1 1/2 inches."
+            },
+            {
+              "option": "1 inch",
+              "text": "The pencil is 4 1/2 inches and the paintbrush 3 inches: count the 1/2 inch marks between them, 3, which is 1 1/2 inches."
+            }
+          ],
+          "right": "1 1/2 inches. The pencil is 4 1/2 inches and the paintbrush 3 inches: count the 1/2 inch marks between them, 3, which is 1 1/2 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 5,
+            "items": [
+              {
+                "t": "pencil",
+                "from": 0,
+                "len": 4.4
+              },
+              {
+                "t": "paintbrush",
+                "from": 0,
+                "len": 2.88
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai lays the chopstick and the crayon end to end. How long are they together?",
+          "answer": "3 inches",
+          "wrong": [
+            {
+              "option": "1 1/2 inches",
+              "text": "That is the chopstick only. The chopstick is 1 1/2 inches and the crayon 1 1/2 inches; end to end: 3 inches."
+            },
+            {
+              "option": "2 inches",
+              "text": "Add the parts past the whole numbers too. The chopstick is 1 1/2 inches and the crayon 1 1/2 inches; end to end: 3 inches."
+            },
+            {
+              "option": "3 1/2 inches",
+              "text": "The chopstick is 1 1/2 inches and the crayon 1 1/2 inches; end to end: 3 inches."
+            }
+          ],
+          "right": "3 inches. The chopstick is 1 1/2 inches and the crayon 1 1/2 inches; end to end: 3 inches.",
+          "pic": {
+            "kind": "ruler",
+            "unit": "in",
+            "to": 2,
+            "items": [
+              {
+                "t": "chopstick",
+                "from": 0,
+                "len": 1.5
+              },
+              {
+                "t": "crayon",
+                "from": 0,
+                "len": 1.5
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

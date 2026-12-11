@@ -1,0 +1,96 @@
+// Math mode M9 (Grade 3 Topic 12 "Understand Fractions as Numbers"): fraction models drawn from the question's numbers,
+// so the test can read every number back:
+// - fbar: fraction bars, each the same length (one whole) cut into n equal parts, the first k shaded from the left; the
+//   unit fraction written in each part (`lab`), a whole bar marked 1 on top (`one`);
+// - fline: a number line from 0 to `to` wholes, each whole cut into n equal parts (a tick for every part, the wholes
+//   taller and numbered), fractions written under some ticks (`labs`), letters over some ticks (`pts`), a red dot
+//   (`dot`), a coloured stretch from tick a to tick b (`seg`), a red question mark under a tick (`ask`), hops of one part
+//   each from 0 (`hops`);
+// - flplot: a line plot of lengths in halves or fourths of an inch, an X for each thing over its length, the X's of
+//   `miss` rubbed out (a red question mark).
+// Fractions in a picture are written stacked (top number over the bottom number), as in a book.
+import { C, INK, S, S2 } from "./art-kit";
+
+const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+const svg = (W: number, H: number, label: string, s: string) => `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+const f2 = (n: number) => n.toFixed(2);
+const txt = (x: number, y: number, t: string | number, size = 16, fill = INK, anchor = "middle") => `<text x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
+const ask = (x: number, y: number, r = 13): string => `<rect x="${f2(x - r)}" y="${f2(y - r)}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + r * 0.55, "?", r * 1.5, C.red)}`;
+/** A stacked fraction k/n centred on x, its bar at y. */
+const frac = (x: number, y: number, k: number, n: number, size = 14, fill = INK) => {
+  const w = size * (Math.max(String(k).length, String(n).length) * 0.62 + 0.3);
+  return txt(x, y - size * 0.22, k, size, fill) + `<path d="M${f2(x - w / 2)} ${f2(y)}H${f2(x + w / 2)}" stroke="${fill}" stroke-width="1.6"/>` + txt(x, y + size * 0.92, n, size, fill);
+};
+/** A whole number, a fraction, or a whole number and a fraction (2 1/4), centred on x, the fraction's bar at y. */
+function mixed(x: number, y: number, t: number, q: number, size = 14): string {
+  const w = Math.floor(t / q), r = t % q, g = gcd(r, q);
+  if (!r) return txt(x, y + size * 0.4, w, size * 1.35);
+  if (!w) return frac(x, y, r / g, q / g, size);
+  return txt(x - size * 0.55, y + size * 0.4, w, size * 1.35) + frac(x + size * 0.45, y, r / g, q / g, size * 0.85);
+}
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/** "2 1/4" in words for the label. */
+export const mixedText = (t: number, q: number) => { const w = Math.floor(t / q), r = t % q, g = gcd(r, q); return r ? `${w ? `${w} ` : ""}${r / g}/${q / g}` : String(w); };
+const SHADE = [["#5b8fd9", "#3d6db3"], ["#6fb352", "#4e8c38"], ["#e8862f", "#b8641c"], ["#e8607f", "#b03d5a"]];
+
+export type FBar = { n: number; k: number; lab?: boolean };
+/** Fraction bars of the same length, one under the other; `one`: a whole bar marked 1 on top. */
+export function fbar(bars: FBar[], one = false, c = 0): string {
+  const single = bars.length === 1 && !one, L = single && !bars[0].lab ? 200 : 300, bh = single ? 58 : 40, gap = 10, x0 = 14, y0 = 14, rows = bars.length + (one ? 1 : 0), W = L + 2 * x0, H = y0 * 2 + rows * bh + (rows - 1) * gap;
+  const fill = SHADE[((c % 4) + 4) % 4][0];
+  let s = card(W, H), y = y0;
+  if (one) { s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="#f6dc8c" ${S2}/>` + txt(x0 + L / 2, y + bh * 0.68, 1, 20); y += bh + gap; }
+  for (const b of bars) {
+    const u = L / b.n;
+    for (let i = 0; i < b.n; i++) {
+      const on = i < b.k;
+      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+      if (b.lab) s += frac(x0 + (i + 0.5) * u, y + bh / 2, 1, b.n, single ? 17 : 13, on ? "#ffffff" : INK);
+    }
+    s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="none" ${S}/>`;
+    y += bh + gap;
+  }
+  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded`).join("; ")}.`;
+  return svg(W, H, label, s);
+}
+
+export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number };
+/** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
+export function fline(p: FLine): string {
+  const T = p.n * p.to, u = Math.max(24, Math.min(60, 360 / T)), x0 = 26, W = x0 * 2 + T * u, top = p.hops ? 40 : p.pts?.length ? 30 : 16, y = top + 14, H = y + 58;
+  const X = (t: number) => x0 + t * u;
+  let s = card(W, H);
+  if (p.seg) s += `<path d="M${f2(X(p.seg[0]))} ${y}H${f2(X(p.seg[1]))}" stroke="#f2a23a" stroke-width="9" stroke-linecap="butt" opacity=".9"/>`;
+  s += `<path d="M10 ${y}H${W - 10}M18 ${y - 6}l-8 6l8 6M${W - 18} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let t = 0; t <= T; t++) {
+    const whole = t % p.n === 0;
+    s += `<path d="M${f2(X(t))} ${y - (whole ? 10 : 7)}V${y + (whole ? 10 : 7)}" stroke="${INK}" stroke-width="${whole ? 2.4 : 1.6}"/>`;
+    if (t === p.ask) s += ask(X(t), y + 30);
+    else if (whole) s += txt(X(t), y + 36, t / p.n, 20);
+    else if (p.labs?.includes(t)) s += frac(X(t), y + 28, t, p.n, 13);
+  }
+  if (p.hops) for (let i = 0; i < p.hops; i++) s += `<path d="M${f2(X(i) + 2)} ${y - 4}Q${f2(X(i + 0.5))} ${y - 30} ${f2(X(i + 1) - 2)} ${y - 4}" fill="none" stroke="#5b8fd9" stroke-width="2.2"/><path d="M${f2(X(i + 1) - 2)} ${y - 4}l-7 -4M${f2(X(i + 1) - 2)} ${y - 4}l-2 -8" stroke="#5b8fd9" stroke-width="2.2" stroke-linecap="round"/>`;
+  for (const [t, l] of p.pts ?? []) s += `<circle cx="${f2(X(t))}" cy="${y}" r="5.5" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(t), y - 14, l, 17, "#3d6db3");
+  if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="7.5" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
+  const at = (t: number) => mixedText(t, p.n);
+  const label = `A number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} hops from 0` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
+  return svg(W, H, label, s);
+}
+
+/** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length
+ * from + i; `miss`: that length's X's rubbed out and a red question mark over it. */
+export function flplot(q: number, from: number, to: number, xs: number[], miss?: number): string {
+  const span = to - from, u = q === 2 ? 52 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + 48, xe = x0 + span * u + 22, W = xe + 70;
+  const x = (t: number) => x0 + (t - from) * u;
+  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + txt(xe + 6, y + 30, "inches", 18, INK, "start");
+  for (let t = from; t <= to; t++) {
+    s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + 24, t, q, 13);
+    if (t === miss) { s += ask(x(t), y - 24); continue; }
+    for (let j = 0; j < (xs[t - from] ?? 0); j++) {
+      const cy = y - 17 - j * step, r = 6.5;
+      s += `<path d="M${x(t) - r} ${cy - r}L${x(t) + r} ${cy + r}M${x(t) + r} ${cy - r}L${x(t) - r} ${cy + r}" stroke="#2f5a9e" stroke-width="3.4" stroke-linecap="round"/>`;
+    }
+  }
+  const label = `A line plot of lengths in inches from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
+  return svg(W, H, label, s);
+}

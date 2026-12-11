@@ -1,0 +1,401 @@
+{
+  "id": "g3-12.2.5",
+  "number": "12.2.5",
+  "name": "Show fractions: fraction bars",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Showing fractions with bars",
+      "text": "To show a fraction on a bar, cut it into as many equal parts as the bottom number and shade from the left as many as the top number. The rest of the bar is the white part. Shading more parts adds to the top number. Cutting every part in half doubles the number of parts."
+    },
+    {
+      "heading": "Example",
+      "text": "To show 4/5, a bar of 5 parts gets **4 parts shaded**. Then 1/5 white is the rest. A bar in fifths with each part cut in half has 10 parts."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which bar shows 3/4 shaded?",
+          "answer": "the orange bar",
+          "wrong": [
+            {
+              "option": "the blue bar",
+              "text": "It has 8 parts: it shows 3/8."
+            },
+            {
+              "option": "the green bar",
+              "text": "It shows 1/4: that is the white part."
+            },
+            {
+              "option": "the pink bar",
+              "text": "It shows 2/4 shaded."
+            }
+          ],
+          "right": "the orange bar. 4 equal parts with 3 shaded: 3/4.",
+          "optionPics": {
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 3
+                }
+              ],
+              "c": 2
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 3
+                }
+              ],
+              "c": 0
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 1
+                }
+              ],
+              "c": 1
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 2
+                }
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which bar shows 1/8 shaded?",
+          "answer": "the pink bar",
+          "wrong": [
+            {
+              "option": "the green bar",
+              "text": "It shows 7/8 shaded."
+            },
+            {
+              "option": "the orange bar",
+              "text": "It shows 1/4 shaded."
+            },
+            {
+              "option": "the blue bar",
+              "text": "It shows 1/2 shaded."
+            }
+          ],
+          "right": "the pink bar. 8 equal parts with 1 shaded: 1/8.",
+          "optionPics": {
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 1
+                }
+              ],
+              "c": 3
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 7
+                }
+              ],
+              "c": 1
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 1
+                }
+              ],
+              "c": 2
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 2,
+                  "k": 1
+                }
+              ],
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which bar shows 4/6 NOT shaded?",
+          "answer": "the pink bar",
+          "wrong": [
+            {
+              "option": "the orange bar",
+              "text": "It has 4/6 shaded, not white."
+            },
+            {
+              "option": "the green bar",
+              "text": "It has 5 parts white."
+            },
+            {
+              "option": "the blue bar",
+              "text": "It has 8 parts, not 6."
+            }
+          ],
+          "right": "the pink bar. 6 − 4 = 2 parts shaded, so 4 of 6 are white: 4/6.",
+          "optionPics": {
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 2
+                }
+              ],
+              "c": 3
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 4
+                }
+              ],
+              "c": 2
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 1
+                }
+              ],
+              "c": 1
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 4
+                }
+              ],
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai shaded 3/8 of a bar. Mei shades the rest of the same bar. Which bar shows Mei's part shaded?",
+          "answer": "the blue bar",
+          "wrong": [
+            {
+              "option": "the green bar",
+              "text": "It has 6 parts, not 8."
+            },
+            {
+              "option": "the pink bar",
+              "text": "That is Kai's part."
+            },
+            {
+              "option": "the orange bar",
+              "text": "It has 6 parts shaded."
+            }
+          ],
+          "right": "the blue bar. The rest is 8 − 3 = 5 of the 8 parts: 5/8.",
+          "optionPics": {
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 5
+                }
+              ],
+              "c": 0
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 5
+                }
+              ],
+              "c": 1
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 3
+                }
+              ],
+              "c": 3
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 6
+                }
+              ],
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei shaded 3/8 of a bar, then 2/8 more. Which bar shows it now?",
+          "answer": "the green bar",
+          "wrong": [
+            {
+              "option": "the orange bar",
+              "text": "It shows only the first 3/8."
+            },
+            {
+              "option": "the blue bar",
+              "text": "Count the shaded parts again."
+            },
+            {
+              "option": "the pink bar",
+              "text": "It shows only the 2/8 more."
+            }
+          ],
+          "right": "the green bar. 3 parts and 2 more: 5 of the 8 parts, 5/8.",
+          "optionPics": {
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 5
+                }
+              ],
+              "c": 1
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 3
+                }
+              ],
+              "c": 2
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 6
+                }
+              ],
+              "c": 0
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 2
+                }
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea cuts a bar into halves, then cuts each part in half, and shades 3 of the small parts. Which bar shows it?",
+          "answer": "the orange bar",
+          "wrong": [
+            {
+              "option": "the pink bar",
+              "text": "It forgot the cuts in half: 2 parts."
+            },
+            {
+              "option": "the blue bar",
+              "text": "Each part was cut in 2: 2 × 2 = 4 parts."
+            },
+            {
+              "option": "the green bar",
+              "text": "It shows 1 parts shaded."
+            }
+          ],
+          "right": "the orange bar. 2 parts each cut in 2 make 4 equal parts; 3 shaded: 3/4.",
+          "optionPics": {
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 3
+                }
+              ],
+              "c": 2
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 2,
+                  "k": 2
+                }
+              ],
+              "c": 3
+            },
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 3,
+                  "k": 3
+                }
+              ],
+              "c": 0
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 1
+                }
+              ],
+              "c": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

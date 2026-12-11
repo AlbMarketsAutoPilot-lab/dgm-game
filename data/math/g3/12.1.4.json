@@ -1,0 +1,600 @@
+{
+  "id": "g3-12.1.4",
+  "number": "12.1.4",
+  "name": "Unit fractions: modeling word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Unit fractions in stories",
+      "text": "A story about sharing is a model of equal parts. Count everyone who shares, the one telling the story too: that is the bottom number. One piece of the whole is the unit fraction. The same whole cut into more pieces has smaller pieces: 1/10 is less than 1/5."
+    },
+    {
+      "heading": "Example",
+      "text": "A cake cut into 10 equal pieces with 1 eaten: **1/10** is eaten. 3 boys and 2 girls share a cake: 5 children, so each gets 1/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam cuts a pizza into 6 equal pieces and eats 1 piece. Which model shows the part Sam eats?",
+          "answer": "the purple model",
+          "wrong": [
+            {
+              "option": "the blue model",
+              "text": "Its parts are not equal."
+            },
+            {
+              "option": "the pink model",
+              "text": "It shows the 5 pieces left, not the piece eaten."
+            },
+            {
+              "option": "the green model",
+              "text": "It shows 1/8: 8 pieces."
+            }
+          ],
+          "right": "the purple model. It has 6 equal parts and 1 is shaded: 1/6.",
+          "optionPics": {
+            "the purple model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 3,
+                "grid": true,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                ],
+                "shade": [
+                  4
+                ],
+                "c": 5
+              }
+            },
+            "the blue model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 4,
+                "h": 3,
+                "grid": true,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      4,
+                      3
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                ],
+                "shade": [
+                  4
+                ],
+                "c": 0
+              }
+            },
+            "the pink model": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -30
+                  ],
+                  [
+                    -30,
+                    30
+                  ],
+                  [
+                    30,
+                    90
+                  ],
+                  [
+                    90,
+                    150
+                  ],
+                  [
+                    150,
+                    210
+                  ],
+                  [
+                    210,
+                    270
+                  ]
+                ],
+                "shade": [
+                  1,
+                  4,
+                  3,
+                  5,
+                  2
+                ],
+                "c": 4
+              }
+            },
+            "the green model": {
+              "kind": "share",
+              "s": {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -45
+                  ],
+                  [
+                    -45,
+                    0
+                  ],
+                  [
+                    0,
+                    45
+                  ],
+                  [
+                    45,
+                    90
+                  ],
+                  [
+                    90,
+                    135
+                  ],
+                  [
+                    135,
+                    180
+                  ],
+                  [
+                    180,
+                    225
+                  ],
+                  [
+                    225,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei cut this pizza into equal pieces and ate the dashed piece. What fraction of the pizza did Mei eat?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "Count the eaten piece too. The pizza has 6 equal pieces and 1 is eaten: 1/6."
+            },
+            {
+              "option": "5/6",
+              "text": "That is the part left. The pizza has 6 equal pieces and 1 is eaten: 1/6."
+            },
+            {
+              "option": "6/1",
+              "text": "The numbers are swapped. The pizza has 6 equal pieces and 1 is eaten: 1/6."
+            }
+          ],
+          "right": "1/6. The pizza has 6 equal pieces and 1 is eaten: 1/6.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  -30
+                ],
+                [
+                  -30,
+                  30
+                ],
+                [
+                  30,
+                  90
+                ],
+                [
+                  90,
+                  150
+                ],
+                [
+                  150,
+                  210
+                ],
+                [
+                  210,
+                  270
+                ]
+              ],
+              "look": "pizza",
+              "gone": [
+                4
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 girls and 1 boy share a pizza equally. Each gets 1 piece. What fraction of the pizza does each child get?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "1/3",
+              "text": "Count the boys too. 3 + 1 = 4 children, so the pizza is cut into 4 equal pieces: each gets 1/4."
+            },
+            {
+              "option": "1/1",
+              "text": "Count the girls too. 3 + 1 = 4 children, so the pizza is cut into 4 equal pieces: each gets 1/4."
+            },
+            {
+              "option": "3/1",
+              "text": "3 + 1 = 4 children, so the pizza is cut into 4 equal pieces: each gets 1/4."
+            }
+          ],
+          "right": "1/4. 3 + 1 = 4 children, so the pizza is cut into 4 equal pieces: each gets 1/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A pie was cut into equal pieces. After lunch only 1 piece is left. What fraction of the pie is left?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "That is the part eaten. 4 equal pieces and only 1 is left: 1/4."
+            },
+            {
+              "option": "1/3",
+              "text": "Count the eaten pieces too. 4 equal pieces and only 1 is left: 1/4."
+            },
+            {
+              "option": "4/1",
+              "text": "The numbers are swapped. 4 equal pieces and only 1 is left: 1/4."
+            }
+          ],
+          "right": "1/4. 4 equal pieces and only 1 is left: 1/4.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  0
+                ],
+                [
+                  0,
+                  90
+                ],
+                [
+                  90,
+                  180
+                ],
+                [
+                  180,
+                  270
+                ]
+              ],
+              "look": "pie",
+              "gone": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao, 4 friends and 1 parent share a cake equally. What fraction of the cake does each person get?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "Tao gets a piece too. Tao, 4 friends and 1 parent: 1 + 4 + 1 = 6 people, so each gets 1/6."
+            },
+            {
+              "option": "1/4",
+              "text": "Count everyone who shares. Tao, 4 friends and 1 parent: 1 + 4 + 1 = 6 people, so each gets 1/6."
+            },
+            {
+              "option": "6/1",
+              "text": "Tao, 4 friends and 1 parent: 1 + 4 + 1 = 6 people, so each gets 1/6."
+            }
+          ],
+          "right": "1/6. Tao, 4 friends and 1 parent: 1 + 4 + 1 = 6 people, so each gets 1/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two pies are the same size. Tao cuts one into 3 equal pieces, Ana cuts the other into 4. Each eats 1 piece. Who eats more?",
+          "answer": "Tao: 1/3 is more",
+          "wrong": [
+            {
+              "option": "Ana: 1/4 is more",
+              "text": "More pieces means smaller pieces. The same pie cut into fewer pieces has bigger pieces: 1/3 is more than 1/4."
+            },
+            {
+              "option": "The same: 1 piece each",
+              "text": "The pieces are not the same size. The same pie cut into fewer pieces has bigger pieces: 1/3 is more than 1/4."
+            },
+            {
+              "option": "Ana: 4 pieces is more",
+              "text": "Each eats only 1 piece. The same pie cut into fewer pieces has bigger pieces: 1/3 is more than 1/4."
+            }
+          ],
+          "right": "Tao: 1/3 is more. The same pie cut into fewer pieces has bigger pieces: 1/3 is more than 1/4.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "look": "pie"
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    0
+                  ],
+                  [
+                    0,
+                    90
+                  ],
+                  [
+                    90,
+                    180
+                  ],
+                  [
+                    180,
+                    270
+                  ]
+                ],
+                "look": "pie"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1186,6 +1186,164 @@ function checkT11(q: Question): boolean | null {
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
+/** Topic 12: Understand Fractions as Numbers. */
+const DEN12: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, sixths: 6, eighths: 8 };
+/** "3/4", "2 1/2", "3" as [top, bottom]; null if not a number. */
+const rat12 = (o: string): [number, number] | null => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(o); if (m) return [(m[1] ? N(m[1]) * N(m[3]) : 0) + N(m[2]), N(m[3])]; return /^\d+$/.test(o) ? [N(o), 1] : null; };
+const same12 = (o: string, k: number, n: number) => { const r = rat12(o); return !!r && r[0] * n === k * r[1]; };
+const inch12 = (o: string) => { const m = /^(.+) inch(?:es)?$/.exec(o); return m ? rat12(m[1]) : null; };
+type Sh12 = { n: number; k: number; gone: number; fair: boolean; A: number; areas: number[] };
+function sh12(p: CountPic | undefined): Sh12 {
+  if (p?.kind !== "share") throw new Error("no share");
+  const s = p.s, ar = s.shape === "rect" ? s.parts.map((q) => Math.abs(q.reduce((a, c, i) => { const d = q[(i + 1) % q.length]; return a + c[0] * d[1] - d[0] * c[1]; }, 0)) / 2) : s.parts.map(([a, b]) => b - a);
+  const A = s.shape === "rect" ? s.w * s.h : 360;
+  expect(Math.abs(ar.reduce((a, b) => a + b, 0) - A) < 1e-6).toBe(true);
+  return { n: s.parts.length, k: s.shade?.length ?? 0, gone: s.gone?.length ?? 0, fair: ar.every((x) => Math.abs(x - ar[0]) < 1e-6), A, areas: ar };
+}
+const bar12 = (p: CountPic | undefined) => { if (p?.kind !== "fbar") throw new Error("no bar"); return p.bars; };
+const fl12 = (p: CountPic | undefined) => { if (p?.kind !== "fline") throw new Error("no number line"); return p; };
+const near12 = (len: number, q: number) => Math.round(len * q);
+function checkT12(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 200, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const fr = (k: number, n: number) => { expect(Number.isInteger(k) && Number.isInteger(n) && n > 0, `${Q}: ${k}/${n}`).toBe(true); expect(rat12(q.answer), Q).not.toBeNull(); return exactlyOne((o) => same12(o, k, n)); };
+  const inches = (t: number, qq: number) => exactlyOne((o) => { const r = inch12(o); return !!r && r[0] * qq === t * r[1]; });
+  const word = (n: number) => Object.keys(DEN12).find((w) => DEN12[w] === n)!;
+  const pickSh = (ok: (x: Sh12) => boolean) => exactlyOne((o) => ok(sh12(OP(o))));
+  const pickBar = (n: number, k: number) => exactlyOne((o) => { const b = bar12(OP(o)); return b.length === 1 && b[0].n === n && b[0].k === k; });
+  let m: RegExpExecArray | null;
+  // 12-1
+  if ((m = /^This rectangle is cut into (\d+) parts with the same area\. How many squares are in each part\?$/.exec(Q))) { const s = sh12(p); expect([s.fair, s.n]).toEqual([true, N(m[1])]); return is(s.A / s.n); }
+  if ((m = /^Which rectangle is cut into (\d+) equal parts\?$/.exec(Q))) return pickSh((x) => x.fair && x.n === N(m![1]));
+  if ((m = /^The (\d+) parts of this rectangle have the same area\. What fraction of the area is the shaded part\?$/.exec(Q))) { const s = sh12(p); expect([s.fair, s.n, s.k]).toEqual([true, N(m[1]), 1]); return fr(1, s.n); }
+  if (/^Which rectangle is NOT cut into equal parts\?$/.test(Q)) return pickSh((x) => !x.fair);
+  if ((m = /^A rectangle has (\d+) rows of (\d+) squares\. It is cut into equal parts of (\d+) squares each\. What fraction of the rectangle is each part\?$/.exec(Q))) return fr(N(m[3]), N(m[1]) * N(m[2]));
+  if ((m = /^\w+ cuts a rectangle of (\d+) rows of (\d+) squares into (\d+) parts with the same area\. How many squares does each part have\?$/.exec(Q))) return is((N(m[1]) * N(m[2])) / N(m[3]));
+  if ((m = /^How many straight cuts across a strip make (\w+)\?$/.exec(Q))) return is(DEN12[m[1]] - 1);
+  if ((m = /^A [\w ]+ is cut into (\w+)\. Then each \w+ is cut in half\. What are the new parts called\?$/.exec(Q))) return exactlyOne((o) => o === word(2 * DEN12[m![1]]));
+  if ((m = /^\w+ cuts this tray of (\d+) squares into (\w+)\. How many squares go in each \w+\?$/.exec(Q))) { const s = sh12(p); expect(s.A).toBe(N(m[1])); return is(s.A / DEN12[m[2]]); }
+  if ((m = /^\w+ wants to cut a tray of (\d+) squares into (\w+)\. Which tray is cut the right way\?$/.exec(Q))) return pickSh((x) => x.fair && x.n === DEN12[m![2]] && x.A === N(m![1]));
+  if ((m = /^A [\w ]+ is cut into (\w+)\. Each \w+ is cut into (\d+) equal pieces\. What fraction of the [\w ]+ is each piece\?$/.exec(Q))) return fr(1, DEN12[m[1]] * N(m[2]));
+  if ((m = /^\w+ cuts a tray of (\d+) rows of (\d+) squares into equal parts of (\d+) squares each\. What are the parts called\?$/.exec(Q))) return exactlyOne((o) => o === word((N(m![1]) * N(m![2])) / N(m![3])));
+  if (/^Which unit fraction of the (circle|rectangle) is shaded\?$/.test(Q)) { const s = sh12(p); expect([s.fair, s.k]).toEqual([true, 1]); return fr(1, s.n); }
+  if ((m = /^Which model (?:shows|matches) (\d+)\/(\d+)(?: shaded)?\?$/.exec(Q))) return pickSh((x) => x.fair && x.n === N(m![2]) && x.k === N(m![1]));
+  if (/^Parts the same size as the shaded part would fill this rectangle\. What unit fraction of the rectangle is shaded\?$/.test(Q)) { const s = sh12(p); expect(s.k).toBe(1); expect(s.A % s.areas[0]).toBe(0); return fr(s.areas[0], s.A); }
+  if (/^The bar is 1 whole cut into equal parts\. Which unit fraction is shaded\?$/.test(Q)) { const [b] = bar12(p); expect(b.k).toBe(1); return fr(1, b.n); }
+  if ((m = /^This shaded piece is 1\/(\d+) of a whole garden\. How many squares is the whole garden\?$/.exec(Q))) return is(sh12(p).A * N(m[1]));
+  if ((m = /^(\w+) says the shaded part is 1\/(\d+) of the rectangle\. Is \1 right\?$/.exec(Q))) { const s = sh12(p); expect([s.n, s.k]).toEqual([N(m[2]), 1]); return exactlyOne((o) => o === (s.fair ? `Yes: the ${s.n} parts are equal` : "No: the parts are not equal")); }
+  if ((m = /^\w+ cuts a (?:pizza|pie|cake) into (\d+) equal pieces and eats (\d+) (?:piece|of them)\. Which model shows the part \w+ eats\?$/.exec(Q))) return pickSh((x) => x.fair && x.n === N(m![1]) && x.k === N(m![2]));
+  if (/^\w+ cut this (\w+) into equal pieces and ate the dashed piece\. What fraction of the \1 did \w+ eat\?$/.test(Q)) { const s = sh12(p); expect([s.fair, s.gone]).toEqual([true, 1]); return fr(1, s.n); }
+  if ((m = /^(\d+) girls? and (\d+) boys? share a \w+ equally\. Each gets 1 piece\. What fraction of the \w+ does each child get\?$/.exec(Q))) return fr(1, N(m[1]) + N(m[2]));
+  if (/^A (\w+) was cut into equal pieces\. After lunch only 1 piece is left\. What fraction of the \1 is left\?$/.test(Q)) { const s = sh12(p); expect([s.fair, s.gone]).toEqual([true, s.n - 1]); return fr(1, s.n); }
+  if ((m = /^\w+, (\d+) friends and (\d+) parents? share a \w+ equally\. What fraction of the \w+ does each person get\?$/.exec(Q))) return fr(1, 1 + N(m[1]) + N(m[2]));
+  if ((m = /^Two \w+s are the same size\. (\w+) cuts one into (\d+) equal pieces, (\w+) cuts the other into (\d+)\. Each eats 1 piece\. Who eats more\?$/.exec(Q))) { const [a, b] = [N(m[2]), N(m[4])]; return exactlyOne((o) => o === `${a < b ? m![1] : m![3]}: 1/${Math.min(a, b)} is more`); }
+  // 12-2 and 12-3
+  if ((m = /^How many (\w+) of this (?:circle|rectangle) are shaded\?$/.exec(Q))) { const s = sh12(p); expect([s.fair, s.n]).toEqual([true, DEN12[m[1]]]); return is(s.k); }
+  if (/^The parts of this rectangle have the same area(?: but not the same shape)?\. (What fraction of it is shaded|Which fraction matches the shaded part)\?$/.test(Q) || /^Which fraction matches the shaded part of the model\?$/.test(Q)) { const s = sh12(p); expect(s.fair).toBe(true); return fr(s.k, s.n); }
+  if (/^The parts of this rectangle have the same area\. What fraction of it is NOT shaded\?$/.test(Q) || /^Which fraction matches the white part of the model\?$/.test(Q)) { const s = sh12(p); expect(s.fair).toBe(true); return fr(s.n - s.k, s.n); }
+  if ((m = /^(\d+) parts of size 1\/(\d+) are put together\. What fraction is that\?$/.exec(Q))) return fr(N(m[1]), N(m[2]));
+  if (/^Which sentence about this model is NOT true\?$/.test(Q)) {
+    const s = sh12(p); expect(s.fair).toBe(true);
+    const truth = (o: string) => { let t: RegExpExecArray | null;
+      if ((t = /^(\d+) parts of 1\/(\d+) are shaded$/.exec(o))) return N(t[1]) === s.k && N(t[2]) === s.n;
+      if ((t = /^(\S+) is not shaded$/.exec(o))) return same12(t[1], s.n - s.k, s.n);
+      if ((t = /^(\S+) is shaded$/.exec(o))) return same12(t[1], s.k, s.n);
+      if ((t = /^It has (\d+) equal parts$/.exec(o))) return N(t[1]) === s.n;
+      throw new Error(o); };
+    return exactlyOne((o) => !truth(o));
+  }
+  if ((m = /^This rectangle has (\d+) squares in (\d+) equal parts\. (\d+)\/(\d+) of it is to be shaded\. How many squares is that\?$/.exec(Q))) { const s = sh12(p); expect([s.fair, s.n, s.A]).toEqual([true, N(m[2]), N(m[1])]); expect(N(m[4])).toBe(s.n); return is((s.A * N(m[3])) / s.n); }
+  if ((m = /^How many parts of this model must be shaded to show (\d+)\/(\d+)\?$/.exec(Q))) { const s = sh12(p); expect([s.fair, s.n]).toEqual([true, N(m[2])]); return is(N(m[1])); }
+  if ((m = /^\w+ wants to shade (\d+)\/(\d+) of this rectangle\. How many squares must \w+ shade\?$/.exec(Q))) return is((sh12(p).A * N(m[1])) / N(m[2]));
+  if ((m = /^Which model does NOT show (\d+)\/(\d+) shaded\?$/.exec(Q))) return pickSh((x) => !(x.fair && x.n === N(m![2]) && x.k === N(m![1])));
+  if ((m = /^\w+ shades (\d+)\/(\d+) of a rectangle of (\d+) rows of (\d+) squares\. How many squares stay white\?$/.exec(Q))) { const A = N(m[3]) * N(m[4]); return is(A - (A * N(m[1])) / N(m[2])); }
+  if ((m = /^Which rectangle has (\d+)\/(\d+) of its squares shaded\?$/.exec(Q))) return pickSh((x) => x.k * N(m![2]) === N(m![1]) * x.A);
+  if ((m = /^\w+ wrote a fraction for each model: A is (\S+), B is (\S+), C is (\S+), D is (\S+)\. Which fraction is wrong\?$/.exec(Q))) {
+    if (p?.kind !== "shares") throw new Error("no shares");
+    const bad = p.items.map((it, i) => { const s = sh12({ kind: "share", s: it }); expect(s.fair).toBe(true); return same12(m![i + 1], s.k, s.n) ? "" : `Model ${"ABCD"[i]}`; }).filter(Boolean);
+    expect(bad.length, Q).toBe(1); return exactlyOne((o) => o === bad[0]);
+  }
+  if ((m = /^A model has (\d+) parts? of 1\/(\d+) shaded red and (\d+) parts? of 1\/\2 shaded blue\. Which fraction matches all the shaded parts\?$/.exec(Q))) return fr(N(m[1]) + N(m[3]), N(m[2]));
+  if ((m = /^The bar is 1 whole\. What fraction of the bar is (shaded|NOT shaded)\?$/.exec(Q))) { const [b] = bar12(p); return fr(m[1] === "shaded" ? b.k : b.n - b.k, b.n); }
+  if ((m = /^How many more parts of 1\/(\d+) would make the whole bar shaded\?$/.exec(Q))) { const [b] = bar12(p); expect(b.n).toBe(N(m[1])); return is(b.n - b.k); }
+  if (/^Which sum of unit fractions matches the shaded part of the bar\?$/.test(Q)) { const [b] = bar12(p); return exactlyOne((o) => { const t = o.split(" + "); return t.length === b.k && t.every((x) => x === `1/${b.n}`); }); }
+  if ((m = /^(\w+) says the bar shows (\d+\/\d+)\. What did \1 do\?$/.exec(Q))) {
+    const [b] = bar12(p), D: Record<string, string> = { "Put the white parts at the bottom": `${b.k}/${b.n - b.k}`, "Counted the white parts on top": `${b.n - b.k}/${b.n}`, "Swapped the top and bottom": `${b.n}/${b.k}`, "Nothing: the fraction is right": `${b.k}/${b.n}` };
+    return exactlyOne((o) => D[o] === m![2]);
+  }
+  if ((m = /^The two bars are the same length\. (\d+) parts of each are shaded\. Which bar has more shaded\?$/.exec(Q))) { const bs = bar12(p); expect(bs.every((x) => x.k === N(m![1]))).toBe(true); return exactlyOne((o) => o === `The bar of ${Math.min(...bs.map((x) => x.n))} parts`); }
+  if ((m = /^Which bar shows (\d+)\/(\d+) shaded\?$/.exec(Q))) return pickBar(N(m[2]), N(m[1]));
+  if ((m = /^Which bar shows (\d+)\/(\d+) NOT shaded\?$/.exec(Q))) return pickBar(N(m[2]), N(m[2]) - N(m[1]));
+  if ((m = /^(\w+) shaded (\d+)\/(\d+) of a bar\. (\w+) shades the rest of the same bar\. Which bar shows \4's part shaded\?$/.exec(Q))) return pickBar(N(m[3]), N(m[3]) - N(m[2]));
+  if ((m = /^\w+ shaded (\d+)\/(\d+) of a bar, then (\d+)\/\2 more\. Which bar shows it now\?$/.exec(Q))) return pickBar(N(m[2]), N(m[1]) + N(m[3]));
+  if ((m = /^\w+ cuts a bar into (\w+), then cuts each part in half, and shades (\d+) of the small parts\. Which bar shows it\?$/.exec(Q))) return pickBar(2 * DEN12[m[1]], N(m[2]));
+  if (/^\w+ ate the dashed pieces of this (\w+)\. What fraction of the \1 did \w+ eat\?$/.test(Q)) { const s = sh12(p); expect(s.fair).toBe(true); return fr(s.gone, s.n); }
+  if ((m = /^A piece of (\d+) squares is 1\/(\d+) of a tray of brownies\. Which tray is the whole\?$/.exec(Q))) return pickSh((x) => x.A === N(m![1]) * N(m![2]));
+  if ((m = /^This piece is (\d+)\/(\d+) of a garden\. How many squares is the whole garden\?$/.exec(Q))) return is((sh12(p).A / N(m[1])) * N(m[2]));
+  if ((m = /^A banner is made of (\d+) equal stripes: (\d+) (?:is|are) red, (\d+) (?:is|are) blue and the rest are green\. What fraction of the banner is green\?$/.exec(Q))) return fr(N(m[1]) - N(m[2]) - N(m[3]), N(m[1]));
+  if ((m = /^\w+ ate (\d+)\/(\d+) of a \w+ and \w+ ate (\d+)\/\2 of it\. Which model shows what they ate together\?$/.exec(Q))) return pickSh((x) => x.fair && x.n === N(m![2]) && x.k === N(m![1]) + N(m![3]));
+  // 12-4 and 12-5: number lines
+  if (/^(?:This number line goes from 0 to 2\. )?What fraction is at the red dot(?: on the number line)?\?$/.test(Q)) { const L = fl12(p); if (Q.startsWith("This")) expect(L.to).toBe(2); return fr(L.dot!, L.n); }
+  if ((m = /^What fraction is at point ([A-D])\?$/.exec(Q))) { const L = fl12(p); return fr(L.pts!.find(([, l]) => l === m![1])![0], L.n); }
+  if ((m = /Which point (?:is at|shows|should \w+ mark)|graphs/.exec(Q)) && /Which point/.test(Q)) {
+    const L = fl12(p), fs = [...Q.matchAll(/(\d+)\/(\d+)/g)], [, a, b] = fs[fs.length - 1];
+    if (/from 0 to 2/.test(Q)) expect(L.to).toBe(2);
+    return exactlyOne((o) => { const t = L.pts!.find(([, l]) => `Point ${l}` === o); return !!t && t[0] * N(b) === N(a) * L.n; });
+  }
+  if ((m = /^The number line shows (\d+)\/(\d+)\. What fraction goes in the box\?$/.exec(Q))) { const L = fl12(p); expect(L.labs!.map((t) => t * N(m![2]))).toEqual([N(m[1]) * L.n]); return fr(L.ask!, L.n); }
+  if ((m = /^How many hops of 1\/(\d+) from 0 reach (\d+)\/\1\?$/.exec(Q))) { expect(fl12(p).n).toBe(N(m[1])); return is(N(m[2])); }
+  if ((m = /^(\w+) wants to graph (\d+)\/(\d+) and puts the dot here\. What did \1 do\?$/.exec(Q))) {
+    const L = fl12(p), k = N(m[2]), n = N(m[3]); expect(L.n).toBe(n);
+    const D: Record<string, number> = { "Counted the tick at 0 as 1": k - 1, "Counted back from 1": n - k, "Went one space too far": k + 1, "Nothing: the dot is right": k };
+    return exactlyOne((o) => D[o] === L.dot);
+  }
+  if ((m = /^\w+ graphs (\d+)\/(\d+) with the red dot\. How many more hops of 1\/\2 from there reach 1\?$/.exec(Q))) { const L = fl12(p); expect([L.dot, L.n]).toEqual([N(m[1]), N(m[2])]); return is(L.n - L.dot!); }
+  if (/^The red dot shows a unit fraction\. Which one\?$/.test(Q)) { const L = fl12(p); expect(L.dot).toBe(1); return fr(1, L.n); }
+  if ((m = /^On a number line from 0 to 1, which unit fraction is (closest to 0|farthest from 0): (.*)\?$/.exec(Q))) { const ns = m[2].split(", ").map((x) => N(x.split("/")[1])); return fr(1, m[1] === "closest to 0" ? Math.max(...ns) : Math.min(...ns)); }
+  if ((m = /^(\w+) says the red dot is at (\S+)\. Is \1 right\?$/.exec(Q))) { const L = fl12(p); expect(same12(m[2], L.dot!, L.n)).toBe(false); return exactlyOne((o) => o.startsWith("No: it is ") && same12(o.slice(10), L.dot!, L.n)); }
+  if ((m = /^What fraction of the way from 0 to 1 is (orange|NOT orange)\?$/.exec(Q))) { const L = fl12(p), [a, b] = L.seg!; return fr(m[1] === "orange" ? b - a : L.n - (b - a), L.n); }
+  if (/^How long is the orange part, as a fraction of the way from 0 to 1\?$/.test(Q)) { const L = fl12(p), [a, b] = L.seg!; return fr(b - a, L.n); }
+  if ((m = /^A trail from 0 to 1 is 1 mile, cut into (\d+) equal parts\. \w+ has walked from 0 to the red dot\. What fraction of the mile is still ahead\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return fr(L.n - L.dot!, L.n); }
+  if (/^The number line shows 1 mile\. \w+ walks from point A to point B\. What fraction of a mile is that\?$/.test(Q)) { const L = fl12(p), t = (l: string) => L.pts!.find(([, x]) => x === l)![0]; return fr(t("B") - t("A"), L.n); }
+  if ((m = /^How many (\w+) is it from 0 to the red dot\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(DEN12[m[1]]); return is(L.dot!); }
+  if (/^Which fraction names the number in the box\?$/.test(Q)) { const L = fl12(p); expect(L.ask! % L.n).toBe(0); return fr(L.ask!, L.n); }
+  if ((m = /^A point is (\d+)\/(\d+) past (\d+) on a number line\. Which fraction names it\?$/.exec(Q))) { const n = N(m[2]); return fr(N(m[3]) * n + N(m[1]), n); }
+  // 12-6 and 12-7: rulers and line plots
+  if (p?.kind === "ruler") {
+    const qq = p.q ? 4 : 2, it = (t: string) => p.items.find((x) => x.t === t)!, nr = (t: string) => near12(it(t).len, qq);
+    if ((m = /^To the nearest 1\/(\d) inch/.exec(Q))) expect(N(m[1])).toBe(qq);
+    if ((m = /^How long is the (\w+)\?$/.exec(Q))) { expect(it(m[1]).len * qq).toBe(nr(m[1])); return inches(nr(m[1]), qq); }
+    if ((m = /^To the nearest 1\/\d inch, how long is the (\w+)\?$/.exec(Q))) return inches(nr(m[1]), qq);
+    if ((m = /^Which thing is (.+) long, to the nearest 1\/\d inch\?$/.exec(Q))) { const r = inch12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o); return !!x && near12(x.len, qq) * r[1] === r[0] * qq; }); }
+    if ((m = /^To the nearest 1\/\d inch, how much longer is the (\w+) than the (\w+)\?$/.exec(Q))) return inches(nr(m[1]) - nr(m[2]), qq);
+    if ((m = /^\w+ lays the (\w+) and the (\w+) end to end\. How long are they together\?$/.exec(Q))) { for (const t of [m[1], m[2]]) expect(it(t).len * qq).toBe(nr(t)); return inches(nr(m[1]) + nr(m[2]), qq); }
+    return null;
+  }
+  if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) inch: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
+  if (p?.kind === "flplot") {
+    const val = (i: number) => (p.from + i) / p.q, at = (s: string) => { const r = rat12(s)!; return r[0] / r[1]; }, xs = p.xs, tot = xs.reduce((a, b) => a + b, 0);
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) inches long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
+    if ((m = /^\w+ measured (\d+) \w+\. The X's over (.+) are rubbed out\. How many X's go there\?$/.exec(Q))) { const i = xs.findIndex((_, j) => val(j) === at(m![2])); expect(p.from + i).toBe(p.miss); expect(tot).toBe(N(m[1])); return is(xs[i]); }
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) inches\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
+    if (/^The line plot shows the lengths of \w+'s \w+\. How much longer is the longest than the shortest\?$/.test(Q)) { const on = xs.map((x, i) => (x ? p.from + i : NaN)).filter((x) => !Number.isNaN(x)); return inches(Math.max(...on) - Math.min(...on), p.q); }
+    if ((m = /^The line plot shows \w+'s \w+\. \w+ finds (\d+) more of (.+) inches\. How many are \2 inches or longer now\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) >= at(m![2]))) + N(m[1]));
+    return null;
+  }
+  // 12-8: word problems
+  if ((m = /^\w+ cuts a (\w+) into (\d+) equal pieces and eats (\d+)\. What fraction of the \1 (is left|does \w+ eat)\?$/.exec(Q))) { const n = N(m[2]), k = N(m[3]); return fr(m[4] === "is left" ? n - k : k, n); }
+  if ((m = /^\w+ and \w+ share a \w+ cut into (\d+) equal pieces\. \w+ eats (\d+) pieces? and \w+ eats (\d+)\. What fraction of the \w+ do they eat in all\?$/.exec(Q))) return fr(N(m[2]) + N(m[3]), N(m[1]));
+  if ((m = /^A garden has (\d+) equal beds: (\d+) (?:has|have) carrots, (\d+) (?:has|have) beans and the rest have flowers\. What fraction of the garden has flowers\?$/.exec(Q))) return fr(N(m[1]) - N(m[2]) - N(m[3]), N(m[1]));
+  if ((m = /^A \w+ is cut into (\d+) equal pieces\. \w+ eats (\d+)\/\1 of it\. \w+ eats (\d+) pieces? more than \w+\. What fraction of the \w+ is left\?$/.exec(Q))) { const n = N(m[1]), a = N(m[2]); return fr(n - a - (a + N(m[3])), n); }
+  if ((m = /^\w+ eats (\d+)\/(\d+) of a pizza\. \w+ eats (\d+)\/\2 of another pizza, the same size and cut the same way\. How many more (\w+) does \w+ eat\?$/.exec(Q))) { expect(DEN12[m[4]]).toBe(N(m[2])); return is(N(m[1]) - N(m[3])); }
+  if ((m = /^(\d+) friends share a \w+ equally\. What fraction of the \w+ does each friend get\?$/.exec(Q))) return fr(1, N(m[1]));
+  if ((m = /^\w+ cuts a ribbon into equal pieces\. Each piece is 1\/(\d+) of the ribbon\. How many pieces are there\?$/.exec(Q))) return is(N(m[1]));
+  if ((m = /^(\w+) gets 1\/(\d+) of a \w+ and (\w+) gets 1\/(\d+) of another \w+ of the same size\. Who gets the bigger piece\?$/.exec(Q))) return exactlyOne((o) => o === (N(m![2]) < N(m![4]) ? m![1] : m![3]));
+  if ((m = /^1\/(\d+) of a garden has roses\. The roses fill (\d+) rows\. How many rows fill the whole garden\?$/.exec(Q))) return is(N(m[1]) * N(m[2]));
+  if ((m = /^A \w+ is cut into (\d+) equal pieces\. \w+ eats 1 piece and \w+ eats 1 piece\. What fraction of the \w+ is left\?$/.exec(Q))) return fr(N(m[1]) - 2, N(m[1]));
+  if ((m = /^\w+ shares a \w+ equally with (\d+) friends\. What fraction of the \w+ does each person get\?$/.exec(Q))) return fr(1, N(m[1]) + 1);
+  return null;
+}
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1198,6 +1356,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g3-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g3-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
+  if (id.startsWith("g3-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   return false;
 }
 

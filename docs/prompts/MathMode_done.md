@@ -913,6 +913,25 @@
   numbers added instead of multiplied. Grade 3's own stories (bakery buns, a library, team points, pages read, cans for a
   goal, farm eggs, rolls in bags, beads, cookie jars, crayon cups, stickers, tickets, vans, lanterns, pencils, cupcakes,
   cups, a train, a cinema, candles). Introductions use numbers past 1,000 and 11s and 12s. No picture.
+- **Grade 3 Topic 12 "Understand Fractions as Numbers" (M9, 11 Dec 2026), 21 chapters, 12.1.1 to 12.8.2, none created
+  (the "Also consider" items are 12.1.4, 12.2.4, 12.2.5, 12.4.3, 12.4.4 and 12.8.2):** one file, `src/math/g3/t12.ts`;
+  `checkT12` in `test/math-g3.test.ts` works every answer out again from the words and the picture's data (the areas
+  of the parts, the bars, the ticks of a number line, the ruler's lengths, the line plot's columns). Grade 1 cuts
+  shapes into halves and fourths in words; Grade 2 Topics 13 and 16 cut shapes into halves to eighths, write 1/n and
+  k/n for shaded parts and pick the shape that shows a fraction. Topic 12 goes further (Common Core 3.G.A.2,
+  3.NF.A.1-3, 3.MD.B.4): equal parts are equal in area, not in shape (parts of different shapes on grid paper, squares
+  counted); the cuts a strip needs, parts cut again, a part's squares; a unit fraction from one part only, the whole
+  from one part, who is right; a fraction as parts of 1/n put together, sentences about a model; fraction bars (sums
+  of unit fractions, the rest, the same top numbers compared, a child's mistake); the whole from a part of k/n;
+  fractions on number lines from 0 to 1 and past 1 (spaces counted, not ticks; points graphed, hops, a stretch, a
+  trail; whole numbers named n/n); measuring to the nearest 1/2 and 1/4 inch (things not at 0, differences, end to
+  end); line plots in halves and fourths; fraction word problems (eaten, left, together, the rest, more than, unit
+  fractions shared with yourself counted, the whole from a unit part). Denominators 2, 3, 4, 6 and 8; introductions use
+  fifths and tenths. New pictures in `src/render/art-frac.ts`: `fbar` (fraction bars, a single bar taller as an answer),
+  `fline` (fraction number line: letters, a dot, a stretch, hops, a box), `flplot` (line plot in halves or fourths,
+  mixed numbers stacked); `ruler` takes `q` (fourth-inch marks, a wider ruler); a share takes `grid` (unit lines, so
+  squares can be counted). Seen at 390x844, 360x640 and 844x390: fraction bars as answers were too thin, so a single
+  bar is shorter and taller.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
