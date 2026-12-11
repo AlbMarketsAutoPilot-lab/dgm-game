@@ -803,6 +803,126 @@ function checkT7(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 8: Use Strategies and Properties to Add and Subtract. */
+const rd8 = (n: number, u: number) => Math.floor((n + u / 2) / u) * u;
+const U8 = (w: string) => (w === "ten" ? 10 : 100);
+const op8 = (op: string, x: number, y: number) => (op === "+" ? x + y : x - y);
+const c25 = (n: number) => Math.round(n / 25) * 25;
+const cap8 = (s: string) => s[0].toUpperCase() + s.slice(1);
+const eo8 = (n: number) => (n % 2 ? "odd" : "even");
+function checkT8(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const digit = (n: number) => { expect(n >= 0 && n <= 9, Q).toBe(true); expect(opts.every((o) => /^\d$/.test(o)), Q).toBe(true); return exactlyOne((o) => N(o) === n); };
+  const blank = (eq: string) => { expect(eq.split("___").length, Q).toBe(2); return exactlyOne((o) => /^\d+$/.test(o) && holds(fill(eq, N(o)))); };
+  const withN = (n: number) => exactlyOne((o) => /\bn\b/.test(o) && holds(o.replace(/\bn\b/, String(n))));
+  const two8 = (s: string) => { const l = (s.match(/\d+/g) ?? []).map(N); expect(l.length, s).toBe(2); return l; };
+  const tab = () => { if (p?.kind !== "table") throw new Error("no table"); return (l: string) => p.rows.find(([x]) => x === l)![1]; };
+  let m: RegExpExecArray | null;
+  // ---- properties ----
+  if ((m = /^Which property of addition does this number sentence show\? (.*)$/.exec(Q))) {
+    const s = m[1], k = /^(\d+) \+ (\d+) = \2 \+ \1$/.test(s) ? "Commutative" : /^\((\d+) \+ (\d+)\) \+ (\d+) = \1 \+ \(\2 \+ \3\)$/.test(s) ? "Associative" : /^(\d+) \+ 0 = \1$/.test(s) ? "Identity" : "";
+    expect(k, s).not.toBe(""); return exactlyOne((o) => o === `${k} property`);
+  }
+  if ((m = /^Which number sentence shows the (commutative|associative) property of addition\?$/.exec(Q))) {
+    const re = m[1] === "commutative" ? /^(\d+) \+ (\d+) = \2 \+ \1$/ : /^\((\d+) \+ (\d+)\) \+ (\d+) = \1 \+ \(\2 \+ \3\)$/;
+    return exactlyOne((o) => re.test(o));
+  }
+  if ((m = /^Use properties of addition to add ([\d +]+)\. What is the sum\?$/.exec(Q))) { const l = m[1].split(" + ").map(N); expect(l.length >= 3).toBe(true); return is(sum(l)); }
+  if ((m = /^Which two addends are best to add first in ([\d +]+)\? They make a whole ten or hundred\.$/.exec(Q))) {
+    const l = m[1].split(" + ").map(N);
+    return exactlyOne((o) => { const r = /^(\d+) \+ (\d+)$/.exec(o); if (!r) return false; const i = l.indexOf(N(r[1])), j = l.indexOf(N(r[2])); return i >= 0 && j > i && (N(r[1]) + N(r[2])) % 10 === 0; });
+  }
+  if ((m = /^Use a property of addition\. What number makes the equation true\? (.*)$/.exec(Q))) return blank(m[1]);
+  // ---- even and odd ----
+  if ((m = /^Without adding, is (\d+) \+ (\d+) even or odd\?$/.exec(Q))) { const [a, b] = [N(m[1]), N(m[2])]; return exactlyOne((o) => o === `${cap8(eo8(a + b))}: ${eo8(a)} + ${eo8(b)} is ${eo8(a + b)}`); }
+  if ((m = /^Without adding, is (\d+) \+ (\d+) \+ (\d+) even or odd\?$/.exec(Q))) { const l = [N(m[1]), N(m[2]), N(m[3])], k = l.filter((x) => x % 2).length; return exactlyOne((o) => o === `${cap8(eo8(sum(l)))}: it has ${k} odd number${k === 1 ? "" : "s"}`); }
+  if ((m = /^\w+ adds (1|2) more to (the second number|both numbers) each time: (.*)\. Which pattern do the sums make\?$/.exec(Q))) {
+    const ps = [...m[3].matchAll(/(\d+) \+ (\d+)/g)].map((x) => [N(x[1]), N(x[2])]), d = N(m[1]), both = m[2] === "both numbers";
+    expect(ps.length).toBe(4);
+    ps.forEach(([x, y], i) => { expect(x).toBe(ps[0][0] + (both ? i * d : 0)); expect(y).toBe(ps[0][1] + i * d); });
+    const s = ps.map(([x, y]) => eo8(x + y)).join(", ");
+    return exactlyOne((o) => o === cap8(s));
+  }
+  // ---- adding three-digit numbers ----
+  if ((m = /^(?:Use expanded form to add|Add by place value:) (\d+) \+ (\d+)\. What is the sum\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^Which shows (\d+) \+ (\d+) added place by place\?$/.exec(Q))) {
+    const s = N(m[1]) + N(m[2]);
+    return exactlyOne((o) => { const r = /^(\d+) \+ (\d+) \+ (\d+)$/.exec(o); return !!r && N(r[1]) % 100 === 0 && N(r[2]) % 10 === 0 && val(o) === s; });
+  }
+  if ((m = /^Add in expanded form: (\d+ \+ \d+ = .*)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1]);
+  if ((m = /^The open number line shows (\d+) \+ (\d+)\. Where does it end\?$/.exec(Q))) {
+    if (p?.kind !== "open") throw new Error("no open line"); expect([p.start, sum(p.steps), !!p.end]).toEqual([N(m[1]), N(m[2]), false]); return is(N(m[1]) + N(m[2]));
+  }
+  if ((m = /^\w+ adds (\d+) \+ (\d+) on an open number line\. The first jump of (\d+) lands on (\d+)\. How long is the next jump, to the end\?$/.exec(Q))) {
+    if (p?.kind !== "open") throw new Error("no open line"); const [a, b, d, h] = [N(m[1]), N(m[2]), N(m[3]), N(m[4])];
+    expect([a + d, h % 100, p.start, p.steps[0], sum(p.steps), p.askStep]).toEqual([h, 0, a, d, b, 1]); return is(b - d);
+  }
+  if (Q === "Which addition does the open number line show?") {
+    if (p?.kind !== "open") throw new Error("no open line"); expect(p.end).toBe(true);
+    return exactlyOne((o) => { const r = /^(\d+) \+ (\d+)$/.exec(o); return !!r && N(r[1]) === p.start && N(r[2]) === sum(p.steps); });
+  }
+  if ((m = /^Use compensation to add (\d+) \+ (\d+): add (\d+) \+ \2 first, then fix the change\. What is the sum\?$/.exec(Q))) { expect(Math.abs(N(m[3]) - N(m[1]))).toBeLessThan(5); return is(N(m[1]) + N(m[2])); }
+  if ((m = /^To add (\d+) \+ (\d+), (\w+) adds (\d+) \+ \2 first\. What must \3 do next to find the sum\?$/.exec(Q))) { const k = N(m[4]) - N(m[1]); return exactlyOne((o) => o === (k > 0 ? `Take away ${k}` : `Add ${-k}`)); }
+  if ((m = /^Which (sum|difference) is equal to (\d+) ([+−]) (\d+)\?$/.exec(Q))) { const v = op8(m[3], N(m[2]), N(m[4])); return exactlyOne((o) => /^\d+ [+−] \d+$/.test(o) && o.includes(` ${m![3]} `) && val(o) === v); }
+  if ((m = /^In (\d+) ([+−]) (\d+), what digit is in the (hundreds|tens) place of the (sum|difference)\?$/.exec(Q))) { const v = op8(m[2], N(m[1]), N(m[3])); expect(v).toBeLessThan(1000); return digit(m[4] === "tens" ? Math.floor(v / 10) % 10 : Math.floor(v / 100)); }
+  if ((m = /^(\S+) ([+−]) (\S+) = (\d+)\. What digit is missing\?$/.exec(Q))) {
+    const eq = `${m[1]} ${m[2]} ${m[3]} = ${m[4]}`; expect(eq.split("?").length, Q).toBe(2); expect(opts.every((o) => /^\d$/.test(o)), Q).toBe(true);
+    return exactlyOne((o) => holds(eq.replace("?", o)));
+  }
+  if ((m = /^(?:Complete the (?:addition|subtraction) sentence|Balance the equation): (.*)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1]);
+  // ---- subtracting ----
+  if ((m = /^Use compensation to subtract (\d+) − (\d+): take away (\d+) first, then fix the change\. What is the difference\?$/.exec(Q))) { expect(Math.abs(N(m[3]) - N(m[2]))).toBeLessThan(5); return is(N(m[1]) - N(m[2])); }
+  if ((m = /^To find (\d+) − (\d+), (\w+) takes away (\d+) first\. What must \3 do next\?$/.exec(Q))) { const k = N(m[4]) - N(m[2]); return exactlyOne((o) => o === (k > 0 ? `Add ${k} back` : `Take away ${-k} more`)); }
+  if ((m = /^Subtract by place value: (\d+) − (\d+)\. What is the difference\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  // ---- rounding ----
+  if ((m = /^The dot on the number line is at (\d+)\. Round \1 to the nearest (ten|hundred)\.$/.exec(Q))) {
+    if (p?.kind !== "line") throw new Error("no number line"); const n = N(m[1]), u = U8(m[2]);
+    expect([p.dot, p.to - p.from, p.from <= n && n <= p.to, p.from % u]).toEqual([n, u, true, 0]); return is(rd8(n, u));
+  }
+  if ((m = /^(\d+) is halfway between (\d+) and (\d+) on the number line\. Round \1 to the nearest (ten|hundred)\.$/.exec(Q))) {
+    if (p?.kind !== "line") throw new Error("no number line"); const [n, lo, hi, u] = [N(m[1]), N(m[2]), N(m[3]), U8(m[4])];
+    expect([hi - lo, n - lo, lo % u, p.dot, p.from, p.to]).toEqual([u, u / 2, 0, n, lo, hi]); return is(rd8(n, u));
+  }
+  if ((m = /^Round (\d+) to the nearest (ten|hundred)\.$/.exec(Q))) return is(rd8(N(m[1]), U8(m[2])));
+  if ((m = /^Which number rounds to (\d+) when rounded to the nearest (ten|hundred)\?$/.exec(Q))) { const u = U8(m[2]); return exactlyOne((o) => rd8(N(o), u) === N(m![1])); }
+  if ((m = /^What is the (greatest|least) number that rounds to (\d+) when rounded to the nearest (ten|hundred)\?$/.exec(Q))) { const u = U8(m[3]), R = N(m[2]); return is(m[1] === "greatest" ? R + u / 2 - 1 : R - u / 2); }
+  if ((m = /^The table shows [^.]*\. Round the number for (\w+) to the nearest (ten|hundred)\.$/.exec(Q))) return is(rd8(tab()(m[1]), U8(m[2])));
+  if ((m = /^The table shows [^.]*\. Which \w+ has a number that rounds to (\d+) when rounded to the nearest (ten|hundred)\?$/.exec(Q))) { const v = tab(), u = U8(m[2]); return exactlyOne((o) => rd8(v(o), u) === N(m![1])); }
+  if ((m = /^The table shows [^.]*\. How many \w+ have numbers that round to (\d+) when rounded to the nearest (ten|hundred)\?$/.exec(Q))) { tab(); const u = U8(m[2]); return is((p as { rows: [string, number][] }).rows.filter(([, x]) => rd8(x, u) === N(m![1])).length); }
+  // ---- estimating ----
+  if ((m = /^Estimate (\d+) ([+−]) (\d+): round each number to the nearest (ten|hundred) first\. What is the estimate\?$/.exec(Q))) { const u = U8(m[4]); return is(op8(m[2], rd8(N(m[1]), u), rd8(N(m[3]), u))); }
+  if ((m = /^Rounded to the nearest (ten|hundred), (\d+) \+ (\d+) is about (\d+)\. Is the exact sum more or less than \4\?$/.exec(Q))) {
+    const u = U8(m[1]), [a, b, E] = [N(m[2]), N(m[3]), N(m[4])], da = a - rd8(a, u), db = b - rd8(b, u);
+    expect([rd8(a, u) + rd8(b, u), Math.sign(da), da !== 0]).toEqual([E, Math.sign(db), true]);
+    return exactlyOne((o) => o === (da > 0 ? "More: both numbers were rounded down" : "Less: both numbers were rounded up"));
+  }
+  if ((m = /^Which (sum|difference) has an estimate of (\d+) when each number is rounded to the nearest hundred\?$/.exec(Q))) {
+    const op = m[1] === "sum" ? "+" : "−";
+    return exactlyOne((o) => { const r = new RegExp(`^(\\d+) ${op === "+" ? "\\+" : "−"} (\\d+)$`).exec(o); return !!r && op8(op, rd8(N(r[1]), 100), rd8(N(r[2]), 100)) === N(m![2]); });
+  }
+  if ((m = /^(.*) About (how many [^?]*)\? Round each number to the nearest (ten|hundred)\.$/.exec(Q))) { const [a, b] = two8(m[1]), u = U8(m[3]), op = / in all$/.test(m[2]) ? "+" : "−"; return is(op8(op, rd8(a, u), rd8(b, u))); }
+  if ((m = /^(.*) (How many [^?]*)\? \w+ says (\d+)\. Round each number to the nearest ten\. Is \3 a reasonable answer\?$/.exec(Q))) {
+    const [a, b] = two8(m[1]), op = / in all$/.test(m[2]) ? "+" : "−", X = op8(op, a, b), S = N(m[3]), E = op8(op, rd8(a, 10), rd8(b, 10));
+    expect(S === X || Math.abs(S - X) >= 100, Q).toBe(true); return exactlyOne((o) => o === `${S === X ? "Yes" : "No"}: the estimate is ${E}`);
+  }
+  if ((m = /^Estimate (\d+) ([+−]) (\d+) with compatible numbers: change each number to the nearest numbers ending in 00, 25, 50 or 75\. What is the estimate\?$/.exec(Q))) return is(op8(m[2], c25(N(m[1])), c25(N(m[3]))));
+  if ((m = /^(.*) About (how many [^?]*)\? Use compatible numbers: the nearest numbers ending in 00, 25, 50 or 75\.$/.exec(Q))) { const [a, b] = two8(m[1]), op = / in all$/.test(m[2]) ? "+" : "−"; return is(op8(op, c25(a), c25(b))); }
+  if ((m = /^Which compatible numbers give the closest estimate of (\d+) ([+−]) (\d+)\?$/.exec(Q))) {
+    const op = m[2], X = op8(op, N(m[1]), N(m[3])), d = (o: string) => { const r = new RegExp(`^(\\d+) ${op === "+" ? "\\+" : "−"} (\\d+)$`).exec(o)!; expect([N(r[1]) % 25, N(r[2]) % 25], o).toEqual([0, 0]); return Math.abs(op8(op, N(r[1]), N(r[2])) - X); };
+    const best = Math.min(...opts.map(d)); return exactlyOne((o) => d(o) === best);
+  }
+  // ---- word problems to 100 ----
+  const tail = (n: number, t: string, ask: RegExp) => { if (ask.test(t)) return is(n); expect(t, Q).toMatch(/^Which equation finds n, /); return withN(n); };
+  if ((m = /^(\w+) had (\d+) stickers\. \1 got (\d+) more, then gave (\d+) away\. (.*)$/.exec(Q))) return tail(N(m[2]) + N(m[3]) - N(m[4]), m[5], /^How many stickers does \w+ have now\?$/);
+  if ((m = /^A bus had (\d+) people on it\. At the first stop, (\d+) people got off and (\d+) people got on\. (.*)$/.exec(Q))) return tail(N(m[1]) - N(m[2]) + N(m[3]), m[4], /^How many people are on the bus now\?$/);
+  if ((m = /^A shop had (\d+) kites\. It sold (\d+) in the morning and (\d+) in the afternoon\. (.*)$/.exec(Q))) return tail(N(m[1]) - N(m[2]) - N(m[3]), m[4], /^How many kites are left\?$/);
+  if ((m = /^(\w+) had some (shells|marbles)\. \1 (?:found (\d+) more|lost (\d+) of them) and now has (\d+)\. (.*)$/.exec(Q))) return tail(m[3] ? N(m[5]) - N(m[3]) : N(m[5]) + N(m[4]), m[6], /^How many (shells|marbles) did \w+ have at first\?$/);
+  if ((m = /^(\w+) has (\d+) cards\. (\w+) has (\d+) (fewer|more) cards than \1\. How many cards do they have together\?$/.exec(Q))) { const a = N(m[2]), b = N(m[4]); return is(a + (m[5] === "fewer" ? a - b : a + b)); }
+  return null;
+}
+
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -814,6 +934,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
   if (id.startsWith("g3-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   if (id.startsWith("g3-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
+  if (id.startsWith("g3-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   return false;
 }
 

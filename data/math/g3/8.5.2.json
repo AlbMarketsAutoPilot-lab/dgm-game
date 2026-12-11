@@ -1,0 +1,155 @@
+{
+  "id": "g3-8.5.2",
+  "number": "8.5.2",
+  "name": "Round to the nearest ten or hundred",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rounding",
+      "text": "To the nearest ten, look at the ones digit: 0 to 4 rounds down, 5 to 9 rounds up. To the nearest hundred, look at the tens digit the same way. The numbers that round to a ten go from 5 less than it to 4 more; to a hundred, from 50 less to 49 more."
+    },
+    {
+      "heading": "Example",
+      "text": "1384 rounds to 1380 (ten) and to 1400 (hundred). The numbers from 1375 to 1384 round to 1380; from 1350 to 1449 round to 1400."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round 133 to the nearest ten.",
+          "answer": "130",
+          "wrong": [
+            {
+              "option": "140",
+              "text": "133 is nearer to 130 than to 140. 133 is between 130 and 140, nearer to 130: look at the ones digit, 3."
+            },
+            {
+              "option": "133",
+              "text": "Rounding gives a ten; 133 is the number itself. 133 is between 130 and 140, nearer to 130: look at the ones digit, 3."
+            },
+            {
+              "option": "150",
+              "text": "133 is not near that ten. 133 is between 130 and 140, nearer to 130: look at the ones digit, 3."
+            }
+          ],
+          "right": "130. 133 is between 130 and 140, nearer to 130: look at the ones digit, 3.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number rounds to 560 when rounded to the nearest ten?",
+          "answer": "564",
+          "wrong": [
+            {
+              "option": "565",
+              "text": "565 is halfway and rounds up to 570. The numbers from 555 to 564 round to 560. 564 is between 560 and 570, nearer to 560: look at the ones digit, 4."
+            },
+            {
+              "option": "554",
+              "text": "554 rounds down to 550. The numbers from 555 to 564 round to 560. 564 is between 560 and 570, nearer to 560: look at the ones digit, 4."
+            },
+            {
+              "option": "574",
+              "text": "574 rounds to 570. The numbers from 555 to 564 round to 560. 564 is between 560 and 570, nearer to 560: look at the ones digit, 4."
+            }
+          ],
+          "right": "564. The numbers from 555 to 564 round to 560. 564 is between 560 and 570, nearer to 560: look at the ones digit, 4.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round 556 to the nearest hundred.",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "556 is nearer to 600 than to 500. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            },
+            {
+              "option": "560",
+              "text": "That is the nearest ten, not hundred. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            },
+            {
+              "option": "556",
+              "text": "Rounding gives a hundred; 556 is the number itself. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            }
+          ],
+          "right": "600. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the greatest number that rounds to 740 when rounded to the nearest ten?",
+          "answer": "744",
+          "wrong": [
+            {
+              "option": "743",
+              "text": "A greater number still rounds to 740. The numbers from 735 to 744 round to 740: 735 is halfway and rounds up, 745 is halfway to the next ten and rounds up to 750."
+            },
+            {
+              "option": "742",
+              "text": "Too few by 2. The numbers from 735 to 744 round to 740: 735 is halfway and rounds up, 745 is halfway to the next ten and rounds up to 750."
+            },
+            {
+              "option": "745",
+              "text": "745 is halfway and rounds up to 750. The numbers from 735 to 744 round to 740: 735 is halfway and rounds up, 745 is halfway to the next ten and rounds up to 750."
+            }
+          ],
+          "right": "744. The numbers from 735 to 744 round to 740: 735 is halfway and rounds up, 745 is halfway to the next ten and rounds up to 750.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number rounds to 900 when rounded to the nearest hundred?",
+          "answer": "895",
+          "wrong": [
+            {
+              "option": "950",
+              "text": "950 is halfway and rounds up to 1000. The numbers from 850 to 949 round to 900. 895 is between 800 and 900, nearer to 900: look at the tens digit, 9."
+            },
+            {
+              "option": "849",
+              "text": "849 rounds down to 800. The numbers from 850 to 949 round to 900. 895 is between 800 and 900, nearer to 900: look at the tens digit, 9."
+            },
+            {
+              "option": "776",
+              "text": "776 rounds to 800. The numbers from 850 to 949 round to 900. 895 is between 800 and 900, nearer to 900: look at the tens digit, 9."
+            }
+          ],
+          "right": "895. The numbers from 850 to 949 round to 900. 895 is between 800 and 900, nearer to 900: look at the tens digit, 9.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the greatest number that rounds to 300 when rounded to the nearest hundred?",
+          "answer": "349",
+          "wrong": [
+            {
+              "option": "348",
+              "text": "A greater number still rounds to 300. The numbers from 250 to 349 round to 300: 250 is halfway and rounds up, 350 is halfway to the next hundred and rounds up to 400."
+            },
+            {
+              "option": "350",
+              "text": "350 is halfway and rounds up to 400. The numbers from 250 to 349 round to 300: 250 is halfway and rounds up, 350 is halfway to the next hundred and rounds up to 400."
+            },
+            {
+              "option": "399",
+              "text": "399 rounds to 400. The numbers from 250 to 349 round to 300: 250 is halfway and rounds up, 350 is halfway to the next hundred and rounds up to 400."
+            }
+          ],
+          "right": "349. The numbers from 250 to 349 round to 300: 250 is halfway and rounds up, 350 is halfway to the next hundred and rounds up to 400.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

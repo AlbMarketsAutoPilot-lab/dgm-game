@@ -694,6 +694,8 @@ function line(from: number, to: number, labels: number[], box: number, dot?: num
     else if (labels.includes(n)) s += `<text x="${x(n)}" y="${y + 35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${n}</text>`;
     if (n === dot) s += `<circle cx="${x(n)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   }
+  // Grade 3 Topic 8: a dot between two ticks (362 on a line counting by 10)
+  if (dot !== undefined && (dot - from) % by !== 0) s += `<circle cx="${x(dot)}" cy="${y}" r="6.5" fill="${C.gold}" ${S2} stroke-width="1.6"/>`;
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A number line with the numbers ${labels.join(", ")}${dot !== undefined ? ` and a dot on ${dot}` : ""}${box >= from && box <= to ? " and an empty box" : ""}.">${s}</svg>`;
 }
 

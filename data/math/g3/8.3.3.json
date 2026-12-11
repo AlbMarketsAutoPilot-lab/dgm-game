@@ -1,0 +1,151 @@
+{
+  "id": "g3-8.3.3",
+  "number": "8.3.3",
+  "name": "Use compensation to add: up to three digits",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add with compensation",
+      "text": "Change one addend to a nearby ten or hundred that is easy to add. Add, then fix the change: if you added too much, take the extra away; if you added too little, add the rest. Or give and take: what one addend gets, the other gives, and the sum stays the same."
+    },
+    {
+      "heading": "Example",
+      "text": "1998 plus 2345: 2000 and 2345 make 4345; 2000 is 2 too many, so take 2 away: 4343. Give and take: 2000 and 2343 make the same sum."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compensation to add 28 + 422: add 30 + 422 first, then fix the change. What is the sum?",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "440",
+              "text": "One ten too few. 28 is 2 less than 30: 30 + 422 = 452, then take away 2: 450."
+            },
+            {
+              "option": "452",
+              "text": "That is 30 + 422; the change is not fixed. 28 is 2 less than 30: 30 + 422 = 452, then take away 2: 450."
+            },
+            {
+              "option": "454",
+              "text": "The change is fixed the wrong way. 28 is 2 less than 30: 30 + 422 = 452, then take away 2: 450."
+            }
+          ],
+          "right": "450. 28 is 2 less than 30: 30 + 422 = 452, then take away 2: 450.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 43 + 472, Lea adds 40 + 472 first. What must Lea do next to find the sum?",
+          "answer": "Add 3",
+          "wrong": [
+            {
+              "option": "Take away 3",
+              "text": "That fixes the change the wrong way. 43 is 3 more than 40, so 40 + 472 is 3 too few: add 3. 43 + 472 = 515."
+            },
+            {
+              "option": "Add 30",
+              "text": "The change is 3, not 30. 43 is 3 more than 40, so 40 + 472 is 3 too few: add 3. 43 + 472 = 515."
+            },
+            {
+              "option": "Take away 30",
+              "text": "The change is 3, not 30. 43 is 3 more than 40, so 40 + 472 is 3 too few: add 3. 43 + 472 = 515."
+            }
+          ],
+          "right": "Add 3. 43 is 3 more than 40, so 40 + 472 is 3 too few: add 3. 43 + 472 = 515."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is equal to 402 + 399?",
+          "answer": "400 + 401",
+          "wrong": [
+            {
+              "option": "400 + 397",
+              "text": "399 changed the wrong way. Give and take: 402 gets 2 less to make 400, so 399 gets 2 more. The sum stays 801."
+            },
+            {
+              "option": "400 + 399",
+              "text": "Only 402 changed; that sum is 799. Give and take: 402 gets 2 less to make 400, so 399 gets 2 more. The sum stays 801."
+            },
+            {
+              "option": "400 + 419",
+              "text": "399 changes by 2, not 20. Give and take: 402 gets 2 less to make 400, so 399 gets 2 more. The sum stays 801."
+            }
+          ],
+          "right": "400 + 401. Give and take: 402 gets 2 less to make 400, so 399 gets 2 more. The sum stays 801."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use compensation to add 299 + 202: add 300 + 202 first, then fix the change. What is the sum?",
+          "answer": "501",
+          "wrong": [
+            {
+              "option": "491",
+              "text": "One ten too few. 299 is 1 less than 300: 300 + 202 = 502, then take away 1: 501."
+            },
+            {
+              "option": "502",
+              "text": "That is 300 + 202; the change is not fixed. 299 is 1 less than 300: 300 + 202 = 502, then take away 1: 501."
+            },
+            {
+              "option": "503",
+              "text": "The change is fixed the wrong way. 299 is 1 less than 300: 300 + 202 = 502, then take away 1: 501."
+            }
+          ],
+          "right": "501. 299 is 1 less than 300: 300 + 202 = 502, then take away 1: 501.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To add 298 + 563, Tao adds 300 + 563 first. What must Tao do next to find the sum?",
+          "answer": "Take away 2",
+          "wrong": [
+            {
+              "option": "Add 2",
+              "text": "That fixes the change the wrong way. 298 is 2 less than 300, so 300 + 563 is 2 too many: take away 2. 298 + 563 = 861."
+            },
+            {
+              "option": "Add 20",
+              "text": "The change is 2, not 20. 298 is 2 less than 300, so 300 + 563 is 2 too many: take away 2. 298 + 563 = 861."
+            },
+            {
+              "option": "Take away 20",
+              "text": "The change is 2, not 20. 298 is 2 less than 300, so 300 + 563 is 2 too many: take away 2. 298 + 563 = 861."
+            }
+          ],
+          "right": "Take away 2. 298 is 2 less than 300, so 300 + 563 is 2 too many: take away 2. 298 + 563 = 861."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is equal to 399 + 459?",
+          "answer": "400 + 458",
+          "wrong": [
+            {
+              "option": "400 + 460",
+              "text": "459 changed the wrong way. Give and take: 399 gets 1 more to make 400, so 459 gets 1 less. The sum stays 858."
+            },
+            {
+              "option": "400 + 459",
+              "text": "Only 399 changed; that sum is 859. Give and take: 399 gets 1 more to make 400, so 459 gets 1 less. The sum stays 858."
+            },
+            {
+              "option": "400 + 449",
+              "text": "459 changes by 1, not 10. Give and take: 399 gets 1 more to make 400, so 459 gets 1 less. The sum stays 858."
+            }
+          ],
+          "right": "400 + 458. Give and take: 399 gets 1 more to make 400, so 459 gets 1 less. The sum stays 858."
+        }
+      ]
+    }
+  ]
+}

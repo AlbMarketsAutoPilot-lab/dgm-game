@@ -1,0 +1,151 @@
+{
+  "id": "g3-8.4.1",
+  "number": "8.4.1",
+  "name": "Use compensation to subtract: up to three digits",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with compensation",
+      "text": "Change the number you take away to a nearby ten or hundred. If you took away too much, add the extra back; if you took away too little, take away the rest. Or change both numbers by the same amount: the difference stays the same."
+    },
+    {
+      "heading": "Example",
+      "text": "5234 minus 1998: take away 2000 to get 3234; that took 2 too many, so add 2 back: 3236. Same change to both: 5236 minus 2000 is also 3236."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compensation to subtract 617 − 28: take away 30 first, then fix the change. What is the difference?",
+          "answer": "589",
+          "wrong": [
+            {
+              "option": "587",
+              "text": "That is 617 − 30; the change is not fixed. 28 is 2 less than 30: 617 − 30 = 587, then add 2 back: 589."
+            },
+            {
+              "option": "585",
+              "text": "The change is fixed the wrong way. 28 is 2 less than 30: 617 − 30 = 587, then add 2 back: 589."
+            },
+            {
+              "option": "579",
+              "text": "One ten too few. 28 is 2 less than 30: 617 − 30 = 587, then add 2 back: 589."
+            }
+          ],
+          "right": "589. 28 is 2 less than 30: 617 − 30 = 587, then add 2 back: 589.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 684 − 43, Lea takes away 40 first. What must Lea do next?",
+          "answer": "Take away 3 more",
+          "wrong": [
+            {
+              "option": "Add 3 back",
+              "text": "That fixes the change the wrong way. 43 is 3 more than 40, so taking away 40 takes 3 too few: take away 3 more. 684 − 43 = 641."
+            },
+            {
+              "option": "Add 30 back",
+              "text": "The change is 3, not 30. 43 is 3 more than 40, so taking away 40 takes 3 too few: take away 3 more. 684 − 43 = 641."
+            },
+            {
+              "option": "Take away 30 more",
+              "text": "The change is 3, not 30. 43 is 3 more than 40, so taking away 40 takes 3 too few: take away 3 more. 684 − 43 = 641."
+            }
+          ],
+          "right": "Take away 3 more. 43 is 3 more than 40, so taking away 40 takes 3 too few: take away 3 more. 684 − 43 = 641."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which difference is equal to 568 − 402?",
+          "answer": "566 − 400",
+          "wrong": [
+            {
+              "option": "570 − 400",
+              "text": "568 changed the wrong way. Change both numbers the same way: 402 loses 2 to make 400, so 568 loses 2 too. The difference stays 166."
+            },
+            {
+              "option": "568 − 400",
+              "text": "Only 402 changed; that difference is 168. Change both numbers the same way: 402 loses 2 to make 400, so 568 loses 2 too. The difference stays 166."
+            },
+            {
+              "option": "548 − 400",
+              "text": "568 changes by 2, not 20. Change both numbers the same way: 402 loses 2 to make 400, so 568 loses 2 too. The difference stays 166."
+            }
+          ],
+          "right": "566 − 400. Change both numbers the same way: 402 loses 2 to make 400, so 568 loses 2 too. The difference stays 166."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use compensation to subtract 533 − 198: take away 200 first, then fix the change. What is the difference?",
+          "answer": "335",
+          "wrong": [
+            {
+              "option": "345",
+              "text": "One ten too many. 198 is 2 less than 200: 533 − 200 = 333, then add 2 back: 335."
+            },
+            {
+              "option": "336",
+              "text": "Too many by 1. 198 is 2 less than 200: 533 − 200 = 333, then add 2 back: 335."
+            },
+            {
+              "option": "337",
+              "text": "Too many by 2. 198 is 2 less than 200: 533 − 200 = 333, then add 2 back: 335."
+            }
+          ],
+          "right": "335. 198 is 2 less than 200: 533 − 200 = 333, then add 2 back: 335.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To find 675 − 302, Mei takes away 300 first. What must Mei do next?",
+          "answer": "Take away 2 more",
+          "wrong": [
+            {
+              "option": "Add 2 back",
+              "text": "That fixes the change the wrong way. 302 is 2 more than 300, so taking away 300 takes 2 too few: take away 2 more. 675 − 302 = 373."
+            },
+            {
+              "option": "Add 20 back",
+              "text": "The change is 2, not 20. 302 is 2 more than 300, so taking away 300 takes 2 too few: take away 2 more. 675 − 302 = 373."
+            },
+            {
+              "option": "Take away 20 more",
+              "text": "The change is 2, not 20. 302 is 2 more than 300, so taking away 300 takes 2 too few: take away 2 more. 675 − 302 = 373."
+            }
+          ],
+          "right": "Take away 2 more. 302 is 2 more than 300, so taking away 300 takes 2 too few: take away 2 more. 675 − 302 = 373."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which difference is equal to 715 − 498?",
+          "answer": "717 − 500",
+          "wrong": [
+            {
+              "option": "713 − 500",
+              "text": "715 changed the wrong way. Change both numbers the same way: 498 gets 2 to make 500, so 715 gets 2 too. The difference stays 217."
+            },
+            {
+              "option": "715 − 500",
+              "text": "Only 498 changed; that difference is 215. Change both numbers the same way: 498 gets 2 to make 500, so 715 gets 2 too. The difference stays 217."
+            },
+            {
+              "option": "735 − 500",
+              "text": "715 changes by 2, not 20. Change both numbers the same way: 498 gets 2 to make 500, so 715 gets 2 too. The difference stays 217."
+            }
+          ],
+          "right": "717 − 500. Change both numbers the same way: 498 gets 2 to make 500, so 715 gets 2 too. The difference stays 217."
+        }
+      ]
+    }
+  ]
+}

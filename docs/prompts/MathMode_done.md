@@ -834,6 +834,30 @@
   graphs (`src/ui/quiz.ts`). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (picture graphs made flat with
   the key at the right, standing bar graphs kept short, rows capped at 6 and a half pictures, the hidden-key question
   shortened).
+- **Grade 3 Topic 8 "Use Strategies and Properties to Add and Subtract" (M9, 11 Dec 2026), 23 chapters, 8.1.1 to 8.8.1,
+  none created (the "Also consider" items are 8.2.2, 8.3.3 to 8.3.5, 8.4.3, 8.4.4 and 8.5.3):** one file,
+  `src/math/g3/t08.ts`; `checkT8` in `test/math-g3.test.ts` works every answer out again from the question, the open
+  number line, the number line or the table. Grade 2 Topics 10, 11 and 16 add and subtract three-digit numbers with
+  blocks, open number lines, expanded form and columns, balance equations to 1,000 and round to the nearest hundred to
+  estimate; Grade 3 Topic 4 asks which sum or difference is even or odd. Topic 8 goes further (Common Core 3.NBT.A.1,
+  3.NBT.A.2, 3.OA.D.8, 3.OA.D.9): the properties of addition named and shown (commutative, associative, identity; a
+  subtraction with its order changed is false; no option adds 0, which the probe flags), friendly pairs among three or
+  four addends, missing numbers by a property, even and odd sums predicted without adding (the rule with its reason,
+  three addends counted by their odd ones, the pattern of sums growing by 1 or 2), expanded form with a new ten and a
+  new hundred (a blank part, which shows the addition), open number lines through the next hundred (the end, the next
+  jump, which addition), compensation both ways (fix the change, give and take, the same change to both numbers),
+  place value (a digit of the sum or difference, a missing digit, across a 0 in the tens), sentences with the unknown
+  in every place, on both sides and with two numbers taken away, balanced subtraction equations, rounding to the nearest
+  ten and hundred (number lines, halfway rounds up, which number rounds to a given one, the greatest and least, tables:
+  one row, which row, how many rows), estimates (by rounding, more or less than the exact sum, which sum or difference
+  has a given estimate, whether an answer is reasonable, compatible numbers ending in 00, 25, 50 or 75 and the closest
+  pair) and two-step word problems to 100 with a letter for the unknown (3.OA.D.8). Grade 3's own story sentences
+  (library books, apples picked, boat people, steps walked, lanterns sold, pages read, pears and plums, stickers, a bus,
+  kites, shells, marbles, cards). Rounded answers and estimates get their near mistakes in steps of the unit (10, 100
+  or 25: `nqU`), never 1 or 2 off, so every option is a ten, a hundred or a compatible number; their numbers keep 3
+  steps from 0 and 1,000 so rule 11 never needs a filler. Introductions use numbers past 1,000 written in words. `line` in
+  `src/render/art-count.ts` now draws its dot between two ticks too (362 on a line counting by 10; older pictures
+  unchanged).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

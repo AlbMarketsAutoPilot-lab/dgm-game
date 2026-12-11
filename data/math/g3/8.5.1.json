@@ -1,0 +1,233 @@
+{
+  "id": "g3-8.5.1",
+  "number": "8.5.1",
+  "name": "Round to the nearest ten or hundred using a number line",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rounding on a number line",
+      "text": "To round to the nearest ten, find the two tens the number is between and see which one it is nearer to. To round to the nearest hundred, use the two hundreds the same way. A number exactly halfway between them rounds up."
+    },
+    {
+      "heading": "Example",
+      "text": "1347 is between 1340 and 1350 and nearer to 1350. It is between 1300 and 1400 and nearer to 1300. 1250 is halfway between 1200 and 1300: it rounds up to 1300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dot on the number line is at 653. Round 653 to the nearest ten.",
+          "answer": "650",
+          "wrong": [
+            {
+              "option": "640",
+              "text": "653 is not between 640 and 650. 653 is between 650 and 660, nearer to 650: look at the ones digit, 3."
+            },
+            {
+              "option": "630",
+              "text": "That is 20 too few: a ten off. 653 is between 650 and 660, nearer to 650: look at the ones digit, 3."
+            },
+            {
+              "option": "660",
+              "text": "653 is nearer to 650 than to 660. 653 is between 650 and 660, nearer to 650: look at the ones digit, 3."
+            }
+          ],
+          "right": "650. 653 is between 650 and 660, nearer to 650: look at the ones digit, 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 650,
+            "to": 660,
+            "labels": [
+              650,
+              655,
+              660
+            ],
+            "box": -1,
+            "dot": 653,
+            "by": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "365 is halfway between 360 and 370 on the number line. Round 365 to the nearest ten.",
+          "answer": "370",
+          "wrong": [
+            {
+              "option": "360",
+              "text": "A number halfway between two tens rounds up, not down. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            },
+            {
+              "option": "365",
+              "text": "Rounding gives a ten; 365 is the number itself. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            },
+            {
+              "option": "350",
+              "text": "365 is not near that ten. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            }
+          ],
+          "right": "370. 365 is halfway between 360 and 370; a number halfway rounds up: 370.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 360,
+            "to": 370,
+            "labels": [
+              360,
+              365,
+              370
+            ],
+            "box": -1,
+            "dot": 365,
+            "by": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dot on the number line is at 556. Round 556 to the nearest hundred.",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "556 is nearer to 600 than to 500. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            },
+            {
+              "option": "560",
+              "text": "That is the nearest ten, not hundred. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            },
+            {
+              "option": "700",
+              "text": "556 is not between 700 and 600. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5."
+            }
+          ],
+          "right": "600. 556 is between 500 and 600, nearer to 600: look at the tens digit, 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 500,
+            "to": 600,
+            "labels": [
+              500,
+              550,
+              600
+            ],
+            "box": -1,
+            "dot": 556,
+            "by": 10
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dot on the number line is at 732. Round 732 to the nearest ten.",
+          "answer": "730",
+          "wrong": [
+            {
+              "option": "740",
+              "text": "732 is nearer to 730 than to 740. 732 is between 730 and 740, nearer to 730: look at the ones digit, 2."
+            },
+            {
+              "option": "732",
+              "text": "Rounding gives a ten; 732 is the number itself. 732 is between 730 and 740, nearer to 730: look at the ones digit, 2."
+            },
+            {
+              "option": "750",
+              "text": "732 is not near that ten. 732 is between 730 and 740, nearer to 730: look at the ones digit, 2."
+            }
+          ],
+          "right": "730. 732 is between 730 and 740, nearer to 730: look at the ones digit, 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 730,
+            "to": 740,
+            "labels": [
+              730,
+              735,
+              740
+            ],
+            "box": -1,
+            "dot": 732,
+            "by": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The dot on the number line is at 462. Round 462 to the nearest hundred.",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "462 is nearer to 500 than to 400. 462 is between 400 and 500, nearer to 500: look at the tens digit, 6."
+            },
+            {
+              "option": "460",
+              "text": "That is the nearest ten, not hundred. 462 is between 400 and 500, nearer to 500: look at the tens digit, 6."
+            },
+            {
+              "option": "600",
+              "text": "462 is not between 600 and 500. 462 is between 400 and 500, nearer to 500: look at the tens digit, 6."
+            }
+          ],
+          "right": "500. 462 is between 400 and 500, nearer to 500: look at the tens digit, 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 400,
+            "to": 500,
+            "labels": [
+              400,
+              450,
+              500
+            ],
+            "box": -1,
+            "dot": 462,
+            "by": 10
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "450 is halfway between 400 and 500 on the number line. Round 450 to the nearest hundred.",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "A number halfway between two hundreds rounds up, not down. 450 is halfway between 400 and 500; a number halfway rounds up: 500."
+            },
+            {
+              "option": "600",
+              "text": "450 is not between 600 and 500. 450 is halfway between 400 and 500; a number halfway rounds up: 500."
+            },
+            {
+              "option": "700",
+              "text": "That is 200 too many: a hundred off. 450 is halfway between 400 and 500; a number halfway rounds up: 500."
+            }
+          ],
+          "right": "500. 450 is halfway between 400 and 500; a number halfway rounds up: 500.",
+          "shuffle": true,
+          "pic": {
+            "kind": "line",
+            "from": 400,
+            "to": 500,
+            "labels": [
+              400,
+              450,
+              500
+            ],
+            "box": -1,
+            "dot": 450,
+            "by": 10
+          }
+        }
+      ]
+    }
+  ]
+}

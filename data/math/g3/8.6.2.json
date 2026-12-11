@@ -1,0 +1,152 @@
+{
+  "id": "g3-8.6.2",
+  "number": "8.6.2",
+  "name": "Estimate sums by rounding: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimating sums in stories",
+      "text": "Find the two numbers in the story. Round each one as the question says, then add. An estimate also checks an answer: an answer close to the estimate is reasonable; an answer far from it is not."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop sold 1462 cups and then 2318 cups: about 1460 and 2320, so about 3780 in all. An answer of 4780 is far from 3780: not reasonable."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A boat carried 539 people in the morning and 102 people in the afternoon. About how many people did it carry in all? Round each number to the nearest ten.",
+          "answer": "640",
+          "wrong": [
+            {
+              "option": "641",
+              "text": "641 is the exact answer; round first. 539 rounds to 540 and 102 to 100: 540 + 100 = 640."
+            },
+            {
+              "option": "642",
+              "text": "Round 102 too. 539 rounds to 540 and 102 to 100: 540 + 100 = 640."
+            },
+            {
+              "option": "650",
+              "text": "One ten too many: round each number again. 539 rounds to 540 and 102 to 100: 540 + 100 = 640."
+            }
+          ],
+          "right": "640. 539 rounds to 540 and 102 to 100: 540 + 100 = 640.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The school library lent 419 books in May and 393 books in June. How many books did it lend in all? Lea says 812. Round each number to the nearest ten. Is 812 a reasonable answer?",
+          "answer": "Yes: the estimate is 810",
+          "wrong": [
+            {
+              "option": "No: the estimate is 810",
+              "text": "812 is close to the estimate. 419 rounds to 420 and 393 to 390: 420 + 390 = 810. 812 is close to 810."
+            },
+            {
+              "option": "Yes: the estimate is 710",
+              "text": "The estimate is 810, not 710. 419 rounds to 420 and 393 to 390: 420 + 390 = 810. 812 is close to 810."
+            },
+            {
+              "option": "No: the estimate is 710",
+              "text": "The estimate is 810, not 710. 419 rounds to 420 and 393 to 390: 420 + 390 = 810. 812 is close to 810."
+            }
+          ],
+          "right": "Yes: the estimate is 810. 419 rounds to 420 and 393 to 390: 420 + 390 = 810. 812 is close to 810."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The school library lent 336 books in May and 215 books in June. About how many books did it lend in all? Round each number to the nearest hundred.",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "One hundred too few: round each number again. 336 rounds to 300 and 215 to 200: 300 + 200 = 500."
+            },
+            {
+              "option": "300",
+              "text": "That is 200 too few: a hundred off. 336 rounds to 300 and 215 to 200: 300 + 200 = 500."
+            },
+            {
+              "option": "551",
+              "text": "551 is the exact answer; round first. 336 rounds to 300 and 215 to 200: 300 + 200 = 500."
+            }
+          ],
+          "right": "500. 336 rounds to 300 and 215 to 200: 300 + 200 = 500.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A farm picked 342 apples on Saturday and 224 apples on Sunday. How many apples did it pick in all? Tao says 456. Round each number to the nearest ten. Is 456 a reasonable answer?",
+          "answer": "No: the estimate is 560",
+          "wrong": [
+            {
+              "option": "Yes: the estimate is 560",
+              "text": "456 is far from the estimate. 342 rounds to 340 and 224 to 220: 340 + 220 = 560. 456 is far from 560."
+            },
+            {
+              "option": "Yes: the estimate is 570",
+              "text": "The estimate is 560, not 570. 342 rounds to 340 and 224 to 220: 340 + 220 = 560. 456 is far from 560."
+            },
+            {
+              "option": "No: the estimate is 570",
+              "text": "The estimate is 560, not 570. 342 rounds to 340 and 224 to 220: 340 + 220 = 560. 456 is far from 560."
+            }
+          ],
+          "right": "No: the estimate is 560. 342 rounds to 340 and 224 to 220: 340 + 220 = 560. 456 is far from 560."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm picked 666 apples on Saturday and 192 apples on Sunday. About how many apples did it pick in all? Round each number to the nearest ten.",
+          "answer": "860",
+          "wrong": [
+            {
+              "option": "858",
+              "text": "858 is the exact answer; round first. 666 rounds to 670 and 192 to 190: 670 + 190 = 860."
+            },
+            {
+              "option": "850",
+              "text": "666 rounds to 670, not 660. 666 rounds to 670 and 192 to 190: 670 + 190 = 860."
+            },
+            {
+              "option": "840",
+              "text": "That is 20 too few: a ten off. 666 rounds to 670 and 192 to 190: 670 + 190 = 860."
+            }
+          ],
+          "right": "860. 666 rounds to 670 and 192 to 190: 670 + 190 = 860.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A boat carried 387 people in the morning and 192 people in the afternoon. How many people did it carry in all? Kai says 679. Round each number to the nearest ten. Is 679 a reasonable answer?",
+          "answer": "No: the estimate is 580",
+          "wrong": [
+            {
+              "option": "Yes: the estimate is 580",
+              "text": "679 is far from the estimate. 387 rounds to 390 and 192 to 190: 390 + 190 = 580. 679 is far from 580."
+            },
+            {
+              "option": "Yes: the estimate is 480",
+              "text": "The estimate is 580, not 480. 387 rounds to 390 and 192 to 190: 390 + 190 = 580. 679 is far from 580."
+            },
+            {
+              "option": "No: the estimate is 480",
+              "text": "The estimate is 580, not 480. 387 rounds to 390 and 192 to 190: 390 + 190 = 580. 679 is far from 580."
+            }
+          ],
+          "right": "No: the estimate is 580. 387 rounds to 390 and 192 to 190: 390 + 190 = 580. 679 is far from 580."
+        }
+      ]
+    }
+  ]
+}

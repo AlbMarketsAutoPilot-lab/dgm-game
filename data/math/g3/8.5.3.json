@@ -1,0 +1,303 @@
+{
+  "id": "g3-8.5.3",
+  "number": "8.5.3",
+  "name": "Round to the nearest ten or hundred in a table",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rounding in a table",
+      "text": "Find the row the question names and read its number. Round it: to the nearest ten look at the ones digit, to the nearest hundred at the tens digit; 5 or more rounds up. To find which rows round to a number, round every row."
+    },
+    {
+      "heading": "Example",
+      "text": "A row of 1462 rounds to 1460 (ten) and to 1500 (hundred); a row of 1449 rounds to 1400 (hundred)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the pages four friends read. Round the number for Mei to the nearest ten.",
+          "answer": "370",
+          "wrong": [
+            {
+              "option": "360",
+              "text": "The Mei row shows 365. 365 is nearer to 370 than to 360. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            },
+            {
+              "option": "365",
+              "text": "The Mei row shows 365. Rounding gives a ten; 365 is the number itself. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            },
+            {
+              "option": "350",
+              "text": "The Mei row shows 365. 365 is not near that ten. 365 is halfway between 360 and 370; a number halfway rounds up: 370."
+            }
+          ],
+          "right": "370. The Mei row shows 365. 365 is halfway between 360 and 370; a number halfway rounds up: 370.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Pages"
+            ],
+            "rows": [
+              [
+                "Mei",
+                365
+              ],
+              [
+                "Tao",
+                732
+              ],
+              [
+                "Ana",
+                538
+              ],
+              [
+                "Kai",
+                475
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the lanterns sold at four stalls. Which stall has a number that rounds to 860 when rounded to the nearest ten?",
+          "answer": "Bamboo",
+          "wrong": [
+            {
+              "option": "Moon",
+              "text": "732 rounds to 730. 856 is between 850 and 860, nearer to 860: look at the ones digit, 6."
+            },
+            {
+              "option": "Star",
+              "text": "852 rounds to 850. 856 is between 850 and 860, nearer to 860: look at the ones digit, 6."
+            },
+            {
+              "option": "River",
+              "text": "209 rounds to 210. 856 is between 850 and 860, nearer to 860: look at the ones digit, 6."
+            }
+          ],
+          "right": "Bamboo. 856 is between 850 and 860, nearer to 860: look at the ones digit, 6.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Stall",
+              "Lanterns"
+            ],
+            "rows": [
+              [
+                "Moon",
+                732
+              ],
+              [
+                "Star",
+                852
+              ],
+              [
+                "River",
+                209
+              ],
+              [
+                "Bamboo",
+                856
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the boats on the river each month. Round the number for March to the nearest hundred.",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "200",
+              "text": "The March row shows 298. 298 is nearer to 300 than to 200. 298 is between 200 and 300, nearer to 300: look at the tens digit, 9."
+            },
+            {
+              "option": "298",
+              "text": "The March row shows 298. Rounding gives a hundred; 298 is the number itself. 298 is between 200 and 300, nearer to 300: look at the tens digit, 9."
+            },
+            {
+              "option": "400",
+              "text": "The March row shows 298. 298 is not between 400 and 300. 298 is between 200 and 300, nearer to 300: look at the tens digit, 9."
+            }
+          ],
+          "right": "300. The March row shows 298. 298 is between 200 and 300, nearer to 300: look at the tens digit, 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Month",
+              "Boats"
+            ],
+            "rows": [
+              [
+                "March",
+                298
+              ],
+              [
+                "April",
+                550
+              ],
+              [
+                "May",
+                450
+              ],
+              [
+                "June",
+                525
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the pages four friends read. How many friends have numbers that round to 410 when rounded to the nearest ten?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One row was missed. Mei (406), Ana (407) round to 410. The numbers from 405 to 414 round to 410."
+            },
+            {
+              "option": "4",
+              "text": "Not every row rounds to 410. Mei (406), Ana (407) round to 410. The numbers from 405 to 414 round to 410."
+            },
+            {
+              "option": "3",
+              "text": "A number halfway rounds up; check each row. Mei (406), Ana (407) round to 410. The numbers from 405 to 414 round to 410."
+            }
+          ],
+          "right": "2. Mei (406), Ana (407) round to 410. The numbers from 405 to 414 round to 410.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Pages"
+            ],
+            "rows": [
+              [
+                "Mei",
+                406
+              ],
+              [
+                "Tao",
+                418
+              ],
+              [
+                "Ana",
+                407
+              ],
+              [
+                "Kai",
+                416
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the lanterns sold at four stalls. Which stall has a number that rounds to 400 when rounded to the nearest hundred?",
+          "answer": "River",
+          "wrong": [
+            {
+              "option": "Moon",
+              "text": "508 rounds to 500. 445 is between 400 and 500, nearer to 400: look at the tens digit, 4."
+            },
+            {
+              "option": "Star",
+              "text": "451 rounds to 500. 445 is between 400 and 500, nearer to 400: look at the tens digit, 4."
+            },
+            {
+              "option": "Bamboo",
+              "text": "284 rounds to 300. 445 is between 400 and 500, nearer to 400: look at the tens digit, 4."
+            }
+          ],
+          "right": "River. 445 is between 400 and 500, nearer to 400: look at the tens digit, 4.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Stall",
+              "Lanterns"
+            ],
+            "rows": [
+              [
+                "Moon",
+                508
+              ],
+              [
+                "Star",
+                451
+              ],
+              [
+                "River",
+                445
+              ],
+              [
+                "Bamboo",
+                284
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the pages four friends read. How many friends have numbers that round to 600 when rounded to the nearest hundred?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Not every row rounds to 600. Tao (642) rounds to 600. The numbers from 550 to 649 round to 600."
+            },
+            {
+              "option": "2",
+              "text": "A number halfway rounds up; check each row. Tao (642) rounds to 600. The numbers from 550 to 649 round to 600."
+            },
+            {
+              "option": "3",
+              "text": "That counts the rows that do not round to 600. Tao (642) rounds to 600. The numbers from 550 to 649 round to 600."
+            }
+          ],
+          "right": "1. Tao (642) rounds to 600. The numbers from 550 to 649 round to 600.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Name",
+              "Pages"
+            ],
+            "rows": [
+              [
+                "Mei",
+                549
+              ],
+              [
+                "Tao",
+                642
+              ],
+              [
+                "Ana",
+                651
+              ],
+              [
+                "Kai",
+                653
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
