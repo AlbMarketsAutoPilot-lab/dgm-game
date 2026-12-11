@@ -1,0 +1,153 @@
+{
+  "id": "g3-9.6.1",
+  "number": "9.6.1",
+  "name": "Subtract numbers up to three digits: with regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with regrouping, and check",
+      "text": "Subtract place by place and break a ten or a hundred when needed. A two-digit number goes under the tens and ones. To check, add the difference and the number taken away: if you get the first number, the difference is right."
+    },
+    {
+      "heading": "Example",
+      "text": "Is 4642 minus 1378 equal to 3264? 3264 and 1378 make 4642: yes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract: 669 − 98.",
+          "answer": "571",
+          "wrong": [
+            {
+              "option": "561",
+              "text": "One ten too few. Ones: 9 − 8 = 1. Tens: break a hundred, 16 − 9 = 7. Hundreds: 6 less the broken hundred is 5. The difference is 571."
+            },
+            {
+              "option": "471",
+              "text": "One hundred too few. Ones: 9 − 8 = 1. Tens: break a hundred, 16 − 9 = 7. Hundreds: 6 less the broken hundred is 5. The difference is 571."
+            },
+            {
+              "option": "570",
+              "text": "Too few by 1. Ones: 9 − 8 = 1. Tens: break a hundred, 16 − 9 = 7. Hundreds: 6 less the broken hundred is 5. The difference is 571."
+            }
+          ],
+          "right": "571. Ones: 9 − 8 = 1. Tens: break a hundred, 16 − 9 = 7. Hundreds: 6 less the broken hundred is 5. The difference is 571.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana says 727 − 519 = 218. Check with addition. Is Ana right?",
+          "answer": "No: 218 + 519 = 737",
+          "wrong": [
+            {
+              "option": "Yes: 218 + 519 = 727",
+              "text": "218 + 519 = 737, not 727. Add the difference and the number taken away: 218 + 519 = 737, not 727. 727 − 519 = 208."
+            },
+            {
+              "option": "No: 218 + 519 = 637",
+              "text": "218 + 519 = 737. Add the difference and the number taken away: 218 + 519 = 737, not 727. 727 − 519 = 208."
+            },
+            {
+              "option": "Yes: 218 + 519 = 737",
+              "text": "737 is not 727, so 218 is wrong. Add the difference and the number taken away: 218 + 519 = 737, not 727. 727 − 519 = 208."
+            }
+          ],
+          "right": "No: 218 + 519 = 737. Add the difference and the number taken away: 218 + 519 = 737, not 727. 727 − 519 = 208."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract: 694 − 185.",
+          "answer": "509",
+          "wrong": [
+            {
+              "option": "499",
+              "text": "One ten too few. Ones: break a ten, 14 − 5 = 9. Tens: 8 − 8 = 0. Hundreds: 6 − 1 = 5. The difference is 509."
+            },
+            {
+              "option": "409",
+              "text": "One hundred too few. Ones: break a ten, 14 − 5 = 9. Tens: 8 − 8 = 0. Hundreds: 6 − 1 = 5. The difference is 509."
+            },
+            {
+              "option": "511",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 14 − 5 = 9. Tens: 8 − 8 = 0. Hundreds: 6 − 1 = 5. The difference is 509."
+            }
+          ],
+          "right": "509. Ones: break a ten, 14 − 5 = 9. Tens: 8 − 8 = 0. Hundreds: 6 − 1 = 5. The difference is 509.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number take away 126 leaves 395?",
+          "answer": "521",
+          "wrong": [
+            {
+              "option": "269",
+              "text": "Add 395 and 126; do not subtract. Work back: add. 395 + 126 = 521. Check: 521 − 126 = 395."
+            },
+            {
+              "option": "511",
+              "text": "The new ten was not carried. Work back: add. 395 + 126 = 521. Check: 521 − 126 = 395."
+            },
+            {
+              "option": "531",
+              "text": "One ten too many. Work back: add. 395 + 126 = 521. Check: 521 − 126 = 395."
+            }
+          ],
+          "right": "521. Work back: add. 395 + 126 = 521. Check: 521 − 126 = 395.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract: 684 − 488.",
+          "answer": "196",
+          "wrong": [
+            {
+              "option": "186",
+              "text": "One ten too few. Ones: break a ten, 14 − 8 = 6. Tens: break a hundred, 17 − 8 = 9. Hundreds: 5 − 4 = 1. The difference is 196."
+            },
+            {
+              "option": "204",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 14 − 8 = 6. Tens: break a hundred, 17 − 8 = 9. Hundreds: 5 − 4 = 1. The difference is 196."
+            },
+            {
+              "option": "206",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 14 − 8 = 6. Tens: break a hundred, 17 − 8 = 9. Hundreds: 5 − 4 = 1. The difference is 196."
+            }
+          ],
+          "right": "196. Ones: break a ten, 14 − 8 = 6. Tens: break a hundred, 17 − 8 = 9. Hundreds: 5 − 4 = 1. The difference is 196.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says 733 − 347 = 386. Check with addition. Is Tao right?",
+          "answer": "Yes: 386 + 347 = 733",
+          "wrong": [
+            {
+              "option": "No: 386 + 347 = 743",
+              "text": "386 + 347 = 733. Add the difference and the number taken away: 386 + 347 = 733, the first number. 733 − 347 = 386."
+            },
+            {
+              "option": "No: 386 + 347 = 633",
+              "text": "386 + 347 = 733. Add the difference and the number taken away: 386 + 347 = 733, the first number. 733 − 347 = 386."
+            },
+            {
+              "option": "Yes: 386 + 347 = 743",
+              "text": "386 + 347 = 733, not 743. Add the difference and the number taken away: 386 + 347 = 733, the first number. 733 − 347 = 386."
+            }
+          ],
+          "right": "Yes: 386 + 347 = 733. Add the difference and the number taken away: 386 + 347 = 733, the first number. 733 − 347 = 386."
+        }
+      ]
+    }
+  ]
+}

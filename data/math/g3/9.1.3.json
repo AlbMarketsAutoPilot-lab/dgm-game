@@ -1,0 +1,164 @@
+{
+  "id": "g3-9.1.3",
+  "number": "9.1.3",
+  "name": "Add two numbers up to three digits: without regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add without regrouping",
+      "text": "Line up the numbers: ones under ones, tens under tens, hundreds under hundreds. Add the ones, the tens, then the hundreds. If each place makes less than 10, there is no new ten or hundred to carry. To find a missing number, take the number you know from the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "3412 and 2365: ones 2 and 5 make 7, tens 1 and 6 make 7, hundreds 4 and 3 make 7, thousands 3 and 2 make 5: 5777."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the sum: 565 + 22.",
+          "answer": "587",
+          "wrong": [
+            {
+              "option": "578",
+              "text": "The tens and the ones changed places. Hundreds: 500. Tens: 60 + 20 = 80. Ones: 5 + 2 = 7. Together: 587."
+            },
+            {
+              "option": "577",
+              "text": "One ten too few. Hundreds: 500. Tens: 60 + 20 = 80. Ones: 5 + 2 = 7. Together: 587."
+            },
+            {
+              "option": "785",
+              "text": "The digits of 22 were not lined up: put ones under ones and tens under tens. Hundreds: 500. Tens: 60 + 20 = 80. Ones: 5 + 2 = 7. Together: 587."
+            }
+          ],
+          "right": "587. Hundreds: 500. Tens: 60 + 20 = 80. Ones: 5 + 2 = 7. Together: 587.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The columns add 222 + 164. No place makes a new ten or hundred. What sum goes in the box?",
+          "answer": "386",
+          "wrong": [
+            {
+              "option": "368",
+              "text": "The tens and the ones changed places. Ones: 2 + 4 = 6. Tens: 2 + 6 = 8. Hundreds: 2 + 1 = 3. The sum is 386."
+            },
+            {
+              "option": "286",
+              "text": "One hundred too few. Ones: 2 + 4 = 6. Tens: 2 + 6 = 8. Hundreds: 2 + 1 = 3. The sum is 386."
+            },
+            {
+              "option": "385",
+              "text": "Too few by 1. Ones: 2 + 4 = 6. Tens: 2 + 6 = 8. Hundreds: 2 + 1 = 3. The sum is 386."
+            }
+          ],
+          "right": "386. Ones: 2 + 4 = 6. Tens: 2 + 6 = 8. Hundreds: 2 + 1 = 3. The sum is 386.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              222,
+              164
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing digit: 213 + 255 = 4?8.",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "One too many in the tens. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            },
+            {
+              "option": "8",
+              "text": "Two too many in the tens. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            },
+            {
+              "option": "9",
+              "text": "3 too many. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            }
+          ],
+          "right": "6. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition needs no new ten or hundred?",
+          "answer": "313 + 433",
+          "wrong": [
+            {
+              "option": "236 + 729",
+              "text": "Its ones make 10 or more: a new ten. The ones of 313 + 433 make 6 and the tens 4: less than 10 each."
+            },
+            {
+              "option": "268 + 651",
+              "text": "Its tens make 10 or more: a new hundred. The ones of 313 + 433 make 6 and the tens 4: less than 10 each."
+            },
+            {
+              "option": "277 + 256",
+              "text": "Its ones and its tens make 10 or more. The ones of 313 + 433 make 6 and the tens 4: less than 10 each."
+            }
+          ],
+          "right": "313 + 433. Its ones make 6 and its tens 4: less than 10 each."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the sum: 751 + 216.",
+          "answer": "967",
+          "wrong": [
+            {
+              "option": "976",
+              "text": "The tens and the ones changed places. Hundreds: 700 + 200 = 900. Tens: 50 + 10 = 60. Ones: 1 + 6 = 7. Together: 967."
+            },
+            {
+              "option": "968",
+              "text": "Too many by 1. Hundreds: 700 + 200 = 900. Tens: 50 + 10 = 60. Ones: 1 + 6 = 7. Together: 967."
+            },
+            {
+              "option": "969",
+              "text": "Too many by 2. Hundreds: 700 + 200 = 900. Tens: 50 + 10 = 60. Ones: 1 + 6 = 7. Together: 967."
+            }
+          ],
+          "right": "967. Hundreds: 700 + 200 = 900. Tens: 50 + 10 = 60. Ones: 1 + 6 = 7. Together: 967.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number added to 153 makes 777?",
+          "answer": "624",
+          "wrong": [
+            {
+              "option": "777",
+              "text": "777 is the sum itself. Take 153 from 777 place by place: 777 − 153 = 624. Check: 624 + 153 = 777."
+            },
+            {
+              "option": "634",
+              "text": "One ten too many. Take 153 from 777 place by place: 777 − 153 = 624. Check: 624 + 153 = 777."
+            },
+            {
+              "option": "724",
+              "text": "One hundred too many. Take 153 from 777 place by place: 777 − 153 = 624. Check: 624 + 153 = 777."
+            }
+          ],
+          "right": "624. Take 153 from 777 place by place: 777 − 153 = 624. Check: 624 + 153 = 777.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g3-9.3.2",
+  "number": "9.3.2",
+  "name": "Add three numbers up to three digits each: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stories with three numbers",
+      "text": "Find all the numbers that are put together and add them. When the total is given and one part is missing, add the parts you know, then take them from the total. An equation with n shows the plan."
+    },
+    {
+      "heading": "Example",
+      "text": "A fair had 1200 visitors on Friday, 1350 on Saturday and 1425 on Sunday: 1200, 1350 and 1425 make 3975. If 3975 came in all and Friday and Saturday had 2550, Sunday had 1425."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farm has 245 hens, 242 ducks and 85 geese. How many birds does the farm have in all?",
+          "answer": "572",
+          "wrong": [
+            {
+              "option": "487",
+              "text": "85 was left out. Add all three: 245 + 242 + 85 = 572."
+            },
+            {
+              "option": "562",
+              "text": "The new ten from the ones was not carried. Add all three: 245 + 242 + 85 = 572."
+            },
+            {
+              "option": "582",
+              "text": "One ten too many. Add all three: 245 + 242 + 85 = 572."
+            }
+          ],
+          "right": "572. Add all three: 245 + 242 + 85 = 572.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farm has 552 hens, ducks and geese. 186 are hens and 118 are ducks. How many geese are there?",
+          "answer": "248",
+          "wrong": [
+            {
+              "option": "304",
+              "text": "304 is the first two together. Step 1: 186 + 118 = 304. Step 2: 552 − 304 = 248."
+            },
+            {
+              "option": "366",
+              "text": "118 must be taken away too. Step 1: 186 + 118 = 304. Step 2: 552 − 304 = 248."
+            },
+            {
+              "option": "434",
+              "text": "186 must be taken away too. Step 1: 186 + 118 = 304. Step 2: 552 − 304 = 248."
+            }
+          ],
+          "right": "248. Step 1: 186 + 118 = 304. Step 2: 552 − 304 = 248.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A school collected 252 cans on Monday, 151 cans on Tuesday and 227 cans on Wednesday. How many cans did it collect in all?",
+          "answer": "630",
+          "wrong": [
+            {
+              "option": "640",
+              "text": "One ten too many. Add all three: 252 + 151 + 227 = 630."
+            },
+            {
+              "option": "631",
+              "text": "Too many by 1. Add all three: 252 + 151 + 227 = 630."
+            },
+            {
+              "option": "632",
+              "text": "Too many by 2. Add all three: 252 + 151 + 227 = 630."
+            }
+          ],
+          "right": "630. Add all three: 252 + 151 + 227 = 630.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A school collected 225 cans on Monday, 332 cans on Tuesday and 193 cans on Wednesday. Which equation finds n, the number of cans collected?",
+          "answer": "225 + 332 + 193 = n",
+          "wrong": [
+            {
+              "option": "225 + 332 − 193 = n",
+              "text": "Nothing is taken away. The unknown n is all three together: 225 + 332 + 193 = 750."
+            },
+            {
+              "option": "225 − 332 + 193 = n",
+              "text": "Nothing is taken away. The unknown n is all three together: 225 + 332 + 193 = 750."
+            },
+            {
+              "option": "225 + 332 = n + 193",
+              "text": "All three are added to make n. The unknown n is all three together: 225 + 332 + 193 = 750."
+            }
+          ],
+          "right": "225 + 332 + 193 = n. The unknown n is all three together: 225 + 332 + 193 = 750."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three classes folded 727 paper cranes. The first class folded 166 and the second 319. How many paper cranes did the third class fold?",
+          "answer": "242",
+          "wrong": [
+            {
+              "option": "241",
+              "text": "Too few by 1. Step 1: 166 + 319 = 485. Step 2: 727 − 485 = 242."
+            },
+            {
+              "option": "240",
+              "text": "Too few by 2. Step 1: 166 + 319 = 485. Step 2: 727 − 485 = 242."
+            },
+            {
+              "option": "485",
+              "text": "485 is the first two together. Step 1: 166 + 319 = 485. Step 2: 727 − 485 = 242."
+            }
+          ],
+          "right": "242. Step 1: 166 + 319 = 485. Step 2: 727 − 485 = 242.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm has 179 hens, 396 ducks and 318 geese. Which equation finds n, the number of birds?",
+          "answer": "179 + 396 + 318 = n",
+          "wrong": [
+            {
+              "option": "179 + 396 − 318 = n",
+              "text": "Nothing is taken away. The unknown n is all three together: 179 + 396 + 318 = 893."
+            },
+            {
+              "option": "179 − 396 + 318 = n",
+              "text": "Nothing is taken away. The unknown n is all three together: 179 + 396 + 318 = 893."
+            },
+            {
+              "option": "179 + 396 = n + 318",
+              "text": "All three are added to make n. The unknown n is all three together: 179 + 396 + 318 = 893."
+            }
+          ],
+          "right": "179 + 396 + 318 = n. The unknown n is all three together: 179 + 396 + 318 = 893."
+        }
+      ]
+    }
+  ]
+}

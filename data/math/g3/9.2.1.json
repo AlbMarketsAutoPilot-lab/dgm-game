@@ -1,0 +1,231 @@
+{
+  "id": "g3-9.2.1",
+  "number": "9.2.1",
+  "name": "Use models to add three-digit numbers: with regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Trade blocks to add",
+      "text": "Put the blocks together. If there are 10 cubes or more, trade 10 cubes for 1 rod. Then if there are 10 rods or more, trade 10 rods for 1 flat. After every trade, count the flats, rods and cubes: they show the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "1 flat, 8 rods and 6 cubes with 2 flats, 5 rods and 7 cubes: 13 cubes become 1 rod and 3 cubes; 14 rods become 1 flat and 4 rods; 4 flats, 4 rods, 3 cubes: 443."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The mat shows two numbers in blocks. Make every trade you can. What is their sum?",
+          "answer": "592",
+          "wrong": [
+            {
+              "option": "582",
+              "text": "The new ten from the ones was not carried. The top row shows 144 and the bottom row 448. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            },
+            {
+              "option": "602",
+              "text": "One ten too many. The top row shows 144 and the bottom row 448. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            },
+            {
+              "option": "692",
+              "text": "One hundred too many. The top row shows 144 and the bottom row 448. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            }
+          ],
+          "right": "592. The top row shows 144 and the bottom row 448. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              1,
+              4,
+              4
+            ],
+            "b": [
+              4,
+              4,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The mat shows 343 + 273 in blocks. Which trades does the sum need?",
+          "answer": "10 rods for 1 flat only",
+          "wrong": [
+            {
+              "option": "10 cubes for 1 rod only",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 3 + 3 = 6, less than 10. Rods: 4 + 7 = 11, 10 or more: trade 10 rods for 1 flat."
+            },
+            {
+              "option": "Both trades",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 3 + 3 = 6, less than 10. Rods: 4 + 7 = 11, 10 or more: trade 10 rods for 1 flat."
+            },
+            {
+              "option": "No trade",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 3 + 3 = 6, less than 10. Rods: 4 + 7 = 11, 10 or more: trade 10 rods for 1 flat."
+            }
+          ],
+          "right": "10 rods for 1 flat only. Cubes: 3 + 3 = 6, less than 10. Rods: 4 + 7 = 11, 10 or more: trade 10 rods for 1 flat.",
+          "pic": {
+            "kind": "place2",
+            "a": [
+              3,
+              4,
+              3
+            ],
+            "b": [
+              2,
+              7,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows 316 + 366. After every trade, how many rods are on the mat?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "One rod too many. Ones: 6 + 6 = 12: keep 2, trade for 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            },
+            {
+              "option": "10",
+              "text": "Too many by 2. Ones: 6 + 6 = 12: keep 2, trade for 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            },
+            {
+              "option": "18",
+              "text": "That is 10 too many. Ones: 6 + 6 = 12: keep 2, trade for 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            }
+          ],
+          "right": "8. Ones: 6 + 6 = 12: keep 2, trade for 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              3,
+              1,
+              6
+            ],
+            "b": [
+              3,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows two numbers in blocks. Make every trade you can. What is their sum?",
+          "answer": "542",
+          "wrong": [
+            {
+              "option": "552",
+              "text": "One ten too many. The top row shows 393 and the bottom row 149. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            },
+            {
+              "option": "642",
+              "text": "One hundred too many. The top row shows 393 and the bottom row 149. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            },
+            {
+              "option": "543",
+              "text": "Too many by 1. The top row shows 393 and the bottom row 149. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            }
+          ],
+          "right": "542. The top row shows 393 and the bottom row 149. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              3,
+              9,
+              3
+            ],
+            "b": [
+              1,
+              4,
+              9
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mat shows 547 + 366. After every trade, how many flats are on the mat?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The new flat from 10 rods was not counted. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            },
+            {
+              "option": "10",
+              "text": "One flat too many. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            },
+            {
+              "option": "11",
+              "text": "Too many by 2. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            }
+          ],
+          "right": "9. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913.",
+          "shuffle": true,
+          "pic": {
+            "kind": "place2",
+            "a": [
+              5,
+              4,
+              7
+            ],
+            "b": [
+              3,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mat shows 481 + 224 in blocks. Which trades does the sum need?",
+          "answer": "10 rods for 1 flat only",
+          "wrong": [
+            {
+              "option": "10 cubes for 1 rod only",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 1 + 4 = 5, less than 10. Rods: 8 + 2 = 10, 10 or more: trade 10 rods for 1 flat."
+            },
+            {
+              "option": "Both trades",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 1 + 4 = 5, less than 10. Rods: 8 + 2 = 10, 10 or more: trade 10 rods for 1 flat."
+            },
+            {
+              "option": "No trade",
+              "text": "Count the cubes, then the rods with any new rod. Cubes: 1 + 4 = 5, less than 10. Rods: 8 + 2 = 10, 10 or more: trade 10 rods for 1 flat."
+            }
+          ],
+          "right": "10 rods for 1 flat only. Cubes: 1 + 4 = 5, less than 10. Rods: 8 + 2 = 10, 10 or more: trade 10 rods for 1 flat.",
+          "pic": {
+            "kind": "place2",
+            "a": [
+              4,
+              8,
+              1
+            ],
+            "b": [
+              2,
+              2,
+              4
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

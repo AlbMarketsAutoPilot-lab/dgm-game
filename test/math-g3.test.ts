@@ -923,6 +923,151 @@ function checkT8(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 9: Fluently Add and Subtract Within 1,000. */
+const dg9 = (n: number) => [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10];
+const ex9 = (n: number) => { const [h, t, o] = dg9(n); return `${h * 100} + ${t * 10} + ${o}`; };
+const und9 = (d: number[]) => 100 * d[0] + 10 * d[1] + d[2];
+const blocks9 = ([h, t, o]: number[]) => `${h} ${h === 1 ? "flat" : "flats"}, ${t} ${t === 1 ? "rod" : "rods"} and ${o} ${o === 1 ? "cube" : "cubes"}`;
+const carry9 = (a: number, b: number) => { const [, at, ao] = dg9(a), [, bt, bo] = dg9(b), co = ao + bo >= 10; return [co, at + bt + (co ? 1 : 0) >= 10]; };
+const brk9 = (a: number, b: number) => { const [, at, ao] = dg9(a), [, bt, bo] = dg9(b), t1 = ao < bo; return [t1, at - (t1 ? 1 : 0) < bt]; };
+const colAdd9 = (a: number, b: number, ten: boolean, hund: boolean) => { const [ah, at, ao] = dg9(a), [bh, bt, bo] = dg9(b), o = ao + bo, t = at + bt + (ten && o >= 10 ? 1 : 0); return 100 * (ah + bh + (hund && t >= 10 ? 1 : 0)) + 10 * (t % 10) + (o % 10); };
+const slip9 = (a: number, b: number) => und9(dg9(a).map((x, i) => Math.abs(x - dg9(b)[i])));
+/** Digits put in for the question marks, in order; no number starts with 0. */
+const putDigits = (eq: string, ds: number[]) => { let k = 0; const s = eq.replace(/\?/g, () => String(ds[k++])); return k === ds.length && !/(^|[^\d])0\d/.test(s) ? s : null; };
+function checkT9(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const blank = (eq: string) => { expect(eq.split("___").length, Q).toBe(2); return exactlyOne((o) => /^\d+$/.test(o) && holds(fill(eq, N(o)))); };
+  const withN = (n: number) => exactlyOne((o) => /\bn\b/.test(o) && holds(o.replace(/\bn\b/, String(n))));
+  const tail = (n: number, t: string, ask: RegExp) => { if (ask.test(t)) return is(n); expect(t, Q).toMatch(/^Which equation finds n, /); return withN(n); };
+  const most = () => { const v = opts.map(val), m = Math.max(...v); return exactlyOne((o) => val(o) === m); };
+  const mat = () => { if (p?.kind !== "place2") throw new Error("no mat"); return [und9(p.a), und9(p.b)]; };
+  const sub = () => { if (p?.kind !== "placeSub") throw new Error("no mat"); return [und9(p.a), und9(p.away)]; };
+  const openL = () => { if (p?.kind !== "open") throw new Error("no open line"); return { start: p.start, total: sum(p.steps), p }; };
+  let m: RegExpExecArray | null;
+  // ---- adding ----
+  if ((m = /^(\d+) is ([\d +]+) and (\d+) is ([\d +]+)\. Add the hundreds, the tens and the ones\. What is \1 \+ \3\?$/.exec(Q))) { expect([m[2], m[4]]).toEqual([ex9(N(m[1])), ex9(N(m[3]))]); return is(N(m[1]) + N(m[3])); }
+  if ((m = /^Write (\d+) \+ (\d+) in expanded form: (.*)\. What is the missing part\?$/.exec(Q))) { const s = ex9(N(m[1]) + N(m[2])); return exactlyOne((o) => /^\d+$/.test(o) && fill(m![3], N(o)) === s); }
+  if ((m = /^Find the missing part: (.*)\.$/.exec(Q))) return blank(m[1]);
+  if (Q === "The mat shows two numbers in blocks. What is their sum?" || Q === "The mat shows two numbers in blocks. Make every trade you can. What is their sum?") { const [a, b] = mat(); return is(a + b); }
+  if (Q === "Which addition do the blocks on the mat show?") { const [a, b] = mat(); return exactlyOne((o) => o === `${a} + ${b}`); }
+  if ((m = /^The mat shows (\d+) \+ (\d+)\. Put all the blocks together\. How many flats, rods and cubes are there\?$/.exec(Q))) { const [a, b] = mat(); expect([a, b]).toEqual([N(m[1]), N(m[2])]); expect(carry9(a, b)).toEqual([false, false]); return exactlyOne((o) => o === blocks9(dg9(a + b))); }
+  if ((m = /^The mat shows (\d+) \+ (\d+)\. \w+ puts (\d) more flats? and (\d) more rods? on the mat\. What number do all the blocks show now\?$/.exec(Q))) { const [a, b] = mat(); expect([a, b]).toEqual([N(m[1]), N(m[2])]); return is(a + b + 100 * N(m[3]) + 10 * N(m[4])); }
+  if ((m = /^Find the sum: (\d+) \+ (\d+)\.$/.exec(Q)) || (m = /^Find the sum of (\d+) and (\d+)\.$/.exec(Q)) || (m = /^Add: (\d+) \+ (\d+)\. What is the sum\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^The columns (?:add|show) (\d+) \+ (\d+)\. (No place makes a new ten or hundred|Carry each new ten and hundred)\. What sum goes in the box\?$/.exec(Q))) {
+    if (p?.kind !== "col") throw new Error("no columns"); const [a, b] = [N(m[1]), N(m[2])]; expect(p.nums).toEqual([a, b]);
+    if (m[3].startsWith("No")) expect(carry9(a, b)).toEqual([false, false]); return is(a + b);
+  }
+  if ((m = /^Find the missing digit: (.*)\.$/.exec(Q))) { const eq = m[1]; expect(eq.split("?").length).toBe(2); return exactlyOne((o) => /^\d$/.test(o) && !!putDigits(eq, [N(o)]) && holds(putDigits(eq, [N(o)])!)); }
+  if ((m = /^Find the missing digits: (.*)\. Which digits go in the boxes, in order\?$/.exec(Q))) { const eq = m[1]; expect(eq.split("?").length).toBe(3); return exactlyOne((o) => { const r = /^(\d) and (\d)$/.exec(o); const s = r && putDigits(eq, [N(r[1]), N(r[2])]); return !!s && holds(s); }); }
+  if (Q === "Which addition needs no new ten or hundred?") return exactlyOne((o) => { const [a, b] = o.split(" + ").map(N); return carry9(a, b).every((x) => !x); });
+  if ((m = /^What number added to (\d+) makes (\d+)\?$/.exec(Q))) return is(N(m[2]) - N(m[1]));
+  if ((m = /^The mat shows (\d+) \+ (\d+) in blocks\. Which trades does the sum need\?$/.exec(Q))) { const [co, ct] = carry9(N(m[1]), N(m[2])); return exactlyOne((o) => o === (co && ct ? "Both trades" : co ? "10 cubes for 1 rod only" : ct ? "10 rods for 1 flat only" : "No trade")); }
+  if ((m = /^The mat shows (\d+) \+ (\d+)\. After every trade, how many (rods|flats) are on the mat\?$/.exec(Q))) { const [a, b] = mat(); expect([a, b]).toEqual([N(m[1]), N(m[2])]); return is(dg9(a + b)[m[3] === "rods" ? 1 : 0]); }
+  if ((m = /^(?:In expanded form, )?(\d+) \+ (\d+) = (\d+) \+ (\d+) \+ (\d+)\. (.*)$/.exec(Q))) {
+    const [a, b] = [N(m[1]), N(m[2])], d = dg9(a).map((x, i) => (x + dg9(b)[i]) * [100, 10, 1][i]); expect([N(m[3]), N(m[4]), N(m[5])]).toEqual(d);
+    if (m[6] === "What is the sum?") return is(a + b);
+    if (m[6] === "Which shows the sum regrouped, with one digit in each place?") return exactlyOne((o) => o === ex9(a + b));
+    const r = /^Regroup the (\d+) ones\. How many tens are there then\?$/.exec(m[6]); expect(r, Q).not.toBeNull(); expect(N(r![1])).toBe(d[2]); return is(d[1] / 10 + Math.floor(d[2] / 10));
+  }
+  if ((m = /^When you add (\d+) \+ (\d+) in columns, where do you write a carried 1\?$/.exec(Q))) { const [co, ct] = carry9(N(m[1]), N(m[2])); return exactlyOne((o) => o === (co && ct ? "Over the tens and the hundreds" : co ? "Over the tens only" : ct ? "Over the hundreds only" : "Nowhere: nothing is carried")); }
+  if ((m = /^(\w+) adds (\d+) \+ (\d+) and writes (\d+)\. What did \1 forget\?$/.exec(Q))) {
+    const [a, b, w] = [N(m[2]), N(m[3]), N(m[4])], ws = [colAdd9(a, b, false, true), colAdd9(a, b, true, false), colAdd9(a, b, false, false)]; expect(new Set(ws).size).toBe(3); expect(w).not.toBe(a + b);
+    return exactlyOne((o) => o === ["The new ten", "The new hundred", "The new ten and the new hundred"][ws.indexOf(w)]);
+  }
+  if (Q === "Which number sentence is true?") return exactlyOne(holds);
+  if (Q === "Which sum is the greatest?" || Q === "Which difference is the greatest?" || Q === "Which has the greatest value?") return most();
+  if ((m = /^Each Out number is its In number plus (?:the|a) rule\. (.*)$/.exec(Q))) {
+    if (p?.kind !== "io") throw new Error("no table"); const r = p.rule ?? p.outs[0] - p.ins[0];
+    p.ins.forEach((x, c) => { if (!p.ask || p.ask[1] !== c) expect(p.outs[c] - x).toBe(r); });
+    if (m[1] === "What Out number is hidden by the question mark?") { expect(p.ask![0]).toBe("out"); return is(p.ins[p.ask![1]] + r); }
+    if (m[1] === "What In number is hidden by the question mark?") { expect(p.ask![0]).toBe("in"); return is(p.outs[p.ask![1]] - r); }
+    expect(m[1]).toBe("The rule is missing. What number does the rule add?"); expect(p.rule).toBeUndefined(); return is(r);
+  }
+  if ((m = /^Add the (three|four) numbers: ([\d +]+)\. What is the sum\?$/.exec(Q))) { const l = m[2].split(" + ").map(N); expect(l.length).toBe(m[1] === "three" ? 3 : 4); return is(sum(l)); }
+  if ((m = /^Which three numbers have a sum of (\d+)\?$/.exec(Q))) return exactlyOne((o) => o.split(" + ").length === 3 && val(o) === N(m![1]));
+  // ---- stories ----
+  if ((m = /^A lantern shop made (\d+) red lanterns and (\d+) gold lanterns\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]), m[3], /^How many lanterns did it make in all\?$/);
+  if ((m = /^A train had (\d+) people on it\. At the next station, (\d+) more people got on\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]), m[3], /^How many people are on the train now\?$/);
+  if ((m = /^A school planted (\d+) tulip bulbs in the fall and (\d+) tulip bulbs in the spring\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]), m[3], /^How many tulip bulbs did it plant in all\?$/);
+  if ((m = /^The museum had (\d+) visitors on Saturday\. On Sunday it had (\d+) more visitors than on Saturday\. (.*)$/.exec(Q))) {
+    const [a, b] = [N(m[1]), N(m[2])]; if (m[3] === "How many visitors came on the two days together?") return is(2 * a + b); return tail(a + b, m[3], /^How many visitors came on Sunday\?$/);
+  }
+  if ((m = /^(\w+)'s class collected (\d+) bottle caps\. (\w+)'s class collected (\d+) more bottle caps than \1's class\. (.*)$/.exec(Q))) return tail(N(m[2]) + N(m[4]), m[5], /^How many bottle caps did \w+'s class collect\?$/);
+  if ((m = /^A school collected (\d+) cans on Monday, (\d+) cans on Tuesday and (\d+) cans on Wednesday\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]) + N(m[3]), m[4], /^How many cans did it collect in all\?$/);
+  if ((m = /^A farm has (\d+) hens, (\d+) ducks and (\d+) geese\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]) + N(m[3]), m[4], /^How many birds does the farm have in all\?$/);
+  if ((m = /^Three classes folded paper cranes: (\d+), (\d+) and (\d+)\. (.*)$/.exec(Q))) return tail(N(m[1]) + N(m[2]) + N(m[3]), m[4], /^How many paper cranes did they fold in all\?$/);
+  if ((m = /^In three days a school collected (\d+) cans\. It collected (\d+) cans on Monday and (\d+) cans on Tuesday\. How many cans did it collect on Wednesday\?$/.exec(Q))
+    || (m = /^A farm has (\d+) hens, ducks and geese\. (\d+) are hens and (\d+) are ducks\. How many geese are there\?$/.exec(Q))
+    || (m = /^Three classes folded (\d+) paper cranes\. The first class folded (\d+) and the second (\d+)\. How many paper cranes did the third class fold\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]));
+  // ---- subtracting ----
+  if ((m = /^The open number line takes (\d+) from (\d+): back by hundreds, then tens, then ones\. Where does it end\?$/.exec(Q))) { const l = openL(); expect([l.start, -l.total, !!l.p.end]).toEqual([N(m[2]), N(m[1]), false]); return is(N(m[2]) - N(m[1])); }
+  if (Q === "Which subtraction does the open number line show?") { const l = openL(); expect(l.total < 0).toBe(true); return exactlyOne((o) => o === `${l.start} − ${-l.total}`); }
+  if ((m = /^The open number line shows (\d+) − (\d+)\. How long is the jump with the question mark\?$/.exec(Q))) { const l = openL(); expect([l.start, -l.total]).toEqual([N(m[1]), N(m[2])]); return is(-l.p.steps[l.p.askStep!]); }
+  if ((m = /^\w+ finds (\d+) − (\d+) by counting up on the open number line, from \2 to \1\. What is the difference\?$/.exec(Q))) { const l = openL(); expect([l.start, l.start + l.total]).toEqual([N(m[2]), N(m[1])]); return is(l.total); }
+  if ((m = /^Find the difference: (\d+) − (\d+)\.$/.exec(Q)) || (m = /^Subtract: (\d+) − (\d+)\.$/.exec(Q)) || (m = /^Use expanded form to subtract (\d+) − (\d+)\. What is the difference\?$/.exec(Q))
+    || (m = /^What is the difference between (\d+) and (\d+)\?$/.exec(Q)) || (m = /^Subtract across zeros: (\d+) − (\d+)\. What is the difference\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^The columns (?:take (\d+) from (\d+)\. No ten or hundred needs breaking|show (\d+) − (\d+)\. Break a ten and a hundred)\. What difference goes in the box\?$/.exec(Q))) {
+    if (p?.kind !== "col") throw new Error("no columns"); const [a, b] = m[1] ? [N(m[2]), N(m[1])] : [N(m[3]), N(m[4])]; expect([p.nums, p.op]).toEqual([[a, b], "−"]);
+    expect(brk9(a, b)).toEqual(m[1] ? [false, false] : [true, true]); return is(a - b);
+  }
+  if ((m = /^Which addition is the check for (\d+) − (\d+) = (\d+)\?$/.exec(Q))) { const [a, b, d] = [N(m[1]), N(m[2]), N(m[3])]; expect(a - b).toBe(d); return exactlyOne((o) => (o === `${d} + ${b} = ${a}` || o === `${b} + ${d} = ${a}`)); }
+  if ((m = /^The mat shows a number in blocks, and some blocks are crossed out\.(?: A rod or a flat was broken where it was needed\.)? What number do the blocks that are not crossed out show\?$/.exec(Q))) { const [a, b] = sub(); return is(a - b); }
+  if (Q === "Which subtraction do the blocks show?") { const [a, b] = sub(); return exactlyOne((o) => o === `${a} − ${b}`); }
+  if ((m = /^The mat shows (\d+) − (\d+)\. (.*)$/.exec(Q))) {
+    const [a, b] = sub(); expect([a, b]).toEqual([N(m[1]), N(m[2])]); const t = m[3];
+    if (t === "How many flats, rods and cubes are not crossed out?") return exactlyOne((o) => o === blocks9(dg9(a - b)));
+    const r = /^\w+ crosses out (\d) more flats? and (\d) more rods?\. What number is left now\?$/.exec(t);
+    if (r) return is(a - b - 100 * N(r[1]) - 10 * N(r[2]));
+    const k = /^After the breaks, how many (rods|flats) are not crossed out\?$/.exec(t); expect(k, Q).not.toBeNull();
+    const [t1, h1] = brk9(a, b); expect([p?.kind === "placeSub" && p.brk ? p.brk : [false, false]]).toEqual([[h1, t1]]); return is(dg9(a - b)[k![1] === "rods" ? 1 : 0]);
+  }
+  if ((m = /^To take (\d+) from (\d+) with blocks, what must be broken\?$/.exec(Q))) { const [t1, h1] = brk9(N(m[2]), N(m[1])); return exactlyOne((o) => o === (t1 && h1 ? "A rod and a flat" : t1 ? "A rod into 10 cubes" : h1 ? "A flat into 10 rods" : "Nothing")); }
+  if ((m = /^To subtract (\d+) − (\d+), write \1 again so each place has enough\. Which is right\?$/.exec(Q))) {
+    const [a, b] = [N(m[1]), N(m[2])], [bh, bt, bo] = dg9(b);
+    return exactlyOne((o) => { const [x, y, z] = o.split(" + ").map(N); return x + y + z === a && x % 100 === 0 && y % 10 === 0 && x >= bh * 100 && y >= bt * 10 && z >= bo && y < 200 && z < 20; });
+  }
+  if ((m = /^(\w+) subtracts (\d+) − (\d+) and writes (\d+)\. What mistake did \1 make\?$/.exec(Q))) {
+    const [a, b, w] = [N(m[2]), N(m[3]), N(m[4])], ws = [slip9(a, b), a - b + 10, a - b + 100]; expect(new Set([...ws, a - b]).size).toBe(4);
+    return exactlyOne((o) => o === ["The smaller digit was taken from the bigger one", "A ten was broken, but the tens were not made one less", "A hundred was broken, but the hundreds were not made one less"][ws.indexOf(w)]);
+  }
+  if ((m = /^Take (\d+) away from (\d+)\. What is left\?$/.exec(Q))) return is(N(m[2]) - N(m[1]));
+  if ((m = /^Which subtraction has a difference of (\d+)\?$/.exec(Q))) return exactlyOne((o) => / − /.test(o) && val(o) === N(m![1]));
+  if ((m = /^(\w+) says (\d+) − (\d+) = (\d+)\. Check with addition\. Is \1 right\?$/.exec(Q))) {
+    const [a, b, D] = [N(m[2]), N(m[3]), N(m[4])];
+    return exactlyOne((o) => { const r = /^(Yes|No): (\d+) \+ (\d+) = (\d+)$/.exec(o); return !!r && N(r[2]) === D && N(r[3]) === b && N(r[2]) + N(r[3]) === N(r[4]) && (r[1] === "Yes") === (N(r[4]) === a); });
+  }
+  if ((m = /^What number take away (\d+) leaves (\d+)\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^To subtract (\d+) − (\d+), how can you write \1 so every place has enough\?$/.exec(Q))) {
+    const [a, b] = [N(m[1]), N(m[2])], [bh, bt, bo] = dg9(b);
+    return exactlyOne((o) => { const r = /^(\d+) hundreds, (\d+) tens, (\d+) ones$/.exec(o); return !!r && 100 * N(r[1]) + 10 * N(r[2]) + N(r[3]) === a && N(r[1]) >= bh && N(r[2]) >= bt && N(r[3]) >= bo; });
+  }
+  if ((m = /^\w+ finds (\d+) − (\d+) by taking 1 from both numbers: (\d+) − (\d+)\. What is the difference\?$/.exec(Q))) { expect([N(m[3]), N(m[4])]).toEqual([N(m[1]) - 1, N(m[2]) - 1]); return is(N(m[1]) - N(m[2])); }
+  if ((m = /^A concert hall had (\d+) chairs set out\. Then (\d+) chairs were put away\. How many chairs are still set out\?$/.exec(Q)) || (m = /^A shop had (\d+) paper fans and sold (\d+) of them\. How many paper fans does the shop have left\?$/.exec(Q))
+    || (m = /^A bakery baked (\d+) buns and (\d+) rolls\. How many more buns than rolls did it bake\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^(\w+)'s team scored (\d+) points\. (\w+)'s team scored (\d+) points\. How many fewer points did \3's team score\?$/.exec(Q))) return is(N(m[2]) - N(m[4]));
+  if ((m = /^A box had (\d+) beads\. After (\w+) used some, (\d+) beads are left\. How many beads did \2 use\?$/.exec(Q))) return is(N(m[1]) - N(m[3]));
+  if ((m = /^(\w+) gave away (\d+) stamps and has (\d+) stamps left\. How many stamps did \1 have at first\?$/.exec(Q))) return is(N(m[2]) + N(m[3]));
+  if ((m = /^The same number goes in both blanks: (.*) and (.*)\. What is the number\?$/.exec(Q))) return exactlyOne((o) => /^\d+$/.test(o) && holds(fill(m![1], N(o))) && holds(fill(m![2], N(o))));
+  if ((m = /^What number makes the sentence true\? (.*)$/.exec(Q))) return blank(m[1]);
+  if ((m = /^(?:Subtract place by place: |Subtract in expanded form: |Add or subtract: )?(.*___.*)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1]);
+  // ---- problem solving ----
+  if ((m = /^A theater has (\d+) seats\. (\d+) people sat down before the show, and (\d+) more came in later\. How many seats are still empty\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) - N(m[3]));
+  if ((m = /^(\w+) had (\d+) stamps, bought (\d+) more, then gave (\d+) to a friend\. How many stamps does \1 have now\?$/.exec(Q))) return is(N(m[2]) + N(m[3]) - N(m[4]));
+  if ((m = /^A shop had (\d+) paper cranes\. It sold (\d+) of them and then made (\d+) more\. How many paper cranes does it have now\?$/.exec(Q))) return is(N(m[1]) - N(m[2]) + N(m[3]));
+  if ((m = /^(\w+) says (\d+) ([+−]) (\d+) is (more|less) than (\d+)\. Is \1 right\?$/.exec(Q))) {
+    const v = val(`${m[2]} ${m[3]} ${m[4]}`), k = N(m[6]), yes = m[5] === "more" ? v > k : v < k; expect(v).not.toBe(k);
+    return exactlyOne((o) => o === `${yes ? "Yes" : "No"}: ${m![2]} ${m![3]} ${m![4]} = ${v}`);
+  }
+  if ((m = /^What number is (\d+) (more|less) than (\d+)\?$/.exec(Q))) return is(m[2] === "more" ? N(m[3]) + N(m[1]) : N(m[3]) - N(m[1]));
+  if ((m = /^Start at (\d+)\. Add (\d+), then subtract (\d+)\. Where do you end\?$/.exec(Q))) return is(N(m[1]) + N(m[2]) - N(m[3]));
+  if ((m = /^Two numbers have a sum of (\d+) and a difference of (\d+)\. What is the (greater|smaller) number\?$/.exec(Q))) { const [s, d] = [N(m[1]), N(m[2])]; return is(m[3] === "greater" ? (s + d) / 2 : (s - d) / 2); }
+  if ((m = /^Which two numbers have a sum of (\d+) and a difference of (\d+)\?$/.exec(Q))) { const [s, d] = [N(m[1]), N(m[2])]; return exactlyOne((o) => { const r = /^(\d+) and (\d+)$/.exec(o); return !!r && N(r[1]) + N(r[2]) === s && Math.abs(N(r[1]) - N(r[2])) === d; }); }
+  if ((m = /^(\w+) and (\w+) have (\d+) shells together\. \1 has (\d+) more shells than \2\. How many shells does (\w+) have\?$/.exec(Q))) { const [s, d] = [N(m[3]), N(m[4])]; return is(m[5] === m[1] ? (s + d) / 2 : (s - d) / 2); }
+  return null;
+}
+
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -935,6 +1080,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   if (id.startsWith("g3-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   if (id.startsWith("g3-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
+  if (id.startsWith("g3-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   return false;
 }
 

@@ -1,0 +1,155 @@
+{
+  "id": "g3-9.1.1",
+  "number": "9.1.1",
+  "name": "Use expanded form to add three-digit numbers: without regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial sums",
+      "text": "Write each number in expanded form: its hundreds, tens and ones. Add the hundreds, then the tens, then the ones: these are the partial sums. The tens part is a number of tens, so 3 tens and 4 tens make 70, not 7. Put the parts together for the sum. To find a missing part, see what the sum's part needs."
+    },
+    {
+      "heading": "Example",
+      "text": "4231 and 2546: thousands 6000, hundreds 700, tens 70, ones 7. Together they make 6777."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "336 is 300 + 30 + 6 and 261 is 200 + 60 + 1. Add the hundreds, the tens and the ones. What is 336 + 261?",
+          "answer": "597",
+          "wrong": [
+            {
+              "option": "697",
+              "text": "One hundred too many. Hundreds: 300 + 200 = 500. Tens: 30 + 60 = 90. Ones: 6 + 1 = 7. Together: 597."
+            },
+            {
+              "option": "598",
+              "text": "Too many by 1. Hundreds: 300 + 200 = 500. Tens: 30 + 60 = 90. Ones: 6 + 1 = 7. Together: 597."
+            },
+            {
+              "option": "599",
+              "text": "Too many by 2. Hundreds: 300 + 200 = 500. Tens: 30 + 60 = 90. Ones: 6 + 1 = 7. Together: 597."
+            }
+          ],
+          "right": "597. Hundreds: 300 + 200 = 500. Tens: 30 + 60 = 90. Ones: 6 + 1 = 7. Together: 597.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 231 + 366 in expanded form: 500 + ___ + 7. What is the missing part?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is the tens digits added; 9 tens are 90. Hundreds: 200 + 300 = 500. Tens: 30 + 60 = 90. Ones: 1 + 6 = 7. Together: 597."
+            },
+            {
+              "option": "30",
+              "text": "That is only the tens of 231. Hundreds: 200 + 300 = 500. Tens: 30 + 60 = 90. Ones: 1 + 6 = 7. Together: 597."
+            },
+            {
+              "option": "60",
+              "text": "That is only the tens of 366. Hundreds: 200 + 300 = 500. Tens: 30 + 60 = 90. Ones: 1 + 6 = 7. Together: 597."
+            }
+          ],
+          "right": "90. Hundreds: 200 + 300 = 500. Tens: 30 + 60 = 90. Ones: 1 + 6 = 7. Together: 597.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "213 is 200 + 10 + 3 and 255 is 200 + 50 + 5. Add the hundreds, the tens and the ones. What is 213 + 255?",
+          "answer": "468",
+          "wrong": [
+            {
+              "option": "213",
+              "text": "213 is only the first number. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            },
+            {
+              "option": "486",
+              "text": "The tens and the ones changed places. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            },
+            {
+              "option": "568",
+              "text": "One hundred too many. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468."
+            }
+          ],
+          "right": "468. Hundreds: 200 + 200 = 400. Tens: 10 + 50 = 60. Ones: 3 + 5 = 8. Together: 468.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 313 + 433 in expanded form: 700 + 40 + ___. What is the missing part?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is only the ones of 313. Hundreds: 300 + 400 = 700. Tens: 10 + 30 = 40. Ones: 3 + 3 = 6. Together: 746."
+            },
+            {
+              "option": "60",
+              "text": "The ones part is 3 + 3 ones, not tens. Hundreds: 300 + 400 = 700. Tens: 10 + 30 = 40. Ones: 3 + 3 = 6. Together: 746."
+            },
+            {
+              "option": "7",
+              "text": "Too many by 1. Hundreds: 300 + 400 = 700. Tens: 10 + 30 = 40. Ones: 3 + 3 = 6. Together: 746."
+            }
+          ],
+          "right": "6. Hundreds: 300 + 400 = 700. Tens: 10 + 30 = 40. Ones: 3 + 3 = 6. Together: 746.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing part: 400 + 50 + 5 + (500 + ___ + 3) = 988.",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The part is 3 tens, which is 30. 455 + 533 = 988: the tens of 988 are 80, and 50 of them come from 455, so 533 has 30."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. 455 + 533 = 988: the tens of 988 are 80, and 50 of them come from 455, so 533 has 30."
+            },
+            {
+              "option": "28",
+              "text": "Too few by 2. 455 + 533 = 988: the tens of 988 are 80, and 50 of them come from 455, so 533 has 30."
+            }
+          ],
+          "right": "30. 455 + 533 = 988: the tens of 988 are 80, and 50 of them come from 455, so 533 has 30.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 712 + 146 in expanded form: 800 + ___ + 8. What is the missing part?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the tens digits added; 5 tens are 50. Hundreds: 700 + 100 = 800. Tens: 10 + 40 = 50. Ones: 2 + 6 = 8. Together: 858."
+            },
+            {
+              "option": "60",
+              "text": "One ten too many. Hundreds: 700 + 100 = 800. Tens: 10 + 40 = 50. Ones: 2 + 6 = 8. Together: 858."
+            },
+            {
+              "option": "51",
+              "text": "Too many by 1. Hundreds: 700 + 100 = 800. Tens: 10 + 40 = 50. Ones: 2 + 6 = 8. Together: 858."
+            }
+          ],
+          "right": "50. Hundreds: 700 + 100 = 800. Tens: 10 + 40 = 50. Ones: 2 + 6 = 8. Together: 858.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

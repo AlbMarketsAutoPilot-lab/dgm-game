@@ -1,0 +1,174 @@
+{
+  "id": "g3-9.5.3",
+  "number": "9.5.3",
+  "name": "Subtract three-digit numbers: regroup tens and hundreds",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Regroup tens and hundreds",
+      "text": "Start with the ones. Not enough ones: break a ten, so the tens are one less. Not enough tens: break a hundred, so the hundreds are one less. Common mistakes: taking the smaller digit from the bigger one, and breaking a ten or a hundred without making its place one less."
+    },
+    {
+      "heading": "Example",
+      "text": "3742 minus 1358: 12 minus 8 is 4; 13 tens minus 5 is 8; 6 hundreds minus 3 is 3; 2 thousands minus 1 is 1: 2384."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The columns show 620 − 335. Break a ten and a hundred. What difference goes in the box?",
+          "answer": "285",
+          "wrong": [
+            {
+              "option": "315",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            },
+            {
+              "option": "295",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            },
+            {
+              "option": "385",
+              "text": "A hundred was broken, but the hundreds were not made one less. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            }
+          ],
+          "right": "285. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              620,
+              335
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea subtracts 340 − 187 and writes 163. What mistake did Lea make?",
+          "answer": "A ten was broken, but the tens were not made one less",
+          "wrong": [
+            {
+              "option": "The smaller digit was taken from the bigger one",
+              "text": "That mistake gives 247, not 163. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 13 − 8 = 5. Hundreds: 2 − 1 = 1. The difference is 153."
+            },
+            {
+              "option": "A hundred was broken, but the hundreds were not made one less",
+              "text": "That mistake gives 253, not 163. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 13 − 8 = 5. Hundreds: 2 − 1 = 1. The difference is 153."
+            },
+            {
+              "option": "No mistake: 163 is right",
+              "text": "163 + 187 = 350, not 340. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 13 − 8 = 5. Hundreds: 2 − 1 = 1. The difference is 153."
+            }
+          ],
+          "right": "A ten was broken, but the tens were not made one less. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 13 − 8 = 5. Hundreds: 2 − 1 = 1. The difference is 153."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The columns show 581 − 197. Break a ten and a hundred. What difference goes in the box?",
+          "answer": "384",
+          "wrong": [
+            {
+              "option": "416",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 11 − 7 = 4. Tens: break a hundred, 17 − 9 = 8. Hundreds: 4 − 1 = 3. The difference is 384."
+            },
+            {
+              "option": "394",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 11 − 7 = 4. Tens: break a hundred, 17 − 9 = 8. Hundreds: 4 − 1 = 3. The difference is 384."
+            },
+            {
+              "option": "484",
+              "text": "A hundred was broken, but the hundreds were not made one less. Ones: break a ten, 11 − 7 = 4. Tens: break a hundred, 17 − 9 = 8. Hundreds: 4 − 1 = 3. The difference is 384."
+            }
+          ],
+          "right": "384. Ones: break a ten, 11 − 7 = 4. Tens: break a hundred, 17 − 9 = 8. Hundreds: 4 − 1 = 3. The difference is 384.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              581,
+              197
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei subtracts 744 − 185 and writes 641. What mistake did Mei make?",
+          "answer": "The smaller digit was taken from the bigger one",
+          "wrong": [
+            {
+              "option": "A ten was broken, but the tens were not made one less",
+              "text": "That mistake gives 569, not 641. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "A hundred was broken, but the hundreds were not made one less",
+              "text": "That mistake gives 659, not 641. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "No mistake: 641 is right",
+              "text": "641 + 185 = 826, not 744. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            }
+          ],
+          "right": "The smaller digit was taken from the bigger one. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Take 678 away from 965. What is left?",
+          "answer": "287",
+          "wrong": [
+            {
+              "option": "277",
+              "text": "One ten too few. Ones: break a ten, 15 − 8 = 7. Tens: break a hundred, 15 − 7 = 8. Hundreds: 8 − 6 = 2. The difference is 287."
+            },
+            {
+              "option": "187",
+              "text": "One hundred too few. Ones: break a ten, 15 − 8 = 7. Tens: break a hundred, 15 − 7 = 8. Hundreds: 8 − 6 = 2. The difference is 287."
+            },
+            {
+              "option": "286",
+              "text": "Too few by 1. Ones: break a ten, 15 − 8 = 7. Tens: break a hundred, 15 − 7 = 8. Hundreds: 8 − 6 = 2. The difference is 287."
+            }
+          ],
+          "right": "287. Ones: break a ten, 15 − 8 = 7. Tens: break a hundred, 15 − 7 = 8. Hundreds: 8 − 6 = 2. The difference is 287.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei subtracts 860 − 467 and writes 403. What mistake did Mei make?",
+          "answer": "A ten was broken, but the tens were not made one less",
+          "wrong": [
+            {
+              "option": "The smaller digit was taken from the bigger one",
+              "text": "That mistake gives 407, not 403. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 15 − 6 = 9. Hundreds: 7 − 4 = 3. The difference is 393."
+            },
+            {
+              "option": "A hundred was broken, but the hundreds were not made one less",
+              "text": "That mistake gives 493, not 403. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 15 − 6 = 9. Hundreds: 7 − 4 = 3. The difference is 393."
+            },
+            {
+              "option": "No mistake: 403 is right",
+              "text": "403 + 467 = 870, not 860. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 15 − 6 = 9. Hundreds: 7 − 4 = 3. The difference is 393."
+            }
+          ],
+          "right": "A ten was broken, but the tens were not made one less. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 15 − 6 = 9. Hundreds: 7 − 4 = 3. The difference is 393."
+        }
+      ]
+    }
+  ]
+}

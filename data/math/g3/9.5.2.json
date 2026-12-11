@@ -1,0 +1,153 @@
+{
+  "id": "g3-9.5.2",
+  "number": "9.5.2",
+  "name": "Use expanded form to subtract three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with expanded form",
+      "text": "Write both numbers in expanded form. If a place on top is too small, write the top number again: take 1 ten from the tens and give 10 ones to the ones, or take 1 hundred and give 10 tens. The value stays the same. Then subtract place by place and put the parts together."
+    },
+    {
+      "heading": "Example",
+      "text": "1742 minus 1358: 1742 is 1000, 600, 130 and 12. 12 minus 8 is 4, 130 minus 50 is 80, 600 minus 300 is 300, 1000 minus 1000 is 0: 384."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use expanded form to subtract 727 − 519. What is the difference?",
+          "answer": "208",
+          "wrong": [
+            {
+              "option": "198",
+              "text": "One ten too few. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            },
+            {
+              "option": "108",
+              "text": "One hundred too few. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            },
+            {
+              "option": "212",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            }
+          ],
+          "right": "208. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To subtract 711 − 551, write 711 again so each place has enough. Which is right?",
+          "answer": "600 + 110 + 1",
+          "wrong": [
+            {
+              "option": "600 + 110 + 11",
+              "text": "That is not 711 any more: 10 ones too many. 711 = 700 + 10 + 1. Break a hundred: the tens become 11 tens. 600 + 110 + 1 is still 711, with enough in each place to take 551."
+            },
+            {
+              "option": "700 + 10 + 11",
+              "text": "The ones got 10 more, but the tens did not lose a ten. 711 = 700 + 10 + 1. Break a hundred: the tens become 11 tens. 600 + 110 + 1 is still 711, with enough in each place to take 551."
+            },
+            {
+              "option": "600 + 100 + 1",
+              "text": "That is not 711 any more: a ten is missing. 711 = 700 + 10 + 1. Break a hundred: the tens become 11 tens. 600 + 110 + 1 is still 711, with enough in each place to take 551."
+            }
+          ],
+          "right": "600 + 110 + 1. 711 = 700 + 10 + 1. Break a hundred: the tens become 11 tens. 600 + 110 + 1 is still 711, with enough in each place to take 551."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract in expanded form: 650 − 233 = 400 + ___ + 7. What number goes in the blank?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The part is 1 tens, which is 10. Ones: break a ten, 10 − 3 = 7. Tens: 4 − 3 = 1. Hundreds: 6 − 2 = 4. The difference is 417."
+            },
+            {
+              "option": "0",
+              "text": "One ten too few. Ones: break a ten, 10 − 3 = 7. Tens: 4 − 3 = 1. Hundreds: 6 − 2 = 4. The difference is 417."
+            },
+            {
+              "option": "9",
+              "text": "Too few by 1. Ones: break a ten, 10 − 3 = 7. Tens: 4 − 3 = 1. Hundreds: 6 − 2 = 4. The difference is 417."
+            }
+          ],
+          "right": "10. Ones: break a ten, 10 − 3 = 7. Tens: 4 − 3 = 1. Hundreds: 6 − 2 = 4. The difference is 417.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use expanded form to subtract 744 − 185. What is the difference?",
+          "answer": "559",
+          "wrong": [
+            {
+              "option": "549",
+              "text": "One ten too few. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "641",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "569",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            }
+          ],
+          "right": "559. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To subtract 711 − 137, write 711 again so each place has enough. Which is right?",
+          "answer": "600 + 100 + 11",
+          "wrong": [
+            {
+              "option": "700 + 100 + 11",
+              "text": "A hundred was broken, but the hundreds did not lose one. 711 = 700 + 10 + 1. Break a ten: 1 ones become 11. Break a hundred: the tens become 10 tens. 600 + 100 + 11 is still 711, with enough in each place to take 137."
+            },
+            {
+              "option": "700 + 10 + 11",
+              "text": "The ones got 10 more, but the tens did not lose a ten. 711 = 700 + 10 + 1. Break a ten: 1 ones become 11. Break a hundred: the tens become 10 tens. 600 + 100 + 11 is still 711, with enough in each place to take 137."
+            },
+            {
+              "option": "600 + 90 + 11",
+              "text": "That is not 711 any more: a ten is missing. 711 = 700 + 10 + 1. Break a ten: 1 ones become 11. Break a hundred: the tens become 10 tens. 600 + 100 + 11 is still 711, with enough in each place to take 137."
+            }
+          ],
+          "right": "600 + 100 + 11. 711 = 700 + 10 + 1. Break a ten: 1 ones become 11. Break a hundred: the tens become 10 tens. 600 + 100 + 11 is still 711, with enough in each place to take 137."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract in expanded form: 960 − 665 = 200 + ___ + 5. What number goes in the blank?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The smaller digit was taken from the bigger one. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 15 − 6 = 9. Hundreds: 8 − 6 = 2. The difference is 295."
+            },
+            {
+              "option": "9",
+              "text": "The part is 9 tens, which is 90. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 15 − 6 = 9. Hundreds: 8 − 6 = 2. The difference is 295."
+            },
+            {
+              "option": "100",
+              "text": "A ten was broken for the ones, so the tens are one less. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 15 − 6 = 9. Hundreds: 8 − 6 = 2. The difference is 295."
+            }
+          ],
+          "right": "90. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 15 − 6 = 9. Hundreds: 8 − 6 = 2. The difference is 295.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

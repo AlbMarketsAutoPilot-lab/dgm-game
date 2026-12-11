@@ -858,6 +858,29 @@
   steps from 0 and 1,000 so rule 11 never needs a filler. Introductions use numbers past 1,000 written in words. `line` in
   `src/render/art-count.ts` now draws its dot between two ticks too (362 on a line counting by 10; older pictures
   unchanged).
+- **Grade 3 Topic 9 "Fluently Add and Subtract Within 1,000" (M9, 11 Dec 2026), 27 chapters, 9.1.1 to 9.7.3, none
+  created (the "Also consider" items are 9.2.5 to 9.2.7, 9.4.3, 9.5.4, 9.5.5, 9.6.4, 9.7.2 and 9.7.3):** one file,
+  `src/math/g3/t09.ts`; `checkT9` in `test/math-g3.test.ts` works every answer out again from the question, the blocks,
+  the columns, the open number line or the table. 9.5.3 and 9.5.5 have the same title in the owner's image ("Subtract
+  three-digit numbers: regroup tens and hundreds"); 9.5.5 keeps it with the short title "Regroup tens, hundreds: more" and
+  asks other forms (which subtraction has a given difference, which difference is the greatest, which sentence is true).
+  9.3.2 stands at the bottom of its image and was taken as the last chapter of 9-3. Grade 2 Topics 10 and 11 add and
+  subtract three-digit numbers with blocks, open number lines, expanded form and columns, one trade or break at a time;
+  Grade 3 Topic 8 adds and subtracts by place value, compensation and properties. Topic 9 makes it fluent (Common Core
+  3.NBT.A.2, 3.OA.D.8): partial sums with a part to find, blocks with every trade (which trades, the rods and flats after
+  them, more blocks put on), the expanded form of a sum regrouped (one digit in each place, how many tens after
+  regrouping), the column method with its carries (where a carried 1 goes, a child's sum with a carry forgotten), sums
+  compared and checked, one or two missing digits, input/output tables to 1,000 (an Out, an In or the rule), three and
+  four addends, partial differences on open number lines (back by places, a jump to find, counting up), blocks crossed
+  out (what is left, more crossed out, what must be broken, the rods and flats left), the first number written again
+  to subtract, a child's difference with its mistake named, subtraction across zeros (written again, 1 taken from both
+  numbers, 1,000), checks by addition, sentences with an operation on both sides and fact families, Grade 3's own
+  stories (lanterns made, a train, tulip bulbs, museum visitors, bottle caps, cans, a farm's birds, paper cranes,
+  chairs, paper fans, buns and rolls, team points, beads, stamps, theater seats), claims judged with their numbers, and
+  two numbers found from their sum and difference. Wrong answers are the common slips: the new ten or hundred not
+  carried, the smaller digit taken from the bigger, a broken ten or hundred not made one less, a two-digit number not
+  lined up, one addend or one step only, adding instead of subtracting. No new picture kind (`place2`, `placeSub`,
+  `col`, `open` and `io`, the tables now with three-digit numbers).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
