@@ -1,0 +1,149 @@
+{
+  "id": "g3-5.2.4",
+  "number": "5.2.4",
+  "name": "Division facts up to 10: select the missing numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choosing missing numbers",
+      "text": "In ___ ÷ ___ = ___, the first number is the dividend, then the divisor, then the quotient: divisor × quotient = dividend. Check each pair in order; swapped numbers can make a false fact. When the dividend lies between two numbers, find the number of the divisor's row there. When the dividend and divisor add up to a number, try the divisors one by one."
+    },
+    {
+      "heading": "Example",
+      "text": "132 ÷ ___ = ___: 11 and 12, or 12 and 11. ___ ÷ 11 = ___ with the dividend between 125 and 135: 132 and 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "21 ÷ ___ = ___. Which numbers can fill the blanks?",
+          "answer": "7 and 3",
+          "wrong": [
+            {
+              "option": "7 and 4",
+              "text": "21 ÷ 7 is not 4: 7 × 4 = 28. 7 × 3 = 21, so 21 ÷ 7 = 3."
+            },
+            {
+              "option": "8 and 3",
+              "text": "21 ÷ 8 is not 3: 8 × 3 = 24. 7 × 3 = 21, so 21 ÷ 7 = 3."
+            },
+            {
+              "option": "6 and 3",
+              "text": "21 ÷ 6 is not 3: 6 × 3 = 18. 7 × 3 = 21, so 21 ÷ 7 = 3."
+            }
+          ],
+          "right": "7 and 3. 7 × 3 = 21, so 21 ÷ 7 = 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ ÷ 4 = 9 and 20 ÷ ___ = 4. Which numbers fill the blanks, in order?",
+          "answer": "36 and 5",
+          "wrong": [
+            {
+              "option": "13 and 5",
+              "text": "Multiply 4 by 9; do not add. 4 × 9 = 36, so 36 ÷ 4 = 9; 5 × 4 = 20, so 20 ÷ 5 = 4."
+            },
+            {
+              "option": "36 and 4",
+              "text": "20 ÷ 4 = 5, not 4. 4 × 9 = 36, so 36 ÷ 4 = 9; 5 × 4 = 20, so 20 ÷ 5 = 4."
+            },
+            {
+              "option": "40 and 5",
+              "text": "40 ÷ 4 = 10. 4 × 9 = 36, so 36 ÷ 4 = 9; 5 × 4 = 20, so 20 ÷ 5 = 4."
+            }
+          ],
+          "right": "36 and 5. 4 × 9 = 36, so 36 ÷ 4 = 9; 5 × 4 = 20, so 20 ÷ 5 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers complete both facts, in order? 56 ÷ ___ = 7 and 56 ÷ ___ = 8",
+          "answer": "8 and 7",
+          "wrong": [
+            {
+              "option": "7 and 8",
+              "text": "Keep the order: 56 ÷ 7 = 8, not 7. 56 ÷ 8 = 7 and 56 ÷ 7 = 8: the fact family of 7, 8 and 56."
+            },
+            {
+              "option": "8 and 8",
+              "text": "56 ÷ 8 = 7, so the second blank is not 8. 56 ÷ 8 = 7 and 56 ÷ 7 = 8: the fact family of 7, 8 and 56."
+            },
+            {
+              "option": "9 and 7",
+              "text": "9 × 7 = 63. 56 ÷ 8 = 7 and 56 ÷ 7 = 8: the fact family of 7, 8 and 56."
+            }
+          ],
+          "right": "8 and 7. 56 ÷ 8 = 7 and 56 ÷ 7 = 8: the fact family of 7, 8 and 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ ÷ 6 = ___. The number divided is between 51 and 57. Which numbers fill the blanks?",
+          "answer": "54 and 9",
+          "wrong": [
+            {
+              "option": "54 and 10",
+              "text": "54 ÷ 6 is 9, not 10. 54 is the only number between 51 and 57 in the row for 6: 54 ÷ 6 = 9."
+            },
+            {
+              "option": "48 and 8",
+              "text": "48 is not between 51 and 57. 54 is the only number between 51 and 57 in the row for 6: 54 ÷ 6 = 9."
+            },
+            {
+              "option": "60 and 10",
+              "text": "60 is not between 51 and 57. 54 is the only number between 51 and 57 in the row for 6: 54 ÷ 6 = 9."
+            }
+          ],
+          "right": "54 and 9. 54 is the only number between 51 and 57 in the row for 6: 54 ÷ 6 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ ÷ ___ = 5, and the two numbers add up to 18. Which are they?",
+          "answer": "15 and 3",
+          "wrong": [
+            {
+              "option": "12 and 6",
+              "text": "12 ÷ 6 is not 5. 15 ÷ 3 = 5, and 15 and 3 add up to 18."
+            },
+            {
+              "option": "20 and 4",
+              "text": "20 and 4 add up to 24. 15 ÷ 3 = 5, and 15 and 3 add up to 18."
+            },
+            {
+              "option": "10 and 2",
+              "text": "10 and 2 add up to 12. 15 ÷ 3 = 5, and 15 and 3 add up to 18."
+            }
+          ],
+          "right": "15 and 3. 15 ÷ 3 = 5, and 15 and 3 add up to 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "28 ÷ ___ = 4 and ___ ÷ 8 = 3. Which numbers fill the blanks, in order?",
+          "answer": "7 and 24",
+          "wrong": [
+            {
+              "option": "4 and 24",
+              "text": "28 ÷ 4 = 7, not 4. 28 ÷ 7 = 4 and 24 ÷ 8 = 3, because 7 × 4 = 28 and 8 × 3 = 24."
+            },
+            {
+              "option": "7 and 11",
+              "text": "Multiply 8 by 3; do not add. 28 ÷ 7 = 4 and 24 ÷ 8 = 3, because 7 × 4 = 28 and 8 × 3 = 24."
+            },
+            {
+              "option": "7 and 32",
+              "text": "32 ÷ 8 = 4. 28 ÷ 7 = 4 and 24 ÷ 8 = 3, because 7 × 4 = 28 and 8 × 3 = 24."
+            }
+          ],
+          "right": "7 and 24. 28 ÷ 7 = 4 and 24 ÷ 8 = 3, because 7 × 4 = 28 and 8 × 3 = 24."
+        }
+      ]
+    }
+  ]
+}

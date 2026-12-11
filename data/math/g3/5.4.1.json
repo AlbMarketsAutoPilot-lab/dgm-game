@@ -1,0 +1,190 @@
+{
+  "id": "g3-5.4.1",
+  "number": "5.4.1",
+  "name": "Use strip models to solve multiplication word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Strip models for multiplication",
+      "text": "A strip model shows equal groups as equal parts of one strip: the number in each part is the size of a group, the number of parts is the number of groups, and the whole on top is the total. When the whole is the question mark, multiply. A second step uses the total: take away what is given or spent, or add what comes more."
+    },
+    {
+      "heading": "Example",
+      "text": "12 parts of 11: 12 × 11 = 132. If 12 of them are used, 120 are left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 3 bags with 6 apples in each. How many apples does Sam have? Use the strip model.",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Multiply; do not add. 3 parts of 6: 3 × 6 = 18."
+            },
+            {
+              "option": "24",
+              "text": "That is 4 bags. 3 parts of 6: 3 × 6 = 18."
+            },
+            {
+              "option": "19",
+              "text": "Too many by 1. 3 parts of 6: 3 × 6 = 18."
+            }
+          ],
+          "right": "18. 3 parts of 6: 3 × 6 = 18.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 3,
+            "size": 6,
+            "total": "?"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation matches the strip model?",
+          "answer": "6 × 9 = ?",
+          "wrong": [
+            {
+              "option": "6 + 9 = ?",
+              "text": "The parts are equal: multiply. 6 equal parts of 9, the whole unknown: 6 × 9 = ?."
+            },
+            {
+              "option": "6 × 6 = ?",
+              "text": "Each part is 9. 6 equal parts of 9, the whole unknown: 6 × 9 = ?."
+            },
+            {
+              "option": "9 ÷ 6 = ?",
+              "text": "The whole is unknown: multiply. 6 equal parts of 9, the whole unknown: 6 × 9 = ?."
+            }
+          ],
+          "right": "6 × 9 = ?. 6 equal parts of 9, the whole unknown: 6 × 9 = ?.",
+          "pic": {
+            "kind": "strip",
+            "k": 6,
+            "size": 9,
+            "total": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bus has 7 rows with 6 seats in each row. How many seats are on the bus?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Multiply; do not add. 7 parts of 6: 7 × 6 = 42."
+            },
+            {
+              "option": "36",
+              "text": "That is 6 rows. 7 parts of 6: 7 × 6 = 42."
+            },
+            {
+              "option": "35",
+              "text": "7 parts of 6: 7 × 6 = 42."
+            }
+          ],
+          "right": "42. 7 parts of 6: 7 × 6 = 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 7,
+            "size": 6,
+            "total": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea buys 6 packs of 9 pens and gives away 5 pens. How many pens are left?",
+          "answer": "49",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "Take away the 5 pens too. 6 × 9 = 54 pens; 54 take away 5 is 49."
+            },
+            {
+              "option": "59",
+              "text": "The pens are given away: take them away. 6 × 9 = 54 pens; 54 take away 5 is 49."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 1. 6 × 9 = 54 pens; 54 take away 5 is 49."
+            }
+          ],
+          "right": "49. 6 × 9 = 54 pens; 54 take away 5 is 49.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 6,
+            "size": 9,
+            "total": "?"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana reads 8 pages each day for 6 days, then 4 more pages. How many pages does Ana read?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "Add the 4 more pages too. 6 × 8 = 48 pages, and 4 more make 52."
+            },
+            {
+              "option": "18",
+              "text": "Multiply first. 6 × 8 = 48 pages, and 4 more make 52."
+            },
+            {
+              "option": "51",
+              "text": "Too few by 1. 6 × 8 = 48 pages, and 4 more make 52."
+            }
+          ],
+          "right": "52. 6 × 8 = 48 pages, and 4 more make 52.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 6,
+            "size": 8,
+            "total": "?"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tickets cost 9 dollars each. Mei buys 6 tickets and pays with a 100-dollar bill. How much change does Mei get?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "That is the change for 7 tickets. 6 × 9 = 54 dollars; 100 take away 54 is 46."
+            },
+            {
+              "option": "54",
+              "text": "54 dollars is the cost. 6 × 9 = 54 dollars; 100 take away 54 is 46."
+            },
+            {
+              "option": "55",
+              "text": "That is the change for 5 tickets. 6 × 9 = 54 dollars; 100 take away 54 is 46."
+            }
+          ],
+          "right": "46. 6 × 9 = 54 dollars; 100 take away 54 is 46.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 6,
+            "size": 9,
+            "total": "?"
+          }
+        }
+      ]
+    }
+  ]
+}

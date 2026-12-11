@@ -1,0 +1,149 @@
+{
+  "id": "g3-5.3.1",
+  "number": "5.3.1",
+  "name": "Multiplication facts up to 10: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Checking facts with a strategy",
+      "text": "Use a fact you know to check another: 6 groups are 5 groups and one more; 8 groups are 4 groups doubled; 9 groups are 10 groups take away one group; a number is 5 and the rest. A sentence is true when both sides are worth the same, so work out each side."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × 9 is 12 × 10 take away 12: 108, true. 12 × 8 is 12 × 4 doubled: 96. 12 × 6 is 12 × 5 and one more 12: 72."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 8 × 6 = 54",
+          "answer": "False, it is 48",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "8 × 6 is not 54. 8 × 6 = 48: 8 groups of 6."
+            },
+            {
+              "option": "False, it is 40",
+              "text": "It is false, but 8 × 6 is not 40. 8 × 6 = 48: 8 groups of 6."
+            },
+            {
+              "option": "False, it is 56",
+              "text": "It is false, but 8 × 6 is not 56. 8 × 6 = 48: 8 groups of 6."
+            }
+          ],
+          "right": "False, it is 48. 8 × 6 = 48: 8 groups of 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 7 × 5 = 35",
+          "answer": "True",
+          "wrong": [
+            {
+              "option": "False, it is 36",
+              "text": "7 × 5 = 35: it is true. 7 × 5 = 35: 7 groups of 5."
+            },
+            {
+              "option": "False, it is 30",
+              "text": "7 × 5 = 35: it is true. 7 × 5 = 35: 7 groups of 5."
+            },
+            {
+              "option": "False, it is 28",
+              "text": "7 × 5 = 35: it is true. 7 × 5 = 35: 7 groups of 5."
+            }
+          ],
+          "right": "True. 7 × 5 = 35: 7 groups of 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "True or false? 6 × 6 = 6 × 5 + 6 × 1",
+          "answer": "True: both are 36",
+          "wrong": [
+            {
+              "option": "False: 36 and 42",
+              "text": "The right side is 36 too. 6 is 5 and 1: 6 × 5 = 30 and 6 × 1 = 6; together 36."
+            },
+            {
+              "option": "True: both are 42",
+              "text": "It is true, but both are 36. 6 is 5 and 1: 6 × 5 = 30 and 6 × 1 = 6; together 36."
+            },
+            {
+              "option": "False: 36 and 30",
+              "text": "The right side is 36 too. 6 is 5 and 1: 6 × 5 = 30 and 6 × 1 = 6; together 36."
+            }
+          ],
+          "right": "True: both are 36. 6 is 5 and 1: 6 × 5 = 30 and 6 × 1 = 6; together 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "True or false? 4 × 3 = 2 × 3 + 2 × 3",
+          "answer": "True: both are 12",
+          "wrong": [
+            {
+              "option": "False: 12 and 15",
+              "text": "The right side is 12 too. 4 × 3 is double 2 × 3: 6 and 6 make 12."
+            },
+            {
+              "option": "True: both are 15",
+              "text": "It is true, but both are 12. 4 × 3 is double 2 × 3: 6 and 6 make 12."
+            },
+            {
+              "option": "False: 12 and 9",
+              "text": "The right side is 12 too. 4 × 3 is double 2 × 3: 6 and 6 make 12."
+            }
+          ],
+          "right": "True: both are 12. 4 × 3 is double 2 × 3: 6 and 6 make 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 9 × 7 = 10 × 7 − 7",
+          "answer": "True: both are 63",
+          "wrong": [
+            {
+              "option": "False: 63 and 70",
+              "text": "The right side is 63 too. 9 groups of 7 are 10 groups take away one group: 70 take away 7 is 63."
+            },
+            {
+              "option": "True: both are 70",
+              "text": "It is true, but both are 63. 9 groups of 7 are 10 groups take away one group: 70 take away 7 is 63."
+            },
+            {
+              "option": "False: 63 and 56",
+              "text": "The right side is 63 too. 9 groups of 7 are 10 groups take away one group: 70 take away 7 is 63."
+            }
+          ],
+          "right": "True: both are 63. 9 groups of 7 are 10 groups take away one group: 70 take away 7 is 63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 8 × 7 = 8 × 6 + 7",
+          "answer": "False: 56 and 55",
+          "wrong": [
+            {
+              "option": "True: both are 56",
+              "text": "The right side is 55, not 56. 8 × 7 is 8 × 6 and one more 8: 48 and 8 make 56."
+            },
+            {
+              "option": "True: both are 55",
+              "text": "The left side is 56, not 55. 8 × 7 is 8 × 6 and one more 8: 48 and 8 make 56."
+            },
+            {
+              "option": "False: 56 and 63",
+              "text": "It is false, but the right side is 55. 8 × 7 is 8 × 6 and one more 8: 48 and 8 make 56."
+            }
+          ],
+          "right": "False: 56 and 55. 8 × 7 is 8 × 6 and one more 8: 48 and 8 make 56."
+        }
+      ]
+    }
+  ]
+}

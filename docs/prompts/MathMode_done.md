@@ -767,6 +767,26 @@
   to 99 (the division that cannot be done); mixed facts, missing numbers in every place and on either side of =, and
   one- and two-step stories with the missing factor. The introductions use 11s, 12s, 13s and numbers past 1000, with
   no sum or difference written with + or − and no result in bold. No new picture kind, so no screenshots.
+- **Grade 3 Topic 5 "Fluently Multiply and Divide within 100" (M9, 11 Dec 2026), 16 chapters, 5.1.1 to 5.6.3, none
+  created (the "Also consider" items are 5.2.3, 5.2.4, 5.3.2, 5.3.3 and 5.6.3):** one file, `src/math/g3/t05.ts`;
+  `checkT5` in `test/math-g3.test.ts` (one rule for any "True or false? ... = ..." with a number or an expression on the
+  right, and for any pair "x and y" put into the blanks in order). What goes past Grade 2 and Grade 3 Topics 1 to 4:
+  patterns in the multiplication table (the step of a row, the row with only even products or with products that take
+  turns, the turned cell, two rows added, the double row), 2, 4, 6, 8 and 10 by doubling once and twice and from 10;
+  the table to find a missing factor (a row or a column with a question mark, one more group, between two numbers, two
+  parts) and to check divisions (with the table, with a reason, both sides, two quotients added or taken away); pairs
+  of missing factors and numbers with a second clue (in order, so swapped numbers are a mistake; apart; adding up to;
+  the dividend between two numbers; dividend and divisor adding up to); true or false answered with both sides'
+  values (5 and the rest, doubles, 10 take away one group, one more group; order, equal products, grouping, breaking
+  and taking apart, half and double); 11 by numbers up to 12; a one-digit number by 13 to 19 with a grid split into 10
+  and the ones; strip models for multiplication and division stories with a second step (pens left, change from 100
+  dollars, some of the boxes, what is still needed); stories with factors up to 10; equal-groups division stories and
+  the story that fits a division; inequalities (the least and the greatest number, how many from 1 to 10, two products
+  compared); the properties by name. The introductions use 11s, 12s, 13s and numbers past 100, with no sum or
+  difference written with + or − and no result in bold. Three new picture kinds in `src/render/art-g3.ts`: `mtable` (a
+  part of the multiplication table, a cell or a factor asked), `area` (the grid of squares split into 10 and the ones)
+  and `strip` (equal parts, the parts or the whole asked); screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at
+  (the strip's total moved down from the card's edge, the one-column table made wider with the column for 1).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

@@ -1,0 +1,154 @@
+{
+  "id": "g3-5.6.2",
+  "number": "5.6.2",
+  "name": "Inequalities with multiplication",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Inequalities",
+      "text": "> means greater than and < means less than. To check a sentence, work out the product and compare. To find the least number that makes a × ___ greater than a number, try the factors in order: the first one that works is the least. For the greatest number that makes it less, the last one that works is the greatest. To compare two products, work out both."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × ___ > 130: 12 × 11 = 132, so 11 is the least. 12 × ___ < 130: 12 × 10 = 120, so 10 is the greatest."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true? Work out each product.",
+          "answer": "7 × 3 > 18",
+          "wrong": [
+            {
+              "option": "9 × 4 < 32",
+              "text": "It is false: 9 × 4 = 36, and 36 > 32."
+            },
+            {
+              "option": "5 × 9 > 48",
+              "text": "It is false: 5 × 9 = 45, and 45 < 48."
+            },
+            {
+              "option": "3 × 5 > 17",
+              "text": "It is false: 3 × 5 = 15, and 15 < 17."
+            }
+          ],
+          "right": "7 × 3 > 18. 7 × 3 = 21, and 21 > 18."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the greatest number that makes ___ × 6 < 21 true?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "It is true, but 3 is greater and true too. 3 × 6 = 18 < 21, but 4 × 6 = 24 is not less than 21."
+            },
+            {
+              "option": "4",
+              "text": "4 × 6 = 24 is not less than 21. 3 × 6 = 18 < 21, but 4 × 6 = 24 is not less than 21."
+            },
+            {
+              "option": "5",
+              "text": "5 × 6 = 30 is not less than 21. 3 × 6 = 18 < 21, but 4 × 6 = 24 is not less than 21."
+            }
+          ],
+          "right": "3. 3 × 6 = 18 < 21, but 4 × 6 = 24 is not less than 21.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the least number that makes 8 × ___ > 33 true?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "8 × 4 = 32 is not greater than 33. 8 × 4 = 32 is not greater than 33, but 8 × 5 = 40 is."
+            },
+            {
+              "option": "3",
+              "text": "8 × 3 = 24 is not greater than 33. 8 × 4 = 32 is not greater than 33, but 8 × 5 = 40 is."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too few. 8 × 4 = 32 is not greater than 33, but 8 × 5 = 40 is."
+            }
+          ],
+          "right": "5. 8 × 4 = 32 is not greater than 33, but 8 × 5 = 40 is.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many numbers from 1 to 10 make 4 × ___ < 23 true?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "5 works too: 4 × 5 = 20. 1 to 5 work: 4 × 5 = 20 < 23, but 4 × 6 = 24 is not. That is 5 numbers."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 1 to 5 work: 4 × 5 = 20 < 23, but 4 × 6 = 24 is not. That is 5 numbers."
+            },
+            {
+              "option": "6",
+              "text": "1 to 5 work: 4 × 5 = 20 < 23, but 4 × 6 = 24 is not. That is 5 numbers."
+            }
+          ],
+          "right": "5. 1 to 5 work: 4 × 5 = 20 < 23, but 4 × 6 = 24 is not. That is 5 numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the least number that makes 8 × ___ > 5 × 4 true?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "8 × 2 = 16 is not greater than 20. 5 × 4 = 20. 8 × 2 = 16 is not greater, but 8 × 3 = 24 is."
+            },
+            {
+              "option": "4",
+              "text": "It is true, but 3 is less and true too. 5 × 4 = 20. 8 × 2 = 16 is not greater, but 8 × 3 = 24 is."
+            },
+            {
+              "option": "5",
+              "text": "It is true, but 3 is less. 5 × 4 = 20. 8 × 2 = 16 is not greater, but 8 × 3 = 24 is."
+            }
+          ],
+          "right": "3. 5 × 4 = 20. 8 × 2 = 16 is not greater, but 8 × 3 = 24 is.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is 7 × 6 than 8 × 4?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "7 × 6 = 42 and 8 × 4 = 32; 42 take away 32 is 10."
+            },
+            {
+              "option": "8",
+              "text": "Too few by 2. 7 × 6 = 42 and 8 × 4 = 32; 42 take away 32 is 10."
+            },
+            {
+              "option": "0",
+              "text": "That is 10 too few. 7 × 6 = 42 and 8 × 4 = 32; 42 take away 32 is 10."
+            }
+          ],
+          "right": "10. 7 × 6 = 42 and 8 × 4 = 32; 42 take away 32 is 10.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "g3-5.2.1",
+  "number": "5.2.1",
+  "name": "Multiplication facts up to 10: find the missing factor",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing factors in the table",
+      "text": "To find a missing factor, go along the row of the factor you know to the product, then up to the top of its column: that is the missing factor. A row with a question mark: see how much its products grow. One more group of a number makes one more factor. Two parts with the same factor make one product: the other factors add up. For a product between two numbers, try the factors around them."
+    },
+    {
+      "heading": "Example",
+      "text": "___ × 12 = 144: 144 is in the column for 12 and the row for 12. 11 × ___ = 132: 12. 13 × 11 and 13 × 12 make 13 × 23."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The products of one row of the table are shown. Which number is that row for?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The row for 8 has 16 under 2. 7 × 2 = 14 and 7 × 3 = 21: the products go up by 7, so the row is for 7."
+            },
+            {
+              "option": "6",
+              "text": "The row for 6 has 12 under 2. 7 × 2 = 14 and 7 × 3 = 21: the products go up by 7, so the row is for 7."
+            },
+            {
+              "option": "2",
+              "text": "2 is a column. 7 × 2 = 14 and 7 × 3 = 21: the products go up by 7, so the row is for 7."
+            }
+          ],
+          "right": "7. 7 × 2 = 14 and 7 × 3 = 21: the products go up by 7, so the row is for 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              7
+            ],
+            "cols": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "ask": [
+              0,
+              -1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The products of one column of the table are shown. Which number is that column for?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The column for 7 has 49 in the row for 7. 7 × 6 = 42 and 8 × 6 = 48: down the column the products go up by 6, so the column is for 6."
+            },
+            {
+              "option": "5",
+              "text": "The column for 5 has 35 in the row for 7. 7 × 6 = 42 and 8 × 6 = 48: down the column the products go up by 6, so the column is for 6."
+            },
+            {
+              "option": "8",
+              "text": "The column for 8 has 56 in the row for 7. 7 × 6 = 42 and 8 × 6 = 48: down the column the products go up by 6, so the column is for 6."
+            }
+          ],
+          "right": "6. 7 × 6 = 42 and 8 × 6 = 48: down the column the products go up by 6, so the column is for 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              7,
+              8
+            ],
+            "cols": [
+              1,
+              6
+            ],
+            "ask": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In the multiplication table, 45 is in the row for 9. Which column is it in?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The column for 6 has 54. 9 × 5 = 45, so 45 is in the column for 5."
+            },
+            {
+              "option": "4",
+              "text": "The column for 4 has 36. 9 × 5 = 45, so 45 is in the column for 5."
+            },
+            {
+              "option": "36",
+              "text": "Divide 45 by 9; do not take 9 away. 9 × 5 = 45, so 45 is in the column for 5."
+            }
+          ],
+          "right": "5. 9 × 5 = 45, so 45 is in the column for 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: ___ × 8 = 6 × 8 + 8",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One more group of 8 makes one more group. 6 × 8 and one more 8 is 7 groups of 8: 7 × 8 = 56."
+            },
+            {
+              "option": "14",
+              "text": "Count groups of 8. 6 × 8 and one more 8 is 7 groups of 8: 7 × 8 = 56."
+            },
+            {
+              "option": "8",
+              "text": "That is 8 groups. 6 × 8 and one more 8 is 7 groups of 8: 7 × 8 = 56."
+            }
+          ],
+          "right": "7. 6 × 8 and one more 8 is 7 groups of 8: 7 × 8 = 56.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which missing factor makes 6 × ___ greater than 51 and less than 57?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "6 × 8 = 48 is not greater than 51. 6 × 9 = 54, which is greater than 51 and less than 57."
+            },
+            {
+              "option": "10",
+              "text": "6 × 10 = 60 is not less than 57. 6 × 9 = 54, which is greater than 51 and less than 57."
+            },
+            {
+              "option": "11",
+              "text": "6 × 11 = 66 is not less than 57. 6 × 9 = 54, which is greater than 51 and less than 57."
+            }
+          ],
+          "right": "9. 6 × 9 = 54, which is greater than 51 and less than 57.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing factor: 3 × 4 + 3 × 3 = 3 × ___",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "3 groups of 4 and 3 groups of 3 are 3 groups of 7: 3 × 4 + 3 × 3 = 3 × 7 = 21."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 2. 3 groups of 4 and 3 groups of 3 are 3 groups of 7: 3 × 4 + 3 × 3 = 3 × 7 = 21."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too few. 3 groups of 4 and 3 groups of 3 are 3 groups of 7: 3 × 4 + 3 × 3 = 3 × 7 = 21."
+            }
+          ],
+          "right": "7. 3 groups of 4 and 3 groups of 3 are 3 groups of 7: 3 × 4 + 3 × 3 = 3 × 7 = 21.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

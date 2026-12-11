@@ -10,6 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
+import { area, mtable, strip } from "./art-g3";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -118,7 +119,10 @@ export type CountPic =
   | { kind: "groups"; t: Thing; sizes: number[]; loose?: number; wrap?: number }
   | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
   | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
-  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number };
+  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number }
+  | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
+  | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
+  | { kind: "strip"; k: number; size: number | "?"; total: number | "?" };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -800,5 +804,8 @@ export function countPic(p: CountPic): string {
     case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
     case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
     case "table": return table(p.head, p.rows, !!p.marks, p.ask);
+    case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
+    case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
+    case "strip": return strip(p.k, p.size, p.total);
   }
 }
