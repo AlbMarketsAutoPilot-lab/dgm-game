@@ -1,0 +1,153 @@
+{
+  "id": "g3-4.1.2",
+  "number": "4.1.2",
+  "name": "Relate multiplication and division: factors up to 12",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication and division",
+      "text": "Multiplication and division are related: they use the same three numbers. An array of 11 rows of 12 shows 11 × 12 = 132, so 132 ÷ 11 = 12 and 132 ÷ 12 = 11. To divide, think of the multiplication with the missing factor. Turning an array makes the rows the columns; the number of things stays the same. A fact family has two multiplications and two divisions, or only one of each when both factors are the same."
+    },
+    {
+      "heading": "Example",
+      "text": "13 × 12 = 156, so 156 ÷ 13 = 12 and 156 ÷ 12 = 13. The fact family of 12, 13 and 156 has 4 facts. A crate holds 13 melons: 156 melons fill 12 crates."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "3 × 12 = 36. What is 36 ÷ 3?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number you divide by. 3 × 12 = 36, so 36 ÷ 3 = 12."
+            },
+            {
+              "option": "11",
+              "text": "3 × 11 = 33. 3 × 12 = 36, so 36 ÷ 3 = 12."
+            },
+            {
+              "option": "10",
+              "text": "Too few by 2. 3 × 12 = 36, so 36 ÷ 3 = 12."
+            }
+          ],
+          "right": "12. 3 × 12 = 36, so 36 ÷ 3 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "120 ÷ 12 = 10. Which multiplication fact goes with it?",
+          "answer": "12 × 10 = 120",
+          "wrong": [
+            {
+              "option": "120 × 12 = 10",
+              "text": "120 × 12 is 1440. 120 ÷ 12 = 10 because 12 × 10 = 120."
+            },
+            {
+              "option": "12 × 11 = 132",
+              "text": "That fact has 132, not 120. 120 ÷ 12 = 10 because 12 × 10 = 120."
+            },
+            {
+              "option": "12 + 10 = 120",
+              "text": "12 + 10 is 22. 120 ÷ 12 = 10 because 12 × 10 = 120."
+            }
+          ],
+          "right": "12 × 10 = 120. 120 ÷ 12 = 10 because 12 × 10 = 120."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fact is NOT in the fact family of 8, 12 and 96?",
+          "answer": "96 ÷ 8 = 8",
+          "wrong": [
+            {
+              "option": "96 ÷ 12 = 8",
+              "text": "96 ÷ 12 = 8 is true: it is in the family. 96 ÷ 8 = 8 is false."
+            },
+            {
+              "option": "12 × 8 = 96",
+              "text": "12 × 8 = 96 is true: it is in the family. 96 ÷ 8 = 8 is false."
+            },
+            {
+              "option": "8 × 12 = 96",
+              "text": "8 × 12 = 96 is true: it is in the family. 96 ÷ 8 = 8 is false."
+            }
+          ],
+          "right": "96 ÷ 8 = 8. It is false: 96 ÷ 8 = 12. The family is 12 × 8 = 96, 8 × 12 = 96, 96 ÷ 12 = 8, 96 ÷ 8 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × 6 = 66. What is 66 ÷ 6?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the number you divide by. 11 × 6 = 66, so the blank is 11 and 66 ÷ 6 = 11."
+            },
+            {
+              "option": "10",
+              "text": "10 × 6 = 60. 11 × 6 = 66, so the blank is 11 and 66 ÷ 6 = 11."
+            },
+            {
+              "option": "60",
+              "text": "Do not take 6 away from 66. 11 × 6 = 66, so the blank is 11 and 66 ÷ 6 = 11."
+            }
+          ],
+          "right": "11. 11 × 6 = 66, so the blank is 11 and 66 ÷ 6 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You know 11 × 6 = 66. What is 66 ÷ 11 + 66 ÷ 6?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Add the other quotient too. 66 ÷ 11 = 6 and 66 ÷ 6 = 11. 6 + 11 = 17."
+            },
+            {
+              "option": "66",
+              "text": "Divide 66; the two quotients are 6 and 11. 66 ÷ 11 = 6 and 66 ÷ 6 = 11. 6 + 11 = 17."
+            },
+            {
+              "option": "19",
+              "text": "11 + 6 is 17. 66 ÷ 11 = 6 and 66 ÷ 6 = 11. 6 + 11 = 17."
+            }
+          ],
+          "right": "17. 66 ÷ 11 = 6 and 66 ÷ 6 = 11. 6 + 11 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 12 eggs. A farm packs 108 eggs into full boxes. How many boxes does it fill?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the number in each box. ___ × 12 = 108: 9 × 12 = 108, so 108 ÷ 12 = 9."
+            },
+            {
+              "option": "96",
+              "text": "Do not take 12 away from 108. ___ × 12 = 108: 9 × 12 = 108, so 108 ÷ 12 = 9."
+            },
+            {
+              "option": "10",
+              "text": "10 boxes hold 120. ___ × 12 = 108: 9 × 12 = 108, so 108 ÷ 12 = 9."
+            }
+          ],
+          "right": "9. ___ × 12 = 108: 9 × 12 = 108, so 108 ÷ 12 = 9.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

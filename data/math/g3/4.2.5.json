@@ -1,0 +1,149 @@
+{
+  "id": "g3-4.2.5",
+  "number": "4.2.5",
+  "name": "Multiplication and division facts up to 5: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or false",
+      "text": "A number sentence is true when both sides are worth the same. Work out each side. If it is false, say the right answer. Two different divisions can have the same quotient. > means greater than and < means less than. A fact family helps: if a × b = c, then c ÷ a = b and c ÷ b = a."
+    },
+    {
+      "heading": "Example",
+      "text": "13 × 3 = 39 is true. 39 ÷ 3 = 12 is false: 39 ÷ 3 = 13. 52 ÷ 4 = 26 ÷ 2 is true: both are 13."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 8 ÷ 4 = 3",
+          "answer": "False, it is 2",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "8 ÷ 4 is not 3. Half of 8 is 4, and half of 4 is 2."
+            },
+            {
+              "option": "False, it is 4",
+              "text": "It is false, but 8 ÷ 4 is not 4. Half of 8 is 4, and half of 4 is 2."
+            },
+            {
+              "option": "False, it is 1",
+              "text": "It is false, but 8 ÷ 4 is not 1. Half of 8 is 4, and half of 4 is 2."
+            }
+          ],
+          "right": "False, it is 2. Half of 8 is 4, and half of 4 is 2."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 4 × 3 = 12",
+          "answer": "True",
+          "wrong": [
+            {
+              "option": "False, it is 7",
+              "text": "4 × 3 = 12: it is true. 3 × 4 = 12: 3 groups of 4."
+            },
+            {
+              "option": "False, it is 15",
+              "text": "4 × 3 = 12: it is true. 3 × 4 = 12: 3 groups of 4."
+            },
+            {
+              "option": "False, it is 9",
+              "text": "4 × 3 = 12: it is true. 3 × 4 = 12: 3 groups of 4."
+            }
+          ],
+          "right": "True. 3 × 4 = 12: 3 groups of 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these facts are true. Which fact is false?",
+          "answer": "3 × 2 = 9",
+          "wrong": [
+            {
+              "option": "6 ÷ 2 = 3",
+              "text": "6 ÷ 2 = 3 is true. 3 × 2 = 9 is false: 3 × 2 = 6."
+            },
+            {
+              "option": "2 × 2 = 4",
+              "text": "2 × 2 = 4 is true. 3 × 2 = 9 is false: 3 × 2 = 6."
+            },
+            {
+              "option": "5 × 3 = 15",
+              "text": "5 × 3 = 15 is true. 3 × 2 = 9 is false: 3 × 2 = 6."
+            }
+          ],
+          "right": "3 × 2 = 9. It is false: 3 × 2 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence is true? Work out both sides.",
+          "answer": "15 ÷ 3 = 10 ÷ 2",
+          "wrong": [
+            {
+              "option": "15 ÷ 3 = 12 ÷ 2",
+              "text": "15 ÷ 3 = 5, but the other side is 6. 15 ÷ 3 = 10 ÷ 2: both are 5."
+            },
+            {
+              "option": "15 ÷ 3 = 8 ÷ 2",
+              "text": "15 ÷ 3 = 5, but the other side is 4. 15 ÷ 3 = 10 ÷ 2: both are 5."
+            },
+            {
+              "option": "15 ÷ 3 = 14 ÷ 2",
+              "text": "15 ÷ 3 = 5, but the other side is 7. 15 ÷ 3 = 10 ÷ 2: both are 5."
+            }
+          ],
+          "right": "15 ÷ 3 = 10 ÷ 2. Both are 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is true?",
+          "answer": "15 ÷ 3 > 10 ÷ 5",
+          "wrong": [
+            {
+              "option": "10 ÷ 5 > 9 ÷ 3",
+              "text": "It is false: 10 ÷ 5 = 2 and 9 ÷ 3 = 3, so 2 < 3."
+            },
+            {
+              "option": "4 ÷ 2 > 16 ÷ 4",
+              "text": "It is false: 4 ÷ 2 = 2 and 16 ÷ 4 = 4, so 2 < 4."
+            },
+            {
+              "option": "6 ÷ 2 > 8 ÷ 2",
+              "text": "It is false: 6 ÷ 2 = 3 and 8 ÷ 2 = 4, so 3 < 4."
+            }
+          ],
+          "right": "15 ÷ 3 > 10 ÷ 5. 15 ÷ 3 = 5 and 10 ÷ 5 = 2, so 5 > 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true? Think of the fact family.",
+          "answer": "10 ÷ 2 = 5",
+          "wrong": [
+            {
+              "option": "10 ÷ 5 = 3",
+              "text": "5 × 3 is 15. 5 × 2 = 10, so 10 ÷ 5 = 2 and 10 ÷ 2 = 5."
+            },
+            {
+              "option": "2 ÷ 5 = 10",
+              "text": "Start with the whole, 10. 5 × 2 = 10, so 10 ÷ 5 = 2 and 10 ÷ 2 = 5."
+            },
+            {
+              "option": "10 × 5 = 2",
+              "text": "10 × 5 is 50. 5 × 2 = 10, so 10 ÷ 5 = 2 and 10 ÷ 2 = 5."
+            }
+          ],
+          "right": "10 ÷ 2 = 5. 5 × 2 = 10, so 10 ÷ 5 = 2 and 10 ÷ 2 = 5."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g3-4.3.1",
+  "number": "4.3.1",
+  "name": "Divide by 6: quotients up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dividing by 6",
+      "text": "To divide by 6, think 6 × ___, or divide by 3 and then by 2. A box of eggs holds 6. One more group of 6 makes the quotient one more. When things are shared and then some are given away, divide first, then take away. Two quotients with the same divisor can be added: the groups add up."
+    },
+    {
+      "heading": "Example",
+      "text": "78 ÷ 6: 6 × 13 = 78, so 13. 84 ÷ 6 is one more: 14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide: 30 ÷ 6 = ___",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "6 × 4 = 24. Think 6 × 5 = 30, so 30 ÷ 6 = 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. Think 6 × 5 = 30, so 30 ÷ 6 = 5."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too few. Think 6 × 5 = 30, so 30 ÷ 6 = 5."
+            }
+          ],
+          "right": "5. Think 6 × 5 = 30, so 30 ÷ 6 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Think: 6 × ___ = 18. What is 18 ÷ 6?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "6 × 2 = 12. Think 6 × 3 = 18, so 18 ÷ 6 = 3."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. Think 6 × 3 = 18, so 18 ÷ 6 = 3."
+            },
+            {
+              "option": "18",
+              "text": "18 is the product; the blank is a factor. Think 6 × 3 = 18, so 18 ÷ 6 = 3."
+            }
+          ],
+          "right": "3. Think 6 × 3 = 18, so 18 ÷ 6 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box holds 6 eggs. How many boxes do 42 eggs fill?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "42 is all of them; find the number of boxes. Think 6 × 7 = 42, so 42 ÷ 6 = 7."
+            },
+            {
+              "option": "36",
+              "text": "Do not take 6 away from 42. Think 6 × 7 = 42, so 42 ÷ 6 = 7."
+            },
+            {
+              "option": "8",
+              "text": "8 boxes have 48. Think 6 × 7 = 42, so 42 ÷ 6 = 7."
+            }
+          ],
+          "right": "7. Think 6 × 7 = 42, so 42 ÷ 6 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You know 54 ÷ 6 = 9. What is 48 ÷ 6?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The quotient changes by 1, not by 6. 48 is one 6 less than 54, so the quotient is one less: 48 ÷ 6 = 8."
+            },
+            {
+              "option": "7",
+              "text": "6 × 7 = 42. 48 is one 6 less than 54, so the quotient is one less: 48 ÷ 6 = 8."
+            },
+            {
+              "option": "9",
+              "text": "That is 54 ÷ 6, the fact you know. 48 is one 6 less than 54, so the quotient is one less: 48 ÷ 6 = 8."
+            }
+          ],
+          "right": "8. 48 is one 6 less than 54, so the quotient is one less: 48 ÷ 6 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "48 cards are shared equally among 6 children. Then each child gives 5 cards to a friend. How many cards does each child have now?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "6 is the number of children. 48 ÷ 6 = 8 cards each, and 8 − 5 = 3."
+            },
+            {
+              "option": "8",
+              "text": "Take away the 5 cards given. 48 ÷ 6 = 8 cards each, and 8 − 5 = 3."
+            },
+            {
+              "option": "13",
+              "text": "The cards are given away; do not add them. 48 ÷ 6 = 8 cards each, and 8 − 5 = 3."
+            }
+          ],
+          "right": "3. 48 ÷ 6 = 8 cards each, and 8 − 5 = 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 12 ÷ 6 + 24 ÷ 6?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Add the second quotient too. 12 ÷ 6 = 2 and 24 ÷ 6 = 4. 2 + 4 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Add the first quotient too. 12 ÷ 6 = 2 and 24 ÷ 6 = 4. 2 + 4 = 6."
+            },
+            {
+              "option": "36",
+              "text": "12 + 24 must be divided by 6 too. 12 ÷ 6 = 2 and 24 ÷ 6 = 4. 2 + 4 = 6."
+            }
+          ],
+          "right": "6. 12 ÷ 6 = 2 and 24 ÷ 6 = 4. 2 + 4 = 6.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

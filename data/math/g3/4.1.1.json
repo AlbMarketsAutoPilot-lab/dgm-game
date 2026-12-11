@@ -1,0 +1,177 @@
+{
+  "id": "g3-4.1.1",
+  "number": "4.1.1",
+  "name": "Relate multiplication and division for arrays",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication and division",
+      "text": "Multiplication and division are related: they use the same three numbers. An array of 11 rows of 12 shows 11 × 12 = 132, so 132 ÷ 11 = 12 and 132 ÷ 12 = 11. To divide, think of the multiplication with the missing factor. Turning an array makes the rows the columns; the number of things stays the same. A fact family has two multiplications and two divisions, or only one of each when both factors are the same."
+    },
+    {
+      "heading": "Example",
+      "text": "An array of 13 rows of 11 shows 13 × 11 = 143, so 143 ÷ 13 = 11 and 143 ÷ 11 = 13. An array with 11 columns has 11 in each row."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array shows 2 × 6 = 12. What is 12 ÷ 2?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number of rows. 2 rows of 6 make 12, so 12 in 2 equal rows is 6 in each row: 12 ÷ 2 = 6."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 1. 2 rows of 6 make 12, so 12 in 2 equal rows is 6 in each row: 12 ÷ 2 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 2 rows of 6 make 12, so 12 in 2 equal rows is 6 in each row: 12 ÷ 2 = 6."
+            }
+          ],
+          "right": "6. 2 rows of 6 make 12, so 12 in 2 equal rows is 6 in each row: 12 ÷ 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 2,
+            "cols": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 28 dots in 7 equal rows. Which multiplication fact helps you find 28 ÷ 7?",
+          "answer": "7 × 4 = 28",
+          "wrong": [
+            {
+              "option": "7 × 5 = 35",
+              "text": "That product is 35, not 28. 7 × 4 = 28: 7 rows of 4. So 28 ÷ 7 = 4."
+            },
+            {
+              "option": "28 − 7 = 21",
+              "text": "Use a multiplication fact. 7 × 4 = 28: 7 rows of 4. So 28 ÷ 7 = 4."
+            },
+            {
+              "option": "7 + 21 = 28",
+              "text": "Use a multiplication fact. 7 × 4 = 28: 7 rows of 4. So 28 ÷ 7 = 4."
+            }
+          ],
+          "right": "7 × 4 = 28. 7 × 4 = 28: 7 rows of 4. So 28 ÷ 7 = 4.",
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 7,
+            "cols": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The array shows 6 × 9 = 54. Which division fact uses the same three numbers?",
+          "answer": "54 ÷ 6 = 9",
+          "wrong": [
+            {
+              "option": "54 ÷ 6 = 10",
+              "text": "6 × 10 is 60, not 54. 6 × 9 = 54, so 54 ÷ 6 = 9 and 54 ÷ 9 = 6."
+            },
+            {
+              "option": "9 ÷ 6 = 54",
+              "text": "Start with the whole, 54. 6 × 9 = 54, so 54 ÷ 6 = 9 and 54 ÷ 9 = 6."
+            },
+            {
+              "option": "54 − 6 = 48",
+              "text": "That is a subtraction. 6 × 9 = 54, so 54 ÷ 6 = 9 and 54 ÷ 9 = 6."
+            }
+          ],
+          "right": "54 ÷ 6 = 9. 6 × 9 = 54, so 54 ÷ 6 = 9 and 54 ÷ 9 = 6.",
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 6,
+            "cols": 9
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The array has 4 rows and 28 coins. 4 × ___ = 28. How many coins are in each row?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the number of rows. 4 × 7 = 28, so 28 ÷ 4 = 7 in each row."
+            },
+            {
+              "option": "6",
+              "text": "4 × 6 = 24. 4 × 7 = 28, so 28 ÷ 4 = 7 in each row."
+            },
+            {
+              "option": "24",
+              "text": "Do not take 4 away from 28. 4 × 7 = 28, so 28 ÷ 4 = 7 in each row."
+            }
+          ],
+          "right": "7. 4 × 7 = 28, so 28 ÷ 4 = 7 in each row.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 4,
+            "cols": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam makes an array of 9 rows of 7 cubes. Ana uses the same cubes to make 7 equal rows. How many cubes are in each of Ana's rows?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the number of Ana's rows. Sam has 9 × 7 = 63 cubes, and 63 ÷ 7 = 9: 7 rows of 9."
+            },
+            {
+              "option": "8",
+              "text": "7 × 8 = 56, not 63. Sam has 9 × 7 = 63 cubes, and 63 ÷ 7 = 9: 7 rows of 9."
+            },
+            {
+              "option": "56",
+              "text": "Do not take 7 away from 63. Sam has 9 × 7 = 63 cubes, and 63 ÷ 7 = 9: 7 rows of 9."
+            }
+          ],
+          "right": "9. Sam has 9 × 7 = 63 cubes, and 63 ÷ 7 = 9: 7 rows of 9.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array has 8 columns and 48 stars. How many rows does it have?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the number of columns. Each row has one star in each column, so 8 in each row. ___ × 8 = 48: 48 ÷ 8 = 6 rows."
+            },
+            {
+              "option": "40",
+              "text": "Do not take 8 away from 48. Each row has one star in each column, so 8 in each row. ___ × 8 = 48: 48 ÷ 8 = 6 rows."
+            },
+            {
+              "option": "7",
+              "text": "7 rows of 8 are 56. Each row has one star in each column, so 8 in each row. ___ × 8 = 48: 48 ÷ 8 = 6 rows."
+            }
+          ],
+          "right": "6. Each row has one star in each column, so 8 in each row. ___ × 8 = 48: 48 ÷ 8 = 6 rows.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

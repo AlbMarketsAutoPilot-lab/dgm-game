@@ -1,0 +1,174 @@
+{
+  "id": "g3-4.1.4",
+  "number": "4.1.4",
+  "name": "Relate multiplication and division for groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication and division",
+      "text": "Multiplication and division are related: they use the same three numbers. An array of 11 rows of 12 shows 11 × 12 = 132, so 132 ÷ 11 = 12 and 132 ÷ 12 = 11. To divide, think of the multiplication with the missing factor. Turning an array makes the rows the columns; the number of things stays the same. A fact family has two multiplications and two divisions, or only one of each when both factors are the same."
+    },
+    {
+      "heading": "Example",
+      "text": "12 trays of 13 buns: 12 × 13 = 156, so 156 ÷ 12 = 13. Groups of 13 from 156 make 12 groups; 156 in 13 groups is 12 in each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 trays hold 6 mooncakes each: 2 × 6 = 12. What is 12 ÷ 2?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the number of trays. 12 shared on 2 trays is 6 on each tray: 12 ÷ 2 = 6."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 1. 12 shared on 2 trays is 6 on each tray: 12 ÷ 2 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 12 shared on 2 trays is 6 on each tray: 12 ÷ 2 = 6."
+            }
+          ],
+          "right": "6. 12 shared on 2 trays is 6 on each tray: 12 ÷ 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "36 dots are put in groups of 9. Think ___ × 9 = 36. How many groups are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 groups of 9 are 27. 4 × 9 = 36, so 36 ÷ 9 = 4 groups."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. 4 × 9 = 36, so 36 ÷ 9 = 4 groups."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. 4 × 9 = 36, so 36 ÷ 9 = 4 groups."
+            }
+          ],
+          "right": "4. 4 × 9 = 36, so 36 ÷ 9 = 4 groups.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 5 trays with 9 mooncakes on each. All the mooncakes are shared equally on 9 trays. How many mooncakes are on each tray now?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is the number of trays now. There are 5 × 9 = 45 mooncakes, and 45 ÷ 9 = 5."
+            },
+            {
+              "option": "36",
+              "text": "Do not take 9 away from 45. There are 5 × 9 = 45 mooncakes, and 45 ÷ 9 = 5."
+            },
+            {
+              "option": "6",
+              "text": "9 trays of 6 are 54. There are 5 × 9 = 45 mooncakes, and 45 ÷ 9 = 5."
+            }
+          ],
+          "right": "5. There are 5 × 9 = 45 mooncakes, and 45 ÷ 9 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 groups of ___ make 42. What is 42 ÷ 6?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "Do not take 6 away from 42. 6 groups of 7 make 42: 6 × 7 = 42, so 42 ÷ 6 = 7."
+            },
+            {
+              "option": "8",
+              "text": "6 groups of 8 make 48. 6 groups of 7 make 42: 6 × 7 = 42, so 42 ÷ 6 = 7."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 2. 6 groups of 7 make 42: 6 × 7 = 42, so 42 ÷ 6 = 7."
+            }
+          ],
+          "right": "7. 6 groups of 7 make 42: 6 × 7 = 42, so 42 ÷ 6 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "42 stars are on trays, 7 on each tray. One tray is taken away. How many trays are left?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Too few by 1. 42 ÷ 7 = 6 trays, and 6 − 1 = 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 42 ÷ 7 = 6 trays, and 6 − 1 = 5."
+            },
+            {
+              "option": "6",
+              "text": "Take away the one tray. 42 ÷ 7 = 6 trays, and 6 − 1 = 5."
+            }
+          ],
+          "right": "5. 42 ÷ 7 = 6 trays, and 6 − 1 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam puts 30 hearts in groups of 6. Lea puts 30 hearts into 6 equal groups. How many hearts are in each of Lea's groups?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the size of Sam's groups. 30 ÷ 6 = 5: Sam makes 5 groups, and each of Lea's groups has 5."
+            },
+            {
+              "option": "24",
+              "text": "Do not take 6 away from 30. 30 ÷ 6 = 5: Sam makes 5 groups, and each of Lea's groups has 5."
+            },
+            {
+              "option": "7",
+              "text": "Too many by 2. 30 ÷ 6 = 5: Sam makes 5 groups, and each of Lea's groups has 5."
+            }
+          ],
+          "right": "5. 30 ÷ 6 = 5: Sam makes 5 groups, and each of Lea's groups has 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

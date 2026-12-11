@@ -751,6 +751,22 @@
   under a card, one more row, split into 5 rows and the rest, the number of rows). The introductions use 11s, 12s,
   teens and numbers past 100, with no result in bold. No new picture kind, so no screenshots. `tools/math/dev/hang.ts`
   now also names lines in the grade folders (`src/math/g3/t03.ts`).
+- **Grade 3 Topic 4 "Use Multiplication to Divide: Division Facts" (M9, 11 Dec 2026), 29 chapters, 4.1.1 to 4.9.1,
+  none created (the "Also consider" items are 4.1.4, 4.2.5, 4.2.6, 4.3.3 to 4.3.5, 4.4.3, 4.4.4, 4.6.3 and 4.7.3; the
+  cut title of 4.7.3 read as "... true or false?"):** one file, `src/math/g3/t04.ts`; `checkT4` in
+  `test/math-g3.test.ts` (one rule for any "What is ...?" expression and any "Find the missing number"). What goes past
+  Grade 2 and Grade 3 Topics 1 to 3: fact families with arrays and trays (the multiplication that helps, the division
+  with the same three numbers, the turned array, columns, trays shared again, groups of d against d groups), factors up
+  to 12 (the false fact of a family, both quotients added, boxes of 12 and teams of 11), the family with only two facts,
+  the number that fits both blanks, a wrong reason put right; dividing by each number from 1 to 10 with its strategy
+  (half, half of half, think of the multiplication, take away the 0), its own story, the next fact from a known one, a
+  share then some given away, two quotients added; true or false (with products in 4.2.5 and 4.7.3), sorting by the
+  quotient; the words sum, difference, product, quotient, addend, factor, dividend and divisor (a sum and a product
+  give the difference); even and odd numbers past 100 (sums, differences, three addends, how many even numbers) and in
+  products (odd × odd, the rule for a factor, a row of the table, sums of products); 0 and 1 in division with numbers up
+  to 99 (the division that cannot be done); mixed facts, missing numbers in every place and on either side of =, and
+  one- and two-step stories with the missing factor. The introductions use 11s, 12s, 13s and numbers past 1000, with
+  no sum or difference written with + or − and no result in bold. No new picture kind, so no screenshots.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

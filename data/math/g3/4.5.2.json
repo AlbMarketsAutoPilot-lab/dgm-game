@@ -1,0 +1,151 @@
+{
+  "id": "g3-4.5.2",
+  "number": "4.5.2",
+  "name": "Even or odd: multiplication patterns",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Even and odd products",
+      "text": "A product is odd only when both factors are odd. If one factor is even, the product is even. So an even number times any number is even, and an odd number times a number is even or odd like that number. In a row of the multiplication table for an odd number, the products take turns: odd, even, odd. For a sum of products, find whether each product is even or odd first."
+    },
+    {
+      "heading": "Example",
+      "text": "13 × 11 is odd × odd: 143, odd. 12 × 13 has an even factor: 156, even. 13 × 13 plus 12 × 11 is odd plus even: odd."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product is odd? Look at the factors.",
+          "answer": "7 × 3",
+          "wrong": [
+            {
+              "option": "6 × 10",
+              "text": "6 × 10 = 60, an even number. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "10 × 4",
+              "text": "10 × 4 = 40, an even number. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "7 × 8",
+              "text": "7 × 8 = 56, an even number. A product is odd only when both factors are odd; an even factor makes it even."
+            }
+          ],
+          "right": "7 × 3. 7 × 3 = 21. A product is odd only when both factors are odd; an even factor makes it even."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product is even? Look at the factors.",
+          "answer": "5 × 10",
+          "wrong": [
+            {
+              "option": "5 × 5",
+              "text": "5 × 5 = 25, an odd number. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "3 × 5",
+              "text": "3 × 5 = 15, an odd number. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "3 × 3",
+              "text": "3 × 3 = 9, an odd number. A product is odd only when both factors are odd; an even factor makes it even."
+            }
+          ],
+          "right": "5 × 10. 5 × 10 = 50. A product is odd only when both factors are odd; an even factor makes it even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is 5 × a number even or odd?",
+          "answer": "Even or odd, the same as the other factor",
+          "wrong": [
+            {
+              "option": "Always even",
+              "text": "5 is odd: 5 × 2 = 10 is even, 5 × 3 = 15 is odd. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "Always odd",
+              "text": "5 is odd: 5 × 2 = 10 is even, 5 × 3 = 15 is odd. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "The opposite of the other factor",
+              "text": "5 is odd: 5 × 2 = 10 is even, 5 × 3 = 15 is odd. A product is odd only when both factors are odd; an even factor makes it even."
+            }
+          ],
+          "right": "Even or odd, the same as the other factor. 5 is odd: 5 × 2 = 10 is even, 5 × 3 = 15 is odd. A product is odd only when both factors are odd; an even factor makes it even."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of these products are odd? 3 × 4, 9 × 3, 4 × 3, 8 × 7, 4 × 5, 2 × 7",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "One was missed. 9 × 3: odd × odd. The others have an even factor."
+            },
+            {
+              "option": "5",
+              "text": "That counts the even products. 9 × 3: odd × odd. The others have an even factor."
+            },
+            {
+              "option": "2",
+              "text": "One too many. 9 × 3: odd × odd. The others have an even factor."
+            }
+          ],
+          "right": "1. 9 × 3: odd × odd. The others have an even factor.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In the row for 5 of a multiplication table, how many products from 5 × 4 to 5 × 9 are odd?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "5 is odd, so 5 × an odd number is odd and 5 × an even number is even. From 4 to 9, 3 of the 6 numbers are odd."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 5 is odd, so 5 × an odd number is odd and 5 × an even number is even. From 4 to 9, 3 of the 6 numbers are odd."
+            },
+            {
+              "option": "6",
+              "text": "Not every product is odd. 5 is odd, so 5 × an odd number is odd and 5 × an even number is even. From 4 to 9, 3 of the 6 numbers are odd."
+            }
+          ],
+          "right": "3. 5 is odd, so 5 × an odd number is odd and 5 × an even number is even. From 4 to 9, 3 of the 6 numbers are odd.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is odd? Look at each product first.",
+          "answer": "9 × 5 + 6 × 10",
+          "wrong": [
+            {
+              "option": "3 × 8 + 3 × 10",
+              "text": "3 × 8 is even and 3 × 10 is even, so the sum is even. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "5 × 3 + 5 × 7",
+              "text": "5 × 3 is odd and 5 × 7 is odd, so the sum is even. A product is odd only when both factors are odd; an even factor makes it even."
+            },
+            {
+              "option": "6 × 2 + 9 × 4",
+              "text": "6 × 2 is even and 9 × 4 is even, so the sum is even. A product is odd only when both factors are odd; an even factor makes it even."
+            }
+          ],
+          "right": "9 × 5 + 6 × 10. 9 × 5 is odd and 6 × 10 is even: even + odd is odd."
+        }
+      ]
+    }
+  ]
+}
