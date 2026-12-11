@@ -5,7 +5,7 @@
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
-import { NOUN, seeded } from "../src/math/gk";
+import { NOUN, seeded, W } from "../src/math/gk";
 import { G1 } from "../src/math/g1";
 import { G2 } from "../src/math/g2";
 import { G3 } from "../src/math/g3";
@@ -1509,6 +1509,122 @@ function checkT13(q: Question): boolean | null {
   if (/^(?:Which comparison is true|Compare \S+ and \S+\. Which is true|Use (?:1\/2|1) to compare \S+ and \S+\. Which is true)\?$/.test(Q)) { expect(opts.every((o) => holds13(o) !== null), Q).toBe(true); return trueOne(); }
   return null;
 }
+/** Topic 14: Solve Time, Capacity, and Mass Problems. Times are worked out again in minutes after midnight (mod 12 hours
+ * when no a.m./p.m. is written); durations, words, clock faces, digital clocks, beakers and scales are read back. */
+const WN = new Map(Array.from({ length: 61 }, (_, n) => [W(n), n] as [string, number]));
+const tOf = (s: string): number | null => { const m = /^(\d{1,2}):(\d\d)(?: ([ap])\.m\.)?$/.exec(s.trim()); if (!m) return null; const h = N(m[1]), mm = N(m[2]); expect(h >= 1 && h <= 12 && mm < 60, s).toBe(true); return (h % 12) * 60 + mm + (m[3] === "p" ? 720 : 0); };
+const durOf = (s: string): number | null => { const m = /^(?:(\d+) hours?)? ?(?:(\d+) minutes?)?$/.exec(s.trim()); return m && (m[1] || m[2]) ? N(m[1] ?? 0) * 60 + N(m[2] ?? 0) : null; };
+/** "Twenty-three minutes past six", "Seventeen minutes to nine", "Nine forty-three" → minutes mod 12 hours. */
+const wordsOf = (s0: string): number | null => {
+  const s = s0.toLowerCase(); let m: RegExpExecArray | null;
+  if ((m = /^([\w-]+) minutes (past|to) ([\w-]+)$/.exec(s))) { const a = WN.get(m[1]), h = WN.get(m[3]); if (a === undefined || h === undefined) return null; return (((h % 12) * 60 + (m[2] === "past" ? a : -a)) + 720) % 720; }
+  if ((m = /^([\w-]+) ([\w-]+)$/.exec(s))) { const h = WN.get(m[1]), a = WN.get(m[2]); return h === undefined || a === undefined || h > 12 ? null : (h % 12) * 60 + a; }
+  return null;
+};
+const m12 = (t: number) => ((t % 720) + 720) % 720;
+/** The time a clock face shows, or null when its short hand is not where the long hand says. */
+const faceOf = (p: CountPic | undefined): number | null => { if (p?.kind !== "clock") throw new Error("no clock face"); return Math.abs(p.hour - Math.floor(p.hour) - p.minute / 60) < 1e-9 ? Math.floor(p.hour) * 60 + p.minute : null; };
+const digOf = (p: CountPic | undefined) => { if (p?.kind !== "digital") throw new Error("no digital clock"); return (p.h % 12) * 60 + p.m; };
+const VOL14: Record<string, [number, string]> = { eyedropper: [1, "mL"], teaspoon: [5, "mL"], "juice box": [200, "mL"], "glass of milk": [250, "mL"], "soup bowl": [400, "mL"], "water bottle": [1, "L"], "watering can": [8, "L"], bucket: [10, "L"], "kitchen sink": [30, "L"], bathtub: [200, "L"] };
+const MASS14: Record<string, [number, string]> = { "paper clip": [1, "g"], grape: [5, "g"], crayon: [10, "g"], egg: [50, "g"], apple: [200, "g"], pineapple: [1, "kg"], cat: [4, "kg"], bicycle: [15, "kg"], "big dog": [30, "kg"], horse: [500, "kg"] };
+const UNIT14: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms" };
+const small14 = (v: number, u: string) => (u === "L" || u === "kg" ? 1000 * v : v);
+const thing14 = (t: string) => t.replace(/^(a|an) /i, "").toLowerCase();
+const TOOL14: Record<string, string> = { "how heavy a pumpkin is": "a scale", "the mass of a bag of rice": "a scale", "how much water is in a pot": "a measuring cup", "how much milk is in a jug": "a measuring cup", "how long a pencil is": "a ruler", "how wide a book is": "a ruler", "how long a lunch break lasts": "a clock", "how hot the soup is": "a thermometer" };
+const BOTH14: Record<string, string> = { "the juice in a jug": "a measuring cup and liters", "the water in a fish tank": "a measuring cup and liters", "the medicine in a spoon": "a measuring cup and milliliters", "the mass of a backpack": "a scale and kilograms", "the mass of a watermelon": "a scale and kilograms", "the mass of a strawberry": "a scale and grams" };
+const amt14 = (s: string): number | null => { const m = /^([\d,]+) (L|mL|kg|g|liters|milliliters|kilograms|grams)$/.exec(s); if (!m) return null; const v = N(m[1].replace(/,/g, "")); return /^(L|kg|liters|kilograms)$/.test(m[2]) ? 1000 * v : v; };
+function checkT14(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => q.optionPics![o] as CountPic;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const time = (t: number, ap: boolean) => { expect(opts.every((o) => tOf(o) !== null && /m\.$/.test(o) === ap), Q).toBe(true); return exactlyOne((o) => (ap ? tOf(o) === ((t % 1440) + 1440) % 1440 : m12(tOf(o)!) === m12(t))); };
+  const lasts = (d: number) => { expect(opts.every((o) => durOf(o) !== null), Q).toBe(true); return exactlyOne((o) => durOf(o) === d); };
+  const T = (s: string) => { const t = tOf(s); expect(t, `${Q}: ${s}`).not.toBeNull(); return t!; };
+  const D = (s: string) => { const d = durOf(s); expect(d, `${Q}: ${s}`).not.toBeNull(); return d!; };
+  const gap = (a: string, b: string) => { const d = T(b) - T(a); return /m\.$/.test(b) ? d : m12(d); };
+  const one = (s: string) => exactlyOne((o) => o === s);
+  let m: RegExpExecArray | null;
+  // ---- 14-1: time to the minute ----
+  if (Q === "Write the time the clock shows.") { const t = faceOf(p); expect(t).not.toBeNull(); expect(t! % 5).not.toBe(0); return time(t!, false); }
+  if ((m = /^How many minutes after (\d+) o'clock does the clock show\?$/.exec(Q))) { const t = faceOf(p)!; expect(Math.floor(t / 60) || 12).toBe(N(m[1])); return is(t % 60); }
+  if ((m = /^The clock shows a time after (\d+) o'clock\. How many minutes until (\d+) o'clock\?$/.exec(Q))) { const t = faceOf(p)!; expect(Math.floor(t / 60) || 12).toBe(N(m[1])); expect(N(m[2])).toBe((N(m[1]) % 12) + 1); return is(60 - (t % 60)); }
+  if ((m = /^The short hand is between the (\d+) and the (\d+)\. The long hand is (\d) small marks? past the (\d+)\. What time is it\?$/.exec(Q))) { expect(N(m[2])).toBe((N(m[1]) % 12) + 1); return time(N(m[1]) * 60 + 5 * N(m[4]) + N(m[3]), false); }
+  if ((m = /^Which time is (.+)\?$/.exec(Q))) { const t = wordsOf(m[1]); expect(t, Q).not.toBeNull(); return time(t!, false); }
+  if ((m = /^Which words name (\d+:\d+)\?$/.exec(Q)) || Q === "Which words name the time on the clock?") { const t = m ? T(m[1]) : faceOf(p)!; return exactlyOne((o) => wordsOf(o) === m12(t)); }
+  if ((m = /^Which words do NOT name (\d+:\d+)\?$/.exec(Q))) { const t = T(m[1]); expect(opts.every((o) => wordsOf(o) !== null)).toBe(true); return exactlyOne((o) => wordsOf(o) !== m12(t)); }
+  if ((m = /^Which clock shows (.+)\?$/.exec(Q))) { const t = tOf(m[1]) ?? wordsOf(m[1]); expect(t, Q).not.toBeNull(); return exactlyOne((o) => faceOf(OP(o)) === m12(t!)); }
+  if (Q === "Which digital clock shows the same time as the clock face?") return exactlyOne((o) => digOf(OP(o)) === faceOf(p));
+  if (Q === "Which clock face shows the same time as the digital clock?") return exactlyOne((o) => faceOf(OP(o)) === digOf(p));
+  if (Q === "On a clock face, where does the long hand point at this time?") { const t = digOf(p); return exactlyOne((o) => { const r = /^(\d) small marks? past the (\d+)$/.exec(o); return !!r && (5 * (N(r[2]) % 12) + N(r[1])) === t % 60; }); }
+  if (Q === "On a clock face, where does the short hand point at this time?") {
+    const t = digOf(p), h = Math.floor(t / 60) || 12, mm = t % 60, H = (h % 12) + 1; expect(mm < 25 || mm > 35).toBe(true);
+    return exactlyOne((o) => { const r = /^Between the (\d+) and the (\d+), close to the (\d+)$/.exec(o); return !!r && N(r[1]) === h && N(r[2]) === H && N(r[3]) === (mm < 30 ? h : H); });
+  }
+  // ---- 14-2, 14-3: elapsed time, end time, patterns ----
+  if ((m = /^How many minutes pass from (\S+) to (\S+)\?$/.exec(Q))) return is(gap(m[1], m[2]));
+  if ((m = /^The clock shows the start time\. The end time is (\S+)\. How many minutes pass\?$/.exec(Q))) return is(m12(T(m[1]) - faceOf(p)!));
+  if ((m = /^How much time passes from (.+) to (.+)\?$/.exec(Q))) return lasts(gap(m[1], m[2]));
+  if ((m = /^\w+'s piano lesson starts at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and ends at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? How long is the lesson\?$/.exec(Q))
+    || (m = /^The lantern show begins at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and ends at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? How long does the show last\?$/.exec(Q))
+    || (m = /^\w+ puts bread in the oven at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and takes it out at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? How long does the bread bake\?$/.exec(Q))
+    || (m = /^The boat leaves the dock at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and reaches the island at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? How long is the trip\?$/.exec(Q))) return lasts(gap(m[1], m[2]));
+  if ((m = /^(\w+) reads from (\S+) to (\S+)\. (\w+) reads from (\S+) to (\S+)\. How many more minutes does \4 read than \1\?$/.exec(Q))) return is(gap(m[5], m[6]) - gap(m[2], m[3]));
+  const endAt = (s: string, d: number) => time(T(s) + d, /m\.$/.test(s));
+  if ((m = /^Start at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and add (.+)\. What is the end time\?$/.exec(Q))) return endAt(m[1], D(m[2]));
+  if ((m = /^The clock shows the start time\. What is the end time (\d+) minutes later\?$/.exec(Q))) return time(faceOf(p)! + N(m[1]), false);
+  if ((m = /^The dragon boat race starts at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? The race takes (.+?)\. When does the race end\?$/.exec(Q))
+    || (m = /^\w+ puts a cake in the oven at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? It must bake for (.+?)\. When should \w+ take it out\?$/.exec(Q))
+    || (m = /^The bus leaves the school at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? The ride to the museum takes (.+?)\. When does the bus get to the museum\?$/.exec(Q))
+    || (m = /^\w+ begins a puzzle at (\d{1,2}:\d\d(?: [ap]\.m\.)?) and works on it for (.+?) without a break\. What time is it when \w+ stops\?$/.exec(Q))
+    || (m = /^The movie starts at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? It is (\d+ minutes) long\. When does it end\?$/.exec(Q))) return endAt(m[1], D(m[2]));
+  const list = (s: string) => s.split(", ").map(T);
+  const even = (l: number[]) => { const k = m12(l[1] - l[0]); expect(l.every((x, i) => i === 0 || m12(x - l[i - 1]) === k), Q).toBe(true); return k; };
+  if ((m = /^(?:A bus stops at the gate at|A ferry leaves the dock at|The temple bell rings at|A dragon dance starts at|A train leaves at) ([\d:, ]+), … (?:When .+|How many minutes apart are the \w+)\?$/.exec(Q))) {
+    const l = list(m[1]), k = even(l); return /How many minutes apart/.test(Q) ? is(k) : time(l[l.length - 1] + k, false);
+  }
+  if ((m = /^The ferry leaves at ([\d:_, ]+)\. What time goes in the blank\?$/.exec(Q))) { const s = m[1].split(", "), i = s.indexOf("___"), l = s.map((x) => (x === "___" ? 0 : T(x))), k = m12(l[1] - l[0]); expect(i).toBeGreaterThan(1); for (let j = 1; j < l.length; j++) if (j !== i && j !== i + 1) expect(m12(l[j] - l[j - 1])).toBe(k); expect(m12(l[i + 1] - l[i - 1])).toBe(2 * k); return time(l[i - 1] + k, false); }
+  if ((m = /^The first puppet show starts at (\S+)\. A new show starts every (\d+) minutes\. When does the (\d)th show start\?$/.exec(Q))) return time(T(m[1]) + (N(m[3]) - 1) * N(m[2]), false);
+  // ---- 14-4, 14-6: units, estimates, tools ----
+  if ((m = /^Which unit would you use to measure (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(UNIT14[u][0].toUpperCase() + UNIT14[u].slice(1)); }
+  if ((m = /^Which is the best estimate for (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [v, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(`${v} ${UNIT14[u]}`); }
+  if ((m = /^Which (holds|has a mass of) about 1 (liter|milliliter|kilogram|gram)\?$/.exec(Q))) { const tab = m[1] === "holds" ? VOL14 : MASS14, u = { liter: "L", milliliter: "mL", kilogram: "kg", gram: "g" }[m[2]]!; return exactlyOne((o) => { const x = tab[thing14(o)]; expect(x, o).toBeDefined(); const r = small14(x[0], x[1]) / small14(1, u); return r >= 0.25 && r <= 4; }); }
+  if ((m = /^Which list goes from least to most (liquid volume|mass)\?$/.exec(Q))) { const tab = m[1] === "mass" ? MASS14 : VOL14; return exactlyOne((o) => { const v = o.split(", ").map((x) => { const t = tab[thing14(x)]; expect(t, x).toBeDefined(); return small14(t[0], t[1]); }); return v.every((x, i) => i === 0 || x > v[i - 1]); }); }
+  if ((m = /^Which tool would you use to find (.+)\?$/.exec(Q))) return one(TOOL14[m[1]][0].toUpperCase() + TOOL14[m[1]].slice(1));
+  if ((m = /^(\w+) uses (a [\w ]+)\. What can \1 find out\?$/.exec(Q))) return exactlyOne((o) => TOOL14[o[0].toLowerCase() + o.slice(1)] === m![2]);
+  if ((m = /^Which tool shows (\w+)\?$/.exec(Q))) { const t = /grams|kilograms/.test(m[1]) ? "A scale" : /liters|milliliters/.test(m[1]) ? "A measuring cup" : "A ruler"; return one(t); }
+  if ((m = /^Which tool and unit would you use to measure (.+)\?$/.exec(Q))) return one(BOTH14[m[1]][0].toUpperCase() + BOTH14[m[1]].slice(1));
+  // ---- 14-5, 14-7: conversions, beakers, scales ----
+  if ((m = /^How many (milliliters|grams) are in (\d) (liters|kilograms)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![2]) && o.endsWith(m![1]));
+  if ((m = /^([\d,]+) (milliliters|grams) = ___ (liters|kilograms)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1].replace(",", "")) / 1000);
+  if ((m = /^Compare (\d+ (?:L|kg)) and ([\d,]+ (?:mL|g))\. Which is true\?$/.exec(Q))) return exactlyOne((o) => { const r = /^(.+) ([<>=]) (.+)$/.exec(o); if (!r) return false; const [a, b] = [amt14(r[1]), amt14(r[3])]; return a !== null && b !== null && (r[2] === "<" ? a < b : r[2] === ">" ? a > b : a === b); });
+  if (Q === "Which amount is the greatest?") { const v = opts.map((o) => { const x = amt14(o); expect(x, o).not.toBeNull(); return x!; }); return exactlyOne((o) => amt14(o) === Math.max(...v)); }
+  if ((m = /^(\d) (L|kg) and (\d+) (mL|g) is how many (milliliters|grams)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![1]) + N(m![3]) && o.endsWith(` ${m![4]}`));
+  const bk = () => { if (p?.kind !== "beaker") throw new Error("no beaker"); for (const b of p.cups) { expect(b.v % b.step).toBe(0); expect(b.lab % b.step).toBe(0); expect(b.max % b.lab).toBe(0); expect(b.v > 0 && b.v < b.max).toBe(true); } return p.cups.map((b) => b.v); };
+  if (Q === "How many milliliters of water are in the beaker?") { const v = bk(); expect(v.length).toBe(1); return is(v[0]); }
+  if (Q === "How many more milliliters fill the beaker to its top mark?") { bk(); return is((p as { cups: { max: number; v: number }[] }).cups[0].max - (p as { cups: { v: number }[] }).cups[0].v); }
+  if ((m = /^\w+ pours both beakers into one jug\. How many milliliters of water are in the jug\?$/.exec(Q))) { const v = bk(); return is(v[0] + v[1]); }
+  if ((m = /^How many more milliliters of water are in the (first|second) beaker than in the other one\?$/.exec(Q))) { const v = bk(), [a, b] = m[1] === "first" ? v : [v[1], v[0]]; expect(a).toBeGreaterThan(b); return is(a - b); }
+  const dl = () => { if (p?.kind !== "dial") throw new Error("no scale"); expect(p.v % p.step).toBe(0); expect(p.lab % p.step).toBe(0); expect(p.v > 0 && p.v < p.max).toBe(true); return p; };
+  if ((m = /^The scale shows the mass of [\w ]+\. How many (grams|kilograms) is it\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); return is(d.v); }
+  if ((m = /^The scale shows the mass of [\w ]+\. How many more (grams|kilograms) would make the needle point at (\d+)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); expect(d.max).toBe(N(m[2])); return is(d.max - d.v); }
+  if ((m = /^The scale shows the mass of (\d) equal [\w ]+\. What is the mass of one, in kilograms\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("kg"); expect(d.v % N(m[1])).toBe(0); return is(d.v / N(m[1])); }
+  if ((m = /^The bowl alone has a mass of (\d+) grams\. The scale shows the bowl with (\w+) in it\. What is the mass of the \2, in grams\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("g"); return is(d.v - N(m[1])); }
+  // ---- 14-8: measurement word problems ----
+  if ((m = /^\w+'s bag of rice has a mass of (\d+) grams\. A bag of beans has a mass of (\d+) grams\. What is the total mass of both bags, in grams\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^A jug holds (\d+) mL of juice\. \w+ pours out (\d+) mL\. How many milliliters of juice are left in the jug\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice)\. How many (liters|kilograms) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
+  if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
+  if ((m = /^A pumpkin has a mass of (\d) kilograms\. A watermelon has (\d) kilograms more than the pumpkin\. What is the mass of both together, in kilograms\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[2]));
+  if ((m = /^A fish tank holds (\d+) liters\. (\w+) fills it with a (\d)-liter bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
+  // ---- 14-9: two steps ----
+  if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays football for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
+    || (m = /^(\w+) starts to clean the fish tank at (\S+)\. Emptying it takes (\d+) minutes and filling it takes (\d+) minutes\. When is \1 done\?$/.exec(Q))) return time(T(m[2]) + N(m[3]) + N(m[4]), false);
+  if ((m = /^(\w+) finished baking at (\S+)\. Mixing took (\d+) minutes and baking took (\d+) minutes\. When did \1 start\?$/.exec(Q))
+    || (m = /^(The) concert ended at (\S+)\. The music played for (\d+) minutes, after a speech of (\d+) minutes\. When did the speech begin\?$/.exec(Q))) return time(T(m[2]) - N(m[3]) - N(m[4]), false);
+  if ((m = /^The play ended at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? It lasted (.+?), and the doors opened (\d+) minutes before it began\. When did the doors open\?$/.exec(Q))) return time(T(m[1]) - D(m[2]) - N(m[3]), true);
+  if ((m = /^The bus to the lantern fair leaves at (\d{1,2}:\d\d(?: [ap]\.m\.)?)\.? The ride takes (.+?), and the walk after it takes (\d+) minutes\. When do the riders reach the fair\?$/.exec(Q))) return time(T(m[1]) + D(m[2]) + N(m[3]), true);
+  return null;
+}
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1523,6 +1639,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g3-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g3-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
+  if (id.startsWith("g3-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   return false;
 }
 

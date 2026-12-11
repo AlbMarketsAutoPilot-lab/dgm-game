@@ -946,6 +946,24 @@
   Denominators 2, 3, 4, 6 and 8; introductions use fifths and tenths. New picture `flines` in `src/render/art-frac.ts` (number lines one under
   the other, the same length). Seen at 390x844, 360x640 and 844x390: three stacked lines were small on screens wider
   than tall, so the lines are longer and closer together.
+- **Grade 3 Topic 14 "Solve Time, Capacity, and Mass Problems" (M9, 11 Dec 2026), 18 chapters, 14.1.1 to 14.9.1, none
+  created:** one file, `src/math/g3/t14.ts`; `checkT14` in `test/math-g3.test.ts` works every answer out again from the
+  words and the picture's data (clock hands, digital clocks, beakers, scales; times in minutes after midnight, words
+  turned back into times). Grade 2 Topic 8 reads clocks to five minutes and finds end and elapsed times in fives; Topic
+  14 goes further (Common Core 3.MD.A.1, 3.MD.A.2): times to the minute (never on a five) on clock faces, digital clocks
+  and in words (past, to, spoken; which words do NOT name a time; where each hand points; the short hand not moved as
+  a picture answer), elapsed time in minutes and in hours and minutes (across the hour and across noon, from a clock,
+  stories, how many more minutes), end times (from a clock, hours and minutes, across noon, a movie in minutes past
+  60), time patterns (the next time, the gap, a blank, gaps of more than an hour, the nth show), liters and
+  milliliters, grams and kilograms (the right unit, estimates, about 1 unit, ordering four things, measuring tools and
+  units), conversions (1 L = 1,000 mL, 1 kg = 1,000 g; blanks, compare, the greatest, joined amounts), beakers and
+  scales read (labelled and unlabelled marks, how much more, two beakers, equal things, a bowl taken away), word
+  problems that add, subtract, multiply, divide and take two steps, and two-step start and end times. The times of
+  14-1 never use 12 o'clock; the introductions do. Each chapter's set 1 starts at another place of the seed (`sk`),
+  so neighbouring chapters do not show the same times. New pictures `beaker` and `dial` in `src/render/art-meas3.ts`,
+  seen at 390x844, 360x640 and 844x390: a tall beaker and a round dial were too small on the small phone and
+  sideways, so the beaker is wide and low and the scale has a half-round dial, with numbers every 200 g on a 1,000 g
+  dial; readings stay 3 marks from either end, so every wrong number is a whole number of marks away.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

@@ -1,0 +1,159 @@
+{
+  "id": "g3-14.2.3",
+  "number": "14.2.3",
+  "name": "Find the end time",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the end time",
+      "text": "The end time is the start time and the time that passes. Add the minutes to the start minutes. If they make 60 or more, the hour goes up by one and the minutes start again: take 60 away. For hours and minutes, add the hours first, then the minutes. Adding never gives an earlier time. After 12 noon the time is p.m."
+    },
+    {
+      "heading": "Example",
+      "text": "12:46 and 28 minutes: 14 minutes make one o'clock, and 14 more make 1:14. 11:32 a.m. and 1 hour 40 minutes: 12:32 p.m., then 28 minutes to 1:00 p.m. and 12 more, so 1:12 p.m."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 8:16 and add 42 minutes. What is the end time?",
+          "answer": "8:58",
+          "wrong": [
+            {
+              "option": "9:58",
+              "text": "The minutes stay under 60, so the hour does not change. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            },
+            {
+              "option": "7:34",
+              "text": "That takes 42 minutes away; the end time is later. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            },
+            {
+              "option": "8:59",
+              "text": "That is 1 minute too late. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            }
+          ],
+          "right": "8:58. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The clock shows the start time. What is the end time 28 minutes later?",
+          "answer": "6:35",
+          "wrong": [
+            {
+              "option": "7:35",
+              "text": "The minutes stay under 60, so the hour does not change. The clock shows 6:07. 6:07 and 28 minutes: 7 + 28 = 35, so 6:35."
+            },
+            {
+              "option": "5:39",
+              "text": "That takes 28 minutes away; the end time is later. The clock shows 6:07. 6:07 and 28 minutes: 7 + 28 = 35, so 6:35."
+            },
+            {
+              "option": "6:36",
+              "text": "That is 1 minute too late. The clock shows 6:07. 6:07 and 28 minutes: 7 + 28 = 35, so 6:35."
+            }
+          ],
+          "right": "6:35. The clock shows 6:07. 6:07 and 28 minutes: 7 + 28 = 35, so 6:35.",
+          "pic": {
+            "kind": "clock",
+            "hour": 6.116666666666666,
+            "minute": 7
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at 1:42 and add 38 minutes. What is the end time?",
+          "answer": "2:20",
+          "wrong": [
+            {
+              "option": "1:20",
+              "text": "The minutes go past 60, so the hour changes once. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            },
+            {
+              "option": "3:20",
+              "text": "The hour changes only once. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            },
+            {
+              "option": "1:04",
+              "text": "That takes 38 minutes away; the end time is later. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            }
+          ],
+          "right": "2:20. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The clock shows the start time. What is the end time 41 minutes later?",
+          "answer": "5:17",
+          "wrong": [
+            {
+              "option": "4:17",
+              "text": "The minutes go past 60, so the hour changes once. The clock shows 4:36. 4:36 and 24 minutes is 5:00; 17 minutes more is 5:17."
+            },
+            {
+              "option": "6:17",
+              "text": "The hour changes only once. The clock shows 4:36. 4:36 and 24 minutes is 5:00; 17 minutes more is 5:17."
+            },
+            {
+              "option": "3:55",
+              "text": "That takes 41 minutes away; the end time is later. The clock shows 4:36. 4:36 and 24 minutes is 5:00; 17 minutes more is 5:17."
+            }
+          ],
+          "right": "5:17. The clock shows 4:36. 4:36 and 24 minutes is 5:00; 17 minutes more is 5:17.",
+          "pic": {
+            "kind": "clock",
+            "hour": 4.6,
+            "minute": 36
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 8:44 a.m. and add 1 hour 23 minutes. What is the end time?",
+          "answer": "10:07 a.m.",
+          "wrong": [
+            {
+              "option": "9:07 a.m.",
+              "text": "Add the hour too. 8:44 a.m. and 1 hour is 9:44 a.m. 9:44 a.m. and 16 minutes is 10:00 a.m.; 7 minutes more is 10:07 a.m."
+            },
+            {
+              "option": "11:07 a.m.",
+              "text": "The hour changes only once. 8:44 a.m. and 1 hour is 9:44 a.m. 9:44 a.m. and 16 minutes is 10:00 a.m.; 7 minutes more is 10:07 a.m."
+            },
+            {
+              "option": "10:08 a.m.",
+              "text": "That is 1 minute too late. 8:44 a.m. and 1 hour is 9:44 a.m. 9:44 a.m. and 16 minutes is 10:00 a.m.; 7 minutes more is 10:07 a.m."
+            }
+          ],
+          "right": "10:07 a.m. 8:44 a.m. and 1 hour is 9:44 a.m. 9:44 a.m. and 16 minutes is 10:00 a.m.; 7 minutes more is 10:07 a.m."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 11:37 a.m. and add 2 hours 31 minutes. What is the end time?",
+          "answer": "2:08 p.m.",
+          "wrong": [
+            {
+              "option": "2:08 a.m.",
+              "text": "After 12 noon the time is p.m., not a.m. 11:37 a.m. and 2 hours is 1:37 p.m. 1:37 p.m. and 23 minutes is 2:00 p.m.; 8 minutes more is 2:08 p.m. After 12 noon the time is p.m."
+            },
+            {
+              "option": "1:08 p.m.",
+              "text": "The minutes go past 60, so the hour changes once. 11:37 a.m. and 2 hours is 1:37 p.m. 1:37 p.m. and 23 minutes is 2:00 p.m.; 8 minutes more is 2:08 p.m. After 12 noon the time is p.m."
+            },
+            {
+              "option": "3:08 p.m.",
+              "text": "The hour changes only once. 11:37 a.m. and 2 hours is 1:37 p.m. 1:37 p.m. and 23 minutes is 2:00 p.m.; 8 minutes more is 2:08 p.m. After 12 noon the time is p.m."
+            }
+          ],
+          "right": "2:08 p.m. 11:37 a.m. and 2 hours is 1:37 p.m. 1:37 p.m. and 23 minutes is 2:00 p.m.; 8 minutes more is 2:08 p.m. After 12 noon the time is p.m."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g3-14.3.1",
+  "number": "14.3.1",
+  "name": "Find the end time: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "End time stories",
+      "text": "Find the start time and how long it takes, then add. Count up to the next o'clock if the minutes pass 60, then add what is left. For hours and minutes, add the hours first. A time in minutes longer than 60 is one hour and some minutes: 60 minutes make 1 hour. After 12 noon the time is p.m."
+    },
+    {
+      "heading": "Example",
+      "text": "A game starts at 12:52 and takes 21 minutes: 8 minutes make one o'clock, 13 more make 1:13. A trip of 100 minutes is 1 hour 40 minutes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana puts a cake in the oven at 8:16. It must bake for 42 minutes. When should Ana take it out?",
+          "answer": "8:58",
+          "wrong": [
+            {
+              "option": "9:58",
+              "text": "The minutes stay under 60, so the hour does not change. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            },
+            {
+              "option": "7:34",
+              "text": "That takes 42 minutes away; the end time is later. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            },
+            {
+              "option": "8:59",
+              "text": "That is 1 minute too late. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+            }
+          ],
+          "right": "8:58. 8:16 and 42 minutes: 16 + 42 = 58, so 8:58."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dragon boat race starts at 2:07. The race takes 31 minutes. When does the race end?",
+          "answer": "2:38",
+          "wrong": [
+            {
+              "option": "3:38",
+              "text": "The minutes stay under 60, so the hour does not change. 2:07 and 31 minutes: 7 + 31 = 38, so 2:38."
+            },
+            {
+              "option": "1:36",
+              "text": "That takes 31 minutes away; the end time is later. 2:07 and 31 minutes: 7 + 31 = 38, so 2:38."
+            },
+            {
+              "option": "2:39",
+              "text": "That is 1 minute too late. 2:07 and 31 minutes: 7 + 31 = 38, so 2:38."
+            }
+          ],
+          "right": "2:38. 2:07 and 31 minutes: 7 + 31 = 38, so 2:38."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao begins a puzzle at 1:42 and works on it for 38 minutes without a break. What time is it when Tao stops?",
+          "answer": "2:20",
+          "wrong": [
+            {
+              "option": "1:20",
+              "text": "The minutes go past 60, so the hour changes once. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            },
+            {
+              "option": "3:20",
+              "text": "The hour changes only once. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            },
+            {
+              "option": "1:04",
+              "text": "That takes 38 minutes away; the end time is later. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+            }
+          ],
+          "right": "2:20. 1:42 and 18 minutes is 2:00; 20 minutes more is 2:20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao begins a puzzle at 3:48 and works on it for 36 minutes without a break. What time is it when Tao stops?",
+          "answer": "4:24",
+          "wrong": [
+            {
+              "option": "3:24",
+              "text": "The minutes go past 60, so the hour changes once. 3:48 and 12 minutes is 4:00; 24 minutes more is 4:24."
+            },
+            {
+              "option": "5:24",
+              "text": "The hour changes only once. 3:48 and 12 minutes is 4:00; 24 minutes more is 4:24."
+            },
+            {
+              "option": "3:12",
+              "text": "That takes 36 minutes away; the end time is later. 3:48 and 12 minutes is 4:00; 24 minutes more is 4:24."
+            }
+          ],
+          "right": "4:24. 3:48 and 12 minutes is 4:00; 24 minutes more is 4:24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao begins a puzzle at 9:29 a.m. and works on it for 2 hours 29 minutes without a break. What time is it when Tao stops?",
+          "answer": "11:58 a.m.",
+          "wrong": [
+            {
+              "option": "9:58 a.m.",
+              "text": "Add the hours too. 9:29 a.m. and 2 hours is 11:29 a.m. 11:29 a.m. and 29 minutes: 29 + 29 = 58, so 11:58 a.m."
+            },
+            {
+              "option": "10:58 a.m.",
+              "text": "The minutes go past 60, so the hour changes once. 9:29 a.m. and 2 hours is 11:29 a.m. 11:29 a.m. and 29 minutes: 29 + 29 = 58, so 11:58 a.m."
+            },
+            {
+              "option": "12:58 p.m.",
+              "text": "The hour changes only once. 9:29 a.m. and 2 hours is 11:29 a.m. 11:29 a.m. and 29 minutes: 29 + 29 = 58, so 11:58 a.m."
+            }
+          ],
+          "right": "11:58 a.m. 9:29 a.m. and 2 hours is 11:29 a.m. 11:29 a.m. and 29 minutes: 29 + 29 = 58, so 11:58 a.m."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The movie starts at 5:13 p.m. It is 81 minutes long. When does it end?",
+          "answer": "6:34 p.m.",
+          "wrong": [
+            {
+              "option": "5:34 p.m.",
+              "text": "81 minutes is more than 1 hour: 60 minutes and 21 more. 81 minutes is 1 hour 21 minutes. 5:13 p.m. and 1 hour is 6:13 p.m. 6:13 p.m. and 21 minutes: 13 + 21 = 34, so 6:34 p.m."
+            },
+            {
+              "option": "7:14 p.m.",
+              "text": "An hour is 60 minutes, not 100. 81 minutes is 1 hour 21 minutes. 5:13 p.m. and 1 hour is 6:13 p.m. 6:13 p.m. and 21 minutes: 13 + 21 = 34, so 6:34 p.m."
+            },
+            {
+              "option": "7:34 p.m.",
+              "text": "81 minutes is 1 hour and some minutes, not 2 hours. 81 minutes is 1 hour 21 minutes. 5:13 p.m. and 1 hour is 6:13 p.m. 6:13 p.m. and 21 minutes: 13 + 21 = 34, so 6:34 p.m."
+            }
+          ],
+          "right": "6:34 p.m. 81 minutes is 1 hour 21 minutes. 5:13 p.m. and 1 hour is 6:13 p.m. 6:13 p.m. and 21 minutes: 13 + 21 = 34, so 6:34 p.m."
+        }
+      ]
+    }
+  ]
+}

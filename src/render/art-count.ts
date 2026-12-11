@@ -12,6 +12,7 @@ import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
+import { type Beaker, beaker, dial } from "./art-meas3";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -129,6 +130,8 @@ export type CountPic =
   | { kind: "pgraph"; rows: [string, number][]; key: number; t: Thing; ask?: number; keyHide?: boolean }
   | { kind: "sbars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
   | { kind: "tally3"; rows: [string, number][] }
+  | { kind: "beaker"; cups: Beaker[] }
+  | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
@@ -850,6 +853,8 @@ export function countPic(p: CountPic): string {
     case "pgraph": return pgraph(p.rows, p.key, p.t, p.ask, !!p.keyHide);
     case "sbars": return sbars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
     case "tally3": return tally3(p.rows);
+    case "beaker": return beaker(p.cups);
+    case "dial": return dial(p.max, p.step, p.lab, p.v, p.unit);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);
