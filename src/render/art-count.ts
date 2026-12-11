@@ -10,7 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
-import { area, type Fig, figs, mtable, type Rlab, rlab, strip } from "./art-g3";
+import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -124,7 +124,10 @@ export type CountPic =
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
   | { kind: "strip"; k: number; size: number | "?"; total: number | "?" }
   | { kind: "figs"; figs: Fig[]; unit?: "tri" | "half"; grid?: boolean; outline?: boolean }
-  | ({ kind: "rlab" } & Rlab);
+  | ({ kind: "rlab" } & Rlab)
+  | { kind: "pgraph"; rows: [string, number][]; key: number; t: Thing; ask?: number; keyHide?: boolean }
+  | { kind: "sbars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
+  | { kind: "tally3"; rows: [string, number][] };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -425,6 +428,32 @@ function graph(rows: [Thing, number][], key = false): string {
   // Grade 2 Topic 15: the key under the graph (each picture is one vote)
   if (key) s += `<text x="${W / 2}" y="${H - 12}" text-anchor="middle" font-size="19" font-weight="600" fill="${INK}">Key: each picture = 1 vote</text>`;
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph${key ? ", each picture 1 vote" : ""}: ${rows.map(([t, n]) => `${n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
+}
+
+/** A scaled picture graph (Grade 3 Topic 7): one row per kind, its word at the start, then one picture for every `key`
+ * (a half picture for half of `key`), the key under the graph; `ask`: that row shows a red question mark; `keyHide`:
+ * the key's number is a red question mark. */
+function pgraph(rows: [string, number][], key: number, t: Thing, ask = -1, keyHide = false): string {
+  // flat and wide (it shrinks least on a phone held sideways and as one of four answers): short rows, the key at the right
+  const pics = rows.map(([, v]) => v / key), cols = Math.max(6, ...pics.map((p) => Math.ceil(p))), cw = 34, rh = 38, lw = Math.max(...rows.map(([l]) => l.length)) * 12.5 + 18;
+  const x0 = lw + 8, kx = x0 + cols * cw + 14, W = kx + 104, H = rows.length * rh + 12;
+  let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+  rows.forEach(([l], ri) => {
+    const y = 6 + ri * rh;
+    s += `<rect x="8" y="${y}" width="${lw - 6}" height="${rh - 4}" rx="6" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/><text x="${8 + (lw - 6) / 2}" y="${y + 25}" text-anchor="middle" font-size="22" font-weight="700" fill="${INK}">${l}</text>`
+      + `<rect x="${x0}" y="${y}" width="${cols * cw}" height="${rh - 4}" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
+    if (ri === ask) { s += `<rect x="${x0 + 4}" y="${y + 2}" width="30" height="30" rx="5" fill="#ffffff" stroke="#b0453a" stroke-width="2.4"/><text x="${x0 + 19}" y="${y + 27}" text-anchor="middle" font-size="25" font-weight="700" fill="#b0453a">?</text>`; return; }
+    const p = pics[ri], whole = Math.floor(p);
+    for (let c = 0; c < whole; c++) s += thing(t, x0 + c * cw + cw / 2, y + 17, 0.72, ri * 20 + c + 1);
+    if (p > whole) { // half a picture: its left half only
+      const cx = x0 + whole * cw + cw / 2, id = `qzHalf${Math.round(cx)}_${Math.round(y)}`;
+      s += `<clipPath id="${id}"><rect x="${cx - 17}" y="${y}" width="17" height="${rh}"/></clipPath><g clip-path="url(#${id})">${thing(t, cx, y + 17, 0.72, ri * 20 + whole + 1)}</g>`;
+    }
+  });
+  const ky = H / 2;
+  s += `<rect x="${kx - 6}" y="${ky - 34}" width="102" height="68" rx="6" fill="#fff6dc" stroke="#d8c8a8" stroke-width="1.2"/><text x="${kx + 45}" y="${ky - 10}" text-anchor="middle" font-size="20" font-weight="600" fill="${INK}">Key</text>` + thing(t, kx + 18, ky + 14, 0.72, 99)
+    + `<text x="${kx + 36}" y="${ky + 22}" text-anchor="start" font-size="23" font-weight="700" fill="${keyHide ? "#b0453a" : INK}">= ${keyHide ? "?" : key}</text>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A picture graph, each picture ${keyHide ? "? (the key is hidden)" : key}: ${rows.map(([l, v], i) => `${l} ${i === ask ? "?" : `${v / key} pictures`}`).join(", ")}.">${s}</svg>`;
 }
 
 /** A tally chart (Grade 1): one row per kind, its picture at the start, then its tally marks (four strokes and a fifth
@@ -811,5 +840,8 @@ export function countPic(p: CountPic): string {
     case "strip": return strip(p.k, p.size, p.total);
     case "figs": return figs(p.figs, p.unit, p.grid, p.outline);
     case "rlab": return rlab(p);
+    case "pgraph": return pgraph(p.rows, p.key, p.t, p.ask, !!p.keyHide);
+    case "sbars": return sbars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
+    case "tally3": return tally3(p.rows);
   }
 }

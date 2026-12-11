@@ -740,6 +740,69 @@ function checkT6(q: Question): boolean | null {
   }
   return null;
 }
+// ---- Topic 7: the graph's own data (picture graph, bar graph, tally chart or table), every answer worked out again ----
+type Rows7 = [string, number][];
+const rows7 = (p: CountPic | undefined): Rows7 => {
+  if (p?.kind === "pgraph") { for (const [, v] of p.rows) expect(Number.isInteger((2 * v) / p.key), `${v} with key ${p.key}`).toBe(true); return p.rows; }
+  if (p?.kind === "sbars") { p.vals.forEach((v) => { expect(v <= p.max).toBe(true); expect(Number.isInteger(p.by % 2 ? v / p.by : (2 * v) / p.by), `${v} by ${p.by}`).toBe(true); }); return p.labels.map((l, i) => [l, p.vals[i]]); }
+  if (p?.kind === "tally3" || p?.kind === "table") return p.rows;
+  throw new Error("no graph");
+};
+/** The labels a text names, in the order it names them. */
+const named7 = (t: string, rows: Rows7) => rows.map(([l]) => [l, t.toLowerCase().search(new RegExp(`\\b${l.toLowerCase()}\\b`))] as [string, number]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]).map(([l]) => l);
+const list7 = (t: string): Rows7 => t.split(", ").map((x) => { const m = /^(\w+) (\d+)$/.exec(x)!; return [m[1], N(m[2])]; });
+const pw7 = (p: number) => (Number.isInteger(p) ? `${p} picture${p === 1 ? "" : "s"}` : `${Math.floor(p)} and a half pictures`);
+const end7 = (v: number, by: number) => (v % by ? `Halfway between ${v - by / 2} and ${v + by / 2}` : `On the line for ${v}`);
+function checkT7(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  const same = (a: Rows7, b: Rows7) => JSON.stringify(a) === JSON.stringify(b);
+  let m: RegExpExecArray | null;
+  if ((m = /^The picture graph shows [^.]*\. Its key is hidden\. The (\w+) row stands for (\d+)\. What number does each picture stand for\?$/.exec(Q))) {
+    if (p?.kind !== "pgraph") throw new Error("no picture graph");
+    expect(p.keyHide).toBe(true); expect(p.rows.find(([l]) => l === m![1])![1]).toBe(N(m[2])); return is(p.key);
+  }
+  if ((m = /^The list shows [^:]*: ([^.]*)\. (?:Each picture stands for (\d+)\. )?(Which picture graph shows the list|Which row of the picture graph is wrong|Which bar graph shows the list|Which bar of the bar graph is drawn wrong)\?$/.exec(Q))) {
+    const L = list7(m[1]), key = m[2] ? N(m[2]) : 0, wrongRow = (r: Rows7) => r.filter(([l, v]) => L.find(([x]) => x === l)![1] !== v).map(([l]) => l);
+    if (m[3] === "Which picture graph shows the list") return exactlyOne((o) => { const g = OP(o); return g.kind === "pgraph" && g.key === key && same(rows7(g), L); });
+    if (m[3] === "Which bar graph shows the list") return exactlyOne((o) => same(rows7(OP(o)), L));
+    const w = wrongRow(rows7(p)); expect(w.length, Q).toBe(1);
+    if (key) expect((p as { key: number }).key).toBe(key);
+    return exactlyOne((o) => o === w[0]);
+  }
+  if ((m = /^The table shows [^.]*\. (.*)$/.exec(Q))) {
+    const R = rows7(p), v = (l: string) => R.find(([x]) => x === l)![1], t = m[1];
+    expect(p?.kind).toBe("table");
+    if ((m = /^In a picture graph, each picture stands for (\d+)\. How many pictures go in the (\w+) row\?$/.exec(t))) { const k = v(m[2]) / N(m[1]); return Number.isInteger(k) ? is(k) : exactlyOne((o) => o === pw7(k)); }
+    if (/^Which key makes every row of a picture graph whole pictures, with no half pictures\?$/.test(t)) return exactlyOne((o) => { const k = N(/^Each picture = (\d+)$/.exec(o)![1]); return R.every(([, x]) => x % k === 0); });
+    if ((m = /^In a bar graph, the scale counts by (\d+)\. Where does the (\w+) bar end\?$/.exec(t))) return exactlyOne((o) => o === end7(v(m![2]), N(m![1])));
+    if ((m = /^A bar graph of it has a scale that counts by (\d+), from 0\. What is the smallest number the top of the scale can show\?$/.exec(t))) { const by = N(m[1]); return is(Math.ceil(Math.max(...R.map(([, x]) => x)) / by) * by); }
+    return null;
+  }
+  if ((m = /^The (picture graph|bar graph|tally chart) shows [^.]*\. (.*)$/.exec(Q))) {
+    const R = rows7(p), v = (l: string) => R.find(([x]) => x === l)![1], t = m[2], vals = R.map(([, x]) => x), nm = named7(t, R), total = sum(vals);
+    const others = (l: string) => sum(R.filter(([x]) => x !== l).map(([, x]) => x));
+    if ((m = /^(?:[^.]* )?(\d+) [^.]* in all\. How many pictures go in the (\w+) row\?$/.exec(t))) { if (p?.kind !== "pgraph") throw new Error("no picture graph"); expect(p.rows[p.ask!][0]).toBe(m[2]); return is((N(m[1]) - others(m[2])) / p.key); }
+    if ((m = /^(?:[^.]* )?(\d+) [^.]* in all\. At what number must the (\w+) bar end\?$/.exec(t))) { if (p?.kind !== "sbars") throw new Error("no bar graph"); expect(p.labels[p.ask!]).toBe(m[2]); return is(N(m[1]) - others(m[2])); }
+    expect((p as { ask?: number }).ask, Q).toBeUndefined();
+    if ((m = /^In a picture graph of it, each picture stands for (\d+)\. How many pictures go in the (\w+) row\?$/.exec(t))) return is(v(m[2]) / N(m[1]));
+    if ((m = /^How many more tally marks does the (\w+) row need to have as many as the (\w+) and (\w+) rows together\?$/.exec(t))) return is(v(m[2]) + v(m[3]) - v(m[1]));
+    if (/^How many more does the longest bar show than the shortest bar\?$/.test(t)) return is(Math.max(...vals) - Math.min(...vals));
+    if ((m = /^Then (\d+) more are added to the (\w+) bar\. How many more does the (\w+) bar show than the \2 bar now\?$/.exec(t))) return is(v(m[3]) - v(m[2]) - N(m[1]));
+    if ((m = /^The goal for (\w+) and (\w+) together is (\d+)\. How many more are needed to reach the goal\?$/.exec(t))) return is(N(m[3]) - v(m[1]) - v(m[2]));
+    if ((m = /^The goal for (\w+) is (\d+)\. How many more are needed to reach the goal\?$/.exec(t))) return is(N(m[2]) - v(m[1]));
+    if ((m = /^The goal is (\d+) in all\. How many more are needed to reach the goal\?$/.exec(t))) return is(N(m[1]) - total);
+    if (/^How many in all does the (picture graph|bar graph|tally chart) show\?$/.test(t)) return is(total);
+    if ((m = /^Which (bar|row) shows (\d+) (more|less) than the (\w+) \1\?$/.exec(t))) { const w = v(m[4]) + (m[3] === "more" ? 1 : -1) * N(m[2]); return exactlyOne((o) => v(o) === w); }
+    if (/^How many more .* together than .*\?$/.test(t)) { expect(nm.length).toBe(3); return is(v(nm[0]) + v(nm[1]) - v(nm[2])); }
+    if (/^How many more .* than .*\?$/.test(t)) { expect(nm.length).toBe(2); return is(v(nm[0]) - v(nm[1])); }
+    if (/^How many fewer .* than .*\?$/.test(t)) { expect(nm.length).toBe(2); return is(v(nm[1]) - v(nm[0])); }
+    if (/^How many [^?]*\?$/.test(t)) { expect(nm.length >= 1 && nm.length <= 2, Q).toBe(true); return is(sum(nm.map(v))); }
+  }
+  return null;
+}
+
 /** A sentence about an array of r rows of c: only its two factors and their product. */
 const numsOk = (o: string, r: number, c: number) => bag((o.match(/\d+/g) ?? []).map(N)) === bag([r, c, r * c]);
 
@@ -750,6 +813,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   if (id.startsWith("g3-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
   if (id.startsWith("g3-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
+  if (id.startsWith("g3-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   return false;
 }
 

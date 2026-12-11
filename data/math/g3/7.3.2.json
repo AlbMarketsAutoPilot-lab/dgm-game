@@ -1,0 +1,328 @@
+{
+  "id": "g3-7.3.2",
+  "number": "7.3.2",
+  "name": "Create bar graphs: multi-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bar graphs with big numbers",
+      "text": "With numbers in the hundreds, a scale can count by 50 or by 100. Each line is that much more than the one below. A bar for a number halfway between two lines, like 350 on a scale counting by 100, ends halfway between them. The top of the scale is the first line at or past the greatest number. When the total is given, the missing bar is the total take away the other bars."
+    },
+    {
+      "heading": "Example",
+      "text": "A scale counting by 250 from 0: 250, 500, 750, 1000. A bar for 1125 ends halfway between 1000 and 1250. The top for 1300 is 1500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the tickets sold for the lantern show each day. In a bar graph, the scale counts by 100. Where does the Monday bar end?",
+          "answer": "On the line for 400",
+          "wrong": [
+            {
+              "option": "Halfway between 400 and 500",
+              "text": "That is more than 400. 400 is on the scale: the bar ends on its line."
+            },
+            {
+              "option": "Halfway between 300 and 400",
+              "text": "That is less than 400. 400 is on the scale: the bar ends on its line."
+            },
+            {
+              "option": "On the line for 500",
+              "text": "That is 100 too many. 400 is on the scale: the bar ends on its line."
+            }
+          ],
+          "right": "On the line for 400. 400 is on the scale: the bar ends on its line.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Day",
+              "Tickets"
+            ],
+            "rows": [
+              [
+                "Friday",
+                300
+              ],
+              [
+                "Saturday",
+                500
+              ],
+              [
+                "Sunday",
+                600
+              ],
+              [
+                "Monday",
+                400
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the people who visited the zoo each day. A bar graph of it has a scale that counts by 50, from 0. What is the smallest number the top of the scale can show?",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "450",
+              "text": "450 is less than 475: the longest bar would not fit. The longest bar is 475. The scale counts 450, 500: 500 is the first number at or past 475."
+            },
+            {
+              "option": "475",
+              "text": "475 is not a number the scale counts by 50. The longest bar is 475. The scale counts 450, 500: 500 is the first number at or past 475."
+            },
+            {
+              "option": "550",
+              "text": "550 fits, but 500 is smaller and fits too. The longest bar is 475. The scale counts 450, 500: 500 is the first number at or past 475."
+            }
+          ],
+          "right": "500. The longest bar is 475. The scale counts 450, 500: 500 is the first number at or past 475.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Day",
+              "People"
+            ],
+            "rows": [
+              [
+                "Monday",
+                200
+              ],
+              [
+                "Tuesday",
+                475
+              ],
+              [
+                "Thursday",
+                125
+              ],
+              [
+                "Friday",
+                400
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The list shows the people who visited the zoo each day: Tuesday 550, Thursday 700, Friday 300. Which bar graph shows the list?",
+          "answer": "Tuesday 550, Thursday 700, Friday 300",
+          "wrong": [
+            {
+              "option": "Tuesday 550, Thursday 700, Friday 350",
+              "text": "In this graph the Friday bar ends at 350, but the list says 300. Tuesday ends at 550, Thursday ends at 700, Friday ends at 300."
+            },
+            {
+              "option": "Tuesday 650, Thursday 700, Friday 300",
+              "text": "In this graph the Tuesday bar ends at 650, but the list says 550. Tuesday ends at 550, Thursday ends at 700, Friday ends at 300."
+            },
+            {
+              "option": "Tuesday 550, Thursday 700, Friday 400",
+              "text": "In this graph the Friday bar ends at 400, but the list says 300. Tuesday ends at 550, Thursday ends at 700, Friday ends at 300."
+            }
+          ],
+          "right": "Tuesday 550, Thursday 700, Friday 300. Every bar ends at its number: Tuesday ends at 550, Thursday ends at 700, Friday ends at 300.",
+          "optionPics": {
+            "Tuesday 550, Thursday 700, Friday 300": {
+              "kind": "sbars",
+              "labels": [
+                "Tuesday",
+                "Thursday",
+                "Friday"
+              ],
+              "vals": [
+                550,
+                700,
+                300
+              ],
+              "max": 800,
+              "by": 100,
+              "across": true
+            },
+            "Tuesday 550, Thursday 700, Friday 350": {
+              "kind": "sbars",
+              "labels": [
+                "Tuesday",
+                "Thursday",
+                "Friday"
+              ],
+              "vals": [
+                550,
+                700,
+                350
+              ],
+              "max": 800,
+              "by": 100,
+              "across": true
+            },
+            "Tuesday 650, Thursday 700, Friday 300": {
+              "kind": "sbars",
+              "labels": [
+                "Tuesday",
+                "Thursday",
+                "Friday"
+              ],
+              "vals": [
+                650,
+                700,
+                300
+              ],
+              "max": 800,
+              "by": 100,
+              "across": true
+            },
+            "Tuesday 550, Thursday 700, Friday 400": {
+              "kind": "sbars",
+              "labels": [
+                "Tuesday",
+                "Thursday",
+                "Friday"
+              ],
+              "vals": [
+                550,
+                700,
+                400
+              ],
+              "max": 800,
+              "by": 100,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The list shows the tickets sold for the lantern show each day: Friday 200, Saturday 300, Sunday 100, Monday 550. Which bar of the bar graph is drawn wrong?",
+          "answer": "Friday",
+          "wrong": [
+            {
+              "option": "Sunday",
+              "text": "The Sunday bar ends at 100, as the list says. The Friday bar ends at 150, but the list says 200."
+            },
+            {
+              "option": "Saturday",
+              "text": "The Saturday bar ends at 300, as the list says. The Friday bar ends at 150, but the list says 200."
+            },
+            {
+              "option": "Monday",
+              "text": "The Monday bar ends at 550, as the list says. The Friday bar ends at 150, but the list says 200."
+            }
+          ],
+          "right": "Friday. The Friday bar ends at 150, but the list says 200.",
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Friday",
+              "Saturday",
+              "Sunday",
+              "Monday"
+            ],
+            "vals": [
+              150,
+              300,
+              100,
+              550
+            ],
+            "max": 600,
+            "by": 50,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the lanterns each village made. In a bar graph, the scale counts by 100. Where does the Lakeside bar end?",
+          "answer": "Halfway between 300 and 400",
+          "wrong": [
+            {
+              "option": "On the line for 300",
+              "text": "300 is less than 350: the bar goes past that line. 350 is 50 more than 300 and 50 less than 400: halfway between the two lines."
+            },
+            {
+              "option": "On the line for 400",
+              "text": "400 is more than 350. 350 is 50 more than 300 and 50 less than 400: halfway between the two lines."
+            },
+            {
+              "option": "Halfway between 400 and 500",
+              "text": "That is 450. 350 is 50 more than 300 and 50 less than 400: halfway between the two lines."
+            }
+          ],
+          "right": "Halfway between 300 and 400. 350 is 50 more than 300 and 50 less than 400: halfway between the two lines.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Village",
+              "Lanterns"
+            ],
+            "rows": [
+              [
+                "Hilltop",
+                400
+              ],
+              [
+                "Riverside",
+                200
+              ],
+              [
+                "Bamboo",
+                450
+              ],
+              [
+                "Lakeside",
+                350
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the fruit picked at a farm in a month. The farm picked 900 pieces of fruit in all. At what number must the Apples bar end?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is 100 too few. The other bars show 250 + 200 + 300 = 750. 900 − 750 = 150."
+            },
+            {
+              "option": "149",
+              "text": "Too few by 1. The other bars show 250 + 200 + 300 = 750. 900 − 750 = 150."
+            },
+            {
+              "option": "750",
+              "text": "750 is the other bars together. The other bars show 250 + 200 + 300 = 750. 900 − 750 = 150."
+            }
+          ],
+          "right": "150. The other bars show 250 + 200 + 300 = 750. 900 − 750 = 150.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Peaches"
+            ],
+            "vals": [
+              150,
+              250,
+              200,
+              300
+            ],
+            "max": 400,
+            "by": 100,
+            "ask": 0
+          }
+        }
+      ]
+    }
+  ]
+}

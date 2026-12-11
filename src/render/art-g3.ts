@@ -10,6 +10,9 @@
 //   outline of a rectangle whose missing squares are left blank;
 // - rlab: a rectangle or a figure made of rectangles (Topic 6), drawn to scale with its side lengths written outside: a
 //   corner or a middle cut out of the top, a rectangle inside (a hole), dashed cuts into rectangles, letters inside.
+// - sbars: a scaled bar graph (Topic 7): a line and a number every `by` (2, 5, 10, 50, 100), bars standing or lying across
+//   that can end halfway between two lines, the bar of `ask` not drawn (a red question mark);
+// - tally3: a tally chart with words (Topic 7): one row per kind, bundles of 5 tally marks.
 // The game's own style: paper card, purple ink outline, soft festival colours.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -164,4 +167,50 @@ export function rlab(p: Rlab): string {
   for (const [x, y, t] of p.marks ?? []) s += num(X(x), Y(y) + 9, t, 26);
   const shape = p.notch ? "A figure made of rectangles" : "A rectangle";
   return svg(W, H, `${shape}, its sides marked ${p.labels.filter(Boolean).join(", ")}${p.hole ? `, with a white rectangle inside${p.holeLabels ? ` marked ${p.holeLabels.filter(Boolean).join(", ")}` : ""}` : ""}.`, s);
+}
+
+/** A scaled bar graph: a scale from 0 to `max` with a line and a number every `by`; bars standing, or across with
+ * `across`; the bar of `ask` not drawn (a red question mark at its start). */
+export function sbars(labels: string[], vals: number[], max: number, by: number, across = false, ask_?: number): string {
+  const n = labels.length, steps = max / by, digits = String(max).length, BAR = [["#e8a0a0", "#b0453a"], ["#9cc0ea", "#3d6db3"], ["#a8d49a", "#4e8c38"], ["#f2cf6e", "#c99a1c"]];
+  const label = `A bar graph with a scale from 0 to ${max} counting by ${by}: ${labels.map((l, i) => (i === ask_ ? `${l} not drawn yet` : `${l} ${vals[i]}`)).join(", ")}.`;
+  const txt = (x: number, y: number, t: string | number, size: number, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${INK}">${t}</text>`;
+  if (across) {
+    const lw = Math.max(...labels.map((l) => l.length)) * 12 + 6, sp = Math.max(30, digits * 15 + 8), pw = steps * sp, u = pw / max, rh = n <= 3 ? 30 : 32, x0 = lw + 14, y0 = 8, W = x0 + pw + 26, H = y0 + n * rh + 36;
+    let s = card(W, H);
+    for (let k = 0; k <= steps; k++) s += `<path d="M${x0 + k * sp} ${y0}V${y0 + n * rh}" stroke="#c9b48a" stroke-width="1.6"/>` + txt(x0 + k * sp, y0 + n * rh + 28, k * by, digits > 2 ? 20 : 23);
+    labels.forEach((l, i) => {
+      const y = y0 + i * rh + 3, [f, e] = BAR[i % 4];
+      s += txt(lw + 6, y + rh * 0.62, l, 22, "end");
+      if (i === ask_) s += ask(x0 + 18, y + rh / 2 - 3, 12);
+      else if (vals[i] > 0) s += `<rect x="${x0}" y="${y}" width="${vals[i] * u}" height="${rh - 6}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
+    });
+    return svg(W, H, label, s + `<path d="M${x0} ${y0 - 2}V${y0 + n * rh}H${x0 + pw + 10}" fill="none" ${S2}/>`);
+  }
+  const ph = Math.max(110, steps * 26), u = ph / max, bw = 74, gap = 26, x0 = digits * 13 + 22, y0 = 14, W = x0 + n * (bw + gap) + 12, H = y0 + ph + 44, yb = y0 + ph;
+  let s = card(W, H);
+  for (let k = 0; k <= steps; k++) { const Y = yb - k * by * u; s += `<path d="M${x0} ${Y}H${W - 12}" stroke="#c9b48a" stroke-width="1.6"/>` + txt(x0 - 8, Y + 8, k * by, digits > 2 ? 20 : 22, "end"); }
+  labels.forEach((l, i) => {
+    const x = x0 + gap / 2 + i * (bw + gap), [f, e] = BAR[i % 4];
+    if (i === ask_) s += ask(x + bw / 2, yb - 22);
+    else if (vals[i] > 0) s += `<rect x="${x}" y="${yb - vals[i] * u}" width="${bw}" height="${vals[i] * u}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
+    s += txt(x + bw / 2, yb + 31, l, l.length > 7 ? 19 : 22);
+  });
+  return svg(W, H, label, s + `<path d="M${x0} ${y0 - 4}V${yb}H${W - 10}" fill="none" ${S2}/>`);
+}
+
+/** A tally chart with words: one row per kind, its word at the start, then its tally marks (a fifth mark across each 4). */
+export function tally3(rows: [string, number][]): string {
+  const lw = Math.max(...rows.map(([l]) => l.length)) * 12.5 + 18, most = Math.max(...rows.map(([, v]) => v)), mw = Math.max(150, Math.ceil(most / 5) * 44 + 16), W = lw + mw + 18, rh = 46, H = rows.length * rh + 14;
+  let s = card(W, H);
+  rows.forEach(([l, v], ri) => {
+    const y = 7 + ri * rh, x0 = lw + 8;
+    s += `<rect x="8" y="${y}" width="${lw - 6}" height="${rh - 4}" rx="6" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>` + num(8 + (lw - 6) / 2, y + 29, l, 22)
+      + `<rect x="${x0}" y="${y}" width="${mw}" height="${rh - 4}" rx="4" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`;
+    for (let k = 0; k < v; k++) {
+      const g = Math.floor(k / 5), j = k % 5, gx = x0 + 14 + g * 44;
+      s += j < 4 ? `<path d="M${gx + j * 8} ${y + 8}V${y + 34}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>` : `<path d="M${gx - 5} ${y + 30}L${gx + 29} ${y + 12}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+    }
+  });
+  return svg(W, H, `A tally chart: ${rows.map(([l, v]) => `${l} ${v}`).join(", ")}.`, s);
 }

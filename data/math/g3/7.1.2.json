@@ -1,0 +1,258 @@
+{
+  "id": "g3-7.1.2",
+  "number": "7.1.2",
+  "name": "Interpret scaled bar graphs",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Scaled bar graphs",
+      "text": "A bar graph has a scale: the numbers on its lines can count by 2, 5, 10 or 20. Read where a bar ends against the scale, not how many lines it passes. A bar that ends halfway between two lines stands for the number halfway between them. To compare two bars, find both numbers and take the smaller from the greater. For two bars together, put the numbers together; for all of them, put every bar together."
+    },
+    {
+      "heading": "Example",
+      "text": "On a scale counting by 50, a bar ending halfway between 200 and 250 stands for 225; a bar on the line for 300 stands for 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the books in the school library. How many poems are in the library?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "Read the line where the bar ends. The Poems bar ends at the line for 25."
+            },
+            {
+              "option": "35",
+              "text": "35 is the Stories bar. The Poems bar ends at the line for 25."
+            },
+            {
+              "option": "40",
+              "text": "40 is the Comics bar. The Poems bar ends at the line for 25."
+            }
+          ],
+          "right": "25. The Poems bar ends at the line for 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Stories",
+              "Comics",
+              "Poems"
+            ],
+            "vals": [
+              35,
+              40,
+              25
+            ],
+            "max": 45,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the fruit a shop sold in a week. How many more apples than plums were sold?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Too few by 1. The Apples bar ends halfway between 10 and 12: 11. The Plums bar ends at the line for 4. 11 − 4 = 7."
+            },
+            {
+              "option": "11",
+              "text": "That is the Apples bar alone. The Apples bar ends halfway between 10 and 12: 11. The Plums bar ends at the line for 4. 11 − 4 = 7."
+            },
+            {
+              "option": "15",
+              "text": "Both together is not the difference. The Apples bar ends halfway between 10 and 12: 11. The Plums bar ends at the line for 4. 11 − 4 = 7."
+            }
+          ],
+          "right": "7. The Apples bar ends halfway between 10 and 12: 11. The Plums bar ends at the line for 4. 11 − 4 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Plums",
+              "Lemons"
+            ],
+            "vals": [
+              11,
+              4,
+              9
+            ],
+            "max": 12,
+            "by": 2,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the birds Mei counted at the lake. How many crows and ducks did Mei count?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That counts lines; read the scale first. The Crows bar ends at the line for 50. The Ducks bar ends at the line for 25. 50 + 25 = 75."
+            },
+            {
+              "option": "25",
+              "text": "That is the difference; put both together. The Crows bar ends at the line for 50. The Ducks bar ends at the line for 25. 50 + 25 = 75."
+            },
+            {
+              "option": "76",
+              "text": "Too many by 1. The Crows bar ends at the line for 50. The Ducks bar ends at the line for 25. 50 + 25 = 75."
+            }
+          ],
+          "right": "75. The Crows bar ends at the line for 50. The Ducks bar ends at the line for 25. 50 + 25 = 75.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Ducks",
+              "Geese",
+              "Swans",
+              "Crows"
+            ],
+            "vals": [
+              25,
+              45,
+              40,
+              50
+            ],
+            "max": 55,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the lanterns made for the festival. How many yellow lanterns were made?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "The bar does not reach the line for 30. The Yellow bar ends halfway between 20 and 30: 25."
+            },
+            {
+              "option": "35",
+              "text": "35 is the Red bar. The Yellow bar ends halfway between 20 and 30: 25."
+            },
+            {
+              "option": "75",
+              "text": "75 is the Green bar. The Yellow bar ends halfway between 20 and 30: 25."
+            }
+          ],
+          "right": "25. The Yellow bar ends halfway between 20 and 30: 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Red",
+              "Yellow",
+              "Green",
+              "Blue"
+            ],
+            "vals": [
+              35,
+              25,
+              75,
+              60
+            ],
+            "max": 80,
+            "by": 10,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the lanterns made for the festival. Which bar shows 10 more than the Yellow bar?",
+          "answer": "Red",
+          "wrong": [
+            {
+              "option": "Green",
+              "text": "The Green bar is 70, 30 more than the Yellow bar. The Yellow bar is 40, and 40 + 10 = 50: the Red bar."
+            },
+            {
+              "option": "Yellow",
+              "text": "That is the bar you start from. The Yellow bar is 40, and 40 + 10 = 50: the Red bar."
+            },
+            {
+              "option": "Blue",
+              "text": "The Blue bar is 95, 55 more than the Yellow bar. The Yellow bar is 40, and 40 + 10 = 50: the Red bar."
+            }
+          ],
+          "right": "Red. The Yellow bar is 40, and 40 + 10 = 50: the Red bar.",
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Red",
+              "Yellow",
+              "Green",
+              "Blue"
+            ],
+            "vals": [
+              50,
+              40,
+              70,
+              95
+            ],
+            "max": 100,
+            "by": 10,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the birds Kai counted at the lake. How many in all does the bar graph show?",
+          "answer": "270",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That counts lines; read the scale first. Put every bar together: 75 + 30 + 70 + 95 = 270."
+            },
+            {
+              "option": "300",
+              "text": "The Geese bar is counted twice. Put every bar together: 75 + 30 + 70 + 95 = 270."
+            },
+            {
+              "option": "271",
+              "text": "Too many by 1. Put every bar together: 75 + 30 + 70 + 95 = 270."
+            }
+          ],
+          "right": "270. Put every bar together: 75 + 30 + 70 + 95 = 270.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Ducks",
+              "Geese",
+              "Swans",
+              "Crows"
+            ],
+            "vals": [
+              75,
+              30,
+              70,
+              95
+            ],
+            "max": 100,
+            "by": 10,
+            "across": true
+          }
+        }
+      ]
+    }
+  ]
+}

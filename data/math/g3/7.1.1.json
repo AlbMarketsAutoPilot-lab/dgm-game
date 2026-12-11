@@ -1,0 +1,286 @@
+{
+  "id": "g3-7.1.1",
+  "number": "7.1.1",
+  "name": "Interpret scaled picture graphs",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Scaled picture graphs",
+      "text": "In a scaled picture graph each picture stands for more than 1: the key says how many. To read a row, count its pictures and multiply by the key. Half a picture stands for half of the key. Do not give the number of pictures as the answer. To compare two rows, find both numbers, then take the smaller from the greater. For two rows together, put the numbers together. When the key is hidden, divide a row's number by its pictures."
+    },
+    {
+      "heading": "Example",
+      "text": "Key: each picture is 20. A row of 7 and a half pictures stands for 150. A row of 3 pictures is 60, and 150 is 90 more than it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows the books in the school library. How many poems are in the library?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of pictures; each picture stands for 5. The Poems row has 3 pictures, each 5: 3 × 5 = 15."
+            },
+            {
+              "option": "20",
+              "text": "That counts one picture too many. The Poems row has 3 pictures, each 5: 3 × 5 = 15."
+            },
+            {
+              "option": "25",
+              "text": "25 is the Stories row. The Poems row has 3 pictures, each 5: 3 × 5 = 15."
+            }
+          ],
+          "right": "15. The Poems row has 3 pictures, each 5: 3 × 5 = 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Stories",
+                25
+              ],
+              [
+                "Comics",
+                30
+              ],
+              [
+                "Poems",
+                15
+              ]
+            ],
+            "key": 5,
+            "t": "star"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows the fruit a shop sold in a week. How many more apples than plums were sold?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the difference in pictures; read the key first. The Apples row has 4 pictures, each 2: 4 × 2 = 8. The Plums row has 1 picture, each 2: 1 × 2 = 2. 8 − 2 = 6."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 1. The Apples row has 4 pictures, each 2: 4 × 2 = 8. The Plums row has 1 picture, each 2: 1 × 2 = 2. 8 − 2 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. The Apples row has 4 pictures, each 2: 4 × 2 = 8. The Plums row has 1 picture, each 2: 1 × 2 = 2. 8 − 2 = 6."
+            }
+          ],
+          "right": "6. The Apples row has 4 pictures, each 2: 4 × 2 = 8. The Plums row has 1 picture, each 2: 1 × 2 = 2. 8 − 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Apples",
+                8
+              ],
+              [
+                "Plums",
+                2
+              ],
+              [
+                "Lemons",
+                6
+              ]
+            ],
+            "key": 2,
+            "t": "star"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows the birds Mei counted at the lake. How many crows and geese did Mei count?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "Too many by 1. The Crows row has 5 and a half pictures: 5 × 4 = 20, and half a picture is 2 more: 22. The Geese row has 4 and a half pictures: 4 × 4 = 16, and half a picture is 2 more: 18. 22 + 18 = 40."
+            },
+            {
+              "option": "42",
+              "text": "Too many by 2. The Crows row has 5 and a half pictures: 5 × 4 = 20, and half a picture is 2 more: 22. The Geese row has 4 and a half pictures: 4 × 4 = 16, and half a picture is 2 more: 18. 22 + 18 = 40."
+            },
+            {
+              "option": "50",
+              "text": "That is 10 too many. The Crows row has 5 and a half pictures: 5 × 4 = 20, and half a picture is 2 more: 22. The Geese row has 4 and a half pictures: 4 × 4 = 16, and half a picture is 2 more: 18. 22 + 18 = 40."
+            }
+          ],
+          "right": "40. The Crows row has 5 and a half pictures: 5 × 4 = 20, and half a picture is 2 more: 22. The Geese row has 4 and a half pictures: 4 × 4 = 16, and half a picture is 2 more: 18. 22 + 18 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Ducks",
+                8
+              ],
+              [
+                "Geese",
+                18
+              ],
+              [
+                "Swans",
+                16
+              ],
+              [
+                "Crows",
+                22
+              ]
+            ],
+            "key": 4,
+            "t": "star"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows the fruit a shop sold in a week. How many plums were sold?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "The half picture stands for 5, not 10. The Plums row has 1 and a half pictures: 1 × 10 = 10, and half a picture is 5 more: 15."
+            },
+            {
+              "option": "30",
+              "text": "30 is the Apples row. The Plums row has 1 and a half pictures: 1 × 10 = 10, and half a picture is 5 more: 15."
+            },
+            {
+              "option": "50",
+              "text": "50 is the Lemons row. The Plums row has 1 and a half pictures: 1 × 10 = 10, and half a picture is 5 more: 15."
+            }
+          ],
+          "right": "15. The Plums row has 1 and a half pictures: 1 × 10 = 10, and half a picture is 5 more: 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Apples",
+                30
+              ],
+              [
+                "Pears",
+                20
+              ],
+              [
+                "Plums",
+                15
+              ],
+              [
+                "Lemons",
+                50
+              ]
+            ],
+            "key": 10,
+            "t": "star"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows the fruit a shop sold in a week. How many fewer apples than pears were sold?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is the Apples row alone. The Pears row has 7 pictures, each 5: 7 × 5 = 35. The Apples row has 4 pictures, each 5: 4 × 5 = 20. 35 − 20 = 15."
+            },
+            {
+              "option": "55",
+              "text": "Both together is not the difference. The Pears row has 7 pictures, each 5: 7 × 5 = 35. The Apples row has 4 pictures, each 5: 4 × 5 = 20. 35 − 20 = 15."
+            },
+            {
+              "option": "16",
+              "text": "Too many by 1. The Pears row has 7 pictures, each 5: 7 × 5 = 35. The Apples row has 4 pictures, each 5: 4 × 5 = 20. 35 − 20 = 15."
+            }
+          ],
+          "right": "15. The Pears row has 7 pictures, each 5: 7 × 5 = 35. The Apples row has 4 pictures, each 5: 4 × 5 = 20. 35 − 20 = 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Apples",
+                20
+              ],
+              [
+                "Pears",
+                35
+              ],
+              [
+                "Plums",
+                25
+              ],
+              [
+                "Lemons",
+                10
+              ]
+            ],
+            "key": 5,
+            "t": "star"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows the birds Mei counted at the lake. Its key is hidden. The Geese row stands for 24. What number does each picture stand for?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. The Geese row has 6 pictures for 24: 24 ÷ 6 = 4."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. The Geese row has 6 pictures for 24: 24 ÷ 6 = 4."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number of pictures. The Geese row has 6 pictures for 24: 24 ÷ 6 = 4."
+            }
+          ],
+          "right": "4. The Geese row has 6 pictures for 24: 24 ÷ 6 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Ducks",
+                22
+              ],
+              [
+                "Geese",
+                24
+              ],
+              [
+                "Swans",
+                10
+              ],
+              [
+                "Crows",
+                6
+              ]
+            ],
+            "key": 4,
+            "t": "star",
+            "keyHide": true
+          }
+        }
+      ]
+    }
+  ]
+}

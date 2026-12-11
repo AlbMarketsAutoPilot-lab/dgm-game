@@ -812,6 +812,28 @@
   from Topic 5. Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (the side labels made bigger and the
   figures flatter for the sideways screen; the inside rectangle at least 3 squares each way so its labels fit inside;
   the gap of the U shape at least 3 wide).
+- **Grade 3 Topic 7 "Represent and Interpret Data" (M9, 11 Dec 2026), 9 chapters, 7.1.1 to 7.5.1, none created (the
+  "Also consider" items are 7.2.2, 7.3.2 and 7.3.3):** one file, `src/math/g3/t07.ts`; `checkT7` in
+  `test/math-g3.test.ts` works every answer out again from the graph's own data (picture graph, bar graph, tally chart,
+  table or the list in the question). Grade 1 Topic 6 reads tally charts and picture graphs of one picture each; Grade 2
+  Topic 15 has bar graphs counted by 1 or 2 and picture graphs whose key is 1, to 50 votes. Topic 7 goes further (Common
+  Core 3.MD.B.3, 3.NBT.A.2, 3.OA.D.8): scaled picture graphs (each picture 2, 4, 5 or 10, half pictures), scaled bar
+  graphs (scales of 2, 5, 10, 20, 50 and 100, bars ending halfway between two lines), tally charts with words past 30,
+  numbers in the hundreds; reading a row or bar, how many more or fewer, two together, all, which bar is a given amount
+  more or less, the hidden key; making graphs from a table or a list (pictures a row needs, half pictures, the key that
+  gives whole pictures, which graph shows the list, which row or bar is wrong, a missing row or bar from the total, where
+  a bar ends, the top of the scale); one- and two-step problems (a goal, the longest against the shortest bar, two bars
+  together against a third, a goal for two or for all, more added to a bar). Grade 3 adds and subtracts within 1000
+  (3.NBT.A.2): what a question puts together stays within 1000. Grade 3's own story sentences (fruit sold, birds
+  counted, library books, festival lanterns, tickets, zoo visitors, fruit picked, village lanterns; never Grade 2's
+  votes). Introductions use keys and scales the questions never use (each picture 20 or 3, scales of 50 and 250 past
+  the questions' numbers). New picture kinds: `pgraph` (a scaled picture graph with word rows, half pictures, the key at
+  the right, a hidden key or a row with a question mark; `src/render/art-count.ts`), `sbars` (a scaled bar graph,
+  standing only for scales of 5 lines or fewer, otherwise across; a missing bar) and `tally3` (a tally chart with word
+  rows), both in `src/render/art-g3.ts`; picture answers of `pgraph` and `sbars` use the wide and side layout of Grade 2's
+  graphs (`src/ui/quiz.ts`). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (picture graphs made flat with
+  the key at the right, standing bar graphs kept short, rows capped at 6 and a half pictures, the hidden-key question
+  shortened).
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
