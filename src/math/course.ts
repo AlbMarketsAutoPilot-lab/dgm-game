@@ -5,6 +5,7 @@ import { powerOfTenQuiz } from "./gen-power-of-ten";
 import { countLanternsQuiz } from "./gen-count-lanterns";
 import type { CountPic } from "../render/art-count";
 import type { GkChapter } from "./gk";
+import type { Units } from "./units";
 
 export type Level = "easy" | "medium" | "hard";
 
@@ -48,6 +49,10 @@ export interface Chapter {
   kind: "number" | "words";
   intro: IntroPart[];
   sets: { questions: Question[] }[];
+  /** A chapter with measurement units (owner, 11 Dec 2026): `intro` and `sets` above are Metric, this is US. */
+  us?: { intro: IntroPart[]; sets: { questions: Question[] }[] };
+  /** Set by `inUnits` on the US version it returns. */
+  sys?: Units;
 }
 
 export interface ChapterEntry {
@@ -102,6 +107,16 @@ const GENERATORS: Record<string, (rnd: () => number) => Question[]> = {
   "gk-1.1.1": countLanternsQuiz,
 };
 
+/** The US generators of the chapters with units (their Metric ones are in GENERATORS). */
+const GENERATORS_US: Record<string, (rnd: () => number) => Question[]> = {};
+
+/** Whether the chapter has measurement units, so a Metric and a US version. */
+export const hasUnits = (ch: Chapter): boolean => !!ch.us;
+/** The chapter in the chosen system: itself for Metric or a chapter without units, else its US version. */
+export function inUnits(ch: Chapter, u: Units): Chapter {
+  return u === "us" && ch.us ? { ...ch, intro: ch.us.intro, sets: ch.us.sets, us: undefined, sys: "us" } : ch;
+}
+
 const loading = new Map<string, Promise<void>>();
 /** Loads the texts and question code of the grades of these chapters (once per grade). */
 export function loadGrades(entries: ChapterEntry[]): Promise<void> {
@@ -111,7 +126,7 @@ export function loadGrades(entries: ChapterEntry[]): Promise<void> {
       const own = COURSE.filter((e) => e.grade.id === id && e.file && `../../data/math/${e.file}` in files);
       p = Promise.all([
         ...own.map((e) => files[`../../data/math/${e.file}`]().then((c) => { texts[e.file!] = c; })),
-        CODE[id]?.().then((l) => { for (const c of l) GENERATORS[c.id] = c.quiz; }),
+        CODE[id]?.().then((l) => { for (const c of l) { GENERATORS[c.id] = c.quiz; if (c.us) GENERATORS_US[c.id] = c.us.quiz; } }),
       ]).then(() => undefined);
       p.catch(() => loading.delete(id)); // a failed load can be tried again
       loading.set(id, p);
@@ -123,7 +138,7 @@ export function loadGrades(entries: ChapterEntry[]): Promise<void> {
 /** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter
  * gives the nickname's block (1–5, in turn: Content safety); else a fixed set at random. */
 export function questionsFor(ch: Chapter, rnd: () => number = Math.random, block?: number): Question[] {
-  const gen = GENERATORS[ch.id];
+  const gen = (ch.sys === "us" ? GENERATORS_US : GENERATORS)[ch.id];
   if (gen) return gen(rnd);
   if (ch.kind === "words" && block !== undefined) return ch.sets[(block - 1) % ch.sets.length].questions;
   return ch.sets[Math.floor(rnd() * ch.sets.length)].questions;

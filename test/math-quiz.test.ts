@@ -1,6 +1,6 @@
 // Math mode (M2–M3): the course file, the sample chapter's math, and the quiz rules (docs/prompts/MathMode.md §4).
 import { describe, expect, it } from "vitest";
-import { COURSE, loadChapter } from "../src/math/course";
+import { COURSE, hasUnits, inUnits, loadChapter, questionsFor, type Chapter } from "../src/math/course";
 import { MIN_MS, Quiz } from "../src/math/quiz";
 
 /** Works out an option like "250,000", "6 × 10²", "10³" or "10 × 3". */
@@ -71,6 +71,22 @@ describe("course", () => {
     const all = [h2.answer, ...h2.wrong.map((w) => w.option)].map(value);
     expect(Math.max(...all)).toBe(value(h2.answer));
     expect(new Set(all).size).toBe(4);
+  });
+});
+
+describe("units setting (owner, 11 Dec 2026)", () => {
+  const q = (option: string) => [{ level: "easy", points: 1, question: option, answer: option, wrong: [] }] as unknown as Chapter["sets"][0]["questions"];
+  const both: Chapter = { ...ch, id: "test-units", intro: [{ heading: "M", text: "cm" }], sets: [{ questions: q("5 cm") }], us: { intro: [{ heading: "U", text: "in" }], sets: [{ questions: q("5 in") }] } };
+  it("serves the Metric version, or the US version with its own introduction and questions", () => {
+    expect(hasUnits(both)).toBe(true);
+    expect(hasUnits(ch)).toBe(false);
+    expect(inUnits(both, "metric")).toBe(both);
+    const us = inUnits(both, "us");
+    expect([us.intro[0].heading, questionsFor(us)[0].answer, us.sys, us.us]).toEqual(["U", "5 in", "us", undefined]);
+    expect(questionsFor(inUnits(both, "metric"))[0].answer).toBe("5 cm");
+  });
+  it("leaves a chapter without units as it is in both systems", () => {
+    expect(inUnits(ch, "us")).toBe(ch);
   });
 });
 

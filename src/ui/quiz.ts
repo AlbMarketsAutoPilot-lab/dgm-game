@@ -12,7 +12,8 @@ import { artCss, artFor } from "../render/art";
 import { PUNISH, REWARD } from "../render/palette";
 import { A, C, INK } from "../render/art-kit";
 import face from "../assets/guide/mr-lin.webp";
-import { hasTexts, loadChapter, questionsFor, type ChapterEntry, type Level, type Question } from "../math/course";
+import { hasTexts, hasUnits, inUnits, loadChapter, questionsFor, type Chapter, type ChapterEntry, type Level, type Question } from "../math/course";
+import { loadUnits, saveUnits, type Units } from "../math/units";
 import { Quiz } from "../math/quiz";
 import { countPic } from "../render/art-count";
 import { switchIcon } from "./sound-switch";
@@ -52,6 +53,8 @@ const QT = {
   level: { easy: "Easy", medium: "Medium", hard: "Hard" } as Record<Level, string>,
   pointsLine: (p: number, t: number) => `Points: ${p} of ${t}`,
   seeIntro: "See the introduction",
+  units: "Units", // the units setting (owner, 11 Dec 2026): two choices only, Metric the default
+  sys: { metric: "Metric", us: "US" } as Record<Units, string>,
   listen: "Listen to the question", // M9 (owner-approved, 30 Nov 2026)
   tooFast: "You are going too fast. Think a bit more.",
   right: (p: number) => `Right! You get ${pts(p)}.`,
@@ -143,6 +146,8 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     host.append(root);
     let quiz: Quiz | null = null;
     let entry: ChapterEntry | null = null;
+    /** The chapter as written (both versions when it has units); `quiz.chapter` is the one in the chosen system. */
+    let raw: Chapter | null = null;
     let justAnswered = -1;
 
     const result = (): QuizResult | null => quiz && entry
@@ -191,8 +196,21 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       const ch = loadChapter(e);
       if (!ch) return;
       entry = e;
-      quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
+      raw = ch;
+      build();
       intro(true);
+    }
+    /** A new quiz on the chapter, in the system chosen on this device. */
+    function build(): void {
+      const ch = inUnits(raw!, loadUnits());
+      quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
+    }
+    /** The units switch (owner, 11 Dec 2026): on the first introduction of a chapter with units, before any question
+     * opens; a change makes the quiz again in the other system and is kept on this device. */
+    function unitsSwitch(): string {
+      const u = loadUnits();
+      return `<div class="qz-units" role="group" aria-label="${esc(QT.units)}"><span>${esc(QT.units)}</span>${(["metric", "us"] as Units[])
+        .map((s) => `<button class="qz-sys" data-u="${s}" aria-pressed="${s === u}">${esc(QT.sys[s])}</button>`).join("")}</div>`;
     }
 
     /** `back`: where "Back to the questions" leads (the board, or the question that was open: its 15 seconds go on). */
@@ -200,8 +218,14 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       const ch = quiz!.chapter;
       const parts = ch.intro.map((p) => `<h3>${esc(p.heading)}</h3><p>${rich(p.text)}</p>`).join("");
       frame(`<article class="qz-card qz-intro">${parts}</article>`,
-        `<button class="primary qz-go">${esc(first ? QT.start : QT.backToQuestions)}</button>`, "qz-read", true);
+        `${first && hasUnits(raw!) ? unitsSwitch() : ""}<button class="primary qz-go">${esc(first ? QT.start : QT.backToQuestions)}</button>`, "qz-read", true);
       on(".qz-go", () => back());
+      on(".qz-sys", (b) => {
+        if (b.dataset.u === loadUnits()) return;
+        saveUnits(b.dataset.u as Units);
+        build();
+        intro(true);
+      });
     }
 
     function board(): void {

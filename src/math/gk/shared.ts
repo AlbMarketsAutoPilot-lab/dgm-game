@@ -183,6 +183,9 @@ export interface GkChapter {
   id: string;
   intro: IntroPart[];
   quiz: (rnd: Rnd) => Question[];
+  /** A chapter with measurement units (owner, 11 Dec 2026): `intro` and `quiz` above are the Metric version, this is
+   * the US version, with its own whole numbers. */
+  us?: { intro: IntroPart[]; quiz: (rnd: Rnd) => Question[] };
 }
 export const ONLY: IntroPart = { heading: "Count only what is asked", text: "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows." };
 export const PICK: IntroPart = { heading: "Choosing a picture", text: "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number." };
