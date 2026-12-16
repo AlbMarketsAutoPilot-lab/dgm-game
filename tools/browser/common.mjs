@@ -71,7 +71,7 @@ export class Report {
 }
 
 /** M5: a person does every quiz: the first chapter with questions, then every question (its first answer), to the end.
- * One step per call; with ?fast the 15-second rule is off. */
+ * One step per call. */
 export async function quizStep(page) {
   for (const sel of [".quiz .qz-chapter:not([aria-disabled])", ".quiz .qz-sq:not(.used)", ".quiz .qz-opt", ".quiz .qz-go"]) {
     const b = page.locator(sel).first();

@@ -1,7 +1,7 @@
 // Math mode (M2–M3): the course file, the sample chapter's math, and the quiz rules (docs/prompts/MathMode.md §4).
 import { describe, expect, it } from "vitest";
 import { COURSE, hasUnits, inUnits, loadChapter, questionsFor, type Chapter } from "../src/math/course";
-import { MIN_MS, Quiz } from "../src/math/quiz";
+import { Quiz } from "../src/math/quiz";
 
 /** Works out an option like "250,000", "6 × 10²", "10³" or "10 × 3". */
 const value = (s: string): number => s.split("×").map((f) => {
@@ -91,31 +91,21 @@ describe("units setting (owner, 11 Dec 2026)", () => {
 });
 
 describe("quiz rules", () => {
-  const clock = () => { let t = 0; return { now: () => t, wait: (ms: number) => (t += ms) }; };
-
-  it("takes no answer in the first 15 seconds, and no correction closes in its first 15 seconds", () => {
-    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
+  it("takes an answer at once: no wait (owner, 16 Dec 2026)", () => {
+    const q = new Quiz(ch, ch.sets[0].questions);
     q.ask(0);
-    c.wait(MIN_MS - 1);
-    expect(q.answer(q.slots[0].q.answer)).toBe("early");
-    c.wait(1);
     expect(q.answer(q.slots[0].q.wrong[0].option)).toBe("wrong");
-    c.wait(MIN_MS - 1);
-    expect(q.canClose()).toBe(false);
-    c.wait(1);
-    expect(q.canClose()).toBe(true);
+    q.ask(1);
+    expect(q.answer(q.slots[1].q.answer)).toBe("right");
   });
 
   it("counts points and is done only when all 6 are answered, right or wrong", () => {
-    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
+    const q = new Quiz(ch, ch.sets[0].questions);
     expect(q.total).toBe(20);
     q.slots.forEach((s, i) => {
       expect(q.done).toBe(false);
       q.ask(i);
-      c.wait(MIN_MS);
       q.answer(i % 2 ? s.q.wrong[0].option : s.q.answer);
-      c.wait(MIN_MS);
-      q.canClose();
     });
     expect(q.done).toBe(true);
     expect(q.rightCount).toBe(3);
@@ -124,7 +114,7 @@ describe("quiz rules", () => {
   });
 
   it("shuffles the 4 options, keeping all of them", () => {
-    const q = new Quiz(ch, ch.sets[0].questions, () => 0, () => 0);
+    const q = new Quiz(ch, ch.sets[0].questions, () => 0);
     for (const s of q.slots) expect([...s.options].sort()).toEqual([s.q.answer, ...s.q.wrong.map((w) => w.option)].sort());
   });
 });

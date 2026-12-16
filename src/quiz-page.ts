@@ -1,5 +1,5 @@
 // Development page (npm run dev → /quiz.html): the Math mode quiz on its own (M3), for review, before it is joined to
-// the game (M5). ?fast: the 15-second rule is off (for screenshots only). ?set1: the approved set 1 instead of generated
+// the game (M5). ?set1: the approved set 1 instead of generated
 // questions (also with ?long).
 import "@fontsource/patrick-hand";
 import "./ui/app.css";
@@ -10,9 +10,6 @@ import { countPic, type CountPic } from "./render/art-count";
 
 // Audit T1: chapters load by grade; this review page loads every grade first.
 void loadGrades(COURSE).then(() => {
-  const fast = new URLSearchParams(location.search).has("fast");
-  let t = 0;
-  const now = fast ? () => (t += 20_000) : undefined;
   // ?long: a long 3-step test question replaces the first easy one (layout test only; not a game text, never in data/)
   if (new URLSearchParams(location.search).has("long")) {
     const ch = loadChapter(COURSE.find((e) => e.id === "g5-1.1.3")!)!;
@@ -60,6 +57,6 @@ void loadGrades(COURSE).then(() => {
   const sp = new URLSearchParams(location.search), set1 = sp.has("set1") || sp.has("long") || sp.has("count");
   // ?gk (M9): the first 4 Kindergarten chapters instead of Grade 5's lesson 1.1 (?gk=1.3: from lesson 1.3; &grade=g1 for Grade 1)
   const offered = COURSE.filter((e) => e.grade.id === (sp.get("grade") ?? (sp.has("gk") ? "gk" : "g5")) && e.number.startsWith(sp.get("gk") ?? "")).slice(0, 4);
-  const run = (): void => void showQuiz(document.body, offered, { now, set1 }).then(run);
+  const run = (): void => void showQuiz(document.body, offered, { set1 }).then(run);
   document.fonts.load('100px "Patrick Hand"').finally(run);
 });

@@ -94,7 +94,6 @@
 .qz-q { margin: 0 0 1.25em; font-weight: normal; font-size: clamp(1.6em, 4.2cqmin, 2.4em); line-height: 1.25; text-align: center; }
 .qz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875em; max-width: 44em; }
 .qz-opt { min-height: 4.5em; font-size: clamp(1.4em, 3.6cqmin, 2em); background: #fffaf0; border-radius: 1em; }
-.qz-note { margin: 1em auto 0; width: auto !important; padding: .375em .875em; border-radius: .75em; background: #fff4c8; border: .1875em solid #d9a92a; font-size: 1.25em; text-align: center; }
 
 /* "Right!" and the end */
 .qz-mid { justify-content: center; text-align: center; }
@@ -181,22 +180,19 @@
   .qz-ask .qz-kicker { font-size: 1.6em; } .qz-ask .qz-kicker .qz-lantern { width: 1.8em; height: 2.4em; }
   .qz-q { font-size: 3.2em; margin-bottom: .75em; }
   .qz-ask > .qz-opts { max-width: 64em; gap: 1.25em; } .qz-opt { font-size: 3em; min-height: 2.8em; }
-  .qz-note { font-size: 1.6em; }
 }
 @media (orientation: landscape) and (max-height: 560px) {
   .qz-ask .qz-kicker { font-size: 1.1em; margin-bottom: .25em; } .qz-q { font-size: 1.5em; margin-bottom: .5em; }
-  .qz-opts { gap: .375em; } .qz-opt { min-height: 2.6em; } .qz-note { margin-top: .5em; font-size: 1.05em; padding: .25em .75em; }
+  .qz-opts { gap: .375em; } .qz-opt { min-height: 2.6em; }
 }
 @media (orientation: landscape) and (max-height: 560px) { .qz-ask { padding-block: .375em; } .qz-q { margin-bottom: .375em; } .qz-opt { min-height: 2.4em; } }
 /* small phones: everything of a question still fits without scrolling */
-@media (orientation: portrait) and (max-height: 700px) { .qz-q { font-size: 1.6em; margin-bottom: .625em; } .qz-opt { min-height: 3em; font-size: 1.5em; } .qz-note { margin-top: .5em; } }
+@media (orientation: portrait) and (max-height: 700px) { .qz-q { font-size: 1.6em; margin-bottom: .625em; } .qz-opt { min-height: 3em; font-size: 1.5em; } }
 @media (orientation: landscape) and (max-height: 380px) { .qz-q { font-size: 1.35em; } .qz-opt { min-height: 2.1em; font-size: 1.25em; } .qz-head { min-height: 2.5em; } .qz-buttons button { min-height: 2.5em; } }
 
 /* ---- the question's layout (owner, 29 Nov 2026): the answers always in view, long texts scroll on their own ---- */
 .qz-qwrap { position: relative; padding-bottom: 2.75em; }
 .qz-ask .qz-q { margin: 0; }
-.qz-ask .qz-note { position: absolute; left: 50%; bottom: .25em; transform: translateX(-50%); margin: 0; width: max-content !important; max-width: 100%;
-  box-shadow: 0 .25em .75em rgba(43, 18, 72, .25); z-index: 1; }
 .qz-opts.one-col { grid-template-columns: minmax(0, 1fr); }
 /* a long question: its text gets the room left by the answers, smaller first (--qf), then scrolling with a paper fade */
 .qz-ask.long { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75em; overflow: hidden; align-items: stretch; }
@@ -229,7 +225,6 @@
 .qz-wrong .qz-fix { text-align: left; max-width: 44em !important; }
 .qz-wrong .qz-fix .qz-qsmall { text-align: center; }
 .qz-mid.tight .qz-fix .qz-qsmall { display: none; } .qz-mid.tight .qz-fix .qz-why { margin-top: 0 !important; }
-.qz-wrong .qz-note { margin: .625em auto 0; width: max-content !important; max-width: 100%; }
 @media (min-width: 1100px) and (min-height: 760px) { .qz-wrong .qz-fix { font-size: 1.6em; } .qz-bad { font-size: 2.6em; } }
 @media (orientation: landscape) and (max-height: 560px) { .qz-bad { font-size: 1.4em; margin-bottom: .25em; } .qz-wrong .qz-fix { font-size: 1em; padding: .5em .875em; } .qz-why, .qz-right { margin-top: .375em !important; padding: .25em .625em; } }
 .qz-mid.tighter .qz-res { display: none; }

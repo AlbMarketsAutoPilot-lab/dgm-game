@@ -49,6 +49,8 @@ export interface GuideContent {
   /** Many short buttons (M4: the ages, the nicknames): a grid instead of a row. */
   grid?: "ages" | "names";
   field?: GuideField;
+  /** A check mark under his words (owner, 16 Dec 2026: "Don't show this again"); read `ticked` after the answer. */
+  tick?: string;
 }
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,6 +61,8 @@ export class GuidePanel {
   private field: GuideField | null = null;
   /** What was written in the text box when its button was pressed. */
   text = "";
+  /** Whether the check mark (`tick`) was ticked when a button was pressed. */
+  ticked = false;
 
   /**
    * `host`: the panel it covers (the zoomed square, the die and the action area). `wide`: the whole game screen, for
@@ -136,6 +140,7 @@ export class GuidePanel {
         ${c.outcome ? `<p class="gp-outcome">${c.outcome}</p>` : ""}
         ${c.question && !(c.text && c.says) ? `<p class="${c.text ? "gp-question" : "gp-text"}">${c.question}</p>` : "" /* his question alone is his quote (D3) */}
         ${c.field ? `<label class="gp-field"><span>${esc(c.field.label)}</span><input type="text" maxlength="${c.field.max}" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="gp-note" role="alert" hidden></p>` : ""}
+        ${c.tick ? `<label class="gp-tick"><input type="checkbox"><span>${esc(c.tick)}</span></label>` : ""}
       </div></div>
       <div class="gp-buttons${c.grid ? ` gp-grid gp-${c.grid}` : ""}"></div>`;
     // owner, 26 Nov 2026: a little space around it, so it reads as a popup; the space is a dark backdrop, so what is
@@ -149,6 +154,9 @@ export class GuidePanel {
     const p = new Promise<string>((r) => (this.done = r));
     this.field = c.field ?? null;
     this.text = "";
+    this.ticked = false;
+    const tick = el.querySelector<HTMLInputElement>(".gp-tick input");
+    if (tick) tick.onchange = () => (this.ticked = tick.checked);
     if (c.buttons?.length) void this.buttons(c.buttons);
     const input = el.querySelector<HTMLInputElement>(".gp-field input");
     if (input) {

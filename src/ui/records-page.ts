@@ -22,7 +22,7 @@ export const RT = {
   newNick: "New nickname",
   newLine: "Don't see your nickname? Create new:", // owner, 30 Nov 2026
   intro: "The math points and lanterns of each nickname on this device.", // N3
-  rule: "The lanterns light up with the share of all points won. A chapter taken again keeps its best result.", // N4 (30 Nov 2026)
+  rule: "The lanterns light up with the share of all points won. A chapter taken again keeps its best result. Tap Quizzes to start learning Math.", // N4 (30 Nov 2026; last sentence owner, 16 Dec 2026)
   rating: (pc: number) => `Rating: ${pc}%`, // owner, 29 Nov 2026: under the name
   points: (p: number, t: number) => `Points: ${p} of ${t}`, // as in the quiz (M3)
   quizzes: "Quizzes",
@@ -128,21 +128,17 @@ function listOf(people: MathPerson[]): string {
     + `<div class="r-newrow"><p>${esc(RT.newLine)}</p>${newButton}</div><div class="r-list">${people.map(card).join("")}</div>`;
 }
 
-/** Development and tests only (?fast): the quiz's 15-second rule off, as in the game. */
-const fast = import.meta.env.MODE !== "production" && new URLSearchParams(location.search).has("fast");
-
 /** A quiz from the Quizzes page (owner, 30 Nov 2026): the same quiz screens as in a game (introduction, "See the
- * introduction", Mr. Lin's corrections, the 15-second rule), straight into the chapter. A finished quiz counts: the
+ * introduction", Mr. Lin's corrections), straight into the chapter. A finished quiz counts: the
  * chapter keeps its best result; a word or idea chapter moves on to its next block. A quiz stopped early keeps nothing. */
 async function takeQuiz(nick: string, chapter: string): Promise<void> {
   const p = findPerson(nick), e = COURSE.find((c) => c.id === chapter);
   if (e) await loadGrades([e]); // audit T1: the grade's chapters load when one is opened
   const ch = e ? loadChapter(e) : null;
   if (!p || !e || !ch) return;
-  let t = 0;
   const r = await showQuiz(document.body, [e], {
     page: { best: p.done[e.id] !== undefined ? chapterPoints(p.done[e.id]) : null },
-    block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+    block: (id) => blockFor(p, id),
     gifts: (r) => newGifts(p, withGifts(afterQuiz(p, r, ch.kind))).map((g) => g.id), // M7: "You unlocked a gift!"
   });
   if (r?.done) updatePerson(withGifts(afterQuiz(p, r, ch.kind))); // M7: the gifts its points now reach are kept

@@ -56,13 +56,11 @@ const QT = {
   units: "Units", // the units setting (owner, 11 Dec 2026): two choices only, Metric the default
   sys: { metric: "Metric", us: "US" } as Record<Units, string>,
   listen: "Listen to the question", // M9 (owner-approved, 30 Nov 2026)
-  tooFast: "You are going too fast. Think a bit more.",
   right: (p: number) => `Right! You get ${pts(p)}.`,
   next: "Choose the next question",
   notQuite: "Not quite",
   rightAnswer: "Right answer:",
   understand: "I understand",
-  readFirst: "Please read the correction first.",
   dismiss: "Dismiss quiz",
   stopTitle: "Stop the quiz?",
   stopText: "If you stop now you will not get the bonus.",
@@ -131,7 +129,7 @@ const lin = `<div class="qz-face" aria-hidden="true"><img src="${face}" alt=""><
  * Shows the quiz over `host` (the whole game screen) and resolves when it is closed: after "Back to the game", or
  * "Dismiss quiz" (then `done` is false). `offered`: the 4 chapters to choose from.
  */
-export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now?: () => number; rnd?: () => number; set1?: boolean; block?: (chapter: string) => number;
+export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd?: () => number; set1?: boolean; block?: (chapter: string) => number;
   /** From the Quizzes page (M6): the chapter starts at once (no "Choose a chapter"), and its best points so far (null: never
    * done) choose the end screen's words. No bonus is spoken of. */
   page?: { best: number | null };
@@ -172,12 +170,6 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     }
     const on = (sel: string, f: (b: HTMLButtonElement) => void) =>
       root.querySelectorAll<HTMLButtonElement>(sel).forEach((b) => (b.onclick = () => f(b)));
-    const note = (text: string) => {
-      const n = root.querySelector<HTMLElement>(".qz-note")!;
-      n.textContent = text;
-      n.hidden = false;
-      refit?.(); // the note takes room on the correction: the screen fits itself again
-    };
 
     function choose(): void {
       const cards = offered.map((e, i) => {
@@ -203,7 +195,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
     /** A new quiz on the chapter, in the system chosen on this device. */
     function build(): void {
       const ch = inUnits(raw!, loadUnits());
-      quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.now, opts.rnd);
+      quiz = new Quiz(ch, opts.set1 ? ch.sets[0].questions : questionsFor(ch, opts.rnd, opts.block?.(ch.id)), opts.rnd);
     }
     /** The units switch (owner, 11 Dec 2026): on the first introduction of a chapter with units, before any question
      * opens; a change makes the quiz again in the other system and is kept on this device. */
@@ -213,7 +205,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
         .map((s) => `<button class="qz-sys" data-u="${s}" aria-pressed="${s === u}">${esc(QT.sys[s])}</button>`).join("")}</div>`;
     }
 
-    /** `back`: where "Back to the questions" leads (the board, or the question that was open: its 15 seconds go on). */
+    /** `back`: where "Back to the questions" leads (the board, or the question that was open). */
     function intro(first: boolean, back: () => void = board): void {
       const ch = quiz!.chapter;
       const parts = ch.intro.map((p) => `<h3>${esc(p.heading)}</h3><p>${rich(p.text)}</p>`).join("");
@@ -255,20 +247,19 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       question(i);
     }
     // owner, 29 Nov 2026: nothing but the question and its answers (no level tag, no lantern: the text gets the room);
-    // the note shows only after a tap that came too fast, and "See the introduction" is here too
+    // "See the introduction" is here too
     function question(i: number): void {
       const q = quiz!, s = q.slots[i];
       const pics = s.q.optionPics; // picture answers (M9): the button shows the picture, its text names it
       const opts = s.options.map((o, k) => pics?.[o] ? `<button class="qz-opt qz-optpic" data-k="${k}" aria-label="${esc(o)}">${countPic(pics[o])}</button>` : `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
-        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div><p class="qz-note" role="status" hidden></p></div>
+        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div></div>
         <div class="qz-opts${!pics && s.options.some((o) => o.length > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && o.includes(" = ") && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
         `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && s.q.pic ? " qpic" : ""}${pics && s.q.pic?.kind === "digital" ? " flat" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}${pics && !s.q.pic && Object.values(pics).every((p) => p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph") ? " side" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
       on(".qz-say", () => say(s.q.say!));
       on(".qz-opt", (b) => {
         const r = q.answer(s.options[Number(b.dataset.k)]);
-        if (r === "early") return note(QT.tooFast);
         justAnswered = i;
         if (r === "right") return q.done ? finish(s.q.points) : right(s.q.points, i);
         correction(i);
@@ -334,7 +325,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       body.style.setProperty("--pich", "0px");
       const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       const room = body.clientHeight - pad - (cols ? 0 : opts.offsetHeight + parseFloat(cs.rowGap || "0"));
-      // the question's own room: its text, the space kept for the too-fast note, the picture's margin
+      // the question's own room: its text, the space below it, the picture's margin
       const h2 = wrap.querySelector<HTMLElement>(".qz-q"), pic = wrap.querySelector<HTMLElement>(".qz-qpic"), text = wrap.querySelector<HTMLElement>(".qz-qtext");
       const px = (el: Element | null, prop: "paddingTop" | "paddingBottom" | "marginTop") => (el ? parseFloat(getComputedStyle(el)[prop]) || 0 : 0);
       const fixed = (h2?.offsetHeight ?? 0) + px(pic, "marginTop") + px(wrap, "paddingBottom") + px(text, "paddingTop");
@@ -361,10 +352,9 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       frame(`${turned(s.q.level, false)}<h2 class="qz-title qz-bad">${esc(QT.notQuite)}</h2>
         <article class="qz-card qz-fix"><p class="qz-qsmall">${m(s.q.question)}</p>${cpic(s.q, s.picked)}
           <p class="qz-why"><b class="qz-picked">${m(s.picked ?? "")}</b> ${m(why.text)}</p>
-          <p class="qz-right"><b>${esc(QT.rightAnswer)}</b> ${m(s.q.right)}</p></article><p class="qz-note" role="status" hidden></p>`,
+          <p class="qz-right"><b>${esc(QT.rightAnswer)}</b> ${m(s.q.right)}</p></article>`,
         `<button class="primary qz-go">${esc(QT.understand)}</button>`, "qz-mid qz-wrong", true);
       on(".qz-go", () => {
-        if (!quiz!.canClose()) return note(QT.readFirst);
         if (quiz!.done) finish(0);
         else board();
       });
@@ -436,7 +426,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { now
       root.append(w);
       w.querySelector<HTMLButtonElement>(".qz-no")!.focus();
       w.querySelector<HTMLButtonElement>(".qz-yes")!.onclick = () => close(result() ? { ...result()!, done: false } : null);
-      // "Continue quiz": only the warning closes; the screen under it stays as it was (its 15 seconds go on)
+      // "Continue quiz": only the warning closes; the screen under it stays as it was
       w.querySelector<HTMLButtonElement>(".qz-no")!.onclick = () => w.remove();
     }
 
