@@ -1,0 +1,155 @@
+{
+  "id": "g4-4.7.1",
+  "number": "4.7.1",
+  "name": "Multiply a 2-digit number by a 2-digit number: multi-step word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step problems",
+      "text": "Some stories need two or three steps. Find what the question asks, then plan: multiply the equal groups first. Add to find how many in all; subtract to find how many are left or how many more. With two kinds of groups, multiply each, then add. Write each step and check that the answer makes sense."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop has 97 boxes of 98 pins and sells 9,000: 9,506 − 9,000 = 506 left. 95 trays of 96 and 3 trays of 96 is 98 trays: 9,408."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school buys 35 boxes of 12 pencils and 32 boxes of 49 erasers. How many pencils and erasers does it buy?",
+          "answer": "1,988",
+          "wrong": [
+            {
+              "option": "420",
+              "text": "That is only the pencils. 35 × 12 = 420 and 32 × 49 = 1,568; 420 + 1,568 = 1,988."
+            },
+            {
+              "option": "1,148",
+              "text": "Add the two products; the question asks how many in all. 35 × 12 = 420 and 32 × 49 = 1,568; 420 + 1,568 = 1,988."
+            },
+            {
+              "option": "4,087",
+              "text": "Each kind must be multiplied on its own. 35 × 12 = 420 and 32 × 49 = 1,568; 420 + 1,568 = 1,988."
+            }
+          ],
+          "right": "1,988. 35 × 12 = 420 and 32 × 49 = 1,568; 420 + 1,568 = 1,988.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bakery bakes 48 trays of 22 rolls in the morning and 35 trays of 22 rolls in the afternoon. How many rolls does it bake?",
+          "answer": "1,826",
+          "wrong": [
+            {
+              "option": "1,056",
+              "text": "That is only the morning. 48 × 22 = 1,056 and 35 × 22 = 770; 1,056 + 770 = 1,826. Or 48 + 35 = 83 trays: 83 × 22 = 1,826."
+            },
+            {
+              "option": "105",
+              "text": "Each tray has 22 rolls: multiply. 48 × 22 = 1,056 and 35 × 22 = 770; 1,056 + 770 = 1,826. Or 48 + 35 = 83 trays: 83 × 22 = 1,826."
+            },
+            {
+              "option": "1,836",
+              "text": "That is 10 too much. 48 × 22 = 1,056 and 35 × 22 = 770; 1,056 + 770 = 1,826. Or 48 + 35 = 83 trays: 83 × 22 = 1,826."
+            }
+          ],
+          "right": "1,826. 48 × 22 = 1,056 and 35 × 22 = 770; 1,056 + 770 = 1,826. Or 48 + 35 = 83 trays: 83 × 22 = 1,826.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A farm stand packs 63 crates of 46 apples. It sells 1,472 apples. How many apples are left?",
+          "answer": "1,426",
+          "wrong": [
+            {
+              "option": "1,416",
+              "text": "Check the subtraction: 2,898 − 1,472. 63 × 46 = 2,898; 2,898 − 1,472 = 1,426."
+            },
+            {
+              "option": "4,370",
+              "text": "Apples that are sold are taken away: subtract. 63 × 46 = 2,898; 2,898 − 1,472 = 1,426."
+            },
+            {
+              "option": "2,898",
+              "text": "That leaves out the apples sold. 63 × 46 = 2,898; 2,898 − 1,472 = 1,426."
+            }
+          ],
+          "right": "1,426. 63 × 46 = 2,898; 2,898 − 1,472 = 1,426.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Store A sold 31 packs of 54 cards. Store B sold 15 packs of 48 cards. How many more cards did Store A sell?",
+          "answer": "954",
+          "wrong": [
+            {
+              "option": "720",
+              "text": "That is only Store B's cards. 31 × 54 = 1,674 and 15 × 48 = 720; 1,674 − 720 = 954."
+            },
+            {
+              "option": "2,394",
+              "text": "\"How many more\" means subtract. 31 × 54 = 1,674 and 15 × 48 = 720; 1,674 − 720 = 954."
+            },
+            {
+              "option": "1,674",
+              "text": "That is only Store A's cards. 31 × 54 = 1,674 and 15 × 48 = 720; 1,674 − 720 = 954."
+            }
+          ],
+          "right": "954. 31 × 54 = 1,674 and 15 × 48 = 720; 1,674 − 720 = 954.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A club has 34 teams of 17 players. Each player gets 5 tickets. How many tickets does the club give?",
+          "answer": "2,890",
+          "wrong": [
+            {
+              "option": "578",
+              "text": "That is the number of players; each gets 5 tickets. 34 × 17 = 578 players; 578 × 5 = 2,890 tickets."
+            },
+            {
+              "option": "2,900",
+              "text": "That is 10 too much. 34 × 17 = 578 players; 578 × 5 = 2,890 tickets."
+            },
+            {
+              "option": "2,910",
+              "text": "That is 20 too much. 34 × 17 = 578 players; 578 × 5 = 2,890 tickets."
+            }
+          ],
+          "right": "2,890. 34 × 17 = 578 players; 578 × 5 = 2,890 tickets.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A library has 42 shelves of 28 books. It gets 29 boxes of 16 more books. How many books does it have now?",
+          "answer": "1,640",
+          "wrong": [
+            {
+              "option": "1,176",
+              "text": "That leaves out the new books. 42 × 28 = 1,176 and 29 × 16 = 464; 1,176 + 464 = 1,640."
+            },
+            {
+              "option": "1,650",
+              "text": "That is 10 too much. 42 × 28 = 1,176 and 29 × 16 = 464; 1,176 + 464 = 1,640."
+            },
+            {
+              "option": "1,660",
+              "text": "That is 20 too much. 42 × 28 = 1,176 and 29 × 16 = 464; 1,176 + 464 = 1,640."
+            }
+          ],
+          "right": "1,640. 42 × 28 = 1,176 and 29 × 16 = 464; 1,176 + 464 = 1,640.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

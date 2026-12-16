@@ -1,0 +1,231 @@
+{
+  "id": "g4-4.4.1",
+  "number": "4.4.1",
+  "name": "Multiply 2-digit numbers by 2-digit numbers: choose the area model",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose the area model",
+      "text": "An area model for a two-digit number times a two-digit number splits both factors by place value. One factor goes on top as tens + ones, the other at the side as tens + ones. That makes four parts: tens × tens, tens × ones, ones × tens and ones × ones. The whole model is the product, and it equals the sum of the four parts. A part's width or height is the number that times the other side gives the part."
+    },
+    {
+      "heading": "Example",
+      "text": "For 96 × 97: 90 + 6 at the side, 90 + 7 on top; parts 8,100, 630, 540 and 42."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication does this area model show?",
+          "answer": "12 × 53",
+          "wrong": [
+            {
+              "option": "10 × 50",
+              "text": "That is only the biggest part. The side is 10 + 2 = 12 and the top is 50 + 3 = 53: 12 × 53."
+            },
+            {
+              "option": "13 × 52",
+              "text": "The ones were swapped between the factors. The side is 10 + 2 = 12 and the top is 50 + 3 = 53: 12 × 53."
+            },
+            {
+              "option": "21 × 35",
+              "text": "The tens and ones digits were swapped. The side is 10 + 2 = 12 and the top is 50 + 3 = 53: 12 × 53."
+            }
+          ],
+          "right": "12 × 53. The side is 10 + 2 = 12 and the top is 50 + 3 = 53: 12 × 53.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              3
+            ],
+            "side": 12,
+            "left": [
+              10,
+              2
+            ],
+            "show": [
+              500,
+              30,
+              100,
+              6
+            ],
+            "wide": true,
+            "blank": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An area model for 33 × 59 splits both factors by place value. Which numbers go on top and at the side?",
+          "answer": "50 + 9 on top, 30 + 3 at the side",
+          "wrong": [
+            {
+              "option": "5 + 9 on top, 3 + 3 at the side",
+              "text": "The tens digits stand for tens: 5 tens is 50. 59 = 50 + 9 and 33 = 30 + 3."
+            },
+            {
+              "option": "30 + 9 on top, 50 + 3 at the side",
+              "text": "The tens were swapped between the factors. 59 = 50 + 9 and 33 = 30 + 3."
+            },
+            {
+              "option": "50 + 9 on top, 3 + 3 at the side",
+              "text": "At the side, 3 tens is 30. 59 = 50 + 9 and 33 = 30 + 3."
+            }
+          ],
+          "right": "50 + 9 on top, 30 + 3 at the side. 59 = 50 + 9 and 33 = 30 + 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum matches this area model?",
+          "answer": "2,400 + 300 + 320 + 40",
+          "wrong": [
+            {
+              "option": "2,400 + 40",
+              "text": "All four parts are needed. 60 × 40 = 2,400, 60 × 5 = 300, 8 × 40 = 320, 8 × 5 = 40; 2,400 + 300 + 320 + 40 = 3,060."
+            },
+            {
+              "option": "240 + 300 + 320 + 40",
+              "text": "60 × 40 is hundreds: 2,400. 60 × 40 = 2,400, 60 × 5 = 300, 8 × 40 = 320, 8 × 5 = 40; 2,400 + 300 + 320 + 40 = 3,060."
+            },
+            {
+              "option": "2,400 + 30 + 32 + 40",
+              "text": "The middle parts are tens times ones: 300 and 320. 60 × 40 = 2,400, 60 × 5 = 300, 8 × 40 = 320, 8 × 5 = 40; 2,400 + 300 + 320 + 40 = 3,060."
+            }
+          ],
+          "right": "2,400 + 300 + 320 + 40. 60 × 40 = 2,400, 60 × 5 = 300, 8 × 40 = 320, 8 × 5 = 40; 2,400 + 300 + 320 + 40 = 3,060.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              40,
+              5
+            ],
+            "side": 68,
+            "left": [
+              60,
+              8
+            ],
+            "show": [
+              2400,
+              300,
+              320,
+              40
+            ],
+            "wide": true,
+            "blank": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number goes where the question mark is on top of the area model?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 tens is 40. The part under the question mark is 3,200 and its row is 80 tall: 80 × 40 = 3,200, so the top is 40."
+            },
+            {
+              "option": "3,200",
+              "text": "3,200 is the part, not its width. The part under the question mark is 3,200 and its row is 80 tall: 80 × 40 = 3,200, so the top is 40."
+            },
+            {
+              "option": "3,120",
+              "text": "Taking 80 away does not find the width: think 80 × ___ = 3,200. The part under the question mark is 3,200 and its row is 80 tall: 80 × 40 = 3,200, so the top is 40."
+            }
+          ],
+          "right": "40. The part under the question mark is 3,200 and its row is 80 tall: 80 × 40 = 3,200, so the top is 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              40,
+              7
+            ],
+            "side": 89,
+            "left": [
+              80,
+              9
+            ],
+            "show": [
+              3200,
+              560,
+              360,
+              63
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is equal to 43 × 31?",
+          "answer": "(40 × 30) + (40 × 1) + (3 × 30) + (3 × 1)",
+          "wrong": [
+            {
+              "option": "(40 × 30) + (3 × 1)",
+              "text": "Only two parts: 40 × 1 and 3 × 30 are missing. 40 × 30 = 1,200, 40 × 1 = 40, 3 × 30 = 90, 3 × 1 = 3; 1,200 + 40 + 90 + 3 = 1,333."
+            },
+            {
+              "option": "(40 × 3) + (40 × 1) + (3 × 3) + (3 × 1)",
+              "text": "3 is not 30. 40 × 30 = 1,200, 40 × 1 = 40, 3 × 30 = 90, 3 × 1 = 3; 1,200 + 40 + 90 + 3 = 1,333."
+            },
+            {
+              "option": "(40 + 30) × (3 + 1)",
+              "text": "That puts the tens together and the ones together. 40 × 30 = 1,200, 40 × 1 = 40, 3 × 30 = 90, 3 × 1 = 3; 1,200 + 40 + 90 + 3 = 1,333."
+            }
+          ],
+          "right": "(40 × 30) + (40 × 1) + (3 × 30) + (3 × 1). 40 × 30 = 1,200, 40 × 1 = 40, 3 × 30 = 90, 3 × 1 = 3; 1,200 + 40 + 90 + 3 = 1,333."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes where the question mark is on top of the area model?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 too little. The part under the question mark is 140 and its row is 20 tall: 20 × 7 = 140, so the top is 7."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. The part under the question mark is 140 and its row is 20 tall: 20 × 7 = 140, so the top is 7."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too little. The part under the question mark is 140 and its row is 20 tall: 20 × 7 = 140, so the top is 7."
+            }
+          ],
+          "right": "7. The part under the question mark is 140 and its row is 20 tall: 20 × 7 = 140, so the top is 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              7
+            ],
+            "side": 24,
+            "left": [
+              20,
+              4
+            ],
+            "show": [
+              200,
+              140,
+              40,
+              28
+            ],
+            "wide": true,
+            "askTop": 1
+          }
+        }
+      ]
+    }
+  ]
+}

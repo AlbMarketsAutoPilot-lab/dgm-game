@@ -1,0 +1,269 @@
+{
+  "id": "g4-4.5.1",
+  "number": "4.5.1",
+  "name": "Multiply 2-digit numbers by 2-digit numbers using area models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use an area model",
+      "text": "Write the factors split into tens and ones on top and at the side. In each part, multiply its height by its width; tens times tens are hundreds. Add the four parts to find the product. If the whole is known, a missing part is the whole minus the parts you know."
+    },
+    {
+      "heading": "Example",
+      "text": "96 × 98: 90 × 90 = 8,100, 90 × 8 = 720, 6 × 90 = 540, 6 × 8 = 48; the sum is 9,408."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 29 × 12? Add the parts of the area model.",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "218",
+              "text": "Only two parts were added: 40 and 90 are missing. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            },
+            {
+              "option": "358",
+              "text": "That is 10 too much. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            },
+            {
+              "option": "368",
+              "text": "That is 20 too much. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            }
+          ],
+          "right": "348. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              2
+            ],
+            "side": 29,
+            "left": [
+              20,
+              9
+            ],
+            "show": [
+              200,
+              40,
+              90,
+              18
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 53 × 88. What product goes in the part with the question mark?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That adds 3 and 8. The part is 3 tall and 8 wide: 3 × 8 = 24."
+            },
+            {
+              "option": "23",
+              "text": "That is 1 too little. The part is 3 tall and 8 wide: 3 × 8 = 24."
+            },
+            {
+              "option": "240",
+              "text": "That is one zero too many. The part is 3 tall and 8 wide: 3 × 8 = 24."
+            }
+          ],
+          "right": "24. The part is 3 tall and 8 wide: 3 × 8 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              80,
+              8
+            ],
+            "side": 53,
+            "left": [
+              50,
+              3
+            ],
+            "show": [
+              4000,
+              400,
+              240,
+              null
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area model shows 33 × 59. What product goes in the part with the question mark?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "53",
+              "text": "That adds 3 and 50. The part is 3 tall and 50 wide: 3 × 50 = 150."
+            },
+            {
+              "option": "15",
+              "text": "A zero was lost. The part is 3 tall and 50 wide: 3 × 50 = 150."
+            },
+            {
+              "option": "1,500",
+              "text": "That is one zero too many. The part is 3 tall and 50 wide: 3 × 50 = 150."
+            }
+          ],
+          "right": "150. The part is 3 tall and 50 wide: 3 × 50 = 150.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              9
+            ],
+            "side": 33,
+            "left": [
+              30,
+              3
+            ],
+            "show": [
+              1500,
+              270,
+              null,
+              27
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 65 × 98? Add the parts of the area model.",
+          "answer": "6,370",
+          "wrong": [
+            {
+              "option": "5,440",
+              "text": "Only two parts were added: 480 and 450 are missing. 60 × 90 = 5,400, 60 × 8 = 480, 5 × 90 = 450, 5 × 8 = 40; 5,400 + 480 + 450 + 40 = 6,370."
+            },
+            {
+              "option": "5,920",
+              "text": "The part 5 × 90 = 450 was left out. 60 × 90 = 5,400, 60 × 8 = 480, 5 × 90 = 450, 5 × 8 = 40; 5,400 + 480 + 450 + 40 = 6,370."
+            },
+            {
+              "option": "6,380",
+              "text": "That is 10 too much. 60 × 90 = 5,400, 60 × 8 = 480, 5 × 90 = 450, 5 × 8 = 40; 5,400 + 480 + 450 + 40 = 6,370."
+            }
+          ],
+          "right": "6,370. 60 × 90 = 5,400, 60 × 8 = 480, 5 × 90 = 450, 5 × 8 = 40; 5,400 + 480 + 450 + 40 = 6,370.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              90,
+              8
+            ],
+            "side": 65,
+            "left": [
+              60,
+              5
+            ],
+            "show": [
+              5400,
+              480,
+              450,
+              40
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The whole area model is 2,726. What product goes in the part with the question mark?",
+          "answer": "2,000",
+          "wrong": [
+            {
+              "option": "726",
+              "text": "That is the sum of the other parts. The three parts shown add to 726; 2,726 − 726 = 2,000."
+            },
+            {
+              "option": "1,990",
+              "text": "That is 10 too little. The three parts shown add to 726; 2,726 − 726 = 2,000."
+            },
+            {
+              "option": "1,980",
+              "text": "That is 20 too little. The three parts shown add to 726; 2,726 − 726 = 2,000."
+            }
+          ],
+          "right": "2,000. The three parts shown add to 726; 2,726 − 726 = 2,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              40,
+              7
+            ],
+            "side": 58,
+            "left": [
+              50,
+              8
+            ],
+            "show": [
+              null,
+              350,
+              320,
+              56
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The whole area model is 2,240. What product goes in the part with the question mark?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "290",
+              "text": "That is 10 too little. The three parts shown add to 1,940; 2,240 − 1,940 = 300."
+            },
+            {
+              "option": "280",
+              "text": "That is 20 too little. The three parts shown add to 1,940; 2,240 − 1,940 = 300."
+            },
+            {
+              "option": "270",
+              "text": "That is 30 too little. The three parts shown add to 1,940; 2,240 − 1,940 = 300."
+            }
+          ],
+          "right": "300. The three parts shown add to 1,940; 2,240 − 1,940 = 300.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              30,
+              5
+            ],
+            "side": 64,
+            "left": [
+              60,
+              4
+            ],
+            "show": [
+              1800,
+              null,
+              120,
+              20
+            ],
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}

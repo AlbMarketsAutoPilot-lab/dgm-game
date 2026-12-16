@@ -1,0 +1,154 @@
+{
+  "id": "g4-4.6.2",
+  "number": "4.6.2",
+  "name": "Multiply a 2-digit number by a 2-digit number",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply two-digit numbers",
+      "text": "Multiply the top factor by the ones of the bottom factor. Then multiply it by the tens of the bottom factor: that row is tens, so it ends in a zero. Add the two rows. One more group of the top factor adds the top factor once more. For a missing digit, try digits until the product matches; the ones digits multiplied give the last digit of the product. Check with an estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "99 × 96: 99 × 6 = 594 and 99 × 90 = 8,910; 594 + 8,910 = 9,504. 99 × 97 is 99 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the product: 29 × 12.",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "218",
+              "text": "Only two parts were added: 40 and 90 are missing. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            },
+            {
+              "option": "358",
+              "text": "That is 10 too much. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            },
+            {
+              "option": "368",
+              "text": "That is 20 too much. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348."
+            }
+          ],
+          "right": "348. 20 × 10 = 200, 20 × 2 = 40, 9 × 10 = 90, 9 × 2 = 18; 200 + 40 + 90 + 18 = 348.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the product: 41 × 59.",
+          "answer": "2,419",
+          "wrong": [
+            {
+              "option": "2,009",
+              "text": "Only two parts were added: 360 and 50 are missing. 40 × 50 = 2,000, 40 × 9 = 360, 1 × 50 = 50, 1 × 9 = 9; 2,000 + 360 + 50 + 9 = 2,419."
+            },
+            {
+              "option": "2,429",
+              "text": "That is 10 too much. 40 × 50 = 2,000, 40 × 9 = 360, 1 × 50 = 50, 1 × 9 = 9; 2,000 + 360 + 50 + 9 = 2,419."
+            },
+            {
+              "option": "2,439",
+              "text": "That is 20 too much. 40 × 50 = 2,000, 40 × 9 = 360, 1 × 50 = 50, 1 × 9 = 9; 2,000 + 360 + 50 + 9 = 2,419."
+            }
+          ],
+          "right": "2,419. 40 × 50 = 2,000, 40 × 9 = 360, 1 × 50 = 50, 1 × 9 = 9; 2,000 + 360 + 50 + 9 = 2,419.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much greater is 87 × 63 than 87 × 59?",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "5,133",
+              "text": "That is 87 × 59 itself. 87 × 63 has 4 more groups of 87 than 87 × 59: 4 × 87 = 348."
+            },
+            {
+              "option": "349",
+              "text": "That is 1 too much. 87 × 63 has 4 more groups of 87 than 87 × 59: 4 × 87 = 348."
+            },
+            {
+              "option": "350",
+              "text": "That is 2 too much. 87 × 63 has 4 more groups of 87 than 87 × 59: 4 × 87 = 348."
+            }
+          ],
+          "right": "348. 87 × 63 has 4 more groups of 87 than 87 × 59: 4 × 87 = 348.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana found 54 × 98 = 918. What is the right product?",
+          "answer": "5,292",
+          "wrong": [
+            {
+              "option": "49,032",
+              "text": "The tens row has one zero, not two. 54 × 8 = 432 and 54 × 90 = 4,860; 432 + 4,860 = 5,292."
+            },
+            {
+              "option": "5,302",
+              "text": "That is 10 too much. 54 × 8 = 432 and 54 × 90 = 4,860; 432 + 4,860 = 5,292."
+            },
+            {
+              "option": "5,312",
+              "text": "That is 20 too much. 54 × 8 = 432 and 54 × 90 = 4,860; 432 + 4,860 = 5,292."
+            }
+          ],
+          "right": "5,292. 54 × 8 = 432 and 54 × 90 = 4,860; 432 + 4,860 = 5,292.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the product: 79 × 66.",
+          "answer": "5,214",
+          "wrong": [
+            {
+              "option": "4,254",
+              "text": "Only two parts were added: 420 and 540 are missing. 70 × 60 = 4,200, 70 × 6 = 420, 9 × 60 = 540, 9 × 6 = 54; 4,200 + 420 + 540 + 54 = 5,214."
+            },
+            {
+              "option": "4,674",
+              "text": "The part 9 × 60 = 540 was left out. 70 × 60 = 4,200, 70 × 6 = 420, 9 × 60 = 540, 9 × 6 = 54; 4,200 + 420 + 540 + 54 = 5,214."
+            },
+            {
+              "option": "5,224",
+              "text": "That is 10 too much. 70 × 60 = 4,200, 70 × 6 = 420, 9 × 60 = 540, 9 × 6 = 54; 4,200 + 420 + 540 + 54 = 5,214."
+            }
+          ],
+          "right": "5,214. 70 × 60 = 4,200, 70 × 6 = 420, 9 × 60 = 540, 9 × 6 = 54; 4,200 + 420 + 540 + 54 = 5,214.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digit goes in the box? 5□ × 33 = 1,716",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "53 × 33 = 1,749. 52 × 33 = 1,716: 2 × 3 = 6 ends in 6, like 1,716."
+            },
+            {
+              "option": "1",
+              "text": "51 × 33 = 1,683. 52 × 33 = 1,716: 2 × 3 = 6 ends in 6, like 1,716."
+            },
+            {
+              "option": "4",
+              "text": "54 × 33 = 1,782. 52 × 33 = 1,716: 2 × 3 = 6 ends in 6, like 1,716."
+            }
+          ],
+          "right": "2. 52 × 33 = 1,716: 2 × 3 = 6 ends in 6, like 1,716."
+        }
+      ]
+    }
+  ]
+}

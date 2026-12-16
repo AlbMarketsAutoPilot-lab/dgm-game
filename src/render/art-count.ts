@@ -135,7 +135,7 @@ export type CountPic =
   | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
-  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean }
+  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }

@@ -1,0 +1,249 @@
+{
+  "id": "g4-4.5.2",
+  "number": "4.5.2",
+  "name": "Box multiplication",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Box multiplication",
+      "text": "Box multiplication is an area model drawn as a grid of boxes. Write one factor's tens and ones on top and the other's at the side. Fill each box with its row number times its column number, then add all four boxes. A row of boxes is the side number times the whole top factor; a column is the top number times the whole side factor. Check that no box lost a zero."
+    },
+    {
+      "heading": "Example",
+      "text": "97 × 96: 90 × 90 = 8,100, 90 × 6 = 540, 7 × 90 = 630, 7 × 6 = 42; the sum is 9,312."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This box multiplication shows 12 × 53. What number goes in the box with the question mark?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "In a box, multiply its row and column numbers. The box is in the row of 2 and the column of 3: 2 × 3 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. The box is in the row of 2 and the column of 3: 2 × 3 = 6."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too little. The box is in the row of 2 and the column of 3: 2 × 3 = 6."
+            }
+          ],
+          "right": "6. The box is in the row of 2 and the column of 3: 2 × 3 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              3
+            ],
+            "side": 12,
+            "left": [
+              10,
+              2
+            ],
+            "show": [
+              500,
+              30,
+              100,
+              null
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This box multiplication shows 87 × 33. What number goes in the box with the question mark?",
+          "answer": "210",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "In a box, multiply its row and column numbers. The box is in the row of 7 and the column of 30: 7 × 30 = 210."
+            },
+            {
+              "option": "21",
+              "text": "A zero was lost. The box is in the row of 7 and the column of 30: 7 × 30 = 210."
+            },
+            {
+              "option": "2,100",
+              "text": "That is one zero too many. The box is in the row of 7 and the column of 30: 7 × 30 = 210."
+            }
+          ],
+          "right": "210. The box is in the row of 7 and the column of 30: 7 × 30 = 210.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              30,
+              3
+            ],
+            "side": 87,
+            "left": [
+              80,
+              7
+            ],
+            "show": [
+              2400,
+              240,
+              null,
+              21
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In this box multiplication for 68 × 45, what is the sum of the left column?",
+          "answer": "2,720",
+          "wrong": [
+            {
+              "option": "2,400",
+              "text": "That is only one box of the column. The left column is 40 × 68: 2,400 + 320 = 2,720."
+            },
+            {
+              "option": "2,700",
+              "text": "That is the top row. The left column is 40 × 68: 2,400 + 320 = 2,720."
+            },
+            {
+              "option": "2,710",
+              "text": "That is 10 too little. The left column is 40 × 68: 2,400 + 320 = 2,720."
+            }
+          ],
+          "right": "2,720. The left column is 40 × 68: 2,400 + 320 = 2,720.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              40,
+              5
+            ],
+            "side": 68,
+            "left": [
+              60,
+              8
+            ],
+            "show": [
+              2400,
+              300,
+              320,
+              40
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In this box multiplication for 47 × 22, what is the sum of the top row?",
+          "answer": "880",
+          "wrong": [
+            {
+              "option": "800",
+              "text": "That is only one box of the row. The top row is 40 × 22: 800 + 80 = 880."
+            },
+            {
+              "option": "870",
+              "text": "That is 10 too little. The top row is 40 × 22: 800 + 80 = 880."
+            },
+            {
+              "option": "860",
+              "text": "That is 20 too little. The top row is 40 × 22: 800 + 80 = 880."
+            }
+          ],
+          "right": "880. The top row is 40 × 22: 800 + 80 = 880.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              20,
+              2
+            ],
+            "side": 47,
+            "left": [
+              40,
+              7
+            ],
+            "show": [
+              800,
+              80,
+              140,
+              14
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the two missing boxes, then add all four. What is 64 × 35?",
+          "answer": "2,240",
+          "wrong": [
+            {
+              "option": "1,820",
+              "text": "The two missing boxes must be added too. 60 × 30 = 1,800, 60 × 5 = 300, 4 × 30 = 120, 4 × 5 = 20; 1,800 + 300 + 120 + 20 = 2,240."
+            },
+            {
+              "option": "2,120",
+              "text": "The part 4 × 30 = 120 was left out. 60 × 30 = 1,800, 60 × 5 = 300, 4 × 30 = 120, 4 × 5 = 20; 1,800 + 300 + 120 + 20 = 2,240."
+            },
+            {
+              "option": "2,250",
+              "text": "That is 10 too much. 60 × 30 = 1,800, 60 × 5 = 300, 4 × 30 = 120, 4 × 5 = 20; 1,800 + 300 + 120 + 20 = 2,240."
+            }
+          ],
+          "right": "2,240. 60 × 30 = 1,800, 60 × 5 = 300, 4 × 30 = 120, 4 × 5 = 20; 1,800 + 300 + 120 + 20 = 2,240.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              30,
+              5
+            ],
+            "side": 64,
+            "left": [
+              60,
+              4
+            ],
+            "show": [
+              1800,
+              null,
+              null,
+              20
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei's boxes for 71 × 34 are 210, 280, 30 and 4. Which box is wrong?",
+          "answer": "210",
+          "wrong": [
+            {
+              "option": "280",
+              "text": "280 = 70 × 4 is right. 70 × 30 = 2,100, not 210."
+            },
+            {
+              "option": "30",
+              "text": "30 = 1 × 30 is right. 70 × 30 = 2,100, not 210."
+            },
+            {
+              "option": "4",
+              "text": "4 = 1 × 4 is right. 70 × 30 = 2,100, not 210."
+            }
+          ],
+          "right": "210. 70 × 30 = 2,100, not 210."
+        }
+      ]
+    }
+  ]
+}

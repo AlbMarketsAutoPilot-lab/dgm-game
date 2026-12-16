@@ -379,11 +379,123 @@ function checkT3(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 4: two-digit factors ----
+const tn4 = (n: number) => n - (n % 10), on4 = (n: number) => n % 10;
+const four4 = (a: number, b: number) => [tn4(a) * tn4(b), tn4(a) * on4(b), on4(a) * tn4(b), on4(a) * on4(b)];
+const pOrd4 = (a: number, b: number) => [on4(b) * on4(a), on4(b) * tn4(a), tn4(b) * on4(a), tn4(b) * tn4(a)];
+const r10 = (n: number) => { expect(n % 5, `${n} rounds one clear way`).not.toBe(0); return round(n, 10); };
+const MORE4 = ["More: both factors were rounded down", "Less: both factors were rounded up"];
+const c25 = (n: number) => round(n, 25);
+function checkT4(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  /** The area model of a × b split on both sides: b on top, a at the side, every part shown is its height times its width. */
+  const model = () => {
+    if (p?.kind !== "amodel" || !p.left) throw new Error(`no two-way area model: ${Q}`);
+    expect(p.wide).toBe(true); expect(p.top.length).toBe(2); expect(p.left.length).toBe(2);
+    [...p.top, ...p.left].forEach((t, i) => expect(i % 2 ? t >= 1 && t <= 9 : t % 10 === 0 && t >= 10 && t <= 90, Q).toBe(true));
+    expect(p.side).toBe(p.left[0] + p.left[1]);
+    p.show.forEach((v, i) => { if (v !== null) expect(v, Q).toBe(p.left![Math.floor(i / 2)] * p.top[i % 2]); });
+    return { a: p.side, b: p.top[0] + p.top[1], m: p };
+  };
+  const ab = (a: string, b: string) => { const m = model(); expect([m.a, m.b]).toEqual([N(a), N(b)]); return m; };
+  const st = (a: string, b: string) => is(N(a) * N(b));
+  const est = (a: string, b: string) => r10(N(a)) * r10(N(b));
+  const both = (a: string, b: string) => { const u = r10(N(a)) > N(a); expect(r10(N(b)) > N(b), `${Q}: both rounded the same way`).toBe(u); return MORE4[u ? 1 : 0]; };
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- multiples of ten ----
+    [/^Use the fact (\d+) × (\d+) = (\d+)\. What is (.+)\?$/, ([a, b, c, e]) => { expect(N(a) * N(b)).toBe(N(c)); return is(ev3(e)); }],
+    [/^How many zeros are at the end of the product (.+)\?$/, ([e]) => is(String(ev3(e)).length - String(ev3(e)).replace(/0+$/, "").length)],
+    [/^Find the product: (.+)\.$/, ([e]) => is(ev3(e))],
+    [/^(.+) is how many thousands\?$/, ([e]) => { expect(ev3(e) % 1000).toBe(0); return is(ev3(e) / 1000); }],
+    [/^Which product is ([\d,]+)\?$/, ([n]) => exactlyOne((o) => ev3(o) === N(n))],
+    [/^A school buys (\d+) boxes of paper with ([\d,]+) sheets in each box\. How many sheets does it buy\?$/, ([a, b]) => st(a, b)],
+    [/^An orchard has (\d+) rows with ([\d,]+) apple trees in each row\. How many apple trees are there\?$/, ([a, b]) => st(a, b)],
+    [/^A printer makes (\d+) copies of a book with ([\d,]+) pages\. How many pages does it print\?$/, ([a, b]) => st(a, b)],
+    // ---- two-digit times tens ----
+    [/^To find (\d+) × (\d+), first find \1 × (\d+) = ([\d,]+)\. What is \1 × \2\?$/, ([n, m, d, p]) => { expect(10 * N(d)).toBe(N(m)); expect(N(n) * N(d)).toBe(N(p)); return is(N(n) * N(m)); }],
+    [/^(\d+) × (\d+) is \1 × (\d+) tens\. How many tens is that\?$/, ([n, m, d]) => { expect(10 * N(d)).toBe(N(m)); return is(N(n) * N(d)); }],
+    [/^\w+ found (\d+) × (\d+) = ([\d,]+)\. What is the right product\?$/, ([a, b, c]) => { expect(N(c)).not.toBe(N(a) * N(b)); return is(N(a) * N(b)); }],
+    [/^How much greater is (.+) than (.+)\?$/, ([a, b]) => is(ev3(a) - ev3(b))],
+    [/^Each of (\d+) buses carries (\d+) students to a game\. How many students ride the buses\?$/, ([a, b]) => st(a, b)],
+    [/^A bakery packs (\d+) rolls in each of (\d+) crates\. How many rolls does it pack\?$/, ([a, b]) => st(a, b)],
+    [/^A team sells (\d+) boxes of (\d+) cookies each\. How many cookies does it sell\?$/, ([a, b]) => st(a, b)],
+    // ---- estimates ----
+    [/^Round each factor to the nearest ten to estimate (\d+) × (\d+)\. What is the estimate\?$/, ([a, b]) => is(est(a, b))],
+    [/^Which is the best estimate for (\d+) × (\d+) by rounding to tens\?$/, ([a, b]) => exactlyOne((o) => o === `${r10(N(a))} × ${r10(N(b))}`)],
+    [/^(\d+) × (\d+) is between which two numbers\?$/, ([a, b]) => { const P = N(a) * N(b); expect(q.answer).toBe(`${fmt(tn4(N(a)) * tn4(N(b)))} and ${fmt((tn4(N(a)) + 10) * (tn4(N(b)) + 10))}`); return exactlyOne((o) => { const [x, y] = o.split(" and ").map(N); return x < P && P < y; }); }],
+    [/^\w+ estimates (\d+) × (\d+) as (\d+) × (\d+) = ([\d,]+)\. Is the exact product more or less than \5\?$/, ([a, b, x, y, e]) => { expect([N(x), N(y), N(e)]).toEqual([r10(N(a)), r10(N(b)), est(a, b)]); const R4 = both(a, b); return exactlyOne((o) => o === R4); }],
+    [/^Use compatible numbers to estimate (\d+) × (\d+): think (\d+) × (\d+)\. What is the estimate\?$/, ([a, b, x, y]) => { expect([N(x), N(y)]).toEqual([c25(N(a)), r10(N(b))]); expect(N(x) % 25).toBe(0); return is(N(x) * N(y)); }],
+    [/^A theater has (\d+) rows with (\d+) seats in each row\. Round each number to the nearest ten\. About how many seats are there\?$/, ([a, b]) => is(est(a, b))],
+    [/^A school orders (\d+) boxes of (\d+) markers\. Round each number to the nearest ten\. About how many markers does it order\?$/, ([a, b]) => is(est(a, b))],
+    [/^A farm picks (\d+) apples from each of (\d+) trees\. Round each number to the nearest ten\. About how many apples does it pick\?$/, ([a, b]) => is(est(a, b))],
+    [/^A bakery bakes (\d+) trays of (\d+) muffins\. Which is the best way to estimate how many muffins it bakes\?$/, ([a, b]) => exactlyOne((o) => o === `${r10(N(a))} × ${r10(N(b))}`)],
+    [/^Store A sold (\d+) packs of (\d+) stickers\. Store B sold (\d+) packs of (\d+) stickers\. Round each number to the nearest ten\. About how many more stickers did Store A sell\?$/, ([a, b, c, d]) => { expect(N(a) * N(b)).toBeGreaterThan(N(c) * N(d)); return is(est(a, b) - est(c, d)); }],
+    [/^A club needs ([\d,]+) balloons\. It buys (\d+) bags of (\d+) balloons\. Use an estimate: does it have enough balloons\?$/, ([n, a, b]) => {
+      const E = est(a, b), yes = E >= N(n); expect(N(a) * N(b) >= N(n), `${Q}: the estimate and the exact number agree`).toBe(yes);
+      return exactlyOne((o) => o === `${yes ? "Yes" : "No"}: about ${fmt(E)} balloons`);
+    }],
+    [/^A school orders (\d+) boxes of (\d+) crayons\. \w+ says it orders ([\d,]+) crayons\. Use an estimate: is that reasonable\?$/, ([a, b, c]) => {
+      const P = N(a) * N(b), E = est(a, b), ok = N(c) === P; if (!ok) expect(Math.abs(N(c) - E) > E / 2, Q).toBe(true); else expect(Math.abs(P - E) < E / 2, Q).toBe(true);
+      return exactlyOne((o) => o === `${ok ? "Yes" : "No"}: the estimate is ${fmt(E)}`);
+    }],
+    [/^A theater has (\d+) rows of (\d+) seats\. Which number of seats is reasonable\?$/, ([a, b]) => { const E = est(a, b); opts.filter((o) => N(o) !== N(a) * N(b)).forEach((o) => expect(Math.abs(N(o) - E) > E / 2, Q).toBe(true)); return exactlyOne((o) => N(o) === N(a) * N(b)); }],
+    [/^A team sells (\d+) boxes of (\d+) cards\. (\w+) says it sells ([\d,]+) cards\. (\w+) says ([\d,]+)\. Whose answer is reasonable\?$/, ([a, b, s, x, t, y]) => {
+      const P = N(a) * N(b), E = est(a, b), good = (v: string) => N(v) === P; [x, y].filter((v) => !good(v)).forEach((v) => expect(Math.abs(N(v) - E) > E / 2, Q).toBe(true));
+      const R4 = good(x) && good(y) ? "Both" : good(x) ? `${s}'s` : good(y) ? `${t}'s` : "Neither"; return exactlyOne((o) => o === R4);
+    }],
+    [/^A garden has (\d+) rows of (\d+) tulips\. About how many tulips are there\? Choose the most reasonable estimate\.$/, ([a, b]) => is(est(a, b))],
+    [/^A farm has (\d+) rows of (\d+) plants\. \w+ rounds to (\d+) × (\d+) = ([\d,]+)\. Is the exact number of plants more or less than \5\?$/, ([a, b, x, y, e]) => { expect([N(x), N(y), N(e)]).toEqual([r10(N(a)), r10(N(b)), est(a, b)]); const R4 = both(a, b); return exactlyOne((o) => o === R4); }],
+    // ---- area models and boxes ----
+    [/^Which multiplication does this area model show\?$/, () => { const m = model(); expect(m.m.blank).toBe(true); return exactlyOne((o) => o === `${m.a} × ${m.b}` || o === `${m.b} × ${m.a}`); }],
+    [/^An area model for (\d+) × (\d+) splits both factors by place value\. Which numbers go on top and at the side\?$/, ([a, b]) => exactlyOne((o) => {
+      const x = /^(\d+) \+ (\d+) on top, (\d+) \+ (\d+) at the side$/.exec(o)!.slice(1).map(N), pv = (t: number, u: number, n: number) => t + u === n && t === tn4(n) && u === on4(n);
+      return (pv(x[0], x[1], N(b)) && pv(x[2], x[3], N(a))) || (pv(x[0], x[1], N(a)) && pv(x[2], x[3], N(b)));
+    })],
+    [/^Which sum matches this area model\?$/, () => { const m = model(); expect(m.m.blank).toBe(true); return exactlyOne((o) => o === four4(m.a, m.b).map(fmt).join(" + ")); }],
+    [/^What number goes where the question mark is on top of the area model\?$/, () => { const { m } = model(); const j = m.askTop!; expect([0, 1]).toContain(j); return is(m.show[j]! / m.left![0]); }],
+    [/^What number goes where the question mark is at the side of the area model\?$/, () => { const { m } = model(); const j = m.askLeft!; expect([0, 1]).toContain(j); return is(m.show[2 * j]! / m.top[0]); }],
+    [/^Which is equal to (\d+) × (\d+)\?$/, ([a, b]) => exactlyOne((o) => ev3(o) === N(a) * N(b))],
+    [/^What is (\d+) × (\d+)\? Add the parts of the area model\.$/, ([a, b]) => { const { m } = ab(a, b); expect(m.show.every((v) => v !== null)).toBe(true); return is(m.show.reduce((x, y) => x! + y!, 0)!); }],
+    [/^(?:The area model|This box multiplication) shows (\d+) × (\d+)\. What (?:product goes in the part|number goes in the box) with the question mark\?$/, ([a, b]) => { const { m } = ab(a, b); expect(m.show.filter((v) => v === null).length).toBe(1); const j = m.show.indexOf(null); return is(m.left![Math.floor(j / 2)] * m.top[j % 2]); }],
+    [/^The whole area model is ([\d,]+)\. What product goes in the part with the question mark\?$/, ([w]) => { const { m, a, b } = model(); expect(a * b).toBe(N(w)); expect(m.show.filter((v) => v === null).length).toBe(1); return is(N(w) - m.show.reduce((x, y) => x! + (y ?? 0), 0)!); }],
+    [/^In this box multiplication for (\d+) × (\d+), what is the sum of the (top row|left column)\?$/, ([a, b, w]) => { const { m } = ab(a, b); const s = w === "top row" ? [0, 1] : [0, 2]; s.forEach((i) => expect(m.show[i]).not.toBeNull()); return is(m.show[s[0]]! + m.show[s[1]]!); }],
+    [/^Find the two missing boxes, then add all four\. What is (\d+) × (\d+)\?$/, ([a, b]) => { const { m } = ab(a, b); expect(m.show.filter((v) => v === null).length).toBe(2); return is(N(a) * N(b)); }],
+    [/^\w+'s boxes for (\d+) × (\d+) are ([\d,]+), ([\d,]+), ([\d,]+) and ([\d,]+)\. Which box is wrong\?$/, ([a, b, ...bx]) => { const f = four4(N(a), N(b)); expect(bx.filter((x, i) => N(x) !== f[i]).length).toBe(1); expect(opts.slice().sort()).toEqual(bx.slice().sort()); return exactlyOne((o) => bx.some((x, i) => x === o && N(x) !== f[i])); }],
+    // ---- partial products and the product ----
+    [/^Use partial products to find (\d+) × (\d+)\.$/, ([a, b]) => is(N(a) * N(b))],
+    [/^Which partial products give (\d+) × (\d+)\?$/, ([a, b]) => exactlyOne((o) => o === pOrd4(N(a), N(b)).map(fmt).join(" + "))],
+    [/^(\d+) × (\d+) = (.+)\. What number goes in the blank\?$/, ([a, b, e]) => { const l = e.split(" + "), o = pOrd4(N(a), N(b)); expect(l.length).toBe(4); l.forEach((x, i) => { if (x !== "___") expect(N(x)).toBe(o[i]); }); return is(o[l.indexOf("___")]); }],
+    [/^Three partial products of (\d+) × (\d+) are ([\d,]+), ([\d,]+) and ([\d,]+)\. What is the missing partial product\?$/, ([a, b, x, y, z]) => { const o = pOrd4(N(a), N(b)); expect([x, y, z].map(N)).toEqual(o.slice(0, 3)); return is(N(a) * N(b) - N(x) - N(y) - N(z)); }],
+    [/^\w+ found (\d+) × (\d+) with the partial products (.+) = ([\d,]+)\. What is the right product\?$/, ([a, b, e, c]) => { expect(ev3(e)).toBe(N(c)); expect(N(c)).not.toBe(N(a) * N(b)); return is(N(a) * N(b)); }],
+    [/^What digit goes in the box\? (\d)□ × (\d+) = ([\d,]+)$/, ([t, b, P]) => exactlyOne((o) => /^\d$/.test(o) && (10 * N(t) + N(o)) * N(b) === N(P))],
+    // ---- stories ----
+    [/^A theater has (\d+) rows with (\d+) seats in each row\. How many seats are in the theater\?$/, ([a, b]) => st(a, b)],
+    [/^A beekeeper fills (\d+) boxes with (\d+) jars of honey in each box\. How many jars are filled\?$/, ([a, b]) => st(a, b)],
+    [/^A team plays (\d+) games and scores (\d+) points in each game\. How many points does it score\?$/, ([a, b]) => st(a, b)],
+    [/^A garden has (\d+) rows of (\d+) tulips\. How many tulips are in the garden\?$/, ([a, b]) => st(a, b)],
+    [/^A bus holds (\d+) students\. How many students can (\d+) buses hold\?$/, ([a, b]) => st(a, b)],
+    [/^A small school has (\d+) students\. A big school has (\d+) times as many students\. How many students does the big school have\?$/, ([a, b]) => st(a, b)],
+    [/^A school buys (\d+) boxes of (\d+) pencils and (\d+) boxes of (\d+) erasers\. How many pencils and erasers does it buy\?$/, ([a, b, c, d]) => is(N(a) * N(b) + N(c) * N(d))],
+    [/^A bakery bakes (\d+) trays of (\d+) rolls in the morning and (\d+) trays of \2 rolls in the afternoon\. How many rolls does it bake\?$/, ([a, b, c]) => is((N(a) + N(c)) * N(b))],
+    [/^A farm stand packs (\d+) crates of (\d+) apples\. It sells ([\d,]+) apples\. How many apples are left\?$/, ([a, b, c]) => is(N(a) * N(b) - N(c))],
+    [/^Store A sold (\d+) packs of (\d+) cards\. Store B sold (\d+) packs of (\d+) cards\. How many more cards did Store A sell\?$/, ([a, b, c, d]) => is(N(a) * N(b) - N(c) * N(d))],
+    [/^A club has (\d+) teams of (\d+) players\. Each player gets (\d+) tickets\. How many tickets does the club give\?$/, ([a, b, c]) => is(N(a) * N(b) * N(c))],
+    [/^A library has (\d+) shelves of (\d+) books\. It gets (\d+) boxes of (\d+) more books\. How many books does it have now\?$/, ([a, b, c, d]) => is(N(a) * N(b) + N(c) * N(d))],
+    // ---- a blank in a product of tens and hundreds ----
+    [/^(.+) = ([\d,]+)\. What number goes in the blank\?$/, ([l, r]) => is(solveChain(`${l} = ${r}`))],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   if (id.startsWith("g4-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
+  if (id.startsWith("g4-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   return false;
 }
 

@@ -1097,7 +1097,29 @@
   (`wide`): equal parts on a wider card, numbers with commas, larger digits, a question mark on a top (`askTop`) or at
   the side (`askSide`), or nothing inside (`blank`); Grade 3's models are drawn as before. Screenshots at 390 × 844,
   360 × 640 and 844 × 390 looked at.
-- **The next session** (Grade 4 Topic 4, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 4 "Use Strategies and Properties to Multiply by 2-Digit Numbers" (M9, 16 Dec 2026), 12 chapters,
+  4.1.1 to 4.7.1, none created (the "Also consider" items are 4.3.2, 4.3.3, 4.5.2, 4.6.2 and 4.6.3):** one file,
+  `src/math/g4/t04.ts`; `checkT4` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the area model (its tops, its split side and every part). Grade 3 Topic 17 multiplies two tens
+  with facts to 9 × 9 and a two-digit number by tens with a two-part model; Topic 4 goes further (Common Core
+  4.NBT.B.5, 4.OA.A.3, 4.NBT.A.3): tens times hundreds (the fact, how many zeros, a fact that ends in 0, the missing
+  factor, how many thousands, which product); a two-digit number times tens through a one-digit product (47 × 6, then
+  ten times as much), how many tens, the missing factor, a child's lost zero, how much greater; estimates of
+  two-digit × two-digit by rounding both factors to tens (between which two products, more or less, the best
+  estimate) or with compatible numbers (25, 50, 75); stories that ask about how many, how many more, whether there are
+  enough, which answer is reasonable and whose; area models split on both sides (which multiplication, which tops and
+  sides, which sum, a top or a side, the four parts as an expression); the parts, a hidden part, a part from the
+  whole; box multiplication (a box, a row, a column, two boxes hidden, the wrong box); partial products (which four,
+  a blank, the missing one, the tens row's lost zeros); the product, a digit in a box, how much greater with one
+  factor changed; one-step, times-as-many and multi-step stories with Grade 4's own sentences (a theater, a school
+  order, an orchard, a printer, buses, a bakery, a team, a beekeeper, a garden, a library, a club, a farm stand, two
+  stores). The wrong answers are the slips: a zero lost or one too many, two of the four partial products only, one
+  partial product left out, the zero of the tens row forgotten, the factors added, rounding the wrong way, a step left
+  out. Estimate factors never end in 5, so each rounds one clear way. No measurement units, so no Metric and US
+  versions. The area model (`amodel`) gained split sides (`left`, a question mark at a side with `askLeft`): two rows,
+  the parts row by row; the one-row models are drawn as before. Screenshots at 390 × 844, 360 × 640 and 844 × 390
+  looked at.
+- **The next session** (Grade 4 Topic 5, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -1,0 +1,155 @@
+{
+  "id": "g4-4.6.3",
+  "number": "4.6.3",
+  "name": "Multiply a 2-digit number by a 2-digit number: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication stories",
+      "text": "Find the number of groups and the number in each group, or the rows and how many in each row. Multiply them. \"Times as many\" also means multiply. Use partial products or an area model, then check that the answer is close to an estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "A stadium has 98 rows with 99 seats in each row: 98 × 99 = 9,702 seats. 9,702 is close to 100 × 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team plays 23 games and scores 12 points in each game. How many points does it score?",
+          "answer": "276",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That adds 23 and 12; equal groups mean multiply. 20 × 10 = 200, 20 × 2 = 40, 3 × 10 = 30, 3 × 2 = 6; 200 + 40 + 30 + 6 = 276."
+            },
+            {
+              "option": "206",
+              "text": "Only two parts were added: 40 and 30 are missing. 20 × 10 = 200, 20 × 2 = 40, 3 × 10 = 30, 3 × 2 = 6; 200 + 40 + 30 + 6 = 276."
+            },
+            {
+              "option": "246",
+              "text": "The part 3 × 10 = 30 was left out. 20 × 10 = 200, 20 × 2 = 40, 3 × 10 = 30, 3 × 2 = 6; 200 + 40 + 30 + 6 = 276."
+            }
+          ],
+          "right": "276. 20 × 10 = 200, 20 × 2 = 40, 3 × 10 = 30, 3 × 2 = 6; 200 + 40 + 30 + 6 = 276.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team plays 39 games and scores 24 points in each game. How many points does it score?",
+          "answer": "936",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "That adds 39 and 24; equal groups mean multiply. 30 × 20 = 600, 30 × 4 = 120, 9 × 20 = 180, 9 × 4 = 36; 600 + 120 + 180 + 36 = 936."
+            },
+            {
+              "option": "636",
+              "text": "Only two parts were added: 120 and 180 are missing. 30 × 20 = 600, 30 × 4 = 120, 9 × 20 = 180, 9 × 4 = 36; 600 + 120 + 180 + 36 = 936."
+            },
+            {
+              "option": "946",
+              "text": "That is 10 too much. 30 × 20 = 600, 30 × 4 = 120, 9 × 20 = 180, 9 × 4 = 36; 600 + 120 + 180 + 36 = 936."
+            }
+          ],
+          "right": "936. 30 × 20 = 600, 30 × 4 = 120, 9 × 20 = 180, 9 × 4 = 36; 600 + 120 + 180 + 36 = 936.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden has 37 rows of 44 tulips. How many tulips are in the garden?",
+          "answer": "1,628",
+          "wrong": [
+            {
+              "option": "1,638",
+              "text": "That is 10 too much. 30 × 40 = 1,200, 30 × 4 = 120, 7 × 40 = 280, 7 × 4 = 28; 1,200 + 120 + 280 + 28 = 1,628."
+            },
+            {
+              "option": "1,648",
+              "text": "That is 20 too much. 30 × 40 = 1,200, 30 × 4 = 120, 7 × 40 = 280, 7 × 4 = 28; 1,200 + 120 + 280 + 28 = 1,628."
+            },
+            {
+              "option": "1,658",
+              "text": "That is 30 too much. 30 × 40 = 1,200, 30 × 4 = 120, 7 × 40 = 280, 7 × 4 = 28; 1,200 + 120 + 280 + 28 = 1,628."
+            }
+          ],
+          "right": "1,628. 30 × 40 = 1,200, 30 × 4 = 120, 7 × 40 = 280, 7 × 4 = 28; 1,200 + 120 + 280 + 28 = 1,628.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A small school has 43 students. A big school has 38 times as many students. How many students does the big school have?",
+          "answer": "1,634",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "\"Times as many\" means multiply. 38 times as many as 43 is 43 × 38. 40 × 30 = 1,200, 40 × 8 = 320, 3 × 30 = 90, 3 × 8 = 24; 1,200 + 320 + 90 + 24 = 1,634."
+            },
+            {
+              "option": "1,224",
+              "text": "Only two parts were added: 320 and 90 are missing. 38 times as many as 43 is 43 × 38. 40 × 30 = 1,200, 40 × 8 = 320, 3 × 30 = 90, 3 × 8 = 24; 1,200 + 320 + 90 + 24 = 1,634."
+            },
+            {
+              "option": "1,544",
+              "text": "The part 3 × 30 = 90 was left out. 38 times as many as 43 is 43 × 38. 40 × 30 = 1,200, 40 × 8 = 320, 3 × 30 = 90, 3 × 8 = 24; 1,200 + 320 + 90 + 24 = 1,634."
+            }
+          ],
+          "right": "1,634. 38 times as many as 43 is 43 × 38. 40 × 30 = 1,200, 40 × 8 = 320, 3 × 30 = 90, 3 × 8 = 24; 1,200 + 320 + 90 + 24 = 1,634.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bus holds 87 students. How many students can 72 buses hold?",
+          "answer": "6,264",
+          "wrong": [
+            {
+              "option": "159",
+              "text": "That adds 72 and 87; equal groups mean multiply. 70 × 80 = 5,600, 70 × 7 = 490, 2 × 80 = 160, 2 × 7 = 14; 5,600 + 490 + 160 + 14 = 6,264."
+            },
+            {
+              "option": "5,614",
+              "text": "Only two parts were added: 490 and 160 are missing. 70 × 80 = 5,600, 70 × 7 = 490, 2 × 80 = 160, 2 × 7 = 14; 5,600 + 490 + 160 + 14 = 6,264."
+            },
+            {
+              "option": "6,104",
+              "text": "The part 2 × 80 = 160 was left out. 70 × 80 = 5,600, 70 × 7 = 490, 2 × 80 = 160, 2 × 7 = 14; 5,600 + 490 + 160 + 14 = 6,264."
+            }
+          ],
+          "right": "6,264. 70 × 80 = 5,600, 70 × 7 = 490, 2 × 80 = 160, 2 × 7 = 14; 5,600 + 490 + 160 + 14 = 6,264.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A small school has 23 students. A big school has 48 times as many students. How many students does the big school have?",
+          "answer": "1,104",
+          "wrong": [
+            {
+              "option": "71",
+              "text": "\"Times as many\" means multiply. 48 times as many as 23 is 23 × 48. 20 × 40 = 800, 20 × 8 = 160, 3 × 40 = 120, 3 × 8 = 24; 800 + 160 + 120 + 24 = 1,104."
+            },
+            {
+              "option": "1,127",
+              "text": "That adds the small school too; the question asks for the big school only. 48 times as many as 23 is 23 × 48. 20 × 40 = 800, 20 × 8 = 160, 3 × 40 = 120, 3 × 8 = 24; 800 + 160 + 120 + 24 = 1,104."
+            },
+            {
+              "option": "1,114",
+              "text": "That is 10 too much. 48 times as many as 23 is 23 × 48. 20 × 40 = 800, 20 × 8 = 160, 3 × 40 = 120, 3 × 8 = 24; 800 + 160 + 120 + 24 = 1,104."
+            }
+          ],
+          "right": "1,104. 48 times as many as 23 is 23 × 48. 20 × 40 = 800, 20 × 8 = 160, 3 × 40 = 120, 3 × 8 = 24; 800 + 160 + 120 + 24 = 1,104.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

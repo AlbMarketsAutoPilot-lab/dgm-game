@@ -94,20 +94,31 @@ export function turn(n: number, k: number): string {
 
 /** An area model: parts as wide as the numbers on top, as tall as `side`; inside each, its product or a question mark.
  * Grade 4 (`o.wide`): equal parts on a wider card, numbers past 999 with commas, a question mark on top of part
- * `o.askTop` or at the side (`o.askSide`), and nothing inside the parts with `o.blank`. */
-export function amodel(top: number[], side: number, show: (number | null)[], o: { wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean } = {}): string {
-  const total = top.reduce((a, b) => a + b, 0), L = o.wide ? 360 : 260, lx = 52, ty = o.wide ? 44 : 40, h = o.wide ? 74 : 90, W = lx + L + 16, H = ty + h + 14;
+ * `o.askTop` or at the side (`o.askSide`), and nothing inside the parts with `o.blank`. With `o.left` (Grade 4 Topic 4,
+ * two-digit times two-digit) the side is split too: one row per number in `left`, `show` row by row, a question mark
+ * at the side of row `o.askLeft`. */
+export function amodel(top: number[], side: number, show: (number | null)[], o: { wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number } = {}): string {
+  const rows = o.left ?? [side], R = rows.length;
+  const total = top.reduce((a, b) => a + b, 0), L = o.wide ? 360 : 260, lx = o.left ? 60 : 52, ty = o.wide ? 44 : 40, rh = o.left ? 58 : o.wide ? 74 : 90, h = rh * R, W = lx + L + 16, H = ty + h + 14;
   const ws = top.map((t) => (o.wide ? 1 : Math.max(56, (t / total) * L))), k = L / ws.reduce((a, b) => a + b, 0), fs = o.wide ? 23 : 20;
   const say = (n: number) => (o.wide ? n.toLocaleString("en-US") : String(n));
+  const FILL = [["#a9c6f0", "#b4dea0"], ["#f6c9a8", "#f3e09a"]];
   let s = card(W, H), x = lx;
   top.forEach((t, i) => {
     const w = ws[i] * k;
-    s += `<rect x="${f2(x)}" y="${ty}" width="${f2(w)}" height="${h}" fill="${i % 2 ? "#b4dea0" : "#a9c6f0"}" ${S2}/>` + (o.askTop === i ? ask(x + w / 2, ty - 19, 14) : txt(x + w / 2, ty - 13, say(t), fs));
-    if (!o.blank) s += show[i] === null ? ask(x + w / 2, ty + h / 2) : txt(x + w / 2, ty + h / 2 + 8, say(show[i]!), fs);
+    rows.forEach((_, r) => {
+      const y = ty + r * rh, v = show[r * top.length + i];
+      s += `<rect x="${f2(x)}" y="${y}" width="${f2(w)}" height="${rh}" fill="${FILL[r % 2][i % 2]}" ${S2}/>`;
+      if (!o.blank) s += v === null ? ask(x + w / 2, y + rh / 2) : txt(x + w / 2, y + rh / 2 + 8, say(v!), fs);
+    });
+    s += o.askTop === i ? ask(x + w / 2, ty - 19, 14) : txt(x + w / 2, ty - 13, say(t), fs);
     x += w;
   });
-  s += `<rect x="${lx}" y="${ty}" width="${L}" height="${h}" fill="none" ${S}/>` + (o.askSide ? ask(lx - 20, ty + h / 2) : txt(lx - 12, ty + h / 2 + 8, side, o.wide ? 26 : 20, INK, "end"));
+  s += `<rect x="${lx}" y="${ty}" width="${L}" height="${h}" fill="none" ${S}/>`;
+  if (o.left) o.left.forEach((v, r) => { const y = ty + r * rh + rh / 2; s += o.askLeft === r ? ask(lx - 22, y) : txt(lx - 10, y + 8, say(v), fs, INK, "end"); });
+  else s += o.askSide ? ask(lx - 20, ty + h / 2) : txt(lx - 12, ty + h / 2 + 8, side, o.wide ? 26 : 20, INK, "end");
   const tops = top.map((t, i) => (o.askTop === i ? "a question mark" : say(t))), inside = o.blank ? "nothing written inside" : `inside: ${show.map((v) => (v === null ? "a question mark" : say(v))).join(", ")}`;
+  if (o.left) return svg(W, H, `An area model ${tops.join(" + ")} wide and ${o.left.map((v, r) => (o.askLeft === r ? "a question mark" : say(v))).join(" + ")} tall; ${inside}.`, s);
   return svg(W, H, `An area model ${tops.join(" + ")} wide and ${o.askSide ? "a question mark" : side} tall; ${inside}.`, s);
 }
 
