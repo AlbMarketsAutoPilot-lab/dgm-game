@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.5.2",
+  "number": "2.5.2",
+  "name": "Subtract two numbers up to three digits: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtracting stories",
+      "text": "Subtract when a story takes some away, asks how many are left, how many more or fewer, or how many were got or sold between two amounts. \"How many more\" compares two amounts: subtract the smaller from the greater. If a sentence says one has more than another, the other has less: read who has more before you choose."
+    },
+    {
+      "heading": "Example",
+      "text": "A shelf had 805 jars and 368 were sold: 437 are left. Red read 912 pages and Blue 647: Red read 265 more. Kim has 530 shells, 94 more than Lou, so Lou has 436."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A factory made 324 water bottles. It shipped 236 of them. How many water bottles are left?",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "That is 1 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 324 − 236 = 88. Check: 88 + 236 = 324."
+            },
+            {
+              "option": "86",
+              "text": "That is 2 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 324 − 236 = 88. Check: 88 + 236 = 324."
+            },
+            {
+              "option": "112",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 324 − 236 = 88. Check: 88 + 236 = 324."
+            }
+          ],
+          "right": "88. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 324 − 236 = 88. Check: 88 + 236 = 324.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Hill School collected 135 cans and Elm School collected 203 cans. How many more cans did Elm School collect than Hill School?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "That is 1 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 203 − 135 = 68. Check: 68 + 135 = 203."
+            },
+            {
+              "option": "66",
+              "text": "That is 2 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 203 − 135 = 68. Check: 68 + 135 = 203."
+            },
+            {
+              "option": "65",
+              "text": "That is 3 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 203 − 135 = 68. Check: 68 + 135 = 203."
+            }
+          ],
+          "right": "68. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 203 − 135 = 68. Check: 68 + 135 = 203.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A toy store had 247 board games. After it got some more, it had 345 board games. How many board games did it get?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "That is 1 too little. It got the difference: 345 − 247 = 98."
+            },
+            {
+              "option": "96",
+              "text": "That is 2 too little. It got the difference: 345 − 247 = 98."
+            },
+            {
+              "option": "95",
+              "text": "That is 3 too little. It got the difference: 345 − 247 = 98."
+            }
+          ],
+          "right": "98. It got the difference: 345 − 247 = 98.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A toy store had 812 board games. After it sold some, it had 327 board games left. How many board games did it sell?",
+          "answer": "485",
+          "wrong": [
+            {
+              "option": "484",
+              "text": "That is 1 too little. It sold the difference: 812 − 327 = 485."
+            },
+            {
+              "option": "483",
+              "text": "That is 2 too little. It sold the difference: 812 − 327 = 485."
+            },
+            {
+              "option": "1,139",
+              "text": "That adds the two numbers; find the change, so subtract. It sold the difference: 812 − 327 = 485."
+            }
+          ],
+          "right": "485. It sold the difference: 812 − 327 = 485.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Elm School collected 125 cans. That is 98 more cans than Oak School collected. How many cans did Oak School collect?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "223",
+              "text": "The word \"more\" is about Elm School, not Oak School. Elm School collected more, so Oak School collected less: 125 − 98 = 27."
+            },
+            {
+              "option": "173",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Elm School collected more, so Oak School collected less: 125 − 98 = 27."
+            },
+            {
+              "option": "37",
+              "text": "After regrouping, the tens digit on top must be 1 less. Elm School collected more, so Oak School collected less: 125 − 98 = 27."
+            }
+          ],
+          "right": "27. Elm School collected more, so Oak School collected less: 125 − 98 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Hill School collected 812 bottle caps. Oak School collected 29 fewer bottle caps than Hill School. How many bottle caps did Oak School collect?",
+          "answer": "783",
+          "wrong": [
+            {
+              "option": "782",
+              "text": "That is 1 too little. Oak School collected 812 − 29 = 783."
+            },
+            {
+              "option": "781",
+              "text": "That is 2 too little. Oak School collected 812 − 29 = 783."
+            },
+            {
+              "option": "841",
+              "text": "\"Fewer\" means Oak School collected fewer: subtract. Oak School collected 812 − 29 = 783."
+            }
+          ],
+          "right": "783. Oak School collected 812 − 29 = 783.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

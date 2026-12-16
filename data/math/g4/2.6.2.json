@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.6.2",
+  "number": "2.6.2",
+  "name": "Subtract numbers up to six digits: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtracting stories to one million",
+      "text": "Subtract for what is left, for how many more or fewer, and for the change between a start and an end. With two amounts taken away, subtract both. When a story says one amount is more than another, the other is less: subtract. Line up the places and regroup where a top digit is smaller."
+    },
+    {
+      "heading": "Example",
+      "text": "A port had 503,260 boxes and shipped 187,945: 315,315 are left. River School has 84,210 cans, 12,640 more than Bay School, so Bay School has 71,570."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A factory made 10,246 water bottles. It shipped 5,747 of them. How many water bottles are left?",
+          "answer": "4,499",
+          "wrong": [
+            {
+              "option": "4,489",
+              "text": "That is 10 too little. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 10,246 − 5,747 = 4,499. Check: 4,499 + 5,747 = 10,246."
+            },
+            {
+              "option": "15,501",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 10,246 − 5,747 = 4,499. Check: 4,499 + 5,747 = 10,246."
+            },
+            {
+              "option": "4,509",
+              "text": "After regrouping, the tens digit on top must be 1 less. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 10,246 − 5,747 = 4,499. Check: 4,499 + 5,747 = 10,246."
+            }
+          ],
+          "right": "4,499. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 10,246 − 5,747 = 4,499. Check: 4,499 + 5,747 = 10,246.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Pine School collected 32,277 box tops and Elm School collected 23,904 box tops. How many fewer box tops did Elm School collect than Pine School?",
+          "answer": "8,373",
+          "wrong": [
+            {
+              "option": "8,363",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 32,277 − 23,904 = 8,373. Check: 8,373 + 23,904 = 32,277."
+            },
+            {
+              "option": "8,273",
+              "text": "Nothing is regrouped from the hundreds: the tens digit on top is big enough. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 32,277 − 23,904 = 8,373. Check: 8,373 + 23,904 = 32,277."
+            },
+            {
+              "option": "56,181",
+              "text": "That adds; to compare, subtract. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 32,277 − 23,904 = 8,373. Check: 8,373 + 23,904 = 32,277."
+            }
+          ],
+          "right": "8,373. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 32,277 − 23,904 = 8,373. Check: 8,373 + 23,904 = 32,277.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A book fair had 357,275 books. After it sold some, it had 271,786 books left. How many books did it sell?",
+          "answer": "85,489",
+          "wrong": [
+            {
+              "option": "75,489",
+              "text": "Nothing is regrouped from the ten thousands: the thousands digit on top is big enough. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 357,275 − 271,786 = 85,489. Check: 85,489 + 271,786 = 357,275."
+            },
+            {
+              "option": "85,389",
+              "text": "That is 100 too little. It sold the difference: 357,275 − 271,786 = 85,489."
+            },
+            {
+              "option": "629,061",
+              "text": "That adds the two numbers; find the change, so subtract. It sold the difference: 357,275 − 271,786 = 85,489."
+            }
+          ],
+          "right": "85,489. It sold the difference: 357,275 − 271,786 = 85,489.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A book fair had 365,382 books. After it got some more, it had 818,815 books. How many books did it get?",
+          "answer": "453,433",
+          "wrong": [
+            {
+              "option": "453,423",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 818,815 − 365,382 = 453,433. Check: 453,433 + 365,382 = 818,815."
+            },
+            {
+              "option": "1,184,197",
+              "text": "That adds the two numbers; find the change, so subtract. It got the difference: 818,815 − 365,382 = 453,433."
+            },
+            {
+              "option": "553,573",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 818,815 − 365,382 = 453,433. Check: 453,433 + 365,382 = 818,815."
+            }
+          ],
+          "right": "453,433. It got the difference: 818,815 − 365,382 = 453,433.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Oak School collected 748,852 cans. That is 50,872 more cans than Lake School collected. How many cans did Lake School collect?",
+          "answer": "697,980",
+          "wrong": [
+            {
+              "option": "697,970",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. Oak School collected more, so Lake School collected less: 748,852 − 50,872 = 697,980."
+            },
+            {
+              "option": "687,980",
+              "text": "Nothing is regrouped from the ten thousands: the thousands digit on top is big enough. Oak School collected more, so Lake School collected less: 748,852 − 50,872 = 697,980."
+            },
+            {
+              "option": "696,980",
+              "text": "That is 1,000 too little. Oak School collected more, so Lake School collected less: 748,852 − 50,872 = 697,980."
+            }
+          ],
+          "right": "697,980. Oak School collected more, so Lake School collected less: 748,852 − 50,872 = 697,980.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store had 995,080 pencils. It sold 31,539 pencils in May and 78,130 pencils in June. How many pencils are left?",
+          "answer": "885,411",
+          "wrong": [
+            {
+              "option": "884,411",
+              "text": "That is 1,000 too little. 995,080 − 31,539 = 963,541, then 963,541 − 78,130 = 885,411."
+            },
+            {
+              "option": "963,541",
+              "text": "That leaves out the pencils sold in June. 995,080 − 31,539 = 963,541, then 963,541 − 78,130 = 885,411."
+            },
+            {
+              "option": "916,950",
+              "text": "That leaves out the pencils sold in May. 995,080 − 31,539 = 963,541, then 963,541 − 78,130 = 885,411."
+            }
+          ],
+          "right": "885,411. 995,080 − 31,539 = 963,541, then 963,541 − 78,130 = 885,411.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

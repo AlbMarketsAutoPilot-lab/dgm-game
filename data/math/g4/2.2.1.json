@@ -1,0 +1,152 @@
+{
+  "id": "g4-2.2.1",
+  "number": "2.2.1",
+  "name": "Estimate sums: up to six digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate sums",
+      "text": "To estimate a sum, round each number to the place you are told, then add the rounded numbers. Look at the digit to the right of that place: 5 or more rounds up, less than 5 rounds down. When both numbers are rounded down, the exact sum is more than the estimate; when both are rounded up, it is less. An answer is reasonable when it is close to the estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "Round to the nearest thousand: 53,817 becomes 54,000 and 21,264 becomes 21,000, so the estimate is 75,000. 412,730 and 208,451 round to 410,000 and 210,000 at the nearest ten thousand: about 620,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest thousand to estimate 66,436 + 10,246. What is the estimate?",
+          "answer": "76,000",
+          "wrong": [
+            {
+              "option": "75,000",
+              "text": "That is 1,000 too little. 66,436 rounds down to 66,000 and 10,246 rounds down to 10,000: 66,000 + 10,000 = 76,000."
+            },
+            {
+              "option": "74,000",
+              "text": "That is 2,000 too little. 66,436 rounds down to 66,000 and 10,246 rounds down to 10,000: 66,000 + 10,000 = 76,000."
+            },
+            {
+              "option": "77,000",
+              "text": "66,436 rounds to 66,000, not 67,000. 66,436 rounds down to 66,000 and 10,246 rounds down to 10,000: 66,000 + 10,000 = 76,000."
+            }
+          ],
+          "right": "76,000. 66,436 rounds down to 66,000 and 10,246 rounds down to 10,000: 66,000 + 10,000 = 76,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest ten thousand to estimate 57,470 + 98,294. What is the estimate?",
+          "answer": "160,000",
+          "wrong": [
+            {
+              "option": "150,000",
+              "text": "57,470 rounds to 60,000, not 50,000. 57,470 rounds up to 60,000 and 98,294 rounds up to 100,000: 60,000 + 100,000 = 160,000."
+            },
+            {
+              "option": "200,000",
+              "text": "That rounds to the nearest hundred thousand. 57,470 rounds up to 60,000 and 98,294 rounds up to 100,000: 60,000 + 100,000 = 160,000."
+            },
+            {
+              "option": "170,000",
+              "text": "That is 10,000 too much. 57,470 rounds up to 60,000 and 98,294 rounds up to 100,000: 60,000 + 100,000 = 160,000."
+            }
+          ],
+          "right": "160,000. 57,470 rounds up to 60,000 and 98,294 rounds up to 100,000: 60,000 + 100,000 = 160,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round each number to the nearest ten thousand to estimate 483,217 + 509,744. What is the estimate?",
+          "answer": "990,000",
+          "wrong": [
+            {
+              "option": "980,000",
+              "text": "509,744 rounds to 510,000, not 500,000. 483,217 rounds down to 480,000 and 509,744 rounds up to 510,000: 480,000 + 510,000 = 990,000."
+            },
+            {
+              "option": "970,000",
+              "text": "That is 20,000 too little. 483,217 rounds down to 480,000 and 509,744 rounds up to 510,000: 480,000 + 510,000 = 990,000."
+            },
+            {
+              "option": "960,000",
+              "text": "That is 30,000 too little. 483,217 rounds down to 480,000 and 509,744 rounds up to 510,000: 480,000 + 510,000 = 990,000."
+            }
+          ],
+          "right": "990,000. 483,217 rounds down to 480,000 and 509,744 rounds up to 510,000: 480,000 + 510,000 = 990,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is about 100,000 when each number is rounded to the nearest thousand?",
+          "answer": "53,990 + 46,337",
+          "wrong": [
+            {
+              "option": "53,990 + 45,337",
+              "text": "53,990 + 45,337 is about 99,000: 53,990 rounds up to 54,000 and 45,337 rounds down to 45,000: 54,000 + 45,000 = 99,000."
+            },
+            {
+              "option": "52,990 + 46,337",
+              "text": "52,990 + 46,337 is about 99,000: 52,990 rounds up to 53,000 and 46,337 rounds down to 46,000: 53,000 + 46,000 = 99,000."
+            },
+            {
+              "option": "53,990 + 47,337",
+              "text": "53,990 + 47,337 is about 101,000: 53,990 rounds up to 54,000 and 47,337 rounds down to 47,000: 54,000 + 47,000 = 101,000."
+            }
+          ],
+          "right": "53,990 + 46,337. 53,990 rounds up to 54,000 and 46,337 rounds down to 46,000: 54,000 + 46,000 = 100,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei rounds each number to the nearest thousand to estimate 79,039 + 27,178. Is the exact sum more or less than the estimate?",
+          "answer": "More: both numbers were rounded down",
+          "wrong": [
+            {
+              "option": "Less: both numbers were rounded up",
+              "text": "Look at which way each number was rounded. 79,039 rounds down to 79,000 and 27,178 rounds down to 27,000, so the estimate 106,000 is less than the exact sum, 106,217."
+            },
+            {
+              "option": "Less: both numbers were rounded down",
+              "text": "Look at which way each number was rounded. 79,039 rounds down to 79,000 and 27,178 rounds down to 27,000, so the estimate 106,000 is less than the exact sum, 106,217."
+            },
+            {
+              "option": "More: both numbers were rounded up",
+              "text": "The reason is wrong. 79,039 rounds down to 79,000 and 27,178 rounds down to 27,000, so the estimate 106,000 is less than the exact sum, 106,217."
+            }
+          ],
+          "right": "More: both numbers were rounded down. 79,039 rounds down to 79,000 and 27,178 rounds down to 27,000, so the estimate 106,000 is less than the exact sum, 106,217."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says 237,943 + 390,998 = 628,941. Round each number to the nearest ten thousand to check. Is Tao's answer reasonable?",
+          "answer": "Yes: the estimate is 630,000",
+          "wrong": [
+            {
+              "option": "No: the estimate is 630,000",
+              "text": "Compare 628,941 with the estimate. 237,943 rounds up to 240,000 and 390,998 rounds down to 390,000: 240,000 + 390,000 = 630,000. 628,941 is close to 630,000."
+            },
+            {
+              "option": "Yes: the estimate is 600,000",
+              "text": "Round each number to the nearest ten thousand. 237,943 rounds up to 240,000 and 390,998 rounds down to 390,000: 240,000 + 390,000 = 630,000. 628,941 is close to 630,000."
+            },
+            {
+              "option": "No: the estimate is 600,000",
+              "text": "Round each number to the nearest ten thousand, then compare. 237,943 rounds up to 240,000 and 390,998 rounds down to 390,000: 240,000 + 390,000 = 630,000. 628,941 is close to 630,000."
+            }
+          ],
+          "right": "Yes: the estimate is 630,000. 237,943 rounds up to 240,000 and 390,998 rounds down to 390,000: 240,000 + 390,000 = 630,000. 628,941 is close to 630,000."
+        }
+      ]
+    }
+  ]
+}

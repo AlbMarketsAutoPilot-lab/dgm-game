@@ -1055,7 +1055,26 @@
   probe allows answers to 1,000,000 for Grade 4 and reads numbers with commas; its intro check (and the test's) matches
   whole numbers only. No measurement units, so no Metric and US versions. Open point: at 360 × 640, a long question
   with four one-line answers leaves a table small (1.4.2 "Which In number has the wrong Out?", 1.5.1 "Is … right?").
-- **The next session** (Grade 4 Topic 2, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 2 "Fluently Add and Subtract Multi-Digit Whole Numbers" (M9, 16 Dec 2026), 22 chapters, 2.1.1 to
+  2.8.3, none created (the "Also consider" items are 2.1.2, 2.1.3, 2.2.3, 2.2.4, 2.4.4, 2.6.3 and 2.8.3):** one file,
+  `src/math/g4/t02.ts`; `checkT2` in `test/math-g4.test.ts` works every answer out again with its own reader of sums and
+  differences (with ( ), n and blanks), rounding, the box digits tried one by one, and one pattern per story sentence.
+  Grade 3 Topics 8, 9 and 11 already name the properties, use compensation, add and subtract within 1,000, find missing
+  digits and estimate to the nearest ten or hundred. Topic 2 goes further (4.NBT.B.4, 4.NBT.A.3, 4.OA.A.3): numbers to
+  one million with commas; friendly pairs of whole thousands, compensation and "give and take" on five-digit numbers;
+  the properties in equations with a blank, which equation shows a property, why they fail for subtraction, and taking
+  away two numbers as taking away their sum; the three-digit chapters in Grade 4 forms only (sums past 1,000, n first
+  or in the middle, the same change to both numbers, b − c first, the smaller or greater number from a difference, which
+  addition checks a subtraction), since the test found "What is # − #?" and "Which subtraction has a difference of #?"
+  with three-digit numbers in Grade 3; estimates to the nearest thousand or ten thousand (which sum or difference has an
+  estimate, whether the exact answer is more or less and why, whether an answer is reasonable, how many more a goal
+  needs); the column method with every carry and regrouping, a child's sum or difference with its slip named, three
+  addends; one and two missing digits; subtraction across zeros (also by taking 1 from both numbers); multi-step,
+  comparison ("more" when the unknown is the smaller number) and equation stories with n. Grade 4's own story sentences
+  (a stadium, a museum, a website, a bridge, a zoo, a park, schools collecting cans, a factory, a store, a book fair).
+  The introductions' sums and differences are kept out of the questions by the generators themselves (`BAN`, read from
+  the introductions). No measurement units, so no Metric and US versions; no new picture kind.
+- **The next session** (Grade 4 Topic 3, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

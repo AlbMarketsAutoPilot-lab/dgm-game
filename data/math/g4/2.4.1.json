@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.4.1",
+  "number": "2.4.1",
+  "name": "Add numbers up to six digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add greater numbers",
+      "text": "Line up the places from the ones; a shorter number gets no digits on its left. Add place by place from the ones, carrying 1 when a place makes 10 or more, also into the thousands, ten thousands and hundred thousands. Write the commas in the sum. To find a missing part, subtract the part you know from the sum. To check, estimate first."
+    },
+    {
+      "heading": "Example",
+      "text": "Four hundred sixty-eight thousand, five hundred seventy-nine plus three hundred twenty-five thousand, eight hundred forty-six is 794,425: every place carries a 1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 57,470 + 9,829?",
+          "answer": "67,299",
+          "wrong": [
+            {
+              "option": "56,299",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 57,470 + 9,829 = 67,299."
+            },
+            {
+              "option": "66,299",
+              "text": "The 1 carried into the thousands place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 57,470 + 9,829 = 67,299."
+            },
+            {
+              "option": "67,309",
+              "text": "The ones make less than 10, so no 1 is carried into the tens. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 57,470 + 9,829 = 67,299."
+            }
+          ],
+          "right": "67,299. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 57,470 + 9,829 = 67,299.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 97,154 + 35,299?",
+          "answer": "132,453",
+          "wrong": [
+            {
+              "option": "22,343",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 97,154 + 35,299 = 132,453."
+            },
+            {
+              "option": "132,443",
+              "text": "The 1 carried into the tens place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 97,154 + 35,299 = 132,453."
+            },
+            {
+              "option": "132,353",
+              "text": "The 1 carried into the hundreds place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 97,154 + 35,299 = 132,453."
+            }
+          ],
+          "right": "132,453. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 97,154 + 35,299 = 132,453.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 651,554 + 74,866?",
+          "answer": "726,420",
+          "wrong": [
+            {
+              "option": "625,310",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 651,554 + 74,866 = 726,420."
+            },
+            {
+              "option": "726,410",
+              "text": "The 1 carried into the tens place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 651,554 + 74,866 = 726,420."
+            },
+            {
+              "option": "726,320",
+              "text": "The 1 carried into the hundreds place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 651,554 + 74,866 = 726,420."
+            }
+          ],
+          "right": "726,420. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 651,554 + 74,866 = 726,420.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? 483,217 + ___ = 582,751",
+          "answer": "99,534",
+          "wrong": [
+            {
+              "option": "99,434",
+              "text": "Nothing is regrouped from the hundreds: the tens digit on top is big enough. The blank is the missing part: 582,751 − 483,217 = 99,534. Check: 483,217 + 99,534 = 582,751."
+            },
+            {
+              "option": "98,534",
+              "text": "Nothing is regrouped from the thousands: the hundreds digit on top is big enough. The blank is the missing part: 582,751 − 483,217 = 99,534. Check: 483,217 + 99,534 = 582,751."
+            },
+            {
+              "option": "1,065,968",
+              "text": "That adds; the blank is a part of 582,751, so subtract. The blank is the missing part: 582,751 − 483,217 = 99,534. Check: 483,217 + 99,534 = 582,751."
+            }
+          ],
+          "right": "99,534. The blank is the missing part: 582,751 − 483,217 = 99,534. Check: 483,217 + 99,534 = 582,751.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 357,275 + 271,786?",
+          "answer": "629,061",
+          "wrong": [
+            {
+              "option": "528,951",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 357,275 + 271,786 = 629,061."
+            },
+            {
+              "option": "629,051",
+              "text": "The 1 carried into the tens place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 357,275 + 271,786 = 629,061."
+            },
+            {
+              "option": "639,061",
+              "text": "The thousands make less than 10, so no 1 is carried into the ten thousands. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 357,275 + 271,786 = 629,061."
+            }
+          ],
+          "right": "629,061. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 357,275 + 271,786 = 629,061.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea adds 138,456 + 484,643 and gets 613,099. Lea forgot to carry a 1. What is the right sum?",
+          "answer": "623,099",
+          "wrong": [
+            {
+              "option": "613,099",
+              "text": "That is Lea's sum: the 1 carried into the ten thousands place is missing. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 138,456 + 484,643 = 623,099."
+            },
+            {
+              "option": "512,099",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 138,456 + 484,643 = 623,099."
+            },
+            {
+              "option": "622,099",
+              "text": "The 1 carried into the thousands place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 138,456 + 484,643 = 623,099."
+            }
+          ],
+          "right": "623,099. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 138,456 + 484,643 = 623,099.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

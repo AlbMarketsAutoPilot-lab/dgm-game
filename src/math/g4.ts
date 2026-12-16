@@ -8,5 +8,6 @@
 // several Topics use is in g4/shared.ts.
 import type { GkChapter } from "./gk";
 import { CHAPTERS as T1 } from "./g4/t01";
+import { CHAPTERS as T2 } from "./g4/t02";
 
-export const G4: GkChapter[] = [...T1];
+export const G4: GkChapter[] = [...T1, ...T2];

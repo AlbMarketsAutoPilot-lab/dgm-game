@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.3.1",
+  "number": "2.3.1",
+  "name": "Add two numbers up to three digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add three-digit numbers",
+      "text": "Line up the ones, tens and hundreds. Add the ones first. When a place makes 10 or more, write the ones digit and carry 1 to the next place. Ten hundreds make one thousand, so the sum of two three-digit numbers can have four digits: write a comma after the thousands. To find a missing part of a sum, subtract the part you know. When n minus a number is another number, n is their sum."
+    },
+    {
+      "heading": "Example",
+      "text": "Eight hundred sixty-seven plus five hundred seventy-eight: 7 and 8 make 15, write 5, carry 1. 1, 6 and 7 make 14, write 4, carry 1. 1, 8 and 5 make 14 hundreds: 1,445."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 574 + 982?",
+          "answer": "1,556",
+          "wrong": [
+            {
+              "option": "456",
+              "text": "The carried 1s were left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 574 + 982 = 1,556."
+            },
+            {
+              "option": "1,456",
+              "text": "The 1 carried into the hundreds place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 574 + 982 = 1,556."
+            },
+            {
+              "option": "556",
+              "text": "The 1 carried into the thousands place was left out. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 574 + 982 = 1,556."
+            }
+          ],
+          "right": "1,556. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 574 + 982 = 1,556.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 971 + 352?",
+          "answer": "1,323",
+          "wrong": [
+            {
+              "option": "1,333",
+              "text": "The ones make less than 10, so no 1 is carried into the tens. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 971 + 352 = 1,323."
+            },
+            {
+              "option": "1,343",
+              "text": "That is 20 too much. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 971 + 352 = 1,323."
+            },
+            {
+              "option": "1,353",
+              "text": "That is 30 too much. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 971 + 352 = 1,323."
+            }
+          ],
+          "right": "1,323. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 971 + 352 = 1,323.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? 483 + ___ = 1,478",
+          "answer": "995",
+          "wrong": [
+            {
+              "option": "985",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. The blank is the missing part: 1,478 − 483 = 995. Check: 483 + 995 = 1,478."
+            },
+            {
+              "option": "994",
+              "text": "That is 1 too little. The blank is the missing part: 1,478 − 483 = 995. Check: 483 + 995 = 1,478."
+            },
+            {
+              "option": "1,961",
+              "text": "That adds; the blank is a part of 1,478, so subtract. The blank is the missing part: 1,478 − 483 = 995. Check: 483 + 995 = 1,478."
+            }
+          ],
+          "right": "995. The blank is the missing part: 1,478 − 483 = 995. Check: 483 + 995 = 1,478.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition has a sum of 1,048?",
+          "answer": "509 + 539",
+          "wrong": [
+            {
+              "option": "590 + 539",
+              "text": "590 + 539 = 1,129, not 1,048."
+            },
+            {
+              "option": "509 + 549",
+              "text": "509 + 549 = 1,058, not 1,048."
+            },
+            {
+              "option": "509 + 529",
+              "text": "509 + 529 = 1,038, not 1,048."
+            }
+          ],
+          "right": "509 + 539. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 509 + 539 = 1,048.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "n − 790 = 357. What is n?",
+          "answer": "1,147",
+          "wrong": [
+            {
+              "option": "1,157",
+              "text": "The ones make less than 10, so no 1 is carried into the tens. n is the number you start with: add back what was taken away, 357 + 790 = 1,147. Check: 1,147 − 790 = 357."
+            },
+            {
+              "option": "1,167",
+              "text": "That is 20 too much. n is the number you start with: add back what was taken away, 357 + 790 = 1,147. Check: 1,147 − 790 = 357."
+            },
+            {
+              "option": "1,177",
+              "text": "That is 30 too much. n is the number you start with: add back what was taken away, 357 + 790 = 1,147. Check: 1,147 − 790 = 357."
+            }
+          ],
+          "right": "1,147. n is the number you start with: add back what was taken away, 357 + 790 = 1,147. Check: 1,147 − 790 = 357.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao adds 484 + 631 and gets 115. Tao forgot to carry a 1. What is the right sum?",
+          "answer": "1,115",
+          "wrong": [
+            {
+              "option": "115",
+              "text": "That is Tao's sum: the 1 carried into the thousands place is missing. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 484 + 631 = 1,115."
+            },
+            {
+              "option": "1,125",
+              "text": "The ones make less than 10, so no 1 is carried into the tens. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 484 + 631 = 1,115."
+            },
+            {
+              "option": "1,135",
+              "text": "That is 20 too much. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 484 + 631 = 1,115."
+            }
+          ],
+          "right": "1,115. Line up the places and add from the ones; carry 1 when a place makes 10 or more: 484 + 631 = 1,115.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

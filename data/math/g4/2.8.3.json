@@ -1,0 +1,152 @@
+{
+  "id": "g4-2.8.3",
+  "number": "2.8.3",
+  "name": "Use equations to solve addition and subtraction word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use equations",
+      "text": "An equation can show a story: n stands for the unknown number. Write the story in order: what there was, what changed, what there is now. Got more: start + n = end. Gave away: start − n = end, or n − given = left when n is the start. More than another: n + difference = greater. To solve, find n with the opposite operation, then check it in the story."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop had 3,750 plates and got n more; now it has 6,125: 3,750 + n = 6,125, so n is 6,125 minus 3,750, 2,375. Check: 3,750 + 2,375 = 6,125."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bookstore had 9,829 comic books. It got n more comic books. Now it has 57,470 comic books. Which equation can you use to find n?",
+          "answer": "9,829 + n = 57,470",
+          "wrong": [
+            {
+              "option": "n − 9,829 = 57,470",
+              "text": "That says n is the start and 9,829 was taken away. It had 9,829, got n and now has 57,470: 9,829 + n = 57,470, so n = 57,470 − 9,829 = 47,641."
+            },
+            {
+              "option": "9,829 + 57,470 = n",
+              "text": "57,470 is already the total after it got n. It had 9,829, got n and now has 57,470: 9,829 + n = 57,470, so n = 57,470 − 9,829 = 47,641."
+            },
+            {
+              "option": "57,470 + n = 9,829",
+              "text": "It had 9,829 at the start, not 57,470. It had 9,829, got n and now has 57,470: 9,829 + n = 57,470, so n = 57,470 − 9,829 = 47,641."
+            }
+          ],
+          "right": "9,829 + n = 57,470. It had 9,829, got n and now has 57,470: 9,829 + n = 57,470, so n = 57,470 − 9,829 = 47,641."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana had n stickers. Ana gave away 99,534 stickers and has 50,974 left. Which equation can you use to find n?",
+          "answer": "n − 99,534 = 50,974",
+          "wrong": [
+            {
+              "option": "99,534 − n = 50,974",
+              "text": "That starts with 99,534, but 99,534 is what Ana gave away. Ana started with n and gave away 99,534: n − 99,534 = 50,974, so n = 50,974 + 99,534 = 150,508."
+            },
+            {
+              "option": "n = 99,534 − 50,974",
+              "text": "The stickers left and the stickers given away make the start together. Ana started with n and gave away 99,534: n − 99,534 = 50,974, so n = 50,974 + 99,534 = 150,508."
+            },
+            {
+              "option": "n + 50,974 = 99,534",
+              "text": "That adds to the stickers left; Ana gave stickers away. Ana started with n and gave away 99,534: n − 99,534 = 50,974, so n = 50,974 + 99,534 = 150,508."
+            }
+          ],
+          "right": "n − 99,534 = 50,974. Ana started with n and gave away 99,534: n − 99,534 = 50,974, so n = 50,974 + 99,534 = 150,508."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A book fair had 3,572 books. It got n more books. Now it has 79,039 books. Use the equation 3,572 + n = 79,039 to find n. What is n?",
+          "answer": "75,467",
+          "wrong": [
+            {
+              "option": "74,467",
+              "text": "That is 1,000 too little. It had 3,572, got n and now has 79,039: 3,572 + n = 79,039, so n = 79,039 − 3,572 = 75,467."
+            },
+            {
+              "option": "82,611",
+              "text": "Here n is a part, so subtract. It had 3,572, got n and now has 79,039: 3,572 + n = 79,039, so n = 79,039 − 3,572 = 75,467."
+            },
+            {
+              "option": "76,467",
+              "text": "That is 1,000 too much. It had 3,572, got n and now has 79,039: 3,572 + n = 79,039, so n = 79,039 − 3,572 = 75,467."
+            }
+          ],
+          "right": "75,467. It had 3,572, got n and now has 79,039: 3,572 + n = 79,039, so n = 79,039 − 3,572 = 75,467.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden center had 138,456 seed packets. It sold n seed packets and has 48,464 seed packets left. Use the equation 138,456 − n = 48,464 to find n. What is n?",
+          "answer": "89,992",
+          "wrong": [
+            {
+              "option": "186,920",
+              "text": "Here n is a part, so subtract. It had 138,456 and sold n: 138,456 − n = 48,464, so n = 138,456 − 48,464 = 89,992."
+            },
+            {
+              "option": "90,992",
+              "text": "That is 1,000 too much. It had 138,456 and sold n: 138,456 − n = 48,464, so n = 138,456 − 48,464 = 89,992."
+            },
+            {
+              "option": "90,092",
+              "text": "That is 100 too much. It had 138,456 and sold n: 138,456 − n = 48,464, so n = 138,456 − 48,464 = 89,992."
+            }
+          ],
+          "right": "89,992. It had 138,456 and sold n: 138,456 − n = 48,464, so n = 138,456 − 48,464 = 89,992.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Oak School collected 818,815 cans. That is 36,538 more cans than Lake School collected. Lake School collected n cans. Which equation can you use to find n?",
+          "answer": "n + 36,538 = 818,815",
+          "wrong": [
+            {
+              "option": "818,815 + 36,538 = n",
+              "text": "\"More\" is about Oak School: Lake School collected fewer, so n is less than 818,815. Lake School collected 36,538 fewer than Oak School: n + 36,538 = 818,815, so n = 818,815 − 36,538 = 782,277."
+            },
+            {
+              "option": "n − 36,538 = 818,815",
+              "text": "That makes n more than 818,815, but Lake School collected fewer. Lake School collected 36,538 fewer than Oak School: n + 36,538 = 818,815, so n = 818,815 − 36,538 = 782,277."
+            },
+            {
+              "option": "36,538 − n = 818,815",
+              "text": "36,538 is only the difference, not the start. Lake School collected 36,538 fewer than Oak School: n + 36,538 = 818,815, so n = 818,815 − 36,538 = 782,277."
+            }
+          ],
+          "right": "n + 36,538 = 818,815. Lake School collected 36,538 fewer than Oak School: n + 36,538 = 818,815, so n = 818,815 − 36,538 = 782,277."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pine School collected 748,852 cans. That is 50,872 more cans than Elm School collected. Elm School collected n cans. Use the equation n + 50,872 = 748,852 to find n. What is n?",
+          "answer": "697,980",
+          "wrong": [
+            {
+              "option": "696,980",
+              "text": "That is 1,000 too little. Elm School collected 50,872 fewer than Pine School: n + 50,872 = 748,852, so n = 748,852 − 50,872 = 697,980."
+            },
+            {
+              "option": "695,980",
+              "text": "That is 2,000 too little. Elm School collected 50,872 fewer than Pine School: n + 50,872 = 748,852, so n = 748,852 − 50,872 = 697,980."
+            },
+            {
+              "option": "799,724",
+              "text": "Here n is a part, so subtract. Elm School collected 50,872 fewer than Pine School: n + 50,872 = 748,852, so n = 748,852 − 50,872 = 697,980."
+            }
+          ],
+          "right": "697,980. Elm School collected 50,872 fewer than Pine School: n + 50,872 = 748,852, so n = 748,852 − 50,872 = 697,980.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

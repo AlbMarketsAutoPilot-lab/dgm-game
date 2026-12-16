@@ -1,0 +1,154 @@
+{
+  "id": "g4-2.5.1",
+  "number": "2.5.1",
+  "name": "Subtract two numbers up to three digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract three-digit numbers",
+      "text": "Line up the places and subtract from the ones. When a top digit is smaller, regroup: take 1 from the next place, which becomes 1 less, and add 10 to this place. Never take the smaller digit from the bigger one when the smaller is on top. To check, add the difference and the number taken away: you get the first number. To take away two numbers, subtract one, then the other."
+    },
+    {
+      "heading": "Example",
+      "text": "Nine hundred twelve minus five hundred sixty-seven: regroup a ten, 12 minus 7 is 5; regroup a hundred, 10 minus 6 is 4; 8 minus 5 is 3: 345. Check: 345 and 567 make 912."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The difference of two numbers is 83. The greater number is 322. What is the smaller number?",
+          "answer": "239",
+          "wrong": [
+            {
+              "option": "238",
+              "text": "That is 1 too little. Take the difference away from the greater number: 322 − 83 = 239. Check: 322 − 239 = 83."
+            },
+            {
+              "option": "237",
+              "text": "That is 2 too little. Take the difference away from the greater number: 322 − 83 = 239. Check: 322 − 239 = 83."
+            },
+            {
+              "option": "405",
+              "text": "That adds; the smaller number is less than 322. Take the difference away from the greater number: 322 − 83 = 239. Check: 322 − 239 = 83."
+            }
+          ],
+          "right": "239. Take the difference away from the greater number: 322 − 83 = 239. Check: 322 − 239 = 83.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "203 − 135 = 68. Which addition checks the answer?",
+          "answer": "68 + 135 = 203",
+          "wrong": [
+            {
+              "option": "68 + 203 = 135",
+              "text": "68 + 203 is 271, not 135. Add the difference and the number taken away: you must get back 203."
+            },
+            {
+              "option": "203 + 135 = 68",
+              "text": "203 + 135 is 338, not 68. Add the difference and the number taken away: you must get back 203."
+            },
+            {
+              "option": "68 + 135 = 303",
+              "text": "68 + 135 is 203, not 303. Add the difference and the number taken away: you must get back 203."
+            }
+          ],
+          "right": "68 + 135 = 203. Add the difference and the number taken away: you must get back 203."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao subtracts 345 − 247 and gets 102. Tao took the smaller digit from the bigger one in each place. What is the right difference?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "102",
+              "text": "That is Tao's answer. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 345 − 247 = 98. Check: 98 + 247 = 345."
+            },
+            {
+              "option": "108",
+              "text": "After regrouping, the tens digit on top must be 1 less. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 345 − 247 = 98. Check: 98 + 247 = 345."
+            },
+            {
+              "option": "198",
+              "text": "After regrouping, the hundreds digit on top must be 1 less. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 345 − 247 = 98. Check: 98 + 247 = 345."
+            }
+          ],
+          "right": "98. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 345 − 247 = 98. Check: 98 + 247 = 345.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The difference of two numbers is 88. The smaller number is 485. What is the greater number?",
+          "answer": "573",
+          "wrong": [
+            {
+              "option": "397",
+              "text": "That subtracts; the greater number is more than 485. The greater number is the smaller one and the difference together: 485 + 88 = 573."
+            },
+            {
+              "option": "463",
+              "text": "The carried 1s were left out. The greater number is the smaller one and the difference together: 485 + 88 = 573."
+            },
+            {
+              "option": "574",
+              "text": "That is 1 too much. The greater number is the smaller one and the difference together: 485 + 88 = 573."
+            }
+          ],
+          "right": "573. The greater number is the smaller one and the difference together: 485 + 88 = 573.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 717 − 156 − 84?",
+          "answer": "477",
+          "wrong": [
+            {
+              "option": "467",
+              "text": "That is 10 too little. Take away one number, then the other: 717 − 156 = 561, then 561 − 84 = 477. Or take away their sum, 240."
+            },
+            {
+              "option": "476",
+              "text": "That is 1 too little. Take away one number, then the other: 717 − 156 = 561, then 561 − 84 = 477. Or take away their sum, 240."
+            },
+            {
+              "option": "475",
+              "text": "That is 2 too little. Take away one number, then the other: 717 − 156 = 561, then 561 − 84 = 477. Or take away their sum, 240."
+            }
+          ],
+          "right": "477. Take away one number, then the other: 717 − 156 = 561, then 561 − 84 = 477. Or take away their sum, 240.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "814 − n = 145. What is n?",
+          "answer": "669",
+          "wrong": [
+            {
+              "option": "959",
+              "text": "That adds; n is a part of 814, so subtract. n is the part taken away: 814 − 145 = 669. Check: 814 − 669 = 145."
+            },
+            {
+              "option": "731",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. n is the part taken away: 814 − 145 = 669. Check: 814 − 669 = 145."
+            },
+            {
+              "option": "679",
+              "text": "After regrouping, the tens digit on top must be 1 less. n is the part taken away: 814 − 145 = 669. Check: 814 − 669 = 145."
+            }
+          ],
+          "right": "669. n is the part taken away: 814 − 145 = 669. Check: 814 − 669 = 145.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

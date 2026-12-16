@@ -1,0 +1,153 @@
+{
+  "id": "g4-2.4.4",
+  "number": "2.4.4",
+  "name": "Addition: find the missing digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing digits in a sum",
+      "text": "Work in the place of the box. Add the digits you see in that place, with the 1 carried from the place to its right. The sum's digit is the ones digit of that total. For a box in a number you add, find the digit that makes the total end in the sum's digit; do not forget the carried 1. Then check the whole addition. With two boxes, find each one in its own place."
+    },
+    {
+      "heading": "Example",
+      "text": "1□,467 + 2,385 = 16,852: in the hundreds, 1 carried, the box and 3 must end in 8, so the box is 4. Check: 14,467 + 2,385 = 16,852."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What digit goes in the box? 98,□94 + 97,154 = 195,448",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Count the 1 carried into the hundreds place. With 3, 98,394 + 97,154 = 195,548, not 195,448."
+            },
+            {
+              "option": "1",
+              "text": "With 1, 98,194 + 97,154 = 195,348, not 195,448."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 98,494 + 97,154 = 195,648, not 195,448."
+            }
+          ],
+          "right": "2. 98,294 + 97,154 = 195,448.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What digit goes in the box? 65,155 + 74,866 = 140,0□1",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Count the 1 carried into the tens place. With 1, 65,155 + 74,866 = 140,021, not 140,011."
+            },
+            {
+              "option": "3",
+              "text": "With 3, 65,155 + 74,866 = 140,021, not 140,031."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 65,155 + 74,866 = 140,021, not 140,041."
+            }
+          ],
+          "right": "2. 65,155 + 74,866 = 140,021.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digit goes in the box? 99,534 + 50,□74 = 150,508",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "Count the 1 carried into the hundreds place. With 0, 99,534 + 50,074 = 149,608, not 150,508."
+            },
+            {
+              "option": "8",
+              "text": "With 8, 99,534 + 50,874 = 150,408, not 150,508."
+            },
+            {
+              "option": "1",
+              "text": "With 1, 99,534 + 50,174 = 149,708, not 150,508."
+            }
+          ],
+          "right": "9. 99,534 + 50,974 = 150,508.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digit goes in the box? 322,771 + 239,□43 = 561,814",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Count the 1 carried into the hundreds place. With 1, 322,771 + 239,143 = 561,914, not 561,814."
+            },
+            {
+              "option": "9",
+              "text": "With 9, 322,771 + 239,943 = 562,714, not 561,814."
+            },
+            {
+              "option": "2",
+              "text": "With 2, 322,771 + 239,243 = 562,014, not 561,814."
+            }
+          ],
+          "right": "0. 322,771 + 239,043 = 561,814.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digits go in the boxes, from left to right? 54□,229 + 160,6□2 = 700,861",
+          "answer": "0 and 3",
+          "wrong": [
+            {
+              "option": "3 and 0",
+              "text": "With 3 and 0, 543,229 + 160,602 = 703,831, not 700,861."
+            },
+            {
+              "option": "0 and 4",
+              "text": "With 0 and 4, 540,229 + 160,642 = 700,871, not 700,861."
+            },
+            {
+              "option": "1 and 3",
+              "text": "With 1 and 3, 541,229 + 160,632 = 701,861, not 700,861."
+            }
+          ],
+          "right": "0 and 3. 540,229 + 160,632 = 700,861."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digits go in the boxes, from left to right? 455,□57 + 79,039 = 5□4,196",
+          "answer": "1 and 3",
+          "wrong": [
+            {
+              "option": "3 and 1",
+              "text": "With 3 and 1, 455,357 + 79,039 = 534,396, not 514,196."
+            },
+            {
+              "option": "1 and 2",
+              "text": "With 1 and 2, 455,157 + 79,039 = 534,196, not 524,196."
+            },
+            {
+              "option": "2 and 3",
+              "text": "With 2 and 3, 455,257 + 79,039 = 534,296, not 534,196."
+            }
+          ],
+          "right": "1 and 3. 455,157 + 79,039 = 534,196."
+        }
+      ]
+    }
+  ]
+}

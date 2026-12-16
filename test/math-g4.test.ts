@@ -140,9 +140,130 @@ function checkT1(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 2: an independent reader of sums and differences ----
+const fmt = (n: number) => n.toLocaleString("en-US");
+/** The value of "1,234 + (5,678 − 90)": numbers with commas, +, − and ( ). */
+const ev = (e: string): number => {
+  const t = e.match(/\d[\d,]*|[+−()]/g) ?? [];
+  expect(t.join(""), e).toBe(e.replace(/ /g, ""));
+  let i = 0;
+  const atom = (): number => { const x = t[i++]; if (x === "(") { const v = sum(); expect(t[i++]).toBe(")"); return v; } return N(x); };
+  const sum = (): number => { let v = atom(); while (t[i] === "+" || t[i] === "−") { const op = t[i++]; v = op === "+" ? v + atom() : v - atom(); } return v; };
+  const v = sum(); expect(i, e).toBe(t.length); return v;
+};
+const trueEq = (o: string) => { const s = o.split(" = "); return s.length === 2 && ev(s[0]) === ev(s[1]); };
+/** n (or the blank) in "L = R", where it stands once and only + and − are used. */
+const solve = (l: string, r: string) => { const f = (x: number) => ev(l.replace(/\bn\b|___/g, fmt(x))) - ev(r.replace(/\bn\b|___/g, fmt(x))); expect(`${l} ${r}`.match(/\bn\b|___/g)?.length).toBe(1); return f(0) / (f(0) - f(1)); };
+const estimate = (e: string, u: number) => ev(e.replace(/\d[\d,]*/g, (x) => fmt(round(N(x), u))));
+const sideOf = (s: string) => s.replace(/[()]/g, "");
+/** the property an addition equation shows: the same numbers in another order, or the same order grouped another way */
+const propOf = (eq: string) => {
+  const [l, r] = eq.split(" = "), tl = sideOf(l).split(" + "), tr = sideOf(r).split(" + ");
+  if (eq.includes("−") || [...tl].sort().join() !== [...tr].sort().join()) return null;
+  return tl.join() === tr.join() ? (l !== r ? "Associative property" : null) : "Commutative property";
+};
+/** "More: both numbers were rounded down", …: what rounding each number does to the estimate */
+const compWant = (a: number, b: number, op: string, u: number) => {
+  const up = (x: number) => round(x, u) > x;
+  if (op === "+") { expect(up(a), `${a} ${b}`).toBe(up(b)); return up(a) ? "Less: both numbers were rounded up" : "More: both numbers were rounded down"; }
+  expect(up(a), `${a} ${b}`).not.toBe(up(b));
+  return up(a) ? "Less: the first number was rounded up and the second down" : "More: the first number was rounded down and the second up";
+};
+
+/** Topic 2: Fluently Add and Subtract Multi-Digit Whole Numbers. */
+function checkT2(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const U = (u: string) => SG[u];
+  /** a missing-digit equation: the digits that make it true, by trying every digit in every box */
+  const boxes = (eq: string, ds: number[]) => { let i = 0; const f = eq.replace(/□/g, () => String(ds[i++])); expect(i).toBe(ds.length); return trueEq(f.replace(/ ([+−]) /, " $1 ")); };
+  const allFills = (eq: string, k: number) => { const out: string[] = []; for (let x = 0; x < 10 ** k; x++) { const ds = String(x).padStart(k, "0").split("").map(Number); if (boxes(eq, ds)) out.push(ds.join(" and ")); } return out; };
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- equation stories: n is the unknown ----
+    ...([
+      [/^(A [a-z ]+?) had ([\d,]+) ([a-z ]+)\. It got n more \3\. Now it has ([\d,]+) \3\. (.+)$/, (m: string[]) => [N(m[3]) - N(m[1]), m[4]]],
+      [/^(\w+) had n ([a-z ]+)\. \1 gave away ([\d,]+) \2 and has ([\d,]+) left\. (.+)$/, (m: string[]) => [N(m[2]) + N(m[3]), m[4]]],
+      [/^(A [a-z ]+?) had ([\d,]+) ([a-z ]+)\. It sold n \3 and has ([\d,]+) \3 left\. (.+)$/, (m: string[]) => [N(m[1]) - N(m[3]), m[4]]],
+      [/^(\w+ School) collected ([\d,]+) ([a-z ]+)\. That is ([\d,]+) more \3 than (\w+ School) collected\. \5 collected n \3\. (.+)$/, (m: string[]) => [N(m[1]) - N(m[3]), m[5]]],
+    ] as [RegExp, (m: string[]) => [number, string]][]).map(([re, f]): [RegExp, (m: string[]) => boolean] => [re, (m) => {
+      const [truth, end] = f(m), use = /^Use the equation (.+) = (.+) to find n\. What is n\?$/.exec(end);
+      if (use) { expect(solve(use[1], use[2]), Q).toBe(truth); return is(truth); }
+      expect(end).toBe("Which equation can you use to find n?");
+      return exactlyOne((o) => { const s = o.split(" = "); return s.length === 2 && solve(s[0], s[1]) === truth; });
+    }]),
+    // ---- mental math and properties ----
+    [/^What is ([\d,+−() ]+)\?$/, ([e]) => is(ev(e))],
+    [/^Find ([\d,+−() ]+) mentally\.$/, ([e]) => is(ev(e))],
+    [/^Use properties to add mentally: ([\d,+ ]+)\. What is the sum\?$/, ([e]) => is(ev(e))],
+    [/^What is ([\d,]+) \+ ([\d,]+)\? Think of \1 as ([\d,]+) − (\d)\.$/, ([a, b, t, k]) => { expect(N(t) - N(k)).toBe(N(a)); return is(N(a) + N(b)); }],
+    [/^(\w+) adds ([\d,]+) \+ ([\d,]+) by adding (\d) to \2 and taking \4 from \3\. What is the sum\?$/, ([, a, b, k]) => { expect((N(a) + N(k)) % 10000).toBe(0); return is(N(a) + N(b)); }],
+    [/^To add ([\d,+ ]+) mentally, which two numbers make a whole thousand when you add them first\?$/, ([e]) => { const t = e.split(" + "); return exactlyOne((o) => { const m = /^([\d,]+) and ([\d,]+)$/.exec(o); return !!m && m[1] !== m[2] && t.includes(m[1]) && t.includes(m[2]) && (N(m[1]) + N(m[2])) % 1000 === 0; }); }],
+    [/^What number makes this true\? (.+) = (.+)$/, ([l, r]) => is(solve(l, r))],
+    [/^(.+) = (.+)\. What is n\?$/, ([l, r]) => is(solve(l, r))],
+    [/^Which property does (.+) show\?$/, ([eq]) => { expect(trueEq(eq)).toBe(true); const p = propOf(eq); expect(p, eq).not.toBeNull(); return exactlyOne((o) => o === p); }],
+    [/^Which equation shows the (commutative|associative) property of addition\?$/, ([w]) => exactlyOne((o) => trueEq(o) && propOf(o) === `${w[0].toUpperCase()}${w.slice(1)} property`)],
+    [/^Which is true\?$/, () => exactlyOne(trueEq)],
+    [/^(\w+) says ([\d,]+) − ([\d,]+) = \3 − \2, because the order of the numbers never changes the answer\. Is \1 right\?$/, ([, a, b]) => { expect(N(a)).toBeGreaterThan(N(b)); return exactlyOne((o) => o === "No: the order matters when you subtract"); }],
+    [/^Which has the same value as (.+)\?$/, ([e]) => exactlyOne((o) => ev(o) === ev(e))],
+    // ---- add and subtract ----
+    [/^The difference of two numbers is ([\d,]+)\. The (greater|smaller) number is ([\d,]+)\. What is the (?:smaller|greater) number\?$/, ([d, w, x]) => is(w === "greater" ? N(x) - N(d) : N(x) + N(d))],
+    [/^Which (addition|subtraction) has a (?:sum|difference) of ([\d,]+)\?$/, ([w, x]) => exactlyOne((o) => o.includes(w === "addition" ? "+" : "−") && ev(o) === N(x))],
+    [/^(\w+) adds ([\d,]+) \+ ([\d,]+) and gets ([\d,]+)\. \1 forgot to carry a 1\. What is the right sum\?$/, ([, a, b, w]) => { expect(N(w)).not.toBe(N(a) + N(b)); return is(N(a) + N(b)); }],
+    [/^(\w+) subtracts ([\d,]+) − ([\d,]+) and gets ([\d,]+)\. \1 [a-z0-9 ,]+\. What is the right difference\?$/, ([, a, b, w]) => { expect(N(w)).not.toBe(N(a) - N(b)); return is(N(a) - N(b)); }],
+    [/^(\w+) finds ([\d,]+) − ([\d,]+) by taking 1 from both numbers: ([\d,]+) − ([\d,]+)\. What is the difference\?$/, ([, a, b, c, d]) => { expect([N(c), N(d)]).toEqual([N(a) - 1, N(b) - 1]); return is(N(a) - N(b)); }],
+    [/^([\d,]+) − ([\d,]+) = ([\d,]+)\. Which addition checks the answer\?$/, ([a, b, d]) => { expect(N(a) - N(b)).toBe(N(d)); return exactlyOne((o) => /^[\d,]+ \+ [\d,]+ = [\d,]+$/.test(o) && trueEq(o) && o.endsWith(` = ${a}`)); }],
+    [/^What digit goes in the box\? (.+)$/, ([eq]) => { const all = allFills(eq, 1); expect(all.length, eq).toBe(1); return exactlyOne((o) => o === all[0]); }],
+    [/^What digits go in the boxes, from left to right\? (.+)$/, ([eq]) => { const all = allFills(eq, 2); expect(all.length, eq).toBe(1); return exactlyOne((o) => o === all[0]); }],
+    // ---- estimates ----
+    [/^Round each number to the nearest ([a-z ]+) to estimate (.+)\. What is the estimate\?$/, ([u, e]) => is(estimate(e, U(u)))],
+    [/^Which (sum|difference) is about ([\d,]+) when each number is rounded to the nearest ([a-z ]+)\?$/, ([w, t, u]) => exactlyOne((o) => o.includes(w === "sum" ? "+" : "−") && estimate(o, U(u)) === N(t))],
+    [/^\w+ rounds each number to the nearest ([a-z ]+) to estimate ([\d,]+) ([+−]) ([\d,]+)\. Is the exact (?:sum|difference) more or less than the estimate\?$/, ([u, a, op, b]) => exactlyOne((o) => o === compWant(N(a), N(b), op, U(u)))],
+    [/^(\w+) says (([\d,]+) [+−] [\d,]+) = ([\d,]+)\. Round each number to the nearest ([a-z ]+) to check\. Is \1's answer reasonable\?$/, ([, e, , c, u]) => {
+      const x = ev(e), est = estimate(e, U(u)); expect(N(c) === x || Math.abs(N(c) - x) >= 10 * U(u), Q).toBe(true);
+      return exactlyOne((o) => o === `${Math.abs(N(c) - est) <= 2 * U(u) ? "Yes" : "No"}: the estimate is ${fmt(est)}`);
+    }],
+    // ---- stories ----
+    [/^(A [a-z ]+?) counted ([\d,]+) ([a-z ]+?) ((?:on|in) \w+), ([\d,]+) \3 ((?:on|in) \w+) and ([\d,]+) \3 ((?:on|in) \w+)\. (.+)$/, ([, a, w, , b, , c, , end]) => {
+      if (end === `How many ${w} did it count in all?`) return is(N(a) + N(b) + N(c));
+      const m = /^Round each number to the nearest ([a-z ]+)\. About how many (.+) did it count in all\?$/.exec(end)!; expect(m[2]).toBe(w);
+      return is([a, b, c].reduce((t, x) => t + round(N(x), U(m[1])), 0));
+    }],
+    [/^(A [a-z ]+?) counted ([\d,]+) ([a-z ]+?) ((?:on|in) \w+) and ([\d,]+) \3 ((?:on|in) \w+)\. (.+)$/, ([, a, w, d1, b, d2, end]) => {
+      const v: Record<string, number> = { [d1]: N(a), [d2]: N(b) };
+      if (end === `How many ${w} did it count in all?`) return is(N(a) + N(b));
+      let m = /^(?:Round each number to the nearest ([a-z ]+)\. About how|How) many (more|fewer) (.+?) did it count ((?:on|in) \w+) than ((?:on|in) \w+)\?$/.exec(end);
+      if (m) { expect(m[3]).toBe(w); const r = (x: number) => (m![1] ? round(x, U(m![1])) : x), d = r(v[m[4]]) - r(v[m[5]]); expect(v[m[4]] > v[m[5]]).toBe(m[2] === "more"); return is(Math.abs(d)); }
+      m = /^Round each number to the nearest ([a-z ]+)\. About how many (.+) did it count in all\?$/.exec(end);
+      if (m) { expect(m[2]).toBe(w); return is(round(N(a), U(m[1])) + round(N(b), U(m[1]))); }
+      m = /^\w+ rounds each number to the nearest ([a-z ]+) to estimate the total\. Is the exact total more or less than the estimate\?$/.exec(end);
+      if (m) return exactlyOne((o) => o === compWant(N(a), N(b), "+", U(m![1])));
+      m = /^\w+ rounds each number to the nearest ([a-z ]+) to estimate how many more (.+?) it counted ((?:on|in) \w+) than ((?:on|in) \w+)\. Is the exact difference more or less than the estimate\?$/.exec(end)!;
+      expect(m[2]).toBe(w); expect(v[m[3]]).toBeGreaterThan(v[m[4]]);
+      return exactlyOne((o) => o === compWant(v[m![3]], v[m![4]], "−", U(m![1])));
+    }],
+    [/^(\w+) had some ([a-z ]+)\. \1 gave away ([\d,]+) \2 and has ([\d,]+) left\. How many \2 did \1 have at first\?$/, ([, , a, b]) => is(N(a) + N(b))],
+    [/^(\w+) read ([\d,]+) pages last month and ([\d,]+) pages this month\. How many pages did \1 read in the two months\?$/, ([, a, b]) => is(N(a) + N(b))],
+    [/^(\w+ School) collected ([\d,]+) ([a-z ]+)\. (\w+ School) collected ([\d,]+) (more|fewer) \3 than \1\. How many \3 did (they collect in all|\4 collect)\?$/, ([, a, , , b, w, e]) => { const y = w === "more" ? N(a) + N(b) : N(a) - N(b); return is(e.startsWith("they") ? N(a) + y : y); }],
+    [/^(\w+ School) collected ([\d,]+) ([a-z ]+)\. (\w+ School) collected ([\d,]+) fewer \3 than \1, and (\w+ School) collected ([\d,]+) more \3 than \4\. How many \3 did \6 collect\?$/, ([, a, , , b, , c]) => is(N(a) - N(b) + N(c))],
+    [/^(\w+ School) collected ([\d,]+) ([a-z ]+) and (\w+ School) collected ([\d,]+) \3\. How many (more|fewer) \3 did (\w+ School) collect than (\w+ School)\?$/, ([x, a, , y, b, w, p, r]) => { const v: Record<string, number> = { [x]: N(a), [y]: N(b) }; expect(v[p] > v[r]).toBe(w === "more"); return is(Math.abs(v[p] - v[r])); }],
+    [/^(\w+ School) collected ([\d,]+) ([a-z ]+)\. That is ([\d,]+) (more|fewer) \3 than (\w+ School) collected\. How many \3 did \6 collect\?$/, ([, a, , b, w]) => is(w === "more" ? N(a) - N(b) : N(a) + N(b))],
+    [/^A factory made ([\d,]+) ([a-z ]+)\. It shipped ([\d,]+) of them\. (?:Round each number to the nearest ([a-z ]+)\. About how|How) many \2 are left\?$/, ([a, , b, u]) => is(u ? round(N(a), U(u)) - round(N(b), U(u)) : N(a) - N(b))],
+    [/^A store had ([\d,]+) ([a-z ]+)\. It sold ([\d,]+) \2 in May and ([\d,]+) \2 in June\. (?:Round each number to the nearest ([a-z ]+)\. About how|How) many \2 are left\?$/, ([a, , b, c, u]) => { const r = (x: string) => (u ? round(N(x), U(u)) : N(x)); return is(r(a) - r(b) - r(c)); }],
+    [/^(A [a-z ]+?) had ([\d,]+) ([a-z ]+)\. After it (got some more|sold some), it had ([\d,]+) \3( left)?\. How many \3 did it (get|sell)\?$/, ([, a, , w, b, , v]) => { expect(w.startsWith("got")).toBe(v === "get"); return is(v === "get" ? N(b) - N(a) : N(a) - N(b)); }],
+    [/^(\w+ School) collected ([\d,]+) ([a-z ]+) in March and ([\d,]+) \3 in April\. It gave away ([\d,]+) \3\. How many \3 does it have left\?$/, ([, a, , b, c]) => is(N(a) + N(b) - N(c))],
+    [/^(A [a-z ]+?) had ([\d,]+) ([a-z ]+)\. It sold ([\d,]+) \3 and then got ([\d,]+) more\. How many \3 does it have now\?$/, ([, a, , b, c]) => is(N(a) - N(b) + N(c))],
+    [/^(A [a-z ]+?) had ([\d,]+) ([a-z ]+)\. It sold ([\d,]+) \3 on Monday and ([\d,]+) on Tuesday, then got ([\d,]+) more\. How many \3 does it have now\?$/, ([, a, , b, c, d]) => is(N(a) - N(b) - N(c) + N(d))],
+    [/^(\w+ School) wants to collect ([\d,]+) ([a-z ]+)\. It collected ([\d,]+) \3 in March and ([\d,]+) \3 in April\. (?:Round each number to the nearest ([a-z ]+)\. About how|How) many more \3 does it need\?$/, ([, g, , a, b, u]) => { const r = (x: string) => (u ? round(N(x), U(u)) : N(x)); return is(N(g) - r(a) - r(b)); }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
+  if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   return false;
 }
 
