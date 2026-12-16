@@ -109,9 +109,9 @@
   points, and a line like "You got 12 points! You can see your points, gifts and ratings in the Records."
 - **Dismiss at any time** (a button): a warning first ("if you stop now you will not get the bonus"), with "Dismiss
   quiz" (back to the game, no bonus) and "Continue quiz". Unanswered questions count as wrong for the stars.
-- **The 15-second rule** (against tapping fast): no answer is accepted in the first 15 seconds of a question; an early tap
-  shows a note like "You are going too fast. Think a bit more." A correction cannot be closed in its first 15 seconds.
-  **No visible timer, no time limit, no auto-dismiss:** only the person closes anything. "Dismiss quiz" works at any
+- **No waiting** (owner, 16 Dec 2026, replaces the 15-second rule: "remove the 15 seconds wait between questions. my
+  approach in the future will be different not to force math in any way"): an answer is taken at once and a correction
+  closes at once. **No visible timer, no time limit, no auto-dismiss:** only the person closes anything. "Dismiss quiz" works at any
   time.
 - **The course by age:** Kindergarten to Grade 8 (age 10 → Grade 5, and so on); a person who finishes their grade goes
   on to the next grade's Topic 1. **Grown-ups get Grades 6–8, then Algebra 1** (owner, 29 Nov 2026: no Algebra 2, no
@@ -426,7 +426,7 @@ Quizzes, a game within the game.
 - **Every finished quiz counts** (points, lanterns, Gifts). **A chapter keeps its best result** (owner): a retry can raise
   it up to 20 points, never add more; a tie keeps the earlier one. A quiz stopped before its 6th answer keeps nothing.
 - **The same quiz screens everywhere:** the introduction first, "See the introduction" on the board and every question,
-  Mr. Lin's corrections, the 15-second rule. From the Quizzes page there is no "Choose a chapter".
+  Mr. Lin's corrections (the 15-second rule was removed on 16 Dec 2026: "No waiting", §4). From the Quizzes page there is no "Choose a chapter".
 - **The lantern rating** (owner, M3: lanterns instead of stars; round, like every lantern of the game): 5 of the game's
   round red paper lanterns (gold caps, ribs, tassel); each is 20% of the points of the chapters done, a half lantern
   (lit on its left half) 10%, rounded to the nearest half lantern (65% = 3½, 95% = 5). Lit: the candle glows and it sways;
@@ -632,7 +632,7 @@ rules for M9:
   types, and a test that checks every question it can make (Step M3, M3b); a word or idea chapter gets 5 blocks of 6
   new problems, no generator (Content safety).
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
-- **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+- **Everything else works as already built** (quizzes, points, lanterns, Gifts, best results; the 15-second rule was removed on 16 Dec 2026).
 - **Browser checks once per grade (owner, 3 Dec 2026).** The full browser checks (35, about 40 minutes) test the game
   itself (whole games, every screen at 22 sizes, the published build), not the chapters: they run once per grade,
   before its merge. Per Topic: the unit tests (the long question check on the new Topic only), plus phone-size
@@ -703,7 +703,44 @@ rules for M9:
   grades below (Grade 3's own story sentences).
 
 
+### Owner's changes of 16 Dec 2026 (Grade 3 Topic 17 session)
+
+> Owner, 16 Dec 2026: "include in written md all changes we made including double measurements and us language (if
+> not done yet) so following sessions know what to do correctly". Each line names where it came from.
+
+- **Units: Metric and US** (owner, 11 Dec 2026; text approved in chat). Every question with a measurement unit has two
+  versions, Metric and US, each with its own whole numbers: never a conversion ("5 inches (12.7 cm)"), never both
+  systems in one question. Pairs: inch-centimeter; foot and yard-meter; mile-kilometer; cup, quart and gallon-milliliter
+  and liter; ounce and pound-gram and kilogram. Grade 3 liquid volume and mass are metric in Common Core; their US
+  version uses US units. The player chooses "Metric" (the default) or "US" on the quiz's introduction, and the choice
+  is kept on the device; there is no third choice. A chapter whose title names a unit keeps its title; its Metric
+  version uses the nearest metric step (a quarter inch becomes a half centimeter), noted in the chapter's record. The
+  tests work out every answer again in both systems. A changed Kindergarten question with a voice needs a new clip:
+  list the clips for the owner, who decides.
+  - Built (step 1, 16 Dec 2026): `src/math/units.ts` (saved as `dgm.units.v1`, listed in the privacy page); a chapter's
+    generator file gives its US version as `us: { intro, quiz }` (`GkChapter`), make-gk writes it into the chapter
+    file, `inUnits(ch, u)` in course.ts picks it, and the "Units: Metric | US" switch shows on the introduction only
+    when the chapter has a US version; switching rebuilds the quiz, and it is locked once a question is opened.
+  - Every new Topic with units is built with both systems from the start (Grade 4 on). The older Topics are converted
+    one at a time, each checked and committed on its own, newest grade first (Grade 3 from Topic 16 down, then Grades
+    2, 1 and Kindergarten); still to do. Grade 3 Topic 15 and Topic 17 have no units.
+- **US English in all written text** (owner, 16 Dec 2026: "as us language is more popular than uk language then i want
+  all written language in us. correct all parts that are in british language such as "Practise" to "Practice" and so
+  on ... (ignore changes in voice commands in kindergarten)"). Done on 16 Dec 2026 in the game, the chapters, the public
+  pages, the code and the docs: color, center, gray, neighbor, traveler, labeled, practice, license, favorite, and US
+  words (soccer, not football). Every new text is in US English. The Kindergarten voice clips are not changed: the two
+  questions voiced as "...by colour" now read "color" and keep their clips (the same sound; `say` names the clip).
+- **"Don't show this again", per game** (owner, 16 Dec 2026: "include a check mark "Dont show this again" in all bonus
+  activation through math mode popups inside game ... this will be per game basis not per device ... At the start of
+  each new game Bonus cards popups should be activated"). Mr. Lin's three invitations (use a Bonus card, receive one,
+  an area bonus) have the check mark; ticked with "Not now", they stop for the rest of that game (kept when the game is
+  saved and continued) and come back in every new game. Ticked with "Yes", Math mode turns on as before.
+- **Math Quizzes page** (owner, 16 Dec 2026, "Tap Quizzes agreed"): its line ends "Tap Quizzes to start learning Math."
+- **Grade 3 for everyone** (owner, 16 Dec 2026: "all visitors should be able to play grade 3 in web since grade 3 topic
+  17 was the last one and all grade 3 is finished"): merged to main after the end-of-grade checks. Next: Grade 4
+  Topic 1 in a new session, from `docs/prompts/MathMode_M9_G4.md`.
+
 ### Done in M9 (owner, 30 Nov 2026)
 
 Every Topic record (Kindergarten, Grade 1, Grade 2 and on) is in `docs/prompts/MathMode_done.md`; new records go
-there. A new session starts from `docs/prompts/MathMode_M9_G3.md` (the session card).
+there. A new session starts from `docs/prompts/MathMode_M9_G4.md` (the session card).

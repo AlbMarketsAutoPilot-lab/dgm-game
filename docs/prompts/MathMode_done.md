@@ -1014,8 +1014,10 @@
   answers to 100 000 for this Topic only (`tools/math/dev/probe.ts`): numbers past 1000 are its content. Note for
   later sessions: after new chapter files are written, delete `node_modules/.vitest-cache` before the tests, or vitest
   may serve an old list of chapter files and report "Cannot read properties of null (reading 'sets')".
-- **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
-  session" above.
+- **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+  every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
+- **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
+  card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
