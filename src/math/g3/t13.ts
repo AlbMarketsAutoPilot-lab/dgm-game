@@ -13,6 +13,7 @@
 import { ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { C, re } from "./shared";
+import { both, sys } from "../both";
 import type { CountPic, Share } from "../../render/art-count";
 import type { FBar, FLine } from "../../render/art-frac";
 import { BCOL, type Cand, circleS, DEN, f, FN, FOODS, type Gen, nq, pickB, pickS, SP, stripsS, type TCand, tq, who } from "./t12";
@@ -806,29 +807,32 @@ const juOne: Gen = (rnd, level) => re(() => {
   return tq(level, `${nm} says ${S(x)} < ${S(y)}. Which reason shows ${nm} is right?`, `${S(x)} is less than 1 and ${S(y)} is more than 1`, [[`${S(x)} is more than 1 and ${S(y)} is less than 1`, `That is turned round. ${why}`], [`Both are less than 1`, `${S(y)} is more than 1. ${why}`], [`${S(x)} and ${S(y)} are equal`, `They are not equal. ${why}`]], why);
 });
 
-const ING = ["flour", "sugar", "milk", "water", "oats", "rice"];
+// Metric and US (owner, 11 Dec 2026): the Metric version measures liquids in fractions of a liter with a jug; the US
+// version keeps cups and scoops.
+const ING = () => sys(["milk", "water", "juice", "cream", "broth", "yogurt"], ["flour", "sugar", "milk", "water", "oats", "rice"]);
+const CUP = () => sys("liter", "cup"), SCOOP = () => sys("jug", "scoop");
 const rcTwo = (den: boolean): Gen => (rnd, level) => {
-  const [x, y] = den ? sameDen(rnd) : sameNum(rnd), [a, b] = shuffled(rnd, ING), why = den ? denWhy(x, y) : numWhy(x, y);
-  return whoQ(level, `A recipe needs ${S(x)} cup of ${a} and ${S(y)} cup of ${b}. Which is true?`, `More ${a}`, x, `More ${b}`, y, "", why, "The same of each");
+  const [x, y] = den ? sameDen(rnd) : sameNum(rnd), [a, b] = shuffled(rnd, ING()), why = den ? denWhy(x, y) : numWhy(x, y);
+  return whoQ(level, `A recipe needs ${S(x)} ${CUP()} of ${a} and ${S(y)} ${CUP()} of ${b}. Which is true?`, `More ${a}`, x, `More ${b}`, y, "", why, "The same of each");
 };
 const rcScoop: Gen = (rnd, level) => {
-  const [x, y] = pick(rnd, EQ.filter(([a, b]) => b[0] !== a[0])), nm = who(rnd), g = pick(rnd, ING), why = `${S(x)} = ${S(y)}: ${sp(y[0], "scoop")} of 1/${y[1]} cup.`;
-  return nq(level, `A recipe needs ${S(x)} cup of ${g}. ${nm} has only a 1/${y[1]} cup scoop. How many full scoops does ${nm} need?`, y[0], [[x[0], `1/${y[1]} cup is a different size from 1/${x[1]} cup. ${why}`], [y[1], `That is a whole cup. ${why}`], [y[1] - y[0], why]], `${y[0]}. ${why}`);
+  const [x, y] = pick(rnd, EQ.filter(([a, b]) => b[0] !== a[0])), nm = who(rnd), g = pick(rnd, ING()), why = `${S(x)} = ${S(y)}: ${sp(y[0], SCOOP())} of 1/${y[1]} ${CUP()}.`;
+  return nq(level, `A recipe needs ${S(x)} ${CUP()} of ${g}. ${nm} has only a 1/${y[1]} ${CUP()} ${SCOOP()}. How many full ${SCOOP()}s does ${nm} need?`, y[0], [[x[0], `1/${y[1]} ${CUP()} is a different size from 1/${x[1]} ${CUP()}. ${why}`], [y[1], `That is a whole ${CUP()}. ${why}`], [y[1] - y[0], why]], `${y[0]}. ${why}`);
 };
-const CUPS = ["Less than 1/2 cup", "Exactly 1/2 cup", "More than 1/2 cup", "More than 1 cup"];
+const CUPS = () => [`Less than 1/2 ${CUP()}`, `Exactly 1/2 ${CUP()}`, `More than 1/2 ${CUP()}`, `More than 1 ${CUP()}`];
 const rcHalf: Gen = (rnd, level) => {
-  const x = pick(rnd, PROPER), g = pick(rnd, ING), a = CUPS[2 * x[0] < x[1] ? 0 : 2 * x[0] === x[1] ? 1 : 2], why = halfWhy(x);
-  return tq(level, `A recipe needs ${S(x)} cup of ${g}. Is that more or less than 1/2 cup?`, a, CUPS.filter((o) => o !== a).map((o): TCand => [o, `${o === "More than 1 cup" ? `${x[0]} < ${x[1]}: less than 1 cup. ` : ""}${why}`]), why);
+  const x = pick(rnd, PROPER), g = pick(rnd, ING()), a = CUPS()[2 * x[0] < x[1] ? 0 : 2 * x[0] === x[1] ? 1 : 2], why = halfWhy(x);
+  return tq(level, `A recipe needs ${S(x)} ${CUP()} of ${g}. Is that more or less than 1/2 ${CUP()}?`, a, CUPS().filter((o) => o !== a).map((o): TCand => [o, `${o === "More than 1 ${CUP()}" ? `${x[0]} < ${x[1]}: less than 1 ${CUP()}. ` : ""}${why}`]), why);
 };
 const rcMost: Gen = (rnd, level) => {
-  const xs = rnd() < 0.5 ? threeDen(rnd) : threeNum(rnd), gs = shuffled(rnd, ING).slice(0, 3), i = xs.indexOf([...xs].sort((a, b) => cmpv(b, a))[0]), why = xs[0][1] === xs[1][1] ? `The parts are the same size: ${S(xs[i])} has the most.` : `${sameTopWhy} ${S(xs[i])} is the greatest.`;
+  const xs = rnd() < 0.5 ? threeDen(rnd) : threeNum(rnd), gs = shuffled(rnd, ING()).slice(0, 3), i = xs.indexOf([...xs].sort((a, b) => cmpv(b, a))[0]), why = xs[0][1] === xs[1][1] ? `The parts are the same size: ${S(xs[i])} has the most.` : `${sameTopWhy} ${S(xs[i])} is the greatest.`;
   const cap = (g: string) => g[0].toUpperCase() + g.slice(1);
-  return tq(level, `A recipe needs ${S(xs[0])} cup of ${gs[0]}, ${S(xs[1])} cup of ${gs[1]} and ${S(xs[2])} cup of ${gs[2]}. Which does it need the most of?`, cap(gs[i]), [...gs.filter((_, j) => j !== i).map((g): TCand => [cap(g), `${S(xs[gs.indexOf(g)])} is less than ${S(xs[i])}. ${why}`]), [`The same of each`, `The amounts are not equal. ${why}`]], why);
+  return tq(level, `A recipe needs ${S(xs[0])} ${CUP()} of ${gs[0]}, ${S(xs[1])} ${CUP()} of ${gs[1]} and ${S(xs[2])} ${CUP()} of ${gs[2]}. Which does it need the most of?`, cap(gs[i]), [...gs.filter((_, j) => j !== i).map((g): TCand => [cap(g), `${S(xs[gs.indexOf(g)])} is less than ${S(xs[i])}. ${why}`]), [`The same of each`, `The amounts are not equal. ${why}`]], why);
 };
 const rcCheck: Gen = (rnd, level) => {
-  const nm = who(rnd), g = pick(rnd, ING), kind = pick(rnd, [0, 1, 2]), [x, y] = kind === 0 ? shuffled(rnd, pick(rnd, EQ)) : kind === 1 ? sameDen(rnd) : sameNum(rnd), c = cmpv(y, x), why = same(x, y) ? whyEq(x, y) : anyWhy(x, y);
+  const nm = who(rnd), g = pick(rnd, ING()), kind = pick(rnd, [0, 1, 2]), [x, y] = kind === 0 ? shuffled(rnd, pick(rnd, EQ)) : kind === 1 ? sameDen(rnd) : sameNum(rnd), c = cmpv(y, x), why = same(x, y) ? whyEq(x, y) : anyWhy(x, y);
   const R = ["It is just right", "It is too much", "It is too little"], a = R[c === 0 ? 0 : c > 0 ? 1 : 2];
-  return tq(level, `A recipe needs ${S(x)} cup of ${g}. ${nm} uses ${S(y)} cup. Which is true?`, `${a}: ${S(y)} ${c === 0 ? "=" : c > 0 ? ">" : "<"} ${S(x)}`, [...[0, 1, 2].filter((j) => R[j] !== a).map((j): TCand => [`${R[j]}: ${S(y)} ${j === 0 ? "=" : j === 1 ? ">" : "<"} ${S(x)}`, `That sentence is not true. ${why}`]), [`It is too much: ${S(y)} > 1`, `${S(y)} is less than 1. ${why}`]], why);
+  return tq(level, `A recipe needs ${S(x)} ${CUP()} of ${g}. ${nm} uses ${S(y)} ${CUP()}. Which is true?`, `${a}: ${S(y)} ${c === 0 ? "=" : c > 0 ? ">" : "<"} ${S(x)}`, [...[0, 1, 2].filter((j) => R[j] !== a).map((j): TCand => [`${R[j]}: ${S(y)} ${j === 0 ? "=" : j === 1 ? ">" : "<"} ${S(x)}`, `That sentence is not true. ${why}`]), [`It is too much: ${S(y)} > 1`, `${S(y)} is less than 1. ${why}`]], why);
 };
 
 const T13 = {
@@ -894,15 +898,16 @@ const T13I = {
   wm: I("Whole numbers with models", "When each model is 1 whole, count the whole models: that is the whole number. Count all the shaded parts for the top number, and the parts of ONE whole for the bottom number. Each whole model can also be written as 1/1, so 2 whole models are 2/1.", "2 whole bars, each cut into fifths: 10 fifths, **10/5 = 2 = 2/1**."),
   ju: I("Compare and justify", "Say why a comparison is true. Same bottom number: the parts are the same size, so more parts is more. Same top number: the smaller bottom number has bigger parts. Use 1/2 or 1 when one fraction is below and the other above. Compare only parts of wholes of the same size.", "4/5 > 4/10 because fifths are bigger than tenths. 3/10 < 4/5 because **3/10 is less than 1/2** and 4/5 is more."),
   rc: I("Fractions in recipes", "Recipes use fractions of a cup. To tell which ingredient is more, compare the fractions: same bottom number, compare tops; same top number, the smaller bottom number is more; use 1/2 as a benchmark; equivalent amounts are the same. A 1/n cup scoop filled k times holds k/n cup.", "A recipe needs 4/5 cup of milk: with a 1/10 cup scoop that is **8 scoops**, since 4/5 = 8/10."),
+  rcM: I("Fractions in recipes", "Recipes use fractions of a liter. To tell which ingredient is more, compare the fractions: same bottom number, compare tops; same top number, the smaller bottom number is more; use 1/2 as a benchmark; equivalent amounts are the same. A 1/n liter jug filled k times holds k/n liter.", "A recipe needs 4/5 liter of milk: with a 1/10 liter jug that is **8 jugs**, since 4/5 = 8/10."),
 };
 
 export const CHAPTERS: GkChapter[] = [
   C("13.1.1", T13I.fs, T13.fs), C("13.1.2", T13I.at, T13.at), C("13.1.3", T13I.om, T13.om), C("13.1.4", T13I.id, T13.id), C("13.1.5", T13I.of, T13.of),
   C("13.2.1", T13I.nl, T13.nl), C("13.2.2", T13I.nf, T13.nf), C("13.2.3", T13I.ng, T13.ng), C("13.2.4", T13I.fe, T13.fe),
-  C("13.3.1", T13I.cm, T13.cm), C("13.3.2", T13I.cd, T13.cd), C("13.3.3", T13I.cl, T13.cl), C("13.3.4", T13I.ol, T13.ol),
-  C("13.4.1", T13I.nm, T13.nm), C("13.4.2", T13I.cn, T13.cn), C("13.4.3", T13I.cu, T13.cu), C("13.4.4", T13I.nn, T13.nn), C("13.4.5", T13I.on, T13.on),
+  C("13.3.1", T13I.cm, T13.cm), C("13.3.2", T13I.cd, T13.cd), C("13.3.3", T13I.cl, T13.cl), both(C("13.3.4", T13I.ol, T13.ol), "us"),
+  C("13.4.1", T13I.nm, T13.nm), C("13.4.2", T13I.cn, T13.cn), C("13.4.3", T13I.cu, T13.cu), C("13.4.4", T13I.nn, T13.nn), both(C("13.4.5", T13I.on, T13.on), "us"),
   C("13.5.1", T13I.cf, T13.cf), C("13.5.2", T13I.bm, T13.bm), C("13.5.3", T13I.bf, T13.bf),
   C("13.6.1", T13I.ul, T13.ul), C("13.6.2", T13I.gc, T13.gc), C("13.6.3", T13I.go, T13.go),
   C("13.7.1", T13I.w1, T13.w1), C("13.7.2", T13I.wn, T13.wn), C("13.7.3", T13I.wm, T13.wm),
-  C("13.8.1", T13I.ju, T13.ju), C("13.8.2", T13I.rc, T13.rc),
+  C("13.8.1", T13I.ju, T13.ju), both(C("13.8.2", T13I.rcM, T13.rc), "metric", T13I.rc),
 ];
