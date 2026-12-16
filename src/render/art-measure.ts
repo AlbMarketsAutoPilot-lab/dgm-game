@@ -169,7 +169,7 @@ export function measure2(items: { t: LenThing; n: number }[], unit: "clip" | "cu
  * lines drop from its ends to the ruler. The ruler shows whole units (numbered) and half units (short marks); with `q`
  * (Grade 3) also fourths of an inch (the shortest marks), on a wider ruler. */
 export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from: number; len: number }[], q = false): string {
-  const u = q ? 48 : unit === "in" ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
+  const u = q ? 48 : unit === "in" || to <= 12 ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
   let s = card(W, H);
   items.forEach((it, i) => {
     const y = top + i * rh + rh / 2, a = x0 + it.from * u, b = a + it.len * u;

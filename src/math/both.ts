@@ -54,6 +54,8 @@ function mapQ<T>(x: T, f: (s: string) => string, unit: [string, string]): T {
 export const usQ = <T>(x: T): T => mapQ(x, toUS, ["cm", "in"]);
 export const metricQ = <T>(x: T): T => mapQ(x, toMetric, ["in", "cm"]);
 const intro = (l: IntroPart[], f: (s: string) => string): IntroPart[] => l.map((p) => ({ ...p, heading: f(p.heading), text: f(p.text) }));
+/** An introduction written in US units, in Metric units. */
+export const metricIntro = (l: IntroPart[]) => intro(l, toMetric);
 
 /**
  * The chapter in both systems. Its questions and introduction are written in `native` units ("metric" or "us"); the

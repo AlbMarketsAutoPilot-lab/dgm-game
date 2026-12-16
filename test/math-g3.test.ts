@@ -1192,7 +1192,7 @@ const DEN12: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, sixths
 /** "3/4", "2 1/2", "3" as [top, bottom]; null if not a number. */
 const rat12 = (o: string): [number, number] | null => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(o); if (m) return [(m[1] ? N(m[1]) * N(m[3]) : 0) + N(m[2]), N(m[3])]; return /^\d+$/.test(o) ? [N(o), 1] : null; };
 const same12 = (o: string, k: number, n: number) => { const r = rat12(o); return !!r && r[0] * n === k * r[1]; };
-const inch12 = (o: string) => { const m = /^(.+) inch(?:es)?$/.exec(o); return m ? rat12(m[1]) : null; };
+const inch12 = (o: string) => { const m = /^(.+) centimeters?$/.exec(o); return m ? rat12(m[1]) : null; };
 type Sh12 = { n: number; k: number; gone: number; fair: boolean; A: number; areas: number[] };
 function sh12(p: CountPic | undefined): Sh12 {
   if (p?.kind !== "share") throw new Error("no share");
@@ -1305,30 +1305,30 @@ function checkT12(q: Question): boolean | null {
   if ((m = /^(\w+) says the red dot is at (\S+)\. Is \1 right\?$/.exec(Q))) { const L = fl12(p); expect(same12(m[2], L.dot!, L.n)).toBe(false); return exactlyOne((o) => o.startsWith("No: it is ") && same12(o.slice(10), L.dot!, L.n)); }
   if ((m = /^What fraction of the way from 0 to 1 is (orange|NOT orange)\?$/.exec(Q))) { const L = fl12(p), [a, b] = L.seg!; return fr(m[1] === "orange" ? b - a : L.n - (b - a), L.n); }
   if (/^How long is the orange part, as a fraction of the way from 0 to 1\?$/.test(Q)) { const L = fl12(p), [a, b] = L.seg!; return fr(b - a, L.n); }
-  if ((m = /^A trail from 0 to 1 is 1 mile, cut into (\d+) equal parts\. \w+ has walked from 0 to the red dot\. What fraction of the mile is still ahead\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return fr(L.n - L.dot!, L.n); }
-  if (/^The number line shows 1 mile\. \w+ walks from point A to point B\. What fraction of a mile is that\?$/.test(Q)) { const L = fl12(p), t = (l: string) => L.pts!.find(([, x]) => x === l)![0]; return fr(t("B") - t("A"), L.n); }
+  if ((m = /^A trail from 0 to 1 is 1 kilometer, cut into (\d+) equal parts\. \w+ has walked from 0 to the red dot\. What fraction of the kilometer is still ahead\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return fr(L.n - L.dot!, L.n); }
+  if (/^The number line shows 1 kilometer\. \w+ walks from point A to point B\. What fraction of a kilometer is that\?$/.test(Q)) { const L = fl12(p), t = (l: string) => L.pts!.find(([, x]) => x === l)![0]; return fr(t("B") - t("A"), L.n); }
   if ((m = /^How many (\w+) is it from 0 to the red dot\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(DEN12[m[1]]); return is(L.dot!); }
   if (/^Which fraction names the number in the box\?$/.test(Q)) { const L = fl12(p); expect(L.ask! % L.n).toBe(0); return fr(L.ask!, L.n); }
   if ((m = /^A point is (\d+)\/(\d+) past (\d+) on a number line\. Which fraction names it\?$/.exec(Q))) { const n = N(m[2]); return fr(N(m[3]) * n + N(m[1]), n); }
   // 12-6 and 12-7: rulers and line plots
   if (p?.kind === "ruler") {
     const qq = p.q ? 4 : 2, it = (t: string) => p.items.find((x) => x.t === t)!, nr = (t: string) => near12(it(t).len, qq);
-    if ((m = /^To the nearest 1\/(\d) inch/.exec(Q))) expect(N(m[1])).toBe(qq);
+    if ((m = /^To the nearest 1\/(\d) centimeter/.exec(Q))) expect(N(m[1])).toBe(qq);
     if ((m = /^How long is the (\w+)\?$/.exec(Q))) { expect(it(m[1]).len * qq).toBe(nr(m[1])); return inches(nr(m[1]), qq); }
-    if ((m = /^To the nearest 1\/\d inch, how long is the (\w+)\?$/.exec(Q))) return inches(nr(m[1]), qq);
-    if ((m = /^Which thing is (.+) long, to the nearest 1\/\d inch\?$/.exec(Q))) { const r = inch12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o); return !!x && near12(x.len, qq) * r[1] === r[0] * qq; }); }
-    if ((m = /^To the nearest 1\/\d inch, how much longer is the (\w+) than the (\w+)\?$/.exec(Q))) return inches(nr(m[1]) - nr(m[2]), qq);
+    if ((m = /^To the nearest 1\/\d centimeter, how long is the (\w+)\?$/.exec(Q))) return inches(nr(m[1]), qq);
+    if ((m = /^Which thing is (.+) long, to the nearest 1\/\d centimeter\?$/.exec(Q))) { const r = inch12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o); return !!x && near12(x.len, qq) * r[1] === r[0] * qq; }); }
+    if ((m = /^To the nearest 1\/\d centimeter, how much longer is the (\w+) than the (\w+)\?$/.exec(Q))) return inches(nr(m[1]) - nr(m[2]), qq);
     if ((m = /^\w+ lays the (\w+) and the (\w+) end to end\. How long are they together\?$/.exec(Q))) { for (const t of [m[1], m[2]]) expect(it(t).len * qq).toBe(nr(t)); return inches(nr(m[1]) + nr(m[2]), qq); }
     return null;
   }
-  if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) inch: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
+  if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) centimeter: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
   if (p?.kind === "flplot") {
     const val = (i: number) => (p.from + i) / p.q, at = (s: string) => { const r = rat12(s)!; return r[0] / r[1]; }, xs = p.xs, tot = xs.reduce((a, b) => a + b, 0);
-    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) inches long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) centimeters long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
     if ((m = /^\w+ measured (\d+) \w+\. The X's over (.+) are rubbed out\. How many X's go there\?$/.exec(Q))) { const i = xs.findIndex((_, j) => val(j) === at(m![2])); expect(p.from + i).toBe(p.miss); expect(tot).toBe(N(m[1])); return is(xs[i]); }
-    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) inches\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) centimeters\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
     if (/^The line plot shows the lengths of \w+'s \w+\. How much longer is the longest than the shortest\?$/.test(Q)) { const on = xs.map((x, i) => (x ? p.from + i : NaN)).filter((x) => !Number.isNaN(x)); return inches(Math.max(...on) - Math.min(...on), p.q); }
-    if ((m = /^The line plot shows \w+'s \w+\. \w+ finds (\d+) more of (.+) inches\. How many are \2 inches or longer now\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) >= at(m![2]))) + N(m[1]));
+    if ((m = /^The line plot shows \w+'s \w+\. \w+ finds (\d+) more of (.+) centimeters\. How many are \2 centimeters or longer now\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) >= at(m![2]))) + N(m[1]));
     return null;
   }
   // 12-8: word problems
@@ -1444,7 +1444,7 @@ function checkT13(q: Question): boolean | null {
   if ((m = /^Order from (least to greatest|greatest to least): (.+)\.$/.exec(Q))) { const g = list(m[2]); return exactlyOne((o) => bag13(list(o)) === bag13(g) && sorted(list(o), m![1].startsWith("least"))); }
   if ((m = /^Order (.+) from least to greatest\. Which fraction comes second\?$/.exec(Q))) { const g = [...list(m[1])].sort((a, b) => v13(a) - v13(b)); return one(g[1]); }
   if (/^The models are the same size\. Order their shaded parts from least to greatest\.$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }); return exactlyOne((o) => { const l = list(o).map((x) => "ABCD".indexOf(x)); return l.length === 4 && new Set(l).size === 4 && l.every((x, i) => i === 0 || vs[l[i - 1]] < vs[x]); }); }
-  if ((m = /^(\w+) (runs|walks) (\S+) of a mile, (\w+) \2 (\S+) of a mile and (\w+) \2 (\S+) of a mile\. Which list orders them from least to most\?$/.exec(Q))) { const f: Record<string, string> = { [m[1]]: m[3], [m[4]]: m[5], [m[6]]: m[7] }; return exactlyOne((o) => { const l = list(o); return bag13(l) === bag13(Object.keys(f)) && sorted(l.map((x) => f[x]), true); }); }
+  if ((m = /^(\w+) (runs|walks) (\S+) of a kilometer, (\w+) \2 (\S+) of a kilometer and (\w+) \2 (\S+) of a kilometer\. Which list orders them from least to most\?$/.exec(Q))) { const f: Record<string, string> = { [m[1]]: m[3], [m[4]]: m[5], [m[6]]: m[7] }; return exactlyOne((o) => { const l = list(o); return bag13(l) === bag13(Object.keys(f)) && sorted(l.map((x) => f[x]), true); }); }
   if (/^Models A, B and C are the same size\. Which model shows the greatest fraction\?$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }), i = vs.indexOf(Math.max(...vs)); expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(`Model ${"ABC"[i]}`); }
   if ((m = /^\d+\/___ > (\d+)\/(\d+)\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) < N(m![2]) && N(o) > N(m![1]));
   if ((m = /^(\w+) writes (\S+) < (\S+) because (\d+) < (\d+)\. Is \1 right\?$/.exec(Q))) { expect(holds13(`${m[2]} < ${m[3]}`)).toBe(false); return one(`No: 1/${m[4]} parts are bigger, so ${m[2]} > ${m[3]}`); }
@@ -1501,11 +1501,11 @@ function checkT13(q: Question): boolean | null {
   if (/^\w+ shows \S+ on a long strip and \S+ on a short strip to compare them\. What is wrong\?$/.test(Q)) return one("The wholes must be the same size");
   if ((m = /^(\w+) says (\S+) > (\S+) because \d+ > \d+ and \d+ > \d+\. Is \1 right\?$/.exec(Q))) { expect(eq13(m[2], m[3])).toBe(true); return one(`No: they are equal, ${m[3]} = ${m[2]}`); }
   if ((m = /^(\w+) says (\S+) < (\S+)\. Which reason shows \1 is right\?$/.exec(Q))) { expect(v13(m[2]) < 1 && v13(m[3]) > 1).toBe(true); return one(`${m[2]} is less than 1 and ${m[3]} is more than 1`); }
-  if ((m = /^A recipe needs (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which is true\?$/.exec(Q))) return who({ [`More ${m[2]}`]: m[1], [`More ${m[4]}`]: m[3] }, "The same of each");
-  if ((m = /^A recipe needs (\d+)\/(\d+) cup of \w+\. \w+ has only a 1\/(\d+) cup scoop\. How many full scoops does \w+ need\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
-  if ((m = /^A recipe needs (\S+) cup of \w+\. Is that more or less than 1\/2 cup\?$/.exec(Q))) { const v = v13(m[1]); return one(v < 0.5 ? "Less than 1/2 cup" : v === 0.5 ? "Exactly 1/2 cup" : v > 1 ? "More than 1 cup" : "More than 1/2 cup"); }
-  if ((m = /^A recipe needs (\S+) cup of (\w+), (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which does it need the most of\?$/.exec(Q))) { const vs = [m[1], m[3], m[5]].map(v13), i = vs.indexOf(Math.max(...vs)), g = [m[2], m[4], m[6]][i]; expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(g[0].toUpperCase() + g.slice(1)); }
-  if ((m = /^A recipe needs (\S+) cup of \w+\. \w+ uses (\S+) cup\. Which is true\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => { const r = /^It is (just right|too much|too little): (\S+ [<>=] \S+)$/.exec(o); if (!r || !holds13(r[2])) return false; const [a, s, b] = r[2].split(" "); return a === y && b === x && ({ "=": "just right", ">": "too much", "<": "too little" } as Record<string, string>)[s] === r[1]; }); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of (\w+) and (\S+) (?:cup|liter) of (\w+)\. Which is true\?$/.exec(Q))) return who({ [`More ${m[2]}`]: m[1], [`More ${m[4]}`]: m[3] }, "The same of each");
+  if ((m = /^A recipe needs (\d+)\/(\d+) (?:cup|liter) of \w+\. \w+ has only a 1\/(\d+) (?:cup|liter) (?:scoop|jug)\. How many full (?:scoops|jugs) does \w+ need\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of \w+\. Is that more or less than 1\/2 (?:cup|liter)\?$/.exec(Q))) { const v = v13(m[1]); const u = / liter/.test(Q) ? "liter" : "cup"; return one(v < 0.5 ? `Less than 1/2 ${u}` : v === 0.5 ? `Exactly 1/2 ${u}` : v > 1 ? `More than 1 ${u}` : `More than 1/2 ${u}`); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of (\w+), (\S+) (?:cup|liter) of (\w+) and (\S+) (?:cup|liter) of (\w+)\. Which does it need the most of\?$/.exec(Q))) { const vs = [m[1], m[3], m[5]].map(v13), i = vs.indexOf(Math.max(...vs)), g = [m[2], m[4], m[6]][i]; expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(g[0].toUpperCase() + g.slice(1)); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of \w+\. \w+ uses (\S+) (?:cup|liter)\. Which is true\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => { const r = /^It is (just right|too much|too little): (\S+ [<>=] \S+)$/.exec(o); if (!r || !holds13(r[2])) return false; const [a, s, b] = r[2].split(" "); return a === y && b === x && ({ "=": "just right", ">": "too much", "<": "too little" } as Record<string, string>)[s] === r[1]; }); }
   // the comparisons without a picture
   if (/^(?:Which comparison is true|Compare \S+ and \S+\. Which is true|Use (?:1\/2|1) to compare \S+ and \S+\. Which is true)\?$/.test(Q)) { expect(opts.every((o) => holds13(o) !== null), Q).toBe(true); return trueOne(); }
   return null;

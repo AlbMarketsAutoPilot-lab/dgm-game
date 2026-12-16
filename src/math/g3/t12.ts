@@ -17,6 +17,7 @@ import { ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd, shuf
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
 import { C, re } from "./shared";
+import { both, isUS } from "../both";
 import type { CountPic, LenThing, Share } from "../../render/art-count";
 import { mixedText } from "../../render/art-frac";
 
@@ -522,7 +523,8 @@ const inch = (t: number, q: number) => `${mixedText(t, q)} ${t === q ? "inch" : 
 const RP = (q: number, items: { t: LenThing; from: number; len: number }[], to: number): CountPic => ({ kind: "ruler", unit: "in", to, items, ...(q === 4 ? { q: true } : {}) });
 const jit = (rnd: Rnd, q: number) => (rnd() < 0.5 ? -1 : 1) * (q === 2 ? int(rnd, 8, 15) / 100 : int(rnd, 4, 8) / 100);
 /** Lengths in parts of q (2: halves, 4: fourths), not whole, from lo to hi inches. */
-const lenQ = (rnd: Rnd, q: number, lo: number, hi: number) => re(() => { const t = int(rnd, lo * q, hi * q); return t % q ? t : undefined; });
+// The Metric version doubles the range: things of 2 to 10 centimeters, not 1 to 5 (a crayon of 1 1/2 cm is a stub).
+const lenQ = (rnd: Rnd, q: number, lo: number, hi: number) => re(() => { const k = isUS() ? 1 : 2, t = int(rnd, lo * k * q, hi * k * q); return t % q ? t : undefined; });
 const rWhy = (t: number, q: number, from: number) => `${from ? `The ${"thing"} starts at ${from}, not at 0. ` : ""}Each inch has ${q} equal parts; the end is nearest the mark ${mixedText(t + from * q, q)}${from ? `, so it is ${mixedText(t, q)}` : ""}.`;
 const rCands = (t: number, q: number, from: number, why: string): TCand[] => [
   ...(from ? [[inch(t + from * q, q), `That is where the end is; it starts at ${from}. ${why}`] as TCand] : []),
@@ -554,7 +556,10 @@ const plotOf = (rnd: Rnd, q: number): Plot => re(() => {
   const span = q === 2 ? int(rnd, 4, 6) : int(rnd, 4, 6), from = int(rnd, q, 2 * q), xs = Array.from({ length: span + 1 }, () => int(rnd, 0, 4)), tot = xs.reduce((a, b) => a + b, 0);
   return tot >= 6 && tot <= 14 && xs[0] > 0 && xs[span] > 0 && xs.filter((x) => x > 0).length >= 3 ? { q, from, to: from + span, xs } : undefined;
 });
-const LP = (P: Plot, miss?: number): CountPic => ({ kind: "flplot", q: P.q, from: P.from, to: P.to, xs: P.xs, ...(miss !== undefined ? { miss } : {}) });
+const LP = (P: Plot, miss?: number): CountPic => ({ kind: "flplot", q: P.q, from: P.from, to: P.to, xs: P.xs, unit: "in", ...(miss !== undefined ? { miss } : {}) });
+/** Metric and US (owner, 11 Dec 2026): the fourth-inch chapters keep their title; their Metric version measures to the
+ * nearest half centimeter (the nearest metric step), so it asks in halves. */
+const by = (mk: (q: number) => Gen): Gen => (rnd, level) => mk(isUS() ? 4 : 2)(rnd, level);
 const listOf = (rnd: Rnd, P: Plot) => shuffled(rnd, P.xs.flatMap((k, i) => Array.from({ length: k }, () => mixedText(P.from + i, P.q)))).join(", ");
 const lpCount = (q: number): Gen => (rnd, level) => {
   const P = plotOf(rnd, q), nm = who(rnd), th = pick(rnd, PL), i = re(() => { const i = int(rnd, 0, P.xs.length - 1); return P.xs[i] > 0 ? i : undefined; }), L = mixedText(P.from + i, q), k = P.xs[i], tot = P.xs.reduce((a, b) => a + b, 0);
@@ -649,8 +654,8 @@ const T12 = {
   gg: Q6(ggDot(2), ggPoint, ggCount, ggWhole, ggDot(3), ggPast),
   rh: Q6(ruleQ(2, true, false), ruleQ(2, true, true), ruleQ(2, false, true), ruleWhich(2), ruleDiff(2), ruleSum(2)),
   lh: Q6(lpCount(2), lpRead(2), lpMiss(2), lpLonger(2), lpSpread(2), lpAdd(2)),
-  rq: Q6(ruleQ(4, true, false), ruleQ(4, true, true), ruleQ(4, false, true), ruleWhich(4), ruleDiff(4), ruleSum(4)),
-  lq: Q6(lpCount(4), lpRead(4), lpMiss(4), lpLonger(4), lpSpread(4), lpAdd(4)),
+  rq: Q6(by((q) => ruleQ(q, true, false)), by((q) => ruleQ(q, true, true)), by((q) => ruleQ(q, false, true)), by(ruleWhich), by(ruleDiff), by(ruleSum)),
+  lq: Q6(by(lpCount), by(lpRead), by(lpMiss), by(lpLonger), by(lpSpread), by(lpAdd)),
   wp: Q6(wpAte(false), wpAte(true), wpTwo, wpRest, wpMore, wpCmp),
   wu: Q6(wuEach, wuPieces, wuWho, wuWhole, wuTwoLeft, wuSelf),
 };
@@ -674,6 +679,9 @@ const T12I = {
   gg: I("Fractions greater than 1", "A number line can go past 1. Each whole is cut into the same number of equal spaces. Count every space from 0: past 1, the top number is bigger than the bottom number. A whole number can be named as a fraction too: 1 is 5/5, 2 is 10/5.", "On a line cut into fifths, the point 2 spaces past 1 is 5 + 2 = 7 spaces from 0: **7/5**. 3 is 15/5."),
   rh: I("Measuring to the nearest half inch", "An inch ruler has a mark halfway between the whole numbers: the half inch. Put the end of the thing at 0, or take its start from its end. Find the mark nearest its other end: a whole number or a half past it. Read the whole number before it, then the half.", "A ribbon from 0 that ends just before the half mark past 7 is **7 1/2 inches** long. A crayon from 1 to 8 1/2 is 7 1/2 inches."),
   lh: I("Line plots with halves", "A line plot shows lengths on a number line marked in halves: 1, 1 1/2, 2, 2 1/2… Put one X over the length of each thing measured. Count the X's over a mark to read how many have that length. The difference between the longest and the shortest is counted in half-inch marks.", "Lengths 7, 7 1/2, 7 1/2 and 9 inches: two X's over 7 1/2. From 7 to 9 is 4 half marks: **2 inches**."),
+  // Metric (owner, 11 Dec 2026): to the nearest half centimeter, lengths of 2 to 10 cm; also for the fourth-inch chapters
+  rhM: I("Measuring to the nearest half centimeter", "A centimeter ruler has a mark halfway between the whole numbers: the half centimeter. Put the end of the thing at 0, or take its start from its end. Find the mark nearest its other end: a whole number or a half past it. Read the whole number before it, then the half.", "A ribbon from 0 that ends just before the half mark past 12 is **12 1/2 centimeters** long. A ribbon from 1 to 12 1/2 is 11 1/2 centimeters."),
+  lhM: I("Line plots with halves", "A line plot shows lengths on a number line marked in halves: 1, 1 1/2, 2, 2 1/2… Put one X over the length of each thing measured. Count the X's over a mark to read how many have that length. The difference between the longest and the shortest is counted in half-centimeter marks.", "Lengths 11, 11 1/2, 11 1/2 and 13 centimeters: two X's over 11 1/2. From 11 to 13 is **4 half marks**: 2 centimeters."),
   rq: I("Measuring to the nearest fourth inch", "An inch ruler can also have marks for fourths: 1/4, 1/2 (the same as 2/4) and 3/4 past each whole number. Find the mark nearest the end of the thing. Read the whole number before it, then how many fourths past it. If the thing does not start at 0, take its start from its end.", "A ribbon from 0 that ends near the third small mark past 7 is **7 3/4 inches** long. From 1 to 8 1/4 is 7 1/4 inches."),
   lq: I("Line plots with fourths", "A line plot can be marked in fourths: 1, 1 1/4, 1 1/2, 1 3/4, 2… Put one X over each length in the list. Read a column by counting its X's. To compare, count the marks of 1/4 inch between two lengths.", "Lengths 7 1/4, 7 1/4 and 7 3/4: two X's over 7 1/4. From 7 1/4 to 9 is 7 marks of 1/4: **1 3/4 inches**."),
   wp: I("Fraction word problems", "The whole is cut into equal pieces: the bottom number counts them. The pieces eaten, used or colored are the top number. What is left is the rest. Pieces of two people together: add the top numbers, the bottom number stays.", "A cake cut into 10 equal pieces: 3 eaten by one child and 4 by another is **7/10**, so 3/10 is left."),
@@ -684,9 +692,9 @@ export const CHAPTERS: GkChapter[] = [
   C("12.1.1", T12I.eq, T12.eq), C("12.1.2", T12I.mk, T12.mk), C("12.1.3", T12I.um, T12.um), C("12.1.4", T12I.us, T12.us),
   C("12.2.1", T12I.am, T12.am), C("12.2.2", T12I.sa, T12.sa), C("12.2.3", T12I.mf, T12.mf), C("12.2.4", T12I.fb, T12.fb), C("12.2.5", T12I.sb, T12.sb),
   C("12.3.1", T12I.fw, T12.fw),
-  C("12.4.1", T12I.nl, T12.nl), C("12.4.2", T12I.gl, T12.gl), C("12.4.3", T12I.gu, T12.gu), C("12.4.4", T12I.fl, T12.fl),
+  C("12.4.1", T12I.nl, T12.nl), C("12.4.2", T12I.gl, T12.gl), C("12.4.3", T12I.gu, T12.gu), both(C("12.4.4", T12I.fl, T12.fl), "us"),
   C("12.5.1", T12I.gg, T12.gg),
-  C("12.6.1", T12I.rh, T12.rh), C("12.6.2", T12I.lh, T12.lh),
-  C("12.7.1", T12I.rq, T12.rq), C("12.7.2", T12I.lq, T12.lq),
+  both(C("12.6.1", T12I.rh, T12.rh), "us", T12I.rhM), both(C("12.6.2", T12I.lh, T12.lh), "us", T12I.lhM),
+  both(C("12.7.1", T12I.rq, T12.rq), "us", T12I.rhM), both(C("12.7.2", T12I.lq, T12.lq), "us", T12I.lhM),
   C("12.8.1", T12I.wp, T12.wp), C("12.8.2", T12I.wu, T12.wu),
 ];
