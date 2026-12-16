@@ -1,0 +1,165 @@
+{
+  "id": "g3-9.4.2",
+  "number": "9.4.2",
+  "name": "Subtract three-digit numbers: without regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract without regrouping",
+      "text": "Line up the places. Take the ones from the ones, the tens from the tens and the hundreds from the hundreds: these are partial differences. When every digit on top is at least the one under it, nothing needs breaking. Check: the difference and the number taken away make the first number."
+    },
+    {
+      "heading": "Example",
+      "text": "4768 minus 2325: thousands 2000, hundreds 400, tens 40, ones 3: 2443. Check: 2443 and 2325 make 4768."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the difference: 736 − 11.",
+          "answer": "725",
+          "wrong": [
+            {
+              "option": "626",
+              "text": "The digits of 11 were not lined up: ones go under ones. Ones: 6 − 1 = 5. Tens: 3 − 1 = 2. Hundreds: 7. The difference is 725."
+            },
+            {
+              "option": "747",
+              "text": "Take away; do not add. Ones: 6 − 1 = 5. Tens: 3 − 1 = 2. Hundreds: 7. The difference is 725."
+            },
+            {
+              "option": "735",
+              "text": "One ten too many. Ones: 6 − 1 = 5. Tens: 3 − 1 = 2. Hundreds: 7. The difference is 725."
+            }
+          ],
+          "right": "725. Ones: 6 − 1 = 5. Tens: 3 − 1 = 2. Hundreds: 7. The difference is 725.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The columns take 431 from 578. No ten or hundred needs breaking. What difference goes in the box?",
+          "answer": "147",
+          "wrong": [
+            {
+              "option": "174",
+              "text": "The tens and the ones changed places. Ones: 8 − 1 = 7. Tens: 7 − 3 = 4. Hundreds: 5 − 4 = 1. The difference is 147."
+            },
+            {
+              "option": "157",
+              "text": "One ten too many. Ones: 8 − 1 = 7. Tens: 7 − 3 = 4. Hundreds: 5 − 4 = 1. The difference is 147."
+            },
+            {
+              "option": "247",
+              "text": "One hundred too many. Ones: 8 − 1 = 7. Tens: 7 − 3 = 4. Hundreds: 5 − 4 = 1. The difference is 147."
+            }
+          ],
+          "right": "147. Ones: 8 − 1 = 7. Tens: 7 − 3 = 4. Hundreds: 5 − 4 = 1. The difference is 147.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              578,
+              431
+            ],
+            "below": [
+              "?"
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract place by place: 828 − 414 = 400 + 10 + ___. What number goes in the blank?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. Hundreds: 800 − 400 = 400. Tens: 20 − 10 = 10. Ones: 8 − 4 = 4."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. Hundreds: 800 − 400 = 400. Tens: 20 − 10 = 10. Ones: 8 − 4 = 4."
+            },
+            {
+              "option": "12",
+              "text": "Take away; do not add. Hundreds: 800 − 400 = 400. Tens: 20 − 10 = 10. Ones: 8 − 4 = 4."
+            }
+          ],
+          "right": "4. Hundreds: 800 − 400 = 400. Tens: 20 − 10 = 10. Ones: 8 − 4 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition is the check for 499 − 357 = 142?",
+          "answer": "142 + 357 = 499",
+          "wrong": [
+            {
+              "option": "499 − 142 = 357",
+              "text": "That is a subtraction, not an addition. The difference and the number taken away make the first number: 142 + 357 = 499."
+            },
+            {
+              "option": "499 + 357 = 856",
+              "text": "That adds the two numbers of the subtraction. The difference and the number taken away make the first number: 142 + 357 = 499."
+            },
+            {
+              "option": "142 + 499 = 641",
+              "text": "That adds the difference to the first number. The difference and the number taken away make the first number: 142 + 357 = 499."
+            }
+          ],
+          "right": "142 + 357 = 499. The difference and the number taken away make the first number: 142 + 357 = 499."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract place by place: 694 − 162 = 500 + ___ + 2. What number goes in the blank?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The part is 3 tens, which is 30. Hundreds: 600 − 100 = 500. Tens: 90 − 60 = 30. Ones: 4 − 2 = 2."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. Hundreds: 600 − 100 = 500. Tens: 90 − 60 = 30. Ones: 4 − 2 = 2."
+            },
+            {
+              "option": "150",
+              "text": "Take away; do not add. Hundreds: 600 − 100 = 500. Tens: 90 − 60 = 30. Ones: 4 − 2 = 2."
+            }
+          ],
+          "right": "30. Hundreds: 600 − 100 = 500. Tens: 90 − 60 = 30. Ones: 4 − 2 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "946 − ___ = 590. What number goes in the blank?",
+          "answer": "356",
+          "wrong": [
+            {
+              "option": "346",
+              "text": "One ten too few. The number taken away is 946 − 590 = 356. Check: 946 − 356 = 590."
+            },
+            {
+              "option": "355",
+              "text": "Too few by 1. The number taken away is 946 − 590 = 356. Check: 946 − 356 = 590."
+            },
+            {
+              "option": "590",
+              "text": "590 is the difference. The number taken away is 946 − 590 = 356. Check: 946 − 356 = 590."
+            }
+          ],
+          "right": "356. The number taken away is 946 − 590 = 356. Check: 946 − 356 = 590.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

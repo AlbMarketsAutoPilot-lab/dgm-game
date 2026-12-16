@@ -1,0 +1,152 @@
+{
+  "id": "g3-11.4.1",
+  "number": "11.4.1",
+  "name": "Two-step word problems: identify reasonable answers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reasonable answers",
+      "text": "An answer is reasonable when it is close to an estimate. Round each number to the nearest hundred and do both steps with the rounded numbers. An answer far from the estimate shows a mistake: only one step done, adding instead of subtracting, a step the wrong way. Work the steps again to find what went wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop had 1470 cups, got 1210 and sold 690: about 1500, plus 1200, minus 700, which is 2000. An answer of 1990 is reasonable; 3370 is not: it added the cups sold."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A train had 513 people on it. At a station 166 people got off and 311 people got on. Estimate with hundreds. Which answer is reasonable for the people on the train now?",
+          "answer": "658",
+          "wrong": [
+            {
+              "option": "347",
+              "text": "347 is far from the estimate. That does only the first step. Estimate with hundreds: 500 − 200 + 300 = 600. 658 is close to 600."
+            },
+            {
+              "option": "990",
+              "text": "990 is far from the estimate. That adds all three numbers. Estimate with hundreds: 500 − 200 + 300 = 600. 658 is close to 600."
+            },
+            {
+              "option": "36",
+              "text": "36 is far from the estimate. That subtracts both numbers. Estimate with hundreds: 500 − 200 + 300 = 600. 658 is close to 600."
+            }
+          ],
+          "right": "658. Estimate with hundreds: 500 − 200 + 300 = 600. 658 is close to 600.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A train had 366 people on it. At a station 211 people got off and 328 people got on. How many people are on the train now? Tao says 483. Estimate with hundreds. Is 483 reasonable?",
+          "answer": "Yes: the estimate is 500",
+          "wrong": [
+            {
+              "option": "No: the estimate is 500",
+              "text": "483 is close to the estimate. Estimate with hundreds: 400 − 200 + 300 = 500. 483 is close to 500."
+            },
+            {
+              "option": "Yes: the estimate is 600",
+              "text": "Round each number to the nearest hundred again. Estimate with hundreds: 400 − 200 + 300 = 500. 483 is close to 500."
+            },
+            {
+              "option": "No: the estimate is 600",
+              "text": "Round each number to the nearest hundred again. Estimate with hundreds: 400 − 200 + 300 = 500. 483 is close to 500."
+            }
+          ],
+          "right": "Yes: the estimate is 500. Estimate with hundreds: 400 − 200 + 300 = 500. 483 is close to 500."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A train had 421 people on it. At a station 285 people got off and 174 people got on. About how many people are on the train now? Round each number to the nearest hundred.",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "That is only the first step. Estimate with hundreds: 400 − 300 + 200 = 300."
+            },
+            {
+              "option": "200",
+              "text": "That is 100 too few. Estimate with hundreds: 400 − 300 + 200 = 300."
+            },
+            {
+              "option": "900",
+              "text": "That adds all three. Estimate with hundreds: 400 − 300 + 200 = 300."
+            }
+          ],
+          "right": "300. Estimate with hundreds: 400 − 300 + 200 = 300.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cinema had 461 tickets. It printed 102 more, then sold 155. How many tickets does the cinema have now? Sam says 408. What did Sam do?",
+          "answer": "Nothing: the answer is right",
+          "wrong": [
+            {
+              "option": "Added the tickets sold",
+              "text": "That gives 718, not 408. Step 1: 461 + 102 = 563. Step 2: 563 − 155 = 408. 408 is right."
+            },
+            {
+              "option": "Did only the first step",
+              "text": "That gives 563, not 408. Step 1: 461 + 102 = 563. Step 2: 563 − 155 = 408. 408 is right."
+            },
+            {
+              "option": "Took away the tickets printed",
+              "text": "That gives 204, not 408. Step 1: 461 + 102 = 563. Step 2: 563 − 155 = 408. 408 is right."
+            }
+          ],
+          "right": "Nothing: the answer is right. Step 1: 461 + 102 = 563. Step 2: 563 − 155 = 408. 408 is right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store has 8 boxes of 90 cups and sells 147 cups. Which answer is reasonable for the cups left?",
+          "answer": "573",
+          "wrong": [
+            {
+              "option": "867",
+              "text": "867 is far from the estimate. That adds the cups sold. 8 × 90 = 720 cups, and 147 is about 100: about 720 − 100 = 620. 573 is close to 620."
+            },
+            {
+              "option": "245",
+              "text": "245 is far from the estimate. That adds instead of multiplying. 8 × 90 = 720 cups, and 147 is about 100: about 720 − 100 = 620. 573 is close to 620."
+            },
+            {
+              "option": "98",
+              "text": "98 is far from the estimate. That adds the boxes and the cups. 8 × 90 = 720 cups, and 147 is about 100: about 720 − 100 = 620. 573 is close to 620."
+            }
+          ],
+          "right": "573. 8 × 90 = 720 cups, and 147 is about 100: about 720 − 100 = 620. 573 is close to 620.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A gift shop had 5 boxes of 7 candles and sold 3 candles. How many candles are left? Tao says 9. What did Tao do?",
+          "answer": "Added the boxes instead of multiplying",
+          "wrong": [
+            {
+              "option": "Took the sold candles from each box",
+              "text": "That gives 20, not 9. Step 1: 5 × 7 = 35. Step 2: 35 − 3 = 32. Tao's 9: added the boxes instead of multiplying."
+            },
+            {
+              "option": "Added the candles sold",
+              "text": "That gives 38, not 9. Step 1: 5 × 7 = 35. Step 2: 35 − 3 = 32. Tao's 9: added the boxes instead of multiplying."
+            },
+            {
+              "option": "Did only the first step",
+              "text": "That gives 35, not 9. Step 1: 5 × 7 = 35. Step 2: 35 − 3 = 32. Tao's 9: added the boxes instead of multiplying."
+            }
+          ],
+          "right": "Added the boxes instead of multiplying. Step 1: 5 × 7 = 35. Step 2: 35 − 3 = 32. Tao's 9: added the boxes instead of multiplying."
+        }
+      ]
+    }
+  ]
+}

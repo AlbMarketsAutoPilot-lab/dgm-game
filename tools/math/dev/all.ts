@@ -3,5 +3,6 @@
 import { GK, seeded } from "../../../src/math/gk";
 import { G1 } from "../../../src/math/g1";
 import { G2 } from "../../../src/math/g2";
-export const ALL = [...GK, ...G1, ...G2];
+import { G3 } from "../../../src/math/g3";
+export const ALL = [...GK, ...G1, ...G2, ...G3];
 export { seeded };

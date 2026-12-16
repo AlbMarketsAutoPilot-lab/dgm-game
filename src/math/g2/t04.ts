@@ -191,12 +191,12 @@ function carryErr(rnd: Rnd, level: Level, l: number[]): Question {
 const COL4 = ["red", "blue", "green", "yellow"];
 export const listW = (l: (number | string)[]) => l.join(", ").replace(/, ([^,]+)$/, " and $1");
 /** "Ana has 24 red beads, 13 blue beads, 31 green beads and 15 yellow beads." with a question: in all, the sentence, a
- * missing colour (`miss`), or some given away (`give`). */
-function colour4(rnd: Rnd, level: Level, l: number[], mode: "sum" | "sent" | "miss" | "give", k = 0): Question {
+ * missing color (`miss`), or some given away (`give`). */
+function color4(rnd: Rnd, level: Level, l: number[], mode: "sum" | "sent" | "miss" | "give", k = 0): Question {
   const [N, P] = shuffled(rnd, NAMES), O = pick(rnd, COLOURED)[1], s = total(l), j = int(rnd, 0, 3), q = (m?: number) => `${N} has ${listW(l.map((v, i) => (i === m ? `some ${COL4[i]} ${O}` : `${v} ${COL4[i]} ${O}`)))}`;
   const lo = (i: number) => `That leaves out the ${l[i]} ${COL4[i]} ${O}.`;
   if (mode === "sum") return numQ(level, `${q()}. How many ${O} does ${N} have in all?`, s, shuffled(rnd, [[s - l[3], lo(3)], [s - l[0], lo(0)], [s + 10, `${E(...l)} = ${s}, not ${s + 10}.`], [s - 10, `${E(...l)} = ${s}, not ${s - 10}: the ones make ${onesOf(l)}.`], [s + 1, `${E(...l)} = ${s}, not ${s + 1}.`]]), `${s}. ${E(...l)} = ${s}.`, {}, 100);
-  if (mode === "sent") { const R = `${E(...l)} = ${s}`; return textQ(level, `${q()}. Which addition sentence tells the story?`, R, shuffled(rnd, [[`${E(...l.slice(0, 3))} = ${s - l[3]}`, lo(3)], [`${E(...l)} = ${s - 10}`, `${E(...l)} = ${s}, not ${s - 10}.`], [`${E(...l)} = ${s + 1}`, `${E(...l)} = ${s}, not ${s + 1}.`], [`${E(...l.map((v, i) => (i === 1 ? v + 10 : v)))} = ${s + 10}`, `There are ${l[1]} blue ${O}, not ${l[1] + 10}.`]]), `${R}. Add the four colours.`); }
+  if (mode === "sent") { const R = `${E(...l)} = ${s}`; return textQ(level, `${q()}. Which addition sentence tells the story?`, R, shuffled(rnd, [[`${E(...l.slice(0, 3))} = ${s - l[3]}`, lo(3)], [`${E(...l)} = ${s - 10}`, `${E(...l)} = ${s}, not ${s - 10}.`], [`${E(...l)} = ${s + 1}`, `${E(...l)} = ${s}, not ${s + 1}.`], [`${E(...l.map((v, i) => (i === 1 ? v + 10 : v)))} = ${s + 10}`, `There are ${l[1]} blue ${O}, not ${l[1] + 10}.`]]), `${R}. Add the four colors.`); }
   if (mode === "miss") { const y = l[j], known = s - y; return numQ(level, `${q(j)}, ${s} ${O} in all. How many ${COL4[j]} ${O} does ${N} have?`, y, shuffled(rnd, [[known, `${known} is all the others together; take it away from ${s}.`], [y + 10, `${known} + ${y + 10} = ${s + 10}, not ${s}.`], [y - 10, `${known} + ${y - 10} = ${s - 10}, not ${s}.`], [y + 1, `${known} + ${y + 1} = ${s + 1}, not ${s}.`], [s, `${s} is all of them; the ${COL4[j]} ones are part of it.`]] as [number, string][]).filter(([x]) => x > 0), `${y}. The others make ${E(...l.filter((_, i) => i !== j))} = ${known}, and ${known} + ${y} = ${s}.`, {}, 100); }
   const n = s - k;
   return numQ(level, `${q()}. ${N} gives ${k} ${O} to ${P}. How many ${O} does ${N} have now?`, n, shuffled(rnd, [[s, `That is before ${N} gives ${k} away: take ${k} away.`], [n + 10, `${s} ${M} ${k} = ${n}, not ${n + 10}.`], [n - 10, `${s} ${M} ${k} = ${n}, not ${n - 10}.`], [n + 1, `${s} ${M} ${k} = ${n}, not ${n + 1}.`]]), `${n}. Two steps: ${E(...l)} = ${s}, then ${s} ${M} ${k} = ${n}.`, {}, 100);
@@ -396,10 +396,10 @@ const T4 = {
   word4: (rnd: Rnd): Question[] => six((i, level) => {
     switch (i) {
       case 0: return fourDays(rnd, level, many2(rnd, 4, 11, 25, [50, 80]));
-      case 1: return colour4(rnd, level, many2(rnd, 4, 11, 25, [50, 85]), "sum");
-      case 2: return colour4(rnd, level, many2(rnd, 4, 11, 25, [60, 90]), "sent");
-      case 3: return colour4(rnd, level, many2(rnd, 4, 11, 25, [60, 90]), "miss");
-      case 4: { const l = many2(rnd, 4, 11, 25, [70, 99]); return colour4(rnd, level, l, "give", int(rnd, 11, Math.min(39, total(l) - 11))); }
+      case 1: return color4(rnd, level, many2(rnd, 4, 11, 25, [50, 85]), "sum");
+      case 2: return color4(rnd, level, many2(rnd, 4, 11, 25, [60, 90]), "sent");
+      case 3: return color4(rnd, level, many2(rnd, 4, 11, 25, [60, 90]), "miss");
+      case 4: { const l = many2(rnd, 4, 11, 25, [70, 99]); return color4(rnd, level, l, "give", int(rnd, 11, Math.min(39, total(l) - 11))); }
       default: { for (;;) { const a = many2(rnd, 2, 21, 48, [60, 99]), b = many2(rnd, 4, 11, 25, [60, 99]), d = Math.abs(total(a) - total(b)); if (d >= 2 && d <= 15) return cmpBags(rnd, level, a, b); } }
     }
   }),

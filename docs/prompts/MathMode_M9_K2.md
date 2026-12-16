@@ -70,7 +70,7 @@ docs/prompts/MathMode_M9_K2.md, "Building a Topic", word for word.
   away (greater / less, missing numbers, missing parts, one more / one less): then `shuffle: true`.
 - **Pictures** are drawn from the question's numbers (`src/render/art-count.ts`), in the game's style (purple ink
   outline, soft shadow, paper card, the Lantern Festival's things), detailed, never childish, **no people**. Each
-  lantern colour has its own shape (red round, yellow tall, green wide): **colour is never alone**. Picture answers
+  lantern color has its own shape (red round, yellow tall, green wide): **color is never alone**. Picture answers
   (`optionPics`) of one question have the same size. A single row sits in the middle of its card. Existing kinds:
   frame (5 or 10 boxes), strings (lanterns), group (card, sticker sheet, dot card; rows, scattered, ring), cubes (towers,
   trains), box, pair (two rows to compare), one (one thing, big or small), venn, graph (picture graph), sum (two groups
@@ -92,7 +92,7 @@ docs/prompts/MathMode_M9_K2.md, "Building a Topic", word for word.
 - **Size:** 817 clips, 7.4 MB for Topics 1–8. Expect about 0.5–1 MB per Topic. If a Topic would add a lot more (many
   number combinations in picture questions), keep one fixed wording (as "This train has 7 cubes. 4 are red." always uses
   red and blue) or **ask the owner** before making thousands of clips.
-- Still to word with the owner: the voice credit on the copyright and licences pages (Kokoro, Apache 2.0). Do not change
+- Still to word with the owner: the voice credit on the copyright and licenses pages (Kokoro, Apache 2.0). Do not change
   those pages without the owner's approval.
 
 ## Building a Topic (the order that worked)
@@ -113,7 +113,7 @@ docs/prompts/MathMode_M9_K2.md, "Building a Topic", word for word.
    of chapter files: the cache keeps an old `import.meta.glob`).
 5. **Test the questions**: `npx vitest run test/math-gk.test.ts` (about 1–2 minutes). `check()` must know every new
    kind of question: add a handler that works the right answer out again **from the picture's own data** (counts the
-   things, the crossed-out ones, the colours) or from the numbers in the sentence, and checks exactly one option is
+   things, the crossed-out ones, the colors) or from the numbers in the sentence, and checks exactly one option is
    right (`exactlyOne`). Put new handlers **after** `const exactlyOne` (a handler above it fails). The test throws "a
    question this test does not know" for anything unhandled. Expect one failure at this point: the missing voice clips.
    Also add the Topic's count to the course test in `test/math-quiz.test.ts` (`["9", N, "9.1.1", "9.x.y"]`).
@@ -163,5 +163,5 @@ docs/prompts/MathMode_M9_K2.md, "Building a Topic", word for word.
 - **The stand-in rule:** ages 6–9 and 11+ still get the Grade 5 sample lesson in games until their grade has chapters.
   Proposed: the nearest grade below that has chapters (ages 6–9 Kindergarten, 11+ the Grade 5 lesson). Needs the
   owner's OK.
-- **The voice credit** wording on the copyright and licences pages.
+- **The voice credit** wording on the copyright and licenses pages.
 - **Merging** branch claude/math-M9 to main: only when the owner asks.

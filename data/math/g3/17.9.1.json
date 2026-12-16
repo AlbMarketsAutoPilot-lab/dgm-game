@@ -1,0 +1,164 @@
+{
+  "id": "g3-17.9.1",
+  "number": "17.9.1",
+  "name": "Use fractions to find the measure of an angle",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "An angle is a part of a full turn",
+      "text": "A full turn around a circle is 360°. Cut the circle into equal parts, and each part's angle is 360 divided by the number of parts. An angle that turns through some of the parts is that many parts' degrees. An angle that turns through a fraction of the circle is that fraction of 360°: find one part first, then multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "A circle cut into 9 equal parts: each is 40°, and 4 parts are 160°. A turn of 7/20 of a circle: 1/20 is 18°, so 7/20 is 126°."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A circle is cut into 5 equal parts. How many degrees is the angle of 1 part?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the number of parts. A full turn is 360°. 5 equal parts: 360 ÷ 5 = 72° each."
+            },
+            {
+              "option": "36",
+              "text": "That is half of one part. A full turn is 360°. 5 equal parts: 360 ÷ 5 = 72° each."
+            },
+            {
+              "option": "360",
+              "text": "360° is the full turn. A full turn is 360°. 5 equal parts: 360 ÷ 5 = 72° each."
+            }
+          ],
+          "right": "72. A full turn is 360°. 5 equal parts: 360 ÷ 5 = 72° each.",
+          "shuffle": true,
+          "pic": {
+            "kind": "turn",
+            "n": 5,
+            "k": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An angle turns through 1/3 of a full circle. How many degrees is it?",
+          "answer": "120",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the bottom number. A full circle is 360°, and 1/3 of it is 360 ÷ 3 = 120°."
+            },
+            {
+              "option": "60",
+              "text": "That uses 180° for the full circle; a full turn is 360°. A full circle is 360°, and 1/3 of it is 360 ÷ 3 = 120°."
+            },
+            {
+              "option": "115",
+              "text": "That is 5 too few. A full circle is 360°, and 1/3 of it is 360 ÷ 3 = 120°."
+            }
+          ],
+          "right": "120. A full circle is 360°, and 1/3 of it is 360 ÷ 3 = 120°.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The circle is cut into 8 equal parts. The angle turns through 7 of them. How many degrees is the angle?",
+          "answer": "315",
+          "wrong": [
+            {
+              "option": "360",
+              "text": "That is 45 too many. Each part is 360 ÷ 8 = 45°, and 7 parts are 7 × 45 = 315°."
+            },
+            {
+              "option": "405",
+              "text": "That is 90 too many. Each part is 360 ÷ 8 = 45°, and 7 parts are 7 × 45 = 315°."
+            },
+            {
+              "option": "450",
+              "text": "That is 135 too many. Each part is 360 ÷ 8 = 45°, and 7 parts are 7 × 45 = 315°."
+            }
+          ],
+          "right": "315. Each part is 360 ÷ 8 = 45°, and 7 parts are 7 × 45 = 315°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "turn",
+            "n": 8,
+            "k": 7
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An angle of 30° turns through what fraction of a full circle?",
+          "answer": "1/12",
+          "wrong": [
+            {
+              "option": "1/30",
+              "text": "There are 360° in a full circle, not 30 parts. A full circle is 360°, and 360 ÷ 30 = 12: 30° is 1/12 of the circle."
+            },
+            {
+              "option": "1/6",
+              "text": "1/6 uses 180° for the full circle; a full turn is 360°. A full circle is 360°, and 360 ÷ 30 = 12: 30° is 1/12 of the circle."
+            },
+            {
+              "option": "1/24",
+              "text": "That is half of 1/12. A full circle is 360°, and 360 ÷ 30 = 12: 30° is 1/12 of the circle."
+            }
+          ],
+          "right": "1/12. A full circle is 360°, and 360 ÷ 30 = 12: 30° is 1/12 of the circle."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An angle turns through 3/4 of a full circle. How many degrees is it?",
+          "answer": "270",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "90° is only 1/4 of the turn. 1/4 of a full turn is 360 ÷ 4 = 90°, and 3/4 is 3 × 90 = 270°."
+            },
+            {
+              "option": "360",
+              "text": "That is 90 too many. 1/4 of a full turn is 360 ÷ 4 = 90°, and 3/4 is 3 × 90 = 270°."
+            },
+            {
+              "option": "450",
+              "text": "That is 180 too many. 1/4 of a full turn is 360 ÷ 4 = 90°, and 3/4 is 3 × 90 = 270°."
+            }
+          ],
+          "right": "270. 1/4 of a full turn is 360 ÷ 4 = 90°, and 3/4 is 3 × 90 = 270°.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The hand of a dial moves 5/10 of the way around. How many degrees does it turn?",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "216",
+              "text": "That is 36 too many. 1/10 of a full turn is 360 ÷ 10 = 36°, and 5/10 is 5 × 36 = 180°."
+            },
+            {
+              "option": "252",
+              "text": "That is 72 too many. 1/10 of a full turn is 360 ÷ 10 = 36°, and 5/10 is 5 × 36 = 180°."
+            },
+            {
+              "option": "288",
+              "text": "That is 108 too many. 1/10 of a full turn is 360 ÷ 10 = 36°, and 5/10 is 5 × 36 = 180°."
+            }
+          ],
+          "right": "180. 1/10 of a full turn is 360 ÷ 10 = 36°, and 5/10 is 5 × 36 = 180°.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

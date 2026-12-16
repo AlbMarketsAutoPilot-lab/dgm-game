@@ -1,0 +1,187 @@
+{
+  "id": "g3-1.1.1",
+  "number": "1.1.1",
+  "name": "Count equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal groups",
+      "text": "Equal groups have the same number in each group. Count the groups, then count one group. To find how many in all, count by the number in one group: once for each group. Things that are in no group are added at the end. More groups of the same size: add the groups first, then count them all."
+    },
+    {
+      "heading": "Example",
+      "text": "11 trays with 12 on each: count by 12s eleven times, **132 in all**. With 5 more below the trays: **137**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many trays are there, and how many mooncakes are on each tray?",
+          "answer": "3 trays of 8",
+          "wrong": [
+            {
+              "option": "8 trays of 3",
+              "text": "That swaps the trays and the mooncakes on one tray. Count the trays: 3. Count one tray: 8. 3 trays of 8 is 3 × 8 = 24."
+            },
+            {
+              "option": "4 trays of 8",
+              "text": "There is no tray more. Count the trays: 3. Count one tray: 8. 3 trays of 8 is 3 × 8 = 24."
+            },
+            {
+              "option": "3 trays of 9",
+              "text": "Each tray has 8, not 9. Count the trays: 3. Count one tray: 8. 3 trays of 8 is 3 × 8 = 24."
+            }
+          ],
+          "right": "3 trays of 8. Count the trays: 3. Count one tray: 8. 3 trays of 8 is 3 × 8 = 24.",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many dots are on the trays in all? Count by 7s.",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The trays and one tray are not added: count by 7s. 6 trays of 7: count by 7s, 7, 14, 21, 28, 35, 42."
+            },
+            {
+              "option": "35",
+              "text": "One tray was missed. 6 trays of 7: count by 7s, 7, 14, 21, 28, 35, 42."
+            },
+            {
+              "option": "41",
+              "text": "Too few by 1. 6 trays of 7: count by 7s, 7, 14, 21, 28, 35, 42."
+            }
+          ],
+          "right": "42. 6 trays of 7: count by 7s, 7, 14, 21, 28, 35, 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many mooncakes are there in all, on the trays and below them?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "The 5 below are not a full tray. 5 trays of 7: 5 × 7 = 35. Then 5 more below: 35 + 5 = 40."
+            },
+            {
+              "option": "47",
+              "text": "One tray was counted twice. 5 trays of 7: 5 × 7 = 35. Then 5 more below: 35 + 5 = 40."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. 5 trays of 7: 5 × 7 = 35. Then 5 more below: 35 + 5 = 40."
+            }
+          ],
+          "right": "40. 5 trays of 7: 5 × 7 = 35. Then 5 more below: 35 + 5 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "loose": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei counts by 8s: 8, 16, 24, … and stops at 56. How many groups of 8 has Mei counted?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the size of each group. Each number said is one more group of 8: 8, 16, 24, 32, 40, 48, 56. That is 7 numbers, so 7 groups."
+            },
+            {
+              "option": "48",
+              "text": "Do not take 8 from 56: count the numbers said. Each number said is one more group of 8: 8, 16, 24, 32, 40, 48, 56. That is 7 numbers, so 7 groups."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 2. Each number said is one more group of 8: 8, 16, 24, 32, 40, 48, 56. That is 7 numbers, so 7 groups."
+            }
+          ],
+          "right": "7. Each number said is one more group of 8: 8, 16, 24, 32, 40, 48, 56. That is 7 numbers, so 7 groups.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 3 boxes of 7 crayons and 2 more boxes of 7 crayons. How many crayons are there in all?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "The 2 more boxes hold 7 crayons each, not 1. 3 boxes and 2 more boxes are 5 boxes of 7: 5 × 7 = 35."
+            },
+            {
+              "option": "21",
+              "text": "The 2 more boxes count too. 3 boxes and 2 more boxes are 5 boxes of 7: 5 × 7 = 35."
+            },
+            {
+              "option": "42",
+              "text": "There are 5 boxes, not 6. 3 boxes and 2 more boxes are 5 boxes of 7: 5 × 7 = 35."
+            }
+          ],
+          "right": "35. 3 boxes and 2 more boxes are 5 boxes of 7: 5 × 7 = 35.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5 plates hold 8 dumplings each. Then 1 more dumpling goes on each plate. How many dumplings are there now?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "No new plate comes: each plate grows. Now each of the 5 plates holds 9: 5 × 9 = 45. That is 40 and 5 more."
+            },
+            {
+              "option": "53",
+              "text": "Now each of the 5 plates holds 9: 5 × 9 = 45. That is 40 and 5 more."
+            },
+            {
+              "option": "46",
+              "text": "Too many by 1. Now each of the 5 plates holds 9: 5 × 9 = 45. That is 40 and 5 more."
+            }
+          ],
+          "right": "45. Now each of the 5 plates holds 9: 5 × 9 = 45. That is 40 and 5 more.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

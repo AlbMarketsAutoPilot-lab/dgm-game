@@ -1,0 +1,164 @@
+{
+  "id": "g3-3.2.3",
+  "number": "3.2.3",
+  "name": "Multiplication facts for 2, 3, 4, 5, and 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Facts for 2, 3, 4, 5 and 10",
+      "text": "Use the strategy of each factor: 2 doubles, 3 is 2 and one more group, 4 doubles twice, 5 is half of 10, 6 is 5 and one more group, 7 is 5 and 2, 8 doubles 4, 9 is 10 take away one group, 10 puts a 0 after the number. Trays: groups × size. Facts next to each other differ by one group. The same product can come from other factors. In stories, find each product, then add, take away or compare."
+    },
+    {
+      "heading": "Example",
+      "text": "4 × 12 = 48, and 3 × 16 = 48 too. 10 × 12 = 120. 12 sheets of 10 stickers are 120 stickers."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 5 × 3 = ___",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "× is not +. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            },
+            {
+              "option": "18",
+              "text": "That is 6 × 3, one 3 too many. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            },
+            {
+              "option": "20",
+              "text": "That is 5 × 4. 5 × 3 is half of 10 × 3: half of 30 is 15."
+            }
+          ],
+          "right": "15. 5 × 3 is half of 10 × 3: half of 30 is 15.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 trays hold 5 dots each. What is 4 × 5?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "× is not +. 4 trays of 5: 4 × 5 = 5 × 4. 5 × 4 is half of 10 × 4: half of 40 is 20."
+            },
+            {
+              "option": "25",
+              "text": "There are 4 trays, not 5. 4 trays of 5: 4 × 5 = 5 × 4. 5 × 4 is half of 10 × 4: half of 40 is 20."
+            },
+            {
+              "option": "21",
+              "text": "Too many by 1. 4 trays of 5: 4 × 5 = 5 × 4. 5 × 4 is half of 10 × 4: half of 40 is 20."
+            }
+          ],
+          "right": "20. 4 trays of 5: 4 × 5 = 5 × 4. 5 × 4 is half of 10 × 4: half of 40 is 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is missing? 5 × 7 = 35, 5 × 8 = ___, 5 × 9 = 45",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "That is 5 × 9, the fact after it. Each fact is one 5 more than the one before: 35 + 5 = 40."
+            },
+            {
+              "option": "43",
+              "text": "Add 5, not 8. Each fact is one 5 more than the one before: 35 + 5 = 40."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. Each fact is one 5 more than the one before: 35 + 5 = 40."
+            }
+          ],
+          "right": "40. Each fact is one 5 more than the one before: 35 + 5 = 40.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 × 10 = 40. Which other fact also has a product of 40?",
+          "answer": "5 × 8",
+          "wrong": [
+            {
+              "option": "5 × 7",
+              "text": "5 × 7 = 35, not 40. 5 × 8 = 40."
+            },
+            {
+              "option": "4 × 9",
+              "text": "4 × 9 = 36, not 40. 5 × 8 = 40."
+            },
+            {
+              "option": "5 × 10",
+              "text": "5 × 10 = 50, not 40. 5 × 8 = 40."
+            }
+          ],
+          "right": "5 × 8. 5 × 8 = 40 too: the same product with other factors."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more stickers are on 5 sheets of 10 than on 4 sheets of 2?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the stickers on the 4 sheets. 5 × 10 = 50 and 4 × 2 = 8. 50 − 8 = 42."
+            },
+            {
+              "option": "58",
+              "text": "Compare; do not add. 5 × 10 = 50 and 4 × 2 = 8. 50 − 8 = 42."
+            },
+            {
+              "option": "50",
+              "text": "Take away the stickers on the 4 sheets. 5 × 10 = 50 and 4 × 2 = 8. 50 − 8 = 42."
+            }
+          ],
+          "right": "42. 5 × 10 = 50 and 4 × 2 = 8. 50 − 8 = 42.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam buys 7 packs of 10 pens, then gives 2 pens to each of 5 friends. How many pens does Sam have left?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is the pens given away. 7 × 10 = 70 pens. 2 × 5 = 10 pens are given away. 70 − 10 = 60."
+            },
+            {
+              "option": "70",
+              "text": "Take away the pens given away. 7 × 10 = 70 pens. 2 × 5 = 10 pens are given away. 70 − 10 = 60."
+            },
+            {
+              "option": "63",
+              "text": "2 pens to each of 5 friends is 2 × 5. 7 × 10 = 70 pens. 2 × 5 = 10 pens are given away. 70 − 10 = 60."
+            }
+          ],
+          "right": "60. 7 × 10 = 70 pens. 2 × 5 = 10 pens are given away. 70 − 10 = 60.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

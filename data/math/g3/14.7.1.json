@@ -1,0 +1,203 @@
+{
+  "id": "g3-14.7.1",
+  "number": "14.7.1",
+  "name": "Read a scale - metric units",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read a scale",
+      "text": "A scale with a dial has numbers around it. First find what each small mark is: look at two numbers next to each other and count the marks between them. Then read the number just before the needle and add the marks after it. For equal things together, divide the mass by how many there are. To find what is in a bowl, take the bowl's mass away."
+    },
+    {
+      "heading": "Example",
+      "text": "Numbers 400 apart with 4 marks between: each mark is 100 g. A needle 3 marks past 400 shows 700 g. A bowl of 300 g with soup at 1,400 g holds 1,100 g of soup."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The scale shows the mass of a block of cheese. How many grams is it?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "250",
+              "text": "That is one mark too far. The numbers are 200 apart and each small mark is 50 g. The needle is at the number 200: 200 g."
+            },
+            {
+              "option": "300",
+              "text": "That is 100 too many. The numbers are 200 apart and each small mark is 50 g. The needle is at the number 200: 200 g."
+            },
+            {
+              "option": "350",
+              "text": "That is 150 too many. The numbers are 200 apart and each small mark is 50 g. The needle is at the number 200: 200 g."
+            }
+          ],
+          "right": "200. The numbers are 200 apart and each small mark is 50 g. The needle is at the number 200: 200 g.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 1000,
+            "step": 50,
+            "lab": 200,
+            "v": 200,
+            "unit": "g"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The scale shows the mass of a pumpkin. How many kilograms is it?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is one mark too few. The numbers are 2 apart and each small mark is 1 kg. The needle is at 1 mark past 2: 3 kg."
+            },
+            {
+              "option": "4",
+              "text": "The needle has not reached 4. The numbers are 2 apart and each small mark is 1 kg. The needle is at 1 mark past 2: 3 kg."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too many. The numbers are 2 apart and each small mark is 1 kg. The needle is at 1 mark past 2: 3 kg."
+            }
+          ],
+          "right": "3. The numbers are 2 apart and each small mark is 1 kg. The needle is at 1 mark past 2: 3 kg.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 10,
+            "step": 1,
+            "lab": 2,
+            "v": 3,
+            "unit": "kg"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The scale shows the mass of a sack of rice. How many kilograms is it?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The needle has not reached 15. The numbers are 5 apart and each small mark is 1 kg. The needle is at 1 mark past 10: 11 kg."
+            },
+            {
+              "option": "12",
+              "text": "That is one mark too far. The numbers are 5 apart and each small mark is 1 kg. The needle is at 1 mark past 10: 11 kg."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too many. The numbers are 5 apart and each small mark is 1 kg. The needle is at 1 mark past 10: 11 kg."
+            }
+          ],
+          "right": "11. The numbers are 5 apart and each small mark is 1 kg. The needle is at 1 mark past 10: 11 kg.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 20,
+            "step": 1,
+            "lab": 5,
+            "v": 11,
+            "unit": "kg"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The scale shows the mass of a block of cheese. How many more grams would make the needle point at 500?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "500 is the end of the dial. The numbers are 100 apart and each small mark is 20 g. The needle is at the number 100: 100 g. 500 − 100 = 400 g more."
+            },
+            {
+              "option": "420",
+              "text": "Count the marks again. The numbers are 100 apart and each small mark is 20 g. The needle is at the number 100: 100 g. 500 − 100 = 400 g more."
+            },
+            {
+              "option": "440",
+              "text": "That is 40 too many. The numbers are 100 apart and each small mark is 20 g. The needle is at the number 100: 100 g. 500 − 100 = 400 g more."
+            }
+          ],
+          "right": "400. The numbers are 100 apart and each small mark is 20 g. The needle is at the number 100: 100 g. 500 − 100 = 400 g more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 500,
+            "step": 20,
+            "lab": 100,
+            "v": 100,
+            "unit": "g"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The scale shows the mass of 4 equal pumpkins. What is the mass of one, in kilograms?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 kg is all 4 together. The numbers are 5 apart and each small mark is 1 kg. The needle is at 2 marks past 10: 12 kg. 4 equal pumpkins have a mass of 12 kg, so one has 12 ÷ 4 = 3 kg."
+            },
+            {
+              "option": "8",
+              "text": "That takes 4 away; share 12 into 4 equal parts. The numbers are 5 apart and each small mark is 1 kg. The needle is at 2 marks past 10: 12 kg. 4 equal pumpkins have a mass of 12 kg, so one has 12 ÷ 4 = 3 kg."
+            },
+            {
+              "option": "4",
+              "text": "4 × 4 = 16, not 12. The numbers are 5 apart and each small mark is 1 kg. The needle is at 2 marks past 10: 12 kg. 4 equal pumpkins have a mass of 12 kg, so one has 12 ÷ 4 = 3 kg."
+            }
+          ],
+          "right": "3. The numbers are 5 apart and each small mark is 1 kg. The needle is at 2 marks past 10: 12 kg. 4 equal pumpkins have a mass of 12 kg, so one has 12 ÷ 4 = 3 kg.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 20,
+            "step": 1,
+            "lab": 5,
+            "v": 12,
+            "unit": "kg"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bowl alone has a mass of 150 grams. The scale shows the bowl with berries in it. What is the mass of the berries, in grams?",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "Subtract again: 750 − 150. The numbers are 200 apart and each small mark is 50 g. The needle is at 3 marks past 600: 750 g. Take away the bowl: 750 − 150 = 600 g."
+            },
+            {
+              "option": "750",
+              "text": "750 g is the bowl and the berries together. The numbers are 200 apart and each small mark is 50 g. The needle is at 3 marks past 600: 750 g. Take away the bowl: 750 − 150 = 600 g."
+            },
+            {
+              "option": "900",
+              "text": "Take the bowl away; do not add it. The numbers are 200 apart and each small mark is 50 g. The needle is at 3 marks past 600: 750 g. Take away the bowl: 750 − 150 = 600 g."
+            }
+          ],
+          "right": "600. The numbers are 200 apart and each small mark is 50 g. The needle is at 3 marks past 600: 750 g. Take away the bowl: 750 − 150 = 600 g.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dial",
+            "max": 1000,
+            "step": 50,
+            "lab": 200,
+            "unit": "g",
+            "v": 750
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "id": "g3-9.4.3",
+  "number": "9.4.3",
+  "name": "Use models to subtract numbers up to three-digits: without regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with blocks",
+      "text": "Show the first number in flats, rods and cubes. Cross out the flats, rods and cubes of the number taken away. Count the blocks that are not crossed out: they show the difference. Crossing out more blocks takes away their value too."
+    },
+    {
+      "heading": "Example",
+      "text": "4 thousands, 6 flats, 8 rods, 7 cubes with 1 thousand, 2 flats, 5 rods, 3 cubes crossed out: 3 thousands, 4 flats, 3 rods, 4 cubes are left: 3434."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The mat shows a number in blocks, and some blocks are crossed out. What number do the blocks that are not crossed out show?",
+          "answer": "624",
+          "wrong": [
+            {
+              "option": "112",
+              "text": "112 is the crossed-out blocks. The mat shows 736; 112 is crossed out. 736 − 112 = 624."
+            },
+            {
+              "option": "736",
+              "text": "736 is all the blocks. The mat shows 736; 112 is crossed out. 736 − 112 = 624."
+            },
+            {
+              "option": "634",
+              "text": "One rod too many. The mat shows 736; 112 is crossed out. 736 − 112 = 624."
+            }
+          ],
+          "right": "624. The mat shows 736; 112 is crossed out. 736 − 112 = 624.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              7,
+              3,
+              6
+            ],
+            "away": [
+              1,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction do the blocks show?",
+          "answer": "578 − 431",
+          "wrong": [
+            {
+              "option": "478 − 431",
+              "text": "Count every flat, crossed out or not. All the blocks show 578; the crossed-out ones show 431."
+            },
+            {
+              "option": "578 − 430",
+              "text": "Count the crossed-out cubes again. All the blocks show 578; the crossed-out ones show 431."
+            },
+            {
+              "option": "578 − 147",
+              "text": "147 is what is left, not what is crossed out. All the blocks show 578; the crossed-out ones show 431."
+            }
+          ],
+          "right": "578 − 431. All the blocks show 578; the crossed-out ones show 431.",
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              5,
+              7,
+              8
+            ],
+            "away": [
+              4,
+              3,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows 873 − 321. How many flats, rods and cubes are not crossed out?",
+          "answer": "5 flats, 5 rods and 2 cubes",
+          "wrong": [
+            {
+              "option": "6 flats, 5 rods and 2 cubes",
+              "text": "One flat too many. Flats: 8 − 3 = 5. Rods: 7 − 2 = 5. Cubes: 3 − 1 = 2."
+            },
+            {
+              "option": "3 flats, 2 rods and 1 cube",
+              "text": "Those are the crossed-out blocks. Flats: 8 − 3 = 5. Rods: 7 − 2 = 5. Cubes: 3 − 1 = 2."
+            },
+            {
+              "option": "5 flats, 5 rods and 3 cubes",
+              "text": "One cube too many. Flats: 8 − 3 = 5. Rods: 7 − 2 = 5. Cubes: 3 − 1 = 2."
+            }
+          ],
+          "right": "5 flats, 5 rods and 2 cubes. Flats: 8 − 3 = 5. Rods: 7 − 2 = 5. Cubes: 3 − 1 = 2.",
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              8,
+              7,
+              3
+            ],
+            "away": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows a number in blocks, and some blocks are crossed out. What number do the blocks that are not crossed out show?",
+          "answer": "414",
+          "wrong": [
+            {
+              "option": "314",
+              "text": "One flat too few. The mat shows 828; 414 is crossed out. 828 − 414 = 414."
+            },
+            {
+              "option": "828",
+              "text": "828 is all the blocks. The mat shows 828; 414 is crossed out. 828 − 414 = 414."
+            },
+            {
+              "option": "424",
+              "text": "One rod too many. The mat shows 828; 414 is crossed out. 828 − 414 = 414."
+            }
+          ],
+          "right": "414. The mat shows 828; 414 is crossed out. 828 − 414 = 414.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              8,
+              2,
+              8
+            ],
+            "away": [
+              4,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mat shows 694 − 162. Sam crosses out 1 more flat and 2 more rods. What number is left now?",
+          "answer": "412",
+          "wrong": [
+            {
+              "option": "532",
+              "text": "532 is what was left before. 532 is left. 1 more flat is 100 and 2 more rods are 20: 532 − 120 = 412."
+            },
+            {
+              "option": "432",
+              "text": "The new rods crossed out were left out. 532 is left. 1 more flat is 100 and 2 more rods are 20: 532 − 120 = 412."
+            },
+            {
+              "option": "512",
+              "text": "The new flats crossed out were left out. 532 is left. 1 more flat is 100 and 2 more rods are 20: 532 − 120 = 412."
+            }
+          ],
+          "right": "412. 532 is left. 1 more flat is 100 and 2 more rods are 20: 532 − 120 = 412.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              6,
+              9,
+              4
+            ],
+            "away": [
+              1,
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction do the blocks show?",
+          "answer": "949 − 525",
+          "wrong": [
+            {
+              "option": "849 − 525",
+              "text": "Count every flat, crossed out or not. All the blocks show 949; the crossed-out ones show 525."
+            },
+            {
+              "option": "949 − 424",
+              "text": "424 is what is left, not what is crossed out. All the blocks show 949; the crossed-out ones show 525."
+            },
+            {
+              "option": "949 − 524",
+              "text": "Count the crossed-out cubes again. All the blocks show 949; the crossed-out ones show 525."
+            }
+          ],
+          "right": "949 − 525. All the blocks show 949; the crossed-out ones show 525.",
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              9,
+              4,
+              9
+            ],
+            "away": [
+              5,
+              2,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

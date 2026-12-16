@@ -1,0 +1,163 @@
+{
+  "id": "g3-14.2.1",
+  "number": "14.2.1",
+  "name": "Find the elapsed time",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Elapsed time",
+      "text": "Elapsed time is how much time passes from the start to the end. Inside one hour, take the start minutes from the end minutes. Across an hour, count up to the next o'clock first, then add the minutes after it. An hour has 60 minutes, not 100, so do not subtract times like big numbers. For a long time, count the whole hours first, then the minutes. After 12 noon the hours start again at 1, and the time is p.m."
+    },
+    {
+      "heading": "Example",
+      "text": "From 12:38 to 1:21: 22 minutes to one o'clock, then 21 more, so 43 minutes. From 11:50 a.m. to 2:05 p.m.: 2 hours to 1:50 p.m., then 15 minutes, so 2 hours 15 minutes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many minutes pass from 11:11 to 11:45?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "Count the minutes again. From 11:11 to 11:45: 45 − 11 = 34 minutes."
+            },
+            {
+              "option": "33",
+              "text": "That is 1 too few. From 11:11 to 11:45: 45 − 11 = 34 minutes."
+            },
+            {
+              "option": "45",
+              "text": "45 is only the minutes of the end time: take away the start minutes. From 11:11 to 11:45: 45 − 11 = 34 minutes."
+            }
+          ],
+          "right": "34. From 11:11 to 11:45: 45 − 11 = 34 minutes.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The clock shows the start time. The end time is 8:58. How many minutes pass?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "Count the minutes again. The clock shows 8:16. From 8:16 to 8:58: 58 − 16 = 42 minutes."
+            },
+            {
+              "option": "41",
+              "text": "That is 1 too few. The clock shows 8:16. From 8:16 to 8:58: 58 − 16 = 42 minutes."
+            },
+            {
+              "option": "40",
+              "text": "That is 2 too few. The clock shows 8:16. From 8:16 to 8:58: 58 − 16 = 42 minutes."
+            }
+          ],
+          "right": "42. The clock shows 8:16. From 8:16 to 8:58: 58 − 16 = 42 minutes.",
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 8.266666666666667,
+            "minute": 16
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many minutes pass from 6:43 to 7:02?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "That only reaches 7:00; add the 2 minutes after it. From 6:43 to 7:00 is 17 minutes, then 2 more: 17 + 2 = 19 minutes."
+            },
+            {
+              "option": "59",
+              "text": "Time is not counted in hundreds: an hour has 60 minutes, not 100. From 6:43 to 7:00 is 17 minutes, then 2 more: 17 + 2 = 19 minutes."
+            },
+            {
+              "option": "29",
+              "text": "Count the minutes again. From 6:43 to 7:00 is 17 minutes, then 2 more: 17 + 2 = 19 minutes."
+            }
+          ],
+          "right": "19. From 6:43 to 7:00 is 17 minutes, then 2 more: 17 + 2 = 19 minutes.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The clock shows the start time. The end time is 7:02. How many minutes pass?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "That only reaches 7:00; add the 2 minutes after it. The clock shows 6:32. From 6:32 to 7:00 is 28 minutes, then 2 more: 28 + 2 = 30 minutes."
+            },
+            {
+              "option": "70",
+              "text": "Time is not counted in hundreds: an hour has 60 minutes, not 100. The clock shows 6:32. From 6:32 to 7:00 is 28 minutes, then 2 more: 28 + 2 = 30 minutes."
+            },
+            {
+              "option": "40",
+              "text": "Count the minutes again. The clock shows 6:32. From 6:32 to 7:00 is 28 minutes, then 2 more: 28 + 2 = 30 minutes."
+            }
+          ],
+          "right": "30. The clock shows 6:32. From 6:32 to 7:00 is 28 minutes, then 2 more: 28 + 2 = 30 minutes.",
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 6.533333333333333,
+            "minute": 32
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much time passes from 9:08 a.m. to 10:58 a.m.?",
+          "answer": "1 hour 50 minutes",
+          "wrong": [
+            {
+              "option": "2 hours 50 minutes",
+              "text": "That is one hour too many: 9:08 a.m. and 2 hours 50 minutes is 11:58 a.m. Count the hours first: 9:08 a.m. and 1 hour is 10:08 a.m. Then the minutes: from 10:08 a.m. to 10:58 a.m. is 50 minutes. So 1 hour 50 minutes."
+            },
+            {
+              "option": "50 minutes",
+              "text": "That is one hour too few: 9:08 a.m. and 50 minutes is only 9:58 a.m. Count the hours first: 9:08 a.m. and 1 hour is 10:08 a.m. Then the minutes: from 10:08 a.m. to 10:58 a.m. is 50 minutes. So 1 hour 50 minutes."
+            },
+            {
+              "option": "2 hours",
+              "text": "That is 10 minutes too long. Count the hours first: 9:08 a.m. and 1 hour is 10:08 a.m. Then the minutes: from 10:08 a.m. to 10:58 a.m. is 50 minutes. So 1 hour 50 minutes."
+            }
+          ],
+          "right": "1 hour 50 minutes. Count the hours first: 9:08 a.m. and 1 hour is 10:08 a.m. Then the minutes: from 10:08 a.m. to 10:58 a.m. is 50 minutes. So 1 hour 50 minutes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much time passes from 11:46 a.m. to 1:31 p.m.?",
+          "answer": "1 hour 45 minutes",
+          "wrong": [
+            {
+              "option": "10 hours 15 minutes",
+              "text": "That counts back from 11:46 to 1:31; the clock goes on past 12 noon. Count the hours first: 11:46 a.m. and 1 hour is 12:46 p.m. Then the minutes: from 12:46 p.m. to 1:31 p.m. is 45 minutes. So 1 hour 45 minutes. After 12 noon the hours start again at 1."
+            },
+            {
+              "option": "2 hours 15 minutes",
+              "text": "46 − 31 takes the end minutes from the start minutes, the wrong way round. Count the hours first: 11:46 a.m. and 1 hour is 12:46 p.m. Then the minutes: from 12:46 p.m. to 1:31 p.m. is 45 minutes. So 1 hour 45 minutes. After 12 noon the hours start again at 1."
+            },
+            {
+              "option": "2 hours 45 minutes",
+              "text": "That is one hour too many: 11:46 a.m. and 2 hours 45 minutes is 2:31 p.m. Count the hours first: 11:46 a.m. and 1 hour is 12:46 p.m. Then the minutes: from 12:46 p.m. to 1:31 p.m. is 45 minutes. So 1 hour 45 minutes. After 12 noon the hours start again at 1."
+            }
+          ],
+          "right": "1 hour 45 minutes. Count the hours first: 11:46 a.m. and 1 hour is 12:46 p.m. Then the minutes: from 12:46 p.m. to 1:31 p.m. is 45 minutes. So 1 hour 45 minutes. After 12 noon the hours start again at 1."
+        }
+      ]
+    }
+  ]
+}

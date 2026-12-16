@@ -1,0 +1,155 @@
+{
+  "id": "g3-8.3.4",
+  "number": "8.3.4",
+  "name": "Add two numbers up to three digits using place value",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add by place value",
+      "text": "Line up the ones, tens and hundreds. Add the ones first; 10 or more ones make a new ten: write the ones and carry the ten. Add the tens and the new ten; 10 or more tens make a new hundred. Add the hundreds and the new hundred. For a missing digit, work out that place and remember the new ten or hundred."
+    },
+    {
+      "heading": "Example",
+      "text": "1468 and 2375: 8 and 5 ones are 13, write 3 and carry a ten; 6 and 7 tens and the new ten are 14 tens, write 4 and carry a hundred; 4 and 3 hundreds and the new one are 8: 3843."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add by place value: 522 + 97. What is the sum?",
+          "answer": "619",
+          "wrong": [
+            {
+              "option": "519",
+              "text": "The new hundred from the tens was not added to the hundreds. Ones: 2 + 7 = 9. Tens: 2 + 9 = 11, write 1 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 619."
+            },
+            {
+              "option": "629",
+              "text": "The new ten was added twice. Ones: 2 + 7 = 9. Tens: 2 + 9 = 11, write 1 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 619."
+            },
+            {
+              "option": "719",
+              "text": "One hundred too many. Ones: 2 + 7 = 9. Tens: 2 + 9 = 11, write 1 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 619."
+            }
+          ],
+          "right": "619. Ones: 2 + 7 = 9. Tens: 2 + 9 = 11, write 1 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 619.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 590 + 74, what digit is in the tens place of the sum?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the ones digit. Ones: 0 + 4 = 4. Tens: 9 + 7 = 16, write 6 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 664."
+            },
+            {
+              "option": "7",
+              "text": "One too many in the tens. Ones: 0 + 4 = 4. Tens: 9 + 7 = 16, write 6 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 664."
+            },
+            {
+              "option": "8",
+              "text": "Two too many in the tens. Ones: 0 + 4 = 4. Tens: 9 + 7 = 16, write 6 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 664."
+            }
+          ],
+          "right": "6. Ones: 0 + 4 = 4. Tens: 9 + 7 = 16, write 6 and a new hundred. Hundreds: 5 + 0 + 1 = 6. The sum is 664.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add by place value: 298 + 193. What is the sum?",
+          "answer": "491",
+          "wrong": [
+            {
+              "option": "481",
+              "text": "The new ten from the ones was not added to the tens. Ones: 8 + 3 = 11, write 1 and a new ten. Tens: 9 + 9 + 1 = 19, write 9 and a new hundred. Hundreds: 2 + 1 + 1 = 4. The sum is 491."
+            },
+            {
+              "option": "501",
+              "text": "The new ten was added twice. Ones: 8 + 3 = 11, write 1 and a new ten. Tens: 9 + 9 + 1 = 19, write 9 and a new hundred. Hundreds: 2 + 1 + 1 = 4. The sum is 491."
+            },
+            {
+              "option": "591",
+              "text": "One hundred too many. Ones: 8 + 3 = 11, write 1 and a new ten. Tens: 9 + 9 + 1 = 19, write 9 and a new hundred. Hundreds: 2 + 1 + 1 = 4. The sum is 491."
+            }
+          ],
+          "right": "491. Ones: 8 + 3 = 11, write 1 and a new ten. Tens: 9 + 9 + 1 = 19, write 9 and a new hundred. Hundreds: 2 + 1 + 1 = 4. The sum is 491.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3?8 + 199 = 517. What digit is missing?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "One too few in the tens. Ones: 8 + 9 = 17, write 7 and a new ten. Tens: 1 + 9 + 1 = 11, write 1 and a new hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 517."
+            },
+            {
+              "option": "2",
+              "text": "The new ten that comes into the tens was not counted. Ones: 8 + 9 = 17, write 7 and a new ten. Tens: 1 + 9 + 1 = 11, write 1 and a new hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 517."
+            },
+            {
+              "option": "9",
+              "text": "That is the tens digit of 199. Ones: 8 + 9 = 17, write 7 and a new ten. Tens: 1 + 9 + 1 = 11, write 1 and a new hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 517."
+            }
+          ],
+          "right": "1. Ones: 8 + 9 = 17, write 7 and a new ten. Tens: 1 + 9 + 1 = 11, write 1 and a new hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 517.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In 476 + 427, what digit is in the tens place of the sum?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The new ten was not counted in the tens. Ones: 6 + 7 = 13, write 3 and a new ten. Tens: 7 + 2 + 1 = 10, write 0 and a new hundred. Hundreds: 4 + 4 + 1 = 9. The sum is 903."
+            },
+            {
+              "option": "3",
+              "text": "That is the ones digit. Ones: 6 + 7 = 13, write 3 and a new ten. Tens: 7 + 2 + 1 = 10, write 0 and a new hundred. Hundreds: 4 + 4 + 1 = 9. The sum is 903."
+            },
+            {
+              "option": "1",
+              "text": "One too many in the tens. Ones: 6 + 7 = 13, write 3 and a new ten. Tens: 7 + 2 + 1 = 10, write 0 and a new hundred. Hundreds: 4 + 4 + 1 = 9. The sum is 903."
+            }
+          ],
+          "right": "0. Ones: 6 + 7 = 13, write 3 and a new ten. Tens: 7 + 2 + 1 = 10, write 0 and a new hundred. Hundreds: 4 + 4 + 1 = 9. The sum is 903.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3?8 + 335 = 703. What digit is missing?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is the tens digit of the sum. Ones: 8 + 5 = 13, write 3 and a new ten. Tens: 6 + 3 + 1 = 10, write 0 and a new hundred. Hundreds: 3 + 3 + 1 = 7. The sum is 703."
+            },
+            {
+              "option": "3",
+              "text": "That is the tens digit of 335. Ones: 8 + 5 = 13, write 3 and a new ten. Tens: 6 + 3 + 1 = 10, write 0 and a new hundred. Hundreds: 3 + 3 + 1 = 7. The sum is 703."
+            },
+            {
+              "option": "5",
+              "text": "One too few in the tens. Ones: 8 + 5 = 13, write 3 and a new ten. Tens: 6 + 3 + 1 = 10, write 0 and a new hundred. Hundreds: 3 + 3 + 1 = 7. The sum is 703."
+            }
+          ],
+          "right": "6. Ones: 8 + 5 = 13, write 3 and a new ten. Tens: 6 + 3 + 1 = 10, write 0 and a new hundred. Hundreds: 3 + 3 + 1 = 7. The sum is 703.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -11,8 +11,8 @@
   to 3", 1.4.1 "Count lanterns - up to 5", 1.7.1 "Find zero - 0 to 5"). One Topic at a time (owner).
 - **Picture questions** (owner: "be creative", like an online counting exercise): a question can carry a picture drawn
   by the code from its numbers (`pic` in the chapter file, `src/render/art-count.ts`): a frame of boxes, or strings of
-  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each colour has its own shape** (red round, yellow tall,
-  green wide), so colour is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
+  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each color has its own shape** (red round, yellow tall,
+  green wide), so color is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
   everything else shuffled. Layout (approved): the question, its picture and the answers grouped in the middle on phones
   held upright; question and picture left, answers right on wider screens; the picture as large as the room allows,
   never cut. The correction shows the picture again under the question.
@@ -25,9 +25,9 @@
   140 KB per introduction, 7 KB per question clip (about 5 MB for all of Kindergarten).
 - **Chapter gk-1.1.1** (texts and pictures approved word for word): number chapter, generator
   `src/math/gen-count-lanterns.ts` (set 1 = the approved questions). Answers always 1–4 (4 = "you counted all the
-  lanterns"). Easy: one string, 1–3 lanterns of one colour, the two easy numbers differ. Medium: one string of 4 lanterns
-  in two colours, count one colour (1–3). Hard: two strings, 4 lanterns, the asked colour on both (2–3). Only numbers,
-  colours, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
+  lanterns"). Easy: one string, 1–3 lanterns of one color, the two easy numbers differ. Medium: one string of 4 lanterns
+  in two colors, count one color (1–3). Hard: two strings, 4 lanterns, the asked color on both (2–3). Only numbers,
+  colors, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
   right answer, counted again from the picture; every correction true of its picture); `test/math-chapters.test.ts`
   checks every chapter file and its voice clips.
 - **The whole Topic without a round per chapter** (owner, 30 Nov 2026: "we are going way too slow … work independently for
@@ -78,10 +78,10 @@
   then choose a number greater / less than / equal to it, one more and one less (with pictures in rows of 5, on ten
   frames, "Which picture shows one more coin than this one?", "What is one more than 6?", "One more than ___ is 7.").
   The owner's first image ends at "Greater than or less than": taken as the last "Also consider" of Lesson 4-4.
-- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by colour (the festival
-  lanterns, whose colours also have their own shapes, so colour is never alone; "Which string is sorted by colour?",
+- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by color (the festival
+  lanterns, whose colors also have their own shapes, so color is never alone; "Which string is sorted by color?",
   "How many groups?"), same and different (one thing, its shape and size; groups all the same or with one different),
-  sorting into two groups, sewing buttons with 2 or 4 holes (their colour only for variety), sort and count three kinds
+  sorting into two groups, sewing buttons with 2 or 4 holes (their color only for variety), sort and count three kinds
   (the most, the fewest), a Venn diagram (left ring stars, right ring big shapes; the ring names are in the question,
   not on the picture), picture graphs (one row per kind, its picture at the start: count a row, compare, how many more)
   and "Which picture graph shows these things?". New pictures: buttons, one thing big or small, the Venn diagram, the
@@ -93,7 +93,7 @@
   make. From Grade 1 on, word problems follow the Content-safety rule as written. **Word problems have no voice**
   (owner, 30 Nov 2026: their names, things and numbers would make about 12,000 clips, some 70 MB; a parent reads them).
 - **Topic 6 "Understand Addition"** (owner's list, 23 chapters 6.1.1 to 6.8.4): putting together (cube trains of two
-  colours, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
+  colors, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
   red. How many are blue?", "10 is 3 and ___", "3 + ___ = 7"), addition sentences ("Which addition sentence matches the
   picture?": one true sentence with the picture's own numbers; the others false, or true with other numbers), words into
   a sentence ("Three plus four equals seven."), ways to make a number, "Which picture shows 3 + 4?", and word problems
@@ -115,7 +115,7 @@
   (`voiced` in `src/math/gk.ts`, checked by the test). Clips no question uses any more are removed.
 - **Topic 8 "More Addition and Subtraction"** (owner's list, 25 chapters, and 8.9.1 "Find the missing part of 10 - ten
   frames" created for Lesson 8-9, which lists none; 26 chapters 8.1.1 to 8.10.3): taking apart 5, 6, 7, 8, 9 and 10
-  (a cube train in two colours, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
+  (a cube train in two colors, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
   way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
   (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
   on ten frames.
@@ -160,13 +160,13 @@
   chapters with 5 hand-written blocks; every picture is drawn from its data and the test checks every answer from it
   against its own table of shape facts. From Grade 1 on, the Content-safety rule applies as written.
 - **Topic 12 "Identify and Describe Shapes"** (owner's list, 26 chapters 12.1.1 to 12.7.5, none created). New pictures
-  (`src/render/art-shapes.ts`): flat shapes cut out of coloured paper (circle, triangles of three kinds, square,
+  (`src/render/art-shapes.ts`): flat shapes cut out of colored paper (circle, triangles of three kinds, square,
   rectangles, hexagon, and the look-alikes: oval, half circle, diamond, trapezoid, slanted shape, pentagon, octagon, a
   shape with a curved side, an open shape), shaded solid shapes (sphere, cube, cone, cylinder, and as wrong answers a
   long box and a pyramid), things shaped like them (clock, cookie, flag, sandwich, window, picture frame, door,
   envelope, honeycomb, nut; ball, orange, dice, gift, ice cream, party hat, can, candle), mixed groups, a wooden shelf
   of two rows, and pairs on a table (front and back). Questions: flat or solid, "Which shape is a circle?" (turned,
-  coloured, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
+  colored, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
   sides, corners, curved parts, equal sides, square corners, the names of flat and solid shapes, faces ("What flat
   shape is at the bottom of a cone?"), "What shape is the clock?", "Which thing is shaped like a cube?", "Which thing
   has the same shape as this one?", above / below and beside / next to on the shelf (the one above is not beside), in
@@ -245,7 +245,7 @@
   counting on from the first number ("Count on to add 6 + 3. Start at 6. Which numbers do you say?": the slips are
   saying the start again, one count too many or too few, a skipped number), counting on from the greater number ("To
   add 2 + 7, start at 7 and count on 2"), counting back 1 or 2, doubles (models: equal groups, a ten frame with equal
-  rows, a train of two colours; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
+  rows, a train of two colors; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
   doubles plus one ("3 + 3 = 6, so 3 + 4 = ___", "Which is a doubles-plus-one fact?"), ten frames (fill, empty boxes,
   "Which ten frame shows 7 stars?", facts with 5), any order and related facts, think addition, take-from stories with
   the change unknown ("Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?", "Some fly away", "loses
@@ -409,7 +409,7 @@
   and half hour on clock faces (also with only 12, 3, 6, 9) and digital clocks, an hour or half an hour later or
   earlier, early or late, comparing clocks, clues and time patterns. New `src/render/art-time.ts`: `clock` (where each
   hand points, so wrong drawings like "short hand on the 7" at 7:30 can be answers), `digital`, `coins` (sizes and
-  colours as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
+  colors as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
   puts the question on the left and the answers 2 × 2 on the right (`qpic` in `src/ui/quiz.ts`; before, the answers
   were cut off). The Topic 13 forms sit first in `checkG1`.
 - **Grade 1, Topic 14 "Reason with Shapes and Their Attributes"** (owner's list, 25 chapters 14.1.1 to 14.9.2, none
@@ -418,7 +418,7 @@
   turned or slanted (sides and vertices to 8, a point on a straight side is no vertex), what every triangle, square,
   rectangle or hexagon has, what two shapes share or only one has, open and closed, sorting rules and the odd one out,
   square corners and equal sides (a square is a rectangle, a rectangle need not be a square), why a shape is or is not
-  one (open, unequal sides, the wrong count; colour, size and turning never matter), riddles, straws; composing with up
+  one (open, unequal sides, the wrong count; color, size and turning never matter), riddles, straws; composing with up
   to 4 pieces (which pieces, the piece in the gap, the shape they make, pattern blocks, two steps: each rectangle of 2
   squares); solids: faces, vertices and edges (more, the same, in all), naming solids turned, tracing faces, what rolls
   or stacks, things around us, towers and prisms of small cubes, Venn diagrams of shapes and of solids. New
@@ -548,7 +548,7 @@
   that tell a story, argued about (who is right, which does NOT tell it). No new picture kind (`bar` and `barCmp`), so
   no screenshots.
 - **Grade 2 Topic 8 "Work with Time and Money"** (owner's list, 8 lessons 8-1 to 8-8, 22 chapters 8.1.1 to 8.8.2,
-  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the grey
+  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the gray
   counter "(71)" after 8.6.2's title is not part of it; 8.8.2's title is cut at the image's bottom edge and was
   completed as "Elapsed time word problems: find the elapsed time", and taken as the last chapter of 8-8 (the image may
   go on below it). Grade 1 Topic 13 reads clocks to the hour and half hour and Grade 1 Topic 16 names coins and counts
@@ -710,8 +710,314 @@
   unit tests on every chapter of every grade passed with an empty rules log; the full browser checks passed, 35 of 35
   (1,100 screen / size combinations). Grade 2 (16 Topics, 262 chapters, no voice) was merged to main at the owner's
   request.
-- **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
-  session" above.
+- **Grade 3 set up, Topic 1 "Understand Multiplication and Division of Whole Numbers" (M9, 10 Dec 2026), 24
+  chapters, 1.1.1 to 1.6.2, none created (owner's list):** Grade 3 is loaded like Grade 2 (`src/math/g3.ts`, one file
+  per Topic in `src/math/g3/`, `g3` in `src/math/course.ts`, `tools/math/make-gk.mjs`, `tools/math/dev/all.ts`,
+  `test/math-g3.test.ts` checked against Grade 2 and Grade 1, `test/math-place.test.ts`, `test/math-quiz.test.ts`); no
+  voice. What goes past Grade 2 Topic 16 (groups and divisions at most 8 × 8, most at most 48): facts up to 10 × 10,
+  the unknown factor anywhere, sentences and expressions for groups, number lines and arrays, an equal-groups total
+  plus loose things, mixed trays as a × m + b × z, splitting an array (a × c + b × c), the turned array and the
+  sentence that is not true of it, who is right, two-step stories (packs plus more, rows minus empty seats, two kinds,
+  sharing after selling, sharing again on other trays), comparing two products or two quotients, repeated subtraction
+  written out to 0, back jumps on a number line to 0, whether s counters make an array with n in a row (or how many are
+  left over), and Lesson 1-6 stories with one factor from 2 to 5 and the other from 6 to 10 (which of × or ÷ solves
+  it). The introductions use 11s, 12s and products over 100, so no question is answered there. No new picture kind
+  (`groups`, `array`, `nline` as in Grade 2), so no screenshots.
+- **Grade 3 Topic 2 "Multiplication Facts: Use Patterns" (M9, 10 Dec 2026), 12 chapters, 2.1.1 to 2.6.1, none
+  created ("Skip-count" and "find the missing factor" are the "Also consider" chapters 2.1.3 and 2.4.2):** one file,
+  `src/math/g3/t02.ts`; `checkT2` in `test/math-g3.test.ts`. What goes past Grade 2 and Grade 3 Topic 1: the facts of 0,
+  1, 2, 5, 9 and 10 through their patterns: doubles and even products, which number can be a product of 2 or 5, 5s as
+  half of 10s and as minutes on a clock, 9s as 10s take away one group (the swapped-digit mistake as a distractor), 10s
+  with a 0 after the number, the missing factor on either side, skip-counting to the nth number, counting back and on
+  past 100, the numbers said both by 2s and by 5s, the zero and identity properties with numbers up to 99 (true
+  sentences, who is right, a × 1 + b × 0, completing sentences with words and with reasons), trays with 1 or 0 on each,
+  coins (pennies, nickels, dimes), change from 50 or 100 dollars, two kinds of packs, comparing dimes and nickels, and
+  Lesson 2-6 equations with ? that model a story (one factor at most 5, as Lesson 1-6). The introductions use 11s, 12s
+  and numbers past 100. No new picture kind (`groups` with empty trays, `array`), so no screenshots.
+- **Grade 3 Topic 3 "Apply Properties: Multiplication Facts for 3, 4, 6, 7, 8" (M9, 11 Dec 2026), 21 chapters, 3.1.1
+  to 3.7.1, none created (the "Also consider" items are 3.2.4 to 3.2.6, 3.4.3 to 3.4.5 and 3.5.2):** one file,
+  `src/math/g3/t03.ts`; `checkT3` in `test/math-g3.test.ts` (its number sentences may hold parentheses, > and <). What
+  goes past Grade 2 and Grade 3 Topics 1 and 2: the distributive property with the missing factor in every place (a
+  part, the whole factor, inside parentheses, a part taken away from 10 groups, three parts), breaking apart 6 to 9
+  as 5 and the rest and a number from 13 to 19 as 10 and its ones, two products whose other factors make 10; the facts
+  of 3, 4, 6, 7 and 8 from known facts (2 and one more group, doubles, 5 and one more group, 5 and 2), each with an
+  array split into two, a story, the missing factor, a two-step story and the next fact from a known one; mixed facts
+  (pattern rows, equal products, comparing and taking away amounts, the multiplication table); true or false (one fact
+  answered "True" or "False, it is ...", the order of the factors, the false sentence, both sides equal, > and <, the
+  distributive property); sorting into boxes (a product, more than, from ... to, odd products, the least product, how
+  many facts have a product); missing factors on both sides, with a number added, and in money stories; three factors
+  (the associative property with parentheses, a 2 and a 5 made into 10, times 0 and 1, the missing third factor, which
+  grouping is not equal, the greatest product, three-factor stories); grids of squares (`array` of `square`: rows
+  under a card, one more row, split into 5 rows and the rest, the number of rows). The introductions use 11s, 12s,
+  teens and numbers past 100, with no result in bold. No new picture kind, so no screenshots. `tools/math/dev/hang.ts`
+  now also names lines in the grade folders (`src/math/g3/t03.ts`).
+- **Grade 3 Topic 4 "Use Multiplication to Divide: Division Facts" (M9, 11 Dec 2026), 29 chapters, 4.1.1 to 4.9.1,
+  none created (the "Also consider" items are 4.1.4, 4.2.5, 4.2.6, 4.3.3 to 4.3.5, 4.4.3, 4.4.4, 4.6.3 and 4.7.3; the
+  cut title of 4.7.3 read as "... true or false?"):** one file, `src/math/g3/t04.ts`; `checkT4` in
+  `test/math-g3.test.ts` (one rule for any "What is ...?" expression and any "Find the missing number"). What goes past
+  Grade 2 and Grade 3 Topics 1 to 3: fact families with arrays and trays (the multiplication that helps, the division
+  with the same three numbers, the turned array, columns, trays shared again, groups of d against d groups), factors up
+  to 12 (the false fact of a family, both quotients added, boxes of 12 and teams of 11), the family with only two facts,
+  the number that fits both blanks, a wrong reason put right; dividing by each number from 1 to 10 with its strategy
+  (half, half of half, think of the multiplication, take away the 0), its own story, the next fact from a known one, a
+  share then some given away, two quotients added; true or false (with products in 4.2.5 and 4.7.3), sorting by the
+  quotient; the words sum, difference, product, quotient, addend, factor, dividend and divisor (a sum and a product
+  give the difference); even and odd numbers past 100 (sums, differences, three addends, how many even numbers) and in
+  products (odd × odd, the rule for a factor, a row of the table, sums of products); 0 and 1 in division with numbers up
+  to 99 (the division that cannot be done); mixed facts, missing numbers in every place and on either side of =, and
+  one- and two-step stories with the missing factor. The introductions use 11s, 12s, 13s and numbers past 1000, with
+  no sum or difference written with + or − and no result in bold. No new picture kind, so no screenshots.
+- **Grade 3 Topic 5 "Fluently Multiply and Divide within 100" (M9, 11 Dec 2026), 16 chapters, 5.1.1 to 5.6.3, none
+  created (the "Also consider" items are 5.2.3, 5.2.4, 5.3.2, 5.3.3 and 5.6.3):** one file, `src/math/g3/t05.ts`;
+  `checkT5` in `test/math-g3.test.ts` (one rule for any "True or false? ... = ..." with a number or an expression on the
+  right, and for any pair "x and y" put into the blanks in order). What goes past Grade 2 and Grade 3 Topics 1 to 4:
+  patterns in the multiplication table (the step of a row, the row with only even products or with products that take
+  turns, the turned cell, two rows added, the double row), 2, 4, 6, 8 and 10 by doubling once and twice and from 10;
+  the table to find a missing factor (a row or a column with a question mark, one more group, between two numbers, two
+  parts) and to check divisions (with the table, with a reason, both sides, two quotients added or taken away); pairs
+  of missing factors and numbers with a second clue (in order, so swapped numbers are a mistake; apart; adding up to;
+  the dividend between two numbers; dividend and divisor adding up to); true or false answered with both sides'
+  values (5 and the rest, doubles, 10 take away one group, one more group; order, equal products, grouping, breaking
+  and taking apart, half and double); 11 by numbers up to 12; a one-digit number by 13 to 19 with a grid split into 10
+  and the ones; strip models for multiplication and division stories with a second step (pens left, change from 100
+  dollars, some of the boxes, what is still needed); stories with factors up to 10; equal-groups division stories and
+  the story that fits a division; inequalities (the least and the greatest number, how many from 1 to 10, two products
+  compared); the properties by name. The introductions use 11s, 12s, 13s and numbers past 100, with no sum or
+  difference written with + or − and no result in bold. Three new picture kinds in `src/render/art-g3.ts`: `mtable` (a
+  part of the multiplication table, a cell or a factor asked), `area` (the grid of squares split into 10 and the ones)
+  and `strip` (equal parts, the parts or the whole asked); screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at
+  (the strip's total moved down from the card's edge, the one-column table made wider with the column for 1).
+- **Grade 3 Topic 6 "Connect Area to Multiplication and Addition" (M9, 11 Dec 2026), 18 chapters, 6.1.1 to 6.7.2, none
+  created (the "Also consider" items are 6.1.2, 6.2.2, 6.2.3, 6.3.2, 6.3.3, 6.4.4 and 6.4.5):** one file,
+  `src/math/g3/t06.ts`; `checkT6` in `test/math-g3.test.ts` works every area out again from the picture (the squares of a
+  figure, the corners of a drawn figure with every written side checked against its true length). Owner's answer, 11
+  Dec 2026, at this first Grade 3 measurement Topic: idea chapters use generators, like Kindergarten, Grade 1 and Grade
+  2 (Grade 3's own story sentences). Grade 2 Topic 13 tiles rectangles and counts squares by rows and columns; Topic 6
+  goes further (Common Core 3.MD.C.5-7): area as unit squares (a colored part, the greatest area, how much greater),
+  figures made or changed to a given area (add, take away, nothing, rows already used, figures from many squares),
+  other units (triangles, small rectangles, big tiles of 4) and changing between them, figures picked by their area
+  (not, two together, squares counted as triangles as the trap), rectangles with a given area (how many, not, made
+  again, the same area; numbers that only add up to the area as the trap), square centimeters, meters, inches and feet
+  and the best unit, the same area (half squares too), half squares on grid paper and the white part of a grid, length
+  × width for rectangles and squares (the length around as the trap, the same length around with different areas),
+  missing sides (a square's side, sides 1 apart, the same area as another rectangle), area stories and missing-side
+  stories (tiles, boxes of tiles, two lawns, a greater area), multiplying rows by squares, the distributive property
+  with a split rectangle (the whole, a part, a blank, a side, the split that fits), figures split into 2 or 3
+  rectangles or a rectangle take away its cut-out (L and U shapes), rectangles with missing squares (the corner counted
+  once) and the area between two rectangles (a missing side, a path all around). The introductions use sides of 11 to
+  15 and areas past 100, with no sum or difference written with + or − and no result in bold. Two new picture kinds in
+  `src/render/art-g3.ts`: `figs` (figures of unit squares, one or four with letters, colors, half squares, squares cut
+  into 2 units, grid paper, a rectangle's outline with missing squares) and `rlab` (a figure drawn to scale with its
+  sides written outside: a corner or the middle cut out of the top, a rectangle inside, dashed cuts, letters); `area`
+  from Topic 5. Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (the side labels made bigger and the
+  figures flatter for the sideways screen; the inside rectangle at least 3 squares each way so its labels fit inside;
+  the gap of the U shape at least 3 wide).
+- **Grade 3 Topic 7 "Represent and Interpret Data" (M9, 11 Dec 2026), 9 chapters, 7.1.1 to 7.5.1, none created (the
+  "Also consider" items are 7.2.2, 7.3.2 and 7.3.3):** one file, `src/math/g3/t07.ts`; `checkT7` in
+  `test/math-g3.test.ts` works every answer out again from the graph's own data (picture graph, bar graph, tally chart,
+  table or the list in the question). Grade 1 Topic 6 reads tally charts and picture graphs of one picture each; Grade 2
+  Topic 15 has bar graphs counted by 1 or 2 and picture graphs whose key is 1, to 50 votes. Topic 7 goes further (Common
+  Core 3.MD.B.3, 3.NBT.A.2, 3.OA.D.8): scaled picture graphs (each picture 2, 4, 5 or 10, half pictures), scaled bar
+  graphs (scales of 2, 5, 10, 20, 50 and 100, bars ending halfway between two lines), tally charts with words past 30,
+  numbers in the hundreds; reading a row or bar, how many more or fewer, two together, all, which bar is a given amount
+  more or less, the hidden key; making graphs from a table or a list (pictures a row needs, half pictures, the key that
+  gives whole pictures, which graph shows the list, which row or bar is wrong, a missing row or bar from the total, where
+  a bar ends, the top of the scale); one- and two-step problems (a goal, the longest against the shortest bar, two bars
+  together against a third, a goal for two or for all, more added to a bar). Grade 3 adds and subtracts within 1000
+  (3.NBT.A.2): what a question puts together stays within 1000. Grade 3's own story sentences (fruit sold, birds
+  counted, library books, festival lanterns, tickets, zoo visitors, fruit picked, village lanterns; never Grade 2's
+  votes). Introductions use keys and scales the questions never use (each picture 20 or 3, scales of 50 and 250 past
+  the questions' numbers). New picture kinds: `pgraph` (a scaled picture graph with word rows, half pictures, the key at
+  the right, a hidden key or a row with a question mark; `src/render/art-count.ts`), `sbars` (a scaled bar graph,
+  standing only for scales of 5 lines or fewer, otherwise across; a missing bar) and `tally3` (a tally chart with word
+  rows), both in `src/render/art-g3.ts`; picture answers of `pgraph` and `sbars` use the wide and side layout of Grade 2's
+  graphs (`src/ui/quiz.ts`). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (picture graphs made flat with
+  the key at the right, standing bar graphs kept short, rows capped at 6 and a half pictures, the hidden-key question
+  shortened).
+- **Grade 3 Topic 8 "Use Strategies and Properties to Add and Subtract" (M9, 11 Dec 2026), 23 chapters, 8.1.1 to 8.8.1,
+  none created (the "Also consider" items are 8.2.2, 8.3.3 to 8.3.5, 8.4.3, 8.4.4 and 8.5.3):** one file,
+  `src/math/g3/t08.ts`; `checkT8` in `test/math-g3.test.ts` works every answer out again from the question, the open
+  number line, the number line or the table. Grade 2 Topics 10, 11 and 16 add and subtract three-digit numbers with
+  blocks, open number lines, expanded form and columns, balance equations to 1,000 and round to the nearest hundred to
+  estimate; Grade 3 Topic 4 asks which sum or difference is even or odd. Topic 8 goes further (Common Core 3.NBT.A.1,
+  3.NBT.A.2, 3.OA.D.8, 3.OA.D.9): the properties of addition named and shown (commutative, associative, identity; a
+  subtraction with its order changed is false; no option adds 0, which the probe flags), friendly pairs among three or
+  four addends, missing numbers by a property, even and odd sums predicted without adding (the rule with its reason,
+  three addends counted by their odd ones, the pattern of sums growing by 1 or 2), expanded form with a new ten and a
+  new hundred (a blank part, which shows the addition), open number lines through the next hundred (the end, the next
+  jump, which addition), compensation both ways (fix the change, give and take, the same change to both numbers),
+  place value (a digit of the sum or difference, a missing digit, across a 0 in the tens), sentences with the unknown
+  in every place, on both sides and with two numbers taken away, balanced subtraction equations, rounding to the nearest
+  ten and hundred (number lines, halfway rounds up, which number rounds to a given one, the greatest and least, tables:
+  one row, which row, how many rows), estimates (by rounding, more or less than the exact sum, which sum or difference
+  has a given estimate, whether an answer is reasonable, compatible numbers ending in 00, 25, 50 or 75 and the closest
+  pair) and two-step word problems to 100 with a letter for the unknown (3.OA.D.8). Grade 3's own story sentences
+  (library books, apples picked, boat people, steps walked, lanterns sold, pages read, pears and plums, stickers, a bus,
+  kites, shells, marbles, cards). Rounded answers and estimates get their near mistakes in steps of the unit (10, 100
+  or 25: `nqU`), never 1 or 2 off, so every option is a ten, a hundred or a compatible number; their numbers keep 3
+  steps from 0 and 1,000 so rule 11 never needs a filler. Introductions use numbers past 1,000 written in words. `line` in
+  `src/render/art-count.ts` now draws its dot between two ticks too (362 on a line counting by 10; older pictures
+  unchanged).
+- **Grade 3 Topic 9 "Fluently Add and Subtract Within 1,000" (M9, 11 Dec 2026), 27 chapters, 9.1.1 to 9.7.3, none
+  created (the "Also consider" items are 9.2.5 to 9.2.7, 9.4.3, 9.5.4, 9.5.5, 9.6.4, 9.7.2 and 9.7.3):** one file,
+  `src/math/g3/t09.ts`; `checkT9` in `test/math-g3.test.ts` works every answer out again from the question, the blocks,
+  the columns, the open number line or the table. 9.5.3 and 9.5.5 have the same title in the owner's image ("Subtract
+  three-digit numbers: regroup tens and hundreds"); 9.5.5 keeps it with the short title "Regroup tens, hundreds: more" and
+  asks other forms (which subtraction has a given difference, which difference is the greatest, which sentence is true).
+  9.3.2 stands at the bottom of its image and was taken as the last chapter of 9-3. Grade 2 Topics 10 and 11 add and
+  subtract three-digit numbers with blocks, open number lines, expanded form and columns, one trade or break at a time;
+  Grade 3 Topic 8 adds and subtracts by place value, compensation and properties. Topic 9 makes it fluent (Common Core
+  3.NBT.A.2, 3.OA.D.8): partial sums with a part to find, blocks with every trade (which trades, the rods and flats after
+  them, more blocks put on), the expanded form of a sum regrouped (one digit in each place, how many tens after
+  regrouping), the column method with its carries (where a carried 1 goes, a child's sum with a carry forgotten), sums
+  compared and checked, one or two missing digits, input/output tables to 1,000 (an Out, an In or the rule), three and
+  four addends, partial differences on open number lines (back by places, a jump to find, counting up), blocks crossed
+  out (what is left, more crossed out, what must be broken, the rods and flats left), the first number written again
+  to subtract, a child's difference with its mistake named, subtraction across zeros (written again, 1 taken from both
+  numbers, 1,000), checks by addition, sentences with an operation on both sides and fact families, Grade 3's own
+  stories (lanterns made, a train, tulip bulbs, museum visitors, bottle caps, cans, a farm's birds, paper cranes,
+  chairs, paper fans, buns and rolls, team points, beads, stamps, theater seats), claims judged with their numbers, and
+  two numbers found from their sum and difference. Wrong answers are the common slips: the new ten or hundred not
+  carried, the smaller digit taken from the bigger, a broken ten or hundred not made one less, a two-digit number not
+  lined up, one addend or one step only, adding instead of subtracting. No new picture kind (`place2`, `placeSub`,
+  `col`, `open` and `io`, the tables now with three-digit numbers).
+- **Grade 3 Topic 10 "Multiply by Multiples of 10" (M9, 11 Dec 2026), 4 chapters, 10.1.1 to 10.4.1, one created
+  (Lesson 10-3 "Use Properties to Multiply" has no chapter in the owner's image, so 10.3.1 "Use properties to multiply"
+  was made for it; the owner confirmed it):** one file, `src/math/g3/t10.ts`; `checkT10` in `test/math-g3.test.ts`
+  works every answer out again from the question or the picture graph. Grade 2 skip-counts by tens; Grade 3 Topics 1 to
+  5 know the facts to 10 × 10. Topic 10 multiplies a one-digit number by a multiple of 10 from 20 to 90 (Common Core
+  3.NBT.A.3, 3.OA.B.5, 3.MD.B.3): the basic fact and one zero (a fact that ends in 0 keeps its zero: the hard level),
+  counting by the multiple, a missing factor (tens or ones), one more ten in the factor; the product as a number of tens,
+  which is the same (ones, tens, hundreds), Grade 3's own equal-group stories (crayon boxes, buses to the lantern show,
+  sticker pages, bead strings), the greatest product, two-step marble stories within 1,000; the associative,
+  commutative and distributive properties (the fact times 10, the factors turned, the multiple split in two, which
+  expression is NOT equal, other names such as 9 × 80 and 10 × 72); picture graphs whose picture stands for 20 to 90
+  (a row, which row, how many more, two rows together, how many pictures a row needs, the hidden key; Grade 3's own
+  stories: lanterns sold, boat riders, cans collected, paper cranes). The wrong answers are real mistakes: the zero left
+  out, one zero too many, the numbers added, a group too many or too few, a split part not multiplied, pictures counted
+  instead of read with the key; near mistakes go in steps of 10 (or of the key). Introductions use hundreds and a key of
+  200, past every question. No new picture kind (`pgraph`).
+- **Grade 3 Topic 11 "Use Operations with Whole Numbers to Solve Problems" (M9, 11 Dec 2026), 6 chapters, 11.1.1 to
+  11.4.1, none created (the "Also consider" items are 11.2.2 and 11.3.2):** one file, `src/math/g3/t11.ts`; `checkT11` in
+  `test/math-g3.test.ts` works every answer out again from the story, and checks each equation by putting the answer in
+  place of n. Grade 2 and Grade 3 Topic 8 solve two-step + and − stories to 100; Topics 1 to 4 have one kind of two-step
+  × story (groups and some more). Topic 11 goes further (Common Core 3.OA.D.8, 3.OA.A.3, 3.OA.A.4, 3.NBT.A.2): two-step
+  + and − stories within 1,000 (two sales, bought then lent, "fewer" or "more" then the total, a total compared, a goal,
+  the start unknown after two changes, worked back); two-step × and ÷ stories (multiply then divide, divide then
+  multiply, multiply twice, divide twice, "times as many" then rows, the cost of one ticket first); equations with n for
+  × and ÷ stories (which equation, which shows the story, n found, what n stands for, two steps in brackets); two-step
+  stories with all four operations and their equations (× before + and −, brackets that must be there, the start
+  unknown, n in the middle); reasonable answers (an estimate with hundreds, which answer is reasonable, yes or no with
+  the estimate, what a child did wrong, a multiple of 10 then a sale). Wrong answers are real mistakes: one step only,
+  adding instead of subtracting, a change undone the wrong way, brackets left out, the size and the groups swapped, the
+  numbers added instead of multiplied. Grade 3's own stories (bakery buns, a library, team points, pages read, cans for a
+  goal, farm eggs, rolls in bags, beads, cookie jars, crayon cups, stickers, tickets, vans, lanterns, pencils, cupcakes,
+  cups, a train, a cinema, candles). Introductions use numbers past 1,000 and 11s and 12s. No picture.
+- **Grade 3 Topic 12 "Understand Fractions as Numbers" (M9, 11 Dec 2026), 21 chapters, 12.1.1 to 12.8.2, none created
+  (the "Also consider" items are 12.1.4, 12.2.4, 12.2.5, 12.4.3, 12.4.4 and 12.8.2):** one file, `src/math/g3/t12.ts`;
+  `checkT12` in `test/math-g3.test.ts` works every answer out again from the words and the picture's data (the areas
+  of the parts, the bars, the ticks of a number line, the ruler's lengths, the line plot's columns). Grade 1 cuts
+  shapes into halves and fourths in words; Grade 2 Topics 13 and 16 cut shapes into halves to eighths, write 1/n and
+  k/n for shaded parts and pick the shape that shows a fraction. Topic 12 goes further (Common Core 3.G.A.2,
+  3.NF.A.1-3, 3.MD.B.4): equal parts are equal in area, not in shape (parts of different shapes on grid paper, squares
+  counted); the cuts a strip needs, parts cut again, a part's squares; a unit fraction from one part only, the whole
+  from one part, who is right; a fraction as parts of 1/n put together, sentences about a model; fraction bars (sums
+  of unit fractions, the rest, the same top numbers compared, a child's mistake); the whole from a part of k/n;
+  fractions on number lines from 0 to 1 and past 1 (spaces counted, not ticks; points graphed, hops, a stretch, a
+  trail; whole numbers named n/n); measuring to the nearest 1/2 and 1/4 inch (things not at 0, differences, end to
+  end); line plots in halves and fourths; fraction word problems (eaten, left, together, the rest, more than, unit
+  fractions shared with yourself counted, the whole from a unit part). Denominators 2, 3, 4, 6 and 8; introductions use
+  fifths and tenths. New pictures in `src/render/art-frac.ts`: `fbar` (fraction bars, a single bar taller as an answer),
+  `fline` (fraction number line: letters, a dot, a stretch, hops, a box), `flplot` (line plot in halves or fourths,
+  mixed numbers stacked); `ruler` takes `q` (fourth-inch marks, a wider ruler); a share takes `grid` (unit lines, so
+  squares can be counted). Seen at 390x844, 360x640 and 844x390: fraction bars as answers were too thin, so a single
+  bar is shorter and taller.
+- **Grade 3 Topic 13 "Fraction Equivalence and Comparison" (M9, 11 Dec 2026), 29 chapters, 13.1.1 to 13.8.2, none
+  created:** one file, `src/math/g3/t13.ts` (Topic 12's helpers in `t12.ts` exported, unchanged); `checkT13` in
+  `test/math-g3.test.ts` works every answer out again from the words and the picture's data (bars, shaded parts and
+  grid squares, the dots, points and boxes of number lines). Grade 2 Topic 16 compares unit fractions and halves to
+  eighths in pictures; Topic 13 goes further (Common Core 3.NF.A.3): equivalent fractions with strips, two models and
+  one model cut again (thick and thin lines), blanks, lists, a child's claim; equivalent fractions on number lines of
+  the same length (from 0 to 1 and 0 to 2, three lines, hops, a box, a child's graphing mistake); comparing with the
+  same bottom or the same top number (models, stories, blanks, orders, unit fractions, sharing); benchmarks 0, 1/2 and
+  1; comparing and ordering on number lines; whole numbers as fractions (n/n, w = wn/n, wholes in bars and circles);
+  arguments (who is right and why, wholes of the same size) and recipes (scoops, the most, too much or too little).
+  "Which is the greatest" of four same-top fractions uses 2 as the top number (Grade 2 asks it for unit fractions).
+  Denominators 2, 3, 4, 6 and 8; introductions use fifths and tenths. New picture `flines` in `src/render/art-frac.ts` (number lines one under
+  the other, the same length). Seen at 390x844, 360x640 and 844x390: three stacked lines were small on screens wider
+  than tall, so the lines are longer and closer together.
+- **Grade 3 Topic 14 "Solve Time, Capacity, and Mass Problems" (M9, 11 Dec 2026), 18 chapters, 14.1.1 to 14.9.1, none
+  created:** one file, `src/math/g3/t14.ts`; `checkT14` in `test/math-g3.test.ts` works every answer out again from the
+  words and the picture's data (clock hands, digital clocks, beakers, scales; times in minutes after midnight, words
+  turned back into times). Grade 2 Topic 8 reads clocks to five minutes and finds end and elapsed times in fives; Topic
+  14 goes further (Common Core 3.MD.A.1, 3.MD.A.2): times to the minute (never on a five) on clock faces, digital clocks
+  and in words (past, to, spoken; which words do NOT name a time; where each hand points; the short hand not moved as
+  a picture answer), elapsed time in minutes and in hours and minutes (across the hour and across noon, from a clock,
+  stories, how many more minutes), end times (from a clock, hours and minutes, across noon, a movie in minutes past
+  60), time patterns (the next time, the gap, a blank, gaps of more than an hour, the nth show), liters and
+  milliliters, grams and kilograms (the right unit, estimates, about 1 unit, ordering four things, measuring tools and
+  units), conversions (1 L = 1,000 mL, 1 kg = 1,000 g; blanks, compare, the greatest, joined amounts), beakers and
+  scales read (labeled and unlabeled marks, how much more, two beakers, equal things, a bowl taken away), word
+  problems that add, subtract, multiply, divide and take two steps, and two-step start and end times. The times of
+  14-1 never use 12 o'clock; the introductions do. Each chapter's set 1 starts at another place of the seed (`sk`),
+  so neighboring chapters do not show the same times. New pictures `beaker` and `dial` in `src/render/art-meas3.ts`,
+  seen at 390x844, 360x640 and 844x390: a tall beaker and a round dial were too small on the small phone and
+  sideways, so the beaker is wide and low and the scale has a half-round dial, with numbers every 200 g on a 1,000 g
+  dial; readings stay 3 marks from either end, so every wrong number is a whole number of marks away.
+- **Grade 3 Topic 15 "Attributes of Two-Dimensional Shapes" (M9, 11 Dec 2026), 13 chapters, 15.1.1 to 15.4.1, none
+  created:** one file, `src/math/g3/t15.ts`; the "Also consider" items are 15.1.6, 15.1.7 and 15.2.2 to 15.2.4.
+  `checkT15` in `test/math-g3.test.ts` works every answer out again from the corners of the shapes on the grid (right
+  angles, pairs of parallel sides, equal sides, the best name, crossing sides, angles beside a right angle). Grade 1
+  names polygons and counts square corners; Grade 2 uses the words polygon, quadrilateral and angle. Topic 15 goes
+  further (Common Core 3.G.A.1, with 3.OA in the counting stories): right angles, parallel and equal sides define
+  rectangles, parallelograms, rhombuses, squares and trapezoids (exactly 1 pair of parallel sides, as Grade 3 books
+  define it, so a parallelogram is never a trapezoid); which shape is one, is this one (yes or no with the deciding
+  reason), how many on a card, which is NOT; attributes of polygons; what is and is not a polygon (open, curved, sides
+  that cross; a pushed-in corner still is one); the best name and names from attributes; more than one name and
+  "Every ... is a ..." sentences; sides and vertices of many polygons multiplied, compared and found in two steps;
+  angles smaller than, equal to or larger than a right angle; drawings finished (the last corner) or checked (what is
+  wrong), and quadrilaterals that are not rectangles, rhombuses or squares. The shapes come from every parallelogram
+  on a 4 by 4 grid, flat-based trapezoids, kites and other quadrilaterals, turned or flipped. The `geo` picture gets
+  two marks in `src/render/art-geo.ts` (older pictures unchanged): ticks on equal sides and squares in right angles,
+  drawn where they help and left out where the question asks for that attribute. Seen at 390x844, 360x640 and
+  844x390: sentence answers shrank the picture on the small phone and overflowed sideways, so every answer is a short
+  phrase ("4 right angles", "Yes: 4 equal sides", "No: sides cross").
+- **Grade 3 Topic 16 "Solve Perimeter Problems" (M9, 16 Dec 2026), 17 chapters, 16.1.1 to 16.6.3, none created:** one
+  file, `src/math/g3/t16.ts`; the "Also consider" items are 16.1.2, 16.1.3, 16.2.2, 16.2.3, 16.3.2, 16.4.2, 16.5.3,
+  16.5.4, 16.6.2 and 16.6.3. `checkT16` in `test/math-g3.test.ts` works every answer out again from the picture (sides
+  around grid figures, the sides of figures drawn to scale, the lengths on polygons) or from the question's numbers.
+  Grade 2 Topic 14 adds the sides of rectangles, squares, triangles and 5-sided shapes to 99 and finds a missing side of a
+  small rectangle; Grade 3 Topic 6 brings area. Topic 16 goes further (Common Core 3.MD.D.8, with 3.OA.D.8, 3.NBT.A.2-3
+  and 3.MD.C.7): figures on grids that go in and out (the rectangle around them is a mistake), L and U figures with
+  sides to find first, 2 × length + 2 × width and 4 × side, equal-sided polygons (k × side) and sums past 100, stories
+  (fences, ribbon, trim, laps, a side along a wall), missing sides (÷ 4, ÷ 6, ÷ 8, half of what is left, "2 times as
+  long", 3 sides along a wall), the same perimeter with different areas and the same area with different perimeters
+  (greatest, smallest, how many rectangles), the area from a perimeter and the perimeter from an area, rectangles and
+  squares picked by their area on grids, two rectangles compared, area or perimeter for a job (the answer with its unit),
+  and costs (a price for each meter or square foot, two prices, two fences; products kept to tens × one digit or a teen
+  × one digit). No new picture kind: `figs` with a grid and `rlab` (Topic 6), `peri` (Grade 2). Sizes where area and
+  perimeter are the same number (6 by 3, 4 by 4) are left out where they would make two options alike.
+- **Grade 3 Topic 17 "Step Up to Grade 4" (M9, 16 Dec 2026), 13 chapters, 17.1.1 to 17.10.1, none created:** one
+  file, `src/math/g3/t17.ts`; the last Grade 3 Topic, so Grade 3 is complete (Topics 1-17). `checkT17` in
+  `test/math-g3.test.ts` works every answer out again from the question's numbers and words, and from the picture (the
+  area model's parts, the bar's two colors, the labeled bar's parts, the turn's parts, and the lines' points: the
+  angle at the vertex, the directions of two or three lines). Grade 4 Common Core ahead of time, kept small: 10 times as
+  much (4.NBT.A.1, to 10 000s), basic facts × 10, 100, 1000 and tens × tens (4.NBT.B.5 start), 2-digit × tens with an
+  area model, division with remainders and what a remainder means in a story (round up, leave out, the remainder itself,
+  the seats left, a cost; 4.OA.A.3), adding fractions with the same bottom number and writing them as sums of unit
+  fractions or in many ways, mixed numbers like 1 2/6 (4.NF.B.3), points, lines, rays, line segments and angles named
+  with letters (4.G.A.1), acute, right, obtuse and straight angles (from pictures, degrees, clock hands), angles as
+  parts of a 360° turn (4.MD.C.5), parallel, perpendicular and intersecting lines (4.G.A.1-2). No measurement units
+  (degrees only), so no Metric and US versions. New picture kinds in `src/render/art-lines.ts`: `lines` (letters beside
+  each figure, never on an arrowhead; a small square for a right angle), `turn` (a circle in n parts, k shaded, with the
+  angle's arc), `amodel` (an area model); the fraction bar (`fbar`) gained `k2`, a second color. The probe allows
+  answers to 100 000 for this Topic only (`tools/math/dev/probe.ts`): numbers past 1000 are its content. Note for
+  later sessions: after new chapter files are written, delete `node_modules/.vitest-cache` before the tests, or vitest
+  may serve an old list of chapter files and report "Cannot read properties of null (reading 'sets')".
+- **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+  every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
+- **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
+  card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
   `docs/prompts/MathMode_M9_G2b.md` (Topic 5), `docs/prompts/MathMode_M9_G2c.md` (Topic 6),
   `docs/prompts/MathMode_M9_G2d.md` (Topic 7), `docs/prompts/MathMode_M9_G2e.md` (Topic 8),
@@ -723,5 +1029,5 @@
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
-  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licences
+  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licenses
   pages (wording for approval).

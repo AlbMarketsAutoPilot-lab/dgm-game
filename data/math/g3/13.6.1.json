@@ -1,0 +1,222 @@
+{
+  "id": "g3-13.6.1",
+  "number": "13.6.1",
+  "name": "Compare fractions using number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare on number lines",
+      "text": "Use number lines of the same length from 0, each cut into its own number of equal spaces. Graph each fraction by counting spaces from 0. The point farther right shows the greater fraction; points one over the other are equal. Past 1, keep counting the spaces."
+    },
+    {
+      "heading": "Example",
+      "text": "On a line of fifths and a line of tenths: 3/5 is farther right than 4/10, so **3/5 > 4/10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The top dot is at 4/6 and the bottom dot is at 1/4. Which comparison is true?",
+          "answer": "4/6 > 1/4",
+          "wrong": [
+            {
+              "option": "4/6 < 1/4",
+              "text": "The sign points the wrong way. The lines are the same length, and 4/6 is farther right than 1/4: 4/6 > 1/4."
+            },
+            {
+              "option": "4/6 = 1/4",
+              "text": "They are not the same size. The lines are the same length, and 4/6 is farther right than 1/4: 4/6 > 1/4."
+            },
+            {
+              "option": "1/4 > 4/6",
+              "text": "That says 4/6 is the greater one. The lines are the same length, and 4/6 is farther right than 1/4: 4/6 > 1/4."
+            }
+          ],
+          "right": "4/6 > 1/4. The lines are the same length, and 4/6 is farther right than 1/4: 4/6 > 1/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 6,
+                "to": 1,
+                "dot": 4
+              },
+              {
+                "n": 4,
+                "to": 1,
+                "dot": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which red dot shows the greater fraction?",
+          "answer": "The bottom dot",
+          "wrong": [
+            {
+              "option": "The top dot",
+              "text": "Look which dot is farther right. The lines are the same length, and 2/3 is farther right than 1/4: 2/3 > 1/4."
+            },
+            {
+              "option": "They are at the same place",
+              "text": "The dots are not one over the other. The lines are the same length, and 2/3 is farther right than 1/4: 2/3 > 1/4."
+            },
+            {
+              "option": "You cannot tell: the lines are cut differently",
+              "text": "The lines are the same length, so you can tell. The lines are the same length, and 2/3 is farther right than 1/4: 2/3 > 1/4."
+            }
+          ],
+          "right": "The bottom dot. The dots are at 1/4 (top) and 2/3 (bottom). The lines are the same length, and 2/3 is farther right than 1/4: 2/3 > 1/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1,
+                "dot": 1
+              },
+              {
+                "n": 3,
+                "to": 1,
+                "dot": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea graphs 2/6 on the top line and 7/8 on the bottom line. Which comparison is true?",
+          "answer": "2/6 < 7/8",
+          "wrong": [
+            {
+              "option": "2/6 > 7/8",
+              "text": "The sign points the wrong way. The lines are the same length, and 7/8 is farther right than 2/6: 7/8 > 2/6."
+            },
+            {
+              "option": "2/6 = 7/8",
+              "text": "They are not the same size. The lines are the same length, and 7/8 is farther right than 2/6: 7/8 > 2/6."
+            },
+            {
+              "option": "7/8 < 2/6",
+              "text": "That says 7/8 is the less one. The lines are the same length, and 7/8 is farther right than 2/6: 7/8 > 2/6."
+            }
+          ],
+          "right": "2/6 < 7/8. The lines are the same length, and 7/8 is farther right than 2/6: 7/8 > 2/6.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 6,
+                "to": 1
+              },
+              {
+                "n": 8,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The top dot is at 4/6 and the bottom dot is at 2/3. Which comparison is true?",
+          "answer": "4/6 = 2/3",
+          "wrong": [
+            {
+              "option": "4/6 > 2/3",
+              "text": "They are the same size, so neither is greater. The dots are one over the other: 4/6 = 2/3."
+            },
+            {
+              "option": "4/6 < 2/3",
+              "text": "They are the same size, so neither is less. The dots are one over the other: 4/6 = 2/3."
+            },
+            {
+              "option": "4/6 = 4/3",
+              "text": "Keeping the top number does not keep a fraction equal. The dots are one over the other: 4/6 = 2/3."
+            }
+          ],
+          "right": "4/6 = 2/3. The dots are one over the other: 4/6 = 2/3.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 6,
+                "to": 1,
+                "dot": 4
+              },
+              {
+                "n": 3,
+                "to": 1,
+                "dot": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These number lines go from 0 to 2. The top dot is at 1/2 and the bottom dot is at 14/8. Which comparison is true?",
+          "answer": "1/2 < 14/8",
+          "wrong": [
+            {
+              "option": "1/2 > 14/8",
+              "text": "The sign points the wrong way. The lines are the same length, and 14/8 is farther right than 1/2: 14/8 > 1/2."
+            },
+            {
+              "option": "1/2 = 14/8",
+              "text": "They are not the same size. The lines are the same length, and 14/8 is farther right than 1/2: 14/8 > 1/2."
+            },
+            {
+              "option": "14/8 < 1/2",
+              "text": "That says 14/8 is the less one. The lines are the same length, and 14/8 is farther right than 1/2: 14/8 > 1/2."
+            }
+          ],
+          "right": "1/2 < 14/8. The lines are the same length, and 14/8 is farther right than 1/2: 14/8 > 1/2.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 2,
+                "dot": 1
+              },
+              {
+                "n": 8,
+                "to": 2,
+                "dot": 14
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On two number lines of the same length, 3/4 is to the right of 2/8. Which comparison is true?",
+          "answer": "2/8 < 3/4",
+          "wrong": [
+            {
+              "option": "2/8 > 3/4",
+              "text": "The sign points the wrong way. Farther right is greater: 3/4 > 2/8."
+            },
+            {
+              "option": "2/8 = 3/4",
+              "text": "They are not the same size. Farther right is greater: 3/4 > 2/8."
+            },
+            {
+              "option": "3/4 < 2/8",
+              "text": "That says 3/4 is the less one. Farther right is greater: 3/4 > 2/8."
+            }
+          ],
+          "right": "2/8 < 3/4. Farther right is greater: 3/4 > 2/8."
+        }
+      ]
+    }
+  ]
+}

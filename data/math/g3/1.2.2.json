@@ -1,0 +1,168 @@
+{
+  "id": "g3-1.2.2",
+  "number": "1.2.2",
+  "name": "Multiply using number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Jumps on a number line",
+      "text": "Equal jumps from 0 show a multiplication: the number of jumps × the length of each jump = where they land. Count the jumps (the arcs), not the stops. One jump more lands one jump length farther. Jumps of two lengths: work out each part, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "To find 11 × 12, jump 12 from 0 eleven times: 12, 24, 36 … **132**. 3 jumps of 11 and then 2 jumps of 12: 33 and 24, **57 in all**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 5 × 6? Use the number line.",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "× is not +. 5 jumps of 6 from 0: 6, 12, 18, 24, 30."
+            },
+            {
+              "option": "24",
+              "text": "One jump was missed. 5 jumps of 6 from 0: 6, 12, 18, 24, 30."
+            },
+            {
+              "option": "36",
+              "text": "There are 5 jumps, not 6. 5 jumps of 6 from 0: 6, 12, 18, 24, 30."
+            }
+          ],
+          "right": "30. 5 jumps of 6 from 0: 6, 12, 18, 24, 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 30,
+            "start": 0,
+            "steps": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 0 and make 7 jumps of 10 on a number line. Where do you land?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "× is not +. 7 jumps of 10 from 0: 10, 20, 30, 40, 50, 60, 70. 7 × 10 = 70."
+            },
+            {
+              "option": "80",
+              "text": "That is 8 jumps. 7 jumps of 10 from 0: 10, 20, 30, 40, 50, 60, 70. 7 × 10 = 70."
+            },
+            {
+              "option": "71",
+              "text": "Too many by 1. 7 jumps of 10 from 0: 10, 20, 30, 40, 50, 60, 70. 7 × 10 = 70."
+            }
+          ],
+          "right": "70. 7 jumps of 10 from 0: 10, 20, 30, 40, 50, 60, 70. 7 × 10 = 70.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On a number line, 8 jumps of 7 from 0 land on 56. Where do 9 jumps of 7 land?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "57",
+              "text": "One more jump adds 7, not 1. One more jump of 7: 56 + 7 = 63, so 9 × 7 = 63."
+            },
+            {
+              "option": "56",
+              "text": "There is one jump more. One more jump of 7: 56 + 7 = 63, so 9 × 7 = 63."
+            },
+            {
+              "option": "62",
+              "text": "Too few by 1. One more jump of 7: 56 + 7 = 63, so 9 × 7 = 63."
+            }
+          ],
+          "right": "63. One more jump of 7: 56 + 7 = 63, so 9 × 7 = 63.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Jumps of 8 start at 0. Which number does a jump land on?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "70 is 2 before 72, between two landings. The jumps land on 8, 16, 24, 32, 40, 48, 56, 64, 72: 72 = 9 × 8."
+            },
+            {
+              "option": "75",
+              "text": "75 is 3 past 72, between two landings. The jumps land on 8, 16, 24, 32, 40, 48, 56, 64, 72: 72 = 9 × 8."
+            },
+            {
+              "option": "73",
+              "text": "73 is 1 past 72, between two landings. The jumps land on 8, 16, 24, 32, 40, 48, 56, 64, 72: 72 = 9 × 8."
+            }
+          ],
+          "right": "72. The jumps land on 8, 16, 24, 32, 40, 48, 56, 64, 72: 72 = 9 × 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai makes 6 jumps of 9 from 0. Sam makes 5 jumps of 6 from 0. How much farther does Kai land than Sam?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "84",
+              "text": "Compare; do not add. Kai lands on 6 × 9 = 54. Sam lands on 5 × 6 = 30. 54 − 30 = 24."
+            },
+            {
+              "option": "54",
+              "text": "That is only where Kai lands. Kai lands on 6 × 9 = 54. Sam lands on 5 × 6 = 30. 54 − 30 = 24."
+            },
+            {
+              "option": "30",
+              "text": "That is only where Sam lands. Kai lands on 6 × 9 = 54. Sam lands on 5 × 6 = 30. 54 − 30 = 24."
+            }
+          ],
+          "right": "24. Kai lands on 6 × 9 = 54. Sam lands on 5 × 6 = 30. 54 − 30 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A frog starts at 0. It makes 3 jumps of 7, then 4 jumps of 9. Where does it land?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "The last 4 jumps are 9 long, not 7. 3 jumps of 7 reach 21. 4 jumps of 9 go 36 more: 21 + 36 = 57."
+            },
+            {
+              "option": "63",
+              "text": "The first 3 jumps are 7 long, not 9. 3 jumps of 7 reach 21. 4 jumps of 9 go 36 more: 21 + 36 = 57."
+            },
+            {
+              "option": "58",
+              "text": "Too many by 1. 3 jumps of 7 reach 21. 4 jumps of 9 go 36 more: 21 + 36 = 57."
+            }
+          ],
+          "right": "57. 3 jumps of 7 reach 21. 4 jumps of 9 go 36 more: 21 + 36 = 57.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

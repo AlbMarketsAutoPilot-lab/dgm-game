@@ -1,0 +1,315 @@
+{
+  "id": "g3-13.7.3",
+  "number": "13.7.3",
+  "name": "Select fractions equivalent to whole numbers using models",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Whole numbers with models",
+      "text": "When each model is 1 whole, count the whole models: that is the whole number. Count all the shaded parts for the top number, and the parts of ONE whole for the bottom number. Each whole model can also be written as 1/1, so 2 whole models are 2/1."
+    },
+    {
+      "heading": "Example",
+      "text": "2 whole bars, each cut into fifths: 10 fifths, **10/5 = 2 = 2/1**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each bar is 1 whole. Which fraction names all the shaded parts?",
+          "answer": "8/4",
+          "wrong": [
+            {
+              "option": "2/4",
+              "text": "2 counts the bars, not the parts. 2 wholes of 4 parts: 8 parts of 1/4, so 8/4 = 2."
+            },
+            {
+              "option": "4/4",
+              "text": "That is one bar. 2 wholes of 4 parts: 8 parts of 1/4, so 8/4 = 2."
+            },
+            {
+              "option": "8/8",
+              "text": "The bottom number counts the parts of ONE whole: 4. 2 wholes of 4 parts: 8 parts of 1/4, so 8/4 = 2."
+            }
+          ],
+          "right": "8/4. 2 wholes of 4 parts: 8 parts of 1/4, so 8/4 = 2.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 4
+              },
+              {
+                "n": 4,
+                "k": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each bar is 1 whole. What whole number do the shaded parts show?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That counts parts, not wholes. Each full bar is 1 whole: 3 bars, so 12/4 = 3."
+            },
+            {
+              "option": "4",
+              "text": "That is the parts of one bar. Each full bar is 1 whole: 3 bars, so 12/4 = 3."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 2. Each full bar is 1 whole: 3 bars, so 12/4 = 3."
+            }
+          ],
+          "right": "3. Each full bar is 1 whole: 3 bars, so 12/4 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 4
+              },
+              {
+                "n": 4,
+                "k": 4
+              },
+              {
+                "n": 4,
+                "k": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each bar is 1 whole. Which model shows 8/4?",
+          "answer": "the green model",
+          "wrong": [
+            {
+              "option": "the pink model",
+              "text": "It shows 12/4 = 3."
+            },
+            {
+              "option": "the blue model",
+              "text": "It shows 7/4: one part is white."
+            },
+            {
+              "option": "the orange model",
+              "text": "It shows 2/4: 2 parts, not 2 wholes."
+            }
+          ],
+          "right": "the green model. 8/4 is 8 parts of 1/4: 2 whole bars.",
+          "optionPics": {
+            "the green model": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 4
+                },
+                {
+                  "n": 4,
+                  "k": 4
+                }
+              ],
+              "c": 1
+            },
+            "the pink model": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 4
+                },
+                {
+                  "n": 4,
+                  "k": 4
+                },
+                {
+                  "n": 4,
+                  "k": 4
+                }
+              ],
+              "c": 3
+            },
+            "the blue model": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 4
+                },
+                {
+                  "n": 4,
+                  "k": 3
+                }
+              ],
+              "c": 0
+            },
+            "the orange model": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 2
+                }
+              ],
+              "c": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each circle is 1 whole. Which two fractions both name the shaded part?",
+          "answer": "2/1 and 6/3",
+          "wrong": [
+            {
+              "option": "1/2 and 6/3",
+              "text": "1/2 is less than 1. 2 whole circles: 2 = 2/1 = 6/3."
+            },
+            {
+              "option": "2/1 and 3/6",
+              "text": "The numbers are swapped. 2 whole circles: 2 = 2/1 = 6/3."
+            },
+            {
+              "option": "2/3 and 6/3",
+              "text": "2/3 is 2 parts, not 2 wholes. 2 whole circles: 2 = 2/1 = 6/3."
+            }
+          ],
+          "right": "2/1 and 6/3. 2 whole circles: 2 = 2/1 = 6/3.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ],
+                "c": 0
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each bar is 1 whole. Mei says the model shows 6/6. Is Mei right?",
+          "answer": "No: it shows 6/3 = 2",
+          "wrong": [
+            {
+              "option": "Yes: 6 of 6 parts are shaded",
+              "text": "The bottom number counts the parts of ONE whole. Each bar is 1 whole of 3 parts: 6 parts of 1/3 = 6/3 = 2."
+            },
+            {
+              "option": "No: it shows 2/3",
+              "text": "That counts bars, not parts. Each bar is 1 whole of 3 parts: 6 parts of 1/3 = 6/3 = 2."
+            },
+            {
+              "option": "No: it shows 3/3 = 1",
+              "text": "There is more than one bar. Each bar is 1 whole of 3 parts: 6 parts of 1/3 = 6/3 = 2."
+            }
+          ],
+          "right": "No: it shows 6/3 = 2. Each bar is 1 whole of 3 parts: 6 parts of 1/3 = 6/3 = 2.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 3
+              },
+              {
+                "n": 3,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each bar is 1 whole. Ana shades 3 more parts of 1/3 on a new bar. Which fraction names all the shaded parts now?",
+          "answer": "9/3",
+          "wrong": [
+            {
+              "option": "7/3",
+              "text": "3 more parts, not 1. 3 more parts of 1/3 make one more whole: 6 + 3 = 9 parts, 9/3 = 3."
+            },
+            {
+              "option": "3/3",
+              "text": "That counts bars, not parts. 3 more parts of 1/3 make one more whole: 6 + 3 = 9 parts, 9/3 = 3."
+            },
+            {
+              "option": "9/9",
+              "text": "The bottom number counts the parts of ONE whole. 3 more parts of 1/3 make one more whole: 6 + 3 = 9 parts, 9/3 = 3."
+            }
+          ],
+          "right": "9/3. 3 more parts of 1/3 make one more whole: 6 + 3 = 9 parts, 9/3 = 3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 3
+              },
+              {
+                "n": 3,
+                "k": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

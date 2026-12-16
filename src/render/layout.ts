@@ -24,7 +24,7 @@ export interface Point {
 }
 
 export interface Pad {
-  centre: Point;
+  center: Point;
   w: number;
   h: number;
 }
@@ -35,7 +35,7 @@ export interface BoardLayout {
   bounds: { x: number; y: number; w: number; h: number };
   /** The labyrinth itself (walls are drawn over this rectangle, squares on top). */
   maze: { x: number; y: number; w: number; h: number };
-  /** squares[n] = centre of square n (1..lastTile); squares[0] = the centre of the Home pad. */
+  /** squares[n] = center of square n (1..lastTile); squares[0] = the center of the Home pad. */
   squares: Point[];
   /** Length of each square along the road (about 1; the width across is always 1). */
   along: number[];
@@ -69,7 +69,7 @@ const DESIGNS: Record<string, [number, number][]> = {
 const lerp = (a: Point, b: Point, t: number): Point => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
 const dist = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.y - a.y);
 
-/** The road from the top left corner, clockwise and inwards: `count` centres, their lengths along the road and ring. */
+/** The road from the top left corner, clockwise and inwards: `count` centers, their lengths along the road and ring. */
 function spiral(w: number, h: number, count: number): { pts: Point[]; along: number[] } {
   const pts: Point[] = [], along: number[] = [];
   let a = 0;
@@ -118,8 +118,8 @@ export function layoutForDesign(board: Drawable, w: number, h: number): BoardLay
   // The first START_LEN places are the Home square, then squares 1..last, then one more: END.
   const road = spiral(w, h, START_LEN + last + 1);
   const s0 = road.pts[0], s1 = road.pts[START_LEN - 1];
-  const start: Pad = { centre: lerp(s0, s1, 0.5), w: dist(s0, s1) + dist(s0, road.pts[1]), h: 1 };
-  const squares = [start.centre, ...road.pts.slice(START_LEN, START_LEN + last)], along = [START_LEN, ...road.along.slice(START_LEN, START_LEN + last)];
+  const start: Pad = { center: lerp(s0, s1, 0.5), w: dist(s0, s1) + dist(s0, road.pts[1]), h: 1 };
+  const squares = [start.center, ...road.pts.slice(START_LEN, START_LEN + last)], along = [START_LEN, ...road.along.slice(START_LEN, START_LEN + last)];
   const roadEnd = road.pts[START_LEN + last];
   const next = (n: number) => (n < last ? squares[n + 1] : roadEnd);
   const heading = squares.map((p, n) => {
@@ -146,10 +146,10 @@ export function layoutForDesign(board: Drawable, w: number, h: number): BoardLay
     }
   }
   const end = { x: (pad.x0 + pad.x1) / 2, y: (pad.y0 + pad.y1) / 2 };
-  const endPad: Pad = { centre: end, w: pad.x1 - pad.x0, h: pad.y1 - pad.y0 };
+  const endPad: Pad = { center: end, w: pad.x1 - pad.x0, h: pad.y1 - pad.y0 };
   const layout: BoardLayout = {
     board, squares, along, heading, start, endPad, end,
-    home: start.centre,
+    home: start.center,
     maze: { x: -0.5 - WALL_THIN, y: -0.5 - WALL_THIN, w: w + 1 + 2 * WALL_THIN, h: h + 1 + 2 * WALL_THIN },
     legend: { x: 0, y: 0, w: 0, h: 0 },
     bounds: { x: -0.5 - WALL_THIN, y: -0.5 - WALL_THIN, w: w + 1 + 2 * WALL_THIN, h: h + 1 + 2 * WALL_THIN },
@@ -157,9 +157,9 @@ export function layoutForDesign(board: Drawable, w: number, h: number): BoardLay
   return layout;
 }
 
-/** Centre of a token's place (engine `Pos`). */
+/** Center of a token's place (engine `Pos`). */
 export function pointOf(layout: BoardLayout, pos: Place): Point {
-  if (pos <= 0) return layout.start.centre;
+  if (pos <= 0) return layout.start.center;
   if (pos === layout.board.endTile) return layout.end;
   return layout.squares[pos];
 }

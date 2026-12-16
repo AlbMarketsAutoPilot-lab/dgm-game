@@ -1,0 +1,155 @@
+{
+  "id": "g3-15.2.2",
+  "number": "15.2.2",
+  "name": "Count and compare sides and vertices",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Many polygons",
+      "text": "Each polygon has as many sides as vertices. For many polygons of one kind, multiply: the number of polygons times the sides of one. To compare, find each total, then subtract. To find how many shapes, take away what you know, then divide."
+    },
+    {
+      "heading": "Example",
+      "text": "12 triangles have 12 × 3 = 36 sides. 10 squares and some triangles have 70 sides: 70 − 40 = 30, and 30 ÷ 3 = 10 triangles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam draws 4 hexagons. How many sides do the hexagons have in all?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Multiply, do not add: 4 hexagons with 6 sides each is 4 × 6."
+            },
+            {
+              "option": "28",
+              "text": "A hexagon has 6 sides, not 7."
+            },
+            {
+              "option": "25",
+              "text": "That is 1 too many. Each hexagon has 6 sides: 4 × 6 = 24."
+            }
+          ],
+          "right": "24. Each hexagon has 6 sides: 4 × 6 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao draws 9 octagons. How many sides do the octagons have in all?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "A octagon has 8 sides, not 9."
+            },
+            {
+              "option": "73",
+              "text": "That is 1 too many. Each octagon has 8 sides: 9 × 8 = 72."
+            },
+            {
+              "option": "74",
+              "text": "That is 2 too many. Each octagon has 8 sides: 9 × 8 = 72."
+            }
+          ],
+          "right": "72. Each octagon has 8 sides: 9 × 8 = 72.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more vertices do 7 octagons have than 8 pentagons?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That compares the numbers of shapes. Count the vertices: multiply first."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too few. 7 × 8 = 56 vertices and 8 × 5 = 40 vertices; 56 − 40 = 16."
+            },
+            {
+              "option": "96",
+              "text": "That is how many in all. Find each total, then subtract."
+            }
+          ],
+          "right": "16. 7 × 8 = 56 vertices and 8 × 5 = 40 vertices; 56 − 40 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more vertices do 8 hexagons have than 4 pentagons?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That compares the numbers of shapes. Count the vertices: multiply first."
+            },
+            {
+              "option": "8",
+              "text": "Each group has its own number of shapes: find 8 × 6 and 4 × 5."
+            },
+            {
+              "option": "27",
+              "text": "That is 1 too few. 8 × 6 = 48 vertices and 4 × 5 = 20 vertices; 48 − 20 = 28."
+            }
+          ],
+          "right": "28. 8 × 6 = 48 vertices and 4 × 5 = 20 vertices; 48 − 20 = 28.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei draws 3 triangles and some octagons. The shapes have 73 sides in all. How many octagons did Mei draw?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is 1 too few. The triangles have 3 × 3 = 9 sides; 73 − 9 = 64 sides are left, and 64 ÷ 8 = 8."
+            },
+            {
+              "option": "11",
+              "text": "That counts all the shapes. The question asks for the octagons only."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too many. The triangles have 3 × 3 = 9 sides; 73 − 9 = 64 sides are left, and 64 ÷ 8 = 8."
+            }
+          ],
+          "right": "8. The triangles have 3 × 3 = 9 sides; 73 − 9 = 64 sides are left, and 64 ÷ 8 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei draws 5 hexagons and some pentagons. The shapes have 65 sides in all. How many pentagons did Mei draw?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That counts all the shapes. The question asks for the pentagons only."
+            },
+            {
+              "option": "35",
+              "text": "35 is the number of sides of the pentagons; divide by 5."
+            },
+            {
+              "option": "13",
+              "text": "First take away the sides of the hexagons."
+            }
+          ],
+          "right": "7. The hexagons have 5 × 6 = 30 sides; 65 − 30 = 35 sides are left, and 35 ÷ 5 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

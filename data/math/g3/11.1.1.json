@@ -1,0 +1,155 @@
+{
+  "id": "g3-11.1.1",
+  "number": "11.1.1",
+  "name": "Two-step addition and subtraction word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step problems: add and subtract",
+      "text": "A two-step problem needs two operations. Read the whole story and plan both steps first. Got more, bought, laid or got on: add. Sold, lent, gave away or got off: subtract. For \"fewer than\" or \"more than\", find the second amount first, then put both together. To compare with a total, or to reach a goal, find the total first, then subtract. When the start is missing, work back: undo each change, the last one first."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop had 1250 cups, got 1380 more and sold 940: 2630 after step 1, 1690 after step 2. A goal of 5000 cans with 2400 and 1300 collected: 3700 so far, so 1300 more are needed."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bakery baked 507 buns. It sold 101 in the morning and 205 in the afternoon. How many buns are left?",
+          "answer": "201",
+          "wrong": [
+            {
+              "option": "200",
+              "text": "Too few by 1. Step 1: 507 − 101 = 406. Step 2: 406 − 205 = 201."
+            },
+            {
+              "option": "199",
+              "text": "Too few by 2. Step 1: 507 − 101 = 406. Step 2: 406 − 205 = 201."
+            },
+            {
+              "option": "191",
+              "text": "That is 10 too few. Step 1: 507 − 101 = 406. Step 2: 406 − 205 = 201."
+            }
+          ],
+          "right": "201. Step 1: 507 − 101 = 406. Step 2: 406 − 205 = 201.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library had 382 books. It bought 247 more, then lent out 142. How many books are in the library now?",
+          "answer": "487",
+          "wrong": [
+            {
+              "option": "277",
+              "text": "Add the books bought and take away the books lent out. Step 1: 382 + 247 = 629. Step 2: 629 − 142 = 487."
+            },
+            {
+              "option": "486",
+              "text": "Too few by 1. Step 1: 382 + 247 = 629. Step 2: 629 − 142 = 487."
+            },
+            {
+              "option": "629",
+              "text": "629 is step 1 only: take away the books lent out. Step 1: 382 + 247 = 629. Step 2: 629 − 142 = 487."
+            }
+          ],
+          "right": "487. Step 1: 382 + 247 = 629. Step 2: 629 − 142 = 487.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai's team scored 286 points. Sam's team scored 119 fewer points. How many points did the two teams score in all?",
+          "answer": "453",
+          "wrong": [
+            {
+              "option": "167",
+              "text": "167 is Sam's team only. Step 1: Sam's team scored 286 − 119 = 167. Step 2: 286 + 167 = 453."
+            },
+            {
+              "option": "405",
+              "text": "286 + 119 is not a team's score. Step 1: Sam's team scored 286 − 119 = 167. Step 2: 286 + 167 = 453."
+            },
+            {
+              "option": "691",
+              "text": "Fewer means subtract. Step 1: Sam's team scored 286 − 119 = 167. Step 2: 286 + 167 = 453."
+            }
+          ],
+          "right": "453. Step 1: Sam's team scored 286 − 119 = 167. Step 2: 286 + 167 = 453.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao read 178 pages in May and 304 pages in June. Kai read 677 pages. How many more pages did Kai read than Tao?",
+          "answer": "195",
+          "wrong": [
+            {
+              "option": "482",
+              "text": "482 is Tao's pages: step 1 only. Step 1: Tao read 178 + 304 = 482. Step 2: 677 − 482 = 195."
+            },
+            {
+              "option": "499",
+              "text": "Take away June's pages too. Step 1: Tao read 178 + 304 = 482. Step 2: 677 − 482 = 195."
+            },
+            {
+              "option": "373",
+              "text": "Take away May's pages too. Step 1: Tao read 178 + 304 = 482. Step 2: 677 − 482 = 195."
+            }
+          ],
+          "right": "195. Step 1: Tao read 178 + 304 = 482. Step 2: 677 − 482 = 195.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school wants to collect 900 cans. Class A collected 194 cans and Class B collected 394 cans. How many more cans do they need?",
+          "answer": "312",
+          "wrong": [
+            {
+              "option": "311",
+              "text": "Too few by 1. Step 1: 194 + 394 = 588 cans so far. Step 2: 900 − 588 = 312."
+            },
+            {
+              "option": "310",
+              "text": "Too few by 2. Step 1: 194 + 394 = 588 cans so far. Step 2: 900 − 588 = 312."
+            },
+            {
+              "option": "302",
+              "text": "That is 10 too few. Step 1: 194 + 394 = 588 cans so far. Step 2: 900 − 588 = 312."
+            }
+          ],
+          "right": "312. Step 1: 194 + 394 = 588 cans so far. Step 2: 900 − 588 = 312.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm had some eggs. It sold 236 eggs, then its hens laid 331 more. Now it has 796 eggs. How many eggs did the farm have at first?",
+          "answer": "701",
+          "wrong": [
+            {
+              "option": "465",
+              "text": "465 undoes the hens only; add back the eggs sold. Work back: undo the hens, 796 − 331 = 465; undo the sale, 465 + 236 = 701."
+            },
+            {
+              "option": "229",
+              "text": "The eggs sold are added back when you work back. Work back: undo the hens, 796 − 331 = 465; undo the sale, 465 + 236 = 701."
+            },
+            {
+              "option": "891",
+              "text": "Work back the other way: take away the eggs laid, add back the eggs sold. Work back: undo the hens, 796 − 331 = 465; undo the sale, 465 + 236 = 701."
+            }
+          ],
+          "right": "701. Work back: undo the hens, 796 − 331 = 465; undo the sale, 465 + 236 = 701.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

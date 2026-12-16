@@ -1,6 +1,6 @@
 // Math mode M9, Kindergarten Topic 7 (split from src/math/gk.ts, audit T2: one file per Topic).
 // ==== Topic 7: Understand Subtraction ====
-import type { CountPic, LanternColour, Thing } from "../../render/art-count";
+import type { CountPic, LanternColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { cap, CUBES, ex, four, type GkChapter, int, isAre, make, many, NOUN, of, pick, type Rnd, shuffled, W } from "./shared";
 import { partOf } from "./t03";
@@ -9,7 +9,7 @@ import { lp, NAMES, NO_VOICE, six, type Story, STORY_PICS, STORY_THINGS, takeApa
 
 export const MINUS = "−";
 export const awayPic = (t: Thing, n: number, k: number): CountPic => ({ kind: "away", t, n, k });
-export const trainOff = (rnd: Rnd, n: number, k: number): CountPic => ({ kind: "trainAway", n, k, colour: pick(rnd, CUBES) });
+export const trainOff = (rnd: Rnd, n: number, k: number): CountPic => ({ kind: "trainAway", n, k, color: pick(rnd, CUBES) });
 /** Count back from n, k steps: "six, five, four". */
 export const countBack = (n: number, k: number) => Array.from({ length: k }, (_, i) => W(n - i - 1)).join(", ");
 /** n take away k: the answer and a correction for each wrong one. `wholeIs` / `awayIs` name n and k in the question's words. */
@@ -71,9 +71,9 @@ export function wordsToSub(rnd: Rnd, level: Level, n: number, k: number, form: 0
   const valid = cand.filter(([t]) => { const [x, y, z] = (t.match(/\d+/g) ?? []).map(Number); return t.includes("+") || (y >= 1 && y <= x && z >= 0); });
   return make(level, `Which subtraction sentence says this? ${words}`, right, valid.filter(([t], i) => valid.findIndex(([u]) => u === t) === i).slice(0, 3), `${right}. ${words.replace(/\.$/, "")}: ${right}.`);
 }
-/** "There are 8 lanterns. 3 are red. How many are yellow?" (two colours on two strings; always red and yellow: one voice clip per pair of numbers). */
+/** "There are 8 lanterns. 3 are red. How many are yellow?" (two colors on two strings; always red and yellow: one voice clip per pair of numbers). */
 function apartLanterns(rnd: Rnd, level: Level, n: number, k: number): Question {
-  const r = n - k, all = shuffled(rnd, [...many(k, "red"), ...many(r, "yellow")] as LanternColour[]), rows = n > 5 ? [all.slice(0, Math.ceil(n / 2)), all.slice(Math.ceil(n / 2))] : [all];
+  const r = n - k, all = shuffled(rnd, [...many(k, "red"), ...many(r, "yellow")] as LanternColor[]), rows = n > 5 ? [all.slice(0, Math.ceil(n / 2)), all.slice(Math.ceil(n / 2))] : [all];
   const opts = four(rnd, r, 0, 10);
   return make(level, `There are ${n} lanterns. ${k} ${isAre(k)} red. How many are yellow?`, String(r), opts.filter((o) => o !== r).map((o) => [String(o),
     o === n ? `${n} is all the lanterns. Count only the yellow ones.` : o === k ? `${k} ${isAre(k)} the red ${k === 1 ? "one" : "ones"}. Count the yellow ones.` : `${k} and ${o} make ${k + o}, not ${n}.`]),

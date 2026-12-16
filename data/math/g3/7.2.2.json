@@ -1,0 +1,273 @@
+{
+  "id": "g3-7.2.2",
+  "number": "7.2.2",
+  "name": "Interpret tally charts",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tally charts",
+      "text": "In a tally chart, each mark is 1. Four marks with a fifth across them make a group of 5. To read a row, count by 5 for the groups, then count on the single marks. The groups alone are not the number. To compare rows, find both numbers and take the smaller from the greater. A tally chart can become a picture graph: divide each row by the key. For two rows against a third, put the two together first."
+    },
+    {
+      "heading": "Example",
+      "text": "11 groups of 5 and 3 single marks: 55 and 3 more make 58. With each picture 2, a row of 58 marks needs 29 pictures."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows the fruit a shop sold in a week. How many pears were sold?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 is the Lemons row. The Pears row has 3 groups of 5 and 3 more marks: 18."
+            },
+            {
+              "option": "19",
+              "text": "Too many by 1. The Pears row has 3 groups of 5 and 3 more marks: 18."
+            },
+            {
+              "option": "28",
+              "text": "That is 10 too many. The Pears row has 3 groups of 5 and 3 more marks: 18."
+            }
+          ],
+          "right": "18. The Pears row has 3 groups of 5 and 3 more marks: 18.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Apples",
+                12
+              ],
+              [
+                "Pears",
+                18
+              ],
+              [
+                "Lemons",
+                20
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The tally chart shows the birds Kai counted at the lake. How many more crows than swans did Kai count?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Too few by 1. The Crows row has 3 groups of 5 and 1 more mark: 16. The Swans row has 2 groups of 5: 10. 16 − 10 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. The Crows row has 3 groups of 5 and 1 more mark: 16. The Swans row has 2 groups of 5: 10. 16 − 10 = 6."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. The Crows row has 3 groups of 5 and 1 more mark: 16. The Swans row has 2 groups of 5: 10. 16 − 10 = 6."
+            }
+          ],
+          "right": "6. The Crows row has 3 groups of 5 and 1 more mark: 16. The Swans row has 2 groups of 5: 10. 16 − 10 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Ducks",
+                12
+              ],
+              [
+                "Swans",
+                10
+              ],
+              [
+                "Crows",
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows the fruit a shop sold in a week. In a picture graph of it, each picture stands for 5. How many pictures go in the Apples row?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Too few by 1. The Apples row has 6 groups of 5: 30. 30 ÷ 5 = 6 pictures."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. The Apples row has 6 groups of 5: 30. 30 ÷ 5 = 6 pictures."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. The Apples row has 6 groups of 5: 30. 30 ÷ 5 = 6 pictures."
+            }
+          ],
+          "right": "6. The Apples row has 6 groups of 5: 30. 30 ÷ 5 = 6 pictures.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Apples",
+                30
+              ],
+              [
+                "Pears",
+                18
+              ],
+              [
+                "Plums",
+                16
+              ],
+              [
+                "Lemons",
+                27
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The tally chart shows the fruit a shop sold in a week. How many apples and plums were sold?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the difference; put both together. The Apples row has 6 groups of 5 and 4 more marks: 34. The Plums row has 5 groups of 5 and 4 more marks: 29. 34 + 29 = 63."
+            },
+            {
+              "option": "34",
+              "text": "That is the Apples row alone. The Apples row has 6 groups of 5 and 4 more marks: 34. The Plums row has 5 groups of 5 and 4 more marks: 29. 34 + 29 = 63."
+            },
+            {
+              "option": "64",
+              "text": "Too many by 1. The Apples row has 6 groups of 5 and 4 more marks: 34. The Plums row has 5 groups of 5 and 4 more marks: 29. 34 + 29 = 63."
+            }
+          ],
+          "right": "63. The Apples row has 6 groups of 5 and 4 more marks: 34. The Plums row has 5 groups of 5 and 4 more marks: 29. 34 + 29 = 63.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Apples",
+                34
+              ],
+              [
+                "Pears",
+                17
+              ],
+              [
+                "Plums",
+                29
+              ],
+              [
+                "Lemons",
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The tally chart shows the books in the school library. How many in all does the tally chart show?",
+          "answer": "114",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "The Stories row is left out. Put every row together: 17 + 34 + 41 + 22 = 114."
+            },
+            {
+              "option": "113",
+              "text": "Too few by 1. Put every row together: 17 + 34 + 41 + 22 = 114."
+            },
+            {
+              "option": "131",
+              "text": "The Stories row is counted twice. Put every row together: 17 + 34 + 41 + 22 = 114."
+            }
+          ],
+          "right": "114. Put every row together: 17 + 34 + 41 + 22 = 114.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Stories",
+                17
+              ],
+              [
+                "Comics",
+                34
+              ],
+              [
+                "Poems",
+                41
+              ],
+              [
+                "Atlases",
+                22
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The tally chart shows the books in the school library. How many more tally marks does the Stories row need to have as many as the Comics and Poems rows together?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "That is the two rows together; take the Stories row away. Comics and Poems together: 43 + 19 = 62. Stories has 40: 62 − 40 = 22."
+            },
+            {
+              "option": "23",
+              "text": "Too many by 1. Comics and Poems together: 43 + 19 = 62. Stories has 40: 62 − 40 = 22."
+            },
+            {
+              "option": "24",
+              "text": "Too many by 2. Comics and Poems together: 43 + 19 = 62. Stories has 40: 62 − 40 = 22."
+            }
+          ],
+          "right": "22. Comics and Poems together: 43 + 19 = 62. Stories has 40: 62 − 40 = 22.",
+          "shuffle": true,
+          "pic": {
+            "kind": "tally3",
+            "rows": [
+              [
+                "Stories",
+                40
+              ],
+              [
+                "Comics",
+                43
+              ],
+              [
+                "Poems",
+                19
+              ],
+              [
+                "Atlases",
+                17
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

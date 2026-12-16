@@ -1,0 +1,172 @@
+{
+  "id": "g3-9.2.3",
+  "number": "9.2.3",
+  "name": "Add two numbers up to three digits: with regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add in columns",
+      "text": "Line up the places and start with the ones. If the ones make 10 or more, write the ones digit and carry 1 ten: write a small 1 over the tens. Add the tens with the carried ten; 10 or more tens: write the digit and carry 1 hundred over the hundreds. Then add the hundreds. Forgetting a carried 1 makes the sum 10 or 100 too small."
+    },
+    {
+      "heading": "Example",
+      "text": "2468 and 1375: 8 and 5 make 13, write 3 and carry 1; 6, 7 and 1 make 14, write 4 and carry 1; 4, 3 and 1 make 8; 2 and 1 make 3: 3843."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The columns show 144 + 448. Carry each new ten and hundred. What sum goes in the box?",
+          "answer": "592",
+          "wrong": [
+            {
+              "option": "602",
+              "text": "One ten too many. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            },
+            {
+              "option": "692",
+              "text": "One hundred too many. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            },
+            {
+              "option": "593",
+              "text": "Too many by 1. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592."
+            }
+          ],
+          "right": "592. Ones: 4 + 8 = 12: write 2, carry 1 ten. Tens: 4 + 4 + 1 = 9. Hundreds: 1 + 4 = 5. The sum is 592.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              144,
+              448
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "When you add 343 + 273 in columns, where do you write a carried 1?",
+          "answer": "Over the hundreds only",
+          "wrong": [
+            {
+              "option": "Over the tens only",
+              "text": "A new ten goes over the tens; a new hundred over the hundreds. Ones: 3 + 3 = 6. Tens: 4 + 7 = 11: write 1, carry 1 hundred. Hundreds: 3 + 2 + 1 = 6. The sum is 616."
+            },
+            {
+              "option": "Over the tens and the hundreds",
+              "text": "A new ten goes over the tens; a new hundred over the hundreds. Ones: 3 + 3 = 6. Tens: 4 + 7 = 11: write 1, carry 1 hundred. Hundreds: 3 + 2 + 1 = 6. The sum is 616."
+            },
+            {
+              "option": "Nowhere: nothing is carried",
+              "text": "A new ten goes over the tens; a new hundred over the hundreds. Ones: 3 + 3 = 6. Tens: 4 + 7 = 11: write 1, carry 1 hundred. Hundreds: 3 + 2 + 1 = 6. The sum is 616."
+            }
+          ],
+          "right": "Over the hundreds only. Ones: 3 + 3 = 6. Tens: 4 + 7 = 11: write 1, carry 1 hundred. Hundreds: 3 + 2 + 1 = 6. The sum is 616."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The columns show 316 + 366. Carry each new ten and hundred. What sum goes in the box?",
+          "answer": "682",
+          "wrong": [
+            {
+              "option": "672",
+              "text": "The new ten from the ones was not carried. Ones: 6 + 6 = 12: write 2, carry 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            },
+            {
+              "option": "582",
+              "text": "One hundred too few. Ones: 6 + 6 = 12: write 2, carry 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            },
+            {
+              "option": "681",
+              "text": "Too few by 1. Ones: 6 + 6 = 12: write 2, carry 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682."
+            }
+          ],
+          "right": "682. Ones: 6 + 6 = 12: write 2, carry 1 ten. Tens: 1 + 6 + 1 = 8. Hundreds: 3 + 3 = 6. The sum is 682.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              316,
+              366
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai adds 393 + 149 and writes 442. What did Kai forget?",
+          "answer": "The new hundred",
+          "wrong": [
+            {
+              "option": "The new ten",
+              "text": "442 is 100 less than the sum, 542. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            },
+            {
+              "option": "The new ten and the new hundred",
+              "text": "442 is 100 less than the sum, 542. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            },
+            {
+              "option": "Nothing: the sum is right",
+              "text": "442 is not the sum. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+            }
+          ],
+          "right": "The new hundred. Ones: 3 + 9 = 12: write 2, carry 1 ten. Tens: 9 + 4 + 1 = 14: write 4, carry 1 hundred. Hundreds: 3 + 1 + 1 = 5. The sum is 542."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add: 547 + 366. What is the sum?",
+          "answer": "913",
+          "wrong": [
+            {
+              "option": "903",
+              "text": "The new ten from the ones was not carried. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            },
+            {
+              "option": "813",
+              "text": "The new hundred from the tens was not carried. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            },
+            {
+              "option": "923",
+              "text": "One ten too many. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913."
+            }
+          ],
+          "right": "913. Ones: 7 + 6 = 13: write 3, carry 1 ten. Tens: 4 + 6 + 1 = 11: write 1, carry 1 hundred. Hundreds: 5 + 3 + 1 = 9. The sum is 913.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao adds 398 + 433 and writes 731. What did Tao forget?",
+          "answer": "The new hundred",
+          "wrong": [
+            {
+              "option": "The new ten",
+              "text": "731 is 100 less than the sum, 831. Ones: 8 + 3 = 11: write 1, carry 1 ten. Tens: 9 + 3 + 1 = 13: write 3, carry 1 hundred. Hundreds: 3 + 4 + 1 = 8. The sum is 831."
+            },
+            {
+              "option": "The new ten and the new hundred",
+              "text": "731 is 100 less than the sum, 831. Ones: 8 + 3 = 11: write 1, carry 1 ten. Tens: 9 + 3 + 1 = 13: write 3, carry 1 hundred. Hundreds: 3 + 4 + 1 = 8. The sum is 831."
+            },
+            {
+              "option": "Nothing: the sum is right",
+              "text": "731 is not the sum. Ones: 8 + 3 = 11: write 1, carry 1 ten. Tens: 9 + 3 + 1 = 13: write 3, carry 1 hundred. Hundreds: 3 + 4 + 1 = 8. The sum is 831."
+            }
+          ],
+          "right": "The new hundred. Ones: 8 + 3 = 11: write 1, carry 1 ten. Tens: 9 + 3 + 1 = 13: write 3, carry 1 hundred. Hundreds: 3 + 4 + 1 = 8. The sum is 831."
+        }
+      ]
+    }
+  ]
+}

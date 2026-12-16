@@ -31,7 +31,8 @@ for (const ch of G2) {
       const eqs = opts.every((o: string) => /^[\d +−]+ = [\d +−]+$/.test(o));
       if (eqs && /true\?$/.test(q.question) && !/NOT/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) === ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} true count ${t.length}: ${q.question}`); }
       if (eqs && /NOT true\?$/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) !== ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} false count ${t.length}`); }
-      const nums = (q.answer.match(/\d+/g) ?? []).map(Number); if (nums.some((n: number) => n > 1000)) note(ch.id, `${tag} big number ${q.answer}`);
+      // Grade 3 Topic 17 "Step Up to Grade 4" works with numbers past 1000 (place value to 10 000s, 2-digit × tens)
+      const nums = (q.answer.match(/\d+/g) ?? []).map(Number), top = ch.id.startsWith("g3-17.") ? 100000 : 1000; if (nums.some((n: number) => n > top)) note(ch.id, `${tag} big number ${q.answer}`);
     });
   }
 }

@@ -1,0 +1,329 @@
+{
+  "id": "g3-7.3.1",
+  "number": "7.3.1",
+  "name": "Create scaled bar graphs",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making scaled bar graphs",
+      "text": "To make a bar graph from a table, choose a scale that counts by the same number each line. The top of the scale must reach the greatest number: it is the first number of the scale at or past it. Each bar ends at its number: on a line, or halfway between two lines when the number is half a step past a line. Check every bar against the list. When the total is given, the missing bar is the total take away the other bars."
+    },
+    {
+      "heading": "Example",
+      "text": "Numbers 225, 300 and 375 with a scale counting by 50: the top is 400. The bar for 225 ends halfway between 200 and 250; the bar for 300 on its line."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the books in the school library. In a bar graph, the scale counts by 5. Where does the Comics bar end?",
+          "answer": "On the line for 40",
+          "wrong": [
+            {
+              "option": "Halfway between 40 and 45",
+              "text": "That is more than 40. 40 is on the scale: the bar ends on its line."
+            },
+            {
+              "option": "Halfway between 35 and 40",
+              "text": "That is less than 40. 40 is on the scale: the bar ends on its line."
+            },
+            {
+              "option": "On the line for 45",
+              "text": "That is 5 too many. 40 is on the scale: the bar ends on its line."
+            }
+          ],
+          "right": "On the line for 40. 40 is on the scale: the bar ends on its line.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Books",
+              "Number"
+            ],
+            "rows": [
+              [
+                "Stories",
+                35
+              ],
+              [
+                "Comics",
+                40
+              ],
+              [
+                "Poems",
+                25
+              ],
+              [
+                "Atlases",
+                50
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The list shows the birds Mei counted at the lake: Geese 15, Swans 30, Crows 50. Which bar graph shows the list?",
+          "answer": "Geese 15, Swans 30, Crows 50",
+          "wrong": [
+            {
+              "option": "Geese 15, Swans 35, Crows 50",
+              "text": "In this graph the Swans bar ends at 35, but the list says 30. Geese ends at 15, Swans ends at 30, Crows ends at 50."
+            },
+            {
+              "option": "Geese 15, Swans 25, Crows 50",
+              "text": "In this graph the Swans bar ends at 25, but the list says 30. Geese ends at 15, Swans ends at 30, Crows ends at 50."
+            },
+            {
+              "option": "Geese 15, Swans 30, Crows 45",
+              "text": "In this graph the Crows bar ends at 45, but the list says 50. Geese ends at 15, Swans ends at 30, Crows ends at 50."
+            }
+          ],
+          "right": "Geese 15, Swans 30, Crows 50. Every bar ends at its number: Geese ends at 15, Swans ends at 30, Crows ends at 50.",
+          "optionPics": {
+            "Geese 15, Swans 30, Crows 50": {
+              "kind": "sbars",
+              "labels": [
+                "Geese",
+                "Swans",
+                "Crows"
+              ],
+              "vals": [
+                15,
+                30,
+                50
+              ],
+              "max": 55,
+              "by": 5,
+              "across": true
+            },
+            "Geese 15, Swans 35, Crows 50": {
+              "kind": "sbars",
+              "labels": [
+                "Geese",
+                "Swans",
+                "Crows"
+              ],
+              "vals": [
+                15,
+                35,
+                50
+              ],
+              "max": 55,
+              "by": 5,
+              "across": true
+            },
+            "Geese 15, Swans 25, Crows 50": {
+              "kind": "sbars",
+              "labels": [
+                "Geese",
+                "Swans",
+                "Crows"
+              ],
+              "vals": [
+                15,
+                25,
+                50
+              ],
+              "max": 55,
+              "by": 5,
+              "across": true
+            },
+            "Geese 15, Swans 30, Crows 45": {
+              "kind": "sbars",
+              "labels": [
+                "Geese",
+                "Swans",
+                "Crows"
+              ],
+              "vals": [
+                15,
+                30,
+                45
+              ],
+              "max": 55,
+              "by": 5,
+              "across": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the lanterns made for the festival. In a bar graph, the scale counts by 10. Where does the Yellow bar end?",
+          "answer": "Halfway between 90 and 100",
+          "wrong": [
+            {
+              "option": "On the line for 90",
+              "text": "90 is less than 95: the bar goes past that line. 95 is 5 more than 90 and 5 less than 100: halfway between the two lines."
+            },
+            {
+              "option": "On the line for 100",
+              "text": "100 is more than 95. 95 is 5 more than 90 and 5 less than 100: halfway between the two lines."
+            },
+            {
+              "option": "Halfway between 100 and 110",
+              "text": "That is 105. 95 is 5 more than 90 and 5 less than 100: halfway between the two lines."
+            }
+          ],
+          "right": "Halfway between 90 and 100. 95 is 5 more than 90 and 5 less than 100: halfway between the two lines.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Lanterns",
+              "Made"
+            ],
+            "rows": [
+              [
+                "Red",
+                80
+              ],
+              [
+                "Yellow",
+                95
+              ],
+              [
+                "Green",
+                35
+              ],
+              [
+                "Blue",
+                75
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The list shows the fruit a shop sold in a week: Apples 20, Pears 25, Plums 15, Lemons 45. Which bar of the bar graph is drawn wrong?",
+          "answer": "Pears",
+          "wrong": [
+            {
+              "option": "Apples",
+              "text": "The Apples bar ends at 20, as the list says. The Pears bar ends at 30, but the list says 25."
+            },
+            {
+              "option": "Plums",
+              "text": "The Plums bar ends at 15, as the list says. The Pears bar ends at 30, but the list says 25."
+            },
+            {
+              "option": "Lemons",
+              "text": "The Lemons bar ends at 45, as the list says. The Pears bar ends at 30, but the list says 25."
+            }
+          ],
+          "right": "Pears. The Pears bar ends at 30, but the list says 25.",
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Lemons"
+            ],
+            "vals": [
+              20,
+              30,
+              15,
+              45
+            ],
+            "max": 50,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the lanterns made for the festival. A bar graph of it has a scale that counts by 10, from 0. What is the smallest number the top of the scale can show?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "90 is less than 91: the longest bar would not fit. The longest bar is 91. The scale counts 90, 100: 100 is the first number at or past 91."
+            },
+            {
+              "option": "91",
+              "text": "91 is not a number the scale counts by 10. The longest bar is 91. The scale counts 90, 100: 100 is the first number at or past 91."
+            },
+            {
+              "option": "99",
+              "text": "Too few by 1. The longest bar is 91. The scale counts 90, 100: 100 is the first number at or past 91."
+            }
+          ],
+          "right": "100. The longest bar is 91. The scale counts 90, 100: 100 is the first number at or past 91.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Lanterns",
+              "Made"
+            ],
+            "rows": [
+              [
+                "Red",
+                69
+              ],
+              [
+                "Yellow",
+                22
+              ],
+              [
+                "Green",
+                67
+              ],
+              [
+                "Blue",
+                91
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the fruit a shop sold in a week. The shop sold 230 pieces of fruit in all. At what number must the Apples bar end?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 is 10 too few. The other bars show 80 + 85 + 40 = 205. 230 − 205 = 25."
+            },
+            {
+              "option": "205",
+              "text": "205 is the other bars together. The other bars show 80 + 85 + 40 = 205. 230 − 205 = 25."
+            },
+            {
+              "option": "230",
+              "text": "230 is everything. The other bars show 80 + 85 + 40 = 205. 230 − 205 = 25."
+            }
+          ],
+          "right": "25. The other bars show 80 + 85 + 40 = 205. 230 − 205 = 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Lemons"
+            ],
+            "vals": [
+              25,
+              80,
+              85,
+              40
+            ],
+            "max": 90,
+            "by": 10,
+            "across": true,
+            "ask": 0
+          }
+        }
+      ]
+    }
+  ]
+}

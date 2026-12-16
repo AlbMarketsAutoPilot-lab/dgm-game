@@ -10,7 +10,7 @@ export const S2 = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stro
 export const C = {
   sky: "#cfeaff", water: "#7fc8f8", deep: "#3d74c4", grass: "#a8c94a", leaf: "#4c9a52", pine: "#2f7a45",
   red: "#d8433b", orange: "#e8862f", yellow: "#f2c230", gold: "#f6d55c", brown: "#a0683f", dbrown: "#6b4f34",
-  mud: "#7a5c3e", grey: "#b8b2a6", steel: "#8d99a6", dark: "#3a2f45", white: "#fffdf6", snow: "#ffffff",
+  mud: "#7a5c3e", gray: "#b8b2a6", steel: "#8d99a6", dark: "#3a2f45", white: "#fffdf6", snow: "#ffffff",
   skin: "#f5c9a0", pink: "#f08bb4", purple: "#9b59b6", teal: "#2aa198", paper: "#f7f1e3", glass: "#bfe6ff",
   sand: "#f1d9a6", cream: "#f7e2b8",
 };
@@ -20,7 +20,7 @@ type Motion = "bob" | "sway" | "spin" | "drift" | "slide" | "move" | "puff" | "f
 
 interface MotionOpts {
   d?: number; dl?: number; a?: number; r?: number; x?: number; y?: number; s?: number;
-  /** Pivot point on the 100 × 100 grid (rotations and scaling around it); default: the element's own centre. */
+  /** Pivot point on the 100 × 100 grid (rotations and scaling around it); default: the element's own center. */
   o?: [number, number];
   /** Play backwards / alternate the other way. */
   rev?: boolean;
@@ -87,15 +87,15 @@ export const KIT_CSS = `
 export const circ = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
 /** Water from height y down, with two rolling wave lines. */
-export function water(y: number, colour: string = C.water, line: string = C.deep): string {
-  return `<rect x="-10" y="${y}" width="120" height="${110 - y}" fill="${colour}"/>` + waves(y, line) + waves(y + 10, line, 2.4, 0.6);
+export function water(y: number, color: string = C.water, line: string = C.deep): string {
+  return `<rect x="-10" y="${y}" width="120" height="${110 - y}" fill="${color}"/>` + waves(y, line) + waves(y + 10, line, 2.4, 0.6);
 }
 
 /** A rolling wave line at height y. */
-export function waves(y: number, colour: string = C.deep, d = 1.6, opacity = 1): string {
+export function waves(y: number, color: string = C.deep, d = 1.6, opacity = 1): string {
   let p = `M-20 ${y}`;
   for (let i = 0; i < 14; i++) p += "q5-4 10 0";
-  return `<g${A("wave", { d })}><path d="${p}" fill="none" stroke="${colour}" stroke-width="2.6" stroke-linecap="round" opacity="${opacity}"/></g>`;
+  return `<g${A("wave", { d })}><path d="${p}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" opacity="${opacity}"/></g>`;
 }
 
 /** A fluffy cloud, drifting. */
@@ -114,9 +114,9 @@ export function sun(x: number, y: number, r = 8): string {
 }
 
 /** Puffs of smoke or steam rising from (x, y). */
-export function puffs(x: number, y: number, n = 3, colour: string = C.white, d = 3): string {
+export function puffs(x: number, y: number, n = 3, color: string = C.white, d = 3): string {
   return Array.from({ length: n }, (_, i) =>
-    `<circle cx="${x}" cy="${y}" r="${4 + (i % 2)}" fill="${colour}" ${S2}${A("puff", { d, dl: (i * d) / n, x: 8, y: -20 })}/>`).join("");
+    `<circle cx="${x}" cy="${y}" r="${4 + (i % 2)}" fill="${color}" ${S2}${A("puff", { d, dl: (i * d) / n, x: 8, y: -20 })}/>`).join("");
 }
 
 /** A four-point sparkle. */
@@ -125,10 +125,10 @@ export function sparkle(x: number, y: number, k = 1, dl = 0): string {
   return `<path d="M${x} ${y - s}l${s * 0.3} ${s * 0.7} ${s * 0.7} ${s * 0.3} ${-s * 0.7} ${s * 0.3} ${-s * 0.3} ${s * 0.7} ${-s * 0.3} ${-s * 0.7} ${-s * 0.7} ${-s * 0.3} ${s * 0.7} ${-s * 0.3}z" fill="#fff6b0" ${S2}${A("twinkle", { dl })}/>`;
 }
 
-/** A spoked wheel centred on (x, y), turning. */
+/** A spoked wheel centered on (x, y), turning. */
 export function wheel(x: number, y: number, r: number, fill: string = C.dark, d = 0.8, back = false): string {
   const sp = `M${x - r * 0.7} ${y}h${r * 1.4}M${x} ${y - r * 0.7}v${r * 1.4}M${x - r * 0.5} ${y - r * 0.5}l${r} ${r}M${x + r * 0.5} ${y - r * 0.5}l${-r} ${r}`;
-  return `<g${A("spin", { d, o: [x, y], r: back ? -360 : 360 })}><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${S}/><path d="${sp}" stroke="${C.grey}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r * 0.25}" fill="${C.grey}" ${S2}/></g>`;
+  return `<g${A("spin", { d, o: [x, y], r: back ? -360 : 360 })}><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${S}/><path d="${sp}" stroke="${C.gray}" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r * 0.25}" fill="${C.gray}" ${S2}/></g>`;
 }
 
 /** A pine tree with its foot at (x, y). */
@@ -145,7 +145,7 @@ export function ground(y: number, fill: string = C.grass): string {
   return `<path d="M-5 ${y}h110v20H-5z" fill="${fill}" ${S}/><path d="M12 ${y}l2-5 2 5M70 ${y}l2-6 2 6M86 ${y}l2-4 2 4" fill="none" ${S2}/>`;
 }
 
-/** A small person (head at x, y): body colour. */
+/** A small person (head at x, y): body color. */
 export function person(x: number, y: number, body: string, k = 1): string {
   return `<path d="M${x - 6 * k} ${y + 24 * k}l${2 * k} ${-14 * k}c${1 * k} ${-4 * k} ${7 * k} ${-4 * k} ${8 * k} 0l${2 * k} ${14 * k}z" fill="${body}" ${S2}/>`
     + `<circle cx="${x}" cy="${y}" r="${5.5 * k}" fill="${C.skin}" ${S2}/>`

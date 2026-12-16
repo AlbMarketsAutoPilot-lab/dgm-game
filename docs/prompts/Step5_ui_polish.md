@@ -41,7 +41,7 @@ You are the front-end developer of *Don't Get Mad!*, a free family race game (we
   motion), **never a line icon**. The owner loves them ("that's the beauty of this game"). New pictures follow
   the shared kit in `src/render/art-kit.ts` (palette, ink outline, shared motions) and must pass
   `test/render.test.ts`.
-- **Accessibility (GCD §14):** every event has a colour **and** a picture; tokens differ by colour **and** button
+- **Accessibility (GCD §14):** every event has a color **and** a picture; tokens differ by color **and** button
   shape; big buttons; one-tap play; high contrast; reduced motion; **no timers** for people; **no read-aloud**
   (owner, I-7).
 - **C1:** cost 0, no accounts, no data leaves the device, works offline. **C2:** family-safe content. **C3:** not
@@ -54,7 +54,7 @@ You are the front-end developer of *Don't Get Mad!*, a free family race game (we
 Check the game screen, the start screen and the win screen against GCD §14, on a phone held upright (390 × 844),
 a phone held sideways (844 × 390) and a desktop window:
 
-- **Contrast:** text and markers on paper and on the crayon colours (captions in good / bad colours, the number on
+- **Contrast:** text and markers on paper and on the crayon colors (captions in good / bad colors, the number on
   event cards, the destination chip, the player bar). Aim for WCAG AA (4.5:1 for text, 3:1 for large text and
   shapes). Measure; do not guess.
 - **Touch targets** of at least 44 × 44 px, nothing that needs precise tapping. One tap per action.
@@ -62,7 +62,7 @@ a phone held sideways (844 × 390) and a desktop window:
   are announced (`aria-live`); every picture and token has a sensible label.
 - **Reduced motion:** with the system setting on, nothing essential is lost and the game stays playable.
 - **Small screens:** nothing overlaps or is cut off in landscape on a short phone (360 px tall).
-- **Colour-blind check:** the four tokens and the good / bad markers stay distinguishable (they use shapes too).
+- **Color-blind check:** the four tokens and the good / bad markers stay distinguishable (they use shapes too).
 - **The player bar still uses three line icons** (Bonus card, Bog boots, Snake Leader crown in `src/ui/app.ts`).
   Replace them with small versions of the real illustrations (owner's rule above).
 - **High contrast (GCD §14):** report whether the current look meets it. If a separate high-contrast mode is needed,
@@ -87,7 +87,7 @@ Review and propose (do not change rules):
 - The question must show **what the card would dodge or spoil**: the square's picture and its story, and the
   result in plain words (for example "Without the card: back to 24").
 - Make the yes / no buttons unmistakable and keep them big.
-- Propose how to keep the attack questions from becoming tiring **without changing R14** (the rule allows cancelling
+- Propose how to keep the attack questions from becoming tiring **without changing R14** (the rule allows canceling
   any other player's reward). For example, a per-player setting "ask me about spoiling others' luck", or asking
   only for big rewards (a long jump forward). Not asking means not offering a choice the rule allows, so this is
   the owner's decision: one recommendation, as a question.

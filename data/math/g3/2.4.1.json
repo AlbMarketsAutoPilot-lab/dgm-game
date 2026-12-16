@@ -1,0 +1,161 @@
+{
+  "id": "g3-2.4.1",
+  "number": "2.4.1",
+  "name": "Multiply 10 by numbers up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "10 as a factor",
+      "text": "10 × a number: count by 10s, or write the number with a 0 after it. A dime is 10 cents and a penny is 1 cent: find the cents of the dimes, then add the pennies. Do not mix up dimes and pennies. 10 × a number is one group of that number more than 9 × the number."
+    },
+    {
+      "heading": "Example",
+      "text": "**10 × 12 = 120**. 13 dimes and 4 pennies: 130 cents and 4 more, **134 cents**. 10 × 12 is 12 more than 9 × 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 3 rows of 10 mooncakes. What is 3 × 10?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. 3 rows of 10: 10, 20, 30. 3 × 10 = 30."
+            },
+            {
+              "option": "20",
+              "text": "A row was missed. 3 rows of 10: 10, 20, 30. 3 × 10 = 30."
+            },
+            {
+              "option": "40",
+              "text": "There are 3 rows. 3 rows of 10: 10, 20, 30. 3 × 10 = 30."
+            }
+          ],
+          "right": "30. 3 rows of 10: 10, 20, 30. 3 × 10 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 10
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the product: 7 × 10",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is one 10 too many. Write 7 with a 0 after it: 70."
+            },
+            {
+              "option": "71",
+              "text": "Too many by 1. Write 7 with a 0 after it: 70."
+            },
+            {
+              "option": "72",
+              "text": "Too many by 2. Write 7 with a 0 after it: 70."
+            }
+          ],
+          "right": "70. Write 7 with a 0 after it: 70.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 10 × ___ = 50",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is the product; the blank is a factor. Count by 10s to 50: 10, 20, 30, 40, 50. That is 5 groups of 10, so 10 × 5 = 50."
+            },
+            {
+              "option": "40",
+              "text": "Do not take 10 away from 50. Count by 10s to 50: 10, 20, 30, 40, 50. That is 5 groups of 10, so 10 × 5 = 50."
+            },
+            {
+              "option": "10",
+              "text": "10 is the factor you know. Count by 10s to 50: 10, 20, 30, 40, 50. That is 5 groups of 10, so 10 × 5 = 50."
+            }
+          ],
+          "right": "5. Count by 10s to 50: 10, 20, 30, 40, 50. That is 5 groups of 10, so 10 × 5 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Crayons come in boxes of 10. Sam buys 9 boxes. How many crayons does Sam buy?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "That is 10 boxes. 9 boxes of 10: 9 × 10 = 90."
+            },
+            {
+              "option": "91",
+              "text": "Too many by 1. 9 boxes of 10: 9 × 10 = 90."
+            },
+            {
+              "option": "92",
+              "text": "Too many by 2. 9 boxes of 10: 9 × 10 = 90."
+            }
+          ],
+          "right": "90. 9 boxes of 10: 9 × 10 = 90.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A dime is 10 cents and a penny is 1 cent. Ana has 9 dimes and 5 pennies. How many cents does Ana have?",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "The pennies count too. 9 dimes: 9 × 10 = 90 cents. 5 pennies: 5 cents. 90 + 5 = 95."
+            },
+            {
+              "option": "14",
+              "text": "Count cents, not coins. 9 dimes: 9 × 10 = 90 cents. 5 pennies: 5 cents. 90 + 5 = 95."
+            },
+            {
+              "option": "59",
+              "text": "The dimes and the pennies are swapped. 9 dimes: 9 × 10 = 90 cents. 5 pennies: 5 cents. 90 + 5 = 95."
+            }
+          ],
+          "right": "95. 9 dimes: 9 × 10 = 90 cents. 5 pennies: 5 cents. 90 + 5 = 95.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much more is 10 × 5 than 9 × 5?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One group more is 5 more, not 1. 10 × 5 is 10 groups of 5, 9 × 5 is 9 groups: one group of 5 more. 50 − 45 = 5."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 1. 10 × 5 is 10 groups of 5, 9 × 5 is 9 groups: one group of 5 more. 50 − 45 = 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 10 × 5 is 10 groups of 5, 9 × 5 is 9 groups: one group of 5 more. 50 − 45 = 5."
+            }
+          ],
+          "right": "5. 10 × 5 is 10 groups of 5, 9 × 5 is 9 groups: one group of 5 more. 50 − 45 = 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

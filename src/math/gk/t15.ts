@@ -27,7 +27,7 @@ export function sameSum(rnd: Rnd, level: Level, a: number, b: number): Question 
   return make(level, `Which has the same sum as ${a} + ${b}?`, right, [...bad].map((p) => { const [x, y] = p.split(" + ").map(Number); return [p, `${p} makes ${x + y}, and ${a} + ${b} makes ${s}.`]; }),
     `${right}. The same numbers in the other order: ${a} + ${b} = ${b} + ${a} = ${s}.`);
 }
-/** "Which two addition sentences match the cubes?" (a train of two colours). */
+/** "Which two addition sentences match the cubes?" (a train of two colors). */
 export function twoFacts(rnd: Rnd, level: Level, a: number, b: number): Question {
   const s = a + b, f = (x: number, y: number, z: number) => `${x} + ${y} = ${z} and ${y} + ${x} = ${z}`, right = f(a, b, s), seen = new Set([right, f(b, a, s)]), wrong: [string, string][] = [];
   for (const [x, y, z] of [...shuffled(rnd, [[a, b, s + 1], [a + 1, b, s + 1], [a, b - 1, s - 1], [a - 1, b + 1, s], [a + 1, b - 1, s], [a, b + 1, s + 1]] as [number, number, number][]),
@@ -39,7 +39,7 @@ export function twoFacts(rnd: Rnd, level: Level, a: number, b: number): Question
   }
   return make(level, "Which two addition sentences match the cubes?", right, wrong, `${right}. The cubes show ${a} and ${b}: added in either order they make ${s}.`, { pic: train2(rnd, a, b) });
 }
-/** "Which subtraction sentence goes with the cubes?" (a train of two colours: the whole take away one part leaves the other). */
+/** "Which subtraction sentence goes with the cubes?" (a train of two colors: the whole take away one part leaves the other). */
 function subWithCubes(rnd: Rnd, level: Level, a: number, b: number): Question {
   const n = a + b, takeA = rnd() < 0.5, right = takeA ? `${n} − ${a} = ${b}` : `${n} − ${b} = ${a}`, seen = new Set([`${n} − ${a} = ${b}`, `${n} − ${b} = ${a}`]), wrong: [string, string][] = [];
   for (const [x, y, z] of [...shuffled(rnd, [[n, a, b + 1], [n + 1, a, b + 1], [n, b, a - 1], [n - 1, a, b - 1], [n, a + 1, b - 1], [n + 1, b, a + 1]] as [number, number, number][]),
@@ -49,7 +49,7 @@ function subWithCubes(rnd: Rnd, level: Level, a: number, b: number): Question {
     seen.add(t);
     wrong.push([t, x - y !== z ? `${x} take away ${y} leaves ${x - y}, not ${z}.` : `That is true, but the cubes show ${a} and ${b}, ${n} in all.`]);
   }
-  return make(level, "Which subtraction sentence goes with the cubes?", right, wrong, `${right}. The train has ${n} cubes: ${a} and ${b}. Take one colour away and the other is left.`, { pic: train2(rnd, a, b) });
+  return make(level, "Which subtraction sentence goes with the cubes?", right, wrong, `${right}. The train has ${n} cubes: ${a} and ${b}. Take one color away and the other is left.`, { pic: train2(rnd, a, b) });
 }
 /** "To find 9 − 4, think 4 + ___ = 9. What is 9 − 4?" */
 export function thinkAdd(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
@@ -166,9 +166,9 @@ const I15 = {
   subStories: [STORY7, SUBSENT, { heading: "Model the story", text: "Find how many there were at first and how many were taken away: the first number, minus the number taken away, equals how many are left." }, ex("Twelve birds and 4 fly away: **12 − 4 = 8**.")],
   fives: [{ heading: "Facts with 5", text: "A full top row of a ten frame is 5. The things on the bottom row are the more: 5 and the more make the number. Count on from five along the bottom row." }, SENT, SUBSENT, ex("A full top row and a full bottom row: 5 and 5 make **10**.")],
   anyOrder: [{ heading: "Add in any order", text: "Adding the same two numbers in the other order gives the same sum: 11 + 4 and 4 + 11 both make 15. Turn a sentence around and the sum stays." }, SENT, ex("11 + 4 = 15, and 4 + 11 = **15** too.")],
-  relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colours shows two addition facts: one colour first, or the other colour first. Both make the same number." }, SENT, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
+  relatedAdd: [{ heading: "Related addition facts", text: "A cube train of two colors shows two addition facts: one color first, or the other color first. Both make the same number." }, SENT, ex("A train of 11 red and 2 blue: 11 + 2 = 13 and **2 + 11 = 13**.")],
   thinkAdd: [FACTS, { heading: "Think addition", text: "To subtract, think of the addition: 12 − 3 is the number that goes with 3 to make 12. Count on from 3 to 12." }, ex("12 − 5: think 5 + ___ = 12. Count on from five to twelve: **7**.")],
-  relatedModels: [FACTS, { heading: "Models", text: "A cube train of two colours shows the whole and its two parts. Take one colour away and the other colour is left." }, ex("11 red and 3 blue make 14: 14 − 3 = 11 and **14 − 11 = 3**.")],
+  relatedModels: [FACTS, { heading: "Models", text: "A cube train of two colors shows the whole and its two parts. Take one color away and the other color is left." }, ex("11 red and 3 blue make 14: 14 − 3 = 11 and **14 − 11 = 3**.")],
   waysAddSub: [{ heading: "Ways to make a number", text: "A number can be made by adding two parts, or by taking away from a bigger number. Count on or count back to check." }, ex("Twelve: 6 + 6 and 15 − 3 both make **12**.")],
   three: [{ heading: "Adding three numbers", text: "Add two of the numbers first, then add the third to what they make. You can choose any two first: the sum stays the same." }, { heading: "Smart pairs", text: "Look for two numbers that make 10, or for a double like 11 + 11: add those first." }, ex("11 + 2 + 3: 2 and 3 make 5, and 11 and 5 make **16**.")],
   threeStories: [{ heading: "Three groups", text: "A story with three groups: add two groups first, then the third, to find how many in all." }, ex("Ten apples, 5 pears and 2 plums: 10 + 5 = 15, and 15 + 2 = **17** pieces of fruit.")],

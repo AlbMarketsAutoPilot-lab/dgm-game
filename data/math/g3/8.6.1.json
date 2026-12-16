@@ -1,0 +1,152 @@
+{
+  "id": "g3-8.6.1",
+  "number": "8.6.1",
+  "name": "Estimate sums by rounding: up to 1,000",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimating sums",
+      "text": "To estimate, round each addend, then add the rounded numbers. Rounding to the nearest hundred gives an easier sum; to the nearest ten, a closer one. If both numbers were rounded down, the exact sum is more than the estimate; if both were rounded up, it is less."
+    },
+    {
+      "heading": "Example",
+      "text": "1462 and 2318: to the nearest hundred, 1500 and 2300 make 3800; to the nearest ten, 1460 and 2320 make 3780."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 539 + 102: round each number to the nearest hundred first. What is the estimate?",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "641",
+              "text": "641 is the exact sum; an estimate uses the rounded numbers. 539 rounds to 500 and 102 to 100: 500 + 100 = 600."
+            },
+            {
+              "option": "700",
+              "text": "539 rounds to 500, not 600. 539 rounds to 500 and 102 to 100: 500 + 100 = 600."
+            },
+            {
+              "option": "640",
+              "text": "That rounds to the nearest ten, not hundred. 539 rounds to 500 and 102 to 100: 500 + 100 = 600."
+            }
+          ],
+          "right": "600. 539 rounds to 500 and 102 to 100: 500 + 100 = 600.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Rounded to the nearest hundred, 274 + 193 is about 500. Is the exact sum more or less than 500?",
+          "answer": "Less: both numbers were rounded up",
+          "wrong": [
+            {
+              "option": "More: both numbers were rounded down",
+              "text": "Look at how each number was rounded. 274 was rounded up to 300 and 193 up to 200, so the estimate is more than the exact sum, 467."
+            },
+            {
+              "option": "More: both numbers were rounded up",
+              "text": "Look at how each number was rounded. 274 was rounded up to 300 and 193 up to 200, so the estimate is more than the exact sum, 467."
+            },
+            {
+              "option": "Less: both numbers were rounded down",
+              "text": "Look at how each number was rounded. 274 was rounded up to 300 and 193 up to 200, so the estimate is more than the exact sum, 467."
+            }
+          ],
+          "right": "Less: both numbers were rounded up. 274 was rounded up to 300 and 193 up to 200, so the estimate is more than the exact sum, 467."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate 468 + 141: round each number to the nearest ten first. What is the estimate?",
+          "answer": "610",
+          "wrong": [
+            {
+              "option": "609",
+              "text": "609 is the exact sum; an estimate uses the rounded numbers. 468 rounds to 470 and 141 to 140: 470 + 140 = 610."
+            },
+            {
+              "option": "600",
+              "text": "468 rounds to 470, not 460. 468 rounds to 470 and 141 to 140: 470 + 140 = 610."
+            },
+            {
+              "option": "590",
+              "text": "That is 20 too few: a ten off. 468 rounds to 470 and 141 to 140: 470 + 140 = 610."
+            }
+          ],
+          "right": "610. 468 rounds to 470 and 141 to 140: 470 + 140 = 610.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum has an estimate of 600 when each number is rounded to the nearest hundred?",
+          "answer": "186 + 359",
+          "wrong": [
+            {
+              "option": "440 + 118",
+              "text": "440 rounds to 400 and 118 to 100: the estimate is 500. 186 rounds to 200 and 359 to 400: 200 + 400 = 600."
+            },
+            {
+              "option": "246 + 343",
+              "text": "246 rounds to 200 and 343 to 300: the estimate is 500. 186 rounds to 200 and 359 to 400: 200 + 400 = 600."
+            },
+            {
+              "option": "212 + 346",
+              "text": "212 rounds to 200 and 346 to 300: the estimate is 500. 186 rounds to 200 and 359 to 400: 200 + 400 = 600."
+            }
+          ],
+          "right": "186 + 359. 186 rounds to 200 and 359 to 400: 200 + 400 = 600."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate 396 + 130: round each number to the nearest hundred first. What is the estimate?",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "396 rounds to 400, not 300. 396 rounds to 400 and 130 to 100: 400 + 100 = 500."
+            },
+            {
+              "option": "300",
+              "text": "That is 200 too few: a hundred off. 396 rounds to 400 and 130 to 100: 400 + 100 = 500."
+            },
+            {
+              "option": "200",
+              "text": "That is 300 too few: a hundred off. 396 rounds to 400 and 130 to 100: 400 + 100 = 500."
+            }
+          ],
+          "right": "500. 396 rounds to 400 and 130 to 100: 400 + 100 = 500.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum has an estimate of 800 when each number is rounded to the nearest hundred?",
+          "answer": "662 + 106",
+          "wrong": [
+            {
+              "option": "292 + 554",
+              "text": "292 rounds to 300 and 554 to 600: the estimate is 900. 662 rounds to 700 and 106 to 100: 700 + 100 = 800."
+            },
+            {
+              "option": "186 + 672",
+              "text": "186 rounds to 200 and 672 to 700: the estimate is 900. 662 rounds to 700 and 106 to 100: 700 + 100 = 800."
+            },
+            {
+              "option": "150 + 687",
+              "text": "150 rounds to 200 and 687 to 700: the estimate is 900. 662 rounds to 700 and 106 to 100: 700 + 100 = 800."
+            }
+          ],
+          "right": "662 + 106. 662 rounds to 700 and 106 to 100: 700 + 100 = 800."
+        }
+      ]
+    }
+  ]
+}

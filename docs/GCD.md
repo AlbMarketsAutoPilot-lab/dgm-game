@@ -44,7 +44,7 @@ Every rule, tile and screen must serve these. If something fails a pillar, it is
 | P3 | **Never bored** | Nobody waits many turns doing nothing. Every turn has something to watch or hope for. |
 | P4 | **One journey** | The whole board is one continuous, neutral story, a trip where each square is the next moment of the same adventure. |
 | P5 | **"One more game!"** | The end of a game makes you want to start another one. |
-| P6 | **Hand-made soul** | It looks and feels like the original paper board: paper texture, purple ink, crayon colours, button tokens. |
+| P6 | **Hand-made soul** | It looks and feels like the original paper board: paper texture, purple ink, crayon colors, button tokens. |
 
 ## 6. Player experience: what a game should feel like
 
@@ -72,7 +72,7 @@ Every rule, tile and screen must serve these. If something fails a pillar, it is
 ## 8. Stage 1: the Chance Game
 
 ### 8.1 Components ✅ (from the paper game)
-- 1 die (1–6), 2–4 players, 1 token each. The tokens are buttons, each with its own shape and colour.
+- 1 die (1–6), 2–4 players, 1 token each. The tokens are buttons, each with its own shape and color.
 
 ### 8.2 Core loop ✅
 Throw the die → move forward square by square → if you land on an event square, the event happens → next player. The first to reach **END** wins.
@@ -106,7 +106,7 @@ Decided in the Step I planning session (`docs/prompts/StepI_destinations.md`, Pa
 | R19 | **Who decides what.** A person chooses: using the card at Home and at the tree (asked every turn while they hold one), on a punishment, the partner at the Swap Market, and (M5) receiving a Bonus card and taking an area bonus. Everything else is the dice. |
 | R20 | **The robot** (one level). Rolls for the 6 at Home and at the tree; **on its 3rd throw there without a 6 it must use its Bonus card, if it has one, and moves by that throw** in the same turn, as the v2 third throw did (owner, 25 Nov 2026; people are never forced); otherwise uses its card on the first punishment it meets; at the Swap Market gives to the player furthest behind and takes from the leader among the players holding a card. Receives every card it is given; never an area bonus (M5). |
 
-**Removed (owner, 25 Nov 2026):** lanterns (v2 R18), the third throw (v2 R15–R17), the maximum of three 6s, the moving fallen tree (v2 R19), the Bog and the Bog boots (v2 R6), Hospital (v2 R7, long board only), the Snake Leader, cancelling another player's reward, the two robot levels, the 202-square board, crossroads (v2 R20, removed 15 Oct 2026).
+**Removed (owner, 25 Nov 2026):** lanterns (v2 R18), the third throw (v2 R15–R17), the maximum of three 6s, the moving fallen tree (v2 R19), the Bog and the Bog boots (v2 R6), Hospital (v2 R7, long board only), the Snake Leader, canceling another player's reward, the two robot levels, the 202-square board, crossroads (v2 R20, removed 15 Oct 2026).
 
 ### 8.3 Event families
 > **Step I (owner, 25 Nov 2026):** the Badge family (the Snake Leader) and the Card family's Bog boots are removed; the Lantern Festival's squares are in `data/lantern-festival.json` (§8.2a, §9.3). The table keeps the v2 origins as the record.
@@ -149,7 +149,7 @@ The board is **one continuous neutral journey**. Each square is the next moment 
 - **Voice:** grown-up (owner's choice: "an 18–34 story can appeal to kids, but not the other way round"). Dry humour from moments every adult has lived (missed trains, "did I lock the door?"), still simple enough for a 6-year-old and within C2. At most one short sentence per square, plus an icon.
 - **Regions in order:** Home Town (Start–19) → Countryside (20–49) → Forest (50–81) → River & Lake (82–107) → Mountains (108–137) → Seaside (138–159) → Big City (160–189) → Festival Road (190–202).
 - **Names:** trap (paper "prison") = **The Bog**; waiting stairs (R17) = **porch steps** at Start and **stepping stones** in the Bog; lifelines (R18) = **Lanterns**; roadblock (R19) = **Fallen tree**; two roads (R20) = **Main Road** (safe) and **the Shortcut** (wild); free pass (90) = **Bog boots**; the **Bonus card** and the **Snake Leader** keep their names.
-- **Landmarks:** Forest Station 55 and Hill Station 71 (paper Airport), River Pier 86 and Harbour 102 (Bank), Base Camp 109 and Mountain Lodge 135 (Hotel), The Fair 179 (Party), Central Station 184 (Work).
+- **Landmarks:** Forest Station 55 and Hill Station 71 (paper Airport), River Pier 86 and Harbor 102 (Bank), Base Camp 109 and Mountain Lodge 135 (Hotel), The Fair 179 (Party), Central Station 184 (Work).
 - **The texts**, square by square, are in `data/board-long.json` (`story` and `icon` per square, and the `story` block for the rule elements). The paper's own words stay in `text`. Every rule field is identical to `data/board-v0-paper.json`, and the measurement is unchanged (`docs/analysis/measure-long.md` = `docs/analysis/measure-frozen.md`). Working log with every version and decision: `docs/analysis/I-4_story_log.md`.
 
 ### 9.3 The Lantern Festival ✅ (owner, Step I phase B, 25–26 Nov 2026)
@@ -237,10 +237,10 @@ No accounts and no data leave the device (C1). Everything below lives on the dev
 | I-7 ✅ | **Freeze**: owner approval; GCD marked FROZEN (14 Oct 2026) | Coding starts (`docs/PROJECT_PLAN.md` Step 2) |
 
 ## 14. Presentation (from the original brief) ✅
-- Hand-drawn paper look: off-white textured paper, purple-ink tiles, crayon-coloured event squares, colourful button tokens.
+- Hand-drawn paper look: off-white textured paper, purple-ink tiles, crayon-colored event squares, colorful button tokens.
 - Tokens move **square by square** (no teleporting); jumps follow their ladder or snake drawing; the camera follows smoothly, with pan and zoom.
 - Card inventory visible for each player.
-- Inclusive: every event has a colour **and** an icon; big buttons; one-tap play; high contrast; reduced motion; no timers (Math mode M6: the win clock of Step I phase E is removed). **No read-aloud** (owner, I-7; C3).
+- Inclusive: every event has a color **and** an icon; big buttons; one-tap play; high contrast; reduced motion; no timers (Math mode M6: the win clock of Step I phase E is removed). **No read-aloud** (owner, I-7; C3).
 - **One "Roll die"**, only in the action area beside the die, never in a popup; popups are talking time and wait for their own button, the roll is game time with the whole board in view (owner, Step I phase F).
 
 ## 15. Technology ✅ (all free)

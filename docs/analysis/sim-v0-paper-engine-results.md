@@ -64,7 +64,7 @@ Impact = win % when the die put the player on the tile minus win % when the die 
 | 118 | B | jump | Advance to 124 | 14.3 | 0.5 |
 | 123 | B | rollSum | Throw 3 times, move the total | 10.9 | 5.1 |
 | 128 | S | nearest | Go to nearest punishment and do it | 9.7 | -5.5 |
-| 133 | S | jump | Hotel reservation cancelled, go to 109 | 16 | -7.8 |
+| 133 | S | jump | Hotel reservation canceled, go to 109 | 16 | -7.8 |
 | 138 | B | jump | Follow the snake - become Snake Leader | 22 | 26.9 |
 | 143 | S | doubleOthers | The other players double what they throw | 15.5 | -3.3 |
 | 148 | S | jump | Go in prison again | 15.8 | -12.1 |

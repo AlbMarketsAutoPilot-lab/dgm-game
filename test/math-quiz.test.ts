@@ -1,7 +1,7 @@
 // Math mode (M2–M3): the course file, the sample chapter's math, and the quiz rules (docs/prompts/MathMode.md §4).
 import { describe, expect, it } from "vitest";
-import { COURSE, loadChapter } from "../src/math/course";
-import { MIN_MS, Quiz } from "../src/math/quiz";
+import { COURSE, hasUnits, inUnits, loadChapter, questionsFor, type Chapter } from "../src/math/course";
+import { Quiz } from "../src/math/quiz";
 
 /** Works out an option like "250,000", "6 × 10²", "10³" or "10 × 3". */
 const value = (s: string): number => s.split("×").map((f) => {
@@ -31,7 +31,18 @@ describe("course", () => {
       const g2 = COURSE.filter((e) => e.grade.id === "g2" && e.topic.number === t);
       expect([g2.length, g2[0].number, g2[g2.length - 1].number]).toEqual([n, first, last]);
     }
-    expect(COURSE.map((e) => e.grade.id).filter((g, i, a) => a.indexOf(g) === i)).toEqual(["gk", "g1", "g2", "g5"]);
+    // Grade 3 (owner's lists, M9): Topic 1, 24 chapters from 1.1.1 to 1.6.2; Topic 2, 12 from 2.1.1 to 2.6.1; Topic 3, 21
+    // from 3.1.1 to 3.7.1; Topic 4, 29 from 4.1.1 to 4.9.1; Topic 5, 16 from 5.1.1 to 5.6.3; Topic 6, 18 from 6.1.1 to 6.7.2;
+    // Topic 7, 9 from 7.1.1 to 7.5.1; Topic 8, 23 from 8.1.1 to 8.8.1; Topic 9, 27 from 9.1.1 to 9.7.3; Topic 10, 4 from
+    // 10.1.1 to 10.4.1 (10.3.1 made for Lesson 10-3, which has no chapter); Topic 11, 6 from 11.1.1 to 11.4.1;
+    // Topic 12, 21 from 12.1.1 to 12.8.2; Topic 13, 29 from 13.1.1 to 13.8.2; Topic 14, 18 from 14.1.1 to 14.9.1;
+    // Topic 15, 13 from 15.1.1 to 15.4.1; Topic 16, 17 from 16.1.1 to 16.6.3;
+    // Topic 17, 13 from 17.1.1 to 17.10.1
+    for (const [t, n, first, last] of [["1", 24, "1.1.1", "1.6.2"], ["2", 12, "2.1.1", "2.6.1"], ["3", 21, "3.1.1", "3.7.1"], ["4", 29, "4.1.1", "4.9.1"], ["5", 16, "5.1.1", "5.6.3"], ["6", 18, "6.1.1", "6.7.2"], ["7", 9, "7.1.1", "7.5.1"], ["8", 23, "8.1.1", "8.8.1"], ["9", 27, "9.1.1", "9.7.3"], ["10", 4, "10.1.1", "10.4.1"], ["11", 6, "11.1.1", "11.4.1"], ["12", 21, "12.1.1", "12.8.2"], ["13", 29, "13.1.1", "13.8.2"], ["14", 18, "14.1.1", "14.9.1"], ["15", 13, "15.1.1", "15.4.1"], ["16", 17, "16.1.1", "16.6.3"], ["17", 13, "17.1.1", "17.10.1"]] as const) {
+      const g3 = COURSE.filter((e) => e.grade.id === "g3" && e.topic.number === t);
+      expect([g3.length, g3[0].number, g3[g3.length - 1].number]).toEqual([n, first, last]);
+    }
+    expect(COURSE.map((e) => e.grade.id).filter((g, i, a) => a.indexOf(g) === i)).toEqual(["gk", "g1", "g2", "g3", "g5"]);
     expect(COURSE[0].grade.id).toBe("gk");
     expect(new Set(COURSE.map((e) => e.id)).size).toBe(COURSE.length);
     for (const e of COURSE) expect(e.id).toBe(`${e.grade.id}-${e.number}`);
@@ -64,32 +75,38 @@ describe("course", () => {
   });
 });
 
-describe("quiz rules", () => {
-  const clock = () => { let t = 0; return { now: () => t, wait: (ms: number) => (t += ms) }; };
+describe("units setting (owner, 11 Dec 2026)", () => {
+  const q = (option: string) => [{ level: "easy", points: 1, question: option, answer: option, wrong: [] }] as unknown as Chapter["sets"][0]["questions"];
+  const both: Chapter = { ...ch, id: "test-units", intro: [{ heading: "M", text: "cm" }], sets: [{ questions: q("5 cm") }], us: { intro: [{ heading: "U", text: "in" }], sets: [{ questions: q("5 in") }] } };
+  it("serves the Metric version, or the US version with its own introduction and questions", () => {
+    expect(hasUnits(both)).toBe(true);
+    expect(hasUnits(ch)).toBe(false);
+    expect(inUnits(both, "metric")).toBe(both);
+    const us = inUnits(both, "us");
+    expect([us.intro[0].heading, questionsFor(us)[0].answer, us.sys, us.us]).toEqual(["U", "5 in", "us", undefined]);
+    expect(questionsFor(inUnits(both, "metric"))[0].answer).toBe("5 cm");
+  });
+  it("leaves a chapter without units as it is in both systems", () => {
+    expect(inUnits(ch, "us")).toBe(ch);
+  });
+});
 
-  it("takes no answer in the first 15 seconds, and no correction closes in its first 15 seconds", () => {
-    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
+describe("quiz rules", () => {
+  it("takes an answer at once: no wait (owner, 16 Dec 2026)", () => {
+    const q = new Quiz(ch, ch.sets[0].questions);
     q.ask(0);
-    c.wait(MIN_MS - 1);
-    expect(q.answer(q.slots[0].q.answer)).toBe("early");
-    c.wait(1);
     expect(q.answer(q.slots[0].q.wrong[0].option)).toBe("wrong");
-    c.wait(MIN_MS - 1);
-    expect(q.canClose()).toBe(false);
-    c.wait(1);
-    expect(q.canClose()).toBe(true);
+    q.ask(1);
+    expect(q.answer(q.slots[1].q.answer)).toBe("right");
   });
 
   it("counts points and is done only when all 6 are answered, right or wrong", () => {
-    const c = clock(), q = new Quiz(ch, ch.sets[0].questions, c.now);
+    const q = new Quiz(ch, ch.sets[0].questions);
     expect(q.total).toBe(20);
     q.slots.forEach((s, i) => {
       expect(q.done).toBe(false);
       q.ask(i);
-      c.wait(MIN_MS);
       q.answer(i % 2 ? s.q.wrong[0].option : s.q.answer);
-      c.wait(MIN_MS);
-      q.canClose();
     });
     expect(q.done).toBe(true);
     expect(q.rightCount).toBe(3);
@@ -98,7 +115,7 @@ describe("quiz rules", () => {
   });
 
   it("shuffles the 4 options, keeping all of them", () => {
-    const q = new Quiz(ch, ch.sets[0].questions, () => 0, () => 0);
+    const q = new Quiz(ch, ch.sets[0].questions, () => 0);
     for (const s of q.slots) expect([...s.options].sort()).toEqual([s.q.answer, ...s.q.wrong.map((w) => w.option)].sort());
   });
 });

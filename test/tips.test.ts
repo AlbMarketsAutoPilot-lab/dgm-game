@@ -26,7 +26,7 @@ describe("Mr. Lin's tips", () => {
   it("has the six texts approved by the owner, word for word", async () => {
     const { TIPS } = await tips();
     expect(Object.keys(TIPS)).toEqual(["sixes", "tap", "bump", "card", "exact", "records"]);
-    expect(TIPS.tap).toBe("A wise traveller looks at the road before walking it. Tap any square on the board, and it will tell you what waits there.");
+    expect(TIPS.tap).toBe("A wise traveler looks at the road before walking it. Tap any square on the board, and it will tell you what waits there.");
     expect(TIPS.card).toBe("A Bonus card is like an umbrella: light to carry, yet it can turn away your own bad luck. Some green squares and the Swap Market may place one in your hands."); // M6: the Seaside gives no card since M5
     expect(TIPS.records).toBe("Your math points and lanterns are kept in Math Quizzes, under your nickname.");
   });

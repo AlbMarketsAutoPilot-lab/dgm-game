@@ -1,0 +1,150 @@
+{
+  "id": "g3-14.5.1",
+  "number": "14.5.1",
+  "name": "Compare and convert metric units of volume",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Liters and milliliters, kilograms and grams",
+      "text": "1 liter is 1,000 milliliters, and 1 kilogram is 1,000 grams. To change liters to milliliters, multiply by 1,000: write three zeros. To change milliliters to liters, see how many thousands there are. To compare two amounts, write both in the same unit first. An amount like 1 L and 400 mL is 1,000 and 400 more mL."
+    },
+    {
+      "heading": "Example",
+      "text": "10 L is 10,000 mL. 11,000 g is 11 kg. 12 kg is more than 11,500 g, because 12 kg is 12,000 g."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many milliliters are in 5 liters?",
+          "answer": "5,000 milliliters",
+          "wrong": [
+            {
+              "option": "500 milliliters",
+              "text": "One zero is missing: 1 liter is 1,000 milliliters, not 100. 1 liter is 1,000 milliliters, so 5 liters are 5 × 1,000 = 5,000 milliliters."
+            },
+            {
+              "option": "50,000 milliliters",
+              "text": "One zero too many. 1 liter is 1,000 milliliters, so 5 liters are 5 × 1,000 = 5,000 milliliters."
+            },
+            {
+              "option": "5 milliliters",
+              "text": "Milliliters are much smaller than liters: there are many more of them. 1 liter is 1,000 milliliters, so 5 liters are 5 × 1,000 = 5,000 milliliters."
+            }
+          ],
+          "right": "5,000 milliliters. 1 liter is 1,000 milliliters, so 5 liters are 5 × 1,000 = 5,000 milliliters."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "6,000 milliliters = ___ liters. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too few. 1,000 milliliters make 1 liter, so 6,000 milliliters make 6 liters."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too few. 1,000 milliliters make 1 liter, so 6,000 milliliters make 6 liters."
+            },
+            {
+              "option": "60",
+              "text": "60 liters would be 60,000 milliliters. 1,000 milliliters make 1 liter, so 6,000 milliliters make 6 liters."
+            }
+          ],
+          "right": "6. 1,000 milliliters make 1 liter, so 6,000 milliliters make 6 liters.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Compare 2 L and 4,100 mL. Which is true?",
+          "answer": "2 L < 4,100 mL",
+          "wrong": [
+            {
+              "option": "2 L > 4,100 mL",
+              "text": "Change 2 L to mL first. 2 L = 2,000 mL, and 2,000 < 4,100."
+            },
+            {
+              "option": "2 L = 4,100 mL",
+              "text": "They are not the same amount. 2 L = 2,000 mL, and 2,000 < 4,100."
+            },
+            {
+              "option": "2 L = 2 mL",
+              "text": "1 L is 1,000 mL, so 2 L is not 2 mL. 2 L = 2,000 mL, and 2,000 < 4,100."
+            }
+          ],
+          "right": "2 L < 4,100 mL. 2 L = 2,000 mL, and 2,000 < 4,100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which amount is the greatest?",
+          "answer": "4 L",
+          "wrong": [
+            {
+              "option": "2 L",
+              "text": "2 L is 2,000 mL, less than 4,000. Write all in milliliters: 2 L = 2,000, 4 L = 4,000, 1,600 mL = 1,600, 1,200 mL = 1,200. 4,000 is the greatest."
+            },
+            {
+              "option": "1,600 mL",
+              "text": "1,600 mL is 1,600 mL, less than 4,000. Write all in milliliters: 2 L = 2,000, 4 L = 4,000, 1,600 mL = 1,600, 1,200 mL = 1,200. 4,000 is the greatest."
+            },
+            {
+              "option": "1,200 mL",
+              "text": "1,200 mL is 1,200 mL, less than 4,000. Write all in milliliters: 2 L = 2,000, 4 L = 4,000, 1,600 mL = 1,600, 1,200 mL = 1,200. 4,000 is the greatest."
+            }
+          ],
+          "right": "4 L. Write all in milliliters: 2 L = 2,000, 4 L = 4,000, 1,600 mL = 1,600, 1,200 mL = 1,200. 4,000 is the greatest."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1 L and 470 mL is how many milliliters?",
+          "answer": "1,470 mL",
+          "wrong": [
+            {
+              "option": "471 mL",
+              "text": "That adds 1 and 470; change 1 L to mL first. 1 L is 1,000 mL; 1,000 and 470 more is 1,470 mL."
+            },
+            {
+              "option": "570 mL",
+              "text": "1 L is 1,000 mL, not 100. 1 L is 1,000 mL; 1,000 and 470 more is 1,470 mL."
+            },
+            {
+              "option": "10,470 mL",
+              "text": "One zero too many. 1 L is 1,000 mL; 1,000 and 470 more is 1,470 mL."
+            }
+          ],
+          "right": "1,470 mL. 1 L is 1,000 mL; 1,000 and 470 more is 1,470 mL."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compare 6 L and 7,700 mL. Which is true?",
+          "answer": "6 L < 7,700 mL",
+          "wrong": [
+            {
+              "option": "6 L > 7,700 mL",
+              "text": "Change 6 L to mL first. 6 L = 6,000 mL, and 6,000 < 7,700."
+            },
+            {
+              "option": "6 L = 7,700 mL",
+              "text": "They are not the same amount. 6 L = 6,000 mL, and 6,000 < 7,700."
+            },
+            {
+              "option": "6 L = 6 mL",
+              "text": "1 L is 1,000 mL, so 6 L is not 6 mL. 6 L = 6,000 mL, and 6,000 < 7,700."
+            }
+          ],
+          "right": "6 L < 7,700 mL. 6 L = 6,000 mL, and 6,000 < 7,700."
+        }
+      ]
+    }
+  ]
+}

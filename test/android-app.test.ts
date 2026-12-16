@@ -30,7 +30,7 @@ describe("the Android app", () => {
     expect(read("src/main.ts")).toContain(".dgmBack = () => back()");
   });
 
-  it("has the approved app ID, name, colour and icon (D1, D2, D7, D11)", () => {
+  it("has the approved app ID, name, color and icon (D1, D2, D7, D11)", () => {
     const gradle = read(`${app}build.gradle.kts`);
     expect(gradle).toContain('applicationId = "com.dontgetmad.game"');
     expect(read(`${app}src/main/res/values/strings.xml`)).toContain('<string name="app_name">Don’t Get Mad</string>');

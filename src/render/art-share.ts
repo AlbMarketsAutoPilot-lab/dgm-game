@@ -5,12 +5,13 @@
 import { INK, S, S2 } from "./art-kit";
 import type { Pt } from "./art-geo";
 
-/** What a share picture looks like: plain coloured parts, or food. */
+/** What a share picture looks like: plain colored parts, or food. */
 export type ShareLook = "plain" | "pizza" | "pie" | "toast" | "cake";
-type Common = { shade?: number[]; gone?: number[]; look?: ShareLook; c?: number };
+type Common = { shade?: number[]; gone?: number[]; look?: ShareLook; c?: number; grid?: boolean };
 /** A rectangle w × h units cut into parts (each part its corners, x to the right, y down), or a circle cut from its
- * centre into parts [from°, to°] (0° to the right, turning down). `shade`: the parts coloured in (the others white);
- * with no `shade` every part is lightly coloured. `gone`: parts eaten, drawn as a dashed outline. */
+ * center into parts [from°, to°] (0° to the right, turning down). `shade`: the parts colored in (the others white);
+ * with no `shade` every part is lightly colored. `gone`: parts eaten, drawn as a dashed outline. `grid` (Grade 3, a
+ * rectangle): thin lines along every unit, so the squares of each part can be counted. */
 export type Share = (Common & { shape: "rect"; w: number; h: number; parts: Pt[][] }) | (Common & { shape: "circle"; parts: [number, number][] });
 
 const PAL: [string, string][] = [["#5b8fd9", "#a9c6f0"], ["#6fb352", "#b4dea0"], ["#e8862f", "#f6c08f"], ["#f2c230", "#f9e39a"], ["#e8607f", "#f5aec0"], ["#9b6bd3", "#cdb2ee"]];
@@ -43,12 +44,19 @@ function paths(s: Share, ox: number, oy: number, size: number): { d: string[]; o
   return { d, outline: `<rect x="${f2(ox)}" y="${f2(oy)}" width="${f2(s.w * u)}" height="${f2(s.h * u)}" fill="none" ${S}/>`, mid };
 }
 
-/** One share drawn at (ox, oy): a rectangle's top left corner, or a circle's centre. */
+/** One share drawn at (ox, oy): a rectangle's top left corner, or a circle's center. */
 function shareAt(s: Share, ox: number, oy: number, size: number): string {
   const { d, outline, mid } = paths(s, ox, oy, size), gone = new Set(s.gone ?? []), look = s.look ?? "plain", [base, light] = pal(s.c ?? 0);
   let out = "";
   if (look === "plain") {
     d.forEach((p, i) => { if (!gone.has(i)) out += `<path d="${p}" fill="${s.shade ? (s.shade.includes(i) ? base : "#ffffff") : light}" ${S2}/>`; });
+    if (s.grid && s.shape === "rect") {
+      let g = "";
+      for (let x = 1; x < s.w; x++) g += `M${f2(ox + x * size)} ${f2(oy)}v${f2(s.h * size)}`;
+      for (let y = 1; y < s.h; y++) g += `M${f2(ox)} ${f2(oy + y * size)}h${f2(s.w * size)}`;
+      out += `<path d="${g}" stroke="${INK}" stroke-width="1" opacity=".35"/>`;
+      d.forEach((p, i) => { if (!gone.has(i)) out += `<path d="${p}" fill="none" ${S2}/>`; });
+    }
   } else {
     const f = FOOD[look], keep = d.filter((_, i) => !gone.has(i)), id = idOf(JSON.stringify([s, ox, oy, size]));
     out += `<clipPath id="${id}">${keep.map((p) => `<path d="${p}"/>`).join("")}</clipPath>`;

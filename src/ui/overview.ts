@@ -5,7 +5,7 @@
 // The squares the current player can reach with one throw of 1–5 show a small die face.
 import type { Board3 } from "../engine/v3";
 import { type BoardLayout, type Place as Pos, type Point, designFor, layoutFor, pointOf } from "../render/layout";
-import { INK, PAPER, catColour } from "../render/palette";
+import { INK, PAPER, catColor } from "../render/palette";
 
 /** Squares smaller than this on screen (px) are zoomed in on first. */
 const TAP = 40;
@@ -97,7 +97,7 @@ export class Overview {
     // squares touch (at most 1.11 apart); only a step into the next ring crosses a wall (1.14 or more)
     for (let n = 1; n < board.lastTile; n++) if (Math.hypot(L.squares[n + 1].x - L.squares[n].x, L.squares[n + 1].y - L.squares[n].y) > 1.12) s += link(L.squares[n], L.squares[n + 1]);
     { // the last square points into the festival: the arrow stops at its edge
-      const q = L.squares[board.lastTile], E = L.endPad, edge = { x: Math.max(E.centre.x - E.w / 2, Math.min(E.centre.x + E.w / 2, q.x)), y: Math.max(E.centre.y - E.h / 2, Math.min(E.centre.y + E.h / 2, q.y)) };
+      const q = L.squares[board.lastTile], E = L.endPad, edge = { x: Math.max(E.center.x - E.w / 2, Math.min(E.center.x + E.w / 2, q.x)), y: Math.max(E.center.y - E.h / 2, Math.min(E.center.y + E.h / 2, q.y)) };
       // start at the square's own edge, so the arrow sits in the gap and is not hidden under the square
       const dx = edge.x - q.x, dy = edge.y - q.y, k = Math.abs(dx) > Math.abs(dy) ? 0.5 / Math.abs(dx) : 0.5 / Math.abs(dy || 1);
       s += link({ x: q.x + dx * k, y: q.y + dy * k }, edge);
@@ -106,7 +106,7 @@ export class Overview {
     for (let n = 1; n <= board.lastTile; n++) {
       const c = P(L.squares[n]), h = L.heading[n], horiz = Math.abs(h.x) > Math.abs(h.y), a = L.along[n] * U;
       const w = (horiz ? a : U) - 4, ht = (horiz ? U : a) - 4, t = board.tiles[n];
-      const frame = t ? catColour(t.cat) : null;
+      const frame = t ? catColor(t.cat) : null;
       const kind = t ? (t.cat === "R" ? ", good square" : t.cat === "P" ? ", bad square" : ", swap square") : "";
       s += `<g class="pick sq" data-pos="${n}" tabindex="-1" role="button" aria-label="Square ${n}${kind}"><rect x="${c.x - w / 2}" y="${c.y - ht / 2}" width="${w}" height="${ht}" rx="7" fill="${PAPER}" stroke="${INK}" stroke-opacity=".35" stroke-width="3"/>`;
       if (frame) {
@@ -120,11 +120,11 @@ export class Overview {
     }
     // Home (four squares long: everyone waits here) and the destination
     const home = board.moments?.home?.title ?? "Home", dest = board.destination?.name ?? "";
-    const sp = P(L.start.centre), sw = L.start.w * U - 4, sh = U - 4;
+    const sp = P(L.start.center), sw = L.start.w * U - 4, sh = U - 4;
     s += `<g class="pick" data-pos="0" tabindex="-1" role="button" aria-label="${esc(home)}"><rect x="${sp.x - sw / 2}" y="${sp.y - sh / 2}" width="${sw}" height="${sh}" rx="10" fill="#fff4c8" stroke="${INK}" stroke-width="7"/>`
       + `<text x="${sp.x}" y="${sp.y - sh / 2 + 34}" text-anchor="middle" class="ov-sub">${esc(home)}</text></g>`; // the tokens wait below it (U4)
     // The destination, a golden plaza in the middle of the spiral with its lanterns
-    const e = P(L.endPad.centre), ew = L.endPad.w * U - 8, eh = L.endPad.h * U - 8, pic = Math.min(ew * 0.8, eh * 0.62), big = ew >= 180 && eh >= 150;
+    const e = P(L.endPad.center), ew = L.endPad.w * U - 8, eh = L.endPad.h * U - 8, pic = Math.min(ew * 0.8, eh * 0.62), big = ew >= 180 && eh >= 150;
     s += `<g class="pick" data-pos="${board.endTile}" tabindex="-1" role="button" aria-label="${esc(dest)}"><rect x="${e.x - ew / 2}" y="${e.y - eh / 2}" width="${ew}" height="${eh}" rx="24" fill="#f2c230" stroke="${INK}" stroke-width="8"/>`
       + `<rect x="${e.x - ew / 2 + 14}" y="${e.y - eh / 2 + 14}" width="${ew - 28}" height="${eh - 28}" rx="14" fill="#fff4c8" stroke="${INK}" stroke-width="3" stroke-dasharray="10 8"/>`
       + (big ? artFor(board.destination?.icon ?? "lanterns", dest).replace("<svg ", `<svg x="${e.x - pic / 2}" y="${e.y - eh / 2 + 22}" width="${pic}" height="${pic}" `)
@@ -207,7 +207,7 @@ export class Overview {
     const r = this.svg.getBoundingClientRect(), B = this.layout.bounds;
     const fit = Math.min(r.width / B.w, r.height / B.h); // px per unit now
     const k = Math.max(1.5, 54 / fit), vw = (r.width / fit / k) * U, vh = (r.height / fit / k) * U;
-    // the tapped point in board coordinates (the drawing is centred in the svg)
+    // the tapped point in board coordinates (the drawing is centered in the svg)
     const ox = (r.width - B.w * fit) / 2, oy = (r.height - B.h * fit) / 2;
     const bx = ((ev.clientX - r.left - ox) / fit) * U, by = ((ev.clientY - r.top - oy) / fit) * U;
     // the tapped square in the middle, but never past the board's edge (audit: a top-row tap showed half a panel of nothing)
@@ -291,7 +291,7 @@ export class Overview {
     });
     // the notifications sit over the destination's square, as big as it (owner, 27 Nov 2026); when the board is zoomed
     // in and the square is out of view, they stay inside the board panel
-    const E = this.layout.endPad, ec = this.px(E.centre), ew = (E.w * U - 8) * zoom, eh = (E.h * U - 8) * zoom;
+    const E = this.layout.endPad, ec = this.px(E.center), ew = (E.w * U - 8) * zoom, eh = (E.h * U - 8) * zoom;
     const hw = this.host.clientWidth, hh = this.host.clientHeight, lx = this.tokenLayer.offsetLeft, ly = this.tokenLayer.offsetTop;
     const keep = (v: number, size: number, full: number) => Math.max(0, Math.min(full - size, v));
     const st = this.host.style;

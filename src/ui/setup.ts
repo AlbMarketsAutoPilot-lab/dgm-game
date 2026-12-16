@@ -52,7 +52,7 @@ export function showSetup(root: HTMLElement, last: Setup | null, start: (s: Setu
       void confirmDeactivate().then((yes) => { if (yes) { setMathOn(false); render(); } else tick.checked = false; });
     };
     const cont = root.querySelector<HTMLButtonElement>(".continue");
-    if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer], ...(saved.nicks ? { nicks: [...saved.nicks] } : {}) }, saved);
+    if (cont && saved) cont.onclick = () => start({ players: saved.players, computer: [...saved.computer], ...(saved.nicks ? { nicks: [...saved.nicks] } : {}), ...(saved.quiet ? { quiet: true } : {}) }, saved);
     root.querySelector<HTMLButtonElement>(".go")!.onclick = () => start({ players, computer: computer.slice(0, players) });
   };
   render();

@@ -1,6 +1,6 @@
 // Math mode M9 (Grade 1, Topic 14 "Reason with Shapes and Their Attributes"): shapes drawn on dot paper from their
 // corners (any triangle, square, rectangle, pentagon, hexagon, open or closed), several shapes on one card, a Venn
-// diagram with two labelled rings, pieces put together into a bigger shape (or with one piece missing), solid shapes
+// diagram with two labeled rings, pieces put together into a bigger shape (or with one piece missing), solid shapes
 // stacked into a new shape, and solids turned on their side. Every picture is drawn from its data, so the test can work
 // out every answer from that data. The game's style: the purple ink outline, soft shadows, paper cards.
 import { C, INK, S, S2 } from "./art-kit";
@@ -10,8 +10,9 @@ export type Pt = [number, number];
 /** A shape on dot paper: its corners on the grid (x to the right, y down), in order; `open`: the last corner does not
  * join the first; `curve`: a smooth line through the points instead of straight sides; `hi`: the side from corner hi to
  * corner hi + 1 is drawn red; `over` (Grade 2 Topic 14): the dots on and inside the shape are drawn over it, so the
- * spaces along its sides can be counted. */
-export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number; over?: boolean };
+ * spaces along its sides can be counted. Grade 3 Topic 15: `ticks`, equal sides get the same number of small marks (a side
+ * whose length no other side has gets none); `rt`, each right angle gets a small square in its corner. */
+export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number; over?: boolean; ticks?: boolean; rt?: boolean };
 /** A piece of a shape put together: a polygon, or a part of a circle [cx, cy, r, from°, to°] (0° to the right, turning
  * down). */
 export type Piece = { name: string; pts?: Pt[]; arc?: [number, number, number, number, number] };
@@ -41,6 +42,27 @@ function shapeAt(s: GeoShape, ox: number, oy: number, u: number): string {
   else out = `<path d="${d}" fill="#2b124822" transform="translate(2 3)"/><path d="${d}" fill="${base}" stroke="${INK}" stroke-width="${f2(w + 0.8)}" stroke-linejoin="round"/>`
     + `<path d="${d}" fill="${light}" opacity=".35" transform="translate(${f2(-1.5)} ${f2(-1.5)})"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="${f2(w + 0.8)}" stroke-linejoin="round"/>`;
   if (s.hi !== undefined) { const [a, b] = [P[s.hi], P[(s.hi + 1) % P.length]]; out += `<path d="M${f2(a[0])} ${f2(a[1])}L${f2(b[0])} ${f2(b[1])}" stroke="#d93b3b" stroke-width="${f2(w + 3.4)}" stroke-linecap="round"/>`; }
+  if (!s.open && !s.curve && (s.ticks || s.rt)) out += marks(s.pts, P, u);
+  return out;
+}
+/** Grade 3 Topic 15: tick marks on equal sides and squares in right angles (from the corners on the grid). */
+function marks(g: Pt[], P: Pt[], u: number): string {
+  const n = g.length, len = g.map((a, i) => (g[(i + 1) % n][0] - a[0]) ** 2 + (g[(i + 1) % n][1] - a[1]) ** 2);
+  const area = g.reduce((t, a, i) => t + a[0] * g[(i + 1) % n][1] - g[(i + 1) % n][0] * a[1], 0);
+  const groups = [...new Set(len)].filter((l) => len.filter((x) => x === l).length > 1);
+  let out = "";
+  const ink = (d: string) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+  g.forEach((a, i) => {
+    const b = g[(i + 1) % n], z = g[(i - 1 + n) % n], k = groups.indexOf(len[i]) + 1;
+    const [A, B] = [P[i], P[(i + 1) % n]], L = Math.hypot(B[0] - A[0], B[1] - A[1]), [tx, ty] = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], [mx, my] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+    if (k > 0) for (let j = 0; j < k; j++) { const o = (j - (k - 1) / 2) * 5, cx = mx + tx * o, cy = my + ty * o; out += ink(`M${f2(cx - ty * 6)} ${f2(cy + tx * 6)}L${f2(cx + ty * 6)} ${f2(cy - tx * 6)}`); }
+    const u1: Pt = [z[0] - a[0], z[1] - a[1]], u2: Pt = [b[0] - a[0], b[1] - a[1]], turn = (a[0] - z[0]) * (b[1] - a[1]) - (a[1] - z[1]) * (b[0] - a[0]);
+    if (u1[0] * u2[0] + u1[1] * u2[1] === 0 && Math.sign(turn) === Math.sign(area)) {
+      const r = Math.min(u * 0.38, 12), l1 = Math.hypot(...u1), l2 = Math.hypot(...u2), p: Pt = P[i];
+      const e1: Pt = [p[0] + (u1[0] / l1) * r, p[1] + (u1[1] / l1) * r], e2: Pt = [p[0] + (u2[0] / l2) * r, p[1] + (u2[1] / l2) * r], m: Pt = [e1[0] + e2[0] - p[0], e1[1] + e2[1] - p[1]];
+      out += ink(`M${f2(e1[0])} ${f2(e1[1])}L${f2(m[0])} ${f2(m[1])}L${f2(e2[0])} ${f2(e2[1])}`);
+    }
+  });
   return out;
 }
 const box = (pts: Pt[]) => { const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
@@ -58,7 +80,7 @@ export function geo(s: GeoShape): string {
   const ox = u - x0 * u, oy = u - y0 * u;
   return svg(W, H, `On dot paper: ${SIDES(s)}${s.open ? ", open" : ", closed"}.`, card(W, H) + dots(ox, oy, u, x0 - 1, y0 - 1, x1 + 1, y1 + 1).replace(/<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)"[^>]*\/>/g, (m, cx, cy) => (Number(cx) < 4 || Number(cy) < 4 || Number(cx) > W - 4 || Number(cy) > H - 4 ? "" : m)) + shapeAt(s, ox, oy, u) + (s.over ? overDots(ox, oy, u, x0, y0, x1, y1) : ""));
 }
-/** Dots drawn over a shape (dark, so they show on its colour). */
+/** Dots drawn over a shape (dark, so they show on its color). */
 const overDots = (ox: number, oy: number, u: number, x0: number, y0: number, x1: number, y1: number) => {
   let d = "";
   for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) d += `<circle cx="${f2(ox + x * u)}" cy="${f2(oy + y * u)}" r="${f2(Math.max(2.2, u / 11))}" fill="${INK}" opacity=".7"/>`;

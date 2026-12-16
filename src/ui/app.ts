@@ -40,6 +40,8 @@ export interface Setup {
   computer: boolean[];
   /** Math mode (M4): each seat's nickname (null for robots); none when Math mode is off. */
   nicks?: (string | null)[];
+  /** "Don't show this again" was ticked on an invitation to Math mode (owner, 16 Dec 2026): for this game only. */
+  quiet?: boolean;
 }
 
 const DEST: DestinationId = "lantern-festival";
@@ -285,6 +287,16 @@ export class GameScreen {
     setSeatIcons((seat) => ids[seat] ?? null);
   }
 
+  /** "Don't show this again" (owner, 16 Dec 2026): while Math mode is off, Mr. Lin no longer asks about Bonus cards and
+   * area bonuses in this game: each such moment goes on as after "Not now". A new game asks again. */
+  private hush(): void {
+    this.setup.quiet = true; // kept with the saved game at the end of this turn
+  }
+  /** Whether Mr. Lin keeps quiet about Math mode now (ticked in this game, and Math mode still off). */
+  private get hushed(): boolean {
+    return !!this.setup.quiet && !mathOn();
+  }
+
   /** The nicknames were just picked (Math mode switched on during the game): the tokens show their gifts. */
   private nicksPicked(): void {
     this.icons();
@@ -363,6 +375,7 @@ export class GameScreen {
       destination: DEST, players: this.setup.players, computer: this.setup.computer, seed: this.seed, first: this.game.first,
       answers: this.answers, turns: this.turns, round: this.roundOf(this.game.next),
       ...(this.setup.nicks ? { nicks: this.setup.nicks } : {}),
+      ...(this.setup.quiet ? { quiet: true } : {}),
     });
   }
 
@@ -467,7 +480,7 @@ export class GameScreen {
   private async mathMode(): Promise<boolean> {
     if (mathOn()) return true;
     const guide = this.guide;
-    const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer);
+    const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer);
     if (!nicks) return false;
     this.setup.nicks = nicks; // kept with the saved game
     this.nicksPicked();
@@ -483,11 +496,10 @@ export class GameScreen {
     const nick = this.setup.nicks?.[seat], p = nick ? findPerson(nick) : null;
     if (!p) return false;
     this.guide.close();
-    let t = 0; // ?fast (tests only): the 15-second rule off
     const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
     const offered = offerFor(p);
     await loadGrades(offered);
-    const r = await showQuiz(this.screen, offered, { block: (id) => blockFor(p, id), now: fast ? () => (t += 20_000) : undefined,
+    const r = await showQuiz(this.screen, offered, { block: (id) => blockFor(p, id),
       gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;
     const after = withGifts(afterQuiz(p, r, kind(r.chapter))); // M7: the gifts its points now reach are kept
@@ -501,12 +513,14 @@ export class GameScreen {
    * True: all 6 answered, the card works. */
   private async quizToUse(seat: number): Promise<boolean> {
     const guide = this.guide;
-    return (await askQuizToUse({ show: (c) => this.talk(c), get text() { return guide.text; } })) && (await this.quiz(seat));
+    return (await askQuizToUse({ show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() })) && (await this.quiz(seat));
   }
 
   /** A person's choice (R19), in Mr. Lin's panel; a robot answers itself (R20). */
   private async decide(d: Decision3): Promise<Answer3> {
     if (!this.person(d.player)) return robot(d, this.game);
+    // "Don't show this again" (owner, 16 Dec 2026): no Bonus card question, no gift card, no area bonus, as after "Not now"
+    if (this.hushed && (d.kind === "waitCard" || d.kind === "punishment" || d.kind === "receive" || d.kind === "areaBonus")) return false;
     const M = this.board.moments ?? {}, B = this.board;
     let v: string;
     switch (d.kind) {
@@ -540,14 +554,14 @@ export class GameScreen {
         for (let i = this.game.events.length - 1; i >= 0 && !tile; i--) { const e = this.game.events[i]; if (e.type === "square" && e.player === (d.from ?? d.player)) tile = e.tile; }
         const told: GuideContent = d.from !== undefined ? marketGift(d.player, esc(tile?.title ?? ""), this.name(d.from))
           : { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: d.source === "square" ? "good" : "", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
-        const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
+        const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer, mathOn());
         if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         return r.quiz && (await this.quiz(d.player));
       }
       case "areaBonus": { // popup D: Mr. Lin's announcement with the question (owner, 29 Nov 2026)
         const a = B.areas[d.area], guide = this.guide;
         const told: GuideContent = { title: esc(a.name), text: esc(a.announce ?? ""), art: artFor(a.icon ?? "", ""), tone: "good" };
-        const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; } }, this.setup.computer, mathOn());
+        const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer, mathOn());
         if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         const yes = r.quiz && (await this.quiz(d.player));
         if (yes && d.effect === "rollAgain") this.areaNote("areaRollAgain", d.player, "good"); // then "Roll die" for the farmers' roll

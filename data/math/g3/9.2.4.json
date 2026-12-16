@@ -1,0 +1,154 @@
+{
+  "id": "g3-9.2.4",
+  "number": "9.2.4",
+  "name": "Add two numbers up to three digits: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Addition stories",
+      "text": "Read the story and find the two numbers. Put together, got more, got on, in all: add. 'More than' tells you to add the extra to the first amount. A letter such as n can stand for the unknown total in an equation. Two questions in one story need two steps."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop sold 1240 cups on Monday and 365 more on Tuesday than on Monday: Tuesday is 1240 plus 365, which is 1605. Both days: 1240 plus 1605, which is 2845."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A train had 496 people on it. At the next station, 164 more people got on. How many people are on the train now?",
+          "answer": "660",
+          "wrong": [
+            {
+              "option": "650",
+              "text": "The new ten from the ones was not carried. Put both numbers together: 496 + 164 = 660."
+            },
+            {
+              "option": "560",
+              "text": "The new hundred from the tens was not carried. Put both numbers together: 496 + 164 = 660."
+            },
+            {
+              "option": "550",
+              "text": "Neither the new ten nor the new hundred was carried. Put both numbers together: 496 + 164 = 660."
+            }
+          ],
+          "right": "660. Put both numbers together: 496 + 164 = 660.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao's class collected 343 bottle caps. Lea's class collected 273 more bottle caps than Tao's class. How many bottle caps did Lea's class collect?",
+          "answer": "616",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "\"More than\" means add, not take away. \"More than\" means add: 343 + 273 = 616."
+            },
+            {
+              "option": "516",
+              "text": "The new hundred from the tens was not carried. \"More than\" means add: 343 + 273 = 616."
+            },
+            {
+              "option": "273",
+              "text": "273 is how many more, not the total. \"More than\" means add: 343 + 273 = 616."
+            }
+          ],
+          "right": "616. \"More than\" means add: 343 + 273 = 616.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A train had 316 people on it. At the next station, 366 more people got on. How many people are on the train now?",
+          "answer": "682",
+          "wrong": [
+            {
+              "option": "672",
+              "text": "The new ten from the ones was not carried. Put both numbers together: 316 + 366 = 682."
+            },
+            {
+              "option": "582",
+              "text": "One hundred too few. Put both numbers together: 316 + 366 = 682."
+            },
+            {
+              "option": "50",
+              "text": "Put the numbers together; do not subtract. Put both numbers together: 316 + 366 = 682."
+            }
+          ],
+          "right": "682. Put both numbers together: 316 + 366 = 682.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The museum had 393 visitors on Saturday. On Sunday it had 149 more visitors than on Saturday. Which equation finds n, the number of visitors on Sunday?",
+          "answer": "393 + 149 = n",
+          "wrong": [
+            {
+              "option": "393 − 149 = n",
+              "text": "Put the numbers together; do not take away. The unknown n is the total: 393 + 149 = 542."
+            },
+            {
+              "option": "n + 393 = 149",
+              "text": "The total is more than 149, not less. The unknown n is the total: 393 + 149 = 542."
+            },
+            {
+              "option": "393 + n = 149",
+              "text": "The unknown n is the total, not a part. The unknown n is the total: 393 + 149 = 542."
+            }
+          ],
+          "right": "393 + 149 = n. The unknown n is the total: 393 + 149 = 542."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei's class collected 379 bottle caps. Lea's class collected 511 more bottle caps than Mei's class. How many bottle caps did Lea's class collect?",
+          "answer": "890",
+          "wrong": [
+            {
+              "option": "880",
+              "text": "The new ten was not carried. \"More than\" means add: 379 + 511 = 890."
+            },
+            {
+              "option": "900",
+              "text": "One ten too many. \"More than\" means add: 379 + 511 = 890."
+            },
+            {
+              "option": "990",
+              "text": "One hundred too many. \"More than\" means add: 379 + 511 = 890."
+            }
+          ],
+          "right": "890. \"More than\" means add: 379 + 511 = 890.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The museum had 446 visitors on Saturday. On Sunday it had 76 more visitors than on Saturday. How many visitors came on the two days together?",
+          "answer": "968",
+          "wrong": [
+            {
+              "option": "522",
+              "text": "522 is Sunday only. Step 1: Sunday had 446 + 76 = 522. Step 2: both days, 446 + 522 = 968."
+            },
+            {
+              "option": "958",
+              "text": "The new ten was not carried. Step 1: Sunday had 446 + 76 = 522. Step 2: both days, 446 + 522 = 968."
+            },
+            {
+              "option": "967",
+              "text": "Too few by 1. Step 1: Sunday had 446 + 76 = 522. Step 2: both days, 446 + 522 = 968."
+            }
+          ],
+          "right": "968. Step 1: Sunday had 446 + 76 = 522. Step 2: both days, 446 + 522 = 968.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

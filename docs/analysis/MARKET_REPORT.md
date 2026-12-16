@@ -24,7 +24,7 @@ Our game is a **roll-and-move race game**, like *Ludo* / *Mensch ärgere Dich ni
 ## 2. Who plays these games? Target categories
 
 ### Category A — Families with young children (about 4–8 years)
-- **Evidence:** in randomised studies, playing a **linear board game with numbered squares** for about 1 hour (four 15–20 minute sessions) improved preschoolers' counting, number reading, comparing magnitudes and number-line estimation. The gains lasted 9 weeks. The same game with colours instead of numbers did **not** help. ([Siegler & Ramani, IES/WWC][wwc], [Ramani et al. 2012][ramani12], [Education Week][edweek])
+- **Evidence:** in randomised studies, playing a **linear board game with numbered squares** for about 1 hour (four 15–20 minute sessions) improved preschoolers' counting, number reading, comparing magnitudes and number-line estimation. The gains lasted 9 weeks. The same game with colors instead of numbers did **not** help. ([Siegler & Ramani, IES/WWC][wwc], [Ramani et al. 2012][ramani12], [Education Week][edweek])
 - The WWC review rated it as meeting standards **without reservations**, based on 1 randomised study of 88 children. Most of the evidence comes from one research group.
 - **Why it fits us:** our board *is* a numbered linear race (1 → 202). That is exactly the type of game these studies used.
 
@@ -34,13 +34,13 @@ Our game is a **roll-and-move race game**, like *Ludo* / *Mensch ärgere Dich ni
 - **Conclusion:** the digital race game is **not only for kids**. Its biggest audience is young adults playing *socially* with friends and family.
 
 ### Category C — Grandparents and intergenerational play
-- In a 2025 study of 11 older-adult–child pairs, the older adults showed more prosocial behaviour, and **competitive** play produced *more* prosocial behaviour than cooperative play. Older players also reported real effort or difficulty. ([PMC12235071][pmc-intergen])
+- In a 2025 study of 11 older-adult–child pairs, the older adults showed more prosocial behavior, and **competitive** play produced *more* prosocial behavior than cooperative play. Older players also reported real effort or difficulty. ([PMC12235071][pmc-intergen])
 - A board game designed for conversation between generations improved intergenerational communication and health literacy. The sample was small (31 older adults). ([PMC12761915][pmc-dialogue])
 - **Cognitive health:** the PAQUID study (3,675 people followed for 20 years) found **15% lower dementia risk** in board-game players (HR 0.85). However, after adjusting for starting cognition and depression the effect was **no longer significant** (HR 0.96). Board-game players did show slower decline and less depression. ([Dartigues et al., BMJ Open 2013][paquid])
 - **Conclusion:** the strong evidence is for **social connection across ages**. Claims that the game "protects the brain" are **not** supported well enough to use in marketing.
 
 ### Category D — Players with disabilities (inclusive play)
-- The Game Accessibility Guidelines rank measures by reach, impact and cost. Their **basic** tier includes: *never convey essential information by colour alone*, *let players remap controls*, and *keep controls simple*. ([Game Accessibility Guidelines][gag])
+- The Game Accessibility Guidelines rank measures by reach, impact and cost. Their **basic** tier includes: *never convey essential information by color alone*, *let players remap controls*, and *keep controls simple*. ([Game Accessibility Guidelines][gag])
 - **Why it fits us:** a roll-and-move game needs only **one input (tap to roll)**, so it can be fully one-handed, slow-paced and readable aloud.
 
 ### Category E — "Thinking" players (the intellectual niche)
@@ -54,7 +54,7 @@ Our game is a **roll-and-move race game**, like *Ludo* / *Mensch ärgere Dich ni
 | A. Young families | Strong learning evidence for numbered linear boards | ✅ good (numbered race, stories) | Long games (median 50 rounds), too much waiting at Start |
 | B. Young adults, social mobile | Largest digital audience (weak data) | ⚠️ medium | Quick sessions, playing with friends, fun "take that" moments |
 | C. Grandparents + grandchildren | Good social evidence; cognitive evidence weak | ✅ good (luck makes ages equal) | Big text, slow pace, read-aloud |
-| D. Disabilities | Clear guidelines | ✅ possible (one tap) | Colour + shape, audio, contrast, reduced motion |
+| D. Disabilities | Clear guidelines | ✅ possible (one tap) | Color + shape, audio, contrast, reduced motion |
 | E. Thinking players | Known motivation cluster | ❌ poor | Real choices that matter but stay simple |
 
 ## 4. Recommendations (input for Step 1c — design reasoning, not data)
@@ -73,7 +73,7 @@ Our game is a **roll-and-move race game**, like *Ludo* / *Mensch ärgere Dich ni
 4. **Learning layer for kids (category A):** say the tile number aloud on each step and count the steps (the Siegler & Ramani effect depends on the **numbers**, so tiles must stay numbered).
 
 ### 4.3 Inclusive by default (C, D)
-- One-tap play; big buttons; **every special tile = colour + icon**; tokens differ by **shape** as well as colour (as the real buttons do); read-aloud; high contrast; reduced motion; no timers.
+- One-tap play; big buttons; **every special tile = color + icon**; tokens differ by **shape** as well as color (as the real buttons do); read-aloud; high contrast; reduced motion; no timers.
 
 ### 4.4 Store and policy (Google Play)
 - If children are a target audience, the app must follow Google Play's **Families Policy** (child-safety laws such as COPPA/GDPR, no precise location, no sending children's device identifiers). Apps that comply can apply for **Teacher Approved**. ([TechCrunch][tc-families]) *Check the current policy text in the Play Console before publishing — the sources are from 2019–2020.*

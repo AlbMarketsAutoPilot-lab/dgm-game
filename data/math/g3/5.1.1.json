@@ -1,0 +1,196 @@
+{
+  "id": "g3-5.1.1",
+  "number": "5.1.1",
+  "name": "Identify multiplication patterns in tables",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Patterns in the multiplication table",
+      "text": "The row for a number lists its products: each product is that number more than the one before. Turning the factors keeps the product, so the row for 4 and the column for 4 hold the same numbers. A row for an even number has only even products; a row for an odd number takes turns, odd and even. Two rows added column by column make the row of their sum, and the row for a double number is double the row for its half."
+    },
+    {
+      "heading": "Example",
+      "text": "The row for 12 goes 12, 24, 36, 48, each 12 more. The row for 11 and the row for 12 added make the row for 23. The row for 24 is double the row for 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the row for 7 in the table. What number goes where the question mark is?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is 7 × 5. Each product in the row for 7 is 7 more than the one before: 7 × 3 = 21, and 7 × 4 = 28."
+            },
+            {
+              "option": "29",
+              "text": "The row goes up by 7, not by 1. Each product in the row for 7 is 7 more than the one before: 7 × 3 = 21, and 7 × 4 = 28."
+            },
+            {
+              "option": "30",
+              "text": "Too many by 2. Each product in the row for 7 is 7 more than the one before: 7 × 3 = 21, and 7 × 4 = 28."
+            }
+          ],
+          "right": "28. Each product in the row for 7 is 7 more than the one before: 7 × 3 = 21, and 7 × 4 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              7
+            ],
+            "cols": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "ask": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In the row for 9 of the table, how much greater is each product than the one before it?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The columns go up by 1; the products go up by 9. In the row for 9, the next column has one more group of 9: 9 × 6 = 54 and 9 × 7 = 63, 9 more."
+            },
+            {
+              "option": "8",
+              "text": "In the row for 9, the next column has one more group of 9: 9 × 6 = 54 and 9 × 7 = 63, 9 more."
+            },
+            {
+              "option": "7",
+              "text": "Too few by 2. In the row for 9, the next column has one more group of 9: 9 × 6 = 54 and 9 × 7 = 63, 9 more."
+            }
+          ],
+          "right": "9. In the row for 9, the next column has one more group of 9: 9 × 6 = 54 and 9 × 7 = 63, 9 more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              9
+            ],
+            "cols": [
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which row of the multiplication table has only even products?",
+          "answer": "The row for 2",
+          "wrong": [
+            {
+              "option": "The row for 7",
+              "text": "7 × 3 = 21 is odd. An even factor always makes an even product: 2 × 3 = 6, 2 × 5 = 10."
+            },
+            {
+              "option": "The row for 3",
+              "text": "3 × 3 = 9 is odd. An even factor always makes an even product: 2 × 3 = 6, 2 × 5 = 10."
+            },
+            {
+              "option": "The row for 9",
+              "text": "9 × 3 = 27 is odd. An even factor always makes an even product: 2 × 3 = 6, 2 × 5 = 10."
+            }
+          ],
+          "right": "The row for 2. An even factor always makes an even product: 2 × 3 = 6, 2 × 5 = 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The row for 5 and the column for 4 meet at 20. Which other row and column meet at 20?",
+          "answer": "Row 4, column 5",
+          "wrong": [
+            {
+              "option": "Row 5, column 5",
+              "text": "5 × 5 = 25, not 20. Turning the factors keeps the product: 4 × 5 = 5 × 4 = 20."
+            },
+            {
+              "option": "Row 4, column 6",
+              "text": "4 × 6 = 24, not 20. Turning the factors keeps the product: 4 × 5 = 5 × 4 = 20."
+            },
+            {
+              "option": "Row 6, column 4",
+              "text": "6 × 4 = 24, not 20. Turning the factors keeps the product: 4 × 5 = 5 × 4 = 20."
+            }
+          ],
+          "right": "Row 4, column 5. Turning the factors keeps the product: 4 × 5 = 5 × 4 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add the row for 2 and the row for 5 column by column. Which row of the table do the sums make?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Add the groups; do not multiply 2 by 5. In each column, 2 groups and 5 groups make 7 groups: 2 × 2 = 4 and 5 × 2 = 10 make 7 × 2 = 14."
+            },
+            {
+              "option": "3",
+              "text": "Add the rows; do not take one away. In each column, 2 groups and 5 groups make 7 groups: 2 × 2 = 4 and 5 × 2 = 10 make 7 × 2 = 14."
+            },
+            {
+              "option": "8",
+              "text": "In each column, 2 groups and 5 groups make 7 groups: 2 × 2 = 4 and 5 × 2 = 10 make 7 × 2 = 14."
+            }
+          ],
+          "right": "7. In each column, 2 groups and 5 groups make 7 groups: 2 × 2 = 4 and 5 × 2 = 10 make 7 × 2 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              2,
+              5
+            ],
+            "cols": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each product in the row for 6 is double the product in another row of the table. Which row?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 × 8 = 32; double it is 64, not 48. 3 × 8 = 24 and 6 × 8 = 48, double: 6 is double 3, so the row for 6 is double the row for 3."
+            },
+            {
+              "option": "2",
+              "text": "2 × 8 = 16; double it is 32. 3 × 8 = 24 and 6 × 8 = 48, double: 6 is double 3, so the row for 6 is double the row for 3."
+            },
+            {
+              "option": "8",
+              "text": "The other row is smaller. 3 × 8 = 24 and 6 × 8 = 48, double: 6 is double 3, so the row for 6 is double the row for 3."
+            }
+          ],
+          "right": "3. 3 × 8 = 24 and 6 × 8 = 48, double: 6 is double 3, so the row for 6 is double the row for 3.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

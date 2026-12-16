@@ -1,0 +1,169 @@
+{
+  "id": "g3-1.1.6",
+  "number": "1.1.6",
+  "name": "Write multiplication sentences for equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication sentences",
+      "text": "Write groups × how many in each = how many in all. Check that each number fits: count the groups, count one group, then count by that number. A blank for the groups: count by the group size until you reach the total. New groups of the same size join the old ones: add the groups, then multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "11 groups of 12: **11 × 12 = 132**. 132 in groups of 12: ___ × 12 = 132, count by 12s eleven times, so **11 groups**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication sentence matches the trays?",
+          "answer": "3 × 8 = 24",
+          "wrong": [
+            {
+              "option": "3 × 8 = 11",
+              "text": "× is not +. 3 trays with 8 on each: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "8 × 8 = 64",
+              "text": "There are 3 trays, not 8. 3 trays with 8 on each: 3 × 8 = 24 (8, 16, 24)."
+            },
+            {
+              "option": "4 × 8 = 32",
+              "text": "Count the trays again. 3 trays with 8 on each: 3 × 8 = 24 (8, 16, 24)."
+            }
+          ],
+          "right": "3 × 8 = 24. 3 trays with 8 on each: 3 × 8 = 24 (8, 16, 24).",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai puts 7 photos on each of 8 pages. Which multiplication sentence tells how many photos there are?",
+          "answer": "8 × 7 = 56",
+          "wrong": [
+            {
+              "option": "8 + 7 = 15",
+              "text": "Equal groups: multiply, do not add. 8 pages with 7 on each: 8 × 7 = 56."
+            },
+            {
+              "option": "7 × 7 = 49",
+              "text": "There are 8 pages, not 7. 8 pages with 7 on each: 8 × 7 = 56."
+            },
+            {
+              "option": "8 × 7 = 63",
+              "text": "8 × 7 is 56, not 63. 8 pages with 7 on each: 8 × 7 = 56."
+            }
+          ],
+          "right": "8 × 7 = 56. 8 pages with 7 on each: 8 × 7 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 72 mooncakes in 9 equal groups. Which multiplication sentence tells about them?",
+          "answer": "9 × 8 = 72",
+          "wrong": [
+            {
+              "option": "9 × 9 = 72",
+              "text": "9 × 9 is 81. 9 equal groups make 72: 9 groups of 8, because 9 × 8 = 72."
+            },
+            {
+              "option": "9 × 7 = 72",
+              "text": "9 × 7 is 63. 9 equal groups make 72: 9 groups of 8, because 9 × 8 = 72."
+            },
+            {
+              "option": "9 × 72 = 648",
+              "text": "72 is the total, not how many in each group. 9 equal groups make 72: 9 groups of 8, because 9 × 8 = 72."
+            }
+          ],
+          "right": "9 × 8 = 72. 9 equal groups make 72: 9 groups of 8, because 9 × 8 = 72."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence tells how many coins there are in all?",
+          "answer": "3 × 7 + 1 = 22",
+          "wrong": [
+            {
+              "option": "3 × 7 = 21",
+              "text": "The 1 below the trays count too. 3 trays of 7 is 21; the 1 below make 22."
+            },
+            {
+              "option": "4 × 7 = 28",
+              "text": "The 1 below are not a full tray. 3 trays of 7 is 21; the 1 below make 22."
+            },
+            {
+              "option": "3 × 7 + 1 = 23",
+              "text": "21 + 1 is 22. 3 trays of 7 is 21; the 1 below make 22."
+            }
+          ],
+          "right": "3 × 7 + 1 = 22. 3 trays of 7 is 21; the 1 below make 22.",
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              7,
+              7,
+              7
+            ],
+            "loose": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "70 stars are in groups of 10. What number goes in the blank? ___ × 10 = 70",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 groups, so 7 × 10 = 70."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 2. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 groups, so 7 × 10 = 70."
+            },
+            {
+              "option": "10",
+              "text": "10 is how many in each group. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 groups, so 7 × 10 = 70."
+            }
+          ],
+          "right": "7. Count by 10s to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 groups, so 7 × 10 = 70.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao makes 3 groups of 8 hearts. Then Tao makes 2 more groups of 8. Which multiplication sentence tells how many hearts Tao has now?",
+          "answer": "5 × 8 = 40",
+          "wrong": [
+            {
+              "option": "3 × 8 = 24",
+              "text": "That is before the 2 more groups. 3 groups of 8 and 2 more groups of 8 are 5 groups of 8: 5 × 8 = 40."
+            },
+            {
+              "option": "2 × 8 = 16",
+              "text": "That is only the new groups. 3 groups of 8 and 2 more groups of 8 are 5 groups of 8: 5 × 8 = 40."
+            },
+            {
+              "option": "3 × 10 = 30",
+              "text": "The groups are new; the old groups do not grow. 3 groups of 8 and 2 more groups of 8 are 5 groups of 8: 5 × 8 = 40."
+            }
+          ],
+          "right": "5 × 8 = 40. 3 groups of 8 and 2 more groups of 8 are 5 groups of 8: 5 × 8 = 40."
+        }
+      ]
+    }
+  ]
+}

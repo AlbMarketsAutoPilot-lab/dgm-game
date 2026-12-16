@@ -1,0 +1,221 @@
+{
+  "id": "g3-9.5.1",
+  "number": "9.5.1",
+  "name": "Use models to subtract numbers up to three-digits: with regrouping",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Break blocks to subtract",
+      "text": "Look at the cubes first. Too few cubes: break a rod into 10 cubes. Then the rods: too few rods: break a flat into 10 rods. A broken rod is no longer a rod and a broken flat no longer a flat. Then cross out the blocks taken away and count what is left."
+    },
+    {
+      "heading": "Example",
+      "text": "2 flats, 3 rods, 4 cubes take away 1 flat, 5 rods, 7 cubes: break a rod (14 cubes), break a flat (12 rods). Left: 0 flats, 7 rods, 7 cubes: 77."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The mat shows a number in blocks, and some blocks are crossed out. A rod or a flat was broken where it was needed. What number do the blocks that are not crossed out show?",
+          "answer": "208",
+          "wrong": [
+            {
+              "option": "212",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            },
+            {
+              "option": "218",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            },
+            {
+              "option": "727",
+              "text": "727 is all the blocks. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208."
+            }
+          ],
+          "right": "208. Ones: break a ten, 17 − 9 = 8. Tens: 1 − 1 = 0. Hundreds: 7 − 5 = 2. The difference is 208.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              7,
+              2,
+              7
+            ],
+            "away": [
+              5,
+              1,
+              9
+            ],
+            "brk": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To take 216 from 585 with blocks, what must be broken?",
+          "answer": "A rod into 10 cubes",
+          "wrong": [
+            {
+              "option": "A flat into 10 rods",
+              "text": "Check the cubes, then the rods. Cubes: 5 is less than 6, so break a rod. Rods: 7 are left after that, enough for 1."
+            },
+            {
+              "option": "A rod and a flat",
+              "text": "Check the cubes, then the rods. Cubes: 5 is less than 6, so break a rod. Rods: 7 are left after that, enough for 1."
+            },
+            {
+              "option": "Nothing",
+              "text": "Check the cubes, then the rods. Cubes: 5 is less than 6, so break a rod. Rods: 7 are left after that, enough for 1."
+            }
+          ],
+          "right": "A rod into 10 cubes. Cubes: 5 is less than 6, so break a rod. Rods: 7 are left after that, enough for 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows a number in blocks, and some blocks are crossed out. A rod or a flat was broken where it was needed. What number do the blocks that are not crossed out show?",
+          "answer": "225",
+          "wrong": [
+            {
+              "option": "235",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 10 − 5 = 5. Tens: 4 − 2 = 2. Hundreds: 4 − 2 = 2. The difference is 225."
+            },
+            {
+              "option": "450",
+              "text": "450 is all the blocks. Ones: break a ten, 10 − 5 = 5. Tens: 4 − 2 = 2. Hundreds: 4 − 2 = 2. The difference is 225."
+            },
+            {
+              "option": "226",
+              "text": "Too many by 1. Ones: break a ten, 10 − 5 = 5. Tens: 4 − 2 = 2. Hundreds: 4 − 2 = 2. The difference is 225."
+            }
+          ],
+          "right": "225. Ones: break a ten, 10 − 5 = 5. Tens: 4 − 2 = 2. Hundreds: 4 − 2 = 2. The difference is 225.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              4,
+              5,
+              0
+            ],
+            "away": [
+              2,
+              2,
+              5
+            ],
+            "brk": [
+              false,
+              true
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mat shows 521 − 126. After the breaks, how many rods are not crossed out?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The smaller digit was taken from the bigger one. Ones: break a ten, 11 − 6 = 5. Tens: break a hundred, 11 − 2 = 9. Hundreds: 4 − 1 = 3. The difference is 395."
+            },
+            {
+              "option": "2",
+              "text": "2 rods were there before. Ones: break a ten, 11 − 6 = 5. Tens: break a hundred, 11 − 2 = 9. Hundreds: 4 − 1 = 3. The difference is 395."
+            },
+            {
+              "option": "8",
+              "text": "One rod too few. Ones: break a ten, 11 − 6 = 5. Tens: break a hundred, 11 − 2 = 9. Hundreds: 4 − 1 = 3. The difference is 395."
+            }
+          ],
+          "right": "9. Ones: break a ten, 11 − 6 = 5. Tens: break a hundred, 11 − 2 = 9. Hundreds: 4 − 1 = 3. The difference is 395.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              5,
+              2,
+              1
+            ],
+            "away": [
+              1,
+              2,
+              6
+            ],
+            "brk": [
+              true,
+              true
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To take 649 from 834 with blocks, what must be broken?",
+          "answer": "A rod and a flat",
+          "wrong": [
+            {
+              "option": "A rod into 10 cubes",
+              "text": "Check the cubes, then the rods. Cubes: 4 is less than 9, so break a rod. Rods: 2 are left after that, less than 4, so break a flat."
+            },
+            {
+              "option": "A flat into 10 rods",
+              "text": "Check the cubes, then the rods. Cubes: 4 is less than 9, so break a rod. Rods: 2 are left after that, less than 4, so break a flat."
+            },
+            {
+              "option": "Nothing",
+              "text": "Check the cubes, then the rods. Cubes: 4 is less than 9, so break a rod. Rods: 2 are left after that, less than 4, so break a flat."
+            }
+          ],
+          "right": "A rod and a flat. Cubes: 4 is less than 9, so break a rod. Rods: 2 are left after that, less than 4, so break a flat."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mat shows 722 − 226. After the breaks, how many flats are not crossed out?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 flats are crossed out. Ones: break a ten, 12 − 6 = 6. Tens: break a hundred, 11 − 2 = 9. Hundreds: 6 − 2 = 4. The difference is 496."
+            },
+            {
+              "option": "5",
+              "text": "The flat broken into rods is not a flat any more. Ones: break a ten, 12 − 6 = 6. Tens: break a hundred, 11 − 2 = 9. Hundreds: 6 − 2 = 4. The difference is 496."
+            },
+            {
+              "option": "7",
+              "text": "7 flats were there before. Ones: break a ten, 12 − 6 = 6. Tens: break a hundred, 11 − 2 = 9. Hundreds: 6 − 2 = 4. The difference is 496."
+            }
+          ],
+          "right": "4. Ones: break a ten, 12 − 6 = 6. Tens: break a hundred, 11 − 2 = 9. Hundreds: 6 − 2 = 4. The difference is 496.",
+          "shuffle": true,
+          "pic": {
+            "kind": "placeSub",
+            "a": [
+              7,
+              2,
+              2
+            ],
+            "away": [
+              2,
+              2,
+              6
+            ],
+            "brk": [
+              true,
+              true
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

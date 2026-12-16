@@ -1,0 +1,153 @@
+{
+  "id": "g3-13.2.4",
+  "number": "13.2.4",
+  "name": "Find equivalent fractions",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find equivalent fractions",
+      "text": "Think of each part cut into equal pieces. If every fifth is cut into 2 tenths, the top number and the bottom number are both multiplied by 2. Going back, 2 tenths make 1 fifth. Never just add the same number to the top and the bottom: that changes the size."
+    },
+    {
+      "heading": "Example",
+      "text": "4/5 = ___/10: each fifth is 2 tenths, 4 × 2 = 8, so **4/5 = 8/10**. And 4/5 is NOT 9/10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1/4 = ___/8. What number goes in the blank?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Keeping the top number does not keep the size. Each 1/4 is 2 parts of 1/8: 1 × 2 = 2."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. Each 1/4 is 2 parts of 1/8: 1 × 2 = 2."
+            },
+            {
+              "option": "5",
+              "text": "Adding the same number to the top and the bottom changes the size. Each 1/4 is 2 parts of 1/8: 1 × 2 = 2."
+            }
+          ],
+          "right": "2. Each 1/4 is 2 parts of 1/8: 1 × 2 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___/2 = 2/4. What number goes in the blank?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is one too few. 2 parts of 1/4 make 1/2: 2 ÷ 2 = 1."
+            },
+            {
+              "option": "2",
+              "text": "Keeping the top number does not keep the size. 2 parts of 1/4 make 1/2: 2 ÷ 2 = 1."
+            },
+            {
+              "option": "3",
+              "text": "Too many by 2. 2 parts of 1/4 make 1/2: 2 ÷ 2 = 1."
+            }
+          ],
+          "right": "1. 2 parts of 1/4 make 1/2: 2 ÷ 2 = 1.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1/4 = 2/___. What number goes in the blank?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Keeping the bottom number does not keep the size. 1/4 = 2/8: 2 parts of 1/8 are as much as 1 part of 1/4."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 1. 1/4 = 2/8: 2 parts of 1/8 are as much as 1 part of 1/4."
+            },
+            {
+              "option": "10",
+              "text": "Too many by 2. 1/4 = 2/8: 2 parts of 1/8 are as much as 1 part of 1/4."
+            }
+          ],
+          "right": "8. 1/4 = 2/8: 2 parts of 1/8 are as much as 1 part of 1/4.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea eats 3/6 of a cake. Mei eats the same amount of a cake of the same size, cut into 8 equal pieces. How many pieces does Mei eat?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The pieces are a different size, so the number changes. The cakes are the same size, so Mei eats 4/8 = 3/6: 4 pieces."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. The cakes are the same size, so Mei eats 4/8 = 3/6: 4 pieces."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. The cakes are the same size, so Mei eats 4/8 = 3/6: 4 pieces."
+            }
+          ],
+          "right": "4. The cakes are the same size, so Mei eats 4/8 = 3/6: 4 pieces.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2/4 = ___/6 = ___/8. Which numbers go in the blanks?",
+          "answer": "3 and 4",
+          "wrong": [
+            {
+              "option": "2 and 2",
+              "text": "Keeping the top number does not keep the size. Each fraction is half of the whole: half of 6 is 3, half of 8 is 4."
+            },
+            {
+              "option": "4 and 3",
+              "text": "The numbers are swapped. Each fraction is half of the whole: half of 6 is 3, half of 8 is 4."
+            },
+            {
+              "option": "3 and 5",
+              "text": "5/8 is one part too many. Each fraction is half of the whole: half of 6 is 3, half of 8 is 4."
+            }
+          ],
+          "right": "3 and 4. Each fraction is half of the whole: half of 6 is 3, half of 8 is 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fraction is equivalent to 1/2 and has 3 as its top number?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "3/2",
+              "text": "Keeping the bottom number does not keep the size. 3/6 = 1/2: 3 parts of 1/6 are as much as 1 part of 1/2."
+            },
+            {
+              "option": "3/4",
+              "text": "Adding the same number to the top and the bottom changes the size. 3/6 = 1/2: 3 parts of 1/6 are as much as 1 part of 1/2."
+            },
+            {
+              "option": "3/7",
+              "text": "3/6 = 1/2: 3 parts of 1/6 are as much as 1 part of 1/2."
+            }
+          ],
+          "right": "3/6. 3/6 = 1/2: 3 parts of 1/6 are as much as 1 part of 1/2."
+        }
+      ]
+    }
+  ]
+}

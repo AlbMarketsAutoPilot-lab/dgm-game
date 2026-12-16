@@ -1,0 +1,213 @@
+{
+  "id": "g3-9.4.1",
+  "number": "9.4.1",
+  "name": "Use number lines to subtract three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract on an open number line",
+      "text": "Put a dot at the first number and jump back by the hundreds, then the tens, then the ones of the number taken away; the last stop is the difference. Or count up from the smaller number to the bigger: to the next ten, the next hundred, then the rest; the jumps added together are the difference."
+    },
+    {
+      "heading": "Example",
+      "text": "4725 minus 1312: back 1000 to 3725, back 300 to 3425, back 10 to 3415, back 2 to 3413. Counting up from 1312 to 4725 gives jumps that make 3413 too."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line takes 112 from 736: back by hundreds, then tens, then ones. Where does it end?",
+          "answer": "624",
+          "wrong": [
+            {
+              "option": "614",
+              "text": "One ten too few. Start at 736. Back 100, then 10, then 2: 736 − 112 = 624."
+            },
+            {
+              "option": "626",
+              "text": "That is the stop before the last jump. Start at 736. Back 100, then 10, then 2: 736 − 112 = 624."
+            },
+            {
+              "option": "848",
+              "text": "The jumps go back, so take away. Start at 736. Back 100, then 10, then 2: 736 − 112 = 624."
+            }
+          ],
+          "right": "624. Start at 736. Back 100, then 10, then 2: 736 − 112 = 624.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 736,
+            "steps": [
+              -100,
+              -10,
+              -2
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction does the open number line show?",
+          "answer": "578 − 431",
+          "wrong": [
+            {
+              "option": "578 − 430",
+              "text": "The last jump of 1 is left out. The line starts at the dot, 578, and jumps back 400, 30, 1: 431 in all. It ends at 147."
+            },
+            {
+              "option": "578 − 147",
+              "text": "147 is where the line ends, not the number taken away. The line starts at the dot, 578, and jumps back 400, 30, 1: 431 in all. It ends at 147."
+            },
+            {
+              "option": "578 − 441",
+              "text": "Count the tens jump again. The line starts at the dot, 578, and jumps back 400, 30, 1: 431 in all. It ends at 147."
+            }
+          ],
+          "right": "578 − 431. The line starts at the dot, 578, and jumps back 400, 30, 1: 431 in all. It ends at 147.",
+          "pic": {
+            "kind": "open",
+            "start": 578,
+            "steps": [
+              -400,
+              -30,
+              -1
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line takes 228 from 435: back by hundreds, then tens, then ones. Where does it end?",
+          "answer": "207",
+          "wrong": [
+            {
+              "option": "197",
+              "text": "One ten too few. Start at 435. Back 200, then 20, then 8: 435 − 228 = 207."
+            },
+            {
+              "option": "206",
+              "text": "Too few by 1. Start at 435. Back 200, then 20, then 8: 435 − 228 = 207."
+            },
+            {
+              "option": "215",
+              "text": "That is the stop before the last jump. Start at 435. Back 200, then 20, then 8: 435 − 228 = 207."
+            }
+          ],
+          "right": "207. Start at 435. Back 200, then 20, then 8: 435 − 228 = 207.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 435,
+            "steps": [
+              -200,
+              -20,
+              -8
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line shows 792 − 456. How long is the jump with the question mark?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The jump is 5 tens, which is 50. The jumps together take away 456: 400, 50 and 6. The tens jump is 50."
+            },
+            {
+              "option": "400",
+              "text": "That is the hundreds jump. The jumps together take away 456: 400, 50 and 6. The tens jump is 50."
+            },
+            {
+              "option": "60",
+              "text": "One ten too many. The jumps together take away 456: 400, 50 and 6. The tens jump is 50."
+            }
+          ],
+          "right": "50. The jumps together take away 456: 400, 50 and 6. The tens jump is 50.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 792,
+            "steps": [
+              -400,
+              -50,
+              -6
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana finds 684 − 488 by counting up on the open number line, from 488 to 684. What is the difference?",
+          "answer": "196",
+          "wrong": [
+            {
+              "option": "184",
+              "text": "That is only the last jump. The jumps are 2, 10, 184: 2 + 10 + 184 = 196. Check: 488 + 196 = 684."
+            },
+            {
+              "option": "186",
+              "text": "One ten too few. The jumps are 2, 10, 184: 2 + 10 + 184 = 196. Check: 488 + 196 = 684."
+            },
+            {
+              "option": "684",
+              "text": "684 is where the jumps end, not the difference. The jumps are 2, 10, 184: 2 + 10 + 184 = 196. Check: 488 + 196 = 684."
+            }
+          ],
+          "right": "196. The jumps are 2, 10, 184: 2 + 10 + 184 = 196. Check: 488 + 196 = 684.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 488,
+            "steps": [
+              2,
+              10,
+              184
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam finds 668 − 479 by counting up on the open number line, from 479 to 668. What is the difference?",
+          "answer": "189",
+          "wrong": [
+            {
+              "option": "668",
+              "text": "668 is where the jumps end, not the difference. The jumps are 1, 20, 168: 1 + 20 + 168 = 189. Check: 479 + 189 = 668."
+            },
+            {
+              "option": "211",
+              "text": "The smaller digit was taken from the bigger one. The jumps are 1, 20, 168: 1 + 20 + 168 = 189. Check: 479 + 189 = 668."
+            },
+            {
+              "option": "199",
+              "text": "One ten too many. The jumps are 1, 20, 168: 1 + 20 + 168 = 189. Check: 479 + 189 = 668."
+            }
+          ],
+          "right": "189. The jumps are 1, 20, 168: 1 + 20 + 168 = 189. Check: 479 + 189 = 668.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 479,
+            "steps": [
+              1,
+              20,
+              168
+            ],
+            "end": true
+          }
+        }
+      ]
+    }
+  ]
+}

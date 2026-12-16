@@ -1,0 +1,154 @@
+{
+  "id": "g3-14.1.2",
+  "number": "14.1.2",
+  "name": "Identify times written in words",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Times in words",
+      "text": "Minutes past an hour: the time after that hour, so 9 minutes past three is 3:09. Minutes to an hour: the time before that hour, so the hour is the one before it, and the minutes are 60 take away the minutes to. A time can also be read just as it is written, hour first, then minutes. One time has several names; check each name by turning it back into h:mm."
+    },
+    {
+      "heading": "Example",
+      "text": "12:44 can be said three ways: twelve forty-four, forty-four minutes past twelve, or sixteen minutes to one, because 60 take away 44 is 16."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which time is eighteen minutes past one?",
+          "answer": "1:18",
+          "wrong": [
+            {
+              "option": "2:18",
+              "text": "Past one means after 1 o'clock, so the hour is still 1. Past one means after 1:00: 18 minutes after 1:00 is 1:18."
+            },
+            {
+              "option": "1:42",
+              "text": "That is eighteen minutes to two. Past one means after 1:00: 18 minutes after 1:00 is 1:18."
+            },
+            {
+              "option": "1:19",
+              "text": "That is 1 minute too late. Past one means after 1:00: 18 minutes after 1:00 is 1:18."
+            }
+          ],
+          "right": "1:18. Past one means after 1:00: 18 minutes after 1:00 is 1:18."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words name 11:12?",
+          "answer": "Twelve minutes past eleven",
+          "wrong": [
+            {
+              "option": "Twelve minutes to eleven",
+              "text": "That is before 11:00, not after it. 11:12 is 12 minutes after 11:00: twelve minutes past eleven."
+            },
+            {
+              "option": "Twelve minutes past twelve",
+              "text": "That is 12 minutes after 12:00. 11:12 is 12 minutes after 11:00: twelve minutes past eleven."
+            },
+            {
+              "option": "Thirteen minutes past eleven",
+              "text": "Count the minutes again. 11:12 is 12 minutes after 11:00: twelve minutes past eleven."
+            }
+          ],
+          "right": "Twelve minutes past eleven. 11:12 is 12 minutes after 11:00: twelve minutes past eleven."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which time is nineteen minutes to twelve?",
+          "answer": "11:41",
+          "wrong": [
+            {
+              "option": "12:19",
+              "text": "That is 19 minutes past twelve, after 12:00. To twelve means before 12:00: 19 minutes before 12:00 is 60 − 19 = 41 minutes after 11, so 11:41."
+            },
+            {
+              "option": "12:41",
+              "text": "Before 12:00 the hour is still 11. To twelve means before 12:00: 19 minutes before 12:00 is 60 − 19 = 41 minutes after 11, so 11:41."
+            },
+            {
+              "option": "11:19",
+              "text": "19 minutes to twelve is not 19 minutes after 11. To twelve means before 12:00: 19 minutes before 12:00 is 60 − 19 = 41 minutes after 11, so 11:41."
+            }
+          ],
+          "right": "11:41. To twelve means before 12:00: 19 minutes before 12:00 is 60 − 19 = 41 minutes after 11, so 11:41."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words name 6:34?",
+          "answer": "Twenty-six minutes to seven",
+          "wrong": [
+            {
+              "option": "Twenty-seven minutes to seven",
+              "text": "Count the minutes again. 6:34 is 34 minutes after 6:00, and 60 − 34 = 26 minutes before 7:00: twenty-six minutes to seven."
+            },
+            {
+              "option": "Twenty-six minutes past six",
+              "text": "That is only 26 minutes after 6:00. 6:34 is 34 minutes after 6:00, and 60 − 34 = 26 minutes before 7:00: twenty-six minutes to seven."
+            },
+            {
+              "option": "Twenty-six minutes to six",
+              "text": "To six would be before 6:00. 6:34 is 34 minutes after 6:00, and 60 − 34 = 26 minutes before 7:00: twenty-six minutes to seven."
+            }
+          ],
+          "right": "Twenty-six minutes to seven. 6:34 is 34 minutes after 6:00, and 60 − 34 = 26 minutes before 7:00: twenty-six minutes to seven."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words name the time on the clock?",
+          "answer": "Twelve minutes past six",
+          "wrong": [
+            {
+              "option": "Thirteen minutes past six",
+              "text": "Count the minutes again. 6:12 is 12 minutes after 6:00: twelve minutes past six."
+            },
+            {
+              "option": "Forty-eight minutes past six",
+              "text": "48 minutes is how long until 7:00. 6:12 is 12 minutes after 6:00: twelve minutes past six."
+            },
+            {
+              "option": "Twelve minutes to six",
+              "text": "That is before 6:00, not after it. 6:12 is 12 minutes after 6:00: twelve minutes past six."
+            }
+          ],
+          "right": "Twelve minutes past six. 6:12 is 12 minutes after 6:00: twelve minutes past six.",
+          "pic": {
+            "kind": "clock",
+            "hour": 6.2,
+            "minute": 12
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words do NOT name 9:38?",
+          "answer": "Twenty-two minutes to nine",
+          "wrong": [
+            {
+              "option": "Nine thirty-eight",
+              "text": "These words do name 9:38. 9:38 is nine thirty-eight: 38 minutes past nine, or 22 minutes to ten."
+            },
+            {
+              "option": "Twenty-two minutes to ten",
+              "text": "These words do name 9:38. 9:38 is nine thirty-eight: 38 minutes past nine, or 22 minutes to ten."
+            },
+            {
+              "option": "Thirty-eight minutes past nine",
+              "text": "These words do name 9:38. 9:38 is nine thirty-eight: 38 minutes past nine, or 22 minutes to ten."
+            }
+          ],
+          "right": "Twenty-two minutes to nine. Those words name 8:38. 9:38 is nine thirty-eight: 38 minutes past nine, or 22 minutes to ten."
+        }
+      ]
+    }
+  ]
+}

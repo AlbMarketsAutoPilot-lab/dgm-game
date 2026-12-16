@@ -1,0 +1,151 @@
+{
+  "id": "g3-9.5.5",
+  "number": "9.5.5",
+  "name": "Subtract three-digit numbers: regroup tens and hundreds",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with regrouping",
+      "text": "Line up the places. Break a ten when the ones are too few and a hundred when the tens are too few, and make that place one less. To compare differences or check one, work each one out, or add the difference to the number taken away."
+    },
+    {
+      "heading": "Example",
+      "text": "2613 minus 1475: 13 minus 5 is 8; 0 tens is too few, so break a hundred: 10 minus 7 is 3; 5 minus 4 is 1; 1 minus 1 is 0: 1138."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the difference between 620 and 335?",
+          "answer": "285",
+          "wrong": [
+            {
+              "option": "315",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            },
+            {
+              "option": "295",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            },
+            {
+              "option": "385",
+              "text": "A hundred was broken, but the hundreds were not made one less. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285."
+            }
+          ],
+          "right": "285. Ones: break a ten, 10 − 5 = 5. Tens: break a hundred, 11 − 3 = 8. Hundreds: 5 − 3 = 2. The difference is 285.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence is true?",
+          "answer": "340 − 187 = 153",
+          "wrong": [
+            {
+              "option": "511 − 183 = 472",
+              "text": "511 − 183 = 328, not 472."
+            },
+            {
+              "option": "825 − 239 = 596",
+              "text": "825 − 239 = 586, not 596."
+            },
+            {
+              "option": "414 − 295 = 219",
+              "text": "414 − 295 = 119, not 219."
+            }
+          ],
+          "right": "340 − 187 = 153. Ones: break a ten, 10 − 7 = 3. Tens: break a hundred, 13 − 8 = 5. Hundreds: 2 − 1 = 1. The difference is 153."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which subtraction has a difference of 559?",
+          "answer": "744 − 185",
+          "wrong": [
+            {
+              "option": "844 − 185",
+              "text": "844 − 185 = 659, not 559. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "744 − 285",
+              "text": "744 − 285 = 459, not 559. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            },
+            {
+              "option": "644 − 185",
+              "text": "644 − 185 = 459, not 559. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+            }
+          ],
+          "right": "744 − 185. Ones: break a ten, 14 − 5 = 9. Tens: break a hundred, 13 − 8 = 5. Hundreds: 6 − 1 = 5. The difference is 559."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the difference between 826 and 378?",
+          "answer": "448",
+          "wrong": [
+            {
+              "option": "438",
+              "text": "One ten too few. Ones: break a ten, 16 − 8 = 8. Tens: break a hundred, 11 − 7 = 4. Hundreds: 7 − 3 = 4. The difference is 448."
+            },
+            {
+              "option": "552",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 16 − 8 = 8. Tens: break a hundred, 11 − 7 = 4. Hundreds: 7 − 3 = 4. The difference is 448."
+            },
+            {
+              "option": "458",
+              "text": "A ten was broken, but the tens were not made one less. Ones: break a ten, 16 − 8 = 8. Tens: break a hundred, 11 − 7 = 4. Hundreds: 7 − 3 = 4. The difference is 448."
+            }
+          ],
+          "right": "448. Ones: break a ten, 16 − 8 = 8. Tens: break a hundred, 11 − 7 = 4. Hundreds: 7 − 3 = 4. The difference is 448.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which difference is the greatest?",
+          "answer": "734 − 179",
+          "wrong": [
+            {
+              "option": "965 − 678",
+              "text": "965 − 678 = 287, less than 555. The differences are 965 − 678 = 287, 860 − 467 = 393, 720 − 191 = 529, 734 − 179 = 555. The greatest is 555."
+            },
+            {
+              "option": "860 − 467",
+              "text": "860 − 467 = 393, less than 555. The differences are 965 − 678 = 287, 860 − 467 = 393, 720 − 191 = 529, 734 − 179 = 555. The greatest is 555."
+            },
+            {
+              "option": "720 − 191",
+              "text": "720 − 191 = 529, less than 555. The differences are 965 − 678 = 287, 860 − 467 = 393, 720 − 191 = 529, 734 − 179 = 555. The greatest is 555."
+            }
+          ],
+          "right": "734 − 179. The differences are 965 − 678 = 287, 860 − 467 = 393, 720 − 191 = 529, 734 − 179 = 555. The greatest is 555."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true?",
+          "answer": "612 − 193 = 419",
+          "wrong": [
+            {
+              "option": "621 − 564 = 143",
+              "text": "621 − 564 = 57, not 143."
+            },
+            {
+              "option": "816 − 299 = 527",
+              "text": "816 − 299 = 517, not 527."
+            },
+            {
+              "option": "955 − 796 = 259",
+              "text": "955 − 796 = 159, not 259."
+            }
+          ],
+          "right": "612 − 193 = 419. Ones: break a ten, 12 − 3 = 9. Tens: break a hundred, 10 − 9 = 1. Hundreds: 5 − 1 = 4. The difference is 419."
+        }
+      ]
+    }
+  ]
+}

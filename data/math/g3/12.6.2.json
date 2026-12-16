@@ -1,0 +1,224 @@
+{
+  "id": "g3-12.6.2",
+  "number": "12.6.2",
+  "name": "Create line plots with halves",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Line plots with halves",
+      "text": "A line plot shows lengths on a number line marked in halves: 1, 1 1/2, 2, 2 1/2… Put one X over the length of each thing measured. Count the X's over a mark to read how many have that length. The difference between the longest and the shortest is counted in half-inch marks."
+    },
+    {
+      "heading": "Example",
+      "text": "Lengths 7, 7 1/2, 7 1/2 and 9 inches: two X's over 7 1/2. From 7 to 9 is 4 half marks: **2 inches**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam measures worms to the nearest 1/2 inch: 2, 3 1/2, 1, 3 1/2, 1 1/2, 1 1/2, 1 1/2. In a line plot, how many X's go over 1 1/2?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is another length. One X for each worm of 1 1/2 inches in the list: 3."
+            },
+            {
+              "option": "2",
+              "text": "That is another length. One X for each worm of 1 1/2 inches in the list: 3."
+            },
+            {
+              "option": "7",
+              "text": "That is all the worms. One X for each worm of 1 1/2 inches in the list: 3."
+            }
+          ],
+          "right": "3. One X for each worm of 1 1/2 inches in the list: 3.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the lengths of Tao's shells. How many are 4 inches long?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is one too few. Count the X's over 4: 1."
+            },
+            {
+              "option": "4",
+              "text": "That is the column of another length. Count the X's over 4: 1."
+            },
+            {
+              "option": "3",
+              "text": "That is the column of another length. Count the X's over 4: 1."
+            }
+          ],
+          "right": "1. Count the X's over 4: 1.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 2,
+            "from": 4,
+            "to": 9,
+            "xs": [
+              4,
+              1,
+              3,
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea measured 13 crayons. The X's over 3 are rubbed out. How many X's go there?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is one too few. The other columns have 12 X's; 13 − 12 = 1."
+            },
+            {
+              "option": "12",
+              "text": "That is the other columns. The other columns have 12 X's; 13 − 12 = 1."
+            },
+            {
+              "option": "13",
+              "text": "That is all the crayons. The other columns have 12 X's; 13 − 12 = 1."
+            }
+          ],
+          "right": "1. The other columns have 12 X's; 13 − 12 = 1.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 2,
+            "from": 2,
+            "to": 7,
+            "xs": [
+              1,
+              0,
+              3,
+              4,
+              1,
+              4
+            ],
+            "miss": 6
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the lengths of Kai's shells. How many are longer than 3 1/2 inches?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. Add the X's to the right of 3 1/2, not over it: 3."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. Add the X's to the right of 3 1/2, not over it: 3."
+            },
+            {
+              "option": "9",
+              "text": "Those are shorter. Add the X's to the right of 3 1/2, not over it: 3."
+            }
+          ],
+          "right": "3. Add the X's to the right of 3 1/2, not over it: 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 2,
+            "from": 4,
+            "to": 8,
+            "xs": [
+              2,
+              4,
+              3,
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the lengths of Tao's shells. How much longer is the longest than the shortest?",
+          "answer": "2 1/2 inches",
+          "wrong": [
+            {
+              "option": "3 1/2 inches",
+              "text": "That is the longest. The shortest is 1 inch and the longest 3 1/2 inches: 5 marks of 1/2 inch apart, 2 1/2 inches."
+            },
+            {
+              "option": "3 inches",
+              "text": "The shortest is 1 inch and the longest 3 1/2 inches: 5 marks of 1/2 inch apart, 2 1/2 inches."
+            },
+            {
+              "option": "2 inches",
+              "text": "The shortest is 1 inch and the longest 3 1/2 inches: 5 marks of 1/2 inch apart, 2 1/2 inches."
+            }
+          ],
+          "right": "2 1/2 inches. The shortest is 1 inch and the longest 3 1/2 inches: 5 marks of 1/2 inch apart, 2 1/2 inches.",
+          "pic": {
+            "kind": "flplot",
+            "q": 2,
+            "from": 2,
+            "to": 7,
+            "xs": [
+              4,
+              4,
+              1,
+              0,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows Kai's feathers. Kai finds 2 more of 1 1/2 inches. How many are 1 1/2 inches or longer now?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Add the 2 new ones. 11 are 1 1/2 inches or longer on the plot, and 2 more: 11 + 2 = 13."
+            },
+            {
+              "option": "14",
+              "text": "Too many by 1. 11 are 1 1/2 inches or longer on the plot, and 2 more: 11 + 2 = 13."
+            },
+            {
+              "option": "15",
+              "text": "Too many by 2. 11 are 1 1/2 inches or longer on the plot, and 2 more: 11 + 2 = 13."
+            }
+          ],
+          "right": "13. 11 are 1 1/2 inches or longer on the plot, and 2 more: 11 + 2 = 13.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 2,
+            "from": 2,
+            "to": 7,
+            "xs": [
+              2,
+              2,
+              1,
+              3,
+              1,
+              4
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

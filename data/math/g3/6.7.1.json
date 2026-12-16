@@ -1,0 +1,249 @@
+{
+  "id": "g3-6.7.1",
+  "number": "6.7.1",
+  "name": "Find the area of rectangles with missing unit squares",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rectangles with missing squares",
+      "text": "When some unit squares are missing, use the structure: a full row shows how many squares are in each row, and a full column shows how many rows there are. Multiply them for the whole area. To find how many squares are missing or still needed, take the squares you see from the whole area. The corner square belongs to both the row and the column: count it only once."
+    },
+    {
+      "heading": "Example",
+      "text": "A row of 12 and a column of 11 shown: the area is 132 square units. They show 22 squares, the corner once, so 110 are missing."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Some unit squares are missing from the rectangle. What is the area of the whole rectangle in square units?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is only the squares you see. The row shows 3 squares in each row and the column shows 4 rows: 4 × 3 = 12."
+            },
+            {
+              "option": "13",
+              "text": "Too many by 1. The row shows 3 squares in each row and the column shows 4 rows: 4 × 3 = 12."
+            },
+            {
+              "option": "14",
+              "text": "Too many by 2. The row shows 3 squares in each row and the column shows 4 rows: 4 × 3 = 12."
+            }
+          ],
+          "right": "12. The row shows 3 squares in each row and the column shows 4 rows: 4 × 3 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "..#",
+                  "..#",
+                  "..#",
+                  "###"
+                ]
+              }
+            ],
+            "outline": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many unit squares are missing from the rectangle?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Multiply the gap's rows by its columns. The gap is 2 rows of 3: 2 × 3 = 6 squares."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. The gap is 2 rows of 3: 2 × 3 = 6 squares."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. The gap is 2 rows of 3: 2 × 3 = 6 squares."
+            }
+          ],
+          "right": "6. The gap is 2 rows of 3: 2 × 3 = 6 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####",
+                  "#...",
+                  "#...",
+                  "####",
+                  "####"
+                ]
+              }
+            ],
+            "outline": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some unit squares are missing from the rectangle. What is the area of the whole rectangle in square units?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is only the squares you see. The row shows 6 squares in each row and the column shows 5 rows: 5 × 6 = 30."
+            },
+            {
+              "option": "11",
+              "text": "Adding the row and the column does not give the area. The row shows 6 squares in each row and the column shows 5 rows: 5 × 6 = 30."
+            },
+            {
+              "option": "24",
+              "text": "That leaves one row out. The row shows 6 squares in each row and the column shows 5 rows: 5 × 6 = 30."
+            }
+          ],
+          "right": "30. The row shows 6 squares in each row and the column shows 5 rows: 5 × 6 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "######",
+                  "#.....",
+                  "#.....",
+                  "#.....",
+                  "#....."
+                ]
+              }
+            ],
+            "outline": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more unit squares are needed to cover the whole rectangle?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "The corner square is in both the row and the column: you took it away twice. The whole is 6 × 5 = 30. The row and the column show 10 squares, the corner once: 30 − 10 = 20."
+            },
+            {
+              "option": "10",
+              "text": "10 is the squares already there. The whole is 6 × 5 = 30. The row and the column show 10 squares, the corner once: 30 − 10 = 20."
+            },
+            {
+              "option": "30",
+              "text": "30 is the whole area; some squares are there already. The whole is 6 × 5 = 30. The row and the column show 10 squares, the corner once: 30 − 10 = 20."
+            }
+          ],
+          "right": "20. The whole is 6 × 5 = 30. The row and the column show 10 squares, the corner once: 30 − 10 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#####",
+                  "....#",
+                  "....#",
+                  "....#",
+                  "....#",
+                  "....#"
+                ]
+              }
+            ],
+            "outline": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some unit squares are missing from the rectangle. What is the area of the whole rectangle in square units?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "Too many by 1. The row shows 8 squares in each row and the column shows 6 rows: 6 × 8 = 48."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 2. The row shows 8 squares in each row and the column shows 6 rows: 6 × 8 = 48."
+            },
+            {
+              "option": "58",
+              "text": "That is 10 too many. The row shows 8 squares in each row and the column shows 6 rows: 6 × 8 = 48."
+            }
+          ],
+          "right": "48. The row shows 8 squares in each row and the column shows 6 rows: 6 × 8 = 48.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  ".......#",
+                  ".......#",
+                  ".......#",
+                  ".......#",
+                  ".......#",
+                  "########"
+                ]
+              }
+            ],
+            "outline": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more unit squares are needed to cover the whole rectangle?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 is the whole area; some squares are there already. The whole is 8 × 9 = 72. The row and the column show 16 squares, the corner once: 72 − 16 = 56."
+            },
+            {
+              "option": "57",
+              "text": "Too many by 1. The whole is 8 × 9 = 72. The row and the column show 16 squares, the corner once: 72 − 16 = 56."
+            },
+            {
+              "option": "58",
+              "text": "Too many by 2. The whole is 8 × 9 = 72. The row and the column show 16 squares, the corner once: 72 − 16 = 56."
+            }
+          ],
+          "right": "56. The whole is 8 × 9 = 72. The row and the column show 16 squares, the corner once: 72 − 16 = 56.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#........",
+                  "#........",
+                  "#........",
+                  "#........",
+                  "#........",
+                  "#........",
+                  "#........",
+                  "#########"
+                ]
+              }
+            ],
+            "outline": true
+          }
+        }
+      ]
+    }
+  ]
+}

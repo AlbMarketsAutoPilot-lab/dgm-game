@@ -1,5 +1,5 @@
 // DRAFT for the owner's review (15 Oct), not used by the game yet: every picture redrawn as a grown-up subject in the
-// game's own style (the purple ink outline, flat colours, one shaded side, a little motion; no text on pictures).
+// game's own style (the purple ink outline, flat colors, one shaded side, a little motion; no text on pictures).
 // The owner approved the house. Compare all of them with the current ones at /gallery.html?compare (npm run dev).
 import { esc } from "./html";
 import { A, C, INK, S, S2, waves } from "./art-kit";
@@ -18,11 +18,11 @@ const sea = (y: number) => `<rect x="-10" y="${y}" width="120" height="${110 - y
 /** A wheel with three spokes, turning. */
 const wheel = (x: number, y: number, r: number, d = 1) => `<g${A("spin", { d, o: [x, y] })}><circle cx="${x}" cy="${y}" r="${r}" fill="${DARK}" ${S}/>`
   + `<circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="${GREY}" ${S2}/><path d="M${x} ${y - r * 0.45}v${-r * 0.4}M${x - r * 0.39} ${y + r * 0.22}l${-r * 0.35} ${r * 0.2}M${x + r * 0.39} ${y + r * 0.22}l${r * 0.35} ${r * 0.2}" ${S2}/></g>`;
-const train = (x: number, colour: string) => `<path d="M${x} 50h46q12 0 14 14v14H${x}z" fill="${colour}" ${S}/><path d="M${x + 1.3} 72h57.4v4.7H${x + 1.3}z" fill="#00000022"/>`
+const train = (x: number, color: string) => `<path d="M${x} 50h46q12 0 14 14v14H${x}z" fill="${color}" ${S}/><path d="M${x + 1.3} 72h57.4v4.7H${x + 1.3}z" fill="#00000022"/>`
   + `<path d="M${x + 46} 54h6q6 1 7.5 9H${x + 46}z" fill="${GLASS}" ${S2}/>` + [0, 1, 2].map((i) => `<rect x="${x + 5 + i * 13}" y="55" width="9" height="8" rx="1.5" fill="${GLASS}" ${S2}/>`).join("")
   + `<path d="M${x} 68h60" stroke="${W}" stroke-width="2.4"/>` + `<circle cx="${x + 10}" cy="80" r="3.4" fill="${DARK}" ${S2}/><circle cx="${x + 48}" cy="80" r="3.4" fill="${DARK}" ${S2}/>`;
-const lanternShape = (x: number, y: number, k: number, colour: string) => `<path d="M${x} ${y - 13 * k}v${3 * k}" ${S2}/><rect x="${x - 4 * k}" y="${y - 10 * k}" width="${8 * k}" height="${2.6 * k}" rx="1" fill="${DARK}" ${S2}/>`
-  + `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="${8 * k}" fill="${colour}" ${S}/><path d="M${x - 4.5 * k} ${y - 6.9 * k}q${-2 * k} ${6.9 * k} 0 ${13.8 * k}M${x + 4.5 * k} ${y - 6.9 * k}q${2 * k} ${6.9 * k} 0 ${13.8 * k}" fill="none" stroke="#00000033" stroke-width="1.4"/>`
+const lanternShape = (x: number, y: number, k: number, color: string) => `<path d="M${x} ${y - 13 * k}v${3 * k}" ${S2}/><rect x="${x - 4 * k}" y="${y - 10 * k}" width="${8 * k}" height="${2.6 * k}" rx="1" fill="${DARK}" ${S2}/>`
+  + `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="${8 * k}" fill="${color}" ${S}/><path d="M${x - 4.5 * k} ${y - 6.9 * k}q${-2 * k} ${6.9 * k} 0 ${13.8 * k}M${x + 4.5 * k} ${y - 6.9 * k}q${2 * k} ${6.9 * k} 0 ${13.8 * k}" fill="none" stroke="#00000033" stroke-width="1.4"/>`
   + `<rect x="${x - 4 * k}" y="${y + 7.4 * k}" width="${8 * k}" height="${2.6 * k}" rx="1" fill="${DARK}" ${S2}/>`;
 const pine = (x: number, y: number, k = 1) => `<path d="M${x} ${y - 32 * k}l${10 * k} ${26 * k}H${x - 10 * k}z" fill="${C.pine}" ${S2}/><path d="M${x} ${y - 6 * k}v${6 * k}" ${S2}/>`;
 const mountains = `<path d="M4 80L30 38l12 18 12-24 34 48z" fill="#b8b2a6" ${S}/><path d="M30 38l-6 10 6-3 4 4zM54 32l-8 13 7-4 6 4z" fill="${W}" ${S2}/>`;
@@ -223,7 +223,7 @@ export const CARD_DESIGNS: Record<string, { frame: string; panel: string; patter
   snakeLeader: { frame: "#fffdf6", panel: "#1f7a6f", pattern: "#2a8c80", art: "snake-crown", corner: C.gold },
 };
 
-/** A held card's face: frame, its own coloured panel and pattern, its picture in the middle, corner marks. */
+/** A held card's face: frame, its own colored panel and pattern, its picture in the middle, corner marks. */
 export function cardFace(kind: keyof typeof CARD_DESIGNS, label: string): string {
   const d = CARD_DESIGNS[kind], a = MODERN[d.art];
   const pattern = kind === "bonus" ? Array.from({ length: 6 }, (_, i) => `<path d="M${14 + i * 14} 16l4 4-4 4-4-4z" fill="${d.pattern}"/>`).join("")

@@ -27,7 +27,7 @@ You are the game designer and simulation analyst of *Don't Get Mad!*. Resources 
 - It is **built from the best-working events of the long board: thinned out, not compressed** (GCD §10). Events keep their character; the ones that work best are kept.
 - It **must pass the same measurements** as the long board (GCD §11.3): every seat within ±1 point of a fair share; excitement measures at least as good as the paper board; fewer than 5% of players with 10+ turns without moving. Game length is not a target (it is only reported).
 - **Same journey, same voice**: the Grand Journey to the Festival of Lights, grown-up voice, the approved names (The Bog, Lanterns, Fallen tree, Main Road / the Shortcut, Bog boots, Bonus card, Snake Leader). Reuse the approved texts and icons from `data/board-long.json`. A square that is new or whose destination changes gets a new text, which the owner approves.
-- Every event has a colour **and** an icon; at most one short sentence per square.
+- Every event has a color **and** an icon; at most one short sentence per square.
 
 ## Warnings about the existing files
 

@@ -53,7 +53,7 @@ play("R11 nearest punishment forward, then do it", { tiles: { 128: { cat: "P", t
 play("No chaining: sent to 55 by 70 does not fly to 71", { tiles: { 55: { cat: "R", type: "jump", to: 71 }, 70: { cat: "P", type: "jump", to: 55 } }, dice: [2], setup: [{ pos: 68 }], turns: 1, players: 1 }, (P) => eq(P[0].pos, 55, "pos"));
 // Bonus card
 play("Bonus card avoids own punishment (defend)", { tiles: { 12: { cat: "P", type: "jump", to: 0 } }, dice: [2], setup: [{ pos: 10, bonus: 1 }], turns: 1, players: 1 }, (P) => eq(P[0].pos, 12, "pos") === true ? eq(P[0].bonus, 0, "card used") : "not avoided");
-play("Bonus card cancels the leader's reward (attack)", { tiles: { 112: { cat: "R", type: "jump", to: 150 } }, dice: [2], setup: [{ pos: 110 }, { pos: 20, bonus: 1 }], turns: 1, rules: { bonusPolicy: "attack" } }, (P) => eq(P[0].pos, 112, "reward cancelled"));
+play("Bonus card cancels the leader's reward (attack)", { tiles: { 112: { cat: "R", type: "jump", to: 150 } }, dice: [2], setup: [{ pos: 110 }, { pos: 20, bonus: 1 }], turns: 1, rules: { bonusPolicy: "attack" } }, (P) => eq(P[0].pos, 112, "reward canceled"));
 // Snake Leader
 const snake = { 138: { cat: "R", type: "jump", to: 195, grant: "snakeLeader" }, 202: { cat: "P", type: "jump", to: 165, requires: "snakeLeader" } };
 play("Snake: 138 -> 195 and badge", { tiles: snake, dice: [3], setup: [{ pos: 135 }], turns: 1, players: 1 }, (P) => eq(P[0].pos, 195, "pos") === true ? eq(P[0].leader, true, "badge") : "no slide");
@@ -102,7 +102,7 @@ const TH = { types: ["thoughtful", "simple"] };
 play("Thoughtful keeps the bonus card for a small punishment", { tiles: { 12: { cat: "P", type: "skip", turns: 1 } }, dice: [2], setup: [{ pos: 10, bonus: 1 }], turns: 1, rules: TH }, (P) => eq(P[0].bonus, 1, "card kept"));
 play("Thoughtful uses the bonus card on a big fall", { tiles: { 52: { cat: "P", type: "jump", to: 20 } }, dice: [2], setup: [{ pos: 50, bonus: 1 }], turns: 1, rules: TH }, (P) => both(eq(P[0].pos, 52, "pos"), eq(P[0].bonus, 0, "card used")));
 play("Thoughtful uses the bonus card on the trap", { tiles: trapTiles, dice: [2], setup: [{ pos: 28, bonus: 1 }], turns: 1, rules: TH }, (P) => both(eq(P[0].trapped, false, "not trapped"), eq(P[0].bonus, 0, "card used")));
-play("Thoughtful cancels the leader's big reward", { tiles: { 112: { cat: "R", type: "jump", to: 150 } }, dice: [2], setup: [{ pos: 110 }, { pos: 20, bonus: 1 }], turns: 1, rules: { types: ["simple", "thoughtful"] } }, (P) => eq(P[0].pos, 112, "reward cancelled"));
+play("Thoughtful cancels the leader's big reward", { tiles: { 112: { cat: "R", type: "jump", to: 150 } }, dice: [2], setup: [{ pos: 110 }, { pos: 20, bonus: 1 }], turns: 1, rules: { types: ["simple", "thoughtful"] } }, (P) => eq(P[0].pos, 112, "reward canceled"));
 play("Thoughtful lets the leader's small reward go", { tiles: { 112: { cat: "R", type: "jump", to: 118 } }, dice: [2], setup: [{ pos: 110 }, { pos: 20, bonus: 1 }], turns: 1, rules: { types: ["simple", "thoughtful"] } }, (P) => both(eq(P[0].pos, 118, "reward kept"), eq(P[1].bonus, 1, "card kept")));
 // Candidate: spend a lifeline to cancel a big punishment (thoughtful only, never the last lifeline)
 const SP = { stairs: true, lifelines: 3, lifeSpend: true, types: ["thoughtful"] };

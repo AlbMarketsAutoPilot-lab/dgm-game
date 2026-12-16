@@ -121,7 +121,7 @@ export function threeStory(rnd: Rnd, level: Level, l: number[], sentence: boolea
   const N = pick(rnd, NAMES), O = pick(rnd, COLOURED)[1], s = total(l), q = `${N} has ${l.map((v, j) => `${v} ${COL3[j]} ${O}`).join(", ").replace(/, ([^,]+)$/, " and $1")}.`;
   if (!sentence) return numQ(level, `${q} How many ${O} does ${N} have in all?`, s, shuffled(rnd, [[l[0] + l[1], `That leaves out the ${l[2]} green ${O}.`], [l[1] + l[2], `That leaves out the ${l[0]} red ${O}.`], [s + 1, `${E(...l)} = ${s}, not ${s + 1}.`], [s - 1, `${E(...l)} = ${s}, not ${s - 1}.`], [s + 10, `${E(...l)} = ${s}, not ${s + 10}.`]]), `${s}. ${E(...l)} = ${s}.`, {}, 100);
   const R = `${E(...l)} = ${s}`;
-  return textQ(level, `${q} Which addition sentence tells the story?`, R, shuffled(rnd, [[`${E(l[0], l[1])} = ${l[0] + l[1]}`, `That leaves out the ${l[2]} green ${O}.`], [`${E(...l)} = ${s + 1}`, `${E(...l)} = ${s}, not ${s + 1}.`], [`${E(...l)} = ${s - 1}`, `${E(...l)} = ${s}, not ${s - 1}.`], [`${E(l[0], l[1], l[2] + 1)} = ${s + 1}`, `There are ${l[2]} green ${O}, not ${l[2] + 1}.`]]), `${R}. Add the three colours.`);
+  return textQ(level, `${q} Which addition sentence tells the story?`, R, shuffled(rnd, [[`${E(l[0], l[1])} = ${l[0] + l[1]}`, `That leaves out the ${l[2]} green ${O}.`], [`${E(...l)} = ${s + 1}`, `${E(...l)} = ${s}, not ${s + 1}.`], [`${E(...l)} = ${s - 1}`, `${E(...l)} = ${s}, not ${s - 1}.`], [`${E(l[0], l[1], l[2] + 1)} = ${s + 1}`, `There are ${l[2]} green ${O}, not ${l[2] + 1}.`]]), `${R}. Add the three colors.`);
 }
 /** "Kai has 9 red marbles, some blue marbles and 7 green marbles: 23 in all. How many blue marbles does Kai have?" */
 export function threeMiss(rnd: Rnd, level: Level, l: number[]): Question {
@@ -153,7 +153,7 @@ export type P13 = [number, number][];
 export const shareP13 = (s: Share): CountPic => ({ kind: "share", s });
 /** Strips (fractions adding to 1) of a w × h rectangle, side by side (`across`) or one under the other. */
 export const strips13 = (w: number, h: number, fr: number[], across: boolean): P13[] => { let a = 0; return fr.map((f) => { const b = a + f, p: P13 = across ? [[a * w, 0], [b * w, 0], [b * w, h], [a * w, h]] : [[0, a * h], [w, a * h], [w, b * h], [0, b * h]]; a = b; return p; }); };
-/** Unequal shares that look like cuts (no two neighbours alike). */
+/** Unequal shares that look like cuts (no two neighbors alike). */
 const UNEQ13: Record<number, number[][]> = { 2: [[0.3, 0.7], [0.35, 0.65]], 3: [[0.2, 0.3, 0.5], [0.25, 0.5, 0.25], [0.45, 0.2, 0.35]], 4: [[0.1, 0.2, 0.3, 0.4], [0.25, 0.4, 0.2, 0.15], [0.15, 0.35, 0.15, 0.35]] };
 const ANG13: Record<number, number[][]> = { 2: [[140, 220], [110, 250]], 3: [[80, 120, 160], [70, 150, 140]], 4: [[60, 90, 120, 90], [50, 130, 70, 110]] };
 /** n parts of a circle (equal or not), from the top. */
@@ -180,7 +180,7 @@ export const WAYS13: Record<number, { w: number; h: number; fair: P13[][]; not: 
 /** Turn a way of cutting by a quarter turn or flip it (it stays inside the same w × h shape when it is a square). */
 const flipW13 = (parts: P13[], w: number, h: number, k: number): P13[] => parts.map((p) => p.map(([x, y]) => [k & 1 ? w - x : x, k & 2 ? h - y : y] as [number, number]));
 export const way13 = (rnd: Rnd, n: 3 | 4, fair: boolean, i?: number): Share => { const W = WAYS13[n], l = fair ? W.fair : W.not; return { shape: "rect", w: W.w, h: W.h, parts: flipW13(l[i ?? int(rnd, 0, l.length - 1)], W.w, W.h, int(rnd, 0, 3)) }; };
-/** A question whose 4 answers are shapes cut into parts (each of its own colour). */
+/** A question whose 4 answers are shapes cut into parts (each of its own color). */
 export function pickShare13(rnd: Rnd, level: Level, question: string, right: Share, why: string, wrongs: [Share, string][], extra: Partial<Question> = {}): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]);
   const opt = (s: Share, i: number, ok: boolean, w: string): Opt => ({ label: `the ${COL14[cs[i]]} shape`, pic: shareP13({ ...s, c: cs[i] } as Share), ok, why: w });

@@ -1,0 +1,207 @@
+{
+  "id": "g3-1.2.1",
+  "number": "1.2.1",
+  "name": "Write multiplication sentences for number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Jumps on a number line",
+      "text": "Equal jumps from 0 show a multiplication: the number of jumps × the length of each jump = where they land. Count the jumps (the arcs), not the stops. One jump more lands one jump length farther. Jumps of two lengths: work out each part, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "11 jumps of 12 from 0 land on 132: **11 × 12 = 132**. One jump more lands on 144: **12 × 12 = 144**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication sentence does the number line show?",
+          "answer": "5 × 6 = 30",
+          "wrong": [
+            {
+              "option": "6 × 6 = 36",
+              "text": "There are 5 jumps, not 6. 5 jumps of 6 from 0 land on 30: 5 × 6 = 30."
+            },
+            {
+              "option": "5 + 6 = 11",
+              "text": "Equal jumps: multiply, do not add. 5 jumps of 6 from 0 land on 30: 5 × 6 = 30."
+            },
+            {
+              "option": "5 × 7 = 35",
+              "text": "Each jump is 6, not 7. 5 jumps of 6 from 0 land on 30: 5 × 6 = 30."
+            }
+          ],
+          "right": "5 × 6 = 30. 5 jumps of 6 from 0 land on 30: 5 × 6 = 30.",
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 30,
+            "start": 0,
+            "steps": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many jumps are there, and how long is each jump?",
+          "answer": "5 jumps of 9",
+          "wrong": [
+            {
+              "option": "9 jumps of 5",
+              "text": "That swaps the jumps and their length. Count the arcs: 5. Each goes 9 forward. 5 jumps of 9 is 5 × 9 = 45."
+            },
+            {
+              "option": "6 jumps of 9",
+              "text": "Count the jumps, not the stops. Count the arcs: 5. Each goes 9 forward. 5 jumps of 9 is 5 × 9 = 45."
+            },
+            {
+              "option": "5 jumps of 10",
+              "text": "Each jump is 9, not 10. Count the arcs: 5. Each goes 9 forward. 5 jumps of 9 is 5 × 9 = 45."
+            }
+          ],
+          "right": "5 jumps of 9. Count the arcs: 5. Each goes 9 forward. 5 jumps of 9 is 5 × 9 = 45.",
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 0,
+            "steps": [
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number line shows ___ × 8 = 48. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the length of each jump. Count the jumps of 8 from 0 to 48: 8, 16, 24, 32, 40, 48. That is 6 jumps, so 6 × 8 = 48."
+            },
+            {
+              "option": "7",
+              "text": "Count the jumps, not the stops. Count the jumps of 8 from 0 to 48: 8, 16, 24, 32, 40, 48. That is 6 jumps, so 6 × 8 = 48."
+            },
+            {
+              "option": "48",
+              "text": "48 is where the jumps end. Count the jumps of 8 from 0 to 48: 8, 16, 24, 32, 40, 48. That is 6 jumps, so 6 × 8 = 48."
+            }
+          ],
+          "right": "6. Count the jumps of 8 from 0 to 48: 8, 16, 24, 32, 40, 48. That is 6 jumps, so 6 × 8 = 48.",
+          "shuffle": true,
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 0,
+            "steps": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A frog jumps 10 spaces at a time on a number line. It starts at 0 and lands on 70. Which multiplication sentence tells about its jumps?",
+          "answer": "7 × 10 = 70",
+          "wrong": [
+            {
+              "option": "6 × 10 = 70",
+              "text": "6 × 10 is 60. Count by 10s from 0 to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 jumps: 7 × 10 = 70."
+            },
+            {
+              "option": "8 × 10 = 70",
+              "text": "8 × 10 is 80. Count by 10s from 0 to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 jumps: 7 × 10 = 70."
+            },
+            {
+              "option": "10 × 10 = 70",
+              "text": "10 × 10 is 100. Count by 10s from 0 to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 jumps: 7 × 10 = 70."
+            }
+          ],
+          "right": "7 × 10 = 70. Count by 10s from 0 to 70: 10, 20, 30, 40, 50, 60, 70. That is 7 jumps: 7 × 10 = 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each jump is 7. Which multiplication sentence tells where the jumps end?",
+          "answer": "6 × 7 = 42",
+          "wrong": [
+            {
+              "option": "6 × 7 = 49",
+              "text": "6 × 7 is 42, not 49. 6 jumps of 7 from 0: 7, 14, 21, 28, 35, 42. So 6 × 7 = 42."
+            },
+            {
+              "option": "6 × 7 = 35",
+              "text": "6 × 7 is 42, not 35. 6 jumps of 7 from 0: 7, 14, 21, 28, 35, 42. So 6 × 7 = 42."
+            },
+            {
+              "option": "7 × 7 = 49",
+              "text": "Count the jumps, not the stops: there are 6. 6 jumps of 7 from 0: 7, 14, 21, 28, 35, 42. So 6 × 7 = 42."
+            }
+          ],
+          "right": "6 × 7 = 42. 6 jumps of 7 from 0: 7, 14, 21, 28, 35, 42. So 6 × 7 = 42.",
+          "pic": {
+            "kind": "nline",
+            "from": 0,
+            "to": 50,
+            "start": 0,
+            "steps": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A frog makes 4 jumps of 8 from 0, then 1 more jump of 8. Which multiplication sentence tells where it lands?",
+          "answer": "5 × 8 = 40",
+          "wrong": [
+            {
+              "option": "4 × 8 = 32",
+              "text": "That is before the last jump. 4 jumps and 1 more are 5 jumps of 8: 5 × 8 = 40."
+            },
+            {
+              "option": "4 × 9 = 36",
+              "text": "The jumps stay 8 long; there is one more jump. 4 jumps and 1 more are 5 jumps of 8: 5 × 8 = 40."
+            },
+            {
+              "option": "5 × 8 = 41",
+              "text": "5 × 8 is 40. 4 jumps and 1 more are 5 jumps of 8: 5 × 8 = 40."
+            }
+          ],
+          "right": "5 × 8 = 40. 4 jumps and 1 more are 5 jumps of 8: 5 × 8 = 40."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g3-17.5.2",
+  "number": "17.5.2",
+  "name": "Division word problems involving remainders",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What the remainder means",
+      "text": "In a story, divide first, then think about the remainder. If everyone or everything must fit, one more group is needed: add 1 to the quotient. If only full groups count, the quotient is the answer. If the question asks what is left, the remainder is the answer. To fill the last group, take the remainder away from the size of a group."
+    },
+    {
+      "heading": "Example",
+      "text": "103 people, 10 in each boat: 103 ÷ 10 = 10 R 3. All the people need 11 boats. 10 boats are full. 3 people are left over, and 7 more could ride in the last boat."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "18 people wait for the boat. The boat takes 7 people on each trip. How many trips does the boat make to take everyone?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 leaves 4 behind. 18 ÷ 7 = 2 R 4: 2 groups of 7 and 4 left over. The 4 left over need one more, so 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too few. 18 ÷ 7 = 2 R 4: 2 groups of 7 and 4 left over. The 4 left over need one more, so 3."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. 18 ÷ 7 = 2 R 4: 2 groups of 7 and 4 left over. The 4 left over need one more, so 3."
+            }
+          ],
+          "right": "3. 18 ÷ 7 = 2 R 4: 2 groups of 7 and 4 left over. The 4 left over need one more, so 3.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai has 35 beads. Each bracelet needs 4 beads. How many bracelets can Kai make?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is how many are left over. 35 ÷ 4 = 8 R 3: 8 full groups of 4; the 3 left over are not enough for another."
+            },
+            {
+              "option": "9",
+              "text": "The last one would have only 3: it is not full. 35 ÷ 4 = 8 R 3: 8 full groups of 4; the 3 left over are not enough for another."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too many. 35 ÷ 4 = 8 R 3: 8 full groups of 4; the 3 left over are not enough for another."
+            }
+          ],
+          "right": "8. 35 ÷ 4 = 8 R 3: 8 full groups of 4; the 3 left over are not enough for another.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao shares 43 marbles equally among 6 friends, as many as possible each. How many marbles are left over?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is one too few. 43 ÷ 6 = 7 R 1: each gets 7, and 1 are left over."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many each one gets. 43 ÷ 6 = 7 R 1: each gets 7, and 1 are left over."
+            },
+            {
+              "option": "5",
+              "text": "5 more would give each one more. 43 ÷ 6 = 7 R 1: each gets 7, and 1 are left over."
+            }
+          ],
+          "right": "1. 43 ÷ 6 = 7 R 1: each gets 7, and 1 are left over.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "52 children go on a trip. Each van holds 5 children. How many vans are needed to take all the children?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "One too many. 52 ÷ 5 = 10 R 2: 10 groups of 5 and 2 left over. The 2 left over need one more, so 11."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too many. 52 ÷ 5 = 10 R 2: 10 groups of 5 and 2 left over. The 2 left over need one more, so 11."
+            },
+            {
+              "option": "14",
+              "text": "That is 3 too many. 52 ÷ 5 = 10 R 2: 10 groups of 5 and 2 left over. The 2 left over need one more, so 11."
+            }
+          ],
+          "right": "11. 52 ÷ 5 = 10 R 2: 10 groups of 5 and 2 left over. The 2 left over need one more, so 11.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "61 children go on a trip. Each van holds 7 children. The vans are filled one by one. How many more children could ride in the last van?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 children are in the last van. 61 ÷ 7 = 8 R 5: 8 full vans, and 5 children in the last van. It holds 7, so 7 − 5 = 2 more could ride."
+            },
+            {
+              "option": "8",
+              "text": "8 is how many full vans there are. 61 ÷ 7 = 8 R 5: 8 full vans, and 5 children in the last van. It holds 7, so 7 − 5 = 2 more could ride."
+            },
+            {
+              "option": "7",
+              "text": "7 is all the seats of a van. 61 ÷ 7 = 8 R 5: 8 full vans, and 5 children in the last van. It holds 7, so 7 − 5 = 2 more could ride."
+            }
+          ],
+          "right": "2. 61 ÷ 7 = 8 R 5: 8 full vans, and 5 children in the last van. It holds 7, so 7 − 5 = 2 more could ride.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "34 children go rowing. Each boat holds 5 children. Each boat costs 9 dollars. How many dollars do the boats cost?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "6 boats leave 4 children behind. 34 ÷ 5 = 6 R 4, so 7 boats are needed for everyone. 7 × 9 = 63."
+            },
+            {
+              "option": "16",
+              "text": "Multiply the boats by the cost of each. 34 ÷ 5 = 6 R 4, so 7 boats are needed for everyone. 7 × 9 = 63."
+            },
+            {
+              "option": "72",
+              "text": "That pays for one boat too many. 34 ÷ 5 = 6 R 4, so 7 boats are needed for everyone. 7 × 9 = 63."
+            }
+          ],
+          "right": "63. 34 ÷ 5 = 6 R 4, so 7 boats are needed for everyone. 7 × 9 = 63.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

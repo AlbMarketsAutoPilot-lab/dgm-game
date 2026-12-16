@@ -1,0 +1,152 @@
+{
+  "id": "g3-9.2.5",
+  "number": "9.2.5",
+  "name": "Add two numbers up to three digits",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add three-digit numbers",
+      "text": "Line up the places, add the ones, the tens and the hundreds, and carry each new ten and hundred. A two-digit number goes under the tens and the ones, not under the hundreds. To compare sums or check one, work each one out."
+    },
+    {
+      "heading": "Example",
+      "text": "3456 and 78: 6 and 8 make 14, carry 1; 5, 7 and 1 make 13, carry 1; 4 and 1 make 5: 3534, not 4236."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the sum of 527 and 98.",
+          "answer": "625",
+          "wrong": [
+            {
+              "option": "615",
+              "text": "The new ten from the ones was not carried. Ones: 7 + 8 = 15: write 5, carry 1 ten. Tens: 2 + 9 + 1 = 12: write 2, carry 1 hundred. Hundreds: 5 + 1 = 6. The sum is 625."
+            },
+            {
+              "option": "635",
+              "text": "One ten too many. Ones: 7 + 8 = 15: write 5, carry 1 ten. Tens: 2 + 9 + 1 = 12: write 2, carry 1 hundred. Hundreds: 5 + 1 = 6. The sum is 625."
+            },
+            {
+              "option": "725",
+              "text": "One hundred too many. Ones: 7 + 8 = 15: write 5, carry 1 ten. Tens: 2 + 9 + 1 = 12: write 2, carry 1 hundred. Hundreds: 5 + 1 = 6. The sum is 625."
+            }
+          ],
+          "right": "625. Ones: 7 + 8 = 15: write 5, carry 1 ten. Tens: 2 + 9 + 1 = 12: write 2, carry 1 hundred. Hundreds: 5 + 1 = 6. The sum is 625.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number sentence is true?",
+          "answer": "496 + 164 = 660",
+          "wrong": [
+            {
+              "option": "144 + 448 = 582",
+              "text": "144 + 448 = 592, not 582."
+            },
+            {
+              "option": "343 + 273 = 516",
+              "text": "343 + 273 = 616, not 516."
+            },
+            {
+              "option": "319 + 149 = 458",
+              "text": "319 + 149 = 468, not 458."
+            }
+          ],
+          "right": "496 + 164 = 660. Ones: 6 + 4 = 10: write 0, carry 1 ten. Tens: 9 + 6 + 1 = 16: write 6, carry 1 hundred. Hundreds: 4 + 1 + 1 = 6. The sum is 660."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the sum of 325 and 645.",
+          "answer": "970",
+          "wrong": [
+            {
+              "option": "960",
+              "text": "The new ten from the ones was not carried. Ones: 5 + 5 = 10: write 0, carry 1 ten. Tens: 2 + 4 + 1 = 7. Hundreds: 3 + 6 = 9. The sum is 970."
+            },
+            {
+              "option": "980",
+              "text": "One ten too many. Ones: 5 + 5 = 10: write 0, carry 1 ten. Tens: 2 + 4 + 1 = 7. Hundreds: 3 + 6 = 9. The sum is 970."
+            },
+            {
+              "option": "971",
+              "text": "Too many by 1. Ones: 5 + 5 = 10: write 0, carry 1 ten. Tens: 2 + 4 + 1 = 7. Hundreds: 3 + 6 = 9. The sum is 970."
+            }
+          ],
+          "right": "970. Ones: 5 + 5 = 10: write 0, carry 1 ten. Tens: 2 + 4 + 1 = 7. Hundreds: 3 + 6 = 9. The sum is 970.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is the greatest?",
+          "answer": "236 + 729",
+          "wrong": [
+            {
+              "option": "438 + 171",
+              "text": "438 + 171 = 609, less than 965. The sums are 438 + 171 = 609, 236 + 729 = 965, 379 + 533 = 912, 245 + 275 = 520. The greatest is 965."
+            },
+            {
+              "option": "379 + 533",
+              "text": "379 + 533 = 912, less than 965. The sums are 438 + 171 = 609, 236 + 729 = 965, 379 + 533 = 912, 245 + 275 = 520. The greatest is 965."
+            },
+            {
+              "option": "245 + 275",
+              "text": "245 + 275 = 520, less than 965. The sums are 438 + 171 = 609, 236 + 729 = 965, 379 + 533 = 912, 245 + 275 = 520. The greatest is 965."
+            }
+          ],
+          "right": "236 + 729. The sums are 438 + 171 = 609, 236 + 729 = 965, 379 + 533 = 912, 245 + 275 = 520. The greatest is 965."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the sum of 678 and 298.",
+          "answer": "976",
+          "wrong": [
+            {
+              "option": "966",
+              "text": "The new ten from the ones was not carried. Ones: 8 + 8 = 16: write 6, carry 1 ten. Tens: 7 + 9 + 1 = 17: write 7, carry 1 hundred. Hundreds: 6 + 2 + 1 = 9. The sum is 976."
+            },
+            {
+              "option": "986",
+              "text": "One ten too many. Ones: 8 + 8 = 16: write 6, carry 1 ten. Tens: 7 + 9 + 1 = 17: write 7, carry 1 hundred. Hundreds: 6 + 2 + 1 = 9. The sum is 976."
+            },
+            {
+              "option": "977",
+              "text": "Too many by 1. Ones: 8 + 8 = 16: write 6, carry 1 ten. Tens: 7 + 9 + 1 = 17: write 7, carry 1 hundred. Hundreds: 6 + 2 + 1 = 9. The sum is 976."
+            }
+          ],
+          "right": "976. Ones: 8 + 8 = 16: write 6, carry 1 ten. Tens: 7 + 9 + 1 = 17: write 7, carry 1 hundred. Hundreds: 6 + 2 + 1 = 9. The sum is 976.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number sentence is true?",
+          "answer": "531 + 195 = 726",
+          "wrong": [
+            {
+              "option": "349 + 425 = 764",
+              "text": "349 + 425 = 774, not 764."
+            },
+            {
+              "option": "724 + 137 = 851",
+              "text": "724 + 137 = 861, not 851."
+            },
+            {
+              "option": "567 + 272 = 739",
+              "text": "567 + 272 = 839, not 739."
+            }
+          ],
+          "right": "531 + 195 = 726. Ones: 1 + 5 = 6. Tens: 3 + 9 = 12: write 2, carry 1 hundred. Hundreds: 5 + 1 + 1 = 7. The sum is 726."
+        }
+      ]
+    }
+  ]
+}

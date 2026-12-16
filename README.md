@@ -35,6 +35,6 @@ two pages that ship with it (they also open offline) and are published with the 
 | Copyright | `public/copyright.html` | https://albmarketsautopilot-lab.github.io/dgm-game/copyright.html |
 | Privacy Policy | `public/privacy.html` | https://albmarketsautopilot-lab.github.io/dgm-game/privacy.html |
 
-Third-party material (the font, the CC0 sounds, a small piece of build-tool code) and its licences:
+Third-party material (the font, the CC0 sounds, a small piece of build-tool code) and its licenses:
 `public/licenses/third-party.txt`. `test/legal.test.ts` keeps them in step with the game: every sound credited, and
 every kind of data the game saves on the device named in the privacy policy.

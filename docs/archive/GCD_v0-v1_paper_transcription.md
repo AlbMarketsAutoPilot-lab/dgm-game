@@ -11,14 +11,14 @@
 ## 1. Vision
 
 A digital version of a family board game drawn by hand on paper by a parent and their daughter.
-It keeps the look and spirit of the original: off-white paper, purple-ink tiles, crayon-coloured special squares, ladders, snakes and little hand-written stories ("Forgot keys again!!!", "You won lottery, go to bank").
+It keeps the look and spirit of the original: off-white paper, purple-ink tiles, crayon-colored special squares, ladders, snakes and little hand-written stories ("Forgot keys again!!!", "You won lottery, go to bank").
 
 ## 2. Hard conditions
 
 | # | Condition | What it means for the design |
 |---|-----------|------------------------------|
 | C1 | **Cost 0, always** | Free tools only. No paid hosting, no paid APIs, no ads, no in-app purchases, no accounts/servers. Runs fully offline in the browser. |
-| C2 | **For all ages, as inclusive as possible** | Large touch targets, readable font, colour **plus** shape/icon on every special tile and token, optional read-aloud of tile texts, reduced-motion option, no reading required to play (icons + audio), no violence, no timers that pressure players. |
+| C2 | **For all ages, as inclusive as possible** | Large touch targets, readable font, color **plus** shape/icon on every special tile and token, optional read-aloud of tile texts, reduced-motion option, no reading required to play (icons + audio), no violence, no timers that pressure players. |
 
 ## 3. Platforms
 
@@ -28,7 +28,7 @@ It keeps the look and spirit of the original: off-white paper, purple-ink tiles,
 ## 4. Components (from photo 22)
 
 - **1 standard six-sided die** (1–6).
-- **Player tokens = buttons**: black, yellow, light-blue flower-shaped, white. → 4 players. Digital tokens will be colourful buttons with different shapes/holes so they are distinguishable without colour.
+- **Player tokens = buttons**: black, yellow, light-blue flower-shaped, white. → 4 players. Digital tokens will be colorful buttons with different shapes/holes so they are distinguishable without color.
 
 ## 5. Core game loop (confirmed from board)
 
@@ -43,10 +43,10 @@ Details not written on the board (exact roll for END, capturing, extra throw on 
 ## 6. Tile catalogue (all special tiles)
 
 Every tile 1–202 that is **not** listed below is a normal tile with no rule.
-Colour = crayon colour on the paper. Source = photo number(s) where the text is readable.
+Color = crayon color on the paper. Source = photo number(s) where the text is readable.
 ✅ = text clearly readable · ⚠️ = needs confirmation (see §10).
 
-| Tile | Colour | Text on board (as written) | Effect (literal) | Target | Status | Source |
+| Tile | Color | Text on board (as written) | Effect (literal) | Target | Status | Source |
 |---|---|---|---|---|---|---|
 | Start | – | "You need 6" | Need a 6 to leave Start | – | ✅ | 7, 12 |
 | 5 | teal | "Skip 1 turn" | Skip 1 turn | – | ✅ | 7, 11 |
@@ -54,11 +54,11 @@ Colour = crayon colour on the paper. Source = photo number(s) where the text is 
 | 15 | light blue | "Next time advance just 1 square" | Next turn move only 1 square | – | ✅ | 6, 8 |
 | 20 | blue | "Go to 33" | Jump to 33 | 33 | ✅ | 6, 8 |
 | 25 | yellow-green | "Skip a turn" | Skip 1 turn | – | ✅ | 8 |
-| 30 | grey-brown | "PRISON — Get out with 6" | Prison; leave only with a 6 | – | ✅ | 9, 11 |
+| 30 | gray-brown | "PRISON — Get out with 6" | Prison; leave only with a 6 | – | ✅ | 9, 11 |
 | 35 | yellow | "Go to 66" | Jump to 66 | 66 | ⚠️ Q3 | 10, 11 |
 | 40 | red | "Go upstairs" + ladder | Ladder | 103 | ✅ | 10, 11 |
-| 45 | grey | "Throw two times" | Throw two times | – | ⚠️ Q17 | 1, 10 |
-| 50 | grey-purple | "HOSPITAL — Stay here 3 night (times)" | Stay 3 turns | – | ⚠️ Q11 | 1, 11 |
+| 45 | gray | "Throw two times" | Throw two times | – | ⚠️ Q17 | 1, 10 |
+| 50 | gray-purple | "HOSPITAL — Stay here 3 night (times)" | Stay 3 turns | – | ⚠️ Q11 | 1, 11 |
 | 55 | purple | "Fly to Airport 71" | Jump to 71 | 71 | ✅ | 11, 15 |
 | 60 | orange | "You can skip a punishment" | Receive **Skip Punishment** card | – | ⚠️ Q5 | 11, 15, 24 |
 | 65 | orange-red | "Go to nearest reward and do it" | Move to nearest reward tile, apply it | nearest reward | ⚠️ Q6 | 11, 12, 24 |
@@ -78,7 +78,7 @@ Colour = crayon colour on the paper. Source = photo number(s) where the text is 
 | 118 | green | "Advance to 124" | Jump to 124 | 124 | ✅ | 11, 15, 24 |
 | 123 | teal | "Throw 3 times in a row and move at the total of all throws" | Roll 3×, move the sum | – | ⚠️ Q16 | 15, 24 |
 | 128 | purple | "Go to nearest punishment and do it" | Move to nearest punishment tile, apply it | nearest punishment | ⚠️ Q6 | 7, 12 |
-| 133 | orange | "Your hotel reservation is cancelled. Go to 109" | Jump back to 109 | 109 | ✅ | 7, 12 |
+| 133 | orange | "Your hotel reservation is canceled. Go to 109" | Jump back to 109 | 109 | ✅ | 7, 12 |
 | 135 | – | "HOTEL" | Label only | – | ✅ | 6, 12 |
 | 138 | orange | "Follow the snake" | Snake (goes **forward**) | 195 | ✅ | 6, 18, 25 |
 | 143 | yellow | "The other players double what they throw!" | Other players' throws ×2 | – | ⚠️ Q7 | 6, 25 |
@@ -88,7 +88,7 @@ Colour = crayon colour on the paper. Source = photo number(s) where the text is 
 | 163 | yellow | "Throw one more time!!" | Extra throw | – | ✅ | 14, 23 |
 | 168 | pink | "You are invited to a party. Go to 179" | Jump to Party | 179 | ✅ | 12, 18 |
 | 173 | blue | "Got new car. Go fast to work 184" | Jump to Work | 184 | ✅ | 12, 18 |
-| 178 | grey | "You forgot invitation. Go back to 16?" (last digit overwritten) | Jump back | 167 or 168 | ⚠️ Q2 | 6, 25 |
+| 178 | gray | "You forgot invitation. Go back to 16?" (last digit overwritten) | Jump back | 167 or 168 | ⚠️ Q2 | 6, 25 |
 | 179 | – | "PARTY" (stars) | Label only | – | ✅ | 6, 18 |
 | 183 | brown | "Car was stolen! Go to police 97 — No prison" | Jump to 97, **without** the prison effect | 97 | ⚠️ Q19 | 3, 9 |
 | 184 | – | "WORK" | Label only | – | ✅ | 3, 9 |
@@ -130,9 +130,9 @@ Transcribed from the paper cards. All upside-down in the photos; read as best as
 
 ### 8.1 Look & feel
 - Off-white textured paper background, fold lines, purple ink tile borders with slightly wobbly hand-drawn corners.
-- Special tiles filled with crayon-style hatching in their real colours (§6).
+- Special tiles filled with crayon-style hatching in their real colors (§6).
 - Ladders and snakes drawn as on paper (the 138 snake is orange/purple, the 158 snake blue/purple, the 202 snake dark blue line).
-- Tokens: four colourful buttons (black, yellow, light-blue flower, white) — each with a distinct shape/hole pattern.
+- Tokens: four colorful buttons (black, yellow, light-blue flower, white) — each with a distinct shape/hole pattern.
 - Board layout follows the paper path (§8.4) so it feels like the real board.
 
 ### 8.2 Required features (from the brief)

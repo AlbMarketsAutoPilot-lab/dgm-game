@@ -1,0 +1,150 @@
+{
+  "id": "g3-14.2.2",
+  "number": "14.2.2",
+  "name": "Find the elapsed time: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Elapsed time stories",
+      "text": "In a story, find the start time and the end time, then find the time between them. Inside one hour, take the start minutes from the end minutes. Across the hour, count up to the next o'clock, then add the minutes after it. For hours and minutes, count the hours first, then the minutes. To compare two times, find each one, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "A nap starts at 12:41 and ends at 1:06: 19 minutes to one o'clock and 6 more, so 25 minutes. A walk from 12:03 to 12:31 is 28 minutes, 3 more than the nap."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The lantern show begins at 4:21 and ends at 4:51. How long does the show last?",
+          "answer": "30 minutes",
+          "wrong": [
+            {
+              "option": "51 minutes",
+              "text": "51 is only the minutes of the end time: take away the start minutes. From 4:21 to 4:51: 51 − 21 = 30 minutes."
+            },
+            {
+              "option": "1 hour 12 minutes",
+              "text": "Adding the minutes does not find the time between them. From 4:21 to 4:51: 51 − 21 = 30 minutes."
+            },
+            {
+              "option": "35 minutes",
+              "text": "Count the minutes again. From 4:21 to 4:51: 51 − 21 = 30 minutes."
+            }
+          ],
+          "right": "30 minutes. From 4:21 to 4:51: 51 − 21 = 30 minutes."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The lantern show begins at 6:18 and ends at 6:34. How long does the show last?",
+          "answer": "16 minutes",
+          "wrong": [
+            {
+              "option": "34 minutes",
+              "text": "34 is only the minutes of the end time: take away the start minutes. From 6:18 to 6:34: 34 − 18 = 16 minutes."
+            },
+            {
+              "option": "52 minutes",
+              "text": "Adding the minutes does not find the time between them. From 6:18 to 6:34: 34 − 18 = 16 minutes."
+            },
+            {
+              "option": "21 minutes",
+              "text": "Count the minutes again. From 6:18 to 6:34: 34 − 18 = 16 minutes."
+            }
+          ],
+          "right": "16 minutes. From 6:18 to 6:34: 34 − 18 = 16 minutes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The boat leaves the dock at 1:42 and reaches the island at 2:20. How long is the trip?",
+          "answer": "38 minutes",
+          "wrong": [
+            {
+              "option": "1 hour 18 minutes",
+              "text": "Time is not counted in hundreds: an hour has 60 minutes, not 100. From 1:42 to 2:00 is 18 minutes, then 20 more: 18 + 20 = 38 minutes."
+            },
+            {
+              "option": "18 minutes",
+              "text": "That only reaches 2:00; add the 20 minutes after it. From 1:42 to 2:00 is 18 minutes, then 20 more: 18 + 20 = 38 minutes."
+            },
+            {
+              "option": "20 minutes",
+              "text": "That is only the minutes after 2:00. From 1:42 to 2:00 is 18 minutes, then 20 more: 18 + 20 = 38 minutes."
+            }
+          ],
+          "right": "38 minutes. From 1:42 to 2:00 is 18 minutes, then 20 more: 18 + 20 = 38 minutes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The boat leaves the dock at 3:48 and reaches the island at 4:24. How long is the trip?",
+          "answer": "36 minutes",
+          "wrong": [
+            {
+              "option": "1 hour 16 minutes",
+              "text": "Time is not counted in hundreds: an hour has 60 minutes, not 100. From 3:48 to 4:00 is 12 minutes, then 24 more: 12 + 24 = 36 minutes."
+            },
+            {
+              "option": "12 minutes",
+              "text": "That only reaches 4:00; add the 24 minutes after it. From 3:48 to 4:00 is 12 minutes, then 24 more: 12 + 24 = 36 minutes."
+            },
+            {
+              "option": "24 minutes",
+              "text": "That is only the minutes after 4:00. From 3:48 to 4:00 is 12 minutes, then 24 more: 12 + 24 = 36 minutes."
+            }
+          ],
+          "right": "36 minutes. From 3:48 to 4:00 is 12 minutes, then 24 more: 12 + 24 = 36 minutes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The boat leaves the dock at 9:29 a.m. and reaches the island at 11:58 a.m. How long is the trip?",
+          "answer": "2 hours 29 minutes",
+          "wrong": [
+            {
+              "option": "3 hours 29 minutes",
+              "text": "That is one hour too many: 9:29 a.m. and 3 hours 29 minutes is 12:58 p.m. Count the hours first: 9:29 a.m. and 2 hours is 11:29 a.m. Then the minutes: from 11:29 a.m. to 11:58 a.m. is 29 minutes. So 2 hours 29 minutes."
+            },
+            {
+              "option": "1 hour 29 minutes",
+              "text": "That is one hour too few: 9:29 a.m. and 1 hour 29 minutes is only 10:58 a.m. Count the hours first: 9:29 a.m. and 2 hours is 11:29 a.m. Then the minutes: from 11:29 a.m. to 11:58 a.m. is 29 minutes. So 2 hours 29 minutes."
+            },
+            {
+              "option": "2 hours 39 minutes",
+              "text": "That is 10 minutes too long. Count the hours first: 9:29 a.m. and 2 hours is 11:29 a.m. Then the minutes: from 11:29 a.m. to 11:58 a.m. is 29 minutes. So 2 hours 29 minutes."
+            }
+          ],
+          "right": "2 hours 29 minutes. Count the hours first: 9:29 a.m. and 2 hours is 11:29 a.m. Then the minutes: from 11:29 a.m. to 11:58 a.m. is 29 minutes. So 2 hours 29 minutes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana reads from 1:08 to 1:29. Kai reads from 3:09 to 3:36. How many more minutes does Kai read than Ana?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too few. Ana reads 29 − 8 = 21 minutes and Kai reads 36 − 9 = 27 minutes; 27 − 21 = 6."
+            },
+            {
+              "option": "27",
+              "text": "27 minutes is how long Kai reads; find how many more than Ana. Ana reads 29 − 8 = 21 minutes and Kai reads 36 − 9 = 27 minutes; 27 − 21 = 6."
+            },
+            {
+              "option": "21",
+              "text": "21 minutes is how long Ana reads. Ana reads 29 − 8 = 21 minutes and Kai reads 36 − 9 = 27 minutes; 27 − 21 = 6."
+            }
+          ],
+          "right": "6. Ana reads 29 − 8 = 21 minutes and Kai reads 36 − 9 = 27 minutes; 27 − 21 = 6.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

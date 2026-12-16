@@ -1,10 +1,10 @@
-// Colours of the paper board (GCD §14, P6): off-white paper, purple ink, crayon-coloured event squares.
+// Colors of the paper board (GCD §14, P6): off-white paper, purple ink, crayon-colored event squares.
 
 export const INK = "#4b2377"; // purple ink: tile borders, numbers, icons
 export const INK_SOFT = "rgba(75, 35, 119, 0.55)";
 export const PAPER = "#f7f1e3";
 export const PAPER_DARK = "#e9dfc8";
-export const REWARD = "#2e8b3e"; // marker of a good square (with an up shape, not colour alone)
+export const REWARD = "#2e8b3e"; // marker of a good square (with an up shape, not color alone)
 export const PUNISH = "#c0392b"; // marker of a bad square (with a down shape)
 export const SWAP = "#2f6fc4"; // Step I (owner, 25 Nov 2026): the Swap Market's blue, with a ◆ shape
 
@@ -18,5 +18,5 @@ export const AREA_WASH = [
   "rgba(200, 120, 170, 0.13)", // Big City
 ];
 
-/** The colour of a v3 square's kind: green ▲ reward, red ▼ punishment, blue ◆ the Swap Market. */
-export const catColour = (cat: "R" | "P" | "S"): string => (cat === "R" ? REWARD : cat === "P" ? PUNISH : SWAP);
+/** The color of a v3 square's kind: green ▲ reward, red ▼ punishment, blue ◆ the Swap Market. */
+export const catColor = (cat: "R" | "P" | "S"): string => (cat === "R" ? REWARD : cat === "P" ? PUNISH : SWAP);

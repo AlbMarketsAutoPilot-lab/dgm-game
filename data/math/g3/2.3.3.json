@@ -1,0 +1,151 @@
+{
+  "id": "g3-2.3.3",
+  "number": "2.3.3",
+  "name": "Multiply by 0 or 1: complete the sentence",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Completing sentences with 0 and 1",
+      "text": "A number times 1 is the same number: groups of 1 thing hold as many things as there are groups. A number times 0 is 0: groups with nothing in them hold nothing. To complete a sentence, try which number makes it true. A blank in a story is a number of things. Give the reason with groups: groups of 1, or groups of 0."
+    },
+    {
+      "heading": "Example",
+      "text": "300 × 1 is **300**, because 300 groups of 1 make 300. 300 × 0 is **zero**, because 300 groups of 0 hold nothing."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words complete the sentence? 66 × 1 = 66, so any number times 1 is ___.",
+          "answer": "the same number",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "Times 0 gives 0, not times 1. 66 × 1 = 66: times 1, the number stays the same."
+            },
+            {
+              "option": "1",
+              "text": "66 × 1 is 66, not 1. 66 × 1 = 66: times 1, the number stays the same."
+            },
+            {
+              "option": "1 more than the number",
+              "text": "Times 1 does not add 1. 66 × 1 = 66: times 1, the number stays the same."
+            }
+          ],
+          "right": "the same number. 66 × 1 = 66: times 1, the number stays the same."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words complete the sentence? 11 × 0 = 0, so any number times 0 is ___.",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "the same number",
+              "text": "That is times 1. 11 × 0 = 0: groups of nothing hold nothing."
+            },
+            {
+              "option": "1",
+              "text": "11 × 0 is 0, not 1. 11 × 0 = 0: groups of nothing hold nothing."
+            },
+            {
+              "option": "1 less than the number",
+              "text": "Times 0 does not take 1 away. 11 × 0 = 0: groups of nothing hold nothing."
+            }
+          ],
+          "right": "0. 11 × 0 = 0: groups of nothing hold nothing."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the sentence: ___ × 57 = 0",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 × 57 = 0 is not true. Only 0 groups make 0: 0 × 57 = 0."
+            },
+            {
+              "option": "57",
+              "text": "57 × 57 = 0 is not true. Only 0 groups make 0: 0 × 57 = 0."
+            },
+            {
+              "option": "2",
+              "text": "2 × 57 = 0 is not true. Only 0 groups make 0: 0 × 57 = 0."
+            }
+          ],
+          "right": "0. Only 0 groups make 0: 0 × 57 = 0.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 5 boxes with 1 marble in each. Complete the sentence: 5 × 1 = ___ marbles.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Each box has 1, but there are 5 boxes. 5 boxes with 1 marble each: 5 groups of 1 are 5 marbles."
+            },
+            {
+              "option": "0",
+              "text": "The boxes are not empty. 5 boxes with 1 marble each: 5 groups of 1 are 5 marbles."
+            },
+            {
+              "option": "6",
+              "text": "Times 1 does not add 1. 5 boxes with 1 marble each: 5 groups of 1 are 5 marbles."
+            }
+          ],
+          "right": "5. 5 boxes with 1 marble each: 5 groups of 1 are 5 marbles.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 8 empty jars and 5 jars with 1 cookie in each. Complete the sentence: the empty jars hold 8 × 0 = ___ cookies, and the other jars hold 5 × 1 = ___ cookies.",
+          "answer": "0 and 5",
+          "wrong": [
+            {
+              "option": "8 and 5",
+              "text": "Empty jars hold 0 cookies, not 8. 8 groups of 0 are 0; 5 groups of 1 are 5."
+            },
+            {
+              "option": "0 and 1",
+              "text": "5 jars hold 1 each: 5 cookies, not 1. 8 groups of 0 are 0; 5 groups of 1 are 5."
+            },
+            {
+              "option": "5 and 0",
+              "text": "The empty jars hold 0, and the others hold 5. 8 groups of 0 are 0; 5 groups of 1 are 5."
+            }
+          ],
+          "right": "0 and 5. 8 groups of 0 are 0; 5 groups of 1 are 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Complete the sentence: 10 × 1 = 10 because ___.",
+          "answer": "10 groups of 1 make 10",
+          "wrong": [
+            {
+              "option": "10 groups of 0 have nothing in them",
+              "text": "That tells why 10 × 0 = 0. Times 1 means groups of 1."
+            },
+            {
+              "option": "1 is added to 10",
+              "text": "That makes 11. 10 × 1 means 10 groups of 1."
+            },
+            {
+              "option": "1 is taken away from 10",
+              "text": "That makes 9. 10 × 1 means 10 groups of 1."
+            }
+          ],
+          "right": "10 groups of 1 make 10. 10 × 1 is 10 groups of 1."
+        }
+      ]
+    }
+  ]
+}

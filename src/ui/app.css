@@ -1,4 +1,4 @@
-/* Don't Get Mad! — app styles. Paper, purple ink, crayon colours (GCD §14, P6). */
+/* Don't Get Mad! — app styles. Paper, purple ink, crayon colors (GCD §14, P6). */
 :root {
   --paper: #f7f1e3;
   --paper-2: #efe5cf;
@@ -67,7 +67,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 /* Players: round avatars with their lanterns and cards (tap for details) */
 .players { grid-area: players; display: flex; justify-content: center; gap: .625rem; padding: .375rem .5rem; background: var(--ink); }
 @media (orientation: landscape) { .players { flex-direction: column; justify-content: center; padding: .5rem 1rem .5rem .75rem; } }
-/* The bar: Leave in its own slot (never under an avatar), the avatars centred and shrinking on narrow phones */
+/* The bar: Leave in its own slot (never under an avatar), the avatars centered and shrinking on narrow phones */
 .players { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 3rem; grid-template-areas: "leave avs ."; align-items: center; }
 .avs { grid-area: avs; display: flex; justify-content: center; gap: clamp(.375rem, 2.5vw, .625rem); min-width: 0; padding: .375rem 0; }
 @media (orientation: landscape) {
@@ -187,7 +187,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .hud .who > div { min-width: 0; }
 /* The hand: the Bonus card slot (Step I); it glows when held and can be tapped */
 .hand { display: flex; gap: .5rem; margin-left: auto; }
-/* The card in hand: the Bonus card's face; grey until held, glowing when held */
+/* The card in hand: the Bonus card's face; gray until held, glowing when held */
 .gcard {
   position: relative; width: clamp(2.5rem, 12vw, 3.625rem); height: auto; aspect-ratio: 58 / 81; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: .5625rem;
   background: none; box-shadow: none; filter: grayscale(1); opacity: .45;
@@ -542,8 +542,8 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .records .r-gsoon .lantern-row { max-width: 17rem; margin: 0 auto .5rem; } .records .r-gsoon p { margin: 0; font-size: 1.3rem; }
 @media (max-width: 360px) { .records .r-gnav { gap: .5rem; } .records .r-gname { min-width: 0; font-size: 1.6rem; } }
 @media (max-height: 420px) { .records .r-gnav { margin-top: .5rem; } .records .r-gname { font-size: 1.6rem; } .records .r-arrow { width: 2.75rem; height: 2.75rem; } }
-/* "Practise this chapter": a link, not a big button */
-.records .r-practise { background: none; border: 0; box-shadow: none; padding: .25rem .5rem; min-height: 2.75rem; font-size: 1.2rem; text-decoration: underline; text-underline-offset: .2em; }
+/* "Practice this chapter": a link, not a big button */
+.records .r-practice { background: none; border: 0; box-shadow: none; padding: .25rem .5rem; min-height: 2.75rem; font-size: 1.2rem; text-decoration: underline; text-underline-offset: .2em; }
 @media (max-width: 640px) { .records .r-dtop { grid-template-columns: minmax(0, 1fr); } .records .r-sum { width: min(100%, 22rem); margin: 0 auto; box-sizing: border-box; } }
 @media (max-height: 420px) {
   .records .r-dtop { margin-top: .5rem; } .records .r-sum { padding: .5rem .75rem; } .records .r-sum .lantern-row { max-width: 12rem; }
@@ -610,7 +610,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 
 /* Mr. Lin's panel: over the zoomed square, the die and the action area (the lower panel on phones held upright).
    A deep ink frame with a gold edge, so it never looks like a notification. */
-.gp-back { position: absolute; inset: 0; z-index: 4; background: var(--table); } /* the same colour as around the board (owner, 26 Nov 2026) */
+.gp-back { position: absolute; inset: 0; z-index: 4; background: var(--table); } /* the same color as around the board (owner, 26 Nov 2026) */
 .guide-panel {
   position: absolute; inset: .625rem; display: flex; flex-direction: column; min-height: 0;
   background: var(--paper); color: var(--ink); border: .3125rem solid var(--ink); border-radius: 1.25rem;
@@ -653,7 +653,7 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
   gap: .25em; padding: .25em .5em; border-radius: .875rem; text-align: center; overflow: hidden; overflow-wrap: anywhere;
   background: #fffdf6; border: .1875rem solid var(--ink); border-top: .5rem solid var(--who, var(--ink)); box-shadow: 0 .25rem .75rem rgba(43, 18, 72, .3);
   font-size: clamp(.75rem, min(10cqw, 14cqh), 2.6rem); line-height: 1.15; }
-/* a small square: the words only (the top edge keeps the player's colour) */
+/* a small square: the words only (the top edge keeps the player's color) */
 @container (max-height: 9rem) { .notes .note .tok { display: none; } }
 .notes .note .tok { width: 1.5em; height: 1.5em; flex: 0 0 auto; }
 .notes .note.good { background: #eef6e8; } .notes .note.bad { background: #fbece6; }
@@ -771,6 +771,13 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .gp-field input { font: inherit; font-size: 1.35rem; color: var(--ink); background: #fffdf6; padding: .375rem .75rem; min-height: 2.75rem; width: 100%;
   box-sizing: border-box; border: .1875rem solid var(--ink); border-radius: .75rem; box-shadow: inset 0 .1875rem 0 rgba(75, 35, 119, .12); }
 .gp-field input:focus { outline: .1875rem solid #f2c230; outline-offset: .0625rem; }
+/* "Don't show this again" (owner, 16 Dec 2026): the start screen's check mark, in Mr. Lin's panel */
+.gp-tick { display: flex; align-items: center; gap: .5rem; margin: .625rem 0 0; font-size: 1.1rem; cursor: pointer; }
+.gp-tick input { appearance: none; width: 1.5rem; height: 1.5rem; margin: 0; flex: 0 0 auto; cursor: pointer; display: grid; place-items: center;
+  background: #fffdf6; border: .1875rem solid var(--ink); border-radius: .375rem; }
+.gp-tick input:checked { background: var(--ink); }
+.gp-tick input:checked::after { content: ""; width: .4rem; height: .75rem; margin-top: -.2rem; border: solid #fff4c8; border-width: 0 .2rem .2rem 0; transform: rotate(45deg); }
+.gp-tick input:focus-visible { outline: .1875rem solid #f2c230; outline-offset: .125rem; }
 .gp-note { margin: .375rem 0 0; padding: .25rem .625rem; font-size: 1.05rem; line-height: 1.25; color: #9c2b20; background: #f6e0d8;
   border-left: .375rem solid var(--bad); border-radius: .5rem; }
 .gp-note[hidden] { display: none; }

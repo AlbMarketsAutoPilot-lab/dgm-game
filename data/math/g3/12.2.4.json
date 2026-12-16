@@ -1,0 +1,215 @@
+{
+  "id": "g3-12.2.4",
+  "number": "12.2.4",
+  "name": "Understand fractions: fraction bars",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fraction bars",
+      "text": "A fraction bar is 1 whole cut into equal parts. Each part is a unit fraction: in a bar of 5 parts, each is 1/5. 3 shaded parts are 1/5 + 1/5 + 1/5 = 3/5. The bottom number counts all the parts, shaded and white. Two bars of the same length: the one with fewer parts has bigger parts."
+    },
+    {
+      "heading": "Example",
+      "text": "A bar of 10 parts with 3 shaded: **3/10** shaded, 7/10 white; 7 more parts of 1/10 would fill it. 2/5 is more than 2/10 of the same bar."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar is 1 whole. What fraction of the bar is shaded?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "5/6",
+              "text": "That is the white part. The bar has 6 equal parts and 1 is shaded: 1/6."
+            },
+            {
+              "option": "1/5",
+              "text": "The bottom number counts all the parts. The bar has 6 equal parts and 1 is shaded: 1/6."
+            },
+            {
+              "option": "6/1",
+              "text": "The numbers are swapped. The bar has 6 equal parts and 1 is shaded: 1/6."
+            }
+          ],
+          "right": "1/6. The bar has 6 equal parts and 1 is shaded: 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 1
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more parts of 1/4 would make the whole bar shaded?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 are shaded already. The whole bar is 4 parts of 1/4; 3 are shaded, so 4 − 3 = 1 more."
+            },
+            {
+              "option": "4",
+              "text": "4 is the whole bar. The whole bar is 4 parts of 1/4; 3 are shaded, so 4 − 3 = 1 more."
+            },
+            {
+              "option": "7",
+              "text": "The whole bar is 4 parts of 1/4; 3 are shaded, so 4 − 3 = 1 more."
+            }
+          ],
+          "right": "1. The whole bar is 4 parts of 1/4; 3 are shaded, so 4 − 3 = 1 more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 3,
+                "lab": true
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar is 1 whole. What fraction of the bar is NOT shaded?",
+          "answer": "6/8",
+          "wrong": [
+            {
+              "option": "2/8",
+              "text": "That is the shaded part. 8 equal parts, 2 shaded, so 6 are white: 6/8."
+            },
+            {
+              "option": "6/2",
+              "text": "The bottom number counts all the parts. 8 equal parts, 2 shaded, so 6 are white: 6/8."
+            },
+            {
+              "option": "8/6",
+              "text": "The numbers are swapped. 8 equal parts, 2 shaded, so 6 are white: 6/8."
+            }
+          ],
+          "right": "6/8. 8 equal parts, 2 shaded, so 6 are white: 6/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 2
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum of unit fractions matches the shaded part of the bar?",
+          "answer": "1/6 + 1/6 + 1/6",
+          "wrong": [
+            {
+              "option": "1/6 + 1/6 + 1/6 + 1/6",
+              "text": "Count the shaded parts again. 3 parts are shaded and each is 1/6: 1/6 + 1/6 + 1/6."
+            },
+            {
+              "option": "1/6 + 1/6",
+              "text": "Count every shaded part. 3 parts are shaded and each is 1/6: 1/6 + 1/6 + 1/6."
+            },
+            {
+              "option": "1/3 + 1/3 + 1/3",
+              "text": "Each part is 1/6, not 1/3. 3 parts are shaded and each is 1/6: 1/6 + 1/6 + 1/6."
+            }
+          ],
+          "right": "1/6 + 1/6 + 1/6. 3 parts are shaded and each is 1/6: 1/6 + 1/6 + 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 3,
+                "lab": true
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai says the bar shows 5/8. What did Kai do?",
+          "answer": "Counted the white parts on top",
+          "wrong": [
+            {
+              "option": "Put the white parts at the bottom",
+              "text": "That gives 3/5, not 5/8. The bottom number counts all 8 parts; 3 are shaded: 3/8."
+            },
+            {
+              "option": "Swapped the top and bottom",
+              "text": "That gives 8/3, not 5/8. The bottom number counts all 8 parts; 3 are shaded: 3/8."
+            },
+            {
+              "option": "Nothing: the fraction is right",
+              "text": "That gives 3/8, not 5/8. The bottom number counts all 8 parts; 3 are shaded: 3/8."
+            }
+          ],
+          "right": "Counted the white parts on top. The bottom number counts all 8 parts; 3 are shaded: 3/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 3
+              }
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The two bars are the same length. 2 parts of each are shaded. Which bar has more shaded?",
+          "answer": "The bar of 6 parts",
+          "wrong": [
+            {
+              "option": "The bar of 8 parts",
+              "text": "More parts means smaller parts. Both bars are the same length. The bar cut into fewer parts has bigger parts, so 2/6 is more than 2/8."
+            },
+            {
+              "option": "Both the same: 2 parts each",
+              "text": "The parts are not the same size. Both bars are the same length. The bar cut into fewer parts has bigger parts, so 2/6 is more than 2/8."
+            },
+            {
+              "option": "The bar of 8 parts: more parts",
+              "text": "Compare the shaded lengths, not the number of parts. Both bars are the same length. The bar cut into fewer parts has bigger parts, so 2/6 is more than 2/8."
+            }
+          ],
+          "right": "The bar of 6 parts. Both bars are the same length. The bar cut into fewer parts has bigger parts, so 2/6 is more than 2/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 2
+              },
+              {
+                "n": 6,
+                "k": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

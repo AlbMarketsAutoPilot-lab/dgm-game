@@ -18,7 +18,7 @@ export const DEFAULTS = {
   handLimit: 2,        // max cards held
   policies: null,      // array of "casual" | "smart" per seat (default all casual)
   catchUp: 0,
-  bigJump: null,       // a jump of at least this many squares counts as a jackpot (forward) or a fall (back); default 10% of the board          // "Tailwind": the traveller alone in last place adds this to every throw
+  bigJump: null,       // a jump of at least this many squares counts as a jackpot (forward) or a fall (back); default 10% of the board          // "Tailwind": the traveler alone in last place adds this to every throw
 };
 
 // Normalise a v0 (paper) tile into the v1 effect vocabulary.

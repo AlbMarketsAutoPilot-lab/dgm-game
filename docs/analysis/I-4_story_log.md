@@ -11,7 +11,7 @@ Working log for step I-4 (`docs/prompts/I-4_journey_story.md`). Nothing here is 
 | Home Town | Start–19 | Start = your front door; the waiting stairs = the porch steps |
 | Countryside | 20–49 | Trap 30 (paper "prison") = **the Sticky Swamp** |
 | Forest | 50–81 | Airport 55 / 71 → Forest Station / Hill Station (a train ride); bonus card 60 |
-| River & Lake | 82–107 | 1st crossroads 82 (roads meet at 96); free pass 90; Bank 86 / 102 → Harbour |
+| River & Lake | 82–107 | 1st crossroads 82 (roads meet at 96); free pass 90; Bank 86 / 102 → Harbor |
 | Mountains | 108–137 | Hotel 109 / 135 → Mountain Lodge |
 | Seaside | 138–159 | Snake Leader 138 → 195 (the name "Snake Leader" stays: family heritage) |
 | Big City | 160–189 | 2nd crossroads 160 (roads meet at 180); Party 179 → the Fair; Work 184 → Central Station |
@@ -32,7 +32,7 @@ Working log for step I-4 (`docs/prompts/I-4_journey_story.md`). Nothing here is 
 
 **Owner (14 Oct 2026): ✅ approved, but asked for a grown-up version B for comparison** ("this text is not really for 18–34; an 18–34 story can appeal to kids, but not the other way round").
 
-Every effect is unchanged; the text only tells it. Colour follows the paper category (reward / punishment).
+Every effect is unchanged; the text only tells it. Color follows the paper category (reward / punishment).
 
 ### Event squares
 
@@ -55,7 +55,7 @@ Every effect is unchanged; the text only tells it. Colour follows the paper cate
 | 70 | Your flight is broken, go back to 55 | Train breakdown! Walk back to Forest Station. | broken train |
 | 75 | Change place with the player closest to END | Secret path! Swap places with the leader. | swap arrows |
 | 80 | Go downstairs (ladder) to hotel 135 | Cable car up to the Mountain Lodge! | cable car |
-| 85 | You won lottery, go to bank 102 | A fisher's boat sails you to the Harbour! | sailboat |
+| 85 | You won lottery, go to bank 102 | A fisher's boat sails you to the Harbor! | sailboat |
 | 90 | Free jail pass | Swamp boots! Once, the swamp can't hold you. | boots |
 | 95 | Robbery! Wait 1 turn here | Duck parade on the bridge! Wait one turn. | duck |
 | 97 | Police - go in prison | Slippery riverbank! Slide into the Sticky Swamp. | slide / mud |
@@ -68,7 +68,7 @@ Every effect is unchanged; the text only tells it. Colour follows the paper cate
 | 55 | Airport | Forest Station | station |
 | 71 | Airport | Hill Station | station |
 | 86 | Bank | River Pier | pier |
-| 102 | Bank | Harbour | anchor |
+| 102 | Bank | Harbor | anchor |
 
 ### Rule elements
 
@@ -110,10 +110,10 @@ Same squares, same effects, same names and icons as version A. Only the voice ch
 | 55 | Forest Station: take the train to Hill Station! | Forest Station. A train that's actually on time! |
 | 60 | A friend gives you a Bonus card! | A kind stranger slips you a Bonus card. |
 | 65 | Follow a butterfly to the next good square! | A local knows a shortcut: next good square! |
-| 70 | Train breakdown! Walk back to Forest Station. | Train cancelled. Of course. Back to Forest Station. |
+| 70 | Train breakdown! Walk back to Forest Station. | Train canceled. Of course. Back to Forest Station. |
 | 75 | Secret path! Swap places with the leader. | Plot twist! Swap places with the leader. |
 | 80 | Cable car up to the Mountain Lodge! | Cable car to the Mountain Lodge. Window seat! |
-| 85 | A fisher's boat sails you to the Harbour! | Free boat ride to the Harbour. Best day ever. |
+| 85 | A fisher's boat sails you to the Harbor! | Free boat ride to the Harbor. Best day ever. |
 | 90 | Swamp boots! Once, the swamp can't hold you. | Swamp boots. Mud? Never heard of it. |
 | 95 | Duck parade on the bridge! Wait one turn. | Ducks on the bridge. They're not moving. Wait one turn. |
 | 97 | Slippery riverbank! Slide into the Sticky Swamp. | Riverbank selfie. Slipped. Hello, Sticky Swamp. |
@@ -145,7 +145,7 @@ Same squares, same effects, same names and icons as version A. Only the voice ch
 | Free pass (90) | Swamp boots | **Bog boots** | Follows the trap's name |
 | Two roads | Easy Road · Wild Trail | **Main Road · the Shortcut** | Everyone knows a shortcut that went wrong; it says "risky but fast" without explanation |
 | Hotel 109 (paper: two hotels, 109 and 135) | Mountain Lodge | **Base Camp** (109) · **Mountain Lodge** (135) | Two separate places, foot and top of the mountain |
-| Kept | Lanterns, Fallen tree, Porch steps, stepping stones, Festival of Lights, Snake Leader, Bonus card, the stations, River Pier, Harbour, the Fair | — | Already work for adults |
+| Kept | Lanterns, Fallen tree, Porch steps, stepping stones, Festival of Lights, Snake Leader, Bonus card, the stations, River Pier, Harbor, the Fair | — | Already work for adults |
 
 Version B lines that change with the new names:
 
@@ -170,7 +170,7 @@ Version B lines that change with the new names:
 | 118 | Advance to 124 | Free ski lift. Every little helps. | ski lift |
 | 123 | Throw 3 times, move the total | Sledge run! Throw three times, add them all up. | sledge |
 | 128 | Go to nearest punishment and do it (→ 133) | You trust the map app again. Next bad square. | phone map |
-| 133 | Hotel reservation cancelled, go to 109 | Lodge booking? What booking? Back to Base Camp. | crossed-out bed |
+| 133 | Hotel reservation canceled, go to 109 | Lodge booking? What booking? Back to Base Camp. | crossed-out bed |
 | 138 | Follow the snake - become Snake Leader (→ 195) | A sea snake gives you a lift. Snake Leader! | snake with crown |
 | 143 | The other players double what they throw | Ice cream break. Everyone else doubles their next throw. | ice cream |
 | 148 | Go in prison again (→ 30, trap) | Wrong ferry. All the way back to the Bog. | ferry |

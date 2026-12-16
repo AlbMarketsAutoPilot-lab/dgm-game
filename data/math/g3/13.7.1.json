@@ -1,0 +1,214 @@
+{
+  "id": "g3-13.7.1",
+  "number": "13.7.1",
+  "name": "Graph fractions equivalent to 1 on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions equal to 1",
+      "text": "From 0 to 1, a number line cut into n equal spaces has n spaces. So 1 is n/n: all the parts of the whole. Count the spaces, not the ticks: there is one more tick than spaces."
+    },
+    {
+      "heading": "Example",
+      "text": "A line of fifths: 1 is 5 spaces from 0, so **1 = 5/5**. A line of tenths: 1 = 10/10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point shows 4/4?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is 1 space from 0. 4/4 is 4 spaces of 1/4 from 0: all of the first whole, at 1."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is 3 spaces from 0. 4/4 is 4 spaces of 1/4 from 0: all of the first whole, at 1."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is 5 spaces from 0. 4/4 is 4 spaces of 1/4 from 0: all of the first whole, at 1."
+            }
+          ],
+          "right": "Point C. 4/4 is 4 spaces of 1/4 from 0: all of the first whole, at 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 2,
+            "pts": [
+              [
+                1,
+                "A"
+              ],
+              [
+                3,
+                "B"
+              ],
+              [
+                4,
+                "C"
+              ],
+              [
+                5,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The red dot is at 1. Which fraction names it on this number line?",
+          "answer": "8/8",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "That is one space. From 0 to 1 is 8 spaces of 1/8: 1 = 8/8."
+            },
+            {
+              "option": "9/8",
+              "text": "Count the spaces, not the ticks. From 0 to 1 is 8 spaces of 1/8: 1 = 8/8."
+            },
+            {
+              "option": "7/8",
+              "text": "That is one space short of 1. From 0 to 1 is 8 spaces of 1/8: 1 = 8/8."
+            }
+          ],
+          "right": "8/8. From 0 to 1 is 8 spaces of 1/8: 1 = 8/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "dot": 8
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many hops of 1/4 from 0 reach 1?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Count the hops, not the ticks. 1 = 4/4: 4 hops of 1/4."
+            },
+            {
+              "option": "8",
+              "text": "That reaches 2. 1 = 4/4: 4 hops of 1/4."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 2. 1 = 4/4: 4 hops of 1/4."
+            }
+          ],
+          "right": "4. 1 = 4/4: 4 hops of 1/4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the number line. Which fraction is equal to 1?",
+          "answer": "4/4",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is one part. 4/4: all 4 parts of the whole make 1."
+            },
+            {
+              "option": "3/4",
+              "text": "One part is missing. 4/4: all 4 parts of the whole make 1."
+            },
+            {
+              "option": "5/4",
+              "text": "That is past 1. 4/4: all 4 parts of the whole make 1."
+            }
+          ],
+          "right": "4/4. 4/4: all 4 parts of the whole make 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1,
+            "labs": [
+              1
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana writes a fraction at 1 on each number line, top to bottom. Which fractions does Ana write?",
+          "answer": "4/4, 6/6, 8/8",
+          "wrong": [
+            {
+              "option": "1/4, 1/6, 1/8",
+              "text": "That is the first tick after 0. On each line, 1 is all of its spaces: 4/4, 6/6, 8/8."
+            },
+            {
+              "option": "4/1, 6/1, 8/1",
+              "text": "The numbers are swapped. On each line, 1 is all of its spaces: 4/4, 6/6, 8/8."
+            },
+            {
+              "option": "5/4, 7/6, 9/8",
+              "text": "Count the spaces, not the ticks. On each line, 1 is all of its spaces: 4/4, 6/6, 8/8."
+            }
+          ],
+          "right": "4/4, 6/6, 8/8. On each line, 1 is all of its spaces: 4/4, 6/6, 8/8.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 4,
+                "to": 1
+              },
+              {
+                "n": 6,
+                "to": 1
+              },
+              {
+                "n": 8,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana says 4/3 is at 1, because there are 4 ticks from 0 to 1. Which fraction is at 1?",
+          "answer": "3/3",
+          "wrong": [
+            {
+              "option": "4/3",
+              "text": "Count the spaces, not the ticks. There are 4 ticks but 3 spaces from 0 to 1: 1 = 3/3."
+            },
+            {
+              "option": "1/3",
+              "text": "That is one space. There are 4 ticks but 3 spaces from 0 to 1: 1 = 3/3."
+            },
+            {
+              "option": "2/3",
+              "text": "One space short. There are 4 ticks but 3 spaces from 0 to 1: 1 = 3/3."
+            }
+          ],
+          "right": "3/3. There are 4 ticks but 3 spaces from 0 to 1: 1 = 3/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "g3-2.5.2",
+  "number": "2.5.2",
+  "name": "Multiplication with 1, 2, 5, 9, and 10: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fact stories",
+      "text": "Find the number of groups and the size of each group, then multiply. If the total is known, a factor is missing: count by the group size. Money left is the money you had take away what you spent. Two kinds of packs: find each, then add. How many more: find each amount, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "11 packs of 10 markers: **110 markers**. 120 dollars and 11 books at 10 dollars: 110 spent, **10 dollars left**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each child in Sam's group has 1 lunch box. There are 7 children. How many lunch boxes are there in all?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 6 groups. 7 groups of 1: 7 × 1 = 7."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 2. 7 groups of 1: 7 × 1 = 7."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too few. 7 groups of 1: 7 × 1 = 7."
+            }
+          ],
+          "right": "7. 7 groups of 1: 7 × 1 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A pack holds 10 markers. Kai buys 5 packs. Which multiplication finds how many markers there are?",
+          "answer": "5 × 10",
+          "wrong": [
+            {
+              "option": "5 + 10",
+              "text": "Equal groups: multiply, do not add. 5 groups of 10: 5 × 10 = 50."
+            },
+            {
+              "option": "6 × 10",
+              "text": "There are 5 groups, not 6. 5 groups of 10: 5 × 10 = 50."
+            },
+            {
+              "option": "5 × 5",
+              "text": "Each group has 10, not 5. 5 groups of 10: 5 × 10 = 50."
+            }
+          ],
+          "right": "5 × 10. 5 groups of 10: 5 × 10 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam bakes 54 muffins on trays of 9. How many trays does Sam fill?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "___ × 9 = 54: 6 × 9 = 54, so 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. ___ × 9 = 54: 6 × 9 = 54, so 6."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. ___ × 9 = 54: 6 × 9 = 54, so 6."
+            }
+          ],
+          "right": "6. ___ × 9 = 54: 6 × 9 = 54, so 6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 50 dollars and buys 6 books for 5 dollars each. How many dollars are left?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is what the books cost. 6 books cost 6 × 5 = 30 dollars. 50 − 30 = 20."
+            },
+            {
+              "option": "39",
+              "text": "Multiply first: 6 books at 5 dollars. 6 books cost 6 × 5 = 30 dollars. 50 − 30 = 20."
+            },
+            {
+              "option": "25",
+              "text": "That is 5 books. 6 books cost 6 × 5 = 30 dollars. 50 − 30 = 20."
+            }
+          ],
+          "right": "20. 6 books cost 6 × 5 = 30 dollars. 50 − 30 = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana buys 2 packs of 5 pens and 3 packs of 9 pens. How many pens does Ana buy?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "Not every pack has 9. 2 × 5 = 10 and 3 × 9 = 27. 10 + 27 = 37."
+            },
+            {
+              "option": "38",
+              "text": "Too many by 1. 2 × 5 = 10 and 3 × 9 = 27. 10 + 27 = 37."
+            },
+            {
+              "option": "39",
+              "text": "Too many by 2. 2 × 5 = 10 and 3 × 9 = 27. 10 + 27 = 37."
+            }
+          ],
+          "right": "37. 2 × 5 = 10 and 3 × 9 = 27. 10 + 27 = 37.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 7 dimes. Ana has 8 nickels. How many more cents does Kai have than Ana?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "110",
+              "text": "Compare; do not add. Kai: 7 × 10 = 70 cents. Ana: 8 × 5 = 40 cents. 70 − 40 = 30."
+            },
+            {
+              "option": "70",
+              "text": "That is only Kai's cents. Kai: 7 × 10 = 70 cents. Ana: 8 × 5 = 40 cents. 70 − 40 = 30."
+            },
+            {
+              "option": "31",
+              "text": "Too many by 1. Kai: 7 × 10 = 70 cents. Ana: 8 × 5 = 40 cents. 70 − 40 = 30."
+            }
+          ],
+          "right": "30. Kai: 7 × 10 = 70 cents. Ana: 8 × 5 = 40 cents. 70 − 40 = 30.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

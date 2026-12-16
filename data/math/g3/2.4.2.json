@@ -1,0 +1,154 @@
+{
+  "id": "g3-2.4.2",
+  "number": "2.4.2",
+  "name": "Multiplication facts for 1, 2, 5, 9, and 10: find the missing factor",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing factors",
+      "text": "A missing factor is the number of groups or the size of each group. Count by the factor you know up to the product, and count how many times you counted. With 1, the missing factor is the product. Coins and pairs: count by what each one is worth. The same factor in two facts: find it in one, check it in the other. Then use it as a factor in a new fact."
+    },
+    {
+      "heading": "Example",
+      "text": "___ × 9 = 108: count by 9s to 108, **12 nines**. 10 × ___ = 130: **13**. 13 × 2 is then 26."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing factor: 9 × ___ = 27",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "27 is the product; the blank is a factor. Count by 9s to 27: 9, 18, 27. That is 3 groups of 9, so 9 × 3 = 27."
+            },
+            {
+              "option": "18",
+              "text": "Do not take 9 away from 27. Count by 9s to 27: 9, 18, 27. That is 3 groups of 9, so 9 × 3 = 27."
+            },
+            {
+              "option": "9",
+              "text": "9 is the factor you know. Count by 9s to 27: 9, 18, 27. That is 3 groups of 9, so 9 × 3 = 27."
+            }
+          ],
+          "right": "3. Count by 9s to 27: 9, 18, 27. That is 3 groups of 9, so 9 × 3 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing factor: ___ × 5 = 50",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the factor you know. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            },
+            {
+              "option": "50",
+              "text": "50 is the product; the blank is a factor. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            },
+            {
+              "option": "45",
+              "text": "Do not take 5 away from 50. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50."
+            }
+          ],
+          "right": "10. Count by 5s to 50: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50. That is 10 groups of 5, so 10 × 5 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has 14 socks. Socks come in pairs of 2. How many pairs does Kai have?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the size of each group. ___ × 2 = 14: count by 2s to 14, 2, 4, 6, 8, 10, 12, 14. That is 7."
+            },
+            {
+              "option": "12",
+              "text": "Make groups of 2; do not take 2 away. ___ × 2 = 14: count by 2s to 14, 2, 4, 6, 8, 10, 12, 14. That is 7."
+            },
+            {
+              "option": "14",
+              "text": "14 is the total. ___ × 2 = 14: count by 2s to 14, 2, 4, 6, 8, 10, 12, 14. That is 7."
+            }
+          ],
+          "right": "7. ___ × 2 = 14: count by 2s to 14, 2, 4, 6, 8, 10, 12, 14. That is 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which has 6 as its missing factor?",
+          "answer": "2 × ___ = 12",
+          "wrong": [
+            {
+              "option": "10 × ___ = 80",
+              "text": "There the missing factor is 8: 10 × 8 = 80."
+            },
+            {
+              "option": "5 × ___ = 35",
+              "text": "There the missing factor is 7: 5 × 7 = 35."
+            },
+            {
+              "option": "9 × ___ = 36",
+              "text": "There the missing factor is 4: 9 × 4 = 36."
+            }
+          ],
+          "right": "2 × ___ = 12. 2 × 6 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The same number goes in both blanks. What is it? 5 × ___ = 15 and ___ × 9 = 27",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "5 × 3 = 15 and 3 × 9 = 27."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 5 × 3 = 15 and 3 × 9 = 27."
+            },
+            {
+              "option": "15",
+              "text": "That is a product, not a factor. 5 × 3 = 15 and 3 × 9 = 27."
+            }
+          ],
+          "right": "3. 5 × 3 = 15 and 3 × 9 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing factor in 5 × ___ = 20. Then multiply it by 10. What number do you get?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the missing factor; now multiply it by 10. 5 × 4 = 20, so the missing factor is 4. Then 4 × 10 = 40."
+            },
+            {
+              "option": "50",
+              "text": "The missing factor is 4, not 5. 5 × 4 = 20, so the missing factor is 4. Then 4 × 10 = 40."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. 5 × 4 = 20, so the missing factor is 4. Then 4 × 10 = 40."
+            }
+          ],
+          "right": "40. 5 × 4 = 20, so the missing factor is 4. Then 4 × 10 = 40.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

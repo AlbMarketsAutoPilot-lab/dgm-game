@@ -1,0 +1,149 @@
+{
+  "id": "g3-5.6.1",
+  "number": "5.6.1",
+  "name": "Multiplication sentences up to 10: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for structure",
+      "text": "Look at how a sentence is built before you work it out. Turning the factors keeps the product. Factors can be grouped in any order. A factor can be broken apart into two parts, or taken apart with a subtraction. Halving one factor and doubling the other keeps the product. Then work out both sides."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × 11 = 11 × 12 is true. 2 × 6 × 11 = 12 × 11 is true. 12 × 15 = 6 × 30 is true: half and double."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 8 × 3 = 3 × 9",
+          "answer": "False: 24 and 27",
+          "wrong": [
+            {
+              "option": "True: both are 24",
+              "text": "The right side is 27, not 24. Turning the factors keeps the product: 3 × 8 = 8 × 3 = 24. 3 × 9 = 27."
+            },
+            {
+              "option": "True: both are 27",
+              "text": "The left side is 24, not 27. Turning the factors keeps the product: 3 × 8 = 8 × 3 = 24. 3 × 9 = 27."
+            },
+            {
+              "option": "False: 24 and 30",
+              "text": "It is false, but the right side is 27. Turning the factors keeps the product: 3 × 8 = 8 × 3 = 24. 3 × 9 = 27."
+            }
+          ],
+          "right": "False: 24 and 27. Turning the factors keeps the product: 3 × 8 = 8 × 3 = 24. 3 × 9 = 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 2 × 9 = 3 × 7",
+          "answer": "False: 18 and 21",
+          "wrong": [
+            {
+              "option": "True: both are 18",
+              "text": "The right side is 21, not 18. 2 × 9 = 18 and 3 × 7 = 21."
+            },
+            {
+              "option": "True: both are 21",
+              "text": "The left side is 18, not 21. 2 × 9 = 18 and 3 × 7 = 21."
+            },
+            {
+              "option": "False: 18 and 24",
+              "text": "It is false, but the right side is 21. 2 × 9 = 18 and 3 × 7 = 21."
+            }
+          ],
+          "right": "False: 18 and 21. 2 × 9 = 18 and 3 × 7 = 21."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "True or false? 3 × 4 × 9 = 12 × 9",
+          "answer": "True: both are 108",
+          "wrong": [
+            {
+              "option": "False: 108 and 117",
+              "text": "The right side is 108 too. Group 3 × 4 first: 12, and 12 × 9 = 108."
+            },
+            {
+              "option": "True: both are 117",
+              "text": "It is true, but both are 108. Group 3 × 4 first: 12, and 12 × 9 = 108."
+            },
+            {
+              "option": "False: 108 and 99",
+              "text": "The right side is 108 too. Group 3 × 4 first: 12, and 12 × 9 = 108."
+            }
+          ],
+          "right": "True: both are 108. Group 3 × 4 first: 12, and 12 × 9 = 108."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "True or false? 6 × 6 = 6 × 2 + 6 × 4",
+          "answer": "True: both are 36",
+          "wrong": [
+            {
+              "option": "False: 36 and 42",
+              "text": "The right side is 36 too. 6 is 2 and 4: 6 × 2 = 12 and 6 × 4 = 24; together 36."
+            },
+            {
+              "option": "True: both are 42",
+              "text": "It is true, but both are 36. 6 is 2 and 4: 6 × 2 = 12 and 6 × 4 = 24; together 36."
+            },
+            {
+              "option": "False: 36 and 30",
+              "text": "The right side is 36 too. 6 is 2 and 4: 6 × 2 = 12 and 6 × 4 = 24; together 36."
+            }
+          ],
+          "right": "True: both are 36. 6 is 2 and 4: 6 × 2 = 12 and 6 × 4 = 24; together 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 4 × 8 − 4 × 2 = 4 × 6",
+          "answer": "True: both are 24",
+          "wrong": [
+            {
+              "option": "False: 24 and 28",
+              "text": "The right side is 24 too. 4 groups of 8 take away 4 groups of 2 leaves 4 groups of 6: 32 take away 8 is 24."
+            },
+            {
+              "option": "True: both are 28",
+              "text": "It is true, but both are 24. 4 groups of 8 take away 4 groups of 2 leaves 4 groups of 6: 32 take away 8 is 24."
+            },
+            {
+              "option": "False: 24 and 20",
+              "text": "The right side is 24 too. 4 groups of 8 take away 4 groups of 2 leaves 4 groups of 6: 32 take away 8 is 24."
+            }
+          ],
+          "right": "True: both are 24. 4 groups of 8 take away 4 groups of 2 leaves 4 groups of 6: 32 take away 8 is 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 10 × 3 = 5 × 6",
+          "answer": "True: both are 30",
+          "wrong": [
+            {
+              "option": "False: 30 and 35",
+              "text": "The right side is 30 too. Half of 10 is 5 and double 3 is 6: 5 × 6 = 10 × 3 = 30."
+            },
+            {
+              "option": "True: both are 35",
+              "text": "It is true, but both are 30. Half of 10 is 5 and double 3 is 6: 5 × 6 = 10 × 3 = 30."
+            },
+            {
+              "option": "False: 30 and 25",
+              "text": "The right side is 30 too. Half of 10 is 5 and double 3 is 6: 5 × 6 = 10 × 3 = 30."
+            }
+          ],
+          "right": "True: both are 30. Half of 10 is 5 and double 3 is 6: 5 × 6 = 10 × 3 = 30."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "g3-9.2.7",
+  "number": "9.2.7",
+  "name": "Addition input/output tables: up to three digits",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Input and output tables",
+      "text": "The rule says what to do to each In number. Here it adds the same number: In plus the rule gives Out. To find an In number, work back: take the rule from the Out number. To find the rule, take an In number from its Out number, then check another column."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule: add 1250. In 2340 gives Out 3590. Out 4600 comes from In 3350. In 1100 and Out 2350: the rule adds 1250."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each Out number is its In number plus the rule. What Out number is hidden by the question mark?",
+          "answer": "607",
+          "wrong": [
+            {
+              "option": "597",
+              "text": "The new ten from the ones was not carried. In 538, rule: add 69. 538 + 69 = 607."
+            },
+            {
+              "option": "617",
+              "text": "One ten too many. In 538, rule: add 69. 538 + 69 = 607."
+            },
+            {
+              "option": "608",
+              "text": "Too many by 1. In 538, rule: add 69. 538 + 69 = 607."
+            }
+          ],
+          "right": "607. In 538, rule: add 69. 538 + 69 = 607.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 69,
+            "ins": [
+              103,
+              538,
+              904,
+              915
+            ],
+            "outs": [
+              172,
+              607,
+              973,
+              984
+            ],
+            "ask": [
+              "out",
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each Out number is its In number plus the rule. What In number is hidden by the question mark?",
+          "answer": "212",
+          "wrong": [
+            {
+              "option": "408",
+              "text": "Going back from Out to In, take the rule away. Work back: take the rule from the Out number. 310 − 98 = 212. Check: 212 + 98 = 310."
+            },
+            {
+              "option": "222",
+              "text": "One ten too many. Work back: take the rule from the Out number. 310 − 98 = 212. Check: 212 + 98 = 310."
+            },
+            {
+              "option": "312",
+              "text": "One hundred too many. Work back: take the rule from the Out number. 310 − 98 = 212. Check: 212 + 98 = 310."
+            }
+          ],
+          "right": "212. Work back: take the rule from the Out number. 310 − 98 = 212. Check: 212 + 98 = 310.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 98,
+            "ins": [
+              212,
+              424,
+              465,
+              492
+            ],
+            "outs": [
+              310,
+              522,
+              563,
+              590
+            ],
+            "ask": [
+              "in",
+              0
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each Out number is its In number plus the rule. What Out number is hidden by the question mark?",
+          "answer": "454",
+          "wrong": [
+            {
+              "option": "444",
+              "text": "The new ten from the ones was not carried. In 229, rule: add 225. 229 + 225 = 454."
+            },
+            {
+              "option": "464",
+              "text": "One ten too many. In 229, rule: add 225. 229 + 225 = 454."
+            },
+            {
+              "option": "455",
+              "text": "Too many by 1. In 229, rule: add 225. 229 + 225 = 454."
+            }
+          ],
+          "right": "454. In 229, rule: add 225. 229 + 225 = 454.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 225,
+            "ins": [
+              129,
+              229,
+              293,
+              618
+            ],
+            "outs": [
+              354,
+              454,
+              518,
+              843
+            ],
+            "ask": [
+              "out",
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each Out number is its In number plus the rule. The rule is missing. What number does the rule add?",
+          "answer": "376",
+          "wrong": [
+            {
+              "option": "386",
+              "text": "One ten too many: check a column. Out take away In: 497 − 121 = 376. Check another column: 161 + 376 = 537."
+            },
+            {
+              "option": "476",
+              "text": "One hundred too many. Out take away In: 497 − 121 = 376. Check another column: 161 + 376 = 537."
+            },
+            {
+              "option": "377",
+              "text": "Too many by 1. Out take away In: 497 − 121 = 376. Check another column: 161 + 376 = 537."
+            }
+          ],
+          "right": "376. Out take away In: 497 − 121 = 376. Check another column: 161 + 376 = 537.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "ins": [
+              121,
+              161,
+              537,
+              589
+            ],
+            "outs": [
+              497,
+              537,
+              913,
+              965
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each Out number is its In number plus the rule. What In number is hidden by the question mark?",
+          "answer": "224",
+          "wrong": [
+            {
+              "option": "214",
+              "text": "One ten too few. Work back: take the rule from the Out number. 372 − 148 = 224. Check: 224 + 148 = 372."
+            },
+            {
+              "option": "223",
+              "text": "Too few by 1. Work back: take the rule from the Out number. 372 − 148 = 224. Check: 224 + 148 = 372."
+            },
+            {
+              "option": "222",
+              "text": "Too few by 2. Work back: take the rule from the Out number. 372 − 148 = 224. Check: 224 + 148 = 372."
+            }
+          ],
+          "right": "224. Work back: take the rule from the Out number. 372 − 148 = 224. Check: 224 + 148 = 372.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 148,
+            "ins": [
+              224,
+              305,
+              707,
+              742
+            ],
+            "outs": [
+              372,
+              453,
+              855,
+              890
+            ],
+            "ask": [
+              "in",
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each Out number is its In number plus the rule. The rule is missing. What number does the rule add?",
+          "answer": "534",
+          "wrong": [
+            {
+              "option": "524",
+              "text": "One ten too few: check a column. Out take away In: 669 − 135 = 534. Check another column: 192 + 534 = 726."
+            },
+            {
+              "option": "434",
+              "text": "Check a column. Out take away In: 669 − 135 = 534. Check another column: 192 + 534 = 726."
+            },
+            {
+              "option": "544",
+              "text": "One ten too many: check a column. Out take away In: 669 − 135 = 534. Check another column: 192 + 534 = 726."
+            }
+          ],
+          "right": "534. Out take away In: 669 − 135 = 534. Check another column: 192 + 534 = 726.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "ins": [
+              135,
+              192,
+              391,
+              418
+            ],
+            "outs": [
+              669,
+              726,
+              925,
+              952
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

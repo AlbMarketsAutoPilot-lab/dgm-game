@@ -1,0 +1,649 @@
+{
+  "id": "g3-15.1.5",
+  "number": "15.1.5",
+  "name": "Identify trapezoids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Attributes",
+      "text": "A right angle is a square corner, like the corner of a page. Parallel sides go the same way and never meet, however long they get. Small marks show sides of the same length; a small square shows a right angle."
+    },
+    {
+      "heading": "Trapezoids",
+      "text": "A trapezoid is a quadrilateral with exactly 1 pair of parallel sides. The other 2 sides are not parallel. A parallelogram has 2 pairs, so it is not a trapezoid."
+    },
+    {
+      "heading": "Turned shapes",
+      "text": "Turning a shape does not change its sides or its angles: a turned square is still a square. Check the reason, not the look."
+    },
+    {
+      "heading": "Example",
+      "text": "A bucket seen from the side is a trapezoid: the top and bottom are parallel, but the slanted sides are not."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a trapezoid?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "the orange shape. It has only 1 pair of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a trapezoid?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has no parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "the yellow shape",
+              "text": "It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "the purple shape. It has only 1 pair of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 3,
+                "ticks": true,
+                "rt": true
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this quadrilateral a trapezoid?",
+          "answer": "No: no parallel sides",
+          "wrong": [
+            {
+              "option": "No: 2 pairs of parallel sides",
+              "text": "That is not what this shape shows: it has no parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "No: it is turned",
+              "text": "Turning a shape does not change its sides and angles. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "Yes: only 1 pair of parallel sides",
+              "text": "Look again: it has no parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "No: no parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this quadrilateral a trapezoid?",
+          "answer": "Yes: only 1 pair of parallel sides",
+          "wrong": [
+            {
+              "option": "No: it is turned",
+              "text": "Turning a shape does not change its sides and angles. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "No: sides not all equal",
+              "text": "That does not matter here: it has only 1 pair of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "No: no parallel sides",
+              "text": "Look again: it has only 1 pair of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "Yes: only 1 pair of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these quadrilaterals are trapezoids?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The parallelograms do not count: they have 2 pairs of parallel sides."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too many. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides. A parallelogram has 2 pairs, so it is not a trapezoid."
+            },
+            {
+              "option": "6",
+              "text": "That is 3 too many. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides. A parallelogram has 2 pairs, so it is not a trapezoid."
+            }
+          ],
+          "right": "3. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides. A parallelogram has 2 pairs, so it is not a trapezoid.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is NOT a trapezoid?",
+          "answer": "the orange shape",
+          "wrong": [
+            {
+              "option": "the yellow shape",
+              "text": "This one is a trapezoid: it has only 1 pair of parallel sides."
+            },
+            {
+              "option": "the pink shape",
+              "text": "This one is a trapezoid: it has only 1 pair of parallel sides."
+            },
+            {
+              "option": "the green shape",
+              "text": "This one is a trapezoid: it has only 1 pair of parallel sides."
+            }
+          ],
+          "right": "the orange shape. It has 2 pairs of parallel sides. A trapezoid is a quadrilateral with exactly 1 pair of parallel sides.",
+          "optionPics": {
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

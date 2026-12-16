@@ -51,6 +51,8 @@ describe("saved games", () => {
     expect(parseSave({ ...save, first: 2 })).toBeNull();
     expect(parseSave({ ...save, computer: [true] })).toBeNull();
     expect(parseSave({ ...save, answers: ["<b>" as never] })).toBeNull();
+    expect(parseSave({ ...save, quiet: true })).not.toBeNull(); // "Don't show this again" in this game (16 Dec 2026)
+    expect(parseSave({ ...save, quiet: "yes" as never })).toBeNull();
     expect(parseSave(null)).toBeNull();
     expect(parseSave("x")).toBeNull();
   });

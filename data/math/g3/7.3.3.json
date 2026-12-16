@@ -1,0 +1,258 @@
+{
+  "id": "g3-7.3.3",
+  "number": "7.3.3",
+  "name": "Interpret bar graphs: multi-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading bar graphs with big numbers",
+      "text": "Read a bar against its scale: find the line where it ends, or the number halfway between two lines. With a scale counting by 50 or 100, add the hundreds and tens carefully. To find how many more or fewer, take the smaller number from the greater. For two bars together or all of them, add the numbers. To find which bar is a given amount more or less, start from the bar you know."
+    },
+    {
+      "heading": "Example",
+      "text": "On a scale counting by 250, bars end at 1250 and halfway between 750 and 1000, which is 875. 1250 is 375 more than 875."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the tickets sold for the lantern show each day. How many tickets were sold on Saturday?",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the number of lines up; each line is 100 more. The Saturday bar ends at the line for 500."
+            },
+            {
+              "option": "600",
+              "text": "Read the line where the bar ends. The Saturday bar ends at the line for 500."
+            },
+            {
+              "option": "501",
+              "text": "Too many by 1. The Saturday bar ends at the line for 500."
+            }
+          ],
+          "right": "500. The Saturday bar ends at the line for 500.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Friday",
+              "Saturday",
+              "Monday"
+            ],
+            "vals": [
+              300,
+              500,
+              600
+            ],
+            "max": 700,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the people who visited the zoo each day. How many more people visited on Friday than on Thursday?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "700",
+              "text": "That is the Friday bar alone. The Friday bar ends at the line for 700. The Thursday bar ends at the line for 400. 700 − 400 = 300."
+            },
+            {
+              "option": "1100",
+              "text": "Both together is not the difference. The Friday bar ends at the line for 700. The Thursday bar ends at the line for 400. 700 − 400 = 300."
+            },
+            {
+              "option": "301",
+              "text": "Too many by 1. The Friday bar ends at the line for 700. The Thursday bar ends at the line for 400. 700 − 400 = 300."
+            }
+          ],
+          "right": "300. The Friday bar ends at the line for 700. The Thursday bar ends at the line for 400. 700 − 400 = 300.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Monday",
+              "Thursday",
+              "Friday"
+            ],
+            "vals": [
+              100,
+              400,
+              700
+            ],
+            "max": 800,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the people who visited the zoo each day. How many people visited on Friday and on Monday?",
+          "answer": "950",
+          "wrong": [
+            {
+              "option": "951",
+              "text": "Too many by 1. The Friday bar ends at the line for 700. The Monday bar ends at the line for 250. 700 + 250 = 950."
+            },
+            {
+              "option": "952",
+              "text": "Too many by 2. The Friday bar ends at the line for 700. The Monday bar ends at the line for 250. 700 + 250 = 950."
+            },
+            {
+              "option": "960",
+              "text": "That is 10 too many. The Friday bar ends at the line for 700. The Monday bar ends at the line for 250. 700 + 250 = 950."
+            }
+          ],
+          "right": "950. The Friday bar ends at the line for 700. The Monday bar ends at the line for 250. 700 + 250 = 950.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Monday",
+              "Tuesday",
+              "Thursday",
+              "Friday"
+            ],
+            "vals": [
+              250,
+              600,
+              500,
+              700
+            ],
+            "max": 750,
+            "by": 50,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the tickets sold for the lantern show each day. How many fewer tickets were sold on Sunday than on Saturday?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "Too few by 1. The Saturday bar ends halfway between 200 and 300: 250. The Sunday bar ends at the line for 200. 250 − 200 = 50."
+            },
+            {
+              "option": "48",
+              "text": "Too few by 2. The Saturday bar ends halfway between 200 and 300: 250. The Sunday bar ends at the line for 200. 250 − 200 = 50."
+            },
+            {
+              "option": "40",
+              "text": "That is 10 too few. The Saturday bar ends halfway between 200 and 300: 250. The Sunday bar ends at the line for 200. 250 − 200 = 50."
+            }
+          ],
+          "right": "50. The Saturday bar ends halfway between 200 and 300: 250. The Sunday bar ends at the line for 200. 250 − 200 = 50.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Friday",
+              "Saturday",
+              "Sunday",
+              "Monday"
+            ],
+            "vals": [
+              400,
+              250,
+              200,
+              650
+            ],
+            "max": 700,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the lanterns each village made. Which bar shows 100 less than the Hilltop bar?",
+          "answer": "Riverside",
+          "wrong": [
+            {
+              "option": "Bamboo",
+              "text": "The Bamboo bar is 650, 200 more than the Hilltop bar. The Hilltop bar is 450, and 450 − 100 = 350: the Riverside bar."
+            },
+            {
+              "option": "Hilltop",
+              "text": "That is the bar you start from. The Hilltop bar is 450, and 450 − 100 = 350: the Riverside bar."
+            },
+            {
+              "option": "Lakeside",
+              "text": "The Lakeside bar is 850, 400 more than the Hilltop bar. The Hilltop bar is 450, and 450 − 100 = 350: the Riverside bar."
+            }
+          ],
+          "right": "Riverside. The Hilltop bar is 450, and 450 − 100 = 350: the Riverside bar.",
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Hilltop",
+              "Riverside",
+              "Bamboo",
+              "Lakeside"
+            ],
+            "vals": [
+              450,
+              350,
+              650,
+              850
+            ],
+            "max": 900,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the lanterns each village made. How many in all does the bar graph show?",
+          "answer": "750",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That counts lines; read the scale first. Put every bar together: 275 + 250 + 100 + 125 = 750."
+            },
+            {
+              "option": "650",
+              "text": "The Bamboo bar is left out. Put every bar together: 275 + 250 + 100 + 125 = 750."
+            },
+            {
+              "option": "850",
+              "text": "The Bamboo bar is counted twice. Put every bar together: 275 + 250 + 100 + 125 = 750."
+            }
+          ],
+          "right": "750. Put every bar together: 275 + 250 + 100 + 125 = 750.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Hilltop",
+              "Riverside",
+              "Bamboo",
+              "Lakeside"
+            ],
+            "vals": [
+              275,
+              250,
+              100,
+              125
+            ],
+            "max": 300,
+            "by": 50,
+            "across": true
+          }
+        }
+      ]
+    }
+  ]
+}

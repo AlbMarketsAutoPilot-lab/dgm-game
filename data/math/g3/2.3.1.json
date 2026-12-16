@@ -1,0 +1,194 @@
+{
+  "id": "g3-2.3.1",
+  "number": "2.3.1",
+  "name": "Multiply by 0 or 1 with equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Groups of 1 and of 0",
+      "text": "Groups with 1 thing in each: the number of groups × 1 is the number of groups. Empty groups hold 0: any number of groups × 0 = 0. 1 group of a number is that number. Some groups with 1 and some empty: only the groups with 1 count, and the empty ones add 0."
+    },
+    {
+      "heading": "Example",
+      "text": "15 boxes with 1 ball in each: **15 × 1 = 15**. 15 empty boxes: **15 × 0 = 0**. 1 box of 12 balls: 1 × 12 = 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each tray has 1 mooncake. Which multiplication sentence tells how many mooncakes there are?",
+          "answer": "3 × 1 = 3",
+          "wrong": [
+            {
+              "option": "3 × 1 = 4",
+              "text": "Times 1 does not add 1. 3 trays with 1 on each: 3 groups of 1 are 3."
+            },
+            {
+              "option": "1 × 1 = 1",
+              "text": "There are 3 trays, not 1. 3 trays with 1 on each: 3 groups of 1 are 3."
+            },
+            {
+              "option": "3 × 0 = 0",
+              "text": "Each tray has 1, not 0. 3 trays with 1 on each: 3 groups of 1 are 3."
+            }
+          ],
+          "right": "3 × 1 = 3. 3 trays with 1 on each: 3 groups of 1 are 3.",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The trays are empty. Which multiplication sentence tells how many coins are on them?",
+          "answer": "8 × 0 = 0",
+          "wrong": [
+            {
+              "option": "8 × 0 = 8",
+              "text": "The trays are not things on the trays. 8 trays with 0 on each: 8 groups of nothing are 0."
+            },
+            {
+              "option": "8 × 1 = 8",
+              "text": "No tray has 1 on it. 8 trays with 0 on each: 8 groups of nothing are 0."
+            },
+            {
+              "option": "1 × 0 = 0",
+              "text": "There are 8 trays, not 1. 8 trays with 0 on each: 8 groups of nothing are 0."
+            }
+          ],
+          "right": "8 × 0 = 0. 8 trays with 0 on each: 8 groups of nothing are 0.",
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There is 1 tray with 7 dots. What is 1 × 7?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Times 1 does not add 1. 1 group of 7 is 7: 1 × 7 = 7."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 2. 1 group of 7 is 7: 1 × 7 = 7."
+            },
+            {
+              "option": "17",
+              "text": "That is 10 too many. 1 group of 7 is 7: 1 × 7 = 7."
+            }
+          ],
+          "right": "7. 1 group of 7 is 7: 1 × 7 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              7
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 children each have 1 kite. Which multiplication tells how many kites there are?",
+          "answer": "7 × 1",
+          "wrong": [
+            {
+              "option": "7 × 0",
+              "text": "Each child has 1 kite, not 0. 7 children, 1 kite each: 7 groups of 1, 7 × 1 = 7."
+            },
+            {
+              "option": "1 × 1",
+              "text": "There are 7 children. 7 children, 1 kite each: 7 groups of 1, 7 × 1 = 7."
+            },
+            {
+              "option": "7 + 1",
+              "text": "Equal groups: multiply, do not add. 7 children, 1 kite each: 7 groups of 1, 7 × 1 = 7."
+            }
+          ],
+          "right": "7 × 1. 7 children, 1 kite each: 7 groups of 1, 7 × 1 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Some trays hold 1 mooncake and some are empty. Which number sentence tells how many mooncakes there are?",
+          "answer": "4 × 1 + 3 × 0 = 4",
+          "wrong": [
+            {
+              "option": "4 × 1 + 3 × 0 = 7",
+              "text": "Empty trays hold 0. 4 trays of 1 make 4; 3 empty trays add 0."
+            },
+            {
+              "option": "3 × 1 + 4 × 0 = 3",
+              "text": "There are 4 trays with 1, not 3. 4 trays of 1 make 4; 3 empty trays add 0."
+            },
+            {
+              "option": "7 × 1 = 7",
+              "text": "Not every tray has 1. 4 trays of 1 make 4; 3 empty trays add 0."
+            }
+          ],
+          "right": "4 × 1 + 3 × 0 = 4. 4 trays of 1 make 4; 3 empty trays add 0.",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 5 boxes. 2 boxes hold 1 ball each, and the other boxes are empty. How many balls are in the boxes?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The empty boxes hold 0 balls. 2 boxes of 1: 2 × 1 = 2. 3 empty boxes: 3 × 0 = 0. 2 in all."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of empty boxes. 2 boxes of 1: 2 × 1 = 2. 3 empty boxes: 3 × 0 = 0. 2 in all."
+            },
+            {
+              "option": "4",
+              "text": "Too many by 2. 2 boxes of 1: 2 × 1 = 2. 3 empty boxes: 3 × 0 = 0. 2 in all."
+            }
+          ],
+          "right": "2. 2 boxes of 1: 2 × 1 = 2. 3 empty boxes: 3 × 0 = 0. 2 in all.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

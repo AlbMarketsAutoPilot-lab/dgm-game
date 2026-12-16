@@ -1,0 +1,351 @@
+{
+  "id": "g3-7.2.1",
+  "number": "7.2.1",
+  "name": "Create scaled picture graphs",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making scaled picture graphs",
+      "text": "To make a picture graph from a table or a list, choose a key, then for each row divide its number by the key: that many pictures. A number that is half a key more than a whole number of pictures gets half a picture. Choose a key that the numbers can be shared into. Check every row against the list. When the total is given, find the missing row from the total and the other rows, then divide by the key."
+    },
+    {
+      "heading": "Example",
+      "text": "Key: each picture is 3. A row of 27 needs 9 pictures; 33 needs 11. With key 20, a row of 130 needs 6 and a half pictures."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the books in the school library. In a picture graph, each picture stands for 5. How many pictures go in the Comics row?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Too few by 1. 35 ÷ 5 = 7: 7 pictures of 5 each make 35."
+            },
+            {
+              "option": "35",
+              "text": "35 is the number in the table; each picture stands for 5. 35 ÷ 5 = 7: 7 pictures of 5 each make 35."
+            },
+            {
+              "option": "30",
+              "text": "Taking 5 away once does not share 35 into pictures. 35 ÷ 5 = 7: 7 pictures of 5 each make 35."
+            }
+          ],
+          "right": "7. 35 ÷ 5 = 7: 7 pictures of 5 each make 35.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Books",
+              "Number"
+            ],
+            "rows": [
+              [
+                "Stories",
+                30
+              ],
+              [
+                "Comics",
+                35
+              ],
+              [
+                "Poems",
+                25
+              ],
+              [
+                "Atlases",
+                45
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The list shows the birds Mei counted at the lake: Geese 4, Swans 6, Crows 10. Each picture stands for 2. Which picture graph shows the list?",
+          "answer": "Geese 4, Swans 6, Crows 10",
+          "wrong": [
+            {
+              "option": "Geese 4, Swans 6, Crows 8",
+              "text": "In this graph the Crows row has 4 pictures: that stands for 8, not 10. Each picture stands for 2: Geese 4 is 2 pictures, Swans 6 is 3 pictures, Crows 10 is 5 pictures."
+            },
+            {
+              "option": "Geese 2, Swans 6, Crows 10",
+              "text": "In this graph the Geese row has 1 picture: that stands for 2, not 4. Each picture stands for 2: Geese 4 is 2 pictures, Swans 6 is 3 pictures, Crows 10 is 5 pictures."
+            },
+            {
+              "option": "Geese 10, Swans 6, Crows 4",
+              "text": "In this graph the Geese row has 5 pictures: that stands for 10, not 4. Each picture stands for 2: Geese 4 is 2 pictures, Swans 6 is 3 pictures, Crows 10 is 5 pictures."
+            }
+          ],
+          "right": "Geese 4, Swans 6, Crows 10. Every row matches the list. Each picture stands for 2: Geese 4 is 2 pictures, Swans 6 is 3 pictures, Crows 10 is 5 pictures.",
+          "optionPics": {
+            "Geese 4, Swans 6, Crows 10": {
+              "kind": "pgraph",
+              "rows": [
+                [
+                  "Geese",
+                  4
+                ],
+                [
+                  "Swans",
+                  6
+                ],
+                [
+                  "Crows",
+                  10
+                ]
+              ],
+              "key": 2,
+              "t": "star"
+            },
+            "Geese 4, Swans 6, Crows 8": {
+              "kind": "pgraph",
+              "rows": [
+                [
+                  "Geese",
+                  4
+                ],
+                [
+                  "Swans",
+                  6
+                ],
+                [
+                  "Crows",
+                  8
+                ]
+              ],
+              "key": 2,
+              "t": "star"
+            },
+            "Geese 2, Swans 6, Crows 10": {
+              "kind": "pgraph",
+              "rows": [
+                [
+                  "Geese",
+                  2
+                ],
+                [
+                  "Swans",
+                  6
+                ],
+                [
+                  "Crows",
+                  10
+                ]
+              ],
+              "key": 2,
+              "t": "star"
+            },
+            "Geese 10, Swans 6, Crows 4": {
+              "kind": "pgraph",
+              "rows": [
+                [
+                  "Geese",
+                  10
+                ],
+                [
+                  "Swans",
+                  6
+                ],
+                [
+                  "Crows",
+                  4
+                ]
+              ],
+              "key": 2,
+              "t": "star"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the fruit a shop sold in a week. Which key makes every row of a picture graph whole pictures, with no half pictures?",
+          "answer": "Each picture = 4",
+          "wrong": [
+            {
+              "option": "Each picture = 3",
+              "text": "28 cannot be made with whole pictures of 3. Every number of the table can be shared into pictures of 4: 28 ÷ 4 = 7, 24 ÷ 4 = 6, 12 ÷ 4 = 3, 16 ÷ 4 = 4."
+            },
+            {
+              "option": "Each picture = 5",
+              "text": "28 cannot be made with whole pictures of 5. Every number of the table can be shared into pictures of 4: 28 ÷ 4 = 7, 24 ÷ 4 = 6, 12 ÷ 4 = 3, 16 ÷ 4 = 4."
+            },
+            {
+              "option": "Each picture = 10",
+              "text": "28 cannot be made with whole pictures of 10. Every number of the table can be shared into pictures of 4: 28 ÷ 4 = 7, 24 ÷ 4 = 6, 12 ÷ 4 = 3, 16 ÷ 4 = 4."
+            }
+          ],
+          "right": "Each picture = 4. Every number of the table can be shared into pictures of 4: 28 ÷ 4 = 7, 24 ÷ 4 = 6, 12 ÷ 4 = 3, 16 ÷ 4 = 4.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Fruit",
+              "Sold"
+            ],
+            "rows": [
+              [
+                "Apples",
+                28
+              ],
+              [
+                "Pears",
+                24
+              ],
+              [
+                "Plums",
+                12
+              ],
+              [
+                "Lemons",
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The list shows the lanterns made for the festival: Red 12, Yellow 10, Green 20, Blue 26. Each picture stands for 4. Which row of the picture graph is wrong?",
+          "answer": "Yellow",
+          "wrong": [
+            {
+              "option": "Green",
+              "text": "The Green row has 5 pictures: 20, as the list says. The Yellow row has 1 and a half pictures: that is 6, but the list says 10."
+            },
+            {
+              "option": "Red",
+              "text": "The Red row has 3 pictures: 12, as the list says. The Yellow row has 1 and a half pictures: that is 6, but the list says 10."
+            },
+            {
+              "option": "Blue",
+              "text": "The Blue row has 6 and a half pictures: 26, as the list says. The Yellow row has 1 and a half pictures: that is 6, but the list says 10."
+            }
+          ],
+          "right": "Yellow. The Yellow row has 1 and a half pictures: that is 6, but the list says 10.",
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Red",
+                12
+              ],
+              [
+                "Yellow",
+                6
+              ],
+              [
+                "Green",
+                20
+              ],
+              [
+                "Blue",
+                26
+              ]
+            ],
+            "key": 4,
+            "t": "star"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the birds Mei counted at the lake. In a picture graph, each picture stands for 10. How many pictures go in the Ducks row?",
+          "answer": "5 and a half pictures",
+          "wrong": [
+            {
+              "option": "5 pictures",
+              "text": "5 pictures make only 50. 5 pictures make 50, and 5 more is half of 10: half a picture."
+            },
+            {
+              "option": "6 pictures",
+              "text": "6 pictures make 60, more than 55. 5 pictures make 50, and 5 more is half of 10: half a picture."
+            },
+            {
+              "option": "6 and a half pictures",
+              "text": "That makes 65. 5 pictures make 50, and 5 more is half of 10: half a picture."
+            }
+          ],
+          "right": "5 and a half pictures. 5 pictures make 50, and 5 more is half of 10: half a picture.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Birds",
+              "Counted"
+            ],
+            "rows": [
+              [
+                "Ducks",
+                55
+              ],
+              [
+                "Geese",
+                45
+              ],
+              [
+                "Swans",
+                30
+              ],
+              [
+                "Crows",
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows the books in the school library. The library has 34 books in all. How many pictures go in the Atlases row?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. The other rows stand for 10 + 4 + 14 = 28. 34 − 28 = 6, and 6 ÷ 2 = 3."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number; each picture stands for 2. The other rows stand for 10 + 4 + 14 = 28. 34 − 28 = 6, and 6 ÷ 2 = 3."
+            },
+            {
+              "option": "17",
+              "text": "That is the pictures for everything. The other rows stand for 10 + 4 + 14 = 28. 34 − 28 = 6, and 6 ÷ 2 = 3."
+            }
+          ],
+          "right": "3. The other rows stand for 10 + 4 + 14 = 28. 34 − 28 = 6, and 6 ÷ 2 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Stories",
+                10
+              ],
+              [
+                "Comics",
+                4
+              ],
+              [
+                "Poems",
+                14
+              ],
+              [
+                "Atlases",
+                6
+              ]
+            ],
+            "key": 2,
+            "t": "star",
+            "ask": 3
+          }
+        }
+      ]
+    }
+  ]
+}

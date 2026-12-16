@@ -1,5 +1,5 @@
 // Math mode M9, Kindergarten: what several Topics share (split from src/math/gk.ts, audit T2).
-import type { CountPic, CubeColour, LanternColour, Thing } from "../../render/art-count";
+import type { CountPic, CubeColor, LanternColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 
 export type Rnd = () => number;
@@ -173,8 +173,8 @@ export const seedOf = (rnd: Rnd) => int(rnd, 1, 999_999);
 export const many = <T>(n: number, t: T): T[] => Array(n).fill(t);
 /** n things of a kind in one row (up to 6). */
 export const row = (t: Thing, n: number): CountPic => card([many(n, t)]);
-export const CUBES: CubeColour[] = ["red", "blue", "yellow", "green"];
-export const tower = (rnd: Rnd, n: number, mixedColours = false): CubeColour[] => { const c = pick(rnd, CUBES); return Array.from({ length: n }, () => (mixedColours ? pick(rnd, CUBES) : c)); };
+export const CUBES: CubeColor[] = ["red", "blue", "yellow", "green"];
+export const tower = (rnd: Rnd, n: number, mixedColors = false): CubeColor[] => { const c = pick(rnd, CUBES); return Array.from({ length: n }, () => (mixedColors ? pick(rnd, CUBES) : c)); };
 export const SHAPES: Thing[] = ["circle", "square", "triangle", "star", "heart"];
 export const others = (t: Thing, from: Thing[]) => from.filter((x) => x !== t);
 
@@ -183,6 +183,9 @@ export interface GkChapter {
   id: string;
   intro: IntroPart[];
   quiz: (rnd: Rnd) => Question[];
+  /** A chapter with measurement units (owner, 11 Dec 2026): `intro` and `quiz` above are the Metric version, this is
+   * the US version, with its own whole numbers. */
+  us?: { intro: IntroPart[]; quiz: (rnd: Rnd) => Question[] };
 }
 export const ONLY: IntroPart = { heading: "Count only what is asked", text: "When different things are together, count only the kind the question asks for and skip the others. Each kind has its own shape. When things are on two rows, look at both rows." };
 export const PICK: IntroPart = { heading: "Choosing a picture", text: "When the question asks which picture shows a number, count the things in each picture. Choose the picture where your count ends on that number." };
@@ -194,8 +197,8 @@ export function towersInAll(q: Question, a: number, b: number): Question {
 /** The other things of a picture, by kind. */
 export const kinds = (list: Thing[]): { noun: Noun; n: number }[] => [...new Set(list)].map((t) => ({ noun: NOUN[t], n: list.filter((x) => x === t).length }));
 
-/** Strings of lanterns up to 5 (1.4.1, like 1.1.1): count all, count one colour, count one colour on two strings. */
-export const LC: LanternColour[] = ["red", "yellow", "green"];
+/** Strings of lanterns up to 5 (1.4.1, like 1.1.1): count all, count one color, count one color on two strings. */
+export const LC: LanternColor[] = ["red", "yellow", "green"];
 
 /** 1.10: check a count. Mei or Tao says a number; the child counts and says how many there really are. */
 export function claim(q: Question, who: string, said: number, noun: Noun): Question {

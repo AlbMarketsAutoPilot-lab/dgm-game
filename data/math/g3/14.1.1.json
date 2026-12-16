@@ -1,0 +1,176 @@
+{
+  "id": "g3-14.1.1",
+  "number": "14.1.1",
+  "name": "Read clocks and write times",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read a clock to the minute",
+      "text": "The short hand shows the hour: read the number it has passed. The long hand shows the minutes. Each number on the clock is 5 minutes more: count by fives to the last number the long hand has passed, then count the small marks after it by ones. When the long hand is past the 6, the short hand is close to the next number but has not reached it. Minutes until the next hour: take the minutes away from 60."
+    },
+    {
+      "heading": "Example",
+      "text": "The short hand is between the 12 and the 1, and the long hand is 4 small marks past the 11. The hour is 12. Count by fives to 55, then 4 more: 59 minutes. The time is twelve fifty-nine, 1 minute before one o'clock."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the time the clock shows.",
+          "answer": "7:06",
+          "wrong": [
+            {
+              "option": "6:06",
+              "text": "The short hand has passed the 7, not only the 6. The short hand has passed the 7, so the hour is 7. The long hand is 1 small mark past the 1: count by fives to 5, then 1 more, 6 minutes."
+            },
+            {
+              "option": "7:11",
+              "text": "The 1 on the clock means 5 minutes, not 10. The short hand has passed the 7, so the hour is 7. The long hand is 1 small mark past the 1: count by fives to 5, then 1 more, 6 minutes."
+            },
+            {
+              "option": "7:01",
+              "text": "That is one number too few: count by fives again. The short hand has passed the 7, so the hour is 7. The long hand is 1 small mark past the 1: count by fives to 5, then 1 more, 6 minutes."
+            }
+          ],
+          "right": "7:06. The short hand has passed the 7, so the hour is 7. The long hand is 1 small mark past the 1: count by fives to 5, then 1 more, 6 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 7.1,
+            "minute": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many minutes after 11 o'clock does the clock show?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The long hand has passed the 3: count 1 more small marks after 15. The short hand has passed the 11, so the hour is 11. The long hand is 1 small mark past the 3: count by fives to 15, then 1 more, 16 minutes."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too few. The short hand has passed the 11, so the hour is 11. The long hand is 1 small mark past the 3: count by fives to 15, then 1 more, 16 minutes."
+            },
+            {
+              "option": "31",
+              "text": "The 3 on the clock means 15 minutes, not 30. The short hand has passed the 11, so the hour is 11. The long hand is 1 small mark past the 3: count by fives to 15, then 1 more, 16 minutes."
+            }
+          ],
+          "right": "16. The short hand has passed the 11, so the hour is 11. The long hand is 1 small mark past the 3: count by fives to 15, then 1 more, 16 minutes.",
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 11.266666666666667,
+            "minute": 16
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write the time the clock shows.",
+          "answer": "5:33",
+          "wrong": [
+            {
+              "option": "6:33",
+              "text": "The short hand is close to the 6 but has not reached it. The short hand has passed the 5, so the hour is 5. The long hand is 3 small marks past the 6: count by fives to 30, then 3 more, 33 minutes."
+            },
+            {
+              "option": "4:33",
+              "text": "The short hand has passed the 5, not only the 4. The short hand has passed the 5, so the hour is 5. The long hand is 3 small marks past the 6: count by fives to 30, then 3 more, 33 minutes."
+            },
+            {
+              "option": "5:38",
+              "text": "That is one number too far: count by fives again. The short hand has passed the 5, so the hour is 5. The long hand is 3 small marks past the 6: count by fives to 30, then 3 more, 33 minutes."
+            }
+          ],
+          "right": "5:33. The short hand has passed the 5, so the hour is 5. The long hand is 3 small marks past the 6: count by fives to 30, then 3 more, 33 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 5.55,
+            "minute": 33
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The clock shows a time after 5 o'clock. How many minutes until 6 o'clock?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "49 minutes is how long after 5 o'clock it is. It is 5:49: 49 minutes after 5. An hour has 60 minutes, so 11 minutes are left until 6 o'clock."
+            },
+            {
+              "option": "51",
+              "text": "An hour has 60 minutes, not 100. It is 5:49: 49 minutes after 5. An hour has 60 minutes, so 11 minutes are left until 6 o'clock."
+            },
+            {
+              "option": "15",
+              "text": "That counts from the 9 and leaves out the small marks. It is 5:49: 49 minutes after 5. An hour has 60 minutes, so 11 minutes are left until 6 o'clock."
+            }
+          ],
+          "right": "11. It is 5:49: 49 minutes after 5. An hour has 60 minutes, so 11 minutes are left until 6 o'clock.",
+          "shuffle": true,
+          "pic": {
+            "kind": "clock",
+            "hour": 5.816666666666666,
+            "minute": 49
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write the time the clock shows.",
+          "answer": "9:53",
+          "wrong": [
+            {
+              "option": "10:53",
+              "text": "The short hand is close to the 10 but has not reached it. The short hand has passed the 9, so the hour is 9. The long hand is 3 small marks past the 10: count by fives to 50, then 3 more, 53 minutes."
+            },
+            {
+              "option": "8:53",
+              "text": "The short hand has passed the 9, not only the 8. The short hand has passed the 9, so the hour is 9. The long hand is 3 small marks past the 10: count by fives to 50, then 3 more, 53 minutes."
+            },
+            {
+              "option": "9:58",
+              "text": "That is one number too far: count by fives again. The short hand has passed the 9, so the hour is 9. The long hand is 3 small marks past the 10: count by fives to 50, then 3 more, 53 minutes."
+            }
+          ],
+          "right": "9:53. The short hand has passed the 9, so the hour is 9. The long hand is 3 small marks past the 10: count by fives to 50, then 3 more, 53 minutes.",
+          "pic": {
+            "kind": "clock",
+            "hour": 9.883333333333333,
+            "minute": 53
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The short hand is between the 3 and the 4. The long hand is 1 small mark past the 9. What time is it?",
+          "answer": "3:46",
+          "wrong": [
+            {
+              "option": "4:46",
+              "text": "The short hand has not reached the 4 yet. The hour is the number the short hand has passed: 3. The 9 means 45 minutes, and 1 small mark more make 46."
+            },
+            {
+              "option": "3:10",
+              "text": "The 9 on the clock means 45 minutes, not 9. The hour is the number the short hand has passed: 3. The 9 means 45 minutes, and 1 small mark more make 46."
+            },
+            {
+              "option": "3:44",
+              "text": "The marks are past the 9, not before it. The hour is the number the short hand has passed: 3. The 9 means 45 minutes, and 1 small mark more make 46."
+            }
+          ],
+          "right": "3:46. The hour is the number the short hand has passed: 3. The 9 means 45 minutes, and 1 small mark more make 46."
+        }
+      ]
+    }
+  ]
+}

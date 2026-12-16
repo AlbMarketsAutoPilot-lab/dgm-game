@@ -1,0 +1,154 @@
+{
+  "id": "g3-1.6.1",
+  "number": "1.6.1",
+  "name": "Multiplication and division word problems: factors up to 5",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choosing × or ÷",
+      "text": "Read what the story asks. Equal groups and the whole is missing: multiply. The whole is known and the groups or how many in each is missing: divide. Draw groups or an array if it helps. Two steps: do one, then use its answer."
+    },
+    {
+      "heading": "Example",
+      "text": "Each box holds 12 pens; how many in 3 boxes? **3 × 12 = 36**. 36 pens shared by 3: **36 ÷ 3 = 12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One pack has 4 juice boxes. How many juice boxes are in 6 packs?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Equal packs: multiply, do not add. 6 packs of 4: 6 × 4 = 24."
+            },
+            {
+              "option": "20",
+              "text": "That is 5 packs. 6 packs of 4: 6 × 4 = 24."
+            },
+            {
+              "option": "23",
+              "text": "Too few by 1. 6 packs of 4: 6 × 4 = 24."
+            }
+          ],
+          "right": "24. 6 packs of 4: 6 × 4 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "50 crayons are shared equally by 5 children. How many crayons does each child get?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the number of children. 50 ÷ 5 = 10, because 5 × 10 = 50."
+            },
+            {
+              "option": "45",
+              "text": "Share; do not take 5 away. 50 ÷ 5 = 10, because 5 × 10 = 50."
+            },
+            {
+              "option": "11",
+              "text": "50 ÷ 5 = 10, because 5 × 10 = 50."
+            }
+          ],
+          "right": "10. 50 ÷ 5 = 10, because 5 × 10 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam puts 4 stickers on each page and uses 32 stickers. How many pages does Sam fill?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Make groups of 4; do not take 4 away. 32 in groups of 4: 32 ÷ 4 = 8, because 8 × 4 = 32."
+            },
+            {
+              "option": "32",
+              "text": "32 is all the stickers. 32 in groups of 4: 32 ÷ 4 = 8, because 8 × 4 = 32."
+            },
+            {
+              "option": "9",
+              "text": "32 in groups of 4: 32 ÷ 4 = 8, because 8 × 4 = 32."
+            }
+          ],
+          "right": "8. 32 in groups of 4: 32 ÷ 4 = 8, because 8 × 4 = 32.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each bag has 8 apples. How many apples are in 3 bags? Which shows how to solve it?",
+          "answer": "3 × 8",
+          "wrong": [
+            {
+              "option": "3 + 8",
+              "text": "That adds one bag to the number of bags. 3 bags with 8 in each are equal groups: multiply, 3 × 8 = 24."
+            },
+            {
+              "option": "8 − 3",
+              "text": "Nothing is taken away. 3 bags with 8 in each are equal groups: multiply, 3 × 8 = 24."
+            },
+            {
+              "option": "24 ÷ 3",
+              "text": "÷ shares a total; here the total is what you find. 3 bags with 8 in each are equal groups: multiply, 3 × 8 = 24."
+            }
+          ],
+          "right": "3 × 8. 3 bags with 8 in each are equal groups: multiply, 3 × 8 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana buys 2 packs of 6 pens and shares all the pens equally among 3 friends. How many pens does each friend get?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "2 × 6 = 12 pens. 12 ÷ 3 = 4, because 3 × 4 = 12."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. 2 × 6 = 12 pens. 12 ÷ 3 = 4, because 3 × 4 = 12."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. 2 × 6 = 12 pens. 12 ÷ 3 = 4, because 3 × 4 = 12."
+            }
+          ],
+          "right": "4. 2 × 6 = 12 pens. 12 ÷ 3 = 4, because 3 × 4 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 2 boxes of 8 crayons. Ana has 4 boxes of 9 crayons. How many more crayons does Ana have than Lea?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is only Lea's crayons. Lea: 2 × 8 = 16. Ana: 4 × 9 = 36. 36 − 16 = 20."
+            },
+            {
+              "option": "1",
+              "text": "Compare all the crayons, not one box. Lea: 2 × 8 = 16. Ana: 4 × 9 = 36. 36 − 16 = 20."
+            },
+            {
+              "option": "52",
+              "text": "Compare; do not add. Lea: 2 × 8 = 16. Ana: 4 × 9 = 36. 36 − 16 = 20."
+            }
+          ],
+          "right": "20. Lea: 2 × 8 = 16. Ana: 4 × 9 = 36. 36 − 16 = 20.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

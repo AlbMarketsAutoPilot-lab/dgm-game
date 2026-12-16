@@ -1,0 +1,222 @@
+{
+  "id": "g3-5.3.3",
+  "number": "5.3.3",
+  "name": "Multiply one-digit numbers by teen numbers using grids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Teen numbers with a grid",
+      "text": "To multiply a one-digit number by a teen number, draw a grid: a row for each of the one-digit number, a column for each of the teen number. Split the columns into 10 and the ones. Multiply each part, then put the two products together. The 10 part is easy: the one-digit number with a 0 after it."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × 13: split 13 into 10 and 3. 12 × 10 = 120 and 12 × 3 = 36; 120 and 36 make 156."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The grid shows 4 × 13 split into 4 × 10 and 4 × 3. What is 4 × 13?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "Multiply the 3 ones by 4 too. Split 13 into 10 and 3: 4 × 10 = 40 and 4 × 3 = 12; 40 and 12 make 52."
+            },
+            {
+              "option": "12",
+              "text": "That is only the small part. Split 13 into 10 and 3: 4 × 10 = 40 and 4 × 3 = 12; 40 and 12 make 52."
+            },
+            {
+              "option": "62",
+              "text": "Split 13 into 10 and 3: 4 × 10 = 40 and 4 × 3 = 12; 40 and 12 make 52."
+            }
+          ],
+          "right": "52. Split 13 into 10 and 3: 4 × 10 = 40 and 4 × 3 = 12; 40 and 12 make 52.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 4,
+            "parts": [
+              10,
+              3
+            ],
+            "top": [
+              10,
+              3
+            ],
+            "side": 4,
+            "inner": [
+              40,
+              12
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The grid shows 5 × 16. What is the product of its small part?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Multiply 5 by 6; do not add. The small part has 5 rows of 6: 5 × 6 = 30."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. The small part has 5 rows of 6: 5 × 6 = 30."
+            },
+            {
+              "option": "28",
+              "text": "Too few by 2. The small part has 5 rows of 6: 5 × 6 = 30."
+            }
+          ],
+          "right": "30. The small part has 5 rows of 6: 5 × 6 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 5,
+            "parts": [
+              10,
+              6
+            ],
+            "top": [
+              10,
+              6
+            ],
+            "side": 5,
+            "inner": [
+              50,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the grid to find 9 × 14.",
+          "answer": "126",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "Multiply the 4 ones by 9 too. Split 14 into 10 and 4: 9 × 10 = 90 and 9 × 4 = 36; 90 and 36 make 126."
+            },
+            {
+              "option": "36",
+              "text": "That is only the small part. Split 14 into 10 and 4: 9 × 10 = 90 and 9 × 4 = 36; 90 and 36 make 126."
+            },
+            {
+              "option": "136",
+              "text": "Split 14 into 10 and 4: 9 × 10 = 90 and 9 × 4 = 36; 90 and 36 make 126."
+            }
+          ],
+          "right": "126. Split 14 into 10 and 4: 9 × 10 = 90 and 9 × 4 = 36; 90 and 36 make 126.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 9,
+            "parts": [
+              10,
+              4
+            ],
+            "top": [
+              10,
+              4
+            ],
+            "side": 9,
+            "inner": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows how to split 7 × 18 in a grid?",
+          "answer": "7 × 10 + 7 × 8",
+          "wrong": [
+            {
+              "option": "7 × 10 + 8",
+              "text": "Multiply the 8 ones by 7 too. Split 18 into 10 and 8: 7 × 10 = 70 and 7 × 8 = 56; 70 and 56 make 126."
+            },
+            {
+              "option": "7 × 1 + 7 × 8",
+              "text": "The 1 of 18 is 1 ten: 10. Split 18 into 10 and 8: 7 × 10 = 70 and 7 × 8 = 56; 70 and 56 make 126."
+            },
+            {
+              "option": "7 × 8 + 10",
+              "text": "Multiply the ten by 7 too. Split 18 into 10 and 8: 7 × 10 = 70 and 7 × 8 = 56; 70 and 56 make 126."
+            }
+          ],
+          "right": "7 × 10 + 7 × 8. Split 18 into 10 and 8: 7 × 10 = 70 and 7 × 8 = 56; 70 and 56 make 126."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 19 crayons. How many crayons are in 7 boxes? Use the grid.",
+          "answer": "133",
+          "wrong": [
+            {
+              "option": "143",
+              "text": "Split 19 into 10 and 9: 7 × 10 = 70 and 7 × 9 = 63; 70 and 63 make 133."
+            },
+            {
+              "option": "134",
+              "text": "Too many by 1. Split 19 into 10 and 9: 7 × 10 = 70 and 7 × 9 = 63; 70 and 63 make 133."
+            },
+            {
+              "option": "135",
+              "text": "Too many by 2. Split 19 into 10 and 9: 7 × 10 = 70 and 7 × 9 = 63; 70 and 63 make 133."
+            }
+          ],
+          "right": "133. Split 19 into 10 and 9: 7 × 10 = 70 and 7 × 9 = 63; 70 and 63 make 133.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 7,
+            "parts": [
+              10,
+              9
+            ],
+            "top": [
+              10,
+              9
+            ],
+            "side": 7,
+            "inner": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A grid has 6 rows and 96 squares. It is split into 10 columns and some more columns. How many more columns are there?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "6 × 10 = 60 squares are in the 10 columns; 96 take away 60 leaves 36, and 36 ÷ 6 = 6 more columns."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. 6 × 10 = 60 squares are in the 10 columns; 96 take away 60 leaves 36, and 36 ÷ 6 = 6 more columns."
+            },
+            {
+              "option": "16",
+              "text": "16 is all the columns. 6 × 10 = 60 squares are in the 10 columns; 96 take away 60 leaves 36, and 36 ÷ 6 = 6 more columns."
+            }
+          ],
+          "right": "6. 6 × 10 = 60 squares are in the 10 columns; 96 take away 60 leaves 36, and 36 ÷ 6 = 6 more columns.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

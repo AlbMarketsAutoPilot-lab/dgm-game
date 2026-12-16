@@ -1,0 +1,153 @@
+{
+  "id": "g3-8.8.1",
+  "number": "8.8.1",
+  "name": "Addition and subtraction word problems: up to 100",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step word problems",
+      "text": "Read the story and plan the steps. Got more or got on: add. Gave away, sold, lost or got off: subtract. When the start is missing, work back: undo the change. A letter such as n can stand for the unknown number in an equation. For 'fewer than' or 'more than', find the second amount first, then put both together."
+    },
+    {
+      "heading": "Example",
+      "text": "Tao had 120 cards, got 35 more and gave 40 away: 155 after step 1, 115 after step 2. As an equation: 120 plus 35 minus 40 = n."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam had some shells. Sam found 26 more and now has 49. How many shells did Sam have at first?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Too few by 1. Work back: take away the 26 found. 49 − 26 = 23."
+            },
+            {
+              "option": "75",
+              "text": "Work back the other way: found ones are taken away. Work back: take away the 26 found. 49 − 26 = 23."
+            },
+            {
+              "option": "49",
+              "text": "49 is how many Sam has now. Work back: take away the 26 found. 49 − 26 = 23."
+            }
+          ],
+          "right": "23. Work back: take away the 26 found. 49 − 26 = 23.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bus had 33 people on it. At the first stop, 14 people got off and 11 people got on. How many people are on the bus now?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "19 is step 1 only. Step 1: 33 − 14 = 19. Step 2: 19 + 11 = 30."
+            },
+            {
+              "option": "8",
+              "text": "People who got on are added. Step 1: 33 − 14 = 19. Step 2: 19 + 11 = 30."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. Step 1: 33 − 14 = 19. Step 2: 19 + 11 = 30."
+            }
+          ],
+          "right": "30. Step 1: 33 − 14 = 19. Step 2: 19 + 11 = 30.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana had some shells. Ana found 19 more and now has 67. Which equation finds n, the number of shells Ana had at first?",
+          "answer": "n + 19 = 67",
+          "wrong": [
+            {
+              "option": "n − 19 = 67",
+              "text": "With n = 48 this is not true. Work back: take away the 19 found. 67 − 19 = 48."
+            },
+            {
+              "option": "19 + 67 = n",
+              "text": "With n = 48 this is not true. Work back: take away the 19 found. 67 − 19 = 48."
+            },
+            {
+              "option": "67 + n = 19",
+              "text": "With n = 48 this is not true. Work back: take away the 19 found. 67 − 19 = 48."
+            }
+          ],
+          "right": "n + 19 = 67. Work back: take away the 19 found. 67 − 19 = 48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 27 cards. Ana has 24 more cards than Sam. How many cards do they have together?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "51 is Ana's cards only. Step 1: Ana has 27 + 24 = 51. Step 2: 27 + 51 = 78."
+            },
+            {
+              "option": "30",
+              "text": "More means add. Step 1: Ana has 27 + 24 = 51. Step 2: 27 + 51 = 78."
+            },
+            {
+              "option": "79",
+              "text": "Too many by 1. Step 1: Ana has 27 + 24 = 51. Step 2: 27 + 51 = 78."
+            }
+          ],
+          "right": "78. Step 1: Ana has 27 + 24 = 51. Step 2: 27 + 51 = 78.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao had 49 stickers. Tao got 14 more, then gave 11 away. How many stickers does Tao have now?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "Too few by 1. Step 1: 49 + 14 = 63. Step 2: 63 − 11 = 52."
+            },
+            {
+              "option": "63",
+              "text": "63 is step 1 only. Step 1: 49 + 14 = 63. Step 2: 63 − 11 = 52."
+            },
+            {
+              "option": "74",
+              "text": "Giving away takes away. Step 1: 49 + 14 = 63. Step 2: 63 − 11 = 52."
+            }
+          ],
+          "right": "52. Step 1: 49 + 14 = 63. Step 2: 63 − 11 = 52.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop had 29 kites. It sold 14 in the morning and 7 in the afternoon. Which equation finds n, the number of kites left?",
+          "answer": "29 − 14 − 7 = n",
+          "wrong": [
+            {
+              "option": "29 − 14 + 7 = n",
+              "text": "With n = 8 this is not true. Step 1: 29 − 14 = 15. Step 2: 15 − 7 = 8."
+            },
+            {
+              "option": "29 + 14 − 7 = n",
+              "text": "With n = 8 this is not true. Step 1: 29 − 14 = 15. Step 2: 15 − 7 = 8."
+            },
+            {
+              "option": "14 + 7 − 29 = n",
+              "text": "With n = 8 this is not true. Step 1: 29 − 14 = 15. Step 2: 15 − 7 = 8."
+            }
+          ],
+          "right": "29 − 14 − 7 = n. Step 1: 29 − 14 = 15. Step 2: 15 − 7 = 8."
+        }
+      ]
+    }
+  ]
+}

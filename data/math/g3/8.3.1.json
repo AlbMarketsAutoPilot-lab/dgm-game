@@ -1,0 +1,153 @@
+{
+  "id": "g3-8.3.1",
+  "number": "8.3.1",
+  "name": "Use expanded form to add three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add with expanded form",
+      "text": "Write each number in expanded form: hundreds, tens and ones. Add the hundreds, then the tens, then the ones. The tens part is a number of tens, not a digit: 6 tens and 7 tens are 130. If the ones make 10 or more, they hold a new ten; if the tens make 100 or more, they hold a new hundred. Put the three parts together."
+    },
+    {
+      "heading": "Example",
+      "text": "2468 and 1375: thousands 3000, hundreds 700, tens 130, ones 13. Together they make 3843."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use expanded form to add 437 + 257. What is the sum?",
+          "answer": "694",
+          "wrong": [
+            {
+              "option": "794",
+              "text": "One hundred too many. Hundreds: 400 + 200 = 600. Tens: 30 + 50 = 80. Ones: 7 + 7 = 14. 600 + 80 + 14 = 694."
+            },
+            {
+              "option": "695",
+              "text": "Too many by 1. Hundreds: 400 + 200 = 600. Tens: 30 + 50 = 80. Ones: 7 + 7 = 14. 600 + 80 + 14 = 694."
+            },
+            {
+              "option": "696",
+              "text": "Too many by 2. Hundreds: 400 + 200 = 600. Tens: 30 + 50 = 80. Ones: 7 + 7 = 14. 600 + 80 + 14 = 694."
+            }
+          ],
+          "right": "694. Hundreds: 400 + 200 = 600. Tens: 30 + 50 = 80. Ones: 7 + 7 = 14. 600 + 80 + 14 = 694.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows 319 + 139 added place by place?",
+          "answer": "400 + 40 + 18",
+          "wrong": [
+            {
+              "option": "400 + 4 + 18",
+              "text": "1 tens and 3 tens are 40, not 4. Hundreds: 300 + 100 = 400. Tens: 10 + 30 = 40. Ones: 9 + 9 = 18."
+            },
+            {
+              "option": "400 + 40 + 8",
+              "text": "The ones are 9 + 9 = 18, not 8. Hundreds: 300 + 100 = 400. Tens: 10 + 30 = 40. Ones: 9 + 9 = 18."
+            },
+            {
+              "option": "400 + 50 + 18",
+              "text": "The tens are 10 and 30: 40. Hundreds: 300 + 100 = 400. Tens: 10 + 30 = 40. Ones: 9 + 9 = 18."
+            }
+          ],
+          "right": "400 + 40 + 18. Hundreds: 300 + 100 = 400. Tens: 10 + 30 = 40. Ones: 9 + 9 = 18."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add in expanded form: 488 + 289 = 600 + 160 + ___. What number goes in the blank?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "One ten too many. Hundreds: 400 + 200 = 600. Tens: 80 + 80 = 160. Ones: 8 + 9 = 17."
+            },
+            {
+              "option": "72",
+              "text": "Add the ones, do not multiply them. Hundreds: 400 + 200 = 600. Tens: 80 + 80 = 160. Ones: 8 + 9 = 17."
+            },
+            {
+              "option": "18",
+              "text": "Too many by 1. Hundreds: 400 + 200 = 600. Tens: 80 + 80 = 160. Ones: 8 + 9 = 17."
+            }
+          ],
+          "right": "17. Hundreds: 400 + 200 = 600. Tens: 80 + 80 = 160. Ones: 8 + 9 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use expanded form to add 577 + 155. What is the sum?",
+          "answer": "732",
+          "wrong": [
+            {
+              "option": "832",
+              "text": "One hundred too many. Hundreds: 500 + 100 = 600. Tens: 70 + 50 = 120. Ones: 7 + 5 = 12. 600 + 120 + 12 = 732."
+            },
+            {
+              "option": "733",
+              "text": "Too many by 1. Hundreds: 500 + 100 = 600. Tens: 70 + 50 = 120. Ones: 7 + 5 = 12. 600 + 120 + 12 = 732."
+            },
+            {
+              "option": "734",
+              "text": "Too many by 2. Hundreds: 500 + 100 = 600. Tens: 70 + 50 = 120. Ones: 7 + 5 = 12. 600 + 120 + 12 = 732."
+            }
+          ],
+          "right": "732. Hundreds: 500 + 100 = 600. Tens: 70 + 50 = 120. Ones: 7 + 5 = 12. 600 + 120 + 12 = 732.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add in expanded form: 694 + 179 = 700 + ___ + 13. What number goes in the blank?",
+          "answer": "160",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is the tens digits added; 9 tens and 7 tens are 160. Hundreds: 600 + 100 = 700. Tens: 90 + 70 = 160. Ones: 4 + 9 = 13."
+            },
+            {
+              "option": "150",
+              "text": "One ten too few. Hundreds: 600 + 100 = 700. Tens: 90 + 70 = 160. Ones: 4 + 9 = 13."
+            },
+            {
+              "option": "170",
+              "text": "The new ten stays in the ones part here. Hundreds: 600 + 100 = 700. Tens: 90 + 70 = 160. Ones: 4 + 9 = 13."
+            }
+          ],
+          "right": "160. Hundreds: 600 + 100 = 700. Tens: 90 + 70 = 160. Ones: 4 + 9 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shows 688 + 283 added place by place?",
+          "answer": "800 + 160 + 11",
+          "wrong": [
+            {
+              "option": "800 + 16 + 11",
+              "text": "8 tens and 8 tens are 160, not 16. Hundreds: 600 + 200 = 800. Tens: 80 + 80 = 160. Ones: 8 + 3 = 11."
+            },
+            {
+              "option": "800 + 160 + 1",
+              "text": "The ones are 8 + 3 = 11, not 1. Hundreds: 600 + 200 = 800. Tens: 80 + 80 = 160. Ones: 8 + 3 = 11."
+            },
+            {
+              "option": "800 + 170 + 11",
+              "text": "The tens are 80 and 80: 160. Hundreds: 600 + 200 = 800. Tens: 80 + 80 = 160. Ones: 8 + 3 = 11."
+            }
+          ],
+          "right": "800 + 160 + 11. Hundreds: 600 + 200 = 800. Tens: 80 + 80 = 160. Ones: 8 + 3 = 11."
+        }
+      ]
+    }
+  ]
+}

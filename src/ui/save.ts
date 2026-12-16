@@ -28,6 +28,8 @@ export interface SavedGame {
   round: number;
   /** Math mode (M4): each seat's nickname (null for robots); missing when Math mode was off (and in older saves). */
   nicks?: (string | null)[];
+  /** "Don't show this again" on an invitation to Math mode (owner, 16 Dec 2026): for this game only. */
+  quiet?: boolean;
 }
 
 /** A short fingerprint of a destination's rules, squares and areas. */
@@ -51,6 +53,7 @@ export function parseSave(x: unknown): SavedGame | null {
   if (!isInt(s.turns, 0, 1e6) || !isInt(s.round, 0, 1e6)) return null;
   if (s.nicks !== undefined && (!Array.isArray(s.nicks) || s.nicks.length !== s.players
     || !s.nicks.every((n, i) => (n === null) === s.computer[i] && (n === null || (typeof n === "string" && n.length <= 40))))) return null;
+  if (s.quiet !== undefined && s.quiet !== true) return null;
   return s;
 }
 

@@ -1,5 +1,5 @@
 // Mr. Lin's words when a person passes the die to another person (owner, Step I phase F, 27 Nov 2026): where the player
-// who just played stands (on the road, at Home, at the fallen tree, on the Dragon Boat), then the nearest traveller
+// who just played stands (on the road, at Home, at the fallen tree, on the Dragon Boat), then the nearest traveler
 // ahead and behind. Players still at Home are not "behind". Two sentences, from the destination's `standing` texts
 // (approved word for word; checked by the board check): {a} the area's "at", {n} a distance; {q} / {n} the nearest
 // ahead, {b} / {m} the nearest behind. "1 squares" is said "1 square" ("1 square still lies").

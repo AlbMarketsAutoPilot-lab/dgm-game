@@ -12,7 +12,7 @@ export function pen(name: string): Rng {
 const jit = (r: Rng, a: number) => (r() * 2 - 1) * a;
 const f = (x: number) => +x.toFixed(2);
 
-/** SVG path data of a slightly wobbly box centred on (cx, cy). */
+/** SVG path data of a slightly wobbly box centered on (cx, cy). */
 export function wobblyBox(cx: number, cy: number, w: number, h: number, r: Rng, wob = 2.5): string {
   const x0 = cx - w / 2, y0 = cy - h / 2, x1 = cx + w / 2, y1 = cy + h / 2;
   const P = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [x + jit(r, wob), y + jit(r, wob)]);
@@ -29,11 +29,11 @@ export function wobblyLine(pts: { x: number; y: number }[], r: Rng, wob = 1.5): 
   return pts.map((p, i) => `${i ? "L" : "M"}${f(p.x + (i ? jit(r, wob) : 0))} ${f(p.y + (i ? jit(r, wob) : 0))}`).join("");
 }
 
-/** A crayon hatch pattern of one colour (id from the colour), for SVG <defs>. */
-export function hatchPattern(id: string, colour: string): string {
+/** A crayon hatch pattern of one color (id from the color), for SVG <defs>. */
+export function hatchPattern(id: string, color: string): string {
   return `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">`
-    + `<rect width="7" height="7" fill="${colour}" opacity="0.38"/>`
-    + `<path d="M0 1.5h7M0 5h7" stroke="${colour}" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/></pattern>`;
+    + `<rect width="7" height="7" fill="${color}" opacity="0.38"/>`
+    + `<path d="M0 1.5h7M0 5h7" stroke="${color}" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/></pattern>`;
 }
 
 /** Off-white paper grain as a small tiling background image (rendered once by the browser). */

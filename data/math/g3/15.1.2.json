@@ -1,0 +1,651 @@
+{
+  "id": "g3-15.1.2",
+  "number": "15.1.2",
+  "name": "Identify rectangles",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Attributes",
+      "text": "A right angle is a square corner, like the corner of a page. Parallel sides go the same way and never meet, however long they get. Small marks show sides of the same length; a small square shows a right angle."
+    },
+    {
+      "heading": "Rectangles",
+      "text": "A rectangle is a quadrilateral with 4 right angles. Its opposite sides are parallel and of the same length. A square has 4 right angles too, so every square is a rectangle."
+    },
+    {
+      "heading": "Turned shapes",
+      "text": "Turning a shape does not change its sides or its angles: a turned square is still a square. Check the reason, not the look."
+    },
+    {
+      "heading": "Example",
+      "text": "A door is a rectangle: each of its 4 corners is a right angle."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a rectangle?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the green shape",
+              "text": "It has only 1 right angle. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "the purple shape",
+              "text": "It has no right angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "the pink shape",
+              "text": "It has only 2 right angles. A rectangle is a quadrilateral with 4 right angles."
+            }
+          ],
+          "right": "the yellow shape. It has 4 right angles. A rectangle is a quadrilateral with 4 right angles.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 3,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 1,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": false
+              }
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape is a rectangle?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the pink shape",
+              "text": "It has only 1 right angle. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has no right angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "the blue shape",
+              "text": "It has no right angles. A rectangle is a quadrilateral with 4 right angles."
+            }
+          ],
+          "right": "the green shape. It has 4 right angles. A rectangle is a quadrilateral with 4 right angles.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 1,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": false
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": false
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this quadrilateral a rectangle?",
+          "answer": "Yes: 4 right angles",
+          "wrong": [
+            {
+              "option": "No: only 1 right angle",
+              "text": "Look again: it has 4 right angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "No: sides not all equal",
+              "text": "That does not matter here: it has 4 right angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "No: it is turned",
+              "text": "Turning a shape does not change its sides and angles. A rectangle is a quadrilateral with 4 right angles."
+            }
+          ],
+          "right": "Yes: 4 right angles. A rectangle is a quadrilateral with 4 right angles.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "c": 0,
+              "ticks": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this quadrilateral a rectangle?",
+          "answer": "No: no right angles",
+          "wrong": [
+            {
+              "option": "Yes: 4 right angles",
+              "text": "Look again: it has no right angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "No: it is turned",
+              "text": "Turning a shape does not change its sides and angles. A rectangle is a quadrilateral with 4 right angles."
+            },
+            {
+              "option": "Yes: 4 sides",
+              "text": "Every quadrilateral has 4 sides; that is not enough. A rectangle is a quadrilateral with 4 right angles."
+            }
+          ],
+          "right": "No: no right angles. A rectangle is a quadrilateral with 4 right angles.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "c": 4,
+              "ticks": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these quadrilaterals are rectangles?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Squares count too: they have every attribute a rectangle needs."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too few. A rectangle is a quadrilateral with 4 right angles. Squares count too, and a turned shape still counts."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. A rectangle is a quadrilateral with 4 right angles. Squares count too, and a turned shape still counts."
+            }
+          ],
+          "right": "4. A rectangle is a quadrilateral with 4 right angles. Squares count too, and a turned shape still counts.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 0
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which shape is NOT a rectangle?",
+          "answer": "the green shape",
+          "wrong": [
+            {
+              "option": "the purple shape",
+              "text": "This one is a rectangle: it has 4 right angles."
+            },
+            {
+              "option": "the orange shape",
+              "text": "This one is a rectangle: it has 4 right angles (it is a square too)."
+            },
+            {
+              "option": "the pink shape",
+              "text": "This one is a rectangle: it has 4 right angles (it is a square too)."
+            }
+          ],
+          "right": "the green shape. It has no right angles. A rectangle is a quadrilateral with 4 right angles.",
+          "optionPics": {
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 5
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

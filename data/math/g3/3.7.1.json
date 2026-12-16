@@ -1,0 +1,192 @@
+{
+  "id": "g3-3.7.1",
+  "number": "3.7.1",
+  "name": "Multiply one-digit numbers using grids",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Grids of squares",
+      "text": "A grid has rows of squares. Count the rows and the squares in one row, then multiply. Each row has the same number of squares, so rows under a card still count. One more row adds one row of squares. A grid splits into two smaller grids. If the total and one row are known, find how many rows."
+    },
+    {
+      "heading": "Example",
+      "text": "A grid of 11 rows of 12 squares has 11 × 12 = 132 squares. One more row makes 144 squares."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the rows and the squares in each row. How many squares are in the grid?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "× is not +. 4 rows of 6 squares: 4 × 6 = 24."
+            },
+            {
+              "option": "18",
+              "text": "A row was missed. 4 rows of 6 squares: 4 × 6 = 24."
+            },
+            {
+              "option": "30",
+              "text": "There are 4 rows. 4 rows of 6 squares: 4 × 6 = 24."
+            }
+          ],
+          "right": "24. 4 rows of 6 squares: 4 × 6 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 4,
+            "cols": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication sentence does the grid show?",
+          "answer": "5 × 8 = 40",
+          "wrong": [
+            {
+              "option": "5 + 8 = 13",
+              "text": "× is not +. 5 rows of 8 squares: 5 × 8 = 40."
+            },
+            {
+              "option": "5 × 9 = 45",
+              "text": "Each row has 8 squares. 5 rows of 8 squares: 5 × 8 = 40."
+            },
+            {
+              "option": "6 × 8 = 48",
+              "text": "There are 5 rows. 5 rows of 8 squares: 5 × 8 = 40."
+            }
+          ],
+          "right": "5 × 8 = 40. 5 rows of 8 squares: 5 × 8 = 40.",
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 5,
+            "cols": 8
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The grid has 5 rows of squares. Some rows are under a card. How many squares are in the whole grid?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is only the rows you see. Each row has 7 squares, and there are 5 rows: 5 × 7 = 35."
+            },
+            {
+              "option": "42",
+              "text": "There are 5 rows, not 6. Each row has 7 squares, and there are 5 rows: 5 × 7 = 35."
+            },
+            {
+              "option": "36",
+              "text": "Too many by 1. Each row has 7 squares, and there are 5 rows: 5 × 7 = 35."
+            }
+          ],
+          "right": "35. Each row has 7 squares, and there are 5 rows: 5 × 7 = 35.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 5,
+            "cols": 7,
+            "cover": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The grid has 4 rows of 9 squares. One more row is added. How many squares are there now?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "Add the new row. One more row adds 9 squares: 36 + 9 = 45, the same as 5 × 9."
+            },
+            {
+              "option": "37",
+              "text": "A row has 9 squares, not 1. One more row adds 9 squares: 36 + 9 = 45, the same as 5 × 9."
+            },
+            {
+              "option": "40",
+              "text": "A row has 9 squares, not 4. One more row adds 9 squares: 36 + 9 = 45, the same as 5 × 9."
+            }
+          ],
+          "right": "45. One more row adds 9 squares: 36 + 9 = 45, the same as 5 × 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 4,
+            "cols": 9
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The grid has 6 rows of 7 squares. Split it into 5 rows and 1 row. How many squares are in the grid?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Add the other 1 row too. 5 × 7 = 35 and 1 × 7 = 7. 35 + 7 = 42."
+            },
+            {
+              "option": "36",
+              "text": "The other rows hold 7 squares each. 5 × 7 = 35 and 1 × 7 = 7. 35 + 7 = 42."
+            },
+            {
+              "option": "13",
+              "text": "× is not +. 5 × 7 = 35 and 1 × 7 = 7. 35 + 7 = 42."
+            }
+          ],
+          "right": "42. 5 × 7 = 35 and 1 × 7 = 7. 35 + 7 = 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 6,
+            "cols": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The grid has 30 squares, 6 in each row. Some rows are under a card. How many rows does the grid have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is only the rows you see. ___ × 6 = 30: 5 × 6 = 30, so 5 rows."
+            },
+            {
+              "option": "4",
+              "text": "4 rows hold 24. ___ × 6 = 30: 5 × 6 = 30, so 5 rows."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too few. ___ × 6 = 30: 5 × 6 = 30, so 5 rows."
+            }
+          ],
+          "right": "5. ___ × 6 = 30: 5 × 6 = 30, so 5 rows.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "square",
+            "rows": 5,
+            "cols": 6,
+            "cover": 2
+          }
+        }
+      ]
+    }
+  ]
+}

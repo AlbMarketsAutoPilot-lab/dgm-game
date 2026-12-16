@@ -29,10 +29,10 @@ Working log for step I-5 (`docs/prompts/I-5_short_board.md`). Nothing here is fi
 | 55 | Forest Station. A train that's actually on time! | less open (+0.5) | drop | – |
 | 60 | A kind stranger slips you a Bonus card. | frozen mechanic (R14) | **keep** | 30 |
 | 65 | A local knows a shortcut: next good square! | +0.3 lead changes, +0.25 late overtakes, far more open (−5.3) | keep (its next good square is the swap, as on the long board) | 32 |
-| 70 | Train cancelled. Of course. Back to Forest Station. | neutral (needs 55) | drop | – |
+| 70 | Train canceled. Of course. Back to Forest Station. | neutral (needs 55) | drop | – |
 | 75 | Plot twist! Swap places with the leader. | the strongest event: +1.3 lead changes, −15.8 | **keep** | 37 |
 | 80 | Cable car to the Mountain Lodge. Window seat! | +1.4 close finishes, +0.18 late overtakes, −0.5 turns lost | keep | 40 → 67 |
-| 85 | Free boat ride to the Harbour. Best day ever. | small | drop | – |
+| 85 | Free boat ride to the Harbor. Best day ever. | small | drop | – |
 | 90 | Bog boots. Mud? Never heard of it. | frozen card | **keep** (on the Main Road, as on the long board) | 45 |
 | 95 | Ducks on the bridge… Wait one turn. | neutral | drop | – |
 | 97 | Riverbank selfie. Slipped. Straight into the Bog. | +0.2 lead changes, more open (−0.6); on the short draft +0.3 lead changes, needed for the target | keep | 49 → Bog 15 |
@@ -189,7 +189,7 @@ Jackpot / fall = a jump of at least 10% of the board (long 20 squares, short 10)
 | Shortcut 2 fall | Shortcut square **3** → Bog (long square 7) | "Lost in the alleys. Somehow, the Bog." reused |
 | Main Road, roads meet | – | reused |
 | Landmarks kept | **Base Camp 55, Mountain Lodge 67, Central Station 92** | names and icons reused |
-| Landmarks dropped | Forest Station, Hill Station, River Pier, Harbour, The Fair | no short-board square leads there |
+| Landmarks dropped | Forest Station, Hill Station, River Pier, Harbor, The Fair | no short-board square leads there |
 
 **One thing to know:** the Forest (25–40) keeps no square that names the forest. Its forest-themed squares were the fog and the trains, and they were dropped in I-5.1. Its four squares (Bonus card, the local's shortcut, the swap, the cable car) fit anywhere on the trip, so the forest is carried by the drawing on the board. I recommend no change.
 

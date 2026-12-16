@@ -23,7 +23,7 @@ PHASE C = the screens of the Lantern Festival with the v3 rules (no leaderboard:
 3. Left notifications: the approved patterns only, no square numbers anywhere except the "→ 24" label on the zoomed square (the box that opens when a square is tapped included); screen-reader labels keep square numbers.
 4. Home: one square called "Home" (no "a 6 to enter"); the "needs 6" tag only when a 6 is really needed; the "free to go" popup; the bumped player's "no 6 needed" notification.
 5. Player badge: the Bonus card with the number held (a faded 0 when none) replaces the lantern badge; the card area keeps only the Bonus card slot. Start screen: no board choice, no Easy/Normal choice. "Spoil it?" and "Don't ask me again" are removed.
-6. Board: the new pictures (art-lantern.ts), the area signs (areaSign()), the blue ◆ colour for the Swap Market, Seaside with the sailboat, the landmarks.
+6. Board: the new pictures (art-lantern.ts), the area signs (areaSign()), the blue ◆ color for the Swap Market, Seaside with the sailboat, the landmarks.
 7. Mr. Lin, the guide figure: propose how he is made before anything is drawn (my rule: no people drawn without asking).
 
 FIRST TASK (no code, no texts yet): read the files, then give me (1) a few lines on what you found, (2) unclear points and risks (for example: where the new and removed postcards of Part 2 belong, since no phase names them; how Mr. Lin's figure is made), (3) a step-by-step plan for phase C with cost and risk per step. Then wait for my approval.

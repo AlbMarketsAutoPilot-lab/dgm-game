@@ -1,0 +1,152 @@
+{
+  "id": "g3-6.2.3",
+  "number": "6.2.3",
+  "name": "Create rectangles with a given area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rectangles with a given area",
+      "text": "A rectangle of unit squares has equal rows: its area is rows × squares in each row. To make a rectangle with a given area, find two numbers that multiply to make it; each pair is a rectangle. A rectangle turned, 11 rows of 12 or 12 rows of 11, is the same rectangle. Do not forget 1 row of all the squares. Two numbers that only add up to the area do not make it. Squares in each row = area ÷ rows. The same squares in new rows keep the same area."
+    },
+    {
+      "heading": "Example",
+      "text": "Area 44: 1 row of 44, 2 rows of 22 and 4 rows of 11 are 3 different rectangles. 4 rows of 11 made again in 2 rows have 22 squares in each row."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which rectangle has an area of 12 square units?",
+          "answer": "4 rows of 3",
+          "wrong": [
+            {
+              "option": "2 rows of 10",
+              "text": "2 and 10 add up to 12, but 2 rows of 10 is 20 square units. 4 rows of 3 is 4 × 3 = 12 square units."
+            },
+            {
+              "option": "4 rows of 4",
+              "text": "4 rows of 4 is 4 × 4 = 16 square units, not 12. 4 rows of 3 is 4 × 3 = 12 square units."
+            },
+            {
+              "option": "5 rows of 3",
+              "text": "5 rows of 3 is 5 × 3 = 15 square units, not 12. 4 rows of 3 is 4 × 3 = 12 square units."
+            }
+          ],
+          "right": "4 rows of 3. 4 rows of 3 is 4 × 3 = 12 square units."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rectangle of unit squares has 4 rows and an area of 28 square units. How many unit squares are in each row?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Taking 4 away does not share into rows. 28 square units in 4 equal rows: 28 ÷ 4 = 7."
+            },
+            {
+              "option": "28",
+              "text": "28 is the area. 28 square units in 4 equal rows: 28 ÷ 4 = 7."
+            },
+            {
+              "option": "8",
+              "text": "Too many by 1. 28 square units in 4 equal rows: 28 ÷ 4 = 7."
+            }
+          ],
+          "right": "7. 28 square units in 4 equal rows: 28 ÷ 4 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many different rectangles of unit squares have an area of 48 square units? Count 2 rows of 24 and 24 rows of 2 as the same rectangle.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Do not forget 1 row of 48. 1 row of 48, 2 rows of 24, 3 rows of 16, 4 rows of 12, 6 rows of 8: 5 rectangles."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 1 row of 48, 2 rows of 24, 3 rows of 16, 4 rows of 12, 6 rows of 8: 5 rectangles."
+            },
+            {
+              "option": "10",
+              "text": "A rectangle turned is the same rectangle: count each pair once. 1 row of 48, 2 rows of 24, 3 rows of 16, 4 rows of 12, 6 rows of 8: 5 rectangles."
+            }
+          ],
+          "right": "5. 1 row of 48, 2 rows of 24, 3 rows of 16, 4 rows of 12, 6 rows of 8: 5 rectangles.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is NOT a rectangle with an area of 18 square units?",
+          "answer": "6 rows of 4",
+          "wrong": [
+            {
+              "option": "1 row of 18",
+              "text": "1 × 18 = 18: it is a rectangle with that area. 6 rows of 4 is 6 × 4 = 24 square units, not 18."
+            },
+            {
+              "option": "6 rows of 3",
+              "text": "6 × 3 = 18: it is a rectangle with that area. 6 rows of 4 is 6 × 4 = 24 square units, not 18."
+            },
+            {
+              "option": "2 rows of 9",
+              "text": "2 × 9 = 18: it is a rectangle with that area. 6 rows of 4 is 6 × 4 = 24 square units, not 18."
+            }
+          ],
+          "right": "6 rows of 4. 6 rows of 4 is 6 × 4 = 24 square units, not 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle of 4 rows of 5 unit squares is made again with the same squares in 2 rows. How many squares are in each row now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 was the row before. The area stays 4 × 5 = 20 square units: 20 ÷ 2 = 10 in each row."
+            },
+            {
+              "option": "18",
+              "text": "Taking 2 away does not share into rows. The area stays 4 × 5 = 20 square units: 20 ÷ 2 = 10 in each row."
+            },
+            {
+              "option": "20",
+              "text": "20 is the area. The area stays 4 × 5 = 20 square units: 20 ÷ 2 = 10 in each row."
+            }
+          ],
+          "right": "10. The area stays 4 × 5 = 20 square units: 20 ÷ 2 = 10 in each row.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rectangle has the same area as a rectangle of 4 rows of 5 unit squares?",
+          "answer": "10 rows of 2",
+          "wrong": [
+            {
+              "option": "11 rows of 2",
+              "text": "11 rows of 2 is 11 × 2 = 22 square units. 4 rows of 5 is 20 square units, and 10 rows of 2 is 10 × 2 = 20."
+            },
+            {
+              "option": "4 rows of 6",
+              "text": "4 rows of 6 is 4 × 6 = 24 square units. 4 rows of 5 is 20 square units, and 10 rows of 2 is 10 × 2 = 20."
+            },
+            {
+              "option": "5 rows of 5",
+              "text": "5 rows of 5 is 5 × 5 = 25 square units. 4 rows of 5 is 20 square units, and 10 rows of 2 is 10 × 2 = 20."
+            }
+          ],
+          "right": "10 rows of 2. 4 rows of 5 is 20 square units, and 10 rows of 2 is 10 × 2 = 20."
+        }
+      ]
+    }
+  ]
+}

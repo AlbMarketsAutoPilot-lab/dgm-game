@@ -1,5 +1,5 @@
 // Math mode M9, Kindergarten Topic 1 (split from src/math/gk.ts, audit T2: one file per Topic).
-import type { CountPic, LanternColour, Thing } from "../../render/art-count";
+import type { CountPic, LanternColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { before, cap, card, claim, count, counting, countKind, ex, type GkChapter, hear, ident, int, kinds, LC, many, missing, next, type Noun, NOUN, ONLY, order, others, pick, PICK, type Rnd, row, seedOf, SHAPES, sheet, shuffled, tower, towersInAll, two, W, whichPic } from "./shared";
 
@@ -211,7 +211,7 @@ function countOnFrames(up: Up): GkChapter["quiz"] {
 }
 function lanternsTo5(rnd: Rnd): Question[] {
   const [lo, hi] = [1, 5], [e1, e2] = two(rnd, 3, 5), [c1, c2] = shuffled(rnd, LC), [t1, t2] = shuffled(rnd, LC), [t3, t4] = shuffled(rnd, LC);
-  const strand = (level: Level, t: LanternColour, two: boolean): Question => {
+  const strand = (level: Level, t: LanternColor, two: boolean): Question => {
     const r = two ? int(rnd, 2, 4) : int(rnd, 2, 4), o = int(rnd, 1, 5 - r), other = pick(rnd, LC.filter((c) => c !== t));
     const noun: Noun = [`${t} lantern`, `${t} lanterns`];
     if (!two) return countKind(rnd, level, `How many ${t} lanterns are there?`, noun, "lanterns", r, [{ noun: [`${other} lantern`, `${other} lanterns`], n: o }], { kind: "strings", rows: [shuffled(rnd, [...many(r, t), ...many(o, other)])] }, lo, hi);
@@ -232,7 +232,7 @@ function lanternsTo5(rnd: Rnd): Question[] {
 /** 1.7.1 Find zero: boxes and strings where the count may be 0. */
 function findZero(rnd: Rnd): Question[] {
   const [lo, hi] = [0, 3], e1 = 0, e2 = int(rnd, 1, 3);
-  const colourCount = (level: Level, r: number): Question => {
+  const colorCount = (level: Level, r: number): Question => {
     const t = pick(rnd, LC), rest = LC.filter((c) => c !== t), o1 = int(rnd, 1, 2), o2 = int(rnd, 0, 3 - r - o1 < 0 ? 0 : 3 - r - o1);
     const list = shuffled(rnd, [...many(r, t), ...many(o1, rest[0]), ...many(o2, rest[1])]);
     const kindsOf = [{ noun: [`${rest[0]} lantern`, `${rest[0]} lanterns`] as Noun, n: o1 }, ...(o2 ? [{ noun: [`${rest[1]} lantern`, `${rest[1]} lanterns`] as Noun, n: o2 }] : [])];
@@ -244,7 +244,7 @@ function findZero(rnd: Rnd): Question[] {
   ]).concat([
     whichPic(rnd, "medium", "Which box has 0 lanterns?", NOUN.lantern, 0, (k) => ({ kind: "box", n: k }), lo, hi, "box"),
     whichPic(rnd, "medium", "Which frame has 0 lanterns?", NOUN.lantern, 0, (k) => frameOf(rnd, "lantern", k), lo, hi, "frame"),
-    colourCount("hard", 0), colourCount("hard", int(rnd, 0, 1)),
+    colorCount("hard", 0), colorCount("hard", int(rnd, 0, 1)),
   ]);
 }
 /** The two easy questions in either order (so the empty box is not always first). */
@@ -339,16 +339,16 @@ const I = {
   countShapes: (n: Up): IntroPart[] => [COUNTING(n), { heading: "Shapes", text: "A circle is round, a square has 4 equal sides, a triangle has 3 sides; there are stars and hearts too. Count only the shape the question names." }, ONLY, ex("A round button, a square button, a round button. Count the round ones: one, two. There are **2** round buttons.")],
   countRows: (): IntroPart[] => [COUNTING(5), { heading: "Rows", text: "Shapes can be in rows, one row above another. Count the first row from left to right, then go on counting the next row: do not start again at one." }, ONLY, ex("Apples in two rows: 2 on top, 2 below. Count on: one, two, three, four. There are **4** apples.")],
   countFrames: (n: Up): IntroPart[] => [COUNTING(n), { heading: "Frames", text: "A frame has 5 boxes. Count only the boxes that hold the thing the question asks for; skip the empty boxes and the boxes with other things." }, ex("Boxes with an apple, a bird, an apple. Count the apples: one, two. There are **2** apples.")],
-  lanterns5: (): IntroPart[] => [COUNTING(5), { heading: "Count only what is asked", text: "If the question asks for one colour, count only the lanterns of that colour and skip the others. Each colour has its own shape. Lanterns may hang on two strings: look at both strings." },
+  lanterns5: (): IntroPart[] => [COUNTING(5), { heading: "Count only what is asked", text: "If the question asks for one color, count only the lanterns of that color and skip the others. Each color has its own shape. Lanterns may hang on two strings: look at both strings." },
     ex("Five shells on the sand: three white and two pink. How many white shells? Point to the white ones only: one, two, three. There are **3** white shells. All the shells together are 5.")],
   zero: (): IntroPart[] => [{ heading: "Zero", text: "When there is nothing to count, the number is zero. Zero is written 0. An empty box has 0 things in it." },
-    { heading: "Finding zero", text: "Look at each box or frame: the one with nothing in it shows 0. When the question asks for one colour and there is no lantern of that colour, the answer is 0." }, ex("A basket with no apples in it: how many apples? None. There are **0** apples.")],
+    { heading: "Finding zero", text: "Look at each box or frame: the one with nothing in it shows 0. When the question asks for one color and there is no lantern of that color, the answer is 0." }, ex("A basket with no apples in it: how many apples? None. There are **0** apples.")],
   dots: (): IntroPart[] => [COUNTING(5), { heading: "Dot cards", text: "Dots can be in a pattern, like on a die, or spread out. Point to each dot once. A card with no dots shows 0." }, ex("A card with buttons in a long line: one, two, three. There are **3** buttons.")],
   pictures0: (): IntroPart[] => [COUNTING(5), PICK, { heading: "Zero", text: "A picture with none of the things asked for shows 0, even when other things are in it." }, ex("Which picture shows 0 birds? The one with no birds at all, even if it has an apple.")],
   next: (): IntroPart[] => [{ heading: "Counting on", text: "When we count, each number comes right after the one before it, one more each time. To find the next number, say the line of numbers and go on one more." },
-    { heading: "Before and between", text: "The number right before another is the one we say just before it. A missing number in a line is the one that fits between its neighbours." }, ex("Four, ___: count on one more, and the next number is five. Written: **5**.")],
+    { heading: "Before and between", text: "The number right before another is the one we say just before it. A missing number in a line is the one that fits between its neighbors." }, ex("Four, ___: count on one more, and the next number is five. Written: **5**.")],
   order: (): IntroPart[] => [{ heading: "Counting order", text: "Counting order goes up, one more each time. Check each number in a line: is it one more than the number before it? If two numbers are swapped, or the line counts down, it is not in counting order." },
-    { heading: "Missing numbers", text: "When a number is missing, count along the line and find the one that fits between its neighbours." }, ex("Is 5, 4 in counting order? No: counting goes up, so 4 comes first. In order it is **4, 5**.")],
+    { heading: "Missing numbers", text: "When a number is missing, count along the line and find the one that fits between its neighbors." }, ex("Is 5, 4 in counting order? No: counting goes up, so 4 comes first. In order it is **4, 5**.")],
   checkCubes: (): IntroPart[] => [COUNTING(5), { heading: "Counting cubes", text: "Count a tower from the bottom to the top, and a row from left to right. Two towers together: count the cubes of both towers." },
     { heading: "Check a count", text: "When someone says how many there are, count for yourself. If your number is different, they counted a thing twice or missed one." }, ex("Ana says a pile has 3 buttons. Count yourself: one, two, three, four. There are **4** buttons: Ana missed one.")],
   checkShapes: (): IntroPart[] => [COUNTING(5), { heading: "Scattered shapes", text: "When shapes are spread out, count them in a path: go from left to right, top to bottom, so you never miss one and never count one twice. Count only the shape the question names." },

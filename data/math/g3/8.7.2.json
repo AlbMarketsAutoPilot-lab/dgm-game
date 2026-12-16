@@ -1,0 +1,152 @@
+{
+  "id": "g3-8.7.2",
+  "number": "8.7.2",
+  "name": "Estimate differences by rounding: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimating differences in stories",
+      "text": "Find the two numbers in the story: what there was and what was taken, or the two amounts to compare. Round each one, then subtract. An answer close to the estimate is reasonable; an answer far from it is not."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop had 4462 cups and sold 2318: about 4460 minus 2320, so about 2140 are left. An answer of 3140 is far from 2140: not reasonable."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai's book has 733 pages. Kai has read 42 of them. About how many pages are left to read? Round each number to the nearest ten.",
+          "answer": "690",
+          "wrong": [
+            {
+              "option": "688",
+              "text": "Round 42 too. 733 rounds to 730 and 42 to 40: 730 − 40 = 690."
+            },
+            {
+              "option": "691",
+              "text": "691 is the exact answer; round first. 733 rounds to 730 and 42 to 40: 730 − 40 = 690."
+            },
+            {
+              "option": "700",
+              "text": "733 rounds to 730, not 740. 733 rounds to 730 and 42 to 40: 730 − 40 = 690."
+            }
+          ],
+          "right": "690. 733 rounds to 730 and 42 to 40: 730 − 40 = 690.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A boat carried 968 people on Saturday and 287 people on Sunday. How many more people did it carry on Saturday? Mei says 681. Round each number to the nearest ten. Is 681 a reasonable answer?",
+          "answer": "Yes: the estimate is 680",
+          "wrong": [
+            {
+              "option": "No: the estimate is 680",
+              "text": "681 is close to the estimate. 968 rounds to 970 and 287 to 290: 970 − 290 = 680. 681 is close to 680."
+            },
+            {
+              "option": "Yes: the estimate is 670",
+              "text": "The estimate is 680, not 670. 968 rounds to 970 and 287 to 290: 970 − 290 = 680. 681 is close to 680."
+            },
+            {
+              "option": "No: the estimate is 670",
+              "text": "The estimate is 680, not 670. 968 rounds to 970 and 287 to 290: 970 − 290 = 680. 681 is close to 680."
+            }
+          ],
+          "right": "Yes: the estimate is 680. 968 rounds to 970 and 287 to 290: 970 − 290 = 680. 681 is close to 680."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A boat carried 546 people on Saturday and 204 people on Sunday. About how many more people did it carry on Saturday? Round each number to the nearest hundred.",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "342",
+              "text": "342 is the exact answer; round first. 546 rounds to 500 and 204 to 200: 500 − 200 = 300."
+            },
+            {
+              "option": "400",
+              "text": "546 rounds to 500, not 600. 546 rounds to 500 and 204 to 200: 500 − 200 = 300."
+            },
+            {
+              "option": "350",
+              "text": "That rounds to the nearest ten, not hundred. 546 rounds to 500 and 204 to 200: 500 − 200 = 300."
+            }
+          ],
+          "right": "300. 546 rounds to 500 and 204 to 200: 500 − 200 = 300.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana's book has 426 pages. Ana has read 218 of them. How many pages are left to read? Lea says 308. Round each number to the nearest ten. Is 308 a reasonable answer?",
+          "answer": "No: the estimate is 210",
+          "wrong": [
+            {
+              "option": "Yes: the estimate is 210",
+              "text": "308 is far from the estimate. 426 rounds to 430 and 218 to 220: 430 − 220 = 210. 308 is far from 210."
+            },
+            {
+              "option": "Yes: the estimate is 310",
+              "text": "The estimate is 210, not 310. 426 rounds to 430 and 218 to 220: 430 − 220 = 210. 308 is far from 210."
+            },
+            {
+              "option": "No: the estimate is 310",
+              "text": "The estimate is 210, not 310. 426 rounds to 430 and 218 to 220: 430 − 220 = 210. 308 is far from 210."
+            }
+          ],
+          "right": "No: the estimate is 210. 426 rounds to 430 and 218 to 220: 430 − 220 = 210. 308 is far from 210."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm picked 987 pears and 339 plums. About how many more pears than plums did it pick? Round each number to the nearest ten.",
+          "answer": "650",
+          "wrong": [
+            {
+              "option": "648",
+              "text": "648 is the exact answer; round first. 987 rounds to 990 and 339 to 340: 990 − 340 = 650."
+            },
+            {
+              "option": "700",
+              "text": "That rounds to the nearest hundred, not ten. 987 rounds to 990 and 339 to 340: 990 − 340 = 650."
+            },
+            {
+              "option": "651",
+              "text": "Round 339 too. 987 rounds to 990 and 339 to 340: 990 − 340 = 650."
+            }
+          ],
+          "right": "650. 987 rounds to 990 and 339 to 340: 990 − 340 = 650.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao's book has 622 pages. Tao has read 215 of them. How many pages are left to read? Kai says 507. Round each number to the nearest ten. Is 507 a reasonable answer?",
+          "answer": "No: the estimate is 400",
+          "wrong": [
+            {
+              "option": "Yes: the estimate is 400",
+              "text": "507 is far from the estimate. 622 rounds to 620 and 215 to 220: 620 − 220 = 400. 507 is far from 400."
+            },
+            {
+              "option": "Yes: the estimate is 300",
+              "text": "The estimate is 400, not 300. 622 rounds to 620 and 215 to 220: 620 − 220 = 400. 507 is far from 400."
+            },
+            {
+              "option": "No: the estimate is 300",
+              "text": "The estimate is 400, not 300. 622 rounds to 620 and 215 to 220: 620 − 220 = 400. 507 is far from 400."
+            }
+          ],
+          "right": "No: the estimate is 400. 622 rounds to 620 and 215 to 220: 620 − 220 = 400. 507 is far from 400."
+        }
+      ]
+    }
+  ]
+}

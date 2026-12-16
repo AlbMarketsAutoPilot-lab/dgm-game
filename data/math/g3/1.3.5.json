@@ -1,0 +1,178 @@
+{
+  "id": "g3-1.3.5",
+  "number": "1.3.5",
+  "name": "Make arrays to model multiplication",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Making arrays",
+      "text": "To make an array for 3 × 12, make 3 rows with 12 in each. To check an array, multiply its rows by its row. With a number of counters and a row length, count by the row length to find the rows. Counters not in the array are left over."
+    },
+    {
+      "heading": "Example",
+      "text": "For 11 × 12, make **11 rows of 12**: 132 counters. With 140 counters, **8 are left over**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which array shows 4 × 8?",
+          "answer": "4 rows of 8",
+          "wrong": [
+            {
+              "option": "5 rows of 8",
+              "text": "It has 5 rows, not 4. 4 × 8 is 4 rows of 8."
+            },
+            {
+              "option": "4 rows of 7",
+              "text": "Each row has 7, not 8. 4 × 8 is 4 rows of 8."
+            },
+            {
+              "option": "4 rows of 9",
+              "text": "Each row has 9, not 8. 4 × 8 is 4 rows of 8."
+            }
+          ],
+          "right": "4 rows of 8. 4 × 8 is 4 rows with 8 in each.",
+          "optionPics": {
+            "4 rows of 8": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 4,
+              "cols": 8
+            },
+            "5 rows of 8": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 5,
+              "cols": 8
+            },
+            "4 rows of 7": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 4,
+              "cols": 7
+            },
+            "4 rows of 9": {
+              "kind": "array",
+              "t": "mooncake",
+              "rows": 4,
+              "cols": 9
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You make an array for 6 × 10. How many rows do you make, and how many go in each row?",
+          "answer": "6 rows of 10",
+          "wrong": [
+            {
+              "option": "6 rows of 6",
+              "text": "Each row gets 10, not 6. In 6 × 10, the first factor is the rows and the second how many in each row: 6 rows of 10, 60 in all."
+            },
+            {
+              "option": "10 rows of 10",
+              "text": "There are 6 rows, not 10. In 6 × 10, the first factor is the rows and the second how many in each row: 6 rows of 10, 60 in all."
+            },
+            {
+              "option": "7 rows of 10",
+              "text": "There are 6 rows, not 7. In 6 × 10, the first factor is the rows and the second how many in each row: 6 rows of 10, 60 in all."
+            }
+          ],
+          "right": "6 rows of 10. In 6 × 10, the first factor is the rows and the second how many in each row: 6 rows of 10, 60 in all."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 30 counters and makes an array of 4 rows of 7. How many counters are left?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The array uses 4 × 7 = 28. 30 − 28 = 2 are left."
+            },
+            {
+              "option": "28",
+              "text": "28 counters are in the array, not left. The array uses 4 × 7 = 28. 30 − 28 = 2 are left."
+            },
+            {
+              "option": "19",
+              "text": "The array uses 4 × 7, not 4 + 7. The array uses 4 × 7 = 28. 30 − 28 = 2 are left."
+            }
+          ],
+          "right": "2. The array uses 4 × 7 = 28. 30 − 28 = 2 are left.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana makes an array with 63 counters, 7 in each row. How many rows are there?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is how many in each row. Count by 7s to 63: 7, 14, 21, 28, 35, 42, 49, 56, 63. That is 9 rows, because 9 × 7 = 63."
+            },
+            {
+              "option": "8",
+              "text": "Count by 7s to 63: 7, 14, 21, 28, 35, 42, 49, 56, 63. That is 9 rows, because 9 × 7 = 63."
+            },
+            {
+              "option": "6",
+              "text": "That is 3 too few. Count by 7s to 63: 7, 14, 21, 28, 35, 42, 49, 56, 63. That is 9 rows, because 9 × 7 = 63."
+            }
+          ],
+          "right": "9. Count by 7s to 63: 7, 14, 21, 28, 35, 42, 49, 56, 63. That is 9 rows, because 9 × 7 = 63.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which array can you make with exactly 24 counters?",
+          "answer": "4 rows of 6",
+          "wrong": [
+            {
+              "option": "5 rows of 7",
+              "text": "5 × 7 = 35, not 24. Multiply the rows by the row."
+            },
+            {
+              "option": "5 rows of 6",
+              "text": "5 × 6 = 30, not 24. Multiply the rows by the row."
+            },
+            {
+              "option": "4 rows of 7",
+              "text": "4 × 7 = 28, not 24. Multiply the rows by the row."
+            }
+          ],
+          "right": "4 rows of 6. 4 × 6 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam makes an array of 8 rows of 10 counters. Sam wants 10 rows of 10. How many more counters does Sam need?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 more rows are needed, with 10 in each. 10 rows of 10 have 2 rows more than 8 rows of 10: 2 × 10 = 20. Check: 100 − 80 = 20."
+            },
+            {
+              "option": "16",
+              "text": "Each new row has 10, not 8. 10 rows of 10 have 2 rows more than 8 rows of 10: 2 × 10 = 20. Check: 100 − 80 = 20."
+            },
+            {
+              "option": "19",
+              "text": "Too few by 1. 10 rows of 10 have 2 rows more than 8 rows of 10: 2 × 10 = 20. Check: 100 − 80 = 20."
+            }
+          ],
+          "right": "20. 10 rows of 10 have 2 rows more than 8 rows of 10: 2 × 10 = 20. Check: 100 − 80 = 20.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

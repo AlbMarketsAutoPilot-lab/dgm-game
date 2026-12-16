@@ -12,5 +12,5 @@ export const spark=(x,y,r,fill="#fff6c9")=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y
 export const shine=(d,w=2.4,o=.85)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
 export const steam=(x,y,k=1)=>`<path d="M${x} ${y}q${-3*k} ${-4*k} 0 ${-8*k}t0 ${-8*k}" fill="none" stroke="#c9c2d9" stroke-width="2.2" stroke-linecap="round"/>`;
 export const grad=(id,stops,v=true)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
-/** Shrinks a picture around the centre so its sticker edge stays inside the box. */
+/** Shrinks a picture around the center so its sticker edge stays inside the box. */
 export const fit=(k,svg)=>`<g transform="translate(50 50) scale(${k}) translate(-50 -50)">${svg}</g>`;

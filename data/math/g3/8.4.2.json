@@ -1,0 +1,155 @@
+{
+  "id": "g3-8.4.2",
+  "number": "8.4.2",
+  "name": "Subtract with two-digit or three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract by place value",
+      "text": "Line up the places and start with the ones. Not enough ones: break a ten into 10 ones. Not enough tens: break a hundred into 10 tens. With a 0 in the tens, break a hundred first, then a ten. Never take the smaller digit from the bigger one. Check: the difference and the number taken away make the first number."
+    },
+    {
+      "heading": "Example",
+      "text": "1503 minus 268: break a hundred into tens, then a ten into ones. 13 ones minus 8 is 5, 9 tens minus 6 is 3, 14 hundreds minus 2 is 12 hundreds: 1235."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract by place value: 617 − 97. What is the difference?",
+          "answer": "520",
+          "wrong": [
+            {
+              "option": "680",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: 7 − 7 = 0. Tens: break a hundred, 11 − 9 = 2. Hundreds: 5 − 0 = 5. The difference is 520."
+            },
+            {
+              "option": "530",
+              "text": "A ten was broken, but the tens were not made one less. Ones: 7 − 7 = 0. Tens: break a hundred, 11 − 9 = 2. Hundreds: 5 − 0 = 5. The difference is 520."
+            },
+            {
+              "option": "620",
+              "text": "A hundred was broken, but the hundreds were not made one less. Ones: 7 − 7 = 0. Tens: break a hundred, 11 − 9 = 2. Hundreds: 5 − 0 = 5. The difference is 520."
+            }
+          ],
+          "right": "520. Ones: 7 − 7 = 0. Tens: break a hundred, 11 − 9 = 2. Hundreds: 5 − 0 = 5. The difference is 520.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 965 − 36, what digit is in the tens place of the difference?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The smaller digit was taken from the bigger one. Ones: break a ten, 15 − 6 = 9. Tens: 5 − 3 = 2. Hundreds: 9 − 0 = 9. The difference is 929."
+            },
+            {
+              "option": "9",
+              "text": "That is the ones digit. Ones: break a ten, 15 − 6 = 9. Tens: 5 − 3 = 2. Hundreds: 9 − 0 = 9. The difference is 929."
+            },
+            {
+              "option": "4",
+              "text": "Two too many in the tens. Ones: break a ten, 15 − 6 = 9. Tens: 5 − 3 = 2. Hundreds: 9 − 0 = 9. The difference is 929."
+            }
+          ],
+          "right": "2. Ones: break a ten, 15 − 6 = 9. Tens: 5 − 3 = 2. Hundreds: 9 − 0 = 9. The difference is 929.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract by place value: 614 − 346. What is the difference?",
+          "answer": "268",
+          "wrong": [
+            {
+              "option": "258",
+              "text": "One ten too few. Ones: break a ten, 14 − 6 = 8. Tens: break a hundred, 10 − 4 = 6. Hundreds: 5 − 3 = 2. The difference is 268."
+            },
+            {
+              "option": "267",
+              "text": "Too few by 1. Ones: break a ten, 14 − 6 = 8. Tens: break a hundred, 10 − 4 = 6. Hundreds: 5 − 3 = 2. The difference is 268."
+            },
+            {
+              "option": "266",
+              "text": "Too few by 2. Ones: break a ten, 14 − 6 = 8. Tens: break a hundred, 10 − 4 = 6. Hundreds: 5 − 3 = 2. The difference is 268."
+            }
+          ],
+          "right": "268. Ones: break a ten, 14 − 6 = 8. Tens: break a hundred, 10 − 4 = 6. Hundreds: 5 − 3 = 2. The difference is 268.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "330 − 1?4 = 136. What digit is missing?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "A broken hundred was not counted. Ones: break a ten, 10 − 4 = 6. Tens: break a hundred, 12 − 9 = 3. Hundreds: 2 − 1 = 1. The difference is 136."
+            },
+            {
+              "option": "3",
+              "text": "That is the tens digit of 330. Ones: break a ten, 10 − 4 = 6. Tens: break a hundred, 12 − 9 = 3. Hundreds: 2 − 1 = 1. The difference is 136."
+            },
+            {
+              "option": "8",
+              "text": "One too few in the tens. Ones: break a ten, 10 − 4 = 6. Tens: break a hundred, 12 − 9 = 3. Hundreds: 2 − 1 = 1. The difference is 136."
+            }
+          ],
+          "right": "9. Ones: break a ten, 10 − 4 = 6. Tens: break a hundred, 12 − 9 = 3. Hundreds: 2 − 1 = 1. The difference is 136.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract by place value: 700 − 222. What is the difference?",
+          "answer": "478",
+          "wrong": [
+            {
+              "option": "522",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 2 = 8. Tens: 9 − 2 = 7. Hundreds: 6 − 2 = 4. The difference is 478."
+            },
+            {
+              "option": "488",
+              "text": "A ten was broken, but the tens were not made one less. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 2 = 8. Tens: 9 − 2 = 7. Hundreds: 6 − 2 = 4. The difference is 478."
+            },
+            {
+              "option": "578",
+              "text": "A hundred was broken, but the hundreds were not made one less. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 2 = 8. Tens: 9 − 2 = 7. Hundreds: 6 − 2 = 4. The difference is 478."
+            }
+          ],
+          "right": "478. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 2 = 8. Tens: 9 − 2 = 7. Hundreds: 6 − 2 = 4. The difference is 478.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "400 − 1?4 = 206. What digit is missing?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "A broken hundred was not counted. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 4 = 6. Tens: 9 − 9 = 0. Hundreds: 3 − 1 = 2. The difference is 206."
+            },
+            {
+              "option": "8",
+              "text": "One too few in the tens. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 4 = 6. Tens: 9 − 9 = 0. Hundreds: 3 − 1 = 2. The difference is 206."
+            },
+            {
+              "option": "1",
+              "text": "Two too many in the tens. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 4 = 6. Tens: 9 − 9 = 0. Hundreds: 3 − 1 = 2. The difference is 206."
+            }
+          ],
+          "right": "9. Ones: there are no tens, so break a hundred into 10 tens, then a ten into 10 ones: 10 − 4 = 6. Tens: 9 − 9 = 0. Hundreds: 3 − 1 = 2. The difference is 206.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ const MT = {
   welcomeTitle: "Math mode is on",
   welcome: (nick: string) => `Welcome, ${nick}! From now on, your math progress is kept on this device under your nickname. Each new game, pick your nickname to play with Math mode.`,
   understand: "I understand",
-  whoTitle: (colour: string) => `Who plays ${colour}?`,
+  whoTitle: (color: string) => `Who plays ${color}?`,
   who: "Pick your nickname to play with Math mode, so I can show you the right math questions and keep your math progress.",
   newNick: "A new nickname",
   inviteTitle: "Math mode",
@@ -54,6 +54,8 @@ const MT = {
   given: (giver: string) => `${giver} gives you a Bonus card.`,
   quizArea: "To receive this bonus, take a short math quiz first. Answer all 6 questions, whether right or wrong.",
   needArea: "You need Math mode on to receive this bonus. Would you like to activate Math mode in the game?",
+  // owner, 16 Dec 2026: on the three invitations in a game; ticked with "Not now", Mr. Lin asks no more in this game
+  dontShow: "Don't show this again",
 };
 
 /** Where Mr. Lin speaks: in the game, his own panel there; outside it (none given), his panel over the whole screen. */
@@ -61,6 +63,10 @@ export interface Talker {
   show(c: GuideContent): Promise<string>;
   /** What was written in the text box when its button was pressed. */
   readonly text: string;
+  /** Whether "Don't show this again" was ticked when the button was pressed (in a game only). */
+  readonly ticked?: boolean;
+  /** In a game (owner, 16 Dec 2026): "Don't show this again" ticked with "Not now": no more invitations in this game. */
+  quiet?(): void;
 }
 
 /** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
@@ -216,8 +222,11 @@ export async function inviteMathMode(t: Talker, computer: boolean[]): Promise<(s
 /** Mr. Lin's words `c` with "Yes, activate Math mode" · "Not now"; on yes, every person's nickname (E, or B, C, D) and
  * Math mode on for everyone. Null: "Not now" or "Back" (Math mode stays off). */
 async function activateWith(c: GuideContent, t: Talker, computer: boolean[]): Promise<(string | null)[] | null> {
-  const v = await talk({ ...c, buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }] }, t);
-  if (v !== "yes") return null;
+  const v = await talk({ ...c, ...(t.quiet ? { tick: MT.dontShow } : {}), buttons: [{ label: MT.yes, value: "yes", primary: true }, { label: MT.notNow, value: "no" }] }, t);
+  if (v !== "yes") {
+    if (v === "no" && t.ticked) t.quiet?.();
+    return null;
+  }
   const nicks = await meetPlayers(computer, t);
   if (nicks) setMathOn(true);
   return nicks;

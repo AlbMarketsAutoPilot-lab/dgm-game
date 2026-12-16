@@ -209,7 +209,7 @@ the report (Topic 5: 5.3.2; Topic 6: 6.3.2; Topic 8: 8.8.2).
 
 1. **Read the images.** Titles exactly (`name`), short titles about 30 letters (`short`), Lesson and Topic shorts too.
    "Also consider" items are chapters numbered after their Lesson's; a Lesson with no chapters gets one created chapter.
-   Topic 8 had a grey counter "(71)" after 8.6.2's title: not part of the title, left out and named in the report.
+   Topic 8 had a gray counter "(71)" after 8.6.2's title: not part of the title, left out and named in the report.
 2. **Plan against Grade 1** (`src/math/g1.ts`, MathMode.md "Done in M9") and Grade 2's earlier Topics: harder forms,
    unknowns elsewhere, larger numbers, more steps (Common Core grade 2).
 3. **course.json:** insert the Topic as text after the last chapter line, in the file's compact style (one chapter per

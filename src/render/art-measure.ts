@@ -33,7 +33,7 @@ export function lenThing(t: LenThing, x: number, y: number, len: number): string
       + `<path d="M${f2(e - 17)} ${y - 6}Q${f2(e - 4)} ${y - 6} ${e} ${y}Q${f2(e - 4)} ${y + 6} ${f2(e - 17)} ${y + 6}Z" fill="#6b4f34" ${S2} stroke-width="1.4"/><path d="M${f2(e - 7)} ${y - 1}Q${f2(e - 2)} ${y} ${e} ${y}" stroke="#e8607f" stroke-width="2.4" fill="none"/>`;
   }
 }
-/** A thing standing on the ground (y the ground), its whole height h, centred at x. */
+/** A thing standing on the ground (y the ground), its whole height h, centered at x. */
 export function hThing(t: HThing, x: number, y: number, h: number): string {
   const top = y - h;
   switch (t) {
@@ -83,7 +83,7 @@ export function heights(items: { t: HThing; h: number; lift: number }[], labels 
 
 /** A small cup of water (the unit of capacity). */
 const cupIcon = (x: number, y: number) => `<path d="M${x - 6} ${y - 7}H${x + 6}L${x + 4.5} ${y + 5}H${x - 4.5}Z" fill="#fffdf6" ${S2} stroke-width="1.2"/><path d="M${x - 5} ${y - 3}H${x + 5}L${x + 4} ${y + 4}H${x - 4}Z" fill="#7fc8f8"/>`;
-/** A container, its size growing with the cups it holds, centred at x, standing on y. */
+/** A container, its size growing with the cups it holds, centered at x, standing on y. */
 function containerPic(c: Container, x: number, y: number, cups: number): string {
   const k = 0.8 + cups * 0.09, w = 34 * k, h = 34 * k;
   switch (c) {
@@ -166,9 +166,10 @@ export function measure2(items: { t: LenThing; n: number }[], unit: "clip" | "cu
 
 /** Grade 2 Topic 12: things lying over a ruler in inches or centimeters. Each thing starts at the mark `from` and is
  * `len` units long (not always a whole number: the nearest mark is then the length to the nearest unit); thin dashed
- * lines drop from its ends to the ruler. The ruler shows whole units (numbered) and half units (short marks). */
-export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from: number; len: number }[]): string {
-  const u = unit === "in" ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
+ * lines drop from its ends to the ruler. The ruler shows whole units (numbered) and half units (short marks); with `q`
+ * (Grade 3) also fourths of an inch (the shortest marks), on a wider ruler. */
+export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from: number; len: number }[], q = false): string {
+  const u = q ? 48 : unit === "in" ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
   let s = card(W, H);
   items.forEach((it, i) => {
     const y = top + i * rh + rh / 2, a = x0 + it.from * u, b = a + it.len * u;
@@ -176,13 +177,14 @@ export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from:
   });
   s += `<rect x="${x0 - 12}" y="${ry + 3}" width="${to * u + 24}" height="${RH}" rx="5" fill="#2b124822"/><rect x="${x0 - 12}" y="${ry}" width="${to * u + 24}" height="${RH}" rx="5" fill="#f6dc8c" ${S2}/>`
     + `<path d="M${x0 - 8} ${ry + 2}H${x0 + to * u + 8}" stroke="#fff3c4" stroke-width="2"/>`;
-  for (let k = 0; k <= 2 * to; k++) {
-    const x = x0 + (k * u) / 2, whole = k % 2 === 0;
-    s += `<path d="M${f2(x)} ${ry}v${whole ? 15 : 8}" stroke="${INK}" stroke-width="${whole ? 1.8 : 1.2}"/>`;
-    if (whole) s += `<text x="${f2(x)}" y="${ry + 33}" text-anchor="middle" font-size="${unit === "in" ? 16 : 14}" font-weight="700" fill="${INK}">${k / 2}</text>`;
+  const per = q ? 4 : 2;
+  for (let k = 0; k <= per * to; k++) {
+    const x = x0 + (k * u) / per, whole = k % per === 0, half = !whole && (2 * k) % per === 0;
+    s += `<path d="M${f2(x)} ${ry}v${whole ? 15 : half || !q ? 9 : 5}" stroke="${INK}" stroke-width="${whole ? 1.8 : 1.2}"/>`;
+    if (whole) s += `<text x="${f2(x)}" y="${ry + 33}" text-anchor="middle" font-size="${unit === "in" ? 16 : 14}" font-weight="700" fill="${INK}">${k / per}</text>`;
   }
   s += `<text x="${f2(x0 + (to * u) / 2)}" y="${ry + RH - 3}" text-anchor="middle" font-size="11" font-weight="700" fill="${INK}" opacity=".65">${unit === "in" ? "INCHES" : "CENTIMETERS"}</text>`;
-  const said = (n: number) => (Number.isInteger(n) ? String(n) : `about ${Math.round(n)}`);
+  const said = (n: number) => (Number.isInteger(n) ? String(n) : q ? `about ${Math.round(n * 4) / 4}` : `about ${Math.round(n)}`);
   return svg(W, H, `A ruler in ${unit === "in" ? "inches" : "centimeters"}, 0 to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${said(it.from + it.len)}`).join(", ")}.`, s);
 }
 

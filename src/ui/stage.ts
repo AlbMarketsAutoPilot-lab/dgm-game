@@ -8,7 +8,7 @@ import { type Place as Pos } from "../render/layout";
 import { areaSignFor, artCss, artFor } from "../render/art";
 import { esc } from "../render/html";
 import { cardFace } from "../render/art-modern";
-import { AREA_WASH, catColour } from "../render/palette";
+import { AREA_WASH, catColor } from "../render/palette";
 import { tokenSvg } from "./players";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,7 +20,7 @@ export const STEP_MS = 340;
 /** The kind's mark: ▲ reward, ▼ punishment, ◆ the Swap Market. */
 const mark = (cat: "R" | "P" | "S") => {
   const d = cat === "R" ? "M3 11L10 3l7 8" : cat === "P" ? "M3 3l7 8 7-8" : "M10 1.5l6.5 5.5-6.5 5.5-6.5-5.5z";
-  return `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${d}" fill="${cat === "S" ? catColour(cat) : "none"}" stroke="${catColour(cat)}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `<svg class="cmark" viewBox="0 0 20 14" aria-hidden="true"><path d="${d}" fill="${cat === "S" ? catColor(cat) : "none"}" stroke="${catColor(cat)}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 };
 
 /** What the stage shows for a place: the card's look. */
@@ -36,7 +36,7 @@ export function describe(board: Board3, pos: Pos): { html: string; cls: string; 
     const title = t.title ?? "", to = t.type === "jump" || t.type === "dragonBoat" ? t.to : undefined;
     const destLabel = to !== undefined ? `<span class="cdest">→ ${to}</span>` : "";
     const art = t.icon === "card" ? cardFace("bonus", title) : artFor(t.icon ?? "card", title);
-    return { cls: "ev", style: `--c:${catColour(t.cat)}`, html: `${mark(t.cat)}<div class="cart">${art}</div>${destLabel}` };
+    return { cls: "ev", style: `--c:${catColor(t.cat)}`, html: `${mark(t.cat)}<div class="cart">${art}</div>${destLabel}` };
   }
   const lm = board.landmarks?.[pos];
   if (lm) return { cls: "plain lm", style: wash, html: `<div class="cart soft">${artFor(lm.icon ?? area.icon ?? "", lm.name)}</div><span class="cname">${esc(lm.name)}</span>` };
@@ -89,11 +89,11 @@ export class Stage {
     if (kind === "good" || kind === "bad") { void card?.offsetWidth; card?.classList.add(`glow-${kind}`); }
     if (reduced()) return;
     if (kind === "bad" || kind === "bump") this.wrap.animate([{ transform: "none" }, { transform: "translateX(-9px) rotate(-1deg)" }, { transform: "translateX(8px) rotate(1deg)" }, { transform: "translateX(-5px)" }, { transform: "none" }], { duration: 420 });
-    const colours = kind === "bad" ? ["#c0392b", "#7a5c3e", "#4b2377"] : ["#f2c230", "#2e8b3e", "#e8562f", "#3d74c4", "#f08bb4"];
+    const colors = kind === "bad" ? ["#c0392b", "#7a5c3e", "#4b2377"] : ["#f2c230", "#2e8b3e", "#e8562f", "#3d74c4", "#f08bb4"];
     const n = kind === "win" ? 70 : kind === "good" ? 26 : 14;
     const bits = Array.from({ length: n }, (_, i) => {
       const b = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 140;
-      b.style.background = colours[i % colours.length];
+      b.style.background = colors[i % colors.length];
       if (kind === "win") { b.style.left = `${Math.random() * 100}%`; b.style.top = "-6%"; }
       this.fx.append(b);
       const to = kind === "win" ? `translate(${(Math.random() - 0.5) * 120}px, ${this.wrap.clientHeight * 1.1}px) rotate(${Math.random() * 900}deg)`

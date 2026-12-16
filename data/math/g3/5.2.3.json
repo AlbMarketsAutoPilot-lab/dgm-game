@@ -1,0 +1,149 @@
+{
+  "id": "g3-5.2.3",
+  "number": "5.2.3",
+  "name": "Multiplication facts up to 10: select the missing factors",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choosing missing factors",
+      "text": "Some products have more than one pair of factors. To choose a pair, check its product, then the other clue: how far apart the two factors are, or what they add up to. With two sentences, fill the blanks in order: the first number goes in the first sentence. Two parts with the same factor make one product when the other factors add up to the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "___ × ___ = 132, factors 1 apart: 11 and 12. ___ × ___ = 144, factors that add up to 25: 9 and 16."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which factors fill the blanks? ___ × ___ = 42",
+          "answer": "6 and 7",
+          "wrong": [
+            {
+              "option": "6 and 8",
+              "text": "6 × 8 = 48, not 42. 6 × 7 = 42."
+            },
+            {
+              "option": "7 and 7",
+              "text": "7 × 7 = 49, not 42. 6 × 7 = 42."
+            },
+            {
+              "option": "5 and 8",
+              "text": "5 × 8 = 40, not 42. 6 × 7 = 42."
+            }
+          ],
+          "right": "6 and 7. 6 × 7 = 42."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "___ × 9 = 54 and 9 × ___ = 36. Which numbers fill the blanks, in order?",
+          "answer": "6 and 4",
+          "wrong": [
+            {
+              "option": "4 and 6",
+              "text": "Keep the order: the first blank is in the first fact. 6 × 9 = 54 and 9 × 4 = 36."
+            },
+            {
+              "option": "6 and 5",
+              "text": "9 × 5 = 45. 6 × 9 = 54 and 9 × 4 = 36."
+            },
+            {
+              "option": "5 and 4",
+              "text": "5 × 9 = 45. 6 × 9 = 54 and 9 × 4 = 36."
+            }
+          ],
+          "right": "6 and 4. 6 × 9 = 54 and 9 × 4 = 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × ___ = 60, and the two factors are 4 apart. Which are they?",
+          "answer": "6 and 10",
+          "wrong": [
+            {
+              "option": "5 and 9",
+              "text": "5 × 9 = 45. 6 × 10 = 60, and 10 is 4 more than 6."
+            },
+            {
+              "option": "7 and 11",
+              "text": "7 × 11 = 77. 6 × 10 = 60, and 10 is 4 more than 6."
+            },
+            {
+              "option": "6 and 11",
+              "text": "6 × 11 = 66. 6 × 10 = 60, and 10 is 4 more than 6."
+            }
+          ],
+          "right": "6 and 10. 6 × 10 = 60, and 10 is 4 more than 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × ___ = 40, and the two factors add up to 14. Which are they?",
+          "answer": "4 and 10",
+          "wrong": [
+            {
+              "option": "3 and 11",
+              "text": "3 × 11 = 33. 4 × 10 = 40, and 4 and 10 add up to 14."
+            },
+            {
+              "option": "5 and 9",
+              "text": "5 × 9 = 45. 4 × 10 = 40, and 4 and 10 add up to 14."
+            },
+            {
+              "option": "5 and 8",
+              "text": "5 and 8 add up to 13, not 14. 4 × 10 = 40, and 4 and 10 add up to 14."
+            }
+          ],
+          "right": "4 and 10. 4 × 10 = 40, and 4 and 10 add up to 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ × 6 = 42 and ___ × 7 = 42. Which numbers fill the blanks, in order?",
+          "answer": "7 and 6",
+          "wrong": [
+            {
+              "option": "6 and 7",
+              "text": "Keep the order: 6 × 6 = 36. 7 × 6 = 42 and 6 × 7 = 42: the blanks are 7 and 6."
+            },
+            {
+              "option": "7 and 7",
+              "text": "7 × 7 = 49. 7 × 6 = 42 and 6 × 7 = 42: the blanks are 7 and 6."
+            },
+            {
+              "option": "8 and 6",
+              "text": "8 × 6 = 48. 7 × 6 = 42 and 6 × 7 = 42: the blanks are 7 and 6."
+            }
+          ],
+          "right": "7 and 6. 7 × 6 = 42 and 6 × 7 = 42: the blanks are 7 and 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 × ___ + 3 × ___ = 3 × 8. Which pair can fill the blanks?",
+          "answer": "3 and 5",
+          "wrong": [
+            {
+              "option": "3 and 6",
+              "text": "3 and 6 add up to 9, not 8. 3 groups of 3 and 3 groups of 5 are 3 groups of 8: 3 and 5 add up to 8."
+            },
+            {
+              "option": "4 and 6",
+              "text": "4 and 6 add up to 10, not 8. 3 groups of 3 and 3 groups of 5 are 3 groups of 8: 3 and 5 add up to 8."
+            },
+            {
+              "option": "2 and 4",
+              "text": "2 and 4 add up to 6, not 8. 3 groups of 3 and 3 groups of 5 are 3 groups of 8: 3 and 5 add up to 8."
+            }
+          ],
+          "right": "3 and 5. 3 groups of 3 and 3 groups of 5 are 3 groups of 8: 3 and 5 add up to 8."
+        }
+      ]
+    }
+  ]
+}

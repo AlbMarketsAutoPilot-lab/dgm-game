@@ -1,0 +1,149 @@
+{
+  "id": "g3-13.5.1",
+  "number": "13.5.1",
+  "name": "Compare fractions",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare fractions",
+      "text": "First look at the fractions. Same bottom number: the parts are the same size, compare the top numbers. Same top number: the same number of parts, compare the size of the parts (the smaller bottom number has bigger parts). Equivalent fractions are equal: write =."
+    },
+    {
+      "heading": "Example",
+      "text": "7/10 and 4/10: same parts, 7 > 4. 1/5 and 1/10: fifths are bigger. **2/5 = 4/10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Compare 1/6 and 3/6. Which is true?",
+          "answer": "1/6 < 3/6",
+          "wrong": [
+            {
+              "option": "1/6 > 3/6",
+              "text": "The sign points the wrong way. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "1/6 = 3/6",
+              "text": "They are not the same size. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "3/6 < 1/6",
+              "text": "That says 3/6 is the less one. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            }
+          ],
+          "right": "1/6 < 3/6. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "3/6 < 3/4",
+          "wrong": [
+            {
+              "option": "3/6 > 3/4",
+              "text": "The sign points the wrong way. Both have 3 parts, and 1/4 parts are bigger than 1/6 parts: 3/4 > 3/6."
+            },
+            {
+              "option": "3/6 = 3/4",
+              "text": "They are not the same size. Both have 3 parts, and 1/4 parts are bigger than 1/6 parts: 3/4 > 3/6."
+            },
+            {
+              "option": "3/4 < 3/6",
+              "text": "That says 3/4 is the less one. Both have 3 parts, and 1/4 parts are bigger than 1/6 parts: 3/4 > 3/6."
+            }
+          ],
+          "right": "3/6 < 3/4. Both have 3 parts, and 1/4 parts are bigger than 1/6 parts: 3/4 > 3/6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Compare 2/4 and 3/6. Which is true?",
+          "answer": "2/4 = 3/6",
+          "wrong": [
+            {
+              "option": "2/4 > 3/6",
+              "text": "They are the same size, so neither is greater. 2/4 and 3/6 are the same size: they end at the same place."
+            },
+            {
+              "option": "2/4 < 3/6",
+              "text": "They are the same size, so neither is less. 2/4 and 3/6 are the same size: they end at the same place."
+            },
+            {
+              "option": "2/4 = 2/6",
+              "text": "Keeping the top number does not keep a fraction equal. 2/4 and 3/6 are the same size: they end at the same place."
+            }
+          ],
+          "right": "2/4 = 3/6. 2/4 and 3/6 are the same size: they end at the same place."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To compare 2/6 and 2/3, what should you look at?",
+          "answer": "The size of the parts: the top numbers are the same",
+          "wrong": [
+            {
+              "option": "The top numbers: the parts are the same size",
+              "text": "The top numbers are the same here. Both have 2 parts, and 1/3 parts are bigger than 1/6 parts: 2/3 > 2/6."
+            },
+            {
+              "option": "Only the bottom numbers: the greater one wins",
+              "text": "A greater bottom number makes smaller parts. Both have 2 parts, and 1/3 parts are bigger than 1/6 parts: 2/3 > 2/6."
+            },
+            {
+              "option": "Nothing: the fractions are equal",
+              "text": "They are not equal. Both have 2 parts, and 1/3 parts are bigger than 1/6 parts: 2/3 > 2/6."
+            }
+          ],
+          "right": "The size of the parts: the top numbers are the same. Both have 2 parts, and 1/3 parts are bigger than 1/6 parts: 2/3 > 2/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is NOT true?",
+          "answer": "2/4 < 1/4",
+          "wrong": [
+            {
+              "option": "3/8 > 2/8",
+              "text": "It is true. The parts are the same size (1/8), and 3 parts are more than 2: 3/8 > 2/8."
+            },
+            {
+              "option": "1/6 > 1/8",
+              "text": "It is true. Both have 1 part, and 1/6 parts are bigger than 1/8 parts: 1/6 > 1/8."
+            },
+            {
+              "option": "1/2 = 4/8",
+              "text": "It is true. 1/2 and 4/8 are the same size: each 1/2 is 4 parts of 1/8, so 1 of them is 4 parts of 1/8."
+            }
+          ],
+          "right": "2/4 < 1/4. It is false. The parts are the same size (1/4), and 2 parts are more than 1: 2/4 > 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea drinks 4/8 of a bottle of juice. Ana drinks 6/8 of a bottle of the same size. Who drinks more?",
+          "answer": "Ana drinks more: 6/8 > 4/8",
+          "wrong": [
+            {
+              "option": "Lea drinks more: 4/8 > 6/8",
+              "text": "4/8 is the less one. The parts are the same size (1/8), and 6 parts are more than 4: 6/8 > 4/8."
+            },
+            {
+              "option": "They are the same: 6/8 = 4/8",
+              "text": "They are not the same size. The parts are the same size (1/8), and 6 parts are more than 4: 6/8 > 4/8."
+            },
+            {
+              "option": "Ana drinks more: 6/8 < 4/8",
+              "text": "The sign points the wrong way. The parts are the same size (1/8), and 6 parts are more than 4: 6/8 > 4/8."
+            }
+          ],
+          "right": "Ana drinks more: 6/8 > 4/8. The parts are the same size (1/8), and 6 parts are more than 4: 6/8 > 4/8."
+        }
+      ]
+    }
+  ]
+}

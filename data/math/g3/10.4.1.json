@@ -1,0 +1,294 @@
+{
+  "id": "g3-10.4.1",
+  "number": "10.4.1",
+  "name": "Interpret picture graphs: multiples of 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Picture graphs with keys of tens",
+      "text": "The key tells what one picture stands for, here a multiple of ten. To read a row, count its pictures and multiply by the key. To compare two rows, find each value and subtract. To put rows together, add their values. To find how many pictures a row needs, find how many times the key makes the number. When the key is hidden, find the number that, times the pictures, makes the row's value."
+    },
+    {
+      "heading": "Example",
+      "text": "Each picture stands for 200. A row of 7 pictures stands for 7 × 200, which is 1400. A row for 1600 needs 8 pictures, because 8 × 200 is 1600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows the cans each class collected. How many cans were collected by Class B?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "That counts one picture too many. The Class B row has 4 pictures of 20: 4 × 20 = 80."
+            },
+            {
+              "option": "120",
+              "text": "That is 40 too many. The Class B row has 4 pictures of 20: 4 × 20 = 80."
+            },
+            {
+              "option": "140",
+              "text": "That is 60 too many. The Class B row has 4 pictures of 20: 4 × 20 = 80."
+            }
+          ],
+          "right": "80. The Class B row has 4 pictures of 20: 4 × 20 = 80.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Class A",
+                40
+              ],
+              [
+                "Class B",
+                80
+              ],
+              [
+                "Class C",
+                160
+              ],
+              [
+                "Class D",
+                60
+              ]
+            ],
+            "key": 20,
+            "t": "star"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The picture graph shows the paper cranes each team folded. Which row stands for 60?",
+          "answer": "Pandas",
+          "wrong": [
+            {
+              "option": "Tigers",
+              "text": "The Tigers row has 6 pictures of 20: 6 × 20 = 120. The Pandas row has 3 pictures of 20: 3 × 20 = 60."
+            },
+            {
+              "option": "Owls",
+              "text": "The Owls row has 8 pictures of 20: 8 × 20 = 160. The Pandas row has 3 pictures of 20: 3 × 20 = 60."
+            },
+            {
+              "option": "Foxes",
+              "text": "The Foxes row has 7 pictures of 20: 7 × 20 = 140. The Pandas row has 3 pictures of 20: 3 × 20 = 60."
+            }
+          ],
+          "right": "Pandas. The Pandas row has 3 pictures of 20: 3 × 20 = 60.",
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Pandas",
+                60
+              ],
+              [
+                "Tigers",
+                120
+              ],
+              [
+                "Owls",
+                160
+              ],
+              [
+                "Foxes",
+                140
+              ]
+            ],
+            "key": 20,
+            "t": "star"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows the people who rode the boat each day. How many more people rode the boat on Monday than on Sunday?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is the difference in pictures; each picture is 40. The Monday row has 7 pictures of 40: 7 × 40 = 280. The Sunday row has 5 pictures of 40: 5 × 40 = 200. 280 − 200 = 80."
+            },
+            {
+              "option": "40",
+              "text": "That is 40 too few. The Monday row has 7 pictures of 40: 7 × 40 = 280. The Sunday row has 5 pictures of 40: 5 × 40 = 200. 280 − 200 = 80."
+            },
+            {
+              "option": "280",
+              "text": "280 is the Monday row alone. The Monday row has 7 pictures of 40: 7 × 40 = 280. The Sunday row has 5 pictures of 40: 5 × 40 = 200. 280 − 200 = 80."
+            }
+          ],
+          "right": "80. The Monday row has 7 pictures of 40: 7 × 40 = 280. The Sunday row has 5 pictures of 40: 5 × 40 = 200. 280 − 200 = 80.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Friday",
+                240
+              ],
+              [
+                "Saturday",
+                320
+              ],
+              [
+                "Sunday",
+                200
+              ],
+              [
+                "Monday",
+                280
+              ]
+            ],
+            "key": 40,
+            "t": "star"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The picture graph shows the cans each class collected. How many cans were collected by Class C and by Class B together?",
+          "answer": "360",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "That is 40 too many. The Class C row has 7 pictures of 40: 7 × 40 = 280. The Class B row has 2 pictures of 40: 2 × 40 = 80. 280 + 80 = 360."
+            },
+            {
+              "option": "440",
+              "text": "That is 80 too many. The Class C row has 7 pictures of 40: 7 × 40 = 280. The Class B row has 2 pictures of 40: 2 × 40 = 80. 280 + 80 = 360."
+            },
+            {
+              "option": "480",
+              "text": "That is 120 too many. The Class C row has 7 pictures of 40: 7 × 40 = 280. The Class B row has 2 pictures of 40: 2 × 40 = 80. 280 + 80 = 360."
+            }
+          ],
+          "right": "360. The Class C row has 7 pictures of 40: 7 × 40 = 280. The Class B row has 2 pictures of 40: 2 × 40 = 80. 280 + 80 = 360.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Class A",
+                320
+              ],
+              [
+                "Class B",
+                80
+              ],
+              [
+                "Class C",
+                280
+              ],
+              [
+                "Class D",
+                200
+              ]
+            ],
+            "key": 40,
+            "t": "star"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows the people who rode the boat each day. 300 people rode the boat on Sunday. How many pictures go in the Sunday row?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 pictures stand for 240. Each picture is 60, and 5 × 60 = 300: 5 pictures."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too few. Each picture is 60, and 5 × 60 = 300: 5 pictures."
+            },
+            {
+              "option": "30",
+              "text": "30 is how many tens 300 has, but each picture is 60. Each picture is 60, and 5 × 60 = 300: 5 pictures."
+            }
+          ],
+          "right": "5. Each picture is 60, and 5 × 60 = 300: 5 pictures.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Friday",
+                480
+              ],
+              [
+                "Saturday",
+                420
+              ],
+              [
+                "Sunday",
+                300
+              ],
+              [
+                "Monday",
+                120
+              ]
+            ],
+            "key": 60,
+            "t": "star",
+            "ask": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The picture graph shows the paper cranes each team folded. Its key is hidden. The Foxes row stands for 180. How many paper cranes does each picture stand for?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "180",
+              "text": "180 is the whole row. The Foxes row has 3 pictures, and 3 × 60 = 180: each picture is 60."
+            },
+            {
+              "option": "120",
+              "text": "Then the row would stand for 360. The Foxes row has 3 pictures, and 3 × 60 = 180: each picture is 60."
+            },
+            {
+              "option": "70",
+              "text": "That is 10 too many. The Foxes row has 3 pictures, and 3 × 60 = 180: each picture is 60."
+            }
+          ],
+          "right": "60. The Foxes row has 3 pictures, and 3 × 60 = 180: each picture is 60.",
+          "shuffle": true,
+          "pic": {
+            "kind": "pgraph",
+            "rows": [
+              [
+                "Pandas",
+                120
+              ],
+              [
+                "Tigers",
+                300
+              ],
+              [
+                "Owls",
+                420
+              ],
+              [
+                "Foxes",
+                180
+              ]
+            ],
+            "key": 60,
+            "t": "star",
+            "keyHide": true
+          }
+        }
+      ]
+    }
+  ]
+}

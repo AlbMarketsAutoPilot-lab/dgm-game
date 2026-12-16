@@ -1,0 +1,174 @@
+{
+  "id": "g3-5.2.2",
+  "number": "5.2.2",
+  "name": "Division facts up to 10: true or false?",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Checking divisions with the table",
+      "text": "To check a division, find the row of the divisor, go along it to the dividend, then up: the top number is the quotient. A reason with a multiplication must use the same three numbers. In a longer sentence, work out each division first, then add, take away or compare."
+    },
+    {
+      "heading": "Example",
+      "text": "132 ÷ 11 = 12 is true: in the row for 11, 132 is under 12. 144 ÷ 12 = 11 is false: it is 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the table. True or false? 28 ÷ 7 = 3",
+          "answer": "False, it is 4",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "28 ÷ 7 is not 3. In the row for 7, 28 is under 4: 28 ÷ 7 = 4."
+            },
+            {
+              "option": "False, it is 5",
+              "text": "It is false, but 28 ÷ 7 is not 5. In the row for 7, 28 is under 4: 28 ÷ 7 = 4."
+            },
+            {
+              "option": "False, it is 6",
+              "text": "It is false, but 28 ÷ 7 is not 6. In the row for 7, 28 is under 4: 28 ÷ 7 = 4."
+            }
+          ],
+          "right": "False, it is 4. In the row for 7, 28 is under 4: 28 ÷ 7 = 4.",
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              7
+            ],
+            "cols": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "True or false? 48 ÷ 8 = 6, because 8 × 6 = 48.",
+          "answer": "True",
+          "wrong": [
+            {
+              "option": "False, it is 8",
+              "text": "48 ÷ 8 = 6: it is true. 8 × 6 = 48, so 48 ÷ 8 = 6."
+            },
+            {
+              "option": "False, it is 7",
+              "text": "48 ÷ 8 = 6: it is true. 8 × 6 = 48, so 48 ÷ 8 = 6."
+            },
+            {
+              "option": "False, it is 5",
+              "text": "48 ÷ 8 = 6: it is true. 8 × 6 = 48, so 48 ÷ 8 = 6."
+            }
+          ],
+          "right": "True. 8 × 6 = 48, so 48 ÷ 8 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the table. Which division fact is true?",
+          "answer": "25 ÷ 5 = 5",
+          "wrong": [
+            {
+              "option": "30 ÷ 5 = 7",
+              "text": "In the row for 5, 30 is under 6, not 7. In the row for 5, 25 is under 5: 25 ÷ 5 = 5."
+            },
+            {
+              "option": "20 ÷ 5 = 3",
+              "text": "In the row for 5, 20 is under 4, not 3. In the row for 5, 25 is under 5: 25 ÷ 5 = 5."
+            },
+            {
+              "option": "15 ÷ 5 = 4",
+              "text": "In the row for 5, 15 is under 3, not 4. In the row for 5, 25 is under 5: 25 ÷ 5 = 5."
+            }
+          ],
+          "right": "25 ÷ 5 = 5. In the row for 5, 25 is under 5: 25 ÷ 5 = 5.",
+          "pic": {
+            "kind": "mtable",
+            "rows": [
+              5
+            ],
+            "cols": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "True or false? 36 ÷ 9 = 40 ÷ 8",
+          "answer": "False: 4 and 5",
+          "wrong": [
+            {
+              "option": "True: both are 4",
+              "text": "The right side is 5, not 4. 36 ÷ 9 = 4 and 40 ÷ 8 = 5."
+            },
+            {
+              "option": "True: both are 5",
+              "text": "The left side is 4, not 5. 36 ÷ 9 = 4 and 40 ÷ 8 = 5."
+            },
+            {
+              "option": "False: 4 and 7",
+              "text": "It is false, but the right side is 5. 36 ÷ 9 = 4 and 40 ÷ 8 = 5."
+            }
+          ],
+          "right": "False: 4 and 5. 36 ÷ 9 = 4 and 40 ÷ 8 = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 12 ÷ 3 + 56 ÷ 7 = 12",
+          "answer": "True",
+          "wrong": [
+            {
+              "option": "False, it is 11",
+              "text": "12 ÷ 3 + 56 ÷ 7 = 12: it is true. 12 ÷ 3 = 4 and 56 ÷ 7 = 8; 4 and 8 make 12."
+            },
+            {
+              "option": "False, it is 14",
+              "text": "12 ÷ 3 + 56 ÷ 7 = 12: it is true. 12 ÷ 3 = 4 and 56 ÷ 7 = 8; 4 and 8 make 12."
+            },
+            {
+              "option": "False, it is 10",
+              "text": "12 ÷ 3 + 56 ÷ 7 = 12: it is true. 12 ÷ 3 = 4 and 56 ÷ 7 = 8; 4 and 8 make 12."
+            }
+          ],
+          "right": "True. 12 ÷ 3 = 4 and 56 ÷ 7 = 8; 4 and 8 make 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "True or false? 81 ÷ 9 − 32 ÷ 8 = 6",
+          "answer": "False, it is 5",
+          "wrong": [
+            {
+              "option": "True",
+              "text": "81 ÷ 9 − 32 ÷ 8 is not 6. 81 ÷ 9 = 9 and 32 ÷ 8 = 4; 9 take away 4 is 5."
+            },
+            {
+              "option": "False, it is 13",
+              "text": "It is false, but 81 ÷ 9 − 32 ÷ 8 is not 13. 81 ÷ 9 = 9 and 32 ÷ 8 = 4; 9 take away 4 is 5."
+            },
+            {
+              "option": "False, it is 7",
+              "text": "It is false, but 81 ÷ 9 − 32 ÷ 8 is not 7. 81 ÷ 9 = 9 and 32 ÷ 8 = 4; 9 take away 4 is 5."
+            }
+          ],
+          "right": "False, it is 5. 81 ÷ 9 = 9 and 32 ÷ 8 = 4; 9 take away 4 is 5."
+        }
+      ]
+    }
+  ]
+}

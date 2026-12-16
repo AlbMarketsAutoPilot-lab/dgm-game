@@ -1,0 +1,153 @@
+{
+  "id": "g3-1.5.1",
+  "number": "1.5.1",
+  "name": "Divide using repeated subtraction",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Repeated subtraction",
+      "text": "Take the same number away again and again until you reach 0. Each time is one group, so the number of times is the answer of the division. Part of the way done: count the times still needed from what is left. Taking away bigger numbers needs fewer times."
+    },
+    {
+      "heading": "Example",
+      "text": "48 − 12 − 12 − 12 − 12 = 0: 12 is taken away 4 times, so **48 ÷ 12 = 4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "60 − 10 − 10 − 10 − 10 − 10 − 10 = 0. How many times is 10 taken away?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Each 10 taken away is one group: 6 times, so 60 ÷ 10 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 2. Each 10 taken away is one group: 6 times, so 60 ÷ 10 = 6."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too few. Each 10 taken away is one group: 6 times, so 60 ÷ 10 = 6."
+            }
+          ],
+          "right": "6. Each 10 taken away is one group: 6 times, so 60 ÷ 10 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "56 − 8 − 8 − 8 − 8 − 8 − 8 − 8 = 0 shows a division. Which division sentence is it?",
+          "answer": "56 ÷ 8 = 7",
+          "wrong": [
+            {
+              "option": "56 ÷ 8 = 8",
+              "text": "Count the 8s taken away again. 8 is taken away 7 times to reach 0: 56 ÷ 8 = 7."
+            },
+            {
+              "option": "56 ÷ 8 = 6",
+              "text": "Count the 8s taken away again. 8 is taken away 7 times to reach 0: 56 ÷ 8 = 7."
+            },
+            {
+              "option": "56 − 8 = 48",
+              "text": "That is only the first step. 8 is taken away 7 times to reach 0: 56 ÷ 8 = 7."
+            }
+          ],
+          "right": "56 ÷ 8 = 7. 8 is taken away 7 times to reach 0: 56 ÷ 8 = 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam takes away 8 again and again, starting at 72. After 6 times, Sam has 24 left. How many more times can Sam take away 8?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "From 24, take away 8 until 0: 24 ÷ 8 = 3 more times. In all 9 times, so 72 ÷ 8 = 9."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. From 24, take away 8 until 0: 24 ÷ 8 = 3 more times. In all 9 times, so 72 ÷ 8 = 9."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. From 24, take away 8 until 0: 24 ÷ 8 = 3 more times. In all 9 times, so 72 ÷ 8 = 9."
+            }
+          ],
+          "right": "3. From 24, take away 8 until 0: 24 ÷ 8 = 3 more times. In all 9 times, so 72 ÷ 8 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which repeated subtraction finds 32 ÷ 8?",
+          "answer": "32 − 8 − 8 − 8 − 8 = 0",
+          "wrong": [
+            {
+              "option": "32 − 8 − 8 − 8 = 0",
+              "text": "That leaves 8, not 0. 32 ÷ 8 asks how many 8s are in 32: take away 8 until you reach 0, 4 times."
+            },
+            {
+              "option": "32 − 8 − 8 − 8 − 8 − 8 = 0",
+              "text": "That goes past 0. 32 ÷ 8 asks how many 8s are in 32: take away 8 until you reach 0, 4 times."
+            },
+            {
+              "option": "32 − 8 = 24",
+              "text": "Keep taking away until you reach 0. 32 ÷ 8 asks how many 8s are in 32: take away 8 until you reach 0, 4 times."
+            }
+          ],
+          "right": "32 − 8 − 8 − 8 − 8 = 0. 32 ÷ 8 asks how many 8s are in 32: take away 8 until you reach 0, 4 times."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bag has 56 nuts. Each day Mei eats 7 of them. After how many days is the bag empty?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "That is what is left after one day. Take away 7 each day until 0: 8 days, so 56 ÷ 7 = 8, because 8 × 7 = 56."
+            },
+            {
+              "option": "9",
+              "text": "Take away 7 each day until 0: 8 days, so 56 ÷ 7 = 8, because 8 × 7 = 56."
+            },
+            {
+              "option": "10",
+              "text": "Too many by 2. Take away 7 each day until 0: 8 days, so 56 ÷ 7 = 8, because 8 × 7 = 56."
+            }
+          ],
+          "right": "8. Take away 7 each day until 0: 8 days, so 56 ÷ 7 = 8, because 8 × 7 = 56.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam takes away 3 again and again from 24 until 0. Lea takes away 6 again and again from 24 until 0. How many more times does Sam take away than Lea?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is Sam's times only. Sam: 24 ÷ 3 = 8 times. Lea: 24 ÷ 6 = 4 times. 8 − 4 = 4."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 1. Sam: 24 ÷ 3 = 8 times. Lea: 24 ÷ 6 = 4 times. 8 − 4 = 4."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 2. Sam: 24 ÷ 3 = 8 times. Lea: 24 ÷ 6 = 4 times. 8 − 4 = 4."
+            }
+          ],
+          "right": "4. Sam: 24 ÷ 3 = 8 times. Lea: 24 ÷ 6 = 4 times. 8 − 4 = 4.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

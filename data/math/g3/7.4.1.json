@@ -1,0 +1,258 @@
+{
+  "id": "g3-7.4.1",
+  "number": "7.4.1",
+  "name": "Use bar graphs to solve problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Problems with bar graphs",
+      "text": "Read the numbers you need from the graph first, then choose the step. How many more or how many fewer: take the smaller from the greater. To reach a goal: the goal take away the bar. The longest and the shortest bar: find both, then the difference. Check the answer against the graph: a difference is never more than the greater bar."
+    },
+    {
+      "heading": "Example",
+      "text": "Goal 1500, bar at 1125: 375 more are needed. Bars of 1250 and 875: the longest is 375 more than the shortest."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the books in the school library. How many more comics than stories are in the library?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is the difference in lines; read the scale first. The Comics bar ends at the line for 40. The Stories bar ends at the line for 35. 40 − 35 = 5."
+            },
+            {
+              "option": "4",
+              "text": "Too few by 1. The Comics bar ends at the line for 40. The Stories bar ends at the line for 35. 40 − 35 = 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. The Comics bar ends at the line for 40. The Stories bar ends at the line for 35. 40 − 35 = 5."
+            }
+          ],
+          "right": "5. The Comics bar ends at the line for 40. The Stories bar ends at the line for 35. 40 − 35 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Stories",
+              "Comics",
+              "Poems"
+            ],
+            "vals": [
+              35,
+              40,
+              25
+            ],
+            "max": 45,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the birds Mei counted at the lake. The goal for Geese is 18. How many more are needed to reach the goal?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the bar. The Geese bar ends at the line for 4. 18 − 4 = 14."
+            },
+            {
+              "option": "12",
+              "text": "Read the bar again. The Geese bar ends at the line for 4. 18 − 4 = 14."
+            },
+            {
+              "option": "13",
+              "text": "Too few by 1. The Geese bar ends at the line for 4. 18 − 4 = 14."
+            }
+          ],
+          "right": "14. The Geese bar ends at the line for 4. 18 − 4 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Geese",
+              "Swans",
+              "Crows"
+            ],
+            "vals": [
+              4,
+              9,
+              16
+            ],
+            "max": 18,
+            "by": 2,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the fruit picked at a farm in a month. How many fewer peaches than apples were picked?",
+          "answer": "350",
+          "wrong": [
+            {
+              "option": "850",
+              "text": "Both together is not the difference. The Apples bar ends at the line for 600. The Peaches bar ends at the line for 250. 600 − 250 = 350."
+            },
+            {
+              "option": "351",
+              "text": "Too many by 1. The Apples bar ends at the line for 600. The Peaches bar ends at the line for 250. 600 − 250 = 350."
+            },
+            {
+              "option": "352",
+              "text": "Too many by 2. The Apples bar ends at the line for 600. The Peaches bar ends at the line for 250. 600 − 250 = 350."
+            }
+          ],
+          "right": "350. The Apples bar ends at the line for 600. The Peaches bar ends at the line for 250. 600 − 250 = 350.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Peaches"
+            ],
+            "vals": [
+              600,
+              500,
+              700,
+              250
+            ],
+            "max": 750,
+            "by": 50,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the tickets sold for the lantern show each day. How many more does the longest bar show than the shortest bar?",
+          "answer": "650",
+          "wrong": [
+            {
+              "option": "450",
+              "text": "That compares with a bar that is not the shortest. The longest bar is Monday, 750; the shortest is Saturday, 100: 750 − 100 = 650."
+            },
+            {
+              "option": "850",
+              "text": "Both together is not the difference. The longest bar is Monday, 750; the shortest is Saturday, 100: 750 − 100 = 650."
+            },
+            {
+              "option": "750",
+              "text": "That is the longest bar alone. The longest bar is Monday, 750; the shortest is Saturday, 100: 750 − 100 = 650."
+            }
+          ],
+          "right": "650. The longest bar is Monday, 750; the shortest is Saturday, 100: 750 − 100 = 650.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Friday",
+              "Saturday",
+              "Sunday",
+              "Monday"
+            ],
+            "vals": [
+              300,
+              100,
+              550,
+              750
+            ],
+            "max": 800,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the fruit picked at a farm in a month. Which bar shows 600 more than the Peaches bar?",
+          "answer": "Apples",
+          "wrong": [
+            {
+              "option": "Pears",
+              "text": "The Pears bar is 850, 700 more than the Peaches bar. The Peaches bar is 150, and 150 + 600 = 750: the Apples bar."
+            },
+            {
+              "option": "Plums",
+              "text": "The Plums bar is 200, 50 more than the Peaches bar. The Peaches bar is 150, and 150 + 600 = 750: the Apples bar."
+            },
+            {
+              "option": "Peaches",
+              "text": "That is the bar you start from. The Peaches bar is 150, and 150 + 600 = 750: the Apples bar."
+            }
+          ],
+          "right": "Apples. The Peaches bar is 150, and 150 + 600 = 750: the Apples bar.",
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Peaches"
+            ],
+            "vals": [
+              750,
+              850,
+              200,
+              150
+            ],
+            "max": 900,
+            "by": 100,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the fruit picked at a farm in a month. The goal for Peaches is 750. How many more are needed to reach the goal?",
+          "answer": "225",
+          "wrong": [
+            {
+              "option": "175",
+              "text": "Read the bar again. The Peaches bar ends halfway between 500 and 550: 525. 750 − 525 = 225."
+            },
+            {
+              "option": "224",
+              "text": "Too few by 1. The Peaches bar ends halfway between 500 and 550: 525. 750 − 525 = 225."
+            },
+            {
+              "option": "1275",
+              "text": "Do not put the goal and the bar together. The Peaches bar ends halfway between 500 and 550: 525. 750 − 525 = 225."
+            }
+          ],
+          "right": "225. The Peaches bar ends halfway between 500 and 550: 525. 750 − 525 = 225.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Peaches"
+            ],
+            "vals": [
+              350,
+              625,
+              500,
+              525
+            ],
+            "max": 650,
+            "by": 50,
+            "across": true
+          }
+        }
+      ]
+    }
+  ]
+}

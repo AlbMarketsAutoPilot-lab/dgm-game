@@ -1,0 +1,214 @@
+{
+  "id": "g3-6.1.2",
+  "number": "6.1.2",
+  "name": "Create figures with a given area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Figures with a given area",
+      "text": "To make a figure with a given area, use that many unit squares, each touching another along a whole side. Many different figures have the same area. To change a figure's area, count its squares first. With fewer squares than wanted, add the difference; with more, take the difference away; with the same number, nothing is to be done. Equal rows are quick to count: rows × squares in each row. Squares shared into figures of the same area: the squares ÷ the area of one figure."
+    },
+    {
+      "heading": "Example",
+      "text": "Wanted: 25 square units. A figure of 21 squares needs 4 more; a figure of 28 squares needs 3 taken away. 11 rows of 3 use 33 squares. 120 squares make 10 figures of 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam wants a figure with an area of 9 square units. How many more unit squares must Sam add to this figure?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Too few by 1. The figure has 7 squares; 2 more make 9."
+            },
+            {
+              "option": "0",
+              "text": "Too few by 2. The figure has 7 squares; 2 more make 9."
+            },
+            {
+              "option": "9",
+              "text": "9 is the area Sam wants. The figure has 7 squares; 2 more make 9."
+            }
+          ],
+          "right": "2. The figure has 7 squares; 2 more make 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "  #",
+                  "  #",
+                  "###",
+                  " ##"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea wants a figure with an area of 4 square units. What must Lea do to this figure?",
+          "answer": "Take away 1 square",
+          "wrong": [
+            {
+              "option": "Add 1 square",
+              "text": "The figure has 5 squares, more than 4: take away, do not add. The figure has 5 squares, 1 more than 4: take 1 away."
+            },
+            {
+              "option": "Take away 2 squares",
+              "text": "5 take away 2 leaves 3, not 4. The figure has 5 squares, 1 more than 4: take 1 away."
+            },
+            {
+              "option": "Nothing: the area is right",
+              "text": "The figure has 5 squares, not 4. The figure has 5 squares, 1 more than 4: take 1 away."
+            }
+          ],
+          "right": "Take away 1 square. The figure has 5 squares, 1 more than 4: take 1 away.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "## ",
+                  "###"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea wants a figure with an area of 9 square units. How many unit squares must Lea take away from this figure?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. The figure has 13 squares; with 4 taken away, 9 are left."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. The figure has 13 squares; with 4 taken away, 9 are left."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. The figure has 13 squares; with 4 taken away, 9 are left."
+            }
+          ],
+          "right": "4. The figure has 13 squares; with 4 taken away, 9 are left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "   # ",
+                  "  ###",
+                  " ####",
+                  "#####"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei wants a figure with an area of 13 square units. What must Mei do to this figure?",
+          "answer": "Add 4 squares",
+          "wrong": [
+            {
+              "option": "Take away 4 squares",
+              "text": "The figure has 9 squares, fewer than 13: add, do not take away. The figure has 9 squares, 4 fewer than 13: add 4."
+            },
+            {
+              "option": "Add 5 squares",
+              "text": "9 and 5 more make 14, not 13. The figure has 9 squares, 4 fewer than 13: add 4."
+            },
+            {
+              "option": "Nothing: the area is right",
+              "text": "The figure has 9 squares, not 13. The figure has 9 squares, 4 fewer than 13: add 4."
+            }
+          ],
+          "right": "Add 4 squares. The figure has 9 squares, 4 fewer than 13: add 4.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  " ###",
+                  "####",
+                  " # #"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam wants a figure with an area of 22 square units. Sam has used 3 rows of 6 unit squares. How many more unit squares does Sam need?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. 3 rows of 6 is 3 × 6 = 18 squares; 4 more make 22."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. 3 rows of 6 is 3 × 6 = 18 squares; 4 more make 22."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. 3 rows of 6 is 3 × 6 = 18 squares; 4 more make 22."
+            }
+          ],
+          "right": "4. 3 rows of 6 is 3 × 6 = 18 squares; 4 more make 22.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "######",
+                  "######",
+                  "######"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 42 unit squares and uses all of them to make figures with an area of 6 square units each. How many figures does Sam make?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the area of each figure. Each figure uses 6 squares: 42 ÷ 6 = 7 figures."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 2. Each figure uses 6 squares: 42 ÷ 6 = 7 figures."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too few. Each figure uses 6 squares: 42 ÷ 6 = 7 figures."
+            }
+          ],
+          "right": "7. Each figure uses 6 squares: 42 ÷ 6 = 7 figures.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

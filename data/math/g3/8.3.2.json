@@ -1,0 +1,211 @@
+{
+  "id": "g3-8.3.2",
+  "number": "8.3.2",
+  "name": "Use number lines to add three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add on an open number line",
+      "text": "Put a dot at the first number. Jump by the hundreds, then the tens, then the ones of the number you add. Or jump to the next hundred first, then jump the rest. The jumps together are the number added; the last stop is the sum. To find a missing jump, take the jumps you know from the number added."
+    },
+    {
+      "heading": "Example",
+      "text": "1460 plus 1275: jump 40 to 1500, then 1200 to 2700, then 35 to 2735. The jumps 40, 1200 and 35 make 1275."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The open number line shows 425 + 394. Where does it end?",
+          "answer": "819",
+          "wrong": [
+            {
+              "option": "815",
+              "text": "That is the stop before the last jump of 4. Start at 425 and jump 300, then 90, then 4: the jumps make 394. 425 + 394 = 819."
+            },
+            {
+              "option": "809",
+              "text": "One ten too few. Start at 425 and jump 300, then 90, then 4: the jumps make 394. 425 + 394 = 819."
+            },
+            {
+              "option": "829",
+              "text": "One ten too many. Start at 425 and jump 300, then 90, then 4: the jumps make 394. 425 + 394 = 819."
+            }
+          ],
+          "right": "819. Start at 425 and jump 300, then 90, then 4: the jumps make 394. 425 + 394 = 819.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 425,
+            "steps": [
+              300,
+              90,
+              4
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao adds 213 + 344 on an open number line. The first jump of 87 lands on 300. How long is the next jump, to the end?",
+          "answer": "257",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "87 is the first jump. The jumps together make 344: 344 − 87 = 257. From 300, a jump of 257 ends at 557."
+            },
+            {
+              "option": "256",
+              "text": "Too few by 1. The jumps together make 344: 344 − 87 = 257. From 300, a jump of 257 ends at 557."
+            },
+            {
+              "option": "255",
+              "text": "Too few by 2. The jumps together make 344: 344 − 87 = 257. From 300, a jump of 257 ends at 557."
+            }
+          ],
+          "right": "257. The jumps together make 344: 344 − 87 = 257. From 300, a jump of 257 ends at 557.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 213,
+            "steps": [
+              87,
+              257
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which addition does the open number line show?",
+          "answer": "308 + 394",
+          "wrong": [
+            {
+              "option": "308 + 392",
+              "text": "The last jump of 2 is left out. The line starts at the dot, 308. The jumps 92, 300, 2 make 394, and it ends at 702."
+            },
+            {
+              "option": "308 + 702",
+              "text": "702 is where the line ends, not the number added. The line starts at the dot, 308. The jumps 92, 300, 2 make 394, and it ends at 702."
+            },
+            {
+              "option": "400 + 394",
+              "text": "400 is the first stop; the line starts at the dot. The line starts at the dot, 308. The jumps 92, 300, 2 make 394, and it ends at 702."
+            }
+          ],
+          "right": "308 + 394. The line starts at the dot, 308. The jumps 92, 300, 2 make 394, and it ends at 702.",
+          "pic": {
+            "kind": "open",
+            "start": 308,
+            "steps": [
+              92,
+              300,
+              2
+            ],
+            "end": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The open number line shows 259 + 339. Where does it end?",
+          "answer": "598",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "That is the stop before the last jump of 98. Start at 259 and jump 41, then 200, then 98: the jumps make 339. 259 + 339 = 598."
+            },
+            {
+              "option": "588",
+              "text": "One ten too few. Start at 259 and jump 41, then 200, then 98: the jumps make 339. 259 + 339 = 598."
+            },
+            {
+              "option": "608",
+              "text": "One ten too many. Start at 259 and jump 41, then 200, then 98: the jumps make 339. 259 + 339 = 598."
+            }
+          ],
+          "right": "598. Start at 259 and jump 41, then 200, then 98: the jumps make 339. 259 + 339 = 598.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 259,
+            "steps": [
+              41,
+              200,
+              98
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea adds 521 + 452 on an open number line. The first jump of 79 lands on 600. How long is the next jump, to the end?",
+          "answer": "373",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "79 is the first jump. The jumps together make 452: 452 − 79 = 373. From 600, a jump of 373 ends at 973."
+            },
+            {
+              "option": "372",
+              "text": "Too few by 1. The jumps together make 452: 452 − 79 = 373. From 600, a jump of 373 ends at 973."
+            },
+            {
+              "option": "452",
+              "text": "452 is all the jumps together; the first jump of 79 is done. The jumps together make 452: 452 − 79 = 373. From 600, a jump of 373 ends at 973."
+            }
+          ],
+          "right": "373. The jumps together make 452: 452 − 79 = 373. From 600, a jump of 373 ends at 973.",
+          "shuffle": true,
+          "pic": {
+            "kind": "open",
+            "start": 521,
+            "steps": [
+              79,
+              373
+            ],
+            "end": true,
+            "askStep": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition does the open number line show?",
+          "answer": "459 + 229",
+          "wrong": [
+            {
+              "option": "459 + 141",
+              "text": "The last jump of 88 is left out. The line starts at the dot, 459. The jumps 41, 100, 88 make 229, and it ends at 688."
+            },
+            {
+              "option": "459 + 688",
+              "text": "688 is where the line ends, not the number added. The line starts at the dot, 459. The jumps 41, 100, 88 make 229, and it ends at 688."
+            },
+            {
+              "option": "500 + 229",
+              "text": "500 is the first stop; the line starts at the dot. The line starts at the dot, 459. The jumps 41, 100, 88 make 229, and it ends at 688."
+            }
+          ],
+          "right": "459 + 229. The line starts at the dot, 459. The jumps 41, 100, 88 make 229, and it ends at 688.",
+          "pic": {
+            "kind": "open",
+            "start": 459,
+            "steps": [
+              41,
+              100,
+              88
+            ],
+            "end": true
+          }
+        }
+      ]
+    }
+  ]
+}

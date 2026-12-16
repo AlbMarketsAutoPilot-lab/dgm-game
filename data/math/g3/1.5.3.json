@@ -1,0 +1,183 @@
+{
+  "id": "g3-1.5.3",
+  "number": "1.5.3",
+  "name": "Make arrays to model division",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrays for division",
+      "text": "To model 132 ÷ 11, make 11 rows and share the counters into them: 12 in each row. The same array also shows 132 ÷ 12 = 11. A number can make rows of a size only if counting by that size lands on it; otherwise some are left over."
+    },
+    {
+      "heading": "Example",
+      "text": "132 counters in 11 rows: **12 in each row**. 134 counters in rows of 12: 11 rows and **2 left over**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This array has 24 mooncakes, 8 in each row. What is 24 ÷ 8?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is how many in each row. Rows of 8: 8, 16, 24, 3 rows. 24 ÷ 8 = 3."
+            },
+            {
+              "option": "16",
+              "text": "÷ is not −. Rows of 8: 8, 16, 24, 3 rows. 24 ÷ 8 = 3."
+            },
+            {
+              "option": "4",
+              "text": "Rows of 8: 8, 16, 24, 3 rows. 24 ÷ 8 = 3."
+            }
+          ],
+          "right": "3. Rows of 8: 8, 16, 24, 3 rows. 24 ÷ 8 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "mooncake",
+            "rows": 3,
+            "cols": 8
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which array shows 18 dots in rows of 6?",
+          "answer": "3 rows of 6",
+          "wrong": [
+            {
+              "option": "4 rows of 6",
+              "text": "It has 24, not 18. 18 in rows of 6 is 3 rows."
+            },
+            {
+              "option": "3 rows of 7",
+              "text": "Its rows have 7, not 6. 18 in rows of 6 is 3 rows."
+            },
+            {
+              "option": "2 rows of 6",
+              "text": "It has 12, not 18. 18 in rows of 6 is 3 rows."
+            }
+          ],
+          "right": "3 rows of 6. 18 in rows of 6: 18 ÷ 6 = 3 rows.",
+          "optionPics": {
+            "3 rows of 6": {
+              "kind": "array",
+              "t": "dot",
+              "rows": 3,
+              "cols": 6
+            },
+            "4 rows of 6": {
+              "kind": "array",
+              "t": "dot",
+              "rows": 4,
+              "cols": 6
+            },
+            "3 rows of 7": {
+              "kind": "array",
+              "t": "dot",
+              "rows": 3,
+              "cols": 7
+            },
+            "2 rows of 6": {
+              "kind": "array",
+              "t": "dot",
+              "rows": 2,
+              "cols": 6
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You make an array for 42 ÷ 7 with 7 rows. How many counters go in each row?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "42 counters in 7 equal rows: 6 in each, because 7 × 6 = 42."
+            },
+            {
+              "option": "7",
+              "text": "7 is the number of rows. 42 counters in 7 equal rows: 6 in each, because 7 × 6 = 42."
+            },
+            {
+              "option": "35",
+              "text": "÷ is not −. 42 counters in 7 equal rows: 6 in each, because 7 × 6 = 42."
+            }
+          ],
+          "right": "6. 42 counters in 7 equal rows: 6 in each, because 7 × 6 = 42.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which array can be made with 42 counters in 6 equal rows?",
+          "answer": "6 rows of 7",
+          "wrong": [
+            {
+              "option": "6 rows of 8",
+              "text": "6 × 8 is 48. 42 ÷ 6 = 7: 6 rows of 7 use all 42."
+            },
+            {
+              "option": "6 rows of 6",
+              "text": "6 × 6 is 36. 42 ÷ 6 = 7: 6 rows of 7 use all 42."
+            },
+            {
+              "option": "7 rows of 7",
+              "text": "It must have 6 rows. 42 ÷ 6 = 7: 6 rows of 7 use all 42."
+            }
+          ],
+          "right": "6 rows of 7. 42 ÷ 6 = 7: 6 rows of 7 use all 42."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An array for 32 ÷ 4 has 4 rows. Which other division sentence does the same array show?",
+          "answer": "32 ÷ 8 = 4",
+          "wrong": [
+            {
+              "option": "32 ÷ 8 = 5",
+              "text": "5 × 8 is 40. The array has 4 rows of 8. Its rows of 8 also show 32 ÷ 8 = 4."
+            },
+            {
+              "option": "32 ÷ 4 = 9",
+              "text": "4 × 9 is 36. The array has 4 rows of 8. Its rows of 8 also show 32 ÷ 8 = 4."
+            },
+            {
+              "option": "32 − 8 = 24",
+              "text": "− takes away one row. The array has 4 rows of 8. Its rows of 8 also show 32 ÷ 8 = 4."
+            }
+          ],
+          "right": "32 ÷ 8 = 4. The array has 4 rows of 8. Its rows of 8 also show 32 ÷ 8 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Can 38 counters make an array with 6 in each row?",
+          "answer": "No, 2 left over",
+          "wrong": [
+            {
+              "option": "Yes, 6 rows",
+              "text": "6 rows use 36, not 38. Count by 6s: 6, 12, 18, 24, 30, 36; 38 − 36 = 2 are left over."
+            },
+            {
+              "option": "Yes, 7 rows",
+              "text": "7 rows need 42. Count by 6s: 6, 12, 18, 24, 30, 36; 38 − 36 = 2 are left over."
+            },
+            {
+              "option": "No, 4 left over",
+              "text": "Count by 6s: 6, 12, 18, 24, 30, 36; 38 − 36 = 2 are left over."
+            }
+          ],
+          "right": "No, 2 left over. Count by 6s: 6, 12, 18, 24, 30, 36; 38 − 36 = 2 are left over."
+        }
+      ]
+    }
+  ]
+}

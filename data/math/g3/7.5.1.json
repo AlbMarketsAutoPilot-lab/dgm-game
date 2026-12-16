@@ -1,0 +1,259 @@
+{
+  "id": "g3-7.5.1",
+  "number": "7.5.1",
+  "name": "Interpret bar graphs: two-step problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two-step problems with bar graphs",
+      "text": "A two-step problem needs two operations. Plan both steps before you start. Two bars together against a third: step 1, add the two; step 2, take the third away. A goal for two bars: add them, then take the sum from the goal. When more are added to a bar, find its new number first, then compare. A goal for all bars: add every bar, then take the sum from the goal."
+    },
+    {
+      "heading": "Example",
+      "text": "Bars of 1250, 875 and 1500: 1250 and 875 together are 2125, which is 625 more than 1500. A goal of 2500 for the first two needs 375 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the books in the school library. How many more comics and poems are in the library together than stories?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Both Comics and Poems go together first. Step 1: 40 + 25 = 65. Step 2: 65 − 35 = 30."
+            },
+            {
+              "option": "65",
+              "text": "That is only step 1: take the Stories bar away. Step 1: 40 + 25 = 65. Step 2: 65 − 35 = 30."
+            },
+            {
+              "option": "100",
+              "text": "Take the Stories bar away, do not add it. Step 1: 40 + 25 = 65. Step 2: 65 − 35 = 30."
+            }
+          ],
+          "right": "30. Step 1: 40 + 25 = 65. Step 2: 65 − 35 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Stories",
+              "Comics",
+              "Poems"
+            ],
+            "vals": [
+              35,
+              40,
+              25
+            ],
+            "max": 45,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar graph shows the fruit a shop sold in a week. Then 10 more are added to the Pears bar. How many more does the Lemons bar show than the Pears bar now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That was before the 10 more. Step 1: 20 + 10 = 30. Step 2: 40 − 30 = 10."
+            },
+            {
+              "option": "30",
+              "text": "The 10 more make the difference smaller, not bigger. Step 1: 20 + 10 = 30. Step 2: 40 − 30 = 10."
+            },
+            {
+              "option": "11",
+              "text": "Too many by 1. Step 1: 20 + 10 = 30. Step 2: 40 − 30 = 10."
+            }
+          ],
+          "right": "10. Step 1: 20 + 10 = 30. Step 2: 40 − 30 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Lemons"
+            ],
+            "vals": [
+              50,
+              20,
+              40
+            ],
+            "max": 55,
+            "by": 5,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the fruit picked at a farm in a month. The goal for Apples and Peaches together is 600. How many more are needed to reach the goal?",
+          "answer": "250",
+          "wrong": [
+            {
+              "option": "249",
+              "text": "Too few by 1. Step 1: 100 + 250 = 350. Step 2: 600 − 350 = 250."
+            },
+            {
+              "option": "248",
+              "text": "Too few by 2. Step 1: 100 + 250 = 350. Step 2: 600 − 350 = 250."
+            },
+            {
+              "option": "500",
+              "text": "Put both bars together first. Step 1: 100 + 250 = 350. Step 2: 600 − 350 = 250."
+            }
+          ],
+          "right": "250. Step 1: 100 + 250 = 350. Step 2: 600 − 350 = 250.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Apples",
+              "Pears",
+              "Plums",
+              "Peaches"
+            ],
+            "vals": [
+              100,
+              550,
+              750,
+              250
+            ],
+            "max": 800,
+            "by": 50,
+            "across": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bar graph shows the lanterns made for the festival. How many more green lanterns and blue lanterns were made together than yellow lanterns?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Too few by 1. Step 1: 70 + 25 = 95. Step 2: 95 − 90 = 5."
+            },
+            {
+              "option": "95",
+              "text": "That is only step 1: take the Yellow bar away. Step 1: 70 + 25 = 95. Step 2: 95 − 90 = 5."
+            },
+            {
+              "option": "20",
+              "text": "Both Green and Blue go together first. Step 1: 70 + 25 = 95. Step 2: 95 − 90 = 5."
+            }
+          ],
+          "right": "5. Step 1: 70 + 25 = 95. Step 2: 95 − 90 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Red",
+              "Yellow",
+              "Green",
+              "Blue"
+            ],
+            "vals": [
+              55,
+              90,
+              70,
+              25
+            ],
+            "max": 100,
+            "by": 10,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the people who visited the zoo each day. The goal is 900 in all. How many more are needed to reach the goal?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "Too few by 1. Step 1: 175 + 200 + 150 + 325 = 850. Step 2: 900 − 850 = 50."
+            },
+            {
+              "option": "48",
+              "text": "Too few by 2. Step 1: 175 + 200 + 150 + 325 = 850. Step 2: 900 − 850 = 50."
+            },
+            {
+              "option": "40",
+              "text": "That is 10 too few. Step 1: 175 + 200 + 150 + 325 = 850. Step 2: 900 − 850 = 50."
+            }
+          ],
+          "right": "50. Step 1: 175 + 200 + 150 + 325 = 850. Step 2: 900 − 850 = 50.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Monday",
+              "Tuesday",
+              "Thursday",
+              "Friday"
+            ],
+            "vals": [
+              175,
+              200,
+              150,
+              325
+            ],
+            "max": 350,
+            "by": 50,
+            "across": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bar graph shows the tickets sold for the lantern show each day. Then 150 more are added to the Monday bar. How many more does the Sunday bar show than the Monday bar now?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "199",
+              "text": "Too few by 1. Step 1: 275 + 150 = 425. Step 2: 625 − 425 = 200."
+            },
+            {
+              "option": "350",
+              "text": "That was before the 150 more. Step 1: 275 + 150 = 425. Step 2: 625 − 425 = 200."
+            },
+            {
+              "option": "500",
+              "text": "The 150 more make the difference smaller, not bigger. Step 1: 275 + 150 = 425. Step 2: 625 − 425 = 200."
+            }
+          ],
+          "right": "200. Step 1: 275 + 150 = 425. Step 2: 625 − 425 = 200.",
+          "shuffle": true,
+          "pic": {
+            "kind": "sbars",
+            "labels": [
+              "Friday",
+              "Saturday",
+              "Sunday",
+              "Monday"
+            ],
+            "vals": [
+              775,
+              600,
+              625,
+              275
+            ],
+            "max": 800,
+            "by": 50,
+            "across": true
+          }
+        }
+      ]
+    }
+  ]
+}

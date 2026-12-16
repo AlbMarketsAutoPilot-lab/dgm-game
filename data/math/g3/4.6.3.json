@@ -1,0 +1,152 @@
+{
+  "id": "g3-4.6.3",
+  "number": "4.6.3",
+  "name": "Multiplication and division with 0 or 1",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dividing with 0 and 1",
+      "text": "A number divided by itself is 1: 13 things in 13 groups is 1 in each. A number divided by 1 is the same number. 0 divided by a number is 0: nothing to share. You cannot divide by 0: no number of groups of 0 makes 13. Times 0 makes 0 and times 1 keeps the number."
+    },
+    {
+      "heading": "Example",
+      "text": "135 ÷ 1 = 135, 135 ÷ 135 = 1, 0 ÷ 135 = 0 and 135 × 0 = 0. 135 ÷ 1 = 1 is false."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 66 ÷ 1?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "66 ÷ 66 is 1, but 66 ÷ 1 is not. Dividing by 1 keeps the number: 66 groups of 1 make 66."
+            },
+            {
+              "option": "67",
+              "text": "Do not add 1. Dividing by 1 keeps the number: 66 groups of 1 make 66."
+            },
+            {
+              "option": "68",
+              "text": "Too many by 2. Dividing by 1 keeps the number: 66 groups of 1 make 66."
+            }
+          ],
+          "right": "66. Dividing by 1 keeps the number: 66 groups of 1 make 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is equal to 1?",
+          "answer": "12 ÷ 12",
+          "wrong": [
+            {
+              "option": "12 × 0",
+              "text": "12 × 0 = 0. 12 ÷ 12 = 1, 12 × 0 = 0, 0 ÷ 12 = 0, 12 ÷ 1 = 12, 1 × 12 = 12."
+            },
+            {
+              "option": "0 ÷ 12",
+              "text": "0 ÷ 12 = 0. 12 ÷ 12 = 1, 12 × 0 = 0, 0 ÷ 12 = 0, 12 ÷ 1 = 12, 1 × 12 = 12."
+            },
+            {
+              "option": "1 × 12",
+              "text": "1 × 12 = 12. 12 ÷ 12 = 1, 12 × 0 = 0, 0 ÷ 12 = 0, 12 ÷ 1 = 12, 1 × 12 = 12."
+            }
+          ],
+          "right": "12 ÷ 12. 12 ÷ 12 = 1, 12 × 0 = 0, 0 ÷ 12 = 0, 12 ÷ 1 = 12, 1 × 12 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is equal to 0?",
+          "answer": "0 ÷ 36",
+          "wrong": [
+            {
+              "option": "36 ÷ 1",
+              "text": "36 ÷ 1 = 36. 36 ÷ 36 = 1, 36 × 0 = 0, 0 ÷ 36 = 0, 36 ÷ 1 = 36, 1 × 36 = 36."
+            },
+            {
+              "option": "36 ÷ 36",
+              "text": "36 ÷ 36 = 1. 36 ÷ 36 = 1, 36 × 0 = 0, 0 ÷ 36 = 0, 36 ÷ 1 = 36, 1 × 36 = 36."
+            },
+            {
+              "option": "1 × 36",
+              "text": "1 × 36 = 36. 36 ÷ 36 = 1, 36 × 0 = 0, 0 ÷ 36 = 0, 36 ÷ 1 = 36, 1 × 36 = 36."
+            }
+          ],
+          "right": "0 ÷ 36. 36 ÷ 36 = 1, 36 × 0 = 0, 0 ÷ 36 = 0, 36 ÷ 1 = 36, 1 × 36 = 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing number: ___ × 1 = 99 ÷ 1",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 × 1 is 1, not 99. 99 ÷ 1 = 99, and 99 × 1 = 99 too."
+            },
+            {
+              "option": "98",
+              "text": "98 × 1 = 98. 99 ÷ 1 = 99, and 99 × 1 = 99 too."
+            },
+            {
+              "option": "100",
+              "text": "100 × 1 = 100. 99 ÷ 1 = 99, and 99 × 1 = 99 too."
+            }
+          ],
+          "right": "99. 99 ÷ 1 = 99, and 99 × 1 = 99 too.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 34 ÷ 34 + 34 × 0 + 34 ÷ 1?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "69",
+              "text": "34 × 0 is 0, not 34. 34 ÷ 34 = 1, 34 × 0 = 0 and 34 ÷ 1 = 34. 1 + 0 + 34 = 35."
+            },
+            {
+              "option": "36",
+              "text": "Too many by 1. 34 ÷ 34 = 1, 34 × 0 = 0 and 34 ÷ 1 = 34. 1 + 0 + 34 = 35."
+            },
+            {
+              "option": "37",
+              "text": "Too many by 2. 34 ÷ 34 = 1, 34 × 0 = 0 and 34 ÷ 1 = 34. 1 + 0 + 34 = 35."
+            }
+          ],
+          "right": "35. 34 ÷ 34 = 1, 34 × 0 = 0 and 34 ÷ 1 = 34. 1 + 0 + 34 = 35.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these facts are true. Which fact is false?",
+          "answer": "0 ÷ 54 = 54",
+          "wrong": [
+            {
+              "option": "54 × 0 = 0",
+              "text": "54 × 0 = 0 is true. 54 ÷ 54 = 1, 54 ÷ 1 = 54, 0 ÷ 54 = 0 and 54 × 0 = 0."
+            },
+            {
+              "option": "54 ÷ 1 = 54",
+              "text": "54 ÷ 1 = 54 is true. 54 ÷ 54 = 1, 54 ÷ 1 = 54, 0 ÷ 54 = 0 and 54 × 0 = 0."
+            },
+            {
+              "option": "1 × 54 = 54",
+              "text": "1 × 54 = 54 is true. 54 ÷ 54 = 1, 54 ÷ 1 = 54, 0 ÷ 54 = 0 and 54 × 0 = 0."
+            }
+          ],
+          "right": "0 ÷ 54 = 54. 54 ÷ 54 = 1, 54 ÷ 1 = 54, 0 ÷ 54 = 0 and 54 × 0 = 0."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "g3-14.5.2",
+  "number": "14.5.2",
+  "name": "Measure liquid volumes - metric units",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read a beaker",
+      "text": "A beaker has marks on its side. First find what each small mark is: look at two numbers next to each other and count the marks between them. Then find the top of the water: read the number just below it and add the marks above that number. To find how much more fills the beaker, take the water from the top mark. For two beakers, read each one, then add or subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "Numbers 300 apart with 3 marks between them: each mark is 100 mL. Water 2 marks past 600 is 800 mL. A beaker to 1,500 mL needs 700 mL more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many milliliters of water are in the beaker?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "250",
+              "text": "That is one mark too high. The numbers are 100 apart and each small mark is 50 mL. The water is at the line for 200: 200 mL."
+            },
+            {
+              "option": "300",
+              "text": "That is 100 too many. The numbers are 100 apart and each small mark is 50 mL. The water is at the line for 200: 200 mL."
+            },
+            {
+              "option": "350",
+              "text": "That is 150 too many. The numbers are 100 apart and each small mark is 50 mL. The water is at the line for 200: 200 mL."
+            }
+          ],
+          "right": "200. The numbers are 100 apart and each small mark is 50 mL. The water is at the line for 200: 200 mL.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 200,
+                "unit": "mL"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many milliliters of water are in the beaker?",
+          "answer": "250",
+          "wrong": [
+            {
+              "option": "300",
+              "text": "The water has not reached 300. The numbers are 100 apart and each small mark is 50 mL. The water is at 1 mark past 200: 250 mL."
+            },
+            {
+              "option": "350",
+              "text": "That is 100 too many. The numbers are 100 apart and each small mark is 50 mL. The water is at 1 mark past 200: 250 mL."
+            },
+            {
+              "option": "400",
+              "text": "That is 150 too many. The numbers are 100 apart and each small mark is 50 mL. The water is at 1 mark past 200: 250 mL."
+            }
+          ],
+          "right": "250. The numbers are 100 apart and each small mark is 50 mL. The water is at 1 mark past 200: 250 mL.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 250,
+                "unit": "mL"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many milliliters of water are in the beaker?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "53",
+              "text": "Each small mark is 10 mL, not 1. The numbers are 50 apart and each small mark is 10 mL. The water is at 3 marks past 50: 80 mL."
+            },
+            {
+              "option": "70",
+              "text": "That is one mark too low. The numbers are 50 apart and each small mark is 10 mL. The water is at 3 marks past 50: 80 mL."
+            },
+            {
+              "option": "60",
+              "text": "That is 20 too few. The numbers are 50 apart and each small mark is 10 mL. The water is at 3 marks past 50: 80 mL."
+            }
+          ],
+          "right": "80. The numbers are 50 apart and each small mark is 10 mL. The water is at 3 marks past 50: 80 mL.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 200,
+                "step": 10,
+                "lab": 50,
+                "v": 80,
+                "unit": "mL"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more milliliters fill the beaker to its top mark?",
+          "answer": "340",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "60 mL is the water now. The numbers are 100 apart and each small mark is 20 mL. The water is at 3 marks past 0: 60 mL. The top mark is 400 mL: 400 − 60 = 340 mL more."
+            },
+            {
+              "option": "320",
+              "text": "That is 20 too few. The numbers are 100 apart and each small mark is 20 mL. The water is at 3 marks past 0: 60 mL. The top mark is 400 mL: 400 − 60 = 340 mL more."
+            },
+            {
+              "option": "300",
+              "text": "That is 40 too few. The numbers are 100 apart and each small mark is 20 mL. The water is at 3 marks past 0: 60 mL. The top mark is 400 mL: 400 − 60 = 340 mL more."
+            }
+          ],
+          "right": "340. The numbers are 100 apart and each small mark is 20 mL. The water is at 3 marks past 0: 60 mL. The top mark is 400 mL: 400 − 60 = 340 mL more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 400,
+                "step": 20,
+                "lab": 100,
+                "v": 60,
+                "unit": "mL"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea pours both beakers into one jug. How many milliliters of water are in the jug?",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "That is the difference; pour both in, so add. The first beaker has 300 mL and the second 150 mL. 300 + 150 = 450."
+            },
+            {
+              "option": "300",
+              "text": "That is only the first beaker. The first beaker has 300 mL and the second 150 mL. 300 + 150 = 450."
+            },
+            {
+              "option": "400",
+              "text": "That is 50 too few. The first beaker has 300 mL and the second 150 mL. 300 + 150 = 450."
+            }
+          ],
+          "right": "450. The first beaker has 300 mL and the second 150 mL. 300 + 150 = 450.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 300,
+                "unit": "mL"
+              },
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 150,
+                "unit": "mL"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more milliliters of water are in the second beaker than in the other one?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "450",
+              "text": "That adds them; find the difference. The first beaker has 150 mL and the second 300 mL. 300 − 150 = 150."
+            },
+            {
+              "option": "300",
+              "text": "That is all the water in the second beaker. The first beaker has 150 mL and the second 300 mL. 300 − 150 = 150."
+            },
+            {
+              "option": "200",
+              "text": "That is 50 too many. The first beaker has 150 mL and the second 300 mL. 300 − 150 = 150."
+            }
+          ],
+          "right": "150. The first beaker has 150 mL and the second 300 mL. 300 − 150 = 150.",
+          "shuffle": true,
+          "pic": {
+            "kind": "beaker",
+            "cups": [
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 150,
+                "unit": "mL"
+              },
+              {
+                "max": 500,
+                "step": 50,
+                "lab": 100,
+                "v": 300,
+                "unit": "mL"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "g3-1.1.5",
+  "number": "1.1.5",
+  "name": "Identify multiplication expressions for equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Expressions",
+      "text": "An expression is numbers and signs without =, like 3 × 12. A number sentence has = and an answer, like 3 × 12 = 36. For equal groups, write the number of groups, ×, and the number in each. Things in no group: add them with +. Two kinds of groups: write each kind, then add. To compare expressions, work out each product."
+    },
+    {
+      "heading": "Example",
+      "text": "11 trays of 12 and 3 more below: **11 × 12 + 3**. Which is more, 11 × 12 or 12 × 12? 132 and 144, so **12 × 12**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression tells how many mooncakes are on the trays?",
+          "answer": "3 × 8",
+          "wrong": [
+            {
+              "option": "8 × 8",
+              "text": "There are 3 trays, not 8. 3 trays with 8 on each: 3 × 8 (24)."
+            },
+            {
+              "option": "3 + 8",
+              "text": "Equal groups: multiply, do not add. 3 trays with 8 on each: 3 × 8 (24)."
+            },
+            {
+              "option": "4 × 8",
+              "text": "Count the trays again. 3 trays with 8 on each: 3 × 8 (24)."
+            }
+          ],
+          "right": "3 × 8. 3 trays with 8 on each: 3 × 8 (24).",
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression means 8 groups of 9?",
+          "answer": "8 × 9",
+          "wrong": [
+            {
+              "option": "8 + 9",
+              "text": "That is 8 and 9 more. The first number is how many groups, the second how many in each: 8 groups of 9 is 8 × 9."
+            },
+            {
+              "option": "8 × 8",
+              "text": "Each group has 9, not 8. The first number is how many groups, the second how many in each: 8 groups of 9 is 8 × 9."
+            },
+            {
+              "option": "9 × 9",
+              "text": "There are 8 groups, not 9. The first number is how many groups, the second how many in each: 8 groups of 9 is 8 × 9."
+            }
+          ],
+          "right": "8 × 9. The first number is how many groups, the second how many in each: 8 groups of 9 is 8 × 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression tells how many coins there are in all?",
+          "answer": "5 × 7 + 2",
+          "wrong": [
+            {
+              "option": "5 × 7",
+              "text": "The 2 below the trays count too. 5 trays of 7 is 5 × 7; then add the 2 below: 5 × 7 + 2 = 37."
+            },
+            {
+              "option": "6 × 7",
+              "text": "The 2 below are not a full tray. 5 trays of 7 is 5 × 7; then add the 2 below: 5 × 7 + 2 = 37."
+            },
+            {
+              "option": "5 × 9",
+              "text": "The 2 are not on every tray. 5 trays of 7 is 5 × 7; then add the 2 below: 5 × 7 + 2 = 37."
+            }
+          ],
+          "right": "5 × 7 + 2. 5 trays of 7 is 5 × 7; then add the 2 below: 5 × 7 + 2 = 37.",
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              7,
+              7,
+              7,
+              7,
+              7
+            ],
+            "loose": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression tells how many stars there are in all?",
+          "answer": "3 × 4 + 2 × 6",
+          "wrong": [
+            {
+              "option": "2 × 4 + 3 × 6",
+              "text": "There are 3 trays of 4, not 2. 3 trays of 4 and 2 trays of 6: 12 + 12 = 24."
+            },
+            {
+              "option": "5 × 4",
+              "text": "Not every tray has 4. 3 trays of 4 and 2 trays of 6: 12 + 12 = 24."
+            },
+            {
+              "option": "3 × 4 + 2",
+              "text": "The 2 trays hold 6 each, not 1. 3 trays of 4 and 2 trays of 6: 12 + 12 = 24."
+            }
+          ],
+          "right": "3 × 4 + 2 × 6. 3 trays of 4 and 2 trays of 6: 12 + 12 = 24.",
+          "pic": {
+            "kind": "groups",
+            "t": "star",
+            "sizes": [
+              4,
+              4,
+              4,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has the same value as 6 × 9?",
+          "answer": "5 × 9 + 9",
+          "wrong": [
+            {
+              "option": "5 × 9 + 1",
+              "text": "It is 46, not 54. 5 groups of 9 and one more group make 6 groups: 45 + 9 = 54."
+            },
+            {
+              "option": "5 × 9 + 5",
+              "text": "It is 50, not 54. 5 groups of 9 and one more group make 6 groups: 45 + 9 = 54."
+            },
+            {
+              "option": "6 × 9 + 9",
+              "text": "It is 63, not 54. 5 groups of 9 and one more group make 6 groups: 45 + 9 = 54."
+            }
+          ],
+          "right": "5 × 9 + 9. 5 groups of 9 and one more group make 6 groups: 45 + 9 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression shows the most?",
+          "answer": "8 × 6",
+          "wrong": [
+            {
+              "option": "4 × 6",
+              "text": "4 × 6 = 24, less than 8 × 6 = 48. Work out each product, then compare."
+            },
+            {
+              "option": "4 × 8",
+              "text": "4 × 8 = 32, less than 8 × 6 = 48. Work out each product, then compare."
+            },
+            {
+              "option": "7 × 6",
+              "text": "7 × 6 = 42, less than 8 × 6 = 48. Work out each product, then compare."
+            }
+          ],
+          "right": "8 × 6. It is 48, the most of the four: 4 × 6 = 24, 4 × 8 = 32, 7 × 6 = 42, 8 × 6 = 48."
+        }
+      ]
+    }
+  ]
+}

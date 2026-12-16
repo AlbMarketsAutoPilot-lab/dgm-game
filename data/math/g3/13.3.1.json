@@ -1,0 +1,879 @@
+{
+  "id": "g3-13.3.1",
+  "number": "13.3.1",
+  "name": "Compare fractions with like denominators using models",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare with models: same bottom number",
+      "text": "Use models of the same size, cut into the same number of equal parts. The parts are then the same size, so the model with more parts shaded shows the greater fraction. Compare the top numbers. Write > (greater than), < (less than) or = (equal to); the open side faces the greater number."
+    },
+    {
+      "heading": "Example",
+      "text": "Two bars in fifths: 4 shaded and 2 shaded. **4/5 > 2/5**, and 2/5 < 4/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The top bar shows 1/6 and the bottom bar shows 3/6. Which comparison is true?",
+          "answer": "1/6 < 3/6",
+          "wrong": [
+            {
+              "option": "1/6 > 3/6",
+              "text": "The sign points the wrong way. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "1/6 = 3/6",
+              "text": "They are not the same size. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "3/6 < 1/6",
+              "text": "That says 3/6 is the less one. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            }
+          ],
+          "right": "1/6 < 3/6. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 1
+              },
+              {
+                "n": 6,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which model shows a fraction less than 3/8?",
+          "answer": "the purple model",
+          "wrong": [
+            {
+              "option": "the green model",
+              "text": "It shows 5/8: 5 parts are more than 3."
+            },
+            {
+              "option": "the blue model",
+              "text": "It shows 3/8: the same, not less."
+            },
+            {
+              "option": "the yellow model",
+              "text": "It shows 4/8: 4 parts are more than 3."
+            }
+          ],
+          "right": "the purple model. It shows 2/8: parts of the same size, and 2 < 3.",
+          "optionPics": {
+            "the purple model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      0,
+                      0.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0.5
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      0,
+                      1.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1.5
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      0,
+                      2.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.5
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      0,
+                      3.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3.5
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1
+                ],
+                "c": 5
+              }
+            },
+            "the green model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      0,
+                      0.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0.5
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      0,
+                      1.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1.5
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      0,
+                      2.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.5
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      0,
+                      3.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3.5
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "c": 1
+              }
+            },
+            "the blue model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      0,
+                      0.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0.5
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      0,
+                      1.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1.5
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      0,
+                      2.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.5
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      0,
+                      3.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3.5
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ],
+                "c": 0
+              }
+            },
+            "the yellow model": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      0,
+                      0.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      0.5
+                    ],
+                    [
+                      6,
+                      0.5
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      6,
+                      1
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      0,
+                      1.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1.5
+                    ],
+                    [
+                      6,
+                      1.5
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      6,
+                      2
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      0,
+                      2.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.5
+                    ],
+                    [
+                      6,
+                      2.5
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      6,
+                      3
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      0,
+                      3.5
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      3.5
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "c": 3
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bars are the same length. How many more parts of 1/6 must be shaded on the bottom bar to make it equal to the top bar?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Too few by 1. 4 − 2 = 2: then both bars have 4 parts of 1/6."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. 4 − 2 = 2: then both bars have 4 parts of 1/6."
+            },
+            {
+              "option": "4",
+              "text": "That is the top bar's shaded parts. 4 − 2 = 2: then both bars have 4 parts of 1/6."
+            }
+          ],
+          "right": "2. 4 − 2 = 2: then both bars have 4 parts of 1/6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 4,
+                "lab": true
+              },
+              {
+                "n": 6,
+                "k": 2,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Why is 2/4 greater than 1/4?",
+          "answer": "The parts are the same size, and 2 > 1",
+          "wrong": [
+            {
+              "option": "The parts of 2/4 are bigger",
+              "text": "Both are cut into fourths: the parts are the same size. The parts are the same size (1/4), and 2 parts are more than 1: 2/4 > 1/4."
+            },
+            {
+              "option": "2/4 has more parts in the whole",
+              "text": "Both wholes have 4 parts. The parts are the same size (1/4), and 2 parts are more than 1: 2/4 > 1/4."
+            },
+            {
+              "option": "The bottom numbers are the same, so they are equal",
+              "text": "The same bottom number means parts of the same size, not the same fraction. The parts are the same size (1/4), and 2 parts are more than 1: 2/4 > 1/4."
+            }
+          ],
+          "right": "The parts are the same size, and 2 > 1. The parts are the same size (1/4), and 2 parts are more than 1: 2/4 > 1/4.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 2,
+                "lab": true
+              },
+              {
+                "n": 4,
+                "k": 1,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which bar shows a fraction between 4/8 and 6/8?",
+          "answer": "the blue bar",
+          "wrong": [
+            {
+              "option": "the orange bar",
+              "text": "It shows 7/8, more than 6/8."
+            },
+            {
+              "option": "the green bar",
+              "text": "It shows 6/8, an end, not between."
+            },
+            {
+              "option": "the pink bar",
+              "text": "It shows 4/8, an end, not between."
+            }
+          ],
+          "right": "the blue bar. 5/8 is between: 4 < 5 < 6, and the parts are the same size.",
+          "optionPics": {
+            "the blue bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 5
+                }
+              ],
+              "c": 0
+            },
+            "the orange bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 7
+                }
+              ],
+              "c": 2
+            },
+            "the green bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 6
+                }
+              ],
+              "c": 1
+            },
+            "the pink bar": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 8,
+                  "k": 4
+                }
+              ],
+              "c": 3
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai paints 4/6 of a fence. Ana paints 5/6 of a fence of the same size. Who paints more?",
+          "answer": "Ana paints more: 5/6 > 4/6",
+          "wrong": [
+            {
+              "option": "Kai paints more: 4/6 > 5/6",
+              "text": "4/6 is the less one. The parts are the same size (1/6), and 5 parts are more than 4: 5/6 > 4/6."
+            },
+            {
+              "option": "They are the same: 5/6 = 4/6",
+              "text": "They are not the same size. The parts are the same size (1/6), and 5 parts are more than 4: 5/6 > 4/6."
+            },
+            {
+              "option": "Ana paints more: 5/6 < 4/6",
+              "text": "The sign points the wrong way. The parts are the same size (1/6), and 5 parts are more than 4: 5/6 > 4/6."
+            }
+          ],
+          "right": "Ana paints more: 5/6 > 4/6. The parts are the same size (1/6), and 5 parts are more than 4: 5/6 > 4/6."
+        }
+      ]
+    }
+  ]
+}

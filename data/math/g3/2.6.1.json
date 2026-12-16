@@ -1,0 +1,163 @@
+{
+  "id": "g3-2.6.1",
+  "number": "2.6.1",
+  "name": "Multiplication word problems with factors up to 5",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Modeling with math",
+      "text": "A model shows a story: a picture of groups, an array, or an equation. Write ? for what you look for. Equal groups and the total missing: groups × size = ?. The total known: groups × ? = total. Two steps: model the first step, then use its answer in the second."
+    },
+    {
+      "heading": "Example",
+      "text": "3 bags of 12 marbles: 3 × 12 = ?, **36 marbles**. 3 rows hold 36: 3 × ? = 36, **12 in each row**. 2 days of 11 pages and 3 days of 12 pages: 22 and 36, **58 pages**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam puts 8 marbles in each of 2 bags. Which equation models the story?",
+          "answer": "2 × 8 = ?",
+          "wrong": [
+            {
+              "option": "2 + 8 = ?",
+              "text": "Equal groups: multiply, do not add. 2 bags with 8 in each: 2 groups of 8, and the total is what you look for."
+            },
+            {
+              "option": "8 − 2 = ?",
+              "text": "Nothing is taken away. 2 bags with 8 in each: 2 groups of 8, and the total is what you look for."
+            },
+            {
+              "option": "2 × ? = 8",
+              "text": "8 is in each bag, not the total. 2 bags with 8 in each: 2 groups of 8, and the total is what you look for."
+            }
+          ],
+          "right": "2 × 8 = ?. 2 bags with 8 in each: 2 groups of 8, and the total is what you look for."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 trays hold 7 dots each. Use the picture as a model. How many dots are there?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "There are 5 trays. 5 trays of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            },
+            {
+              "option": "36",
+              "text": "Too many by 1. 5 trays of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            },
+            {
+              "option": "37",
+              "text": "Too many by 2. 5 trays of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            }
+          ],
+          "right": "35. 5 trays of 7: 5 × 7 = 35 (7, 14, 21, 28, 35).",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              7,
+              7,
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A class sets out 4 rows of 9 chairs. Which number sentence models it and tells how many chairs there are?",
+          "answer": "4 × 9 = 36",
+          "wrong": [
+            {
+              "option": "4 + 9 = 13",
+              "text": "Equal rows: multiply, do not add. 4 rows of 9: 4 × 9 = 36 (9, 18, 27, 36)."
+            },
+            {
+              "option": "4 × 9 = 45",
+              "text": "4 × 9 is 36, not 45. 4 rows of 9: 4 × 9 = 36 (9, 18, 27, 36)."
+            },
+            {
+              "option": "4 × 10 = 40",
+              "text": "Each row has 9, not 10. 4 rows of 9: 4 × 9 = 36 (9, 18, 27, 36)."
+            }
+          ],
+          "right": "4 × 9 = 36. 4 rows of 9: 4 × 9 = 36 (9, 18, 27, 36)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 40 stickers and puts them in 5 equal rows. Which equation models how many stickers go in each row?",
+          "answer": "5 × ? = 40",
+          "wrong": [
+            {
+              "option": "40 × 5 = ?",
+              "text": "40 is the total; it is not multiplied. 5 rows of an unknown size make 40: 5 × ? = 40, and ? is 8."
+            },
+            {
+              "option": "5 + ? = 40",
+              "text": "Equal rows: multiply, do not add. 5 rows of an unknown size make 40: 5 × ? = 40, and ? is 8."
+            },
+            {
+              "option": "? − 5 = 40",
+              "text": "Nothing is taken away. 5 rows of an unknown size make 40: 5 × ? = 40, and ? is 8."
+            }
+          ],
+          "right": "5 × ? = 40. 5 rows of an unknown size make 40: 5 × ? = 40, and ? is 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 2 bags with 8 marbles in each. Ana gives 4 marbles to a friend. How many marbles does Ana have now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "4 marbles go, not a whole bag. 2 × 8 = 16 marbles. 16 − 4 = 12."
+            },
+            {
+              "option": "16",
+              "text": "That is before Ana gives 4 away. 2 × 8 = 16 marbles. 16 − 4 = 12."
+            },
+            {
+              "option": "20",
+              "text": "Ana gives marbles away: take them away. 2 × 8 = 16 marbles. 16 − 4 = 12."
+            }
+          ],
+          "right": "12. 2 × 8 = 16 marbles. 16 − 4 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam reads 6 pages a day for 3 days. Lea reads 8 pages a day for 2 days. How many pages do they read in all?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is only Sam's pages. Sam: 3 × 6 = 18. Lea: 2 × 8 = 16. 18 + 16 = 34."
+            },
+            {
+              "option": "35",
+              "text": "Too many by 1. Sam: 3 × 6 = 18. Lea: 2 × 8 = 16. 18 + 16 = 34."
+            },
+            {
+              "option": "36",
+              "text": "Too many by 2. Sam: 3 × 6 = 18. Lea: 2 × 8 = 16. 18 + 16 = 34."
+            }
+          ],
+          "right": "34. Sam: 3 × 6 = 18. Lea: 2 × 8 = 16. 18 + 16 = 34.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

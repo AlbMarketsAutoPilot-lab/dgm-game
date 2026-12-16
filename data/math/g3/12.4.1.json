@@ -1,0 +1,222 @@
+{
+  "id": "g3-12.4.1",
+  "number": "12.4.1",
+  "name": "Identify fractions on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions on a number line",
+      "text": "On a number line, cut 0 to 1 into equal spaces. The bottom number counts the spaces; the top number counts the spaces from 0 to the point. Count spaces, not ticks: 5 spaces have 6 ticks. Count from 0. Each whole has the same number of spaces."
+    },
+    {
+      "heading": "Example",
+      "text": "0 to 1 cut into 10 equal spaces: a point 7 spaces from 0 is at **7/10**. A point 2 spaces from 0 on a line cut into fifths is at 2/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction is at the red dot on the number line?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "Count the spaces, not the ticks. From 0 to 1 is cut into 3 equal spaces; the dot is 1 space from 0: 1/3. Count the spaces, not the ticks."
+            },
+            {
+              "option": "2/3",
+              "text": "Count from 0, not back from 1. From 0 to 1 is cut into 3 equal spaces; the dot is 1 space from 0: 1/3. Count the spaces, not the ticks."
+            },
+            {
+              "option": "3/1",
+              "text": "The numbers are swapped. From 0 to 1 is cut into 3 equal spaces; the dot is 1 space from 0: 1/3. Count the spaces, not the ticks."
+            }
+          ],
+          "right": "1/3. From 0 to 1 is cut into 3 equal spaces; the dot is 1 space from 0: 1/3. Count the spaces, not the ticks.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 1,
+            "dot": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction is at point C?",
+          "answer": "2/4",
+          "wrong": [
+            {
+              "option": "2/5",
+              "text": "Count the spaces, not the ticks. From 0 to 1 is cut into 4 equal spaces; point C is 2 spaces from 0: 2/4. Count the spaces, not the ticks."
+            },
+            {
+              "option": "3/4",
+              "text": "0 is not a space; count the spaces. From 0 to 1 is cut into 4 equal spaces; point C is 2 spaces from 0: 2/4. Count the spaces, not the ticks."
+            },
+            {
+              "option": "4/2",
+              "text": "The numbers are swapped. From 0 to 1 is cut into 4 equal spaces; point C is 2 spaces from 0: 2/4. Count the spaces, not the ticks."
+            }
+          ],
+          "right": "2/4. From 0 to 1 is cut into 4 equal spaces; point C is 2 spaces from 0: 2/4. Count the spaces, not the ticks.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                1,
+                "B"
+              ],
+              [
+                2,
+                "C"
+              ],
+              [
+                3,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What fraction is at the red dot on the number line?",
+          "answer": "2/6",
+          "wrong": [
+            {
+              "option": "2/7",
+              "text": "Count the spaces, not the ticks. From 0 to 1 is cut into 6 equal spaces; the dot is 2 spaces from 0: 2/6. Count the spaces, not the ticks."
+            },
+            {
+              "option": "4/6",
+              "text": "Count from 0, not back from 1. From 0 to 1 is cut into 6 equal spaces; the dot is 2 spaces from 0: 2/6. Count the spaces, not the ticks."
+            },
+            {
+              "option": "3/6",
+              "text": "0 is not a space; count the spaces. From 0 to 1 is cut into 6 equal spaces; the dot is 2 spaces from 0: 2/6. Count the spaces, not the ticks."
+            }
+          ],
+          "right": "2/6. From 0 to 1 is cut into 6 equal spaces; the dot is 2 spaces from 0: 2/6. Count the spaces, not the ticks.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "dot": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point is at 1/6?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0. 1/6 is 1 of 6 equal spaces from 0."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at 2/6. 1/6 is 1 of 6 equal spaces from 0."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 5/6. 1/6 is 1 of 6 equal spaces from 0."
+            }
+          ],
+          "right": "Point B. 1/6 is 1 of the 6 equal spaces from 0 to 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                1,
+                "B"
+              ],
+              [
+                2,
+                "C"
+              ],
+              [
+                5,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This number line goes from 0 to 2. What fraction is at the red dot?",
+          "answer": "2/3",
+          "wrong": [
+            {
+              "option": "2/6",
+              "text": "The bottom number counts the parts of ONE whole: 3. Each whole is cut into 3 equal parts, so each part is 1/3. The dot is 2 parts from 0: 2/3."
+            },
+            {
+              "option": "2/4",
+              "text": "Count the spaces, not the ticks. Each whole is cut into 3 equal parts, so each part is 1/3. The dot is 2 parts from 0: 2/3."
+            },
+            {
+              "option": "1/3",
+              "text": "Count from 0, not back from 1. Each whole is cut into 3 equal parts, so each part is 1/3. The dot is 2 parts from 0: 2/3."
+            }
+          ],
+          "right": "2/3. Each whole is cut into 3 equal parts, so each part is 1/3. The dot is 2 parts from 0: 2/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 2,
+            "dot": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The number line shows 6/8. What fraction goes in the box?",
+          "answer": "2/8",
+          "wrong": [
+            {
+              "option": "6/8",
+              "text": "That is the fraction shown. 6/8 is 6 spaces from 0, so each space is 1/8. The box is 2 spaces from 0: 2/8."
+            },
+            {
+              "option": "2/9",
+              "text": "Count the spaces, not the ticks. 6/8 is 6 spaces from 0, so each space is 1/8. The box is 2 spaces from 0: 2/8."
+            },
+            {
+              "option": "3/8",
+              "text": "0 is not a space; count the spaces. 6/8 is 6 spaces from 0, so each space is 1/8. The box is 2 spaces from 0: 2/8."
+            }
+          ],
+          "right": "2/8. 6/8 is 6 spaces from 0, so each space is 1/8. The box is 2 spaces from 0: 2/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "labs": [
+              6
+            ],
+            "ask": 2
+          }
+        }
+      ]
+    }
+  ]
+}

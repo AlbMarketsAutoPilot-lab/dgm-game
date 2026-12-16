@@ -1,0 +1,238 @@
+{
+  "id": "g3-12.4.2",
+  "number": "12.4.2",
+  "name": "Graph fractions less than 1 on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Graphing fractions less than 1",
+      "text": "To graph a fraction less than 1, cut 0 to 1 into as many equal spaces as the bottom number. Start at 0 and make as many hops as the top number; mark the point there. The hops left to reach 1 are the bottom number minus the top number."
+    },
+    {
+      "heading": "Example",
+      "text": "To graph 3/5: 5 equal spaces from 0 to 1, then 3 hops from 0. From 3/5, **2 more hops** reach 1. On a line from 0 to 2, 3/5 is before 1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai graphs 1/4 on the number line. Which point should Kai mark?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0. 1/4 is 1 of 4 equal spaces from 0."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at 2/4. 1/4 is 1 of 4 equal spaces from 0."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 3/4. 1/4 is 1 of 4 equal spaces from 0."
+            }
+          ],
+          "right": "Point B. 1/4 is 1 of the 4 equal spaces from 0 to 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                1,
+                "B"
+              ],
+              [
+                2,
+                "C"
+              ],
+              [
+                3,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many hops of 1/4 from 0 reach 3/4?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 hops reach 1. Each hop is 1 of the 4 equal spaces: 3 hops reach 3/4."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 2. Each hop is 1 of the 4 equal spaces: 3 hops reach 3/4."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 3. Each hop is 1 of the 4 equal spaces: 3 hops reach 3/4."
+            }
+          ],
+          "right": "3. Each hop is 1 of the 4 equal spaces: 3 hops reach 3/4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 1,
+            "hops": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao graphs 1/6 on the number line. Which point should Tao mark?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0. 1/6 is 1 of 6 equal spaces from 0."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at 2/6. 1/6 is 1 of 6 equal spaces from 0."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 5/6. 1/6 is 1 of 6 equal spaces from 0."
+            }
+          ],
+          "right": "Point B. 1/6 is 1 of the 6 equal spaces from 0 to 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                1,
+                "B"
+              ],
+              [
+                2,
+                "C"
+              ],
+              [
+                5,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai wants to graph 5/8 and puts the dot here. What did Kai do?",
+          "answer": "Counted the tick at 0 as 1",
+          "wrong": [
+            {
+              "option": "Counted back from 1",
+              "text": "That puts the dot 3 spaces from 0. 5/8 is 5 spaces from 0. The dot is 4 spaces from 0."
+            },
+            {
+              "option": "Went one space too far",
+              "text": "That puts the dot 6 spaces from 0. 5/8 is 5 spaces from 0. The dot is 4 spaces from 0."
+            },
+            {
+              "option": "Nothing: the dot is right",
+              "text": "That puts the dot 5 spaces from 0. 5/8 is 5 spaces from 0. The dot is 4 spaces from 0."
+            }
+          ],
+          "right": "Counted the tick at 0 as 1. 5/8 is 5 spaces from 0. The dot is 4 spaces from 0.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "dot": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao graphs 2/8 with the red dot. How many more hops of 1/8 from there reach 1?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 hops reach the dot from 0. 1 is 8 spaces of 1/8; the dot is at 2, so 8 − 2 = 6 more hops."
+            },
+            {
+              "option": "5",
+              "text": "Too few by 1. 1 is 8 spaces of 1/8; the dot is at 2, so 8 − 2 = 6 more hops."
+            },
+            {
+              "option": "8",
+              "text": "8 hops reach 1 from 0. 1 is 8 spaces of 1/8; the dot is at 2, so 8 − 2 = 6 more hops."
+            }
+          ],
+          "right": "6. 1 is 8 spaces of 1/8; the dot is at 2, so 8 − 2 = 6 more hops.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "dot": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The number line goes from 0 to 2. Kai graphs 1/3. Which point should Kai mark?",
+          "answer": "Point A",
+          "wrong": [
+            {
+              "option": "Point B",
+              "text": "Point B is at 2/3. 1/3 is 1 of the 3 equal spaces from 0 to 1."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at 1/3 past 1. 1/3 is 1 of the 3 equal spaces from 0 to 1."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 2. 1/3 is 1 of the 3 equal spaces from 0 to 1."
+            }
+          ],
+          "right": "Point A. 1/3 is 1 of the 3 equal spaces from 0 to 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 2,
+            "pts": [
+              [
+                1,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                4,
+                "C"
+              ],
+              [
+                6,
+                "D"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

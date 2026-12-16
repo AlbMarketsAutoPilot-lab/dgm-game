@@ -1,0 +1,165 @@
+{
+  "id": "g3-3.5.1",
+  "number": "3.5.1",
+  "name": "Multiplication facts up to 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Facts up to 10",
+      "text": "Every fact up to 10 × 10 has a strategy: doubles for 2, 4 and 8; 5 as half of 10; 3, 6 and 7 from 2 and 5; 9 as 10 take away one group; 10 with a 0 after the number. Facts in a row differ by one group. In a longer expression, multiply first, then add. In a multiplication table, the number where a row and a column meet is their product."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × 9 + 11 × 2 = 108 + 22 = 130. In a multiplication table, row 11 and column 12 meet at 132."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 7 × 3 = ___",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That is 8 × 3, one 3 too many. 7 × 3 is 5 × 3 and 2 × 3: 15 + 6 = 21."
+            },
+            {
+              "option": "28",
+              "text": "That is 7 × 4. 7 × 3 is 5 × 3 and 2 × 3: 15 + 6 = 21."
+            },
+            {
+              "option": "22",
+              "text": "Too many by 1. 7 × 3 is 5 × 3 and 2 × 3: 15 + 6 = 21."
+            }
+          ],
+          "right": "21. 7 × 3 is 5 × 3 and 2 × 3: 15 + 6 = 21.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 trays hold 9 dots each. What is 4 × 9?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "27",
+              "text": "One tray was missed. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "32",
+              "text": "Each tray holds 9. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            }
+          ],
+          "right": "36. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is missing? 7 × 7 = 49, 7 × 8 = ___, 7 × 9 = 63",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "That is 7 × 9, the fact after it. Each fact is one 7 more than the one before: 49 + 7 = 56."
+            },
+            {
+              "option": "57",
+              "text": "Add 7, not 8. Each fact is one 7 more than the one before: 49 + 7 = 56."
+            },
+            {
+              "option": "58",
+              "text": "Too many by 2. Each fact is one 7 more than the one before: 49 + 7 = 56."
+            }
+          ],
+          "right": "56. Each fact is one 7 more than the one before: 49 + 7 = 56.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: ___ × 5 = 50",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the factor you know. 5 × 10 is half of 10 × 10: half of 100 is 50. So the missing factor is 10."
+            },
+            {
+              "option": "50",
+              "text": "50 is the product; the blank is a factor. 5 × 10 is half of 10 × 10: half of 100 is 50. So the missing factor is 10."
+            },
+            {
+              "option": "45",
+              "text": "Do not take 5 away from 50. 5 × 10 is half of 10 × 10: half of 100 is 50. So the missing factor is 10."
+            }
+          ],
+          "right": "10. 5 × 10 is half of 10 × 10: half of 100 is 50. So the missing factor is 10.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 8 × 4 + 7 × 6?",
+          "answer": "74",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "Add the second product too. Multiply first: 8 × 4 = 32 and 7 × 6 = 42. 32 + 42 = 74."
+            },
+            {
+              "option": "42",
+              "text": "Add the first product too. Multiply first: 8 × 4 = 32 and 7 × 6 = 42. 32 + 42 = 74."
+            },
+            {
+              "option": "75",
+              "text": "Too many by 1. Multiply first: 8 × 4 = 32 and 7 × 6 = 42. 32 + 42 = 74."
+            }
+          ],
+          "right": "74. Multiply first: 8 × 4 = 32 and 7 × 6 = 42. 32 + 42 = 74.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a multiplication table, what number is where the row for 6 meets the column for 7?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. Row 6, column 7: 6 × 7. 6 × 7 is 5 × 7 and one more 7: 35 + 7 = 42."
+            },
+            {
+              "option": "35",
+              "text": "That is 5 × 7, one 7 too few. Row 6, column 7: 6 × 7. 6 × 7 is 5 × 7 and one more 7: 35 + 7 = 42."
+            },
+            {
+              "option": "36",
+              "text": "That is 6 × 6. Row 6, column 7: 6 × 7. 6 × 7 is 5 × 7 and one more 7: 35 + 7 = 42."
+            }
+          ],
+          "right": "42. Row 6, column 7: 6 × 7. 6 × 7 is 5 × 7 and one more 7: 35 + 7 = 42.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

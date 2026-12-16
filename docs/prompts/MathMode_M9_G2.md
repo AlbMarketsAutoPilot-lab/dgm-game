@@ -117,7 +117,7 @@ Topic", says. Before Topic 1, set Grade 2 up as its "Setting up Grade 2" says (i
 2. `data/math/course.json`: a grade `{ "id": "g2", "name": "Grade 2", "topics": [...] }` between `g1` and `g5`.
 3. `src/math/course.ts`: import `G2` and add it to `GENERATORS` (`[...GK, ...G1, ...G2]`).
 4. `tools/math/make-gk.mjs`: load `G2` too, with its own Grade 2 `description` (like Grade 1's), and count it.
-5. `test/math-g2.test.ts`, modelled on `test/math-g1.test.ts`: every chapter has its file, set 1 is seed 1, intros
+5. `test/math-g2.test.ts`, modeled on `test/math-g1.test.ts`: every chapter has its file, set 1 is seed 1, intros
    under 880 letters; the long check on the newest Grade 2 Topic (`G2_TOPIC=<n>` for another, `MATH_ALL=1` for all);
    `repeatsBelow` against Grade 1 (`kindsOfGrade(G1, seeded)`); `checkG2(q)` works out every answer again from the
    question's numbers and picture. Where Grade 2 asks a form Grade 1's test already re-derives, move that part of

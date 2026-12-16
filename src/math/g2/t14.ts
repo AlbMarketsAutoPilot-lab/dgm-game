@@ -36,7 +36,7 @@ const ad14 = (rnd: Rnd, ra: [number, number], rb: [number, number], ten: boolean
   return [a, b] as [number, number];
 });
 const swap14 = (n: number) => 10 * (n % 10) + Math.floor(n / 10);
-/** Long things in each unit, with colours (comparing stories). */
+/** Long things in each unit, with colors (comparing stories). */
 const LONG14: Record<U14, string[]> = { in: ["ribbon", "string", "scarf"], cm: ["ribbon", "string", "scarf"], ft: ["rope", "hose", "fence"], m: ["rope", "hose", "fence"], yd: ["rope", "fence"] };
 const UNITS14: U14[] = ["in", "cm", "ft", "m"];
 
@@ -167,28 +167,28 @@ const QUAD14: P14[] = [[[0.25, 0], [0.9, 0], [1.15, 0.8], [0, 0.8]], [[0, 0], [1
 const lab14 = (v: number, u: U14) => `${v} ${AB14[u]}`;
 const plus14 = (l: number[]) => l.join(" + ");
 const RU14: U14[] = ["cm", "in"];
-/** "How many centimeters is the perimeter of the rectangle?" (all four sides labelled). */
+/** "How many centimeters is the perimeter of the rectangle?" (all four sides labeled). */
 function periAll14(rnd: Rnd, level: Level): Question {
   const u = pick(rnd, RU14), l = int(rnd, 6, 15), w = int(rnd, 3, Math.min(9, l - 1)), P = 2 * (l + w), why = `Add all 4 sides: ${plus14([l, w, l, w])} = ${P}.`;
   return nq14(level, `How many ${pl12(u)} is the perimeter of the rectangle?`, P, [[l + w, `The perimeter goes all the way around: 4 sides, not 2. ${why}`], [2 * l + w, `One side was missed. ${why}`], [4 * l, `Only 2 sides are ${l} long. ${why}`]],
     `${P}. ${why}`, { pic: peri14(rect14(l, w), [lab14(l, u), lab14(w, u), lab14(l, u), lab14(w, u)], int(rnd, 0, 5)) });
 }
-/** "How many inches is the perimeter of the square?" (one side labelled). */
+/** "How many inches is the perimeter of the square?" (one side labeled). */
 function periSq14(rnd: Rnd, level: Level): Question {
   const u = pick(rnd, RU14), s = int(rnd, 6, 12), P = 4 * s, why = `A square has 4 equal sides: ${plus14([s, s, s, s])} = ${P}.`;
   return nq14(level, `How many ${pl12(u)} is the perimeter of the square?`, P, [[s, `${s} is one side. The perimeter goes all the way around. ${why}`], [2 * s, `A square has 4 sides, not 2. ${why}`], [3 * s, `One side was missed. ${why}`]],
     `${P}. ${why}`, { pic: peri14(SQ14, [lab14(s, u), "", "", ""], int(rnd, 0, 5)) });
 }
-/** A rectangle with two sides labelled (the others are equal to them). */
+/** A rectangle with two sides labeled (the others are equal to them). */
 const two14 = (rnd: Rnd, u: U14, l: number, w: number, ask = false) => peri14(rect14(l, w), [lab14(l, u), ask ? "?" : lab14(w, u), "", ""], int(rnd, 0, 5));
-/** "How many centimeters is the perimeter of the rectangle?" (two sides labelled, two-digit). */
+/** "How many centimeters is the perimeter of the rectangle?" (two sides labeled, two-digit). */
 function periTwo14(rnd: Rnd, level: Level): Question {
   const u = pick(rnd, RU14);
   return re9(() => {
     const l = int(rnd, 12, 29), w = int(rnd, 5, 15), P = 2 * (l + w);
     if (w >= l || P > 99 || l % 10 === 0) return undefined;
     const why = `Opposite sides of a rectangle are equal: ${plus14([l, w, l, w])} = ${P}.`;
-    return nq14(level, `How many ${pl12(u)} is the perimeter of the rectangle?`, P, [[l + w, `The two sides not labelled count too. ${why}`], [2 * l + w, `One side was missed. ${why}`], [P - 10, `Add the ones again: they make a new ten. ${why}`], [P + 10, `Check the tens: 10 too many. ${why}`]], `${P}. ${why}`, { pic: two14(rnd, u, l, w) });
+    return nq14(level, `How many ${pl12(u)} is the perimeter of the rectangle?`, P, [[l + w, `The two sides not labeled count too. ${why}`], [2 * l + w, `One side was missed. ${why}`], [P - 10, `Add the ones again: they make a new ten. ${why}`], [P + 10, `Check the tens: 10 too many. ${why}`]], `${P}. ${why}`, { pic: two14(rnd, u, l, w) });
   });
 }
 /** "Which addition finds the perimeter of the rectangle?" */

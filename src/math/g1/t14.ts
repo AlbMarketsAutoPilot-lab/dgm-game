@@ -2,7 +2,7 @@
 // ==== Topic 14: Reason with Shapes and Their Attributes (owner, 3 Dec 2026, at Topic 12: generators, like Kindergarten).
 // Kindergarten Topics 12 and 13 name the shapes, count the sides, corners and faces of the usual ones and put 2 to 6
 // pieces together. Grade 1 reasons: any shape drawn on dot paper (long, thin, turned, with a corner pushed in), what
-// makes a shape a triangle and what never does (its colour, size, turn), open and closed, sorting rules and the shape
+// makes a shape a triangle and what never does (its color, size, turn), open and closed, sorting rules and the shape
 // that does not belong, square corners and equal sides counted on the dots, shapes built from pieces that are built from
 // pieces, solid shapes compared with numbers (how many more edges), turned solids, towers of solids and Venn diagrams ====
 import { cap, ex, type GkChapter, int, make, NAMES, type Opt, pick, pickOne, type Rnd, shuffled } from "../gk";
@@ -68,7 +68,7 @@ const any14 = (rnd: Rnd, pool: Pt14[][]) => turn14(pick(rnd, pool), int(rnd, 0, 
 const geo14 = (s: S14, c: number): CountPic => ({ kind: "geo", shape: { ...s, c } });
 const many14 = (rnd: Rnd, items: S14[], letters = false): CountPic => { const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]); return { kind: "geoMany", items: items.map((s, i) => ({ ...s, c: cs[i % 6] })), ...(letters ? { letters: true, grid: true } : {}) }; };
 const sqSay14 = (k: number) => (k ? `${k} square ${k === 1 ? "corner" : "corners"}` : "no square corner");
-/** A question whose answers are 4 shapes on dot paper (each of its own colour). */
+/** A question whose answers are 4 shapes on dot paper (each of its own color). */
 function pickShape14(rnd: Rnd, level: Level, question: string, right: S14, why: string, wrongs: [S14, string][], extra: Partial<Question> = {}): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]), ws = wrongs.slice(0, 3);
   if (ws.length < 3) throw new Error(`pickShape14: ${question}`);
@@ -82,14 +82,14 @@ const some14 = (rnd: Rnd, pool: Pt14[][], n: number) => shuffled(rnd, pool).slic
 const EVERY14: Record<string, [string, [string, string][]]> = {
   triangle: ["It has 3 straight sides and 3 vertices.", [["It has a square corner.", "Some triangles have a square corner, but many have none."], ["Its point is at the top.", "A triangle can be turned any way: its point can be at the bottom or at the side."],
     ["Its 3 sides are the same length.", "Some triangles have 3 equal sides, but many do not."], ["It is small.", "A triangle can be big or small: its size does not make it a triangle."]]],
-  square: ["It has 4 equal sides and 4 square corners.", [["It sits flat on one side.", "Turned onto a corner, a square is still a square."], ["It is red.", "A square can be any colour: colour never makes a shape."],
+  square: ["It has 4 equal sides and 4 square corners.", [["It sits flat on one side.", "Turned onto a corner, a square is still a square."], ["It is red.", "A square can be any color: color never makes a shape."],
     ["It is longer than it is tall.", "A square is as long as it is tall: its 4 sides are equal."], ["It has 4 sides and no square corners.", "Every square has 4 square corners."]]],
   rectangle: ["It has 4 straight sides and 4 square corners.", [["It is longer than it is tall.", "A rectangle can stand up tall, and a square is a rectangle too."], ["Its 4 sides are all the same length.", "Only some rectangles, the squares, have 4 equal sides."],
-    ["It has 2 square corners.", "Every rectangle has 4 square corners, not 2."], ["It is blue.", "A rectangle can be any colour: colour never makes a shape."]]],
+    ["It has 2 square corners.", "Every rectangle has 4 square corners, not 2."], ["It is blue.", "A rectangle can be any color: color never makes a shape."]]],
   hexagon: ["It has 6 straight sides and 6 vertices.", [["Its 6 sides are all the same length.", "Some hexagons have sides of different lengths: they are still hexagons."], ["It looks like a honeycomb cell.", "Many hexagons look different: every closed shape with 6 straight sides is a hexagon."],
-    ["It has 6 square corners.", "No hexagon has 6 square corners: some have a few, many have none."], ["It is yellow.", "A hexagon can be any colour: colour never makes a shape."]]],
+    ["It has 6 square corners.", "No hexagon has 6 square corners: some have a few, many have none."], ["It is yellow.", "A hexagon can be any color: color never makes a shape."]]],
 };
-/** "Which is true about every triangle?" (what makes the shape, against colour, size, turn and what only some have). */
+/** "Which is true about every triangle?" (what makes the shape, against color, size, turn and what only some have). */
 function every14(rnd: Rnd, level: Level, fam: string): Question {
   const [r, w] = EVERY14[fam];
   return make(level, `Which is true about every ${fam}?`, r, shuffled(rnd, w).slice(0, 3), `${r} That is what makes a shape ${a14(fam)}.`);
@@ -179,7 +179,7 @@ const segs14 = (p: Pt14[]) => corners14(p, true).length - 1;
 /** "Why is this shape not a triangle?" (it is open). */
 function whyOpen14(rnd: Rnd, level: Level): Question {
   const p = turn14(pick(rnd, OPEN14.filter((q) => ["triangle", "square", "rectangle"].includes(name14(joined14(q)) ?? ""))), int(rnd, 0, 7)), name = name14(joined14(p))!, c = int(rnd, 0, 5);
-  return textQ(level, `Why is this shape not ${a14(name)}?`, "It is open", shuffled(rnd, [["It is turned", `Turning never changes a shape: a turned ${name} is still ${a14(name)}.`], [`It is ${COL14[c]}`, `Colour never changes what shape it is: ${a14(name)} can be any colour.`],
+  return textQ(level, `Why is this shape not ${a14(name)}?`, "It is open", shuffled(rnd, [["It is turned", `Turning never changes a shape: a turned ${name} is still ${a14(name)}.`], [`It is ${COL14[c]}`, `Color never changes what shape it is: ${a14(name)} can be any color.`],
     ["It is small", `Size never changes a shape: a small ${name} is still ${a14(name)}.`], ["It is big", `Size never changes a shape: a big ${name} is still ${a14(name)}.`]]),
   `It is open. Its ends do not meet; ${a14(name)} is closed: all its sides meet.`, { pic: geo14({ pts: p, open: true }, c) });
 }
@@ -278,12 +278,12 @@ function twoTwoQ14(rnd: Rnd, level: Level): Question {
   return pickShape14(rnd, level, "Which shape has 2 long sides and 2 short sides?", { pts: any14(rnd, SH14.filter(twoTwo14)) }, "2 sides are long and 2 sides are short: count the dots along each side.",
     some14(rnd, SH14.filter((p) => sides14(p) <= 4 && !twoTwo14(p)), 3).map((p): [S14, string] => [{ pts: p }, sides14(p) !== 4 ? `It has ${sides14(p)} sides, not 4.` : equal14(p) ? "All 4 of its sides are the same length." : "Its sides are not 2 long and 2 short: count the dots along each side."]));
 }
-const FAKE14 = (c: number): string[][] => [[`It is ${COL14[c]}`, "Colour never makes a shape: any shape can be any colour."], ["It is big", "Size never makes a shape: a small one is the same shape."], ["It is turned", "Turning never changes a shape: count its sides."]];
+const FAKE14 = (c: number): string[][] => [[`It is ${COL14[c]}`, "Color never makes a shape: any shape can be any color."], ["It is big", "Size never makes a shape: a small one is the same shape."], ["It is turned", "Turning never changes a shape: count its sides."]];
 /** "Why is this shape a hexagon?" */
 function whyIs14(rnd: Rnd, level: Level, name: string): Question {
   const p = any14(rnd, SH14.filter((q) => name14(q) === name)), n = NSIDES14[name], c = int(rnd, 0, 5), m = pick(rnd, [n - 1, n + 1]);
   return textQ(level, `Why is this shape ${a14(name)}?`, `It has ${n} sides`, shuffled(rnd, [...FAKE14(c), [`It has ${m} sides`, `Count again: it has ${n} sides, not ${m}.`]]),
-    `It has ${n} sides. Any closed shape with ${n} straight sides is ${a14(name)}, whatever its colour, size or turn.`, { pic: geo14({ pts: p }, c) });
+    `It has ${n} sides. Any closed shape with ${n} straight sides is ${a14(name)}, whatever its color, size or turn.`, { pic: geo14({ pts: p }, c) });
 }
 /** "Tao says this shape is a square. Why is Tao wrong?" (it is open; its sides are not equal; it has 7 sides). */
 function whyNot14(rnd: Rnd, level: Level, kind: "open" | "unequal" | "count"): Question {
@@ -565,12 +565,12 @@ function faceOf14(rnd: Rnd, level: Level, mode: "both" | "but not"): Question {
   return textQ(level, q, r, shuffled(rnd, ws), `${r}. ${q.includes("cylinder and a cone") ? "A cylinder has 2 circle faces and a cone has 1." : q.includes("cube and a pyramid") ? "A cube's faces are squares, and a pyramid stands on a square." : q.includes("pyramid but") ? "A pyramid has 4 triangle faces; a cube has only squares." : "A cylinder has 2 circle faces; a pyramid has a square and triangles."}`);
 }
 const EVERY3_14: Partial<Record<SolidKind, [string, string[][]]>> = {
-  sphere: ["It has no flat faces and no vertices.", [["It is a ball you can bounce.", "A marble or an orange is a sphere too: what makes a sphere is its shape."], ["It is as big as an orange.", "A sphere can be any size."], ["It has 1 flat face.", "A sphere has no flat face at all."], ["It is red.", "A sphere can be any colour."]]],
-  cube: ["It has 6 flat faces that are squares.", [["It has dots on its faces.", "Only a dice has dots: a cube is any shape with 6 square faces."], ["It is small enough to hold.", "A cube can be any size."], ["It has 6 rectangle faces, some long.", "A cube's faces are all squares, the same size."], ["It is blue.", "A cube can be any colour."]]],
-  cylinder: ["It has 2 flat faces that are circles.", [["It stands up on one end.", "A cylinder can lie on its side and is still a cylinder."], ["It is taller than it is wide.", "A cylinder can be short and wide, like a coin."], ["It has 1 flat face.", "A cylinder has 2 flat faces, one at each end."], ["It is green.", "A cylinder can be any colour."]]],
-  cone: ["It has 1 flat face, a circle, and a point.", [["Its point is at the top.", "Turned over, its point is at the bottom: it is still a cone."], ["It holds ice cream.", "A party hat and a traffic cone are cones too."], ["It has 2 flat faces.", "A cone has only 1 flat face."], ["It is orange.", "A cone can be any colour."]]],
-  box: ["It has 6 flat faces, 8 vertices and 12 edges.", [["It is long and flat, like a book.", "A rectangular prism can stand tall, like a cereal box."], ["All its faces are the same size.", "Some faces of a rectangular prism are long, some short."], ["It has 5 flat faces.", "A rectangular prism has 6 flat faces."], ["It is yellow.", "A rectangular prism can be any colour."]]],
-  pyramid: ["It has a square face and 4 triangle faces.", [["Its point is at the top.", "Turned over, it is still a pyramid."], ["It is as big as a house.", "A pyramid can be any size."], ["It has 4 flat faces.", "A pyramid has 5 flat faces: 4 triangles and a square."], ["It is pink.", "A pyramid can be any colour."]]],
+  sphere: ["It has no flat faces and no vertices.", [["It is a ball you can bounce.", "A marble or an orange is a sphere too: what makes a sphere is its shape."], ["It is as big as an orange.", "A sphere can be any size."], ["It has 1 flat face.", "A sphere has no flat face at all."], ["It is red.", "A sphere can be any color."]]],
+  cube: ["It has 6 flat faces that are squares.", [["It has dots on its faces.", "Only a dice has dots: a cube is any shape with 6 square faces."], ["It is small enough to hold.", "A cube can be any size."], ["It has 6 rectangle faces, some long.", "A cube's faces are all squares, the same size."], ["It is blue.", "A cube can be any color."]]],
+  cylinder: ["It has 2 flat faces that are circles.", [["It stands up on one end.", "A cylinder can lie on its side and is still a cylinder."], ["It is taller than it is wide.", "A cylinder can be short and wide, like a coin."], ["It has 1 flat face.", "A cylinder has 2 flat faces, one at each end."], ["It is green.", "A cylinder can be any color."]]],
+  cone: ["It has 1 flat face, a circle, and a point.", [["Its point is at the top.", "Turned over, its point is at the bottom: it is still a cone."], ["It holds ice cream.", "A party hat and a traffic cone are cones too."], ["It has 2 flat faces.", "A cone has only 1 flat face."], ["It is orange.", "A cone can be any color."]]],
+  box: ["It has 6 flat faces, 8 vertices and 12 edges.", [["It is long and flat, like a book.", "A rectangular prism can stand tall, like a cereal box."], ["All its faces are the same size.", "Some faces of a rectangular prism are long, some short."], ["It has 5 flat faces.", "A rectangular prism has 6 flat faces."], ["It is yellow.", "A rectangular prism can be any color."]]],
+  pyramid: ["It has a square face and 4 triangle faces.", [["Its point is at the top.", "Turned over, it is still a pyramid."], ["It is as big as a house.", "A pyramid can be any size."], ["It has 4 flat faces.", "A pyramid has 5 flat faces: 4 triangles and a square."], ["It is pink.", "A pyramid can be any color."]]],
 };
 /** "Which is true about every cylinder?" */
 function every3_14(rnd: Rnd, level: Level, s: SolidKind): Question {
@@ -723,7 +723,7 @@ const T14 = {
   world3b: (rnd: Rnd): Question[] => [want14(rnd, "easy", "both"), cntShelf14(rnd, "easy", true, "roll", 3), facesThings14(rnd, "medium", 2), want14(rnd, "medium", pick(rnd, ["stack", "roll"] as const)), cntShelf14(rnd, "hard", true, "stack", 4), facesThings14(rnd, "hard", 3)],
 };
 
-const DEF14: IntroPart = { heading: "What makes a shape", text: "A shape is named by its sides and corners: a triangle has 3 straight sides, a pentagon 5, a hexagon 6, an octagon 8. A square has 4 equal sides and 4 square corners; a rectangle has 4 sides and 4 square corners. Colour, size and turning never change a shape." };
+const DEF14: IntroPart = { heading: "What makes a shape", text: "A shape is named by its sides and corners: a triangle has 3 straight sides, a pentagon 5, a hexagon 6, an octagon 8. A square has 4 equal sides and 4 square corners; a rectangle has 4 sides and 4 square corners. Color, size and turning never change a shape." };
 const DOTS14: IntroPart = { heading: "Dot paper", text: "The shapes are drawn on dots. A side goes from one corner to the next; a vertex is a corner where two sides meet. A closed shape has as many vertices as sides. Count each one once: mark where you start." };
 const SQC14: IntroPart = { heading: "Square corners", text: "A square corner fits the corner of a page exactly. Some corners are wider, some narrower: they are not square corners. A corner pushed inward does not count." };
 const PIECE14: IntroPart = { heading: "Pieces", text: "Small shapes put together make a bigger shape. Look at its outside edge to name it. Pattern blocks all have sides of the same length: 2 triangles make a rhombus (a diamond), 3 triangles a trapezoid, 6 triangles a hexagon." };
@@ -738,7 +738,7 @@ const I14 = {
   sort: [DOTS14, { heading: "Sorting rules", text: "A sorting rule says what every shape of a group has: 3 sides, 4 sides, 5 sides, 6 sides, or equal sides (all its sides the same length). To find the shape that does not belong, find what the other three share." }, ex("A ball, an orange and a marble are round; a book **does not belong**.")],
   sqCorners: [SQC14, DOTS14, ex("A sheet of paper has **4** square corners; a slice of pizza has none.")],
   equal: [{ heading: "Equal sides", text: "Sides are equal when they are the same length. On dot paper, count the spaces between the dots along each side; a slanted side is compared with other slanted sides. A unit is one space. A square: 4 equal sides and 4 square corners. A rectangle: 4 square corners, its sides 2 long and 2 short (or all equal: a square). A diamond: 4 equal sides, no square corner." }, ex("A door is a long rectangle: **2 long sides and 2 short sides**.")],
-  explain: [DEF14, { heading: "A good reason", text: "To explain a shape's name, say what makes it: the number of sides, closed, equal sides, square corners. Colour, size or turning is never a reason. A shape is not a square when it is open, has another number of sides, or its sides are not equal." }, ex("This is a triangle **because it is closed with 3 straight sides**, not because it is red.")],
+  explain: [DEF14, { heading: "A good reason", text: "To explain a shape's name, say what makes it: the number of sides, closed, equal sides, square corners. Color, size or turning is never a reason. A shape is not a square when it is open, has another number of sides, or its sides are not equal." }, ex("This is a triangle **because it is closed with 3 straight sides**, not because it is red.")],
   select: [DEF14, { heading: "Odd-looking shapes", text: "A hexagon does not have to look like a honeycomb cell: any closed shape with 6 straight sides is a hexagon, even long or with a corner pushed in. An open shape is not a triangle or any named shape." }, ex("A nut with 6 sides and a long 6-sided sign are both **hexagons**.")],
   squares: [{ heading: "Squares are rectangles", text: "A rectangle has 4 sides and 4 square corners. A square has that too, and its 4 sides are equal: every square is a rectangle, but only some rectangles are squares. A square standing on a corner is still a square; a diamond is not, its corners are not square corners." }, ex("A chess board is a square, so it is **a rectangle too**.")],
   name: [DEF14, { heading: "Riddles and straws", text: "A riddle tells what a shape has: find the shape that has all of it. A triangle has 3 sides, so a shape with 1 more side has 4. Each straw makes one side: count the sides of each shape to know the straws." }, ex("A shape with twice as many sides as a triangle has 6: **a hexagon**.")],
@@ -748,9 +748,9 @@ const I14 = {
   vef: [SOL14, VEF14I, ex("A shoe box has 6 faces and 8 vertices: **14** in all.")],
   vefCompare: [VEF14I, { heading: "Comparing", text: "A cylinder has 2 flat faces and a cone 1; a sphere has none. To find how many more, take the smaller number from the bigger. A cube and a rectangular prism have the same numbers." }, ex("A dice has 6 faces and a can 2 flat faces: the dice has **4** more.")],
   name3: [SOL14, { heading: "Turned", text: "A cylinder lying on its side is still a cylinder; a cone with its point down is still a cone; a rectangular prism standing on its end is still a rectangular prism. Name a solid by its faces, not by how it stands." }, ex("An ice cream cone has its point down, and it is still **a cone**.")],
-  select3: [SOL14, { heading: "Find them all", text: "Look at each solid's faces: two circles is a cylinder, one circle and a point is a cone, all squares is a cube. Turned or of another colour, it is the same shape. Things around us have these shapes too." }, ex("A can lying down is **a cylinder**.")],
+  select3: [SOL14, { heading: "Find them all", text: "Look at each solid's faces: two circles is a cylinder, one circle and a point is a cone, all squares is a cube. Turned or of another color, it is the same shape. Things around us have these shapes too." }, ex("A can lying down is **a cylinder**.")],
   faces3: [SOL14, { heading: "Tracing faces", text: "Trace each flat face of a solid on paper: a cube gives 6 squares, a cylinder 2 circles, a cone 1 circle, a pyramid 1 square and 4 triangles, a rectangular prism 6 rectangles." }, ex("A tent shaped like a pyramid traced gives **1 square and 4 triangles**.")],
-  attr3: [SOL14, RS14, { heading: "Every one", text: "What is true of every cylinder is what makes it one: 2 circle faces. Its colour, size or how it stands can change." }],
+  attr3: [SOL14, RS14, { heading: "Every one", text: "What is true of every cylinder is what makes it one: 2 circle faces. Its color, size or how it stands can change." }],
   world3: [SOL14, { heading: "Things around us", text: "A ball and an orange are spheres; a dice and a gift box are cubes; a book and a cereal box are rectangular prisms; a can, a candle and a drum are cylinders; a party hat and a traffic cone are cones." }, RS14],
   compose3: [SOL14, { heading: "Building with solids", text: "Solid shapes put together make new shapes: a cone on a cylinder makes a rocket, a pyramid on a cube a house. Cubes side by side make a rectangular prism. Count the small cubes row by row; a cube hidden at the back counts too." }, ex("A snowman is 2 spheres, one on the other: **2** solid shapes.")],
   bigger3: [SOL14, { heading: "Bigger shapes", text: "Towers of cubes put side by side make a bigger rectangular prism: add the cubes of each tower. Two shapes alike have twice the cubes. The flat faces of a tower: add the flat faces of each shape." }, ex("3 towers of 2 cubes: 2, 4, 6, so **6** cubes.")],

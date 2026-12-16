@@ -25,7 +25,7 @@ Only text that disagreed with a decision **already recorded** was changed. No ru
 1. **Target B wording.** §11.3 says "better than the paper board on every excitement measure". The frozen long board has close finishes 10.2% against the paper's 10.3%. That is a tie: the 95% margin at 100,000 games is ±0.19 points. Every other measure is better. **Recommendation:** reword to "at least as good as the paper board on every excitement measure (within the measurement margin)". This is how I-5 was judged, and both boards pass.
 2. **Two plan items the GCD does not contain.** The GCD says "anything not written here is not built".
    - **Computer players** (Plan Step 6, optional). **Recommendation:** add them to the GCD as the measured "simple" player: Main Road always, Bonus card used on its own next punishment. Their play is the one the simulator measured, so fairness is proven for them.
-   - **Read-aloud** (Plan Step 5). C3 forbids numbers read aloud. **Recommendation:** drop read-aloud, and keep the other accessibility items in §14 (colour + icon, big buttons, high contrast, reduced motion, no timers).
+   - **Read-aloud** (Plan Step 5). C3 forbids numbers read aloud. **Recommendation:** drop read-aloud, and keep the other accessibility items in §14 (color + icon, big buttons, high contrast, reduced motion, no timers).
 3. **Freeze.** With the answers above written in, mark the GCD **FROZEN** (version 2, 14 Oct 2026) and start coding?
 
 ## I-7.2 Freeze ✅ (owner, 14 Oct 2026)

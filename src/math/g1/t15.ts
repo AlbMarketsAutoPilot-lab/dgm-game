@@ -2,7 +2,7 @@
 // ==== Topic 15: Equal Shares of Circles and Rectangles (owner, 3 Dec 2026). Kindergarten has no equal shares. Grade 1
 // (Common Core 1.G.A.3): circles and rectangles cut into 2 or 4 parts, equal or not; halves, fourths and quarters; the
 // whole as 2 halves or 4 fourths; more equal parts make smaller parts; halves and fourths of one shape cut in different
-// ways are the same size, whatever their shape; sharing stories modelled with the parts ====
+// ways are the same size, whatever their shape; sharing stories modeled with the parts ====
 import type { CountPic, Share, ShareLook } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
@@ -42,7 +42,7 @@ function ways15(form: Exclude<F15, "circle">, k: K15): Pt15[][][] {
   };
   return list[k];
 }
-/** The parts of a circle cut from its centre (the sizes of the parts in degrees). */
+/** The parts of a circle cut from its center (the sizes of the parts in degrees). */
 const SPANS15: Record<K15, number[][]> = { halves: [[180, 180]], fourths: [[90, 90, 90, 90]], uneq2: [[120, 240], [100, 260], [140, 220]], uneq4: [[60, 120, 90, 90], [45, 135, 45, 135], [70, 110, 70, 110], [50, 100, 90, 120]], thirds: [[120, 120, 120]], mix: [[180, 90, 90]] };
 const arcs15 = (a0: number, sp: number[]): [number, number][] => { let a = a0; return sp.map((x) => { const r: [number, number] = [a, a + x]; a += x; return r; }); };
 const key15 = (s: Share) => JSON.stringify(s.parts);
@@ -65,7 +65,7 @@ const OF15: Record<K15, string> = { halves: "2 equal parts", fourths: "4 equal p
 const NPARTS15: Record<K15, number> = { halves: 2, fourths: 4, thirds: 3, uneq2: 2, uneq4: 4, mix: 3 };
 const isEq15 = (k: K15) => k === "halves" || k === "fourths" || k === "thirds";
 const COL15 = ["blue", "green", "orange", "yellow", "pink", "purple"];
-/** A question whose answers are 4 shares (each of its own colour). */
+/** A question whose answers are 4 shares (each of its own color). */
 function pickShare15(rnd: Rnd, level: Level, question: string, right: Share, why: string, wrongs: [Share, string][], extra: Partial<Question> = {}): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]);
   const opt = (s: Share, i: number, ok: boolean, w: string): Opt => ({ label: `the ${COL15[cs[i]]} shape`, pic: share15(s, { c: cs[i] }), ok, why: w });

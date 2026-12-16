@@ -1,0 +1,150 @@
+{
+  "id": "g3-14.3.2",
+  "number": "14.3.2",
+  "name": "Time patterns",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Time patterns",
+      "text": "In a time pattern, the same time passes from one time to the next. Find the gap: take the minutes of one time from the minutes of the next. Add the gap to the last time to find the next one, and remember that the hour goes up after 60 minutes. For a missing time, add the gap to the time before it. From the 1st time to the 4th there are only 3 gaps."
+    },
+    {
+      "heading": "Example",
+      "text": "12:01, 12:14, 12:27: the gap is 13 minutes. The 5th time is 4 gaps of 13 after 12:01: 52 minutes later, 12:53."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bus stops at the gate at 5:03, 5:14, 5:25, 5:36, … When does the next bus stop there?",
+          "answer": "5:47",
+          "wrong": [
+            {
+              "option": "6:47",
+              "text": "The minutes stay under 60, so the hour does not change. Each time is 11 minutes after the one before. 5:36 and 11 minutes: 36 + 11 = 47, so 5:47."
+            },
+            {
+              "option": "5:48",
+              "text": "The times are 11 minutes apart, not 12. Each time is 11 minutes after the one before. 5:36 and 11 minutes: 36 + 11 = 47, so 5:47."
+            },
+            {
+              "option": "5:46",
+              "text": "The times are 11 minutes apart, not 10. Each time is 11 minutes after the one before. 5:36 and 11 minutes: 36 + 11 = 47, so 5:47."
+            }
+          ],
+          "right": "5:47. Each time is 11 minutes after the one before. 5:36 and 11 minutes: 36 + 11 = 47, so 5:47."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A dragon dance starts at 2:02, 2:13, 2:24, … How many minutes apart are the dances?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "22 minutes is from the first to the third. 2:13 is 11 minutes after 2:02, and so on: 13 − 2 = 11."
+            },
+            {
+              "option": "13",
+              "text": "13 is the minutes of the second time. 2:13 is 11 minutes after 2:02, and so on: 13 − 2 = 11."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too many. 2:13 is 11 minutes after 2:02, and so on: 13 − 2 = 11."
+            }
+          ],
+          "right": "11. 2:13 is 11 minutes after 2:02, and so on: 13 − 2 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The temple bell rings at 6:32, 6:40, 6:48, 6:56, … When does it ring next?",
+          "answer": "7:04",
+          "wrong": [
+            {
+              "option": "6:04",
+              "text": "The minutes go past 60, so the hour changes once. Each time is 8 minutes after the one before. 6:56 and 4 minutes is 7:00; 4 minutes more is 7:04."
+            },
+            {
+              "option": "8:04",
+              "text": "The hour changes only once. Each time is 8 minutes after the one before. 6:56 and 4 minutes is 7:00; 4 minutes more is 7:04."
+            },
+            {
+              "option": "7:05",
+              "text": "The times are 8 minutes apart, not 9. Each time is 8 minutes after the one before. 6:56 and 4 minutes is 7:00; 4 minutes more is 7:04."
+            }
+          ],
+          "right": "7:04. Each time is 8 minutes after the one before. 6:56 and 4 minutes is 7:00; 4 minutes more is 7:04."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The ferry leaves at 3:32, 3:40, 3:48, ___, 4:04. What time goes in the blank?",
+          "answer": "3:56",
+          "wrong": [
+            {
+              "option": "4:56",
+              "text": "The minutes stay under 60, so the hour does not change. The times are 8 minutes apart: 3:48 and 8 minutes: 48 + 8 = 56, so 3:56."
+            },
+            {
+              "option": "3:57",
+              "text": "The times are 8 minutes apart, not 9. The times are 8 minutes apart: 3:48 and 8 minutes: 48 + 8 = 56, so 3:56."
+            },
+            {
+              "option": "3:55",
+              "text": "The times are 8 minutes apart, not 7. The times are 8 minutes apart: 3:48 and 8 minutes: 48 + 8 = 56, so 3:56."
+            }
+          ],
+          "right": "3:56. The times are 8 minutes apart: 3:48 and 8 minutes: 48 + 8 = 56, so 3:56."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A train leaves at 6:16, 7:28, 8:40, … When does the next train leave?",
+          "answer": "9:52",
+          "wrong": [
+            {
+              "option": "8:52",
+              "text": "The trains are 1 hour 12 minutes apart, not 12 minutes. Each train leaves 1 hour 12 minutes after the one before. 8:40 and 1 hour is 9:40. 9:40 and 12 minutes: 40 + 12 = 52, so 9:52."
+            },
+            {
+              "option": "10:52",
+              "text": "Add only one hour. Each train leaves 1 hour 12 minutes after the one before. 8:40 and 1 hour is 9:40. 9:40 and 12 minutes: 40 + 12 = 52, so 9:52."
+            },
+            {
+              "option": "10:02",
+              "text": "Count the minutes again. Each train leaves 1 hour 12 minutes after the one before. 8:40 and 1 hour is 9:40. 9:40 and 12 minutes: 40 + 12 = 52, so 9:52."
+            }
+          ],
+          "right": "9:52. Each train leaves 1 hour 12 minutes after the one before. 8:40 and 1 hour is 9:40. 9:40 and 12 minutes: 40 + 12 = 52, so 9:52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The first puppet show starts at 7:34. A new show starts every 14 minutes. When does the 4th show start?",
+          "answer": "8:16",
+          "wrong": [
+            {
+              "option": "8:30",
+              "text": "That counts 4 waits; from the 1st to the 4th show there are 3. From the 1st show to the 4th there are 3 waits of 14 minutes: 3 × 14 = 42 minutes. 7:34 and 26 minutes is 8:00; 16 minutes more is 8:16."
+            },
+            {
+              "option": "8:02",
+              "text": "That is the 3rd show. From the 1st show to the 4th there are 3 waits of 14 minutes: 3 × 14 = 42 minutes. 7:34 and 26 minutes is 8:00; 16 minutes more is 8:16."
+            },
+            {
+              "option": "7:16",
+              "text": "The hour changes when the minutes pass 60. From the 1st show to the 4th there are 3 waits of 14 minutes: 3 × 14 = 42 minutes. 7:34 and 26 minutes is 8:00; 16 minutes more is 8:16."
+            }
+          ],
+          "right": "8:16. From the 1st show to the 4th there are 3 waits of 14 minutes: 3 × 14 = 42 minutes. 7:34 and 26 minutes is 8:00; 16 minutes more is 8:16."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "g3-9.3.1",
+  "number": "9.3.1",
+  "name": "Add three numbers up to three digits each",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add three or more numbers",
+      "text": "Line up all the numbers. Add the ones of every number; they may make one or two new tens: carry them all. Add the tens with the carried tens, then the hundreds. You may add in any order. For a missing addend, take the others from the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "1235, 2146 and 1318: ones 5, 6 and 8 make 19, write 9 and carry 1; tens 3, 4, 1 and 1 make 9; hundreds 2, 1, 3 make 6; thousands 4: 4699."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the three numbers: 245 + 242 + 85. What is the sum?",
+          "answer": "572",
+          "wrong": [
+            {
+              "option": "582",
+              "text": "One ten too many. Ones: 5 + 2 + 5 = 12: write 2, carry 1. Tens: 16 + 1 = 17: write 7, carry 1. Hundreds: 4 + 1 = 5. The sum is 572."
+            },
+            {
+              "option": "672",
+              "text": "One hundred too many. Ones: 5 + 2 + 5 = 12: write 2, carry 1. Tens: 16 + 1 = 17: write 7, carry 1. Hundreds: 4 + 1 = 5. The sum is 572."
+            },
+            {
+              "option": "573",
+              "text": "Too many by 1. Ones: 5 + 2 + 5 = 12: write 2, carry 1. Tens: 16 + 1 = 17: write 7, carry 1. Hundreds: 4 + 1 = 5. The sum is 572."
+            }
+          ],
+          "right": "572. Ones: 5 + 2 + 5 = 12: write 2, carry 1. Tens: 16 + 1 = 17: write 7, carry 1. Hundreds: 4 + 1 = 5. The sum is 572.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              245,
+              242,
+              85
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "161 + ___ + 118 = 465. What number goes in the blank?",
+          "answer": "186",
+          "wrong": [
+            {
+              "option": "176",
+              "text": "One ten too few. 161 + 118 = 279, and 465 − 279 = 186. Check: 161 + 186 + 118 = 465."
+            },
+            {
+              "option": "304",
+              "text": "118 must be taken away too. 161 + 118 = 279, and 465 − 279 = 186. Check: 161 + 186 + 118 = 465."
+            },
+            {
+              "option": "347",
+              "text": "161 must be taken away too. 161 + 118 = 279, and 465 − 279 = 186. Check: 161 + 186 + 118 = 465."
+            }
+          ],
+          "right": "186. 161 + 118 = 279, and 465 − 279 = 186. Check: 161 + 186 + 118 = 465.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add the three numbers: 398 + 242 + 252. What is the sum?",
+          "answer": "892",
+          "wrong": [
+            {
+              "option": "882",
+              "text": "The new ten from the ones was not carried. Ones: 8 + 2 + 2 = 12: write 2, carry 1. Tens: 18 + 1 = 19: write 9, carry 1. Hundreds: 7 + 1 = 8. The sum is 892."
+            },
+            {
+              "option": "902",
+              "text": "One ten too many. Ones: 8 + 2 + 2 = 12: write 2, carry 1. Tens: 18 + 1 = 19: write 9, carry 1. Hundreds: 7 + 1 = 8. The sum is 892."
+            },
+            {
+              "option": "992",
+              "text": "One hundred too many. Ones: 8 + 2 + 2 = 12: write 2, carry 1. Tens: 18 + 1 = 19: write 9, carry 1. Hundreds: 7 + 1 = 8. The sum is 892."
+            }
+          ],
+          "right": "892. Ones: 8 + 2 + 2 = 12: write 2, carry 1. Tens: 18 + 1 = 19: write 9, carry 1. Hundreds: 7 + 1 = 8. The sum is 892.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              398,
+              242,
+              252
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which three numbers have a sum of 560?",
+          "answer": "151 + 227 + 182",
+          "wrong": [
+            {
+              "option": "151 + 227 + 82",
+              "text": "151 + 227 + 82 = 460, not 560."
+            },
+            {
+              "option": "251 + 227 + 182",
+              "text": "251 + 227 + 182 = 660, not 560."
+            },
+            {
+              "option": "151 + 127 + 182",
+              "text": "151 + 127 + 182 = 460, not 560."
+            }
+          ],
+          "right": "151 + 227 + 182. Ones: 1 + 7 + 2 = 10: write 0, carry 1. Tens: 15 + 1 = 16: write 6, carry 1. Hundreds: 4 + 1 = 5. The sum is 560."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add the four numbers: 298 + 156 + 254 + 139. What is the sum?",
+          "answer": "847",
+          "wrong": [
+            {
+              "option": "857",
+              "text": "One ten too many. Ones: 8 + 6 + 4 + 9 = 27: write 7, carry 2. Tens: 22 + 2 = 24: write 4, carry 2. Hundreds: 6 + 2 = 8. The sum is 847."
+            },
+            {
+              "option": "947",
+              "text": "One hundred too many. Ones: 8 + 6 + 4 + 9 = 27: write 7, carry 2. Tens: 22 + 2 = 24: write 4, carry 2. Hundreds: 6 + 2 = 8. The sum is 847."
+            },
+            {
+              "option": "848",
+              "text": "Too many by 1. Ones: 8 + 6 + 4 + 9 = 27: write 7, carry 2. Tens: 22 + 2 = 24: write 4, carry 2. Hundreds: 6 + 2 = 8. The sum is 847."
+            }
+          ],
+          "right": "847. Ones: 8 + 6 + 4 + 9 = 27: write 7, carry 2. Tens: 22 + 2 = 24: write 4, carry 2. Hundreds: 6 + 2 = 8. The sum is 847.",
+          "shuffle": true,
+          "pic": {
+            "kind": "col",
+            "nums": [
+              298,
+              156,
+              254,
+              139
+            ],
+            "below": [
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "396 + ___ + 227 = 941. What number goes in the blank?",
+          "answer": "318",
+          "wrong": [
+            {
+              "option": "545",
+              "text": "227 must be taken away too. 396 + 227 = 623, and 941 − 623 = 318. Check: 396 + 318 + 227 = 941."
+            },
+            {
+              "option": "714",
+              "text": "396 must be taken away too. 396 + 227 = 623, and 941 − 623 = 318. Check: 396 + 318 + 227 = 941."
+            },
+            {
+              "option": "328",
+              "text": "One ten too many. 396 + 227 = 623, and 941 − 623 = 318. Check: 396 + 318 + 227 = 941."
+            }
+          ],
+          "right": "318. 396 + 227 = 623, and 941 − 623 = 318. Check: 396 + 318 + 227 = 941.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

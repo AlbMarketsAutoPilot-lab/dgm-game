@@ -1,0 +1,267 @@
+{
+  "id": "g3-14.1.4",
+  "number": "14.1.4",
+  "name": "Match analog and digital clocks",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Analog and digital clocks",
+      "text": "A digital clock writes the time with numbers: the hour, a colon, the minutes. A clock face shows the same time with hands. To go from the face to the numbers, read the hour from the short hand and count the minutes from the long hand. To go from the numbers to the face, find the number the long hand has passed (the minutes counted by fives) and the small marks after it; the short hand is between the hour and the next number."
+    },
+    {
+      "heading": "Example",
+      "text": "12:23 on a digital clock: the long hand is 3 small marks past the 4, and the short hand is between the 12 and the 1, close to the 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digital clock shows the same time as the clock face?",
+          "answer": "11:29",
+          "wrong": [
+            {
+              "option": "11:54",
+              "text": "The 5 on the clock means 25 minutes, not 50. The short hand has passed the 11, so the hour is 11. The long hand is 4 small marks past the 5: count by fives to 25, then 4 more, 29 minutes."
+            },
+            {
+              "option": "11:34",
+              "text": "That is one number too far: count by fives again. The short hand has passed the 11, so the hour is 11. The long hand is 4 small marks past the 5: count by fives to 25, then 4 more, 29 minutes."
+            },
+            {
+              "option": "11:24",
+              "text": "That is one number too few: count by fives again. The short hand has passed the 11, so the hour is 11. The long hand is 4 small marks past the 5: count by fives to 25, then 4 more, 29 minutes."
+            }
+          ],
+          "right": "11:29. The short hand has passed the 11, so the hour is 11. The long hand is 4 small marks past the 5: count by fives to 25, then 4 more, 29 minutes.",
+          "optionPics": {
+            "11:29": {
+              "kind": "digital",
+              "h": 11,
+              "m": 29
+            },
+            "11:54": {
+              "kind": "digital",
+              "h": 11,
+              "m": 54
+            },
+            "11:34": {
+              "kind": "digital",
+              "h": 11,
+              "m": 34
+            },
+            "11:24": {
+              "kind": "digital",
+              "h": 11,
+              "m": 24
+            }
+          },
+          "pic": {
+            "kind": "clock",
+            "hour": 11.483333333333333,
+            "minute": 29
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which clock face shows the same time as the digital clock?",
+          "answer": "5:29",
+          "wrong": [
+            {
+              "option": "5:34",
+              "text": "That clock shows 5:34. Its long hand is one number off."
+            },
+            {
+              "option": "6:29",
+              "text": "That clock shows 6:29. Its short hand has passed the 6, not the 5."
+            },
+            {
+              "option": "4:29",
+              "text": "That clock shows 4:29. Its short hand has passed only the 4."
+            }
+          ],
+          "right": "5:29. The short hand has passed the 5, so the hour is 5. The long hand is 4 small marks past the 5: count by fives to 25, then 4 more, 29 minutes.",
+          "optionPics": {
+            "5:29": {
+              "kind": "clock",
+              "hour": 5.483333333333333,
+              "minute": 29
+            },
+            "5:34": {
+              "kind": "clock",
+              "hour": 5.566666666666666,
+              "minute": 34
+            },
+            "6:29": {
+              "kind": "clock",
+              "hour": 6.483333333333333,
+              "minute": 29
+            },
+            "4:29": {
+              "kind": "clock",
+              "hour": 4.483333333333333,
+              "minute": 29
+            }
+          },
+          "pic": {
+            "kind": "digital",
+            "h": 5,
+            "m": 29
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which digital clock shows the same time as the clock face?",
+          "answer": "5:37",
+          "wrong": [
+            {
+              "option": "5:42",
+              "text": "That is one number too far: count by fives again. The short hand has passed the 5, so the hour is 5. The long hand is 2 small marks past the 7: count by fives to 35, then 2 more, 37 minutes."
+            },
+            {
+              "option": "5:32",
+              "text": "That is one number too few: count by fives again. The short hand has passed the 5, so the hour is 5. The long hand is 2 small marks past the 7: count by fives to 35, then 2 more, 37 minutes."
+            },
+            {
+              "option": "4:37",
+              "text": "The short hand has passed the 5, not only the 4. The short hand has passed the 5, so the hour is 5. The long hand is 2 small marks past the 7: count by fives to 35, then 2 more, 37 minutes."
+            }
+          ],
+          "right": "5:37. The short hand has passed the 5, so the hour is 5. The long hand is 2 small marks past the 7: count by fives to 35, then 2 more, 37 minutes.",
+          "optionPics": {
+            "5:37": {
+              "kind": "digital",
+              "h": 5,
+              "m": 37
+            },
+            "5:42": {
+              "kind": "digital",
+              "h": 5,
+              "m": 42
+            },
+            "5:32": {
+              "kind": "digital",
+              "h": 5,
+              "m": 32
+            },
+            "4:37": {
+              "kind": "digital",
+              "h": 4,
+              "m": 37
+            }
+          },
+          "pic": {
+            "kind": "clock",
+            "hour": 5.616666666666667,
+            "minute": 37
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which clock face shows the same time as the digital clock?",
+          "answer": "5:52",
+          "wrong": [
+            {
+              "option": "5:08",
+              "text": "That clock shows 5:08. Its long hand is 8 minutes past, on the other side."
+            },
+            {
+              "option": "6:52",
+              "text": "That clock shows 6:52. Its short hand has passed the 6, not the 5."
+            },
+            {
+              "option": "4:52",
+              "text": "That clock shows 4:52. Its short hand has passed only the 4."
+            }
+          ],
+          "right": "5:52. The short hand has passed the 5, so the hour is 5. The long hand is 2 small marks past the 10: count by fives to 50, then 2 more, 52 minutes.",
+          "optionPics": {
+            "5:52": {
+              "kind": "clock",
+              "hour": 5.866666666666667,
+              "minute": 52
+            },
+            "5:08": {
+              "kind": "clock",
+              "hour": 5.133333333333334,
+              "minute": 8
+            },
+            "6:52": {
+              "kind": "clock",
+              "hour": 6.866666666666667,
+              "minute": 52
+            },
+            "4:52": {
+              "kind": "clock",
+              "hour": 4.866666666666667,
+              "minute": 52
+            }
+          },
+          "pic": {
+            "kind": "digital",
+            "h": 5,
+            "m": 52
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On a clock face, where does the long hand point at this time?",
+          "answer": "3 small marks past the 5",
+          "wrong": [
+            {
+              "option": "3 small marks past the 6",
+              "text": "3 small marks past the 6 is 33 minutes. 28 minutes: count by fives to the 5 (25 minutes), then 3 small marks more."
+            },
+            {
+              "option": "2 small marks past the 5",
+              "text": "Count the small marks again. 28 minutes: count by fives to the 5 (25 minutes), then 3 small marks more."
+            },
+            {
+              "option": "3 small marks past the 4",
+              "text": "3 small marks past the 4 is 23 minutes. 28 minutes: count by fives to the 5 (25 minutes), then 3 small marks more."
+            }
+          ],
+          "right": "3 small marks past the 5. 28 minutes: count by fives to the 5 (25 minutes), then 3 small marks more.",
+          "pic": {
+            "kind": "digital",
+            "h": 9,
+            "m": 28
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On a clock face, where does the short hand point at this time?",
+          "answer": "Between the 9 and the 10, close to the 10",
+          "wrong": [
+            {
+              "option": "Between the 9 and the 10, close to the 9",
+              "text": "It moves slowly: At 9:44 the short hand has passed the 9 and moves toward the 10: only 16 minutes are left, so it is close to the 10."
+            },
+            {
+              "option": "Between the 8 and the 9, close to the 9",
+              "text": "The short hand has passed the 9. At 9:44 the short hand has passed the 9 and moves toward the 10: only 16 minutes are left, so it is close to the 10."
+            },
+            {
+              "option": "Between the 10 and the 11, close to the 10",
+              "text": "The short hand has not reached the 10. At 9:44 the short hand has passed the 9 and moves toward the 10: only 16 minutes are left, so it is close to the 10."
+            }
+          ],
+          "right": "Between the 9 and the 10, close to the 10. At 9:44 the short hand has passed the 9 and moves toward the 10: only 16 minutes are left, so it is close to the 10.",
+          "pic": {
+            "kind": "digital",
+            "h": 9,
+            "m": 44
+          }
+        }
+      ]
+    }
+  ]
+}

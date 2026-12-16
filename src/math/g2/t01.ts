@@ -6,7 +6,7 @@
 // a strategy chosen and checked, mistakes explained, patterns, fact families reasoned about, open number lines with jumps
 // of any size and bar diagrams; story sentences of their own ====
 import { cap, ex, type GkChapter, int, make, many, NAMES, type Opt, pick, pickOne, type Rnd, shuffled, six } from "../gk";
-import type { CountPic, CubeColour, Thing } from "../../render/art-count";
+import type { CountPic, CubeColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
 import { C, checked, E, eqQ, ev, fillIn, holds, type Kind, lv, M, nm, notSame1, OBJ, offW, open, orders, PICT, rowsPic, sides, single, solve, story, total, trueQ } from "./shared";
@@ -99,7 +99,7 @@ function morePic(rnd: Rnd, level: Level, ts: Thing[], ns: number[], c: number): 
   return textQ(level, `Then ${c} more ${nm(t, c)} come. Which equation tells how many there are now?`, right, wrong, `${right}. Add the rows, then the ${c} more.`, { pic: rowsPic(ts, ns) });
 }
 const things = (rnd: Rnd, k: number) => shuffled(rnd, PICT).slice(0, k);
-const cubes3 = (ns: number[]): CountPic => ({ kind: "cubes", towers: [ns.flatMap((n, i) => many(n, (["red", "blue", "yellow"] as CubeColour[])[i]))], across: true, slots: 10 });
+const cubes3 = (ns: number[]): CountPic => ({ kind: "cubes", towers: [ns.flatMap((n, i) => many(n, (["red", "blue", "yellow"] as CubeColor[])[i]))], across: true, slots: 10 });
 
 // ---- true and false with three and four numbers ----
 function trueAdd(rnd: Rnd, level: Level, k: number, both: boolean, notTrue = false): Question {
@@ -868,7 +868,7 @@ const T1 = {
 // ---- introductions (examples past every question: numbers above 20, so they never answer one) ----
 const ORDER: IntroPart = { heading: "Any order", text: "Numbers can be added in any order: the sum stays the same. With three or four numbers, add two that are easy first, like two that make 10 or a double, then add the rest." };
 const FACT10: IntroPart = { heading: "Facts to 10", text: "Know the pairs that make each number to 10 by heart. A fact helps with bigger numbers: if two ones make a sum, a ten and the same ones make that sum and ten more." };
-const MODEL: IntroPart = { heading: "Models and equations", text: "A model shows parts: rows of things, colours in a cube train, or jumps on a number line. An equation for it adds every part, and = says both sides are the same. The total can be written first or last." };
+const MODEL: IntroPart = { heading: "Models and equations", text: "A model shows parts: rows of things, colors in a cube train, or jumps on a number line. An equation for it adds every part, and = says both sides are the same. The total can be written first or last." };
 const RELATED: IntroPart = { heading: "Facts that help", text: "Change one number and the sum changes the same way: 1 more gives a sum 1 more, 2 less gives a sum 2 less. Give 1 from one number to the other and the sum stays the same." };
 const TRUE: IntroPart = { heading: "True or not?", text: "Work out each side of = from left to right. The equation is true only if both sides make the same number. With four numbers, add two at a time." };
 const JUMPS: IntroPart = { heading: "Open number lines", text: "An open number line shows only the stops. Jump to 10 first, then jump the rest. The jumps together are the number you add or take away; the last stop is the answer." };

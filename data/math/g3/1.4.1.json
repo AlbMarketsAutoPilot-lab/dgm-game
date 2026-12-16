@@ -1,0 +1,186 @@
+{
+  "id": "g3-1.4.1",
+  "number": "1.4.1",
+  "name": "Divide by counting equal groups",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Sharing equally",
+      "text": "Division shares a whole into equal groups. 132 ÷ 12 means 132 shared into 12 equal groups: how many in each? Check with multiplication: 12 × 11 = 132. Fewer groups means more in each group. Two steps: find the whole first, then share it."
+    },
+    {
+      "heading": "Example",
+      "text": "132 mooncakes on 12 trays, the same on each: 12 × 11 = 132, so **11 on each tray**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The trays share 24 mooncakes equally. How many mooncakes does each tray get?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is the number of trays. 24 shared on 3 trays: 8 on each, because 3 × 8 = 24."
+            },
+            {
+              "option": "7",
+              "text": "24 shared on 3 trays: 8 on each, because 3 × 8 = 24."
+            },
+            {
+              "option": "6",
+              "text": "Too few by 2. 24 shared on 3 trays: 8 on each, because 3 × 8 = 24."
+            }
+          ],
+          "right": "8. 24 shared on 3 trays: 8 on each, because 3 × 8 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 42 ÷ 6? Count the dots on one tray.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is the number of trays. 42 ÷ 6 shares 42 into 6 equal groups: 7 in each, because 6 × 7 = 42."
+            },
+            {
+              "option": "36",
+              "text": "÷ is not −. 42 ÷ 6 shares 42 into 6 equal groups: 7 in each, because 6 × 7 = 42."
+            },
+            {
+              "option": "8",
+              "text": "42 ÷ 6 shares 42 into 6 equal groups: 7 in each, because 6 × 7 = 42."
+            }
+          ],
+          "right": "7. 42 ÷ 6 shares 42 into 6 equal groups: 7 in each, because 6 × 7 = 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "72 ÷ 8 = 9. Which multiplication checks it?",
+          "answer": "8 × 9 = 72",
+          "wrong": [
+            {
+              "option": "8 × 72 = 576",
+              "text": "72 is the whole, not a group. 72 ÷ 8 = 9 means 8 groups of 9 make 72: 8 × 9 = 72."
+            },
+            {
+              "option": "9 × 9 = 81",
+              "text": "That is 9 groups, not 8. 72 ÷ 8 = 9 means 8 groups of 9 make 72: 8 × 9 = 72."
+            },
+            {
+              "option": "8 × 10 = 80",
+              "text": "It does not make 72. 72 ÷ 8 = 9 means 8 groups of 9 make 72: 8 × 9 = 72."
+            }
+          ],
+          "right": "8 × 9 = 72. 72 ÷ 8 = 9 means 8 groups of 9 make 72: 8 × 9 = 72."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The trays share 30 coins equally. Then 10 more coins are shared equally on the same trays. How many coins are on each tray now?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is before the 10 more. 30 + 10 = 40, shared on 5 trays: 8 each, because 5 × 8 = 40."
+            },
+            {
+              "option": "7",
+              "text": "Too few by 1. 30 + 10 = 40, shared on 5 trays: 8 each, because 5 × 8 = 40."
+            },
+            {
+              "option": "16",
+              "text": "The 10 are shared on 5 trays, not put on one. 30 + 10 = 40, shared on 5 trays: 8 each, because 5 × 8 = 40."
+            }
+          ],
+          "right": "8. 30 + 10 = 40, shared on 5 trays: 8 each, because 5 × 8 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "coin",
+            "sizes": [
+              6,
+              6,
+              6,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "30 stars are shared equally on 5 trays, or on 10 trays. How many more stars does each tray get with 5 trays than with 10 trays?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. 30 ÷ 5 = 6 and 30 ÷ 10 = 3: 6 − 3 = 3. Fewer trays, more on each."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 30 ÷ 5 = 6 and 30 ÷ 10 = 3: 6 − 3 = 3. Fewer trays, more on each."
+            },
+            {
+              "option": "5",
+              "text": "Compare what one tray gets, not the trays. 30 ÷ 5 = 6 and 30 ÷ 10 = 3: 6 − 3 = 3. Fewer trays, more on each."
+            }
+          ],
+          "right": "3. 30 ÷ 5 = 6 and 30 ÷ 10 = 3: 6 − 3 = 3. Fewer trays, more on each.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 6 trays with 5 coins on each. All the coins are shared again, equally, on 3 trays. How many coins are on each tray now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is before they are shared again. 6 × 5 = 30 in all. 30 ÷ 3 = 10, because 3 × 10 = 30."
+            },
+            {
+              "option": "3",
+              "text": "3 is the number of trays. 6 × 5 = 30 in all. 30 ÷ 3 = 10, because 3 × 10 = 30."
+            },
+            {
+              "option": "30",
+              "text": "That is all of them; share them on 3 trays. 6 × 5 = 30 in all. 30 ÷ 3 = 10, because 3 × 10 = 30."
+            }
+          ],
+          "right": "10. 6 × 5 = 30 in all. 30 ÷ 3 = 10, because 3 × 10 = 30.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

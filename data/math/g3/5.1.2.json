@@ -1,0 +1,154 @@
+{
+  "id": "g3-5.1.2",
+  "number": "5.1.2",
+  "name": "Multiply by 2, 4, 6, 8 and 10",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplying by 2, 4, 6, 8 and 10",
+      "text": "Products of 2, 4, 6, 8 and 10 are always even. 4 × a number is double 2 × the number, and 8 × the number is double again. 6 × a number is double 3 × the number. 10 × a number has a 0 after it, and 8 × the number is 2 groups fewer. Boxes of the same size can be put together: count the boxes, then multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "12 × 2 = 24, so 12 × 4 = 48 and 12 × 8 = 96. 12 × 10 = 120, and 2 groups of 12 fewer is 12 × 8 = 96."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 × 8 = 16. Double it to find 4 × 8. What is 4 × 8?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Double the product; do not add 2. 4 × 8 is double 2 × 8: 16 and 16 make 32."
+            },
+            {
+              "option": "24",
+              "text": "That is 3 × 8. 4 × 8 is double 2 × 8: 16 and 16 make 32."
+            },
+            {
+              "option": "40",
+              "text": "That is 5 × 8. 4 × 8 is double 2 × 8: 16 and 16 make 32."
+            }
+          ],
+          "right": "32. 4 × 8 is double 2 × 8: 16 and 16 make 32.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10 × 3 = 30. Take away 2 groups of 3 to find 8 × 3. What is 8 × 3?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That takes away 3 groups. 8 groups of 3 are 2 groups fewer than 10 groups: 30 take away 6 is 24."
+            },
+            {
+              "option": "22",
+              "text": "Take away 2 groups of 3, not 8. 8 groups of 3 are 2 groups fewer than 10 groups: 30 take away 6 is 24."
+            },
+            {
+              "option": "28",
+              "text": "Take away 2 groups of 3, not 2. 8 groups of 3 are 2 groups fewer than 10 groups: 30 take away 6 is 24."
+            }
+          ],
+          "right": "24. 8 groups of 3 are 2 groups fewer than 10 groups: 30 take away 6 is 24.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 × 8 = 16. Double it, then double again, to find 8 × 8. What is 8 × 8?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "That is one doubling: 4 × 8. 2 × 8 = 16; doubled, 4 × 8 = 32; doubled again, 8 × 8 = 64."
+            },
+            {
+              "option": "72",
+              "text": "That is 9 × 8. 2 × 8 = 16; doubled, 4 × 8 = 32; doubled again, 8 × 8 = 64."
+            },
+            {
+              "option": "65",
+              "text": "Too many by 1. 2 × 8 = 16; doubled, 4 × 8 = 32; doubled again, 8 × 8 = 64."
+            }
+          ],
+          "right": "64. 2 × 8 = 16; doubled, 4 × 8 = 32; doubled again, 8 × 8 = 64.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows a way to find 8 × 10?",
+          "answer": "4 × 10 + 4 × 10",
+          "wrong": [
+            {
+              "option": "4 × 10 + 4",
+              "text": "Add 4 groups of 10, not 4. 8 groups of 10 are 4 groups and 4 groups: 4 × 10 + 4 × 10 = 80."
+            },
+            {
+              "option": "3 × 10 + 4 × 10",
+              "text": "That is only 7 groups. 8 groups of 10 are 4 groups and 4 groups: 4 × 10 + 4 × 10 = 80."
+            },
+            {
+              "option": "7 × 10 + 1",
+              "text": "Add one more group of 10, not 1. 8 groups of 10 are 4 groups and 4 groups: 4 × 10 + 4 × 10 = 80."
+            }
+          ],
+          "right": "4 × 10 + 4 × 10. 8 groups of 10 are 4 groups and 4 groups: 4 × 10 + 4 × 10 = 80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 2 boxes of 5 crayons and 8 more boxes of 5 crayons. How many crayons does Tao have?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Add 8 boxes of 5, not 8. 2 boxes and 8 boxes are 10 boxes: 10 × 5 = 50."
+            },
+            {
+              "option": "10",
+              "text": "Add the other boxes too. 2 boxes and 8 boxes are 10 boxes: 10 × 5 = 50."
+            },
+            {
+              "option": "15",
+              "text": "Multiply the boxes by 5. 2 boxes and 8 boxes are 10 boxes: 10 × 5 = 50."
+            }
+          ],
+          "right": "50. 2 boxes and 8 boxes are 10 boxes: 10 × 5 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is 10 × 8 than 4 × 8?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That counts the groups; each group is 8. 10 groups of 8 are 6 groups more than 4 groups: 6 × 8 = 48."
+            },
+            {
+              "option": "40",
+              "text": "That is 5 groups. 10 groups of 8 are 6 groups more than 4 groups: 6 × 8 = 48."
+            },
+            {
+              "option": "80",
+              "text": "Take away 4 × 8 too. 10 groups of 8 are 6 groups more than 4 groups: 6 × 8 = 48."
+            }
+          ],
+          "right": "48. 10 groups of 8 are 6 groups more than 4 groups: 6 × 8 = 48.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

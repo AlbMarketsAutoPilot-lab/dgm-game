@@ -90,7 +90,7 @@
 > nickname), and they count; a chapter taken again keeps its best result; the rating is the lanterns (Step M3).
 
 - **Independent of the game engine:** everything for quizzes is built apart from the engine (different logic).
-- **The quiz covers the whole game screen** (the board is hidden on both sides). It keeps the game's design and colours.
+- **The quiz covers the whole game screen** (the board is hidden on both sides). It keeps the game's design and colors.
   It looks like a **Jeopardy board** (squares like the game's board, in design only).
 - **Structure:** Topic / Lesson / Chapter, with strict numbering, e.g. Topic 1 "Understanding place value" → Lesson 1.1
   "Patterns with Exponents and Powers of Ten" → Chapters 1.1.1 "Evaluate powers of ten", 1.1.2 "Write powers of ten with
@@ -98,7 +98,7 @@
   "Understand Whole-Number Place Value" → 1.2.1 "Convert between standard and expanded form", and so on. **No person is
   ever served chapters out of their order.**
 - **Choosing:** each quiz first shows **4 chapters**: the next 4 not yet done, in course order. A chapter done in a game
-  is never offered again in games (it can be practised from the Records). Example, first quiz: 1.1.1–1.1.4; after doing
+  is never offered again in games (it can be practiced from the Records). Example, first quiz: 1.1.1–1.1.4; after doing
   1.1.2 the next quiz offers 1.1.1, 1.1.3, 1.1.4 and 1.2.1.
 - **A chapter has 6 questions:** 2 easy (1 point each), 2 medium (3 points each), 2 hard (6 points each); 20 points in
   all. The person picks them in any order. Each has **4 answer buttons**.
@@ -109,9 +109,9 @@
   points, and a line like "You got 12 points! You can see your points, gifts and ratings in the Records."
 - **Dismiss at any time** (a button): a warning first ("if you stop now you will not get the bonus"), with "Dismiss
   quiz" (back to the game, no bonus) and "Continue quiz". Unanswered questions count as wrong for the stars.
-- **The 15-second rule** (against tapping fast): no answer is accepted in the first 15 seconds of a question; an early tap
-  shows a note like "You are going too fast. Think a bit more." A correction cannot be closed in its first 15 seconds.
-  **No visible timer, no time limit, no auto-dismiss:** only the person closes anything. "Dismiss quiz" works at any
+- **No waiting** (owner, 16 Dec 2026, replaces the 15-second rule: "remove the 15 seconds wait between questions. my
+  approach in the future will be different not to force math in any way"): an answer is taken at once and a correction
+  closes at once. **No visible timer, no time limit, no auto-dismiss:** only the person closes anything. "Dismiss quiz" works at any
   time.
 - **The course by age:** Kindergarten to Grade 8 (age 10 → Grade 5, and so on); a person who finishes their grade goes
   on to the next grade's Topic 1. **Grown-ups get Grades 6–8, then Algebra 1** (owner, 29 Nov 2026: no Algebra 2, no
@@ -143,8 +143,8 @@
 - **Gifts:** token icons a nickname unlocks with math points (e.g. 100, 1000 points); the "Postcards" button becomes
   "Gifts". At first every icon is greyed with a line like "Earn math points to unlock icons" / "You need 100 math points
   to unlock this icon"; once unlocked: "Use this icon to play games if you want". A nickname can then play with it.
-- Proposed (M7): thresholds 50, 100, 250, 500, 1000, 2000 (a perfect chapter is 20 points); the seat's colour stays as
-  a ring around the icon, so two players with the same icon are still told apart and colour is never alone.
+- Proposed (M7): thresholds 50, 100, 250, 500, 1000, 2000 (a perfect chapter is 20 points); the seat's color stays as
+  a ring around the icon, so two players with the same icon are still told apart and color is never alone.
 
 ## 7. Transfer of math progress (M1 design, approved 29 Nov 2026)
 
@@ -160,7 +160,7 @@
 - **The QR code** carries everything (about 1 bit per question: even a whole course fits easily). **The short code**
   carries the nickname, age, total points, stars and how far in the course, e.g. `ED-10-K7P9-24M2`; after a short-code
   import the Details show the totals but not each chapter. A check letter catches typing mistakes.
-- To check in M8: a QR library usable under its licence and fully offline; whether the Android and Windows apps need a
+- To check in M8: a QR library usable under its license and fully offline; whether the Android and Windows apps need a
   camera permission; a privacy page row (owner approval).
 
 ## Plan (approved 29 Nov 2026)
@@ -280,7 +280,7 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
 - Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 start like
   grown-ups (Grades 6–8, then Algebra 1).
 - **Screen A (approved, word for word):** asked once on the device, after "How to play" and before the start screen,
-  in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveller: would you
+  in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveler: would you
   like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and
   receive Bonus cards, and to get the gift of each area. You can also say no now and turn it on later, during a game."
   (owner: "activate Math mode in the game", not "play with Math mode", so it never looks like another game); buttons
@@ -342,7 +342,7 @@ Built on branch `claude/math-M5`. Rules in GCD §8.2a (R6, R14, R16, R19, R20), 
 - **The area bonuses** (people only, the first entry by a plain roll, as R16): **Countryside** whatever you rolled counts
   as a 6: roll once more and move by that roll (a 6 keeps rolling; the square where it ends acts) · **Forest** while you
   stay in the Forest, nobody can bump you (a player landing on you shares the square) · **Mountains** your next roll
-  counts double · **Seaside** swap with the next traveller ahead if within ten squares, otherwise nothing (area bonuses
+  counts double · **Seaside** swap with the next traveler ahead if within ten squares, otherwise nothing (area bonuses
   never give a Bonus card) · **Big City** as soon as your turn ends, one more whole turn (same round). Home Town: none.
   "No" or a dismissed quiz: the area is entered without its bonus and is used up. The Mountains bonus can be lost when an
   event carries you into the Mountains (rules as they are, owner).
@@ -373,8 +373,8 @@ Built on branch `claude/math-M5`. Rules in GCD §8.2a (R6, R14, R16, R19, R20), 
 - **The announcements (word for word):** Countryside: "In the Countryside they say, "Even a sheet of paper is lighter
   when lifted together." The farmers lend you a hand: whatever you rolled, roll once more and walk on." · Forest:
   "Welcome to the Forest! As they say, "Deep roots do not fear the wind," and the forest keeps you safe: while you stay in
-  the Forest, no traveller can bump you back Home." (shortened by the owner to keep the 2-sentence rule) · Mountains:
-  unchanged · Seaside: "At the Seaside they say, "The waves behind push the waves ahead." If the next traveller ahead is
+  the Forest, no traveler can bump you back Home." (shortened by the owner to keep the 2-sentence rule) · Mountains:
+  unchanged · Seaside: "At the Seaside they say, "The waves behind push the waves ahead." If the next traveler ahead is
   within ten squares, you change places." · Big City: "In the Big City they say, "Strike while the iron is hot." As soon
   as your turn ends, you play one more whole turn: the city never stops, and neither do you."
 - **Notifications:** "{p} goes on without the Bonus card." · "{Area}: {p} goes on without the bonus." · "Countryside: {p}
@@ -382,7 +382,7 @@ Built on branch `claude/math-M5`. Rules in GCD §8.2a (R6, R14, R16, R19, R20), 
   in words: no number above 6 in texts) · "Big City: {p} plays one more turn after this one." · "{p} plays one more turn."
 - **How to play:** Bonus card page, added at the end: "**With Math mode**, a short quiz comes before each card you use or
   receive." Areas page: "The board has **6 areas**. The first time you enter a new area with your own roll, a short math
-  quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveller ahead, or one more
+  quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveler ahead, or one more
   turn. You are told which as you arrive. Computer players get no area bonus."
 - **Mr. Lin's panel** (approved): on small screens a small picture is tried before none at all, so a phone held upright
   shows no empty panel (all of his panels).
@@ -426,7 +426,7 @@ Quizzes, a game within the game.
 - **Every finished quiz counts** (points, lanterns, Gifts). **A chapter keeps its best result** (owner): a retry can raise
   it up to 20 points, never add more; a tie keeps the earlier one. A quiz stopped before its 6th answer keeps nothing.
 - **The same quiz screens everywhere:** the introduction first, "See the introduction" on the board and every question,
-  Mr. Lin's corrections, the 15-second rule. From the Quizzes page there is no "Choose a chapter".
+  Mr. Lin's corrections (the 15-second rule was removed on 16 Dec 2026: "No waiting", §4). From the Quizzes page there is no "Choose a chapter".
 - **The lantern rating** (owner, M3: lanterns instead of stars; round, like every lantern of the game): 5 of the game's
   round red paper lanterns (gold caps, ribs, tassel); each is 20% of the points of the chapters done, a half lantern
   (lit on its left half) 10%, rounded to the nearest half lantern (65% = 3½, 95% = 5). Lit: the candle glows and it sways;
@@ -453,7 +453,7 @@ Quizzes, a game within the game.
   "Previous grade" / "Next grade"; Kindergarten to Algebra 1); the rating card; "Each chapter with its 6 answers: ▲ right,
   ▼ wrong. A chapter taken again keeps its best result." (▲ / ▼ drawn as the game's marks); "Topic 1 · Place value",
   "Lesson 1.1 · Exponents and powers of ten", one card per chapter: done (points, the 6 answers as the tiles of "Quiz
-  complete!", "Try this chapter again"), open (the quiz board's 6 lanterns, "Practise this chapter", or "Coming soon"
+  complete!", "Try this chapter again"), open (the quiz board's 6 lanterns, "Practice this chapter", or "Coming soon"
   while it has no questions), locked (the lanterns pale and still, "Opens when the chapters before it are done."). A grade
   with no chapters yet: unlit lanterns and "Coming soon".
 - **A quiz from the Quizzes page:** stop warning "If you stop now, this quiz is not saved."; end title "Quiz complete!";
@@ -505,8 +505,8 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
   8,000 · *Legends:* Kitsune 8,250, Phoenix 8,500, Dragon 8,750, Griffin 9,000, Fenrir 9,250, Kraken 9,500, Unicorn 9,750 ·
   *Rank emblems:* Bronze Badge 1,000, Silver Badge 2,000, Gold Badge 3,000, Platinum Badge 5,000, Diamond Badge 7,500,
   Legend Crown 10,000. (Owner changes: Sneakers redrawn, Crystal became Diamonds, Pegasus became Fenrir.)
-- **A gift in the game (owner):** the icon inside a very slim frame in the seat's own shape and colour (Blue round, Red
-  flower, Green square, Yellow hexagon), so shape and colour are never lost; wherever the token shows. Only for a nickname
+- **A gift in the game (owner):** the icon inside a very slim frame in the seat's own shape and color (Blue round, Red
+  flower, Green square, Yellow hexagon), so shape and color are never lost; wherever the token shows. Only for a nickname
   picked in a game (Math mode on); robots keep their tokens; the engine does not change.
 - **Unlocking:** a gift is kept once unlocked. Every time a gift is unlocked: "Quiz complete!" adds "You unlocked a gift!
   Visit "Gifts" to see and use it." (two at once: "You unlocked 2 gifts! Visit "Gifts" to see and use them."); in the game,
@@ -517,7 +517,7 @@ privacy row and GCD §12's row. **`postcard.mp3` is kept** (owner): it plays whe
   games with one of their own icons instead of the token." · card "{nick}", "Rating: 73%", "Points: 44 of 60", "Gifts: 2 of
   6" · no nickname: "No gifts yet." / "Gifts belong to nicknames. Make a nickname in Math Quizzes and win math points to
   unlock gift icons." · one player: title "{nick}", "Points: 44 of 60 · Gifts: 2 of 6", "Your icon plays inside your seat's
-  colour, so every player is still told apart." · locked: "You need 100 math points to unlock this icon." · unlocked: "Use
+  color, so every player is still told apart." · locked: "You need 100 math points to unlock this icon." · unlocked: "Use
   this icon to play games if you want." and "Play with this icon" · chosen: "You play games with this icon." and "Play
   with my token".
 - **How players use it:** Gifts → their nickname → "See gifts" → "Play with this icon" on an unlocked icon (one at a time;
@@ -594,9 +594,9 @@ M1 design only, not part of version 2.0 unless the owner asks for it again.
    adding instead of subtracting, a part for the whole, off by one, tens and ones swapped); options are alike in form
    and length; none is absurd; nothing in the wording points to the answer; exactly one answer is defensible. Each
    correction names the mistake and shows the strategy.
-8. **Mixed practice [S6].** Each quiz mixes at least two kinds of question of the chapter's idea, so neighbouring
+8. **Mixed practice [S6].** Each quiz mixes at least two kinds of question of the chapter's idea, so neighboring
    questions need different steps; a quiz never asks the same question twice.
-9. **One idea per question, the chapter's idea.** Every question practises what the chapter's title says, and asks one
+9. **One idea per question, the chapter's idea.** Every question practices what the chapter's title says, and asks one
    thing.
 10. **Plain words for the reader.** Kindergarten is read aloud by a parent; from Grade 1 on children read: short
     sentences, one idea each, the same words in questions and corrections.
@@ -632,7 +632,7 @@ rules for M9:
   types, and a test that checks every question it can make (Step M3, M3b); a word or idea chapter gets 5 blocks of 6
   new problems, no generator (Content safety).
 - **Approval:** every text, word for word, before it goes into a file (the owner's rules); one chapter at a time.
-- **Everything else works as already built** (quizzes, points, lanterns, Gifts, the 15-second rule, best results).
+- **Everything else works as already built** (quizzes, points, lanterns, Gifts, best results; the 15-second rule was removed on 16 Dec 2026).
 - **Browser checks once per grade (owner, 3 Dec 2026).** The full browser checks (35, about 40 minutes) test the game
   itself (whole games, every screen at 22 sizes, the published build), not the chapters: they run once per grade,
   before its merge. Per Topic: the unit tests (the long question check on the new Topic only), plus phone-size
@@ -699,9 +699,48 @@ rules for M9:
   again. Grade 1 answer (owner, 3 Dec 2026, at Topic 12 "Measure Lengths"): generators, like Kindergarten.
   Grade 2 answer (owner, 3 Dec 2026, at Topic 1): word problems and the other idea chapters use generators, like
   Kindergarten and Grade 1 (Grade 2's own story sentences; only names, things and numbers change).
+  Grade 3 answer (owner, 11 Dec 2026, at Topic 6 "Connect Area to Multiplication and Addition"): generators, like the
+  grades below (Grade 3's own story sentences).
 
+
+### Owner's changes of 16 Dec 2026 (Grade 3 Topic 17 session)
+
+> Owner, 16 Dec 2026: "include in written md all changes we made including double measurements and us language (if
+> not done yet) so following sessions know what to do correctly". Each line names where it came from.
+
+- **Units: Metric and US** (owner, 11 Dec 2026; text approved in chat). Every question with a measurement unit has two
+  versions, Metric and US, each with its own whole numbers: never a conversion ("5 inches (12.7 cm)"), never both
+  systems in one question. Pairs: inch-centimeter; foot and yard-meter; mile-kilometer; cup, quart and gallon-milliliter
+  and liter; ounce and pound-gram and kilogram. Grade 3 liquid volume and mass are metric in Common Core; their US
+  version uses US units. The player chooses "Metric" (the default) or "US" on the quiz's introduction, and the choice
+  is kept on the device; there is no third choice. A chapter whose title names a unit keeps its title; its Metric
+  version uses the nearest metric step (a quarter inch becomes a half centimeter), noted in the chapter's record. The
+  tests work out every answer again in both systems. A changed Kindergarten question with a voice needs a new clip:
+  list the clips for the owner, who decides.
+  - Built (step 1, 16 Dec 2026): `src/math/units.ts` (saved as `dgm.units.v1`, listed in the privacy page); a chapter's
+    generator file gives its US version as `us: { intro, quiz }` (`GkChapter`), make-gk writes it into the chapter
+    file, `inUnits(ch, u)` in course.ts picks it, and the "Units: Metric | US" switch shows on the introduction only
+    when the chapter has a US version; switching rebuilds the quiz, and it is locked once a question is opened.
+  - Every new Topic with units is built with both systems from the start (Grade 4 on). The older Topics are converted
+    one at a time, each checked and committed on its own, newest grade first (Grade 3 from Topic 16 down, then Grades
+    2, 1 and Kindergarten); still to do. Grade 3 Topic 15 and Topic 17 have no units.
+- **US English in all written text** (owner, 16 Dec 2026: "as us language is more popular than uk language then i want
+  all written language in us. correct all parts that are in british language such as "Practise" to "Practice" and so
+  on ... (ignore changes in voice commands in kindergarten)"). Done on 16 Dec 2026 in the game, the chapters, the public
+  pages, the code and the docs: color, center, gray, neighbor, traveler, labeled, practice, license, favorite, and US
+  words (soccer, not football). Every new text is in US English. The Kindergarten voice clips are not changed: the two
+  questions voiced as "...by colour" now read "color" and keep their clips (the same sound; `say` names the clip).
+- **"Don't show this again", per game** (owner, 16 Dec 2026: "include a check mark "Dont show this again" in all bonus
+  activation through math mode popups inside game ... this will be per game basis not per device ... At the start of
+  each new game Bonus cards popups should be activated"). Mr. Lin's three invitations (use a Bonus card, receive one,
+  an area bonus) have the check mark; ticked with "Not now", they stop for the rest of that game (kept when the game is
+  saved and continued) and come back in every new game. Ticked with "Yes", Math mode turns on as before.
+- **Math Quizzes page** (owner, 16 Dec 2026, "Tap Quizzes agreed"): its line ends "Tap Quizzes to start learning Math."
+- **Grade 3 for everyone** (owner, 16 Dec 2026: "all visitors should be able to play grade 3 in web since grade 3 topic
+  17 was the last one and all grade 3 is finished"): merged to main after the end-of-grade checks. Next: Grade 4
+  Topic 1 in a new session, from `docs/prompts/MathMode_M9_G4.md`.
 
 ### Done in M9 (owner, 30 Nov 2026)
 
 Every Topic record (Kindergarten, Grade 1, Grade 2 and on) is in `docs/prompts/MathMode_done.md`; new records go
-there. A new session starts from `docs/prompts/MathMode_M9_G3.md` (the session card).
+there. A new session starts from `docs/prompts/MathMode_M9_G4.md` (the session card).

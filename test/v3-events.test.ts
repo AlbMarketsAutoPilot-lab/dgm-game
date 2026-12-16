@@ -63,7 +63,7 @@ describe("v3 events: the moments, in order", () => {
     const { ev } = oneTurn([2], [{ pos: 27, stuck: true, cards: 1 }], () => true);
     expect(ev.slice(0, 2)).toEqual([{ type: "cardUsed", player: 0, use: "tree" }, { type: "free", player: 0, where: "tree", by: "card" }]);
   });
-  it("a red square cancelled with the card: the square, then the card, nothing else", () => {
+  it("a red square canceled with the card: the square, then the card, nothing else", () => {
     const { ev } = oneTurn([1], [{ pos: 48, cards: 1 }], () => true);
     expect(ev.slice(3)).toEqual([{ type: "cardUsed", player: 0, use: "square" }]);
     expect(ev[2]).toMatchObject({ type: "square", square: 49 });

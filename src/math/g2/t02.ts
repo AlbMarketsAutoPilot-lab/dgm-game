@@ -137,7 +137,7 @@ function twoRows(rnd: Rnd, level: Level, n: number): Question {
   return numQ(level, `${who} puts ${n} ${w} in two equal rows. How many ${w} are in each row?`, h, shuffled(rnd, [h - 1, h + 1, h - 2, h + 2]).map((x) => [x, `Two rows of ${x} make ${x} + ${x} = ${2 * x}, not ${n}.`]), `${h}. ${h} + ${h} = ${n}.`);
 }
 /** "Kai has 7 red beads and 9 blue beads. Kai puts all of them in two equal rows. How many beads are in each row?" */
-function twoColours(rnd: Rnd, level: Level, a: number, b: number): Question {
+function twoColors(rnd: Rnd, level: Level, a: number, b: number): Question {
   const who = pick(rnd, NAMES), w = pick(rnd, BEADS), n = a + b, h = n / 2;
   return numQ(level, `${who} has ${a} red ${w} and ${b} blue ${w}. ${who} puts all of them in two equal rows. How many ${w} are in each row?`, h, shuffled(rnd, [
     [n, `${n} is all of them: ${a} + ${b} = ${n}. Two equal rows: ${h} + ${h}.`], [h + 1, `Two rows of ${h + 1} make ${2 * h + 2}, not ${n}.`], [h - 1, `Two rows of ${h - 1} make ${2 * h - 2}, not ${n}.`], [a, `${a} is only the red ${w}. In all ${a} + ${b} = ${n}: ${h} + ${h}.`]]), `${h}. ${a} + ${b} = ${n}, and ${n} = ${h} + ${h}.`);
@@ -418,7 +418,7 @@ const T2 = {
       case 1: return twoRows(rnd, level, 2 * int(rnd, 3, 6));
       case 2: return doublePlus1(rnd, level, 2 * int(rnd, 5, 8) + 1);
       case 3: return blankPar(rnd, level, int(rnd, 3, 9), pk(rnd));
-      case 4: { for (;;) { const a = int(rnd, 5, 11), b = int(rnd, 5, 11); if (a !== b && (a + b) % 2 === 0 && a + b <= 20) return twoColours(rnd, level, a, b); } }
+      case 4: { for (;;) { const a = int(rnd, 5, 11), b = int(rnd, 5, 11); if (a !== b && (a + b) % 2 === 0 && a + b <= 20) return twoColors(rnd, level, a, b); } }
       default: return ruleQ(rnd, level, int(rnd, 0, 3));
     }
   }),

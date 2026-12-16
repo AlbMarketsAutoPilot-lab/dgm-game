@@ -1,0 +1,227 @@
+{
+  "id": "g3-13.3.3",
+  "number": "13.3.3",
+  "name": "Graph and compare fractions with like denominators on number lines",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare on a number line: same bottom number",
+      "text": "On a number line from 0 to 1 cut into equal spaces, a fraction is that many spaces from 0. The farther right a point is, the greater the fraction. With the same bottom number, count the spaces: more spaces is greater."
+    },
+    {
+      "heading": "Example",
+      "text": "A line of tenths: 6/10 is 6 spaces from 0 and 9/10 is 9 spaces, farther right: **9/10 > 6/10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point A is at 1/6 and point B is at 3/6. Which comparison is true?",
+          "answer": "1/6 < 3/6",
+          "wrong": [
+            {
+              "option": "1/6 > 3/6",
+              "text": "The sign points the wrong way. 1/6 is 1 space from 0 and 3/6 is 3 spaces: farther right is greater."
+            },
+            {
+              "option": "1/6 = 3/6",
+              "text": "They are not the same size. 1/6 is 1 space from 0 and 3/6 is 3 spaces: farther right is greater."
+            },
+            {
+              "option": "3/6 < 1/6",
+              "text": "That says 3/6 is the less one. 1/6 is 1 space from 0 and 3/6 is 3 spaces: farther right is greater."
+            }
+          ],
+          "right": "1/6 < 3/6. 1/6 is 1 space from 0 and 3/6 is 3 spaces: farther right is greater.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "pts": [
+              [
+                1,
+                "A"
+              ],
+              [
+                3,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The red dot is at 6/8. Which point shows a fraction greater than 6/8?",
+          "answer": "Point D",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0, to the left of the dot. Farther right on the number line is greater: 7/8 > 6/8."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is at 2/8, to the left of the dot. Farther right on the number line is greater: 7/8 > 6/8."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at 4/8, to the left of the dot. Farther right on the number line is greater: 7/8 > 6/8."
+            }
+          ],
+          "right": "Point D. Farther right on the number line is greater: 7/8 > 6/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "dot": 6,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                2,
+                "B"
+              ],
+              [
+                4,
+                "C"
+              ],
+              [
+                7,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao graphs 1/6 and 3/6 on this number line. Which comparison is true?",
+          "answer": "1/6 < 3/6",
+          "wrong": [
+            {
+              "option": "1/6 > 3/6",
+              "text": "The sign points the wrong way. 3/6 is farther from 0. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "1/6 = 3/6",
+              "text": "They are not the same size. 3/6 is farther from 0. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            },
+            {
+              "option": "3/6 < 1/6",
+              "text": "That says 3/6 is the less one. 3/6 is farther from 0. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6."
+            }
+          ],
+          "right": "1/6 < 3/6. 3/6 is farther from 0. The parts are the same size (1/6), and 3 parts are more than 1: 3/6 > 1/6.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which of these fractions would be farthest from 0 on this number line?",
+          "answer": "5/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "4/6 is 4 spaces from 0; 5/6 is 5."
+            },
+            {
+              "option": "2/6",
+              "text": "2/6 is 2 spaces from 0; 5/6 is 5."
+            },
+            {
+              "option": "1/6",
+              "text": "1/6 is 1 space from 0; 5/6 is 5."
+            }
+          ],
+          "right": "5/6. 5/6 is 5 spaces from 0, the most.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which point is between 1/6 and 3/6?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is at 0. Between means right of 1/6 and left of 3/6: 2/6."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is at 1/6. Between means right of 1/6 and left of 3/6: 2/6."
+            },
+            {
+              "option": "Point D",
+              "text": "Point D is at 3/6. Between means right of 1/6 and left of 3/6: 2/6."
+            }
+          ],
+          "right": "Point C. Between means right of 1/6 and left of 3/6: 2/6.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 1,
+            "pts": [
+              [
+                0,
+                "A"
+              ],
+              [
+                1,
+                "B"
+              ],
+              [
+                2,
+                "C"
+              ],
+              [
+                3,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana graphs 2/8 and 6/8 on this number line. How many spaces of 1/8 is 6/8 to the right of 2/8?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. From 2/8 to 6/8 is 6 − 2 = 4 spaces."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. From 2/8 to 6/8 is 6 − 2 = 4 spaces."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. From 2/8 to 6/8 is 6 − 2 = 4 spaces."
+            }
+          ],
+          "right": "4. From 2/8 to 6/8 is 6 − 2 = 4 spaces.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1
+          }
+        }
+      ]
+    }
+  ]
+}

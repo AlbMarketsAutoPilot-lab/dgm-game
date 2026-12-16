@@ -1,0 +1,153 @@
+{
+  "id": "g3-9.7.2",
+  "number": "9.7.2",
+  "name": "Add and subtract three-digit numbers",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract to 1,000",
+      "text": "Look at the sign first: + means add, − means subtract. '245 more than' means add 245; '245 less than' means subtract 245. In a chain, work from left to right. To find the greatest, work each one out and compare."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 2368, add 1245 to get 3613, then take 1179 to get 2434."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add or subtract: 312 − 191 = ___. What number goes in the blank?",
+          "answer": "121",
+          "wrong": [
+            {
+              "option": "111",
+              "text": "One ten too few. Ones: 2 − 1 = 1. Tens: break a hundred, 11 − 9 = 2. Hundreds: 2 − 1 = 1. The difference is 121."
+            },
+            {
+              "option": "21",
+              "text": "One hundred too few. Ones: 2 − 1 = 1. Tens: break a hundred, 11 − 9 = 2. Hundreds: 2 − 1 = 1. The difference is 121."
+            },
+            {
+              "option": "503",
+              "text": "The sign is −: subtract. Ones: 2 − 1 = 1. Tens: break a hundred, 11 − 9 = 2. Hundreds: 2 − 1 = 1. The difference is 121."
+            }
+          ],
+          "right": "121. Ones: 2 − 1 = 1. Tens: break a hundred, 11 − 9 = 2. Hundreds: 2 − 1 = 1. The difference is 121.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is 519 less than 727?",
+          "answer": "208",
+          "wrong": [
+            {
+              "option": "212",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. \"Less than\" means subtract: 727 − 519 = 208."
+            },
+            {
+              "option": "218",
+              "text": "A ten was broken, but the tens were not made one less. \"Less than\" means subtract: 727 − 519 = 208."
+            },
+            {
+              "option": "209",
+              "text": "Too many by 1. \"Less than\" means subtract: 727 − 519 = 208."
+            }
+          ],
+          "right": "208. \"Less than\" means subtract: 727 − 519 = 208.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which has the greatest value?",
+          "answer": "694 + 137",
+          "wrong": [
+            {
+              "option": "418 − 238",
+              "text": "418 − 238 = 180, less than 831. 694 + 137 = 831, 656 + 147 = 803, 757 − 464 = 293, 418 − 238 = 180. The greatest is 831."
+            },
+            {
+              "option": "757 − 464",
+              "text": "757 − 464 = 293, less than 831. 694 + 137 = 831, 656 + 147 = 803, 757 − 464 = 293, 418 − 238 = 180. The greatest is 831."
+            },
+            {
+              "option": "656 + 147",
+              "text": "656 + 147 = 803, less than 831. 694 + 137 = 831, 656 + 147 = 803, 757 − 464 = 293, 418 − 238 = 180. The greatest is 831."
+            }
+          ],
+          "right": "694 + 137. 694 + 137 = 831, 656 + 147 = 803, 757 − 464 = 293, 418 − 238 = 180. The greatest is 831."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add or subtract: 865 − 796 = ___. What number goes in the blank?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "One ten too few. Ones: break a ten, 15 − 6 = 9. Tens: break a hundred, 15 − 9 = 6. Hundreds: 7 − 7 = 0. The difference is 69."
+            },
+            {
+              "option": "68",
+              "text": "Too few by 1. Ones: break a ten, 15 − 6 = 9. Tens: break a hundred, 15 − 9 = 6. Hundreds: 7 − 7 = 0. The difference is 69."
+            },
+            {
+              "option": "131",
+              "text": "The smaller digit was taken from the bigger one; break a ten or a hundred instead. Ones: break a ten, 15 − 6 = 9. Tens: break a hundred, 15 − 9 = 6. Hundreds: 7 − 7 = 0. The difference is 69."
+            }
+          ],
+          "right": "69. Ones: break a ten, 15 − 6 = 9. Tens: break a hundred, 15 − 9 = 6. Hundreds: 7 − 7 = 0. The difference is 69.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 558. Add 222, then subtract 481. Where do you end?",
+          "answer": "299",
+          "wrong": [
+            {
+              "option": "289",
+              "text": "One ten too few. 558 + 222 = 780, then 780 − 481 = 299."
+            },
+            {
+              "option": "780",
+              "text": "780 is after adding only. 558 + 222 = 780, then 780 − 481 = 299."
+            },
+            {
+              "option": "817",
+              "text": "Add 222 and subtract 481, not the other way. 558 + 222 = 780, then 780 − 481 = 299."
+            }
+          ],
+          "right": "299. 558 + 222 = 780, then 780 − 481 = 299.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the greatest value?",
+          "answer": "588 + 191",
+          "wrong": [
+            {
+              "option": "564 + 198",
+              "text": "564 + 198 = 762, less than 779. 564 + 198 = 762, 588 + 191 = 779, 727 − 569 = 158, 815 − 356 = 459. The greatest is 779."
+            },
+            {
+              "option": "727 − 569",
+              "text": "727 − 569 = 158, less than 779. 564 + 198 = 762, 588 + 191 = 779, 727 − 569 = 158, 815 − 356 = 459. The greatest is 779."
+            },
+            {
+              "option": "815 − 356",
+              "text": "815 − 356 = 459, less than 779. 564 + 198 = 762, 588 + 191 = 779, 727 − 569 = 158, 815 − 356 = 459. The greatest is 779."
+            }
+          ],
+          "right": "588 + 191. 564 + 198 = 762, 588 + 191 = 779, 727 − 569 = 158, 815 − 356 = 459. The greatest is 779."
+        }
+      ]
+    }
+  ]
+}

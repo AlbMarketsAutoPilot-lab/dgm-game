@@ -1,0 +1,238 @@
+{
+  "id": "g3-6.5.1",
+  "number": "6.5.1",
+  "name": "Find the area of a tiled rectangle using the distributive property",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area and the distributive property",
+      "text": "A rectangle can be split into two smaller rectangles with the same number of rows. The whole area is the two parts' areas put together: rows × the left part's side and rows × the right part's side. The two sides must make the whole side. To find a part's area from the whole, take the other part away. To find a part's side, divide its area by the rows."
+    },
+    {
+      "heading": "Example",
+      "text": "12 rows split into parts 6 and 7 wide: 12 × 6 = 72 and 12 × 7 = 84, so 12 × 13 = 156. If the whole is 156 and one part 72, the other is 84, and 84 ÷ 12 = 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rectangle is split into two parts. What is the area of the whole rectangle in square units?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is only the left part. The two parts together: 10 and 20 make 30, the same as 5 × 6."
+            },
+            {
+              "option": "20",
+              "text": "20 is only the right part. The two parts together: 10 and 20 make 30, the same as 5 × 6."
+            },
+            {
+              "option": "31",
+              "text": "Too many by 1. The two parts together: 10 and 20 make 30, the same as 5 × 6."
+            }
+          ],
+          "right": "30. The two parts together: 10 and 20 make 30, the same as 5 × 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 5,
+            "parts": [
+              2,
+              4
+            ],
+            "top": [
+              2,
+              4
+            ],
+            "side": 5,
+            "inner": [
+              10,
+              20
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows the area of the whole rectangle?",
+          "answer": "6 × 7 + 6 × 3",
+          "wrong": [
+            {
+              "option": "6 × 7 + 3",
+              "text": "The right part has 6 rows too. Each part has 6 rows: 6 × 7 on the left and 6 × 3 on the right, together 60."
+            },
+            {
+              "option": "6 × 7 + 6 × 7",
+              "text": "The right part is 3 wide, not 7. Each part has 6 rows: 6 × 7 on the left and 6 × 3 on the right, together 60."
+            },
+            {
+              "option": "6 + 7 + 3",
+              "text": "Adding the sides does not give the area. Each part has 6 rows: 6 × 7 on the left and 6 × 3 on the right, together 60."
+            }
+          ],
+          "right": "6 × 7 + 6 × 3. Each part has 6 rows: 6 × 7 on the left and 6 × 3 on the right, together 60.",
+          "pic": {
+            "kind": "area",
+            "rows": 6,
+            "parts": [
+              7,
+              3
+            ],
+            "top": [
+              7,
+              3
+            ],
+            "side": 6,
+            "inner": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area of the whole rectangle is 70 square units. What is the area of the part with the question mark?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "Too few by 1. The other part is 7 × 6 = 42, so this part is 7 × 4 = 28."
+            },
+            {
+              "option": "26",
+              "text": "Too few by 2. The other part is 7 × 6 = 42, so this part is 7 × 4 = 28."
+            },
+            {
+              "option": "70",
+              "text": "70 is the whole rectangle. The other part is 7 × 6 = 42, so this part is 7 × 4 = 28."
+            }
+          ],
+          "right": "28. The other part is 7 × 6 = 42, so this part is 7 × 4 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 7,
+            "parts": [
+              6,
+              4
+            ],
+            "top": [
+              6,
+              4
+            ],
+            "side": 7,
+            "inner": [
+              42,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 × 7 = 4 × 4 + 4 × ___. What number goes in the blank?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Too few by 1. The side of 7 is split into 4 and 3, so 4 × 7 = 4 × 4 + 4 × 3."
+            },
+            {
+              "option": "7",
+              "text": "7 is the whole side. The side of 7 is split into 4 and 3, so 4 × 7 = 4 × 4 + 4 × 3."
+            },
+            {
+              "option": "12",
+              "text": "12 is the area of the right part; the blank is its side. The side of 7 is split into 4 and 3, so 4 × 7 = 4 × 4 + 4 × 3."
+            }
+          ],
+          "right": "3. The side of 7 is split into 4 and 3, so 4 × 7 = 4 × 4 + 4 × 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 4,
+            "parts": [
+              4,
+              3
+            ],
+            "top": [
+              4,
+              3
+            ],
+            "side": 4,
+            "inner": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes where the question mark is?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "10 is the area of the part; the question mark is its side. The right part has 5 rows and an area of 10: 10 ÷ 5 = 2."
+            },
+            {
+              "option": "5",
+              "text": "Taking 5 away does not undo ×: divide. The right part has 5 rows and an area of 10: 10 ÷ 5 = 2."
+            },
+            {
+              "option": "4",
+              "text": "4 is the left part's side. The right part has 5 rows and an area of 10: 10 ÷ 5 = 2."
+            }
+          ],
+          "right": "2. The right part has 5 rows and an area of 10: 10 ÷ 5 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 5,
+            "parts": [
+              4,
+              2
+            ],
+            "top": [
+              4,
+              "?"
+            ],
+            "side": 5,
+            "inner": [
+              20,
+              10
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which split gives the area of a rectangle of 6 rows of 9 unit squares?",
+          "answer": "6 × 6 + 6 × 3",
+          "wrong": [
+            {
+              "option": "6 × 6 + 6 × 4",
+              "text": "6 and 4 make 10, not 9. 6 and 3 make 9, and both parts have 6 rows: 36 and 18 make 54."
+            },
+            {
+              "option": "6 × 6 + 3",
+              "text": "Both parts have 6 rows. 6 and 3 make 9, and both parts have 6 rows: 36 and 18 make 54."
+            },
+            {
+              "option": "6 × 5 + 6 × 3",
+              "text": "5 and 3 make 8, not 9. 6 and 3 make 9, and both parts have 6 rows: 36 and 18 make 54."
+            }
+          ],
+          "right": "6 × 6 + 6 × 3. 6 and 3 make 9, and both parts have 6 rows: 36 and 18 make 54."
+        }
+      ]
+    }
+  ]
+}

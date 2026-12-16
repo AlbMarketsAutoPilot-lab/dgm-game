@@ -17,7 +17,7 @@ From **Home** to the **Festival of Lights**, through 8 regions in order. Every t
 | Region | Long board | Short board | Typical moments |
 |---|---|---|---|
 | Home Town | Start–25 | Start–12 | shoelaces, forgot the ticket, early bus |
-| Countryside | 26–50 | 13–25 | flat bike tyre, tractor ride, hot-air balloon, rainstorm |
+| Countryside | 26–50 | 13–25 | flat bike tire, tractor ride, hot-air balloon, rainstorm |
 | Forest | 51–75 | 26–37 | forest railway, umbrella, trail marker, shared ride |
 | River & Lake | 76–102 | 38–51 | canoe, boat, compass, bridge repairs, reed shortcut |
 | Mountains | 103–135 | 52–67 | mountain bus, cable car, muddy slide, goat path, fog, full lodge |
@@ -36,7 +36,7 @@ From **Home** to the **Festival of Lights**, through 8 regions in order. Every t
 4. **Waiting is limited:**
    - A "move on with 4, 5 or 6" tile gives at most **2 tries**.
    - Skips are at most **2 turns**.
-5. **Tailwind:** the traveller who is alone in last place adds **+2 to every throw**.
+5. **Tailwind:** the traveler who is alone in last place adds **+2 to every throw**.
 6. **Cards (you choose when to use them, max 2 in hand):**
    - **Umbrella:** ignore one setback.
    - **Compass:** throw again once.

@@ -1,0 +1,164 @@
+{
+  "id": "g3-3.4.2",
+  "number": "3.4.2",
+  "name": "Multiplication facts for 6, 7, 8, and 9",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Facts for 6, 7, 8 and 9",
+      "text": "Use the strategy of each factor: 2 doubles, 3 is 2 and one more group, 4 doubles twice, 5 is half of 10, 6 is 5 and one more group, 7 is 5 and 2, 8 doubles 4, 9 is 10 take away one group, 10 puts a 0 after the number. Trays: groups × size. Facts next to each other differ by one group. The same product can come from other factors. In stories, find each product, then add, take away or compare."
+    },
+    {
+      "heading": "Example",
+      "text": "9 × 12 is 120 take away 12: 108. 8 × 12 = 96, and 9 × 12 is one 12 more. 6 × 12 = 72 = 8 × 9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 8 × 3 = ___",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "× is not +. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            },
+            {
+              "option": "21",
+              "text": "That is 7 × 3, one 3 too few. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            },
+            {
+              "option": "16",
+              "text": "That is 8 × 2. 8 × 3 is the double of 4 × 3: 12 + 12 = 24."
+            }
+          ],
+          "right": "24. 8 × 3 is the double of 4 × 3: 12 + 12 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 trays hold 9 dots each. What is 4 × 9?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "× is not +. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "27",
+              "text": "One tray was missed. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            },
+            {
+              "option": "32",
+              "text": "Each tray holds 9. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36."
+            }
+          ],
+          "right": "36. 4 trays of 9: 4 × 9 = 9 × 4. 9 × 4 is 10 × 4 take away one 4: 40 − 4 = 36.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "dot",
+            "sizes": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number is missing? 8 × 5 = 40, 8 × 6 = ___, 8 × 7 = 56",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "That is 8 × 7, the fact after it. Each fact is one 8 more than the one before: 40 + 8 = 48."
+            },
+            {
+              "option": "49",
+              "text": "Too many by 1. Each fact is one 8 more than the one before: 40 + 8 = 48."
+            },
+            {
+              "option": "50",
+              "text": "Too many by 2. Each fact is one 8 more than the one before: 40 + 8 = 48."
+            }
+          ],
+          "right": "48. Each fact is one 8 more than the one before: 40 + 8 = 48.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 × 6 = 36. Which other fact also has a product of 36?",
+          "answer": "4 × 9",
+          "wrong": [
+            {
+              "option": "7 × 6",
+              "text": "7 × 6 = 42, not 36. 4 × 9 = 36."
+            },
+            {
+              "option": "6 × 5",
+              "text": "6 × 5 = 30, not 36. 4 × 9 = 36."
+            },
+            {
+              "option": "5 × 9",
+              "text": "5 × 9 = 45, not 36. 4 × 9 = 36."
+            }
+          ],
+          "right": "4 × 9. 4 × 9 = 36 too: the same product with other factors."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 8 × 5 − 6 × 5?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "8 groups take away 6 groups leave 2 groups of 5. 8 × 5 = 40 and 6 × 5 = 30. 40 − 30 = 10, 2 groups of 5."
+            },
+            {
+              "option": "9",
+              "text": "8 × 5 = 40 and 6 × 5 = 30. 40 − 30 = 10, 2 groups of 5."
+            },
+            {
+              "option": "30",
+              "text": "That is 6 × 5. 8 × 5 = 40 and 6 × 5 = 30. 40 − 30 = 10, 2 groups of 5."
+            }
+          ],
+          "right": "10. 8 × 5 = 40 and 6 × 5 = 30. 40 − 30 = 10, 2 groups of 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 8 crayons. Kai has 10 boxes and Mei has 4 boxes. How many more crayons does Kai have than Mei?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That counts boxes; each box holds 8. Kai has 6 more boxes: 6 × 8 = 48. Or 80 − 32 = 48."
+            },
+            {
+              "option": "47",
+              "text": "Too few by 1. Kai has 6 more boxes: 6 × 8 = 48. Or 80 − 32 = 48."
+            },
+            {
+              "option": "80",
+              "text": "That is only Kai's crayons. Kai has 6 more boxes: 6 × 8 = 48. Or 80 − 32 = 48."
+            }
+          ],
+          "right": "48. Kai has 6 more boxes: 6 × 8 = 48. Or 80 − 32 = 48.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "g3-1.6.2",
+  "number": "1.6.2",
+  "name": "Use equal groups and arrays to solve multiplication word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Groups and arrays as tools",
+      "text": "Draw or look at the groups or the array: count the groups or rows, count one of them, then multiply. Parts under a card count too. Different groups: multiply each kind, then add. What is still needed: the goal take away what you have."
+    },
+    {
+      "heading": "Example",
+      "text": "2 trays of 11 and 3 trays of 12: 22 and 36 make **58 in all**. Two halls of 11 rows of 12: 132 + 132 = **264**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each tray holds 8 mooncakes. How many mooncakes are on 4 trays? Use the picture.",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Equal groups: multiply, do not add. 4 trays of 8: 4 × 8 = 32 (8, 16, 24, 32)."
+            },
+            {
+              "option": "40",
+              "text": "There are 4 trays. 4 trays of 8: 4 × 8 = 32 (8, 16, 24, 32)."
+            },
+            {
+              "option": "33",
+              "text": "Too many by 1. 4 trays of 8: 4 × 8 = 32 (8, 16, 24, 32)."
+            }
+          ],
+          "right": "32. 4 trays of 8: 4 × 8 = 32 (8, 16, 24, 32).",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              8,
+              8,
+              8,
+              8
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dots stand in 5 rows of 7. How many dots are there? Use the array.",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Equal rows: multiply, do not add. 5 rows of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            },
+            {
+              "option": "28",
+              "text": "A row was missed. 5 rows of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            },
+            {
+              "option": "34",
+              "text": "Too few by 1. 5 rows of 7: 5 × 7 = 35 (7, 14, 21, 28, 35)."
+            }
+          ],
+          "right": "35. 5 rows of 7: 5 × 7 = 35 (7, 14, 21, 28, 35).",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "dot",
+            "rows": 5,
+            "cols": 7
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea needs 42 mooncakes. The trays hold Lea's mooncakes now. How many more mooncakes does Lea need?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The trays hold 4 × 9 = 36. 42 − 36 = 6."
+            },
+            {
+              "option": "36",
+              "text": "36 is what the trays hold now. The trays hold 4 × 9 = 36. 42 − 36 = 6."
+            },
+            {
+              "option": "29",
+              "text": "The trays hold 4 × 9, not 4 + 9. The trays hold 4 × 9 = 36. 42 − 36 = 6."
+            }
+          ],
+          "right": "6. The trays hold 4 × 9 = 36. 42 − 36 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "mooncake",
+            "sizes": [
+              9,
+              9,
+              9,
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Some rows of the coins are under a card. There are 4 rows in all. How many coins are there?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That is only the rows you can see. 4 rows of 7, the hidden rows too: 4 × 7 = 28."
+            },
+            {
+              "option": "11",
+              "text": "× is not +. 4 rows of 7, the hidden rows too: 4 × 7 = 28."
+            },
+            {
+              "option": "35",
+              "text": "There are 4 rows. 4 rows of 7, the hidden rows too: 4 × 7 = 28."
+            }
+          ],
+          "right": "28. 4 rows of 7, the hidden rows too: 4 × 7 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "array",
+            "t": "coin",
+            "rows": 4,
+            "cols": 7,
+            "cover": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many stars are on all the trays?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "Not every tray has 4. 3 trays of 4: 12. 2 trays of 6: 12. 12 + 12 = 24."
+            },
+            {
+              "option": "12",
+              "text": "The 2 trays of 6 count too. 3 trays of 4: 12. 2 trays of 6: 12. 12 + 12 = 24."
+            },
+            {
+              "option": "15",
+              "text": "Multiply first, then add. 3 trays of 4: 12. 2 trays of 6: 12. 12 + 12 = 24."
+            }
+          ],
+          "right": "24. 3 trays of 4: 12. 2 trays of 6: 12. 12 + 12 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "groups",
+            "t": "star",
+            "sizes": [
+              4,
+              4,
+              4,
+              6,
+              6
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A hall has 5 rows of 7 chairs. A second hall is just the same. How many chairs are in the two halls?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is one hall. One hall: 5 × 7 = 35. Two halls: 35 + 35 = 70."
+            },
+            {
+              "option": "37",
+              "text": "The second hall has 35 chairs, not 2. One hall: 5 × 7 = 35. Two halls: 35 + 35 = 70."
+            },
+            {
+              "option": "49",
+              "text": "Two halls double all the rows, not 2 rows more. One hall: 5 × 7 = 35. Two halls: 35 + 35 = 70."
+            }
+          ],
+          "right": "70. One hall: 5 × 7 = 35. Two halls: 35 + 35 = 70.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

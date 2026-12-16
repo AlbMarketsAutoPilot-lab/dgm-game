@@ -12,7 +12,7 @@ describe("copyright and privacy", () => {
     expect(setup).toContain('href="./privacy.html"');
   });
 
-  it("every sound in the game is credited in the third-party licences and on the copyright page", () => {
+  it("every sound in the game is credited in the third-party licenses and on the copyright page", () => {
     const sounds = fs.readdirSync(new URL("../src/assets/sounds", import.meta.url)).filter((f) => f.endsWith(".mp3"));
     const credits = read("public/licenses/third-party.txt"), page = read("public/copyright.html");
     expect(sounds.length).toBeGreaterThan(0);
@@ -29,7 +29,7 @@ describe("copyright and privacy", () => {
         for (const m of read(`${dir}/${f}`).matchAll(/"(dgm(?:\.[a-z]+)+\.v\d+)"/g)) keys.add(m[1]);
     for (const dropped of ["dgm.records.v1", "dgm.math.asked.v1", "dgm.postcards.v1"]) keys.delete(dropped);
     // each storage key and the line of the policy that tells it
-    const told: Record<string, string> = { "dgm.game.v1": "The game in progress", "dgm.sound.v1": "sound effects or music", "dgm.guide.v1": "guide", "dgm.tips.v1": "Mr. Lin's tips", "dgm.math.v1": "for each nickname, the age and the math progress", "dgm.math.on.v1": "Math mode: whether it is on" };
+    const told: Record<string, string> = { "dgm.game.v1": "The game in progress", "dgm.sound.v1": "sound effects or music", "dgm.guide.v1": "guide", "dgm.tips.v1": "Mr. Lin's tips", "dgm.math.v1": "for each nickname, the age and the math progress", "dgm.math.on.v1": "Math mode: whether it is on", "dgm.units.v1": "Metric or US units" };
     const policy = read("public/privacy.html");
     expect([...keys].sort()).toEqual(Object.keys(told).sort()); // a new kind of saved data must be added to the policy
     for (const k of keys) expect(policy).toContain(told[k]);

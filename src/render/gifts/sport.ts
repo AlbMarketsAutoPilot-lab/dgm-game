@@ -29,7 +29,7 @@ const soccer=(id)=>{ K=.96;
    +`<circle cx="50" cy="48" r="36" fill="none" ${S}/>`+shine("M24 34q6-12 18-16",3,.8)+spark(90,14,4.6)+spark(10,14,3.2));
 };
 
-// ---- Surfboard: a long board in sunset colours with a wave behind it ----
+// ---- Surfboard: a long board in sunset colors with a wave behind it ----
 const surfboard=(id)=>{ K=.96;
   const board="M50 4Q66 20 66 54Q66 84 50 96Q34 84 34 54Q34 20 50 4Z";
   return sticker(`<g transform="rotate(24 50 50)"><path d="${board}"/></g><path d="M4 80Q20 56 40 64Q56 70 62 86H4Z"/>`,
@@ -44,7 +44,7 @@ const surfboard=(id)=>{ K=.96;
    +spark(86,14,4.6)+spark(86,64,3.2));
 };
 
-// ---- BMX: a teal frame, chunky tyres, pegs and a high handlebar ----
+// ---- BMX: a teal frame, chunky tires, pegs and a high handlebar ----
 const bmx=(id)=>{ K=.96;
   const wheel=(x)=>`<circle cx="${x}" cy="66" r="18" fill="#3a2f45" ${S}/><circle cx="${x}" cy="66" r="12.4" fill="#f7f1e3" ${S2}/>`+[0,30,60,90,120,150].map(a=>`<path d="M${x} 66l${(12*Math.cos(a*Math.PI/180)).toFixed(1)} ${(12*Math.sin(a*Math.PI/180)).toFixed(1)}M${x} 66l${(-12*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-12*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#9aa3b3" stroke-width=".9"/>`).join("")+`<circle cx="${x}" cy="66" r="3" fill="#f6d55c" ${S3}/>`;
   const tube=(d)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2aa198" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>`;

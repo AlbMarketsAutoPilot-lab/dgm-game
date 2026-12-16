@@ -1,0 +1,184 @@
+{
+  "id": "g3-5.4.2",
+  "number": "5.4.2",
+  "name": "Use strip models to solve division word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Strip models for division",
+      "text": "When the whole is known and each part is a question mark, divide the whole by the number of parts. When the size of each part is known, divide the whole by the size to find the number of parts. For two steps, find one part first, then use it for some of the parts or for what is still needed."
+    },
+    {
+      "heading": "Example",
+      "text": "144 in 12 equal parts: 144 ÷ 12 = 12 in each. 11 of the parts hold 11 × 12 = 132."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "12 stickers are shared equally by 4 friends. How many stickers does each friend get? Use the strip model.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "4 parts of 2 make 8. 12 in 4 equal parts: 12 ÷ 4 = 3, because 4 × 3 = 12."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 2. 12 in 4 equal parts: 12 ÷ 4 = 3, because 4 × 3 = 12."
+            },
+            {
+              "option": "4",
+              "text": "4 is the number of friends. 12 in 4 equal parts: 12 ÷ 4 = 3, because 4 × 3 = 12."
+            }
+          ],
+          "right": "3. 12 in 4 equal parts: 12 ÷ 4 = 3, because 4 × 3 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 4,
+            "size": "?",
+            "total": 12
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation matches the strip model?",
+          "answer": "45 ÷ 5 = ?",
+          "wrong": [
+            {
+              "option": "45 × 5 = ?",
+              "text": "The whole is known: divide it. The whole 45 in 5 equal parts, each part unknown: 45 ÷ 5 = ?."
+            },
+            {
+              "option": "45 − 5 = ?",
+              "text": "Share the whole; do not take 5 away. The whole 45 in 5 equal parts, each part unknown: 45 ÷ 5 = ?."
+            },
+            {
+              "option": "5 ÷ 45 = ?",
+              "text": "Start with the whole, 45. The whole 45 in 5 equal parts, each part unknown: 45 ÷ 5 = ?."
+            }
+          ],
+          "right": "45 ÷ 5 = ?. The whole 45 in 5 equal parts, each part unknown: 45 ÷ 5 = ?.",
+          "pic": {
+            "kind": "strip",
+            "k": 5,
+            "size": "?",
+            "total": 45
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ribbon 45 inches long is cut into 9 equal pieces. How many inches long is each piece?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "9 pieces of 4 are 36 inches. 45 in 9 equal parts: 45 ÷ 9 = 5, because 9 × 5 = 45."
+            },
+            {
+              "option": "9",
+              "text": "9 is the number of pieces. 45 in 9 equal parts: 45 ÷ 9 = 5, because 9 × 5 = 45."
+            },
+            {
+              "option": "36",
+              "text": "Divide; do not take 9 away. 45 in 9 equal parts: 45 ÷ 9 = 5, because 9 × 5 = 45."
+            }
+          ],
+          "right": "5. 45 in 9 equal parts: 45 ÷ 9 = 5, because 9 × 5 = 45.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 9,
+            "size": "?",
+            "total": 45
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A board 63 inches long is cut into pieces 7 inches long. How many pieces are there?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "Divide; do not take 7 away. How many parts of 7 make 63? 9 × 7 = 63, so 63 ÷ 7 = 9 pieces."
+            },
+            {
+              "option": "10",
+              "text": "10 pieces are 70 inches. How many parts of 7 make 63? 9 × 7 = 63, so 63 ÷ 7 = 9 pieces."
+            },
+            {
+              "option": "11",
+              "text": "Too many by 2. How many parts of 7 make 63? 9 × 7 = 63, so 63 ÷ 7 = 9 pieces."
+            }
+          ],
+          "right": "9. How many parts of 7 make 63? 9 × 7 = 63, so 63 ÷ 7 = 9 pieces.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "60 pens are packed equally in 6 boxes. How many pens are in 3 of the boxes?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is one box. 60 ÷ 6 = 10 pens in each box; 3 × 10 = 30."
+            },
+            {
+              "option": "20",
+              "text": "That is 2 boxes. 60 ÷ 6 = 10 pens in each box; 3 × 10 = 30."
+            },
+            {
+              "option": "29",
+              "text": "Too few by 1. 60 ÷ 6 = 10 pens in each box; 3 × 10 = 30."
+            }
+          ],
+          "right": "30. 60 ÷ 6 = 10 pens in each box; 3 × 10 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 6,
+            "size": "?",
+            "total": 60
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 friends share the cost of a 21-dollar gift equally. Ana has 2 dollars. How many more dollars does Ana need?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Too few by 1. 21 ÷ 3 = 7 dollars for each friend; 7 take away 2 is 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. 21 ÷ 3 = 7 dollars for each friend; 7 take away 2 is 5."
+            },
+            {
+              "option": "7",
+              "text": "7 dollars is each share; Ana has 2 already. 21 ÷ 3 = 7 dollars for each friend; 7 take away 2 is 5."
+            }
+          ],
+          "right": "5. 21 ÷ 3 = 7 dollars for each friend; 7 take away 2 is 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "strip",
+            "k": 3,
+            "size": "?",
+            "total": 21
+          }
+        }
+      ]
+    }
+  ]
+}

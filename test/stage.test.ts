@@ -7,7 +7,7 @@ import { describe } from "../src/ui/stage";
 const LF = DESTINATIONS["lantern-festival"];
 
 group("stage cards", () => {
-  it("an event square: its card in its kind's colour, picture, title and destination label", () => {
+  it("an event square: its card in its kind's color, picture, title and destination label", () => {
     const d = describe(LF, 40);
     expect(d.cls).toContain("ev");
     expect(d.html).toContain("art-cable-car");

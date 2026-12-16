@@ -1,0 +1,152 @@
+{
+  "id": "g3-8.7.1",
+  "number": "8.7.1",
+  "name": "Estimate differences by rounding: up to 1,000",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimating differences",
+      "text": "To estimate a difference, round both numbers, then subtract the rounded numbers. Round to the nearest hundred for an easy estimate, to the nearest ten for a closer one. The estimate is not the exact difference."
+    },
+    {
+      "heading": "Example",
+      "text": "4462 minus 2318: to the nearest hundred, 4500 minus 2300 is 2200; to the nearest ten, 4460 minus 2320 is 2140."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 733 − 152: round each number to the nearest hundred first. What is the estimate?",
+          "answer": "500",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "One hundred too few: round each number again. 733 rounds to 700 and 152 to 200: 700 − 200 = 500."
+            },
+            {
+              "option": "300",
+              "text": "That is 200 too few: a hundred off. 733 rounds to 700 and 152 to 200: 700 − 200 = 500."
+            },
+            {
+              "option": "200",
+              "text": "That is 300 too few: a hundred off. 733 rounds to 700 and 152 to 200: 700 − 200 = 500."
+            }
+          ],
+          "right": "500. 733 rounds to 700 and 152 to 200: 700 − 200 = 500.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which difference has an estimate of 400 when each number is rounded to the nearest hundred?",
+          "answer": "602 − 188",
+          "wrong": [
+            {
+              "option": "714 − 358",
+              "text": "714 rounds to 700 and 358 to 400: the estimate is 300. 602 rounds to 600 and 188 to 200: 600 − 200 = 400."
+            },
+            {
+              "option": "561 − 142",
+              "text": "561 rounds to 600 and 142 to 100: the estimate is 500. 602 rounds to 600 and 188 to 200: 600 − 200 = 400."
+            },
+            {
+              "option": "554 − 127",
+              "text": "554 rounds to 600 and 127 to 100: the estimate is 500. 602 rounds to 600 and 188 to 200: 600 − 200 = 400."
+            }
+          ],
+          "right": "602 − 188. 602 rounds to 600 and 188 to 200: 600 − 200 = 400."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate 668 − 499: round each number to the nearest ten first. What is the estimate?",
+          "answer": "170",
+          "wrong": [
+            {
+              "option": "169",
+              "text": "169 is the exact difference; an estimate uses the rounded numbers. 668 rounds to 670 and 499 to 500: 670 − 500 = 170."
+            },
+            {
+              "option": "200",
+              "text": "That rounds to the nearest hundred, not ten. 668 rounds to 670 and 499 to 500: 670 − 500 = 170."
+            },
+            {
+              "option": "171",
+              "text": "Round 499 too. 668 rounds to 670 and 499 to 500: 670 − 500 = 170."
+            }
+          ],
+          "right": "170. 668 rounds to 670 and 499 to 500: 670 − 500 = 170.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which difference has an estimate of 600 when each number is rounded to the nearest hundred?",
+          "answer": "732 − 101",
+          "wrong": [
+            {
+              "option": "846 − 291",
+              "text": "846 rounds to 800 and 291 to 300: the estimate is 500. 732 rounds to 700 and 101 to 100: 700 − 100 = 600."
+            },
+            {
+              "option": "740 − 195",
+              "text": "740 rounds to 700 and 195 to 200: the estimate is 500. 732 rounds to 700 and 101 to 100: 700 − 100 = 600."
+            },
+            {
+              "option": "861 − 217",
+              "text": "861 rounds to 900 and 217 to 200: the estimate is 700. 732 rounds to 700 and 101 to 100: 700 − 100 = 600."
+            }
+          ],
+          "right": "732 − 101. 732 rounds to 700 and 101 to 100: 700 − 100 = 600."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate 984 − 713: round each number to the nearest ten first. What is the estimate?",
+          "answer": "270",
+          "wrong": [
+            {
+              "option": "271",
+              "text": "271 is the exact difference; an estimate uses the rounded numbers. 984 rounds to 980 and 713 to 710: 980 − 710 = 270."
+            },
+            {
+              "option": "280",
+              "text": "984 rounds to 980, not 990. 984 rounds to 980 and 713 to 710: 980 − 710 = 270."
+            },
+            {
+              "option": "300",
+              "text": "That rounds to the nearest hundred, not ten. 984 rounds to 980 and 713 to 710: 980 − 710 = 270."
+            }
+          ],
+          "right": "270. 984 rounds to 980 and 713 to 710: 980 − 710 = 270.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which difference has an estimate of 400 when each number is rounded to the nearest hundred?",
+          "answer": "613 − 192",
+          "wrong": [
+            {
+              "option": "964 − 513",
+              "text": "964 rounds to 1000 and 513 to 500: the estimate is 500. 613 rounds to 600 and 192 to 200: 600 − 200 = 400."
+            },
+            {
+              "option": "512 − 168",
+              "text": "512 rounds to 500 and 168 to 200: the estimate is 300. 613 rounds to 600 and 192 to 200: 600 − 200 = 400."
+            },
+            {
+              "option": "955 − 530",
+              "text": "955 rounds to 1000 and 530 to 500: the estimate is 500. 613 rounds to 600 and 192 to 200: 600 − 200 = 400."
+            }
+          ],
+          "right": "613 − 192. 613 rounds to 600 and 192 to 200: 600 − 200 = 400."
+        }
+      ]
+    }
+  ]
+}

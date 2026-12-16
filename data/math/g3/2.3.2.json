@@ -1,0 +1,152 @@
+{
+  "id": "g3-2.3.2",
+  "number": "2.3.2",
+  "name": "Multiply by 0 or 1",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplying by 0 and 1",
+      "text": "Any number times 1 is that number. Any number times 0 is 0. The order does not matter: 1 × a number and 0 × a number work the same way. Do not mix them up with adding: a number plus 0 is the number, but a number × 0 is 0. In a longer expression, multiply first, then add. To check who is right, use these two rules."
+    },
+    {
+      "heading": "Example",
+      "text": "**1 × 250 = 250** and **250 × 0 = 0**. 250 × 1 and 120 × 0 together make **250**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the product of 66 and 1?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 group of 66 is 66, not 1. Any number times 1 is that number: 66 × 1 = 66."
+            },
+            {
+              "option": "0",
+              "text": "That is 66 × 0. Any number times 1 is that number: 66 × 1 = 66."
+            },
+            {
+              "option": "67",
+              "text": "Times 1 does not add 1. Any number times 1 is that number: 66 × 1 = 66."
+            }
+          ],
+          "right": "66. Any number times 1 is that number: 66 × 1 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product is 0?",
+          "answer": "11 × 0",
+          "wrong": [
+            {
+              "option": "11 × 1",
+              "text": "11 × 1 = 11: times 1 keeps the number. Any number times 0 is 0: 11 × 0 = 0."
+            },
+            {
+              "option": "1 × 11",
+              "text": "1 group of 11 is 11. Any number times 0 is 0: 11 × 0 = 0."
+            },
+            {
+              "option": "11 × 10",
+              "text": "11 × 10 = 110: times 10 puts a 0 after the number. Any number times 0 is 0: 11 × 0 = 0."
+            }
+          ],
+          "right": "11 × 0. Any number times 0 is 0: 11 × 0 = 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 57 × ___ = 0",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "57 × 1 = 57, not 0. Only times 0 makes 0: 57 × 0 = 0."
+            },
+            {
+              "option": "57",
+              "text": "57 × 57 is not 0. Only times 0 makes 0: 57 × 0 = 0."
+            },
+            {
+              "option": "2",
+              "text": "57 × 2 = 114, not 0. Only times 0 makes 0: 57 × 0 = 0."
+            }
+          ],
+          "right": "0. Only times 0 makes 0: 57 × 0 = 0.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number sentence is true?",
+          "answer": "12 × 1 = 12",
+          "wrong": [
+            {
+              "option": "67 × 0 = 67",
+              "text": "Times 0 is 0, not the number. 12 × 1 = 12 is true."
+            },
+            {
+              "option": "0 × 34 = 34",
+              "text": "0 groups of anything are 0. 12 × 1 = 12 is true."
+            },
+            {
+              "option": "1 × 15 = 16",
+              "text": "1 group of 15 is 15. 12 × 1 = 12 is true."
+            }
+          ],
+          "right": "12 × 1 = 12. Times 0 is always 0; times 1 keeps the number."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 23 × 1 + 18 × 0?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "23 × 1 is 23, and 18 × 0 is 0. 23 × 1 = 23 and 18 × 0 = 0: 23 and 0 more is 23."
+            },
+            {
+              "option": "0",
+              "text": "Only 18 × 0 is 0. 23 × 1 = 23 and 18 × 0 = 0: 23 and 0 more is 23."
+            },
+            {
+              "option": "22",
+              "text": "Too few by 1. 23 × 1 = 23 and 18 × 0 = 0: 23 and 0 more is 23."
+            }
+          ],
+          "right": "23. 23 × 1 = 23 and 18 × 0 = 0: 23 and 0 more is 23.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea says 14 × 1 = 14. Ana says 14 × 1 = 1. Who is right?",
+          "answer": "Lea",
+          "wrong": [
+            {
+              "option": "Ana",
+              "text": "Ana says 14 × 1 = 1, which is not true. Times 1 keeps the number: 14 × 1 = 14."
+            },
+            {
+              "option": "Both",
+              "text": "Only one of them can be right. Times 1 keeps the number: 14 × 1 = 14."
+            },
+            {
+              "option": "Neither",
+              "text": "One of them is right. Times 1 keeps the number: 14 × 1 = 14."
+            }
+          ],
+          "right": "Lea. Times 1 keeps the number: 14 × 1 = 14."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "g3-16.5.1",
+  "number": "16.5.1",
+  "name": "Rectangles with the same area and different perimeters",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same area, different perimeters",
+      "text": "Rectangles can have the same area and different perimeters. Find two numbers that multiply to the area: each pair is a rectangle. The longer and thinner a rectangle, the longer its perimeter; the closer to a square, the shorter. Work out each perimeter to compare. A rectangle turned is the same rectangle."
+    },
+    {
+      "heading": "Example",
+      "text": "An area of 144 square units: 144 by 1 has a perimeter of 290, 16 by 9 of 50, 12 by 12 of 48."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid has sides of 1 unit. Rectangles A and B have the same area. How much longer is the perimeter of rectangle A, in units?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same area does not mean the same perimeter. Both have an area of 8 square units. A: 2 × 8 = 16 and 2 × 1 = 2; 16 + 2 = 18. B: 2 × 4 = 8 and 2 × 2 = 4; 8 + 4 = 12. 18 − 12 = 6."
+            },
+            {
+              "option": "18",
+              "text": "18 is the perimeter of rectangle A. Both have an area of 8 square units. A: 2 × 8 = 16 and 2 × 1 = 2; 16 + 2 = 18. B: 2 × 4 = 8 and 2 × 2 = 4; 8 + 4 = 12. 18 − 12 = 6."
+            },
+            {
+              "option": "12",
+              "text": "12 is the perimeter of rectangle B. Both have an area of 8 square units. A: 2 × 8 = 16 and 2 × 1 = 2; 16 + 2 = 18. B: 2 × 4 = 8 and 2 × 2 = 4; 8 + 4 = 12. 18 − 12 = 6."
+            }
+          ],
+          "right": "6. Both have an area of 8 square units. A: 2 × 8 = 16 and 2 × 1 = 2; 16 + 2 = 18. B: 2 × 4 = 8 and 2 × 2 = 4; 8 + 4 = 12. 18 − 12 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "########"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "####",
+                  "####"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "All these rectangles have an area of 40 square meters. Which one has the greatest perimeter?",
+          "answer": "40 m by 1 m",
+          "wrong": [
+            {
+              "option": "10 m by 4 m",
+              "text": "Its perimeter is 28 meters, and 40 m by 1 m has 82. All have an area of 40 square meters; the longer and thinner, the longer the perimeter."
+            },
+            {
+              "option": "20 m by 2 m",
+              "text": "Its perimeter is 44 meters, and 40 m by 1 m has 82. All have an area of 40 square meters; the longer and thinner, the longer the perimeter."
+            },
+            {
+              "option": "8 m by 5 m",
+              "text": "Its perimeter is 26 meters, and 40 m by 1 m has 82. All have an area of 40 square meters; the longer and thinner, the longer the perimeter."
+            }
+          ],
+          "right": "40 m by 1 m. 2 × 40 = 80 and 2 × 1 = 2; 80 + 2 = 82 meters. All have an area of 40 square meters; the longer and thinner, the longer the perimeter."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rectangle has the same area as a rectangle 8 cm by 3 cm, but a different perimeter?",
+          "answer": "6 cm by 4 cm",
+          "wrong": [
+            {
+              "option": "3 cm by 8 cm",
+              "text": "That is the same rectangle turned: same perimeter too. A rectangle 8 cm by 3 cm has an area of 24 square centimeters and a perimeter of 22 centimeters. 6 cm by 4 cm: area 24, perimeter 20."
+            },
+            {
+              "option": "9 cm by 2 cm",
+              "text": "Its area is 18, not 24. A rectangle 8 cm by 3 cm has an area of 24 square centimeters and a perimeter of 22 centimeters. 6 cm by 4 cm: area 24, perimeter 20."
+            },
+            {
+              "option": "8 cm by 4 cm",
+              "text": "Its area is 32, not 24. A rectangle 8 cm by 3 cm has an area of 24 square centimeters and a perimeter of 22 centimeters. 6 cm by 4 cm: area 24, perimeter 20."
+            }
+          ],
+          "right": "6 cm by 4 cm. A rectangle 8 cm by 3 cm has an area of 24 square centimeters and a perimeter of 22 centimeters. 6 cm by 4 cm: area 24, perimeter 20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square of the grid has sides of 1 unit. Rectangles A and B have the same area. How much longer is the perimeter of rectangle A, in units?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same area does not mean the same perimeter. Both have an area of 12 square units. A: 2 × 6 = 12 and 2 × 2 = 4; 12 + 4 = 16. B: 2 × 4 = 8 and 2 × 3 = 6; 8 + 6 = 14. 16 − 14 = 2."
+            },
+            {
+              "option": "16",
+              "text": "16 is the perimeter of rectangle A. Both have an area of 12 square units. A: 2 × 6 = 12 and 2 × 2 = 4; 12 + 4 = 16. B: 2 × 4 = 8 and 2 × 3 = 6; 8 + 6 = 14. 16 − 14 = 2."
+            },
+            {
+              "option": "14",
+              "text": "14 is the perimeter of rectangle B. Both have an area of 12 square units. A: 2 × 6 = 12 and 2 × 2 = 4; 12 + 4 = 16. B: 2 × 4 = 8 and 2 × 3 = 6; 8 + 6 = 14. 16 − 14 = 2."
+            }
+          ],
+          "right": "2. Both have an area of 12 square units. A: 2 × 6 = 12 and 2 × 2 = 4; 12 + 4 = 16. B: 2 × 4 = 8 and 2 × 3 = 6; 8 + 6 = 14. 16 − 14 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "######",
+                  "######"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "####",
+                  "####",
+                  "####"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All these rectangles have an area of 48 square feet. Which one has the smallest perimeter?",
+          "answer": "12 ft by 4 ft",
+          "wrong": [
+            {
+              "option": "48 ft by 1 ft",
+              "text": "Its perimeter is 98 feet, and 12 ft by 4 ft has 32. All have an area of 48 square feet; the closer to a square, the shorter the perimeter."
+            },
+            {
+              "option": "24 ft by 2 ft",
+              "text": "Its perimeter is 52 feet, and 12 ft by 4 ft has 32. All have an area of 48 square feet; the closer to a square, the shorter the perimeter."
+            },
+            {
+              "option": "16 ft by 3 ft",
+              "text": "Its perimeter is 38 feet, and 12 ft by 4 ft has 32. All have an area of 48 square feet; the closer to a square, the shorter the perimeter."
+            }
+          ],
+          "right": "12 ft by 4 ft. 2 × 12 = 24 and 2 × 4 = 8; 24 + 8 = 32 feet. All have an area of 48 square feet; the closer to a square, the shorter the perimeter."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square and a rectangle both have an area of 16 square inches. The rectangle is 2 inches wide. How much longer is the perimeter of the rectangle, in inches?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same area does not mean the same perimeter. The square: sides of 4, perimeter 4 × 4 = 16. The rectangle: 16 ÷ 2 = 8 long, perimeter 2 × 8 = 16 and 2 × 2 = 4; 16 + 4 = 20. 20 − 16 = 4."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 1. The square: sides of 4, perimeter 4 × 4 = 16. The rectangle: 16 ÷ 2 = 8 long, perimeter 2 × 8 = 16 and 2 × 2 = 4; 16 + 4 = 20. 20 − 16 = 4."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. The square: sides of 4, perimeter 4 × 4 = 16. The rectangle: 16 ÷ 2 = 8 long, perimeter 2 × 8 = 16 and 2 × 2 = 4; 16 + 4 = 20. 20 − 16 = 4."
+            }
+          ],
+          "right": "4. The square: sides of 4, perimeter 4 × 4 = 16. The rectangle: 16 ÷ 2 = 8 long, perimeter 2 × 8 = 16 and 2 × 2 = 4; 16 + 4 = 20. 20 − 16 = 4.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

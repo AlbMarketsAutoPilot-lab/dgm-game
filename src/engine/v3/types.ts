@@ -54,7 +54,7 @@ export interface Area {
   icon?: string;
   announce?: string;
   effectText?: string;
-  /** Step I phase F: where a traveller stands, as Mr. Lin says it ("in the Mountains", "at the Seaside"). */
+  /** Step I phase F: where a traveler stands, as Mr. Lin says it ("in the Mountains", "at the Seaside"). */
   at?: string;
 }
 

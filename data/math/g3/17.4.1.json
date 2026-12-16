@@ -1,0 +1,166 @@
+{
+  "id": "g3-17.4.1",
+  "number": "17.4.1",
+  "name": "Multiply two-digit numbers by multiples of ten",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply a two-digit number by tens",
+      "text": "Split the two-digit number into tens and ones. Multiply each part by the multiple of ten, then add the two products. An area model shows it: a rectangle cut into a tens part and a ones part, each as tall as the multiple of ten. Do not forget to multiply the ones part, and do not leave out a zero."
+    },
+    {
+      "heading": "Example",
+      "text": "123 × 30: 100 × 30 = 3000, 20 × 30 = 600 and 3 × 30 = 90. Together 3690. 215 × 20 is 4000 and 200 and 100: 4300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 22 × 20?",
+          "answer": "440",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "That is only 20 × 20, the tens part. 22 = 20 + 2. 20 × 20 = 400 and 2 × 20 = 40; together 440."
+            },
+            {
+              "option": "40",
+              "text": "That is only 2 × 20, the ones part. 22 = 20 + 2. 20 × 20 = 400 and 2 × 20 = 40; together 440."
+            },
+            {
+              "option": "450",
+              "text": "That is 10 too many. 22 = 20 + 2. 20 × 20 = 400 and 2 × 20 = 40; together 440."
+            }
+          ],
+          "right": "440. 22 = 20 + 2. 20 × 20 = 400 and 2 × 20 = 40; together 440.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 62 × 90, add 60 × 90 = 5400 and 2 × 90 = ___. What number goes in the blank?",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "A zero is left out: 90 is 9 tens. 2 × 9 = 18, so 2 × 90 is 18 tens: 180."
+            },
+            {
+              "option": "1800",
+              "text": "One zero too many. 2 × 9 = 18, so 2 × 90 is 18 tens: 180."
+            },
+            {
+              "option": "190",
+              "text": "That is 10 too many. 2 × 9 = 18, so 2 × 90 is 18 tens: 180."
+            }
+          ],
+          "right": "180. 2 × 9 = 18, so 2 × 90 is 18 tens: 180.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area model splits 78 × 40 into two parts. What is 78 × 40?",
+          "answer": "3120",
+          "wrong": [
+            {
+              "option": "2800",
+              "text": "That is only the bigger part. The two parts are 2800 and 320, so 78 × 40 = 2800 + 320 = 3120."
+            },
+            {
+              "option": "320",
+              "text": "That is only the smaller part. The two parts are 2800 and 320, so 78 × 40 = 2800 + 320 = 3120."
+            },
+            {
+              "option": "3130",
+              "text": "That is 10 too many. The two parts are 2800 and 320, so 78 × 40 = 2800 + 320 = 3120."
+            }
+          ],
+          "right": "3120. The two parts are 2800 and 320, so 78 × 40 = 2800 + 320 = 3120.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              70,
+              8
+            ],
+            "side": 40,
+            "show": [
+              2800,
+              320
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 73 × 70?",
+          "answer": "5110",
+          "wrong": [
+            {
+              "option": "4900",
+              "text": "That is only 70 × 70, the tens part. 73 = 70 + 3. 70 × 70 = 4900 and 3 × 70 = 210; together 5110."
+            },
+            {
+              "option": "210",
+              "text": "That is only 3 × 70, the ones part. 73 = 70 + 3. 70 × 70 = 4900 and 3 × 70 = 210; together 5110."
+            },
+            {
+              "option": "511",
+              "text": "A zero is left out: 70 is 7 tens. 73 = 70 + 3. 70 × 70 = 4900 and 3 × 70 = 210; together 5110."
+            }
+          ],
+          "right": "5110. 73 = 70 + 3. 70 × 70 = 4900 and 3 × 70 = 210; together 5110.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is equal to 54 × 90?",
+          "answer": "(50 × 90) + (4 × 90)",
+          "wrong": [
+            {
+              "option": "(50 × 90) + 4",
+              "text": "The 4 ones must be multiplied by 90 too. Split 54 into 50 and 4, and multiply each part by 90: 4500 + 360 = 4860."
+            },
+            {
+              "option": "(50 × 9) + (4 × 9)",
+              "text": "9 is not 90: this is 54 × 9. Split 54 into 50 and 4, and multiply each part by 90: 4500 + 360 = 4860."
+            },
+            {
+              "option": "(5 × 90) + (4 × 90)",
+              "text": "5 is not 50: 54 has 5 tens. Split 54 into 50 and 4, and multiply each part by 90: 4500 + 360 = 4860."
+            }
+          ],
+          "right": "(50 × 90) + (4 × 90). Split 54 into 50 and 4, and multiply each part by 90: 4500 + 360 = 4860."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school orders 56 boxes of pencils. Each box holds 50 pencils. How many pencils does the school order?",
+          "answer": "2800",
+          "wrong": [
+            {
+              "option": "2500",
+              "text": "That is only 50 × 50, the tens part. 56 = 50 + 6. 50 × 50 = 2500 and 6 × 50 = 300; together 2800."
+            },
+            {
+              "option": "2810",
+              "text": "That is 10 too many. 56 = 50 + 6. 50 × 50 = 2500 and 6 × 50 = 300; together 2800."
+            },
+            {
+              "option": "2820",
+              "text": "That is 20 too many. 56 = 50 + 6. 50 × 50 = 2500 and 6 × 50 = 300; together 2800."
+            }
+          ],
+          "right": "2800. 56 = 50 + 6. 50 × 50 = 2500 and 6 × 50 = 300; together 2800.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

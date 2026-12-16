@@ -1,0 +1,201 @@
+{
+  "id": "g3-16.5.4",
+  "number": "16.5.4",
+  "name": "Compare area and perimeter of two figures",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare area and perimeter",
+      "text": "To compare two figures, find both areas and both perimeters. Two figures with the same area can have different perimeters, and two with the same perimeter can have different areas. A figure with a greater area can still have the shorter perimeter. Compare one measure at a time, then take the smaller away to find how much more."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle 12 by 2 has an area of 24 and a perimeter of 28; 6 by 4 has the same area and a perimeter of 20."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Rectangle A is 9 cm by 9 cm. Rectangle B is 6 cm by 12 cm. Which is true?",
+          "answer": "Same perimeter; A has the greater area",
+          "wrong": [
+            {
+              "option": "Same area; A has the longer perimeter",
+              "text": "Work out both areas and both perimeters. A: area 9 × 9 = 81, perimeter 36. B: area 6 × 12 = 72, perimeter 36."
+            },
+            {
+              "option": "Same area; B has the longer perimeter",
+              "text": "Work out both areas and both perimeters. A: area 9 × 9 = 81, perimeter 36. B: area 6 × 12 = 72, perimeter 36."
+            },
+            {
+              "option": "Same perimeter; B has the greater area",
+              "text": "Work out both areas and both perimeters. A: area 9 × 9 = 81, perimeter 36. B: area 6 × 12 = 72, perimeter 36."
+            }
+          ],
+          "right": "Same perimeter; A has the greater area. A: area 9 × 9 = 81, perimeter 36. B: area 6 × 12 = 72, perimeter 36."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid has sides of 1 unit. Figure B has the greater area. How much longer is the perimeter of figure A, in units?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The greater area does not mean the longer perimeter. Figure A: 16 units around. Figure B: 14 units around. 16 − 14 = 2."
+            },
+            {
+              "option": "1",
+              "text": "Too few by 1. Figure A: 16 units around. Figure B: 14 units around. 16 − 14 = 2."
+            },
+            {
+              "option": "16",
+              "text": "16 is the perimeter of figure A. Figure A: 16 units around. Figure B: 14 units around. 16 − 14 = 2."
+            }
+          ],
+          "right": "2. Figure A: 16 units around. Figure B: 14 units around. 16 − 14 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  " # ",
+                  "###",
+                  "#  ",
+                  "## "
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Rectangle A is 28 m by 2 m. Rectangle B is 14 m by 4 m. Both have an area of 56 square meters. How much longer is the perimeter of rectangle A, in meters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same area does not mean the same perimeter. A: 2 × 28 = 56 and 2 × 2 = 4; 56 + 4 = 60. B: 2 × 14 = 28 and 2 × 4 = 8; 28 + 8 = 36. 60 − 36 = 24."
+            },
+            {
+              "option": "60",
+              "text": "60 is the perimeter of A. A: 2 × 28 = 56 and 2 × 2 = 4; 56 + 4 = 60. B: 2 × 14 = 28 and 2 × 4 = 8; 28 + 8 = 36. 60 − 36 = 24."
+            },
+            {
+              "option": "36",
+              "text": "36 is the perimeter of B. A: 2 × 28 = 56 and 2 × 2 = 4; 56 + 4 = 60. B: 2 × 14 = 28 and 2 × 4 = 8; 28 + 8 = 36. 60 − 36 = 24."
+            }
+          ],
+          "right": "24. A: 2 × 28 = 56 and 2 × 2 = 4; 56 + 4 = 60. B: 2 × 14 = 28 and 2 × 4 = 8; 28 + 8 = 36. 60 − 36 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Rectangle A is 10 cm by 6 cm. Rectangle B is 5 cm by 12 cm. Which is true?",
+          "answer": "Same area; B has the longer perimeter",
+          "wrong": [
+            {
+              "option": "Same area; A has the longer perimeter",
+              "text": "Work out both areas and both perimeters. A: area 10 × 6 = 60, perimeter 32. B: area 5 × 12 = 60, perimeter 34."
+            },
+            {
+              "option": "Same perimeter; A has the greater area",
+              "text": "Work out both areas and both perimeters. A: area 10 × 6 = 60, perimeter 32. B: area 5 × 12 = 60, perimeter 34."
+            },
+            {
+              "option": "Same perimeter; B has the greater area",
+              "text": "Work out both areas and both perimeters. A: area 10 × 6 = 60, perimeter 32. B: area 5 × 12 = 60, perimeter 34."
+            }
+          ],
+          "right": "Same area; B has the longer perimeter. A: area 10 × 6 = 60, perimeter 32. B: area 5 × 12 = 60, perimeter 34."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square of the grid has sides of 1 unit. Figure B has the greater area. How much longer is the perimeter of figure A, in units?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is the perimeter of figure A. Figure A: 18 units around. Figure B: 14 units around. 18 − 14 = 4."
+            },
+            {
+              "option": "5",
+              "text": "Too many by 1. Figure A: 18 units around. Figure B: 14 units around. 18 − 14 = 4."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 2. Figure A: 18 units around. Figure B: 14 units around. 18 − 14 = 4."
+            }
+          ],
+          "right": "4. Figure A: 18 units around. Figure B: 14 units around. 18 − 14 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#   ",
+                  "##  ",
+                  "####",
+                  "## #"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Rectangle A is 34 in. by 2 in. Rectangle B is 17 in. by 4 in. Both have an area of 68 square inches. How much longer is the perimeter of rectangle A, in inches?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 is the perimeter of A. A: 2 × 34 = 68 and 2 × 2 = 4; 68 + 4 = 72. B: 2 × 17 = 34 and 2 × 4 = 8; 34 + 8 = 42. 72 − 42 = 30."
+            },
+            {
+              "option": "42",
+              "text": "42 is the perimeter of B. A: 2 × 34 = 68 and 2 × 2 = 4; 68 + 4 = 72. B: 2 × 17 = 34 and 2 × 4 = 8; 34 + 8 = 42. 72 − 42 = 30."
+            },
+            {
+              "option": "31",
+              "text": "Too many by 1. A: 2 × 34 = 68 and 2 × 2 = 4; 68 + 4 = 72. B: 2 × 17 = 34 and 2 × 4 = 8; 34 + 8 = 42. 72 − 42 = 30."
+            }
+          ],
+          "right": "30. A: 2 × 34 = 68 and 2 × 2 = 4; 68 + 4 = 72. B: 2 × 17 = 34 and 2 × 4 = 8; 34 + 8 = 42. 72 − 42 = 30.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

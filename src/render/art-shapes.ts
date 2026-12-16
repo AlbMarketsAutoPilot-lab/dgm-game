@@ -16,7 +16,7 @@ export type ObjectKind = "clock" | "cookie" | "pennant" | "sandwich" | "window" 
   | "ball" | "orange" | "die" | "gift" | "icecream" | "partyhat" | "can" | "candle" | "book" | "cereal" | "drum" | "trafficcone";
 export type SceneItem = SolidKind | ObjectKind;
 
-/** Colours: base, dark, light. */
+/** Colors: base, dark, light. */
 const PAL: [string, string, string][] = [["#5b8fd9", "#345f9e", "#a9c6f0"], ["#6fb352", "#467f31", "#b4dea0"], ["#e8862f", "#a95a17", "#f6c08f"],
   ["#f2c230", "#b88d14", "#f9e39a"], ["#e8607f", "#a93b58", "#f5aec0"], ["#9b6bd3", "#6a41a0", "#cdb2ee"]];
 const pal = (c: number) => PAL[((c % PAL.length) + PAL.length) % PAL.length];
@@ -28,7 +28,7 @@ const f2 = (n: number) => n.toFixed(2);
 // ---- flat shapes ----
 const poly = (pts: [number, number][]) => "M" + pts.map(([x, y]) => `${f2(x)} ${f2(y)}`).join("L") + "Z";
 const regular = (n: number, r: number, a0: number) => poly(Array.from({ length: n }, (_, i) => [r * Math.cos(a0 + (i * 2 * Math.PI) / n), r * Math.sin(a0 + (i * 2 * Math.PI) / n)] as [number, number]));
-/** The path of a flat shape around (0, 0), about 1 unit from the centre. */
+/** The path of a flat shape around (0, 0), about 1 unit from the center. */
 function flatPath(s: FlatKind): string {
   switch (s) {
     case "circle": return "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z";
@@ -50,7 +50,7 @@ function flatPath(s: FlatKind): string {
     case "openTriangle": return "M.25 .8L1 .8L0 -1L-1 .8L-.3 .8";
   }
 }
-/** A flat shape cut out of coloured paper, centred at (x, y), `r` its size, turned `rot` degrees. */
+/** A flat shape cut out of colored paper, centered at (x, y), `r` its size, turned `rot` degrees. */
 export function flat(s: FlatKind, x: number, y: number, r: number, c = 0, rot = 0): string {
   const [base, dark, light] = pal(c), d = flatPath(s), tf = `transform="translate(${f2(x)} ${f2(y)}) rotate(${rot}) scale(${r})"`, w = (n: number) => f2(n / r);
   if (s === "openTriangle") // three straight lines that do not close: a thick paper strip, ink on both sides
@@ -96,7 +96,7 @@ export function solid(s: SolidKind, x: number, y: number, k = 1, c = 0): string 
 
 // ---- things from the real world ----
 const ring = (x: number, y: number, r: number, fill: string, extra = "") => `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(r)}" fill="${fill}" ${S2}${extra}/>`;
-/** A thing from the real world, centred at (x, y), `k` its size (1 = about 80 units). */
+/** A thing from the real world, centered at (x, y), `k` its size (1 = about 80 units). */
 export function object(o: ObjectKind, x: number, y: number, k = 1): string {
   const g = (body: string) => `<g transform="translate(${f2(x)} ${f2(y)}) scale(${k})">${body}</g>`, sh = (w: number, dy: number) => `<ellipse cx="3" cy="${dy}" rx="${w}" ry="5" fill="#2b124826"/>`;
   switch (o) {
@@ -152,7 +152,7 @@ const OBJECTS: ObjectKind[] = ["clock", "cookie", "pennant", "sandwich", "window
 /** A scene item (a solid or a thing) drawn at (x, y). */
 const item = (t: SceneItem, x: number, y: number, k: number, c: number) => (isSolid(t) ? solid(t, x, y, k, c) : object(t, x, y, k * 0.95));
 
-/** Flat and solid shapes mixed on a card (each in its own cell of a grid, a little off its centre). */
+/** Flat and solid shapes mixed on a card (each in its own cell of a grid, a little off its center). */
 export function shapesGroup(items: { s: FlatKind | SolidKind; c: number; rot: number }[]): string {
   const cols = items.length <= 4 ? 2 : items.length <= 6 ? 3 : 4, rows = Math.ceil(items.length / cols), cw = 84, ch = 84, W = cols * cw + 20, H = rows * ch + 20;
   const defs = [...new Set(items.map((i) => i.c))].map(solidDefs).join("");
@@ -202,13 +202,13 @@ const COMPS: Record<CompId, Piece[]> = {
   sq2rect: [[[-1, -1], [0, -1], [0, 1], [-1, 1]], [[0, -1], [1, -1], [1, 1], [0, 1]]],
   rect3sq: [[[-2.1, -0.7], [-0.7, -0.7], [-0.7, 0.7], [-2.1, 0.7]], [[-0.7, -0.7], [0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]], [[0.7, -0.7], [2.1, -0.7], [2.1, 0.7], [0.7, 0.7]]],
 };
-const centre = (p: Piece): [number, number] => (p === "topHalf" ? [0, -0.42] : p === "bottomHalf" ? [0, 0.42] : [p.reduce((a, [x]) => a + x, 0) / p.length, p.reduce((a, [, y]) => a + y, 0) / p.length]);
+const center = (p: Piece): [number, number] => (p === "topHalf" ? [0, -0.42] : p === "bottomHalf" ? [0, 0.42] : [p.reduce((a, [x]) => a + x, 0) / p.length, p.reduce((a, [, y]) => a + y, 0) / p.length]);
 /** Pieces put together into a shape (`apart`: the same pieces moved a little apart, to be fitted together in the mind). */
 export function compose(id: CompId, apart: boolean): string {
   const W = 220, H = 170, k = id === "rect2sq" || id === "rect3sq" ? 44 : 52, cx = W / 2, cy = H / 2 + 2, gap = apart ? 0.45 : 0;
   let s = card(W, H);
   COMPS[id].forEach((p, i) => {
-    const [ox, oy] = centre(p), [base] = pal(i * 2 + 1), dx = ox * gap, dy = oy * gap, tf = `transform="translate(${f2(cx + dx * k)} ${f2(cy + dy * k)}) scale(${k})"`, w = f2(2.2 / k);
+    const [ox, oy] = center(p), [base] = pal(i * 2 + 1), dx = ox * gap, dy = oy * gap, tf = `transform="translate(${f2(cx + dx * k)} ${f2(cy + dy * k)}) scale(${k})"`, w = f2(2.2 / k);
     const d = p === "topHalf" ? "M-1 0A1 1 0 0 1 1 0Z" : p === "bottomHalf" ? "M-1 0A1 1 0 0 0 1 0Z" : poly(p);
     s += `<g ${tf}><path d="${d}" fill="#2b124822" transform="translate(${f2(2 / k)} ${f2(3 / k)})"/><path d="${d}" fill="${base}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/></g>`;
   });
