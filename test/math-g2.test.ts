@@ -106,9 +106,9 @@ function storyAnswer(q: string): number | null {
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) points\. How many fewer points does \3 score than \1\?/, ([a, b]) => a - b],
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\. How many points does \3 score\?/, ([a, b]) => a + b],
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) fewer points than \1\. How many points does \3 score\?/, ([a, b]) => a - b],
-    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a + b],
-    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a - b],
-    [/^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\. How much higher does \1's kite fly than \3's kite\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) lower than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a + b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) higher than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. (\w+)'s kite flies (\d+) (?:feet|meters) high\. How much higher does \1's kite fly than \3's kite\?/, ([a, b]) => a - b],
     [/^(\d+) people sit on a bus\. At the first stop, (\d+) people get on\. At the next stop, (\d+) people get off\. How many people are on the bus now\?/, ([a, b, c]) => a + b - c],
     [/^A garden has (\d+) red flowers and (\d+) yellow flowers\. \w+ picks (\d+) of them\. How many flowers are still in the garden\?/, ([a, b, c]) => a + b - c],
     [/^A shelf holds (\d+) jars\. \w+ takes (\d+) jars off it, then puts (\d+) new jars on it\. How many jars are on the shelf now\?/, ([a, b, c]) => a - b + c],
@@ -132,9 +132,9 @@ function storyBar(q: string): CountPic {
   // Topic 7
   if ((m = /^There are (\d+) cars in a parking lot\. (\d+) of them are red\./.exec(q))) return { kind: "bar", parts: [N(m[2]), N(m[1]) - N(m[2])], ask: 1 };
   if ((m = /^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[4]), small: N(m[2]), ask: "big", names: [m[3], m[1]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[4]), ask: "diff", names: [m[1], m[3]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) lower than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) higher than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. (\w+)'s kite flies (\d+) (?:feet|meters) high\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[4]), ask: "diff", names: [m[1], m[3]] };
   throw new Error(`a story with no bar diagram in this test: ${q}`);
 }
 
