@@ -1169,7 +1169,25 @@
   not null (the probe reads null as a fault). Long story questions shrink the picture on a 360 × 640 phone: the
   picture is at most about 360 wide and the questions with a picture are kept to four lines. Screenshots at 390 × 844,
   360 × 640 and 844 × 390 looked at.
-- **The next session** (Grade 4 Topic 7, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 7 "Factors and Multiples" (M9, 16 Dec 2026), 6 chapters, 7.1.1 to 7.5.1, none created (the "Also
+  consider" item is 7.2.2):** one file, `src/math/g4/t07.ts`; `checkT7` in `test/math-g4.test.ts` works every answer
+  out again from the question's numbers (its own divisor, factor-pair and prime lists) and from the dot array. Grade 3
+  knows the facts to 10 × 10, the words factor and product, missing factors and arrays; Topic 7 goes further (Common
+  Core 4.OA.B.4, numbers from 1 to 100): factor pairs from a dot array, tiles in rows and equations (a factor of the
+  number, not of a near product; an addend is not a factor; which pair is not a factor pair); factors chosen by
+  dividing (yes with the quotient, no with the remainder, a remainder never as large as the divisor, a factor never
+  greater than the number, factors greater than 10, lists of factors only, equal rows with none left over); numbers
+  with a given product (the other factor, two or three numbers, a product with a sum or a difference given too, rows
+  with limits); all the factor pairs (how many pairs, how many factors, a square number's factor counted once, the
+  missing pair, the full list, which number has the most pairs); prime and composite to 100 (which is prime, which is
+  composite, 1 is neither, why with an equation, how many primes in a ten, "it is odd so it is prime"); multiples of
+  numbers to 10 (which is a multiple, the nth multiple, which is not, a multiple of both, how many up to a limit, factor
+  or multiple). The wrong answers are the slips: the product for a factor, a sum for a product, one row too many, the
+  number of factors for the number of pairs, 1 and the number forgotten, odd taken for prime, a factor taken for a
+  multiple, one multiple too many. No measurement units, so no Metric and US versions; no new picture (the dot array
+  `darray` of Topic 5 shows a factor pair). The factor-pair lists are at most 5 pairs, so an option stays on one line;
+  screenshots at 360 × 640 of a list question and the array question looked at.
+- **The next session** (Grade 4 Topic 8, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

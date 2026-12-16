@@ -750,6 +750,79 @@ function checkT6(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 7: factors, factor pairs, prime and composite numbers, multiples (numbers to 100), worked out again here. */
+const divs7 = (n: number) => { const l: number[] = []; for (let d = 1; d <= n; d++) if (n % d === 0) l.push(d); return l; };
+const pairs7 = (n: number) => divs7(n).filter((d) => d * d <= n).map((d) => `${d} × ${n / d}`);
+const prime7 = (n: number) => divs7(n).length === 2;
+function checkT7(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 100, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const nums = (ok: (n: number) => boolean) => { opts.forEach((o) => expect(isNum(o), Q).toBe(true)); return exactlyOne((o) => ok(N(o))); };
+  const two = (o: string) => { const m = /^(\d+) and (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return [Number(m![1]), Number(m![2])]; };
+  const R: [RegExp, (m: number[]) => boolean][] = [
+    // ---- 7.1.1 ----
+    [/^Which factor pair of (\d+) does the array show\?$/, ([n]) => { if (p?.kind !== "darray") throw new Error(`no array: ${Q}`); expect(p.rows * p.cols, Q).toBe(n); return exactlyOne((o) => o === `${p.rows} and ${p.cols}`); }],
+    [/^(\d+) and ___ are a factor pair of (\d+)\. What number goes in the blank\?$/, ([a, n]) => { expect(n % a, Q).toBe(0); return is(n / a); }],
+    [/^\w+ lays (\d+) square tiles in a rectangle with (\d+) equal rows\. How many tiles are in each row\?$/, ([n, r]) => { expect(n % r, Q).toBe(0); return is(n / r); }],
+    [/^Which equation shows that (\d+) is a factor of (\d+)\?$/, ([a, n]) => exactlyOne((o) => { const m = /^(\d+) × (\d+) = (\d+)$/.exec(o); return !!m && +m[1] * +m[2] === +m[3] && +m[3] === n && (+m[1] === a || +m[2] === a); })],
+    [/^Which is a factor pair of (\d+)\?$/, ([n]) => exactlyOne((o) => { const [x, y] = two(o); return x * y === n; })],
+    [/^Which is NOT a factor pair of (\d+)\?$/, ([n]) => exactlyOne((o) => { const [x, y] = two(o); return x * y !== n; })],
+    // ---- 7.2.1 ----
+    [/^Which number is a factor of (\d+)\?$/, ([n]) => nums((x) => n % x === 0)],
+    [/^Which number is NOT a factor of (\d+)\?$/, ([n]) => nums((x) => n % x !== 0)],
+    [/^Is (\d+) a factor of (\d+)\? Divide to find out\.$/, ([d, n]) => exactlyOne((o) => {
+      const m = /^(Yes|No): (\d+) ÷ (\d+) = (\d+)(?: R (\d+))?$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull();
+      const k = +m![4], r = m![5] === undefined ? 0 : +m![5];
+      return +m![2] === n && +m![3] === d && k === Math.floor(n / d) && r === n % d && (m![1] === "Yes") === (r === 0);
+    })],
+    [/^\w+ has (\d+) (?:stickers|stamps|photos|cards) to put in equal rows, with none left over\. How many rows could \w+ make\?$/, ([n]) => nums((x) => x > 1 && n % x === 0)],
+    [/^Which number greater than 10 is a factor of (\d+)\?$/, ([n]) => { opts.forEach((o) => expect(N(o), Q).toBeGreaterThan(10)); return nums((x) => n % x === 0); }],
+    [/^Which list shows only factors of (\d+)\?$/, ([n]) => exactlyOne((o) => { const m = /^(\d+), (\d+) and (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return m!.slice(1).every((x) => n % +x === 0); })],
+    // ---- 7.2.2 ----
+    [/^Two numbers have a product of (\d+)\. One of them is (\d+)\. What is the other number\?$/, ([n, a]) => { expect(n % a, Q).toBe(0); return is(n / a); }],
+    [/^Which two numbers have a product of (\d+)\?$/, ([n]) => exactlyOne((o) => { const [x, y] = two(o); return x * y === n; })],
+    [/^Which three numbers have a product of (\d+)\?$/, ([n]) => exactlyOne((o) => { const m = /^(\d+), (\d+) and (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return +m![1] * +m![2] * +m![3] === n; })],
+    [/^Two numbers have a product of (\d+) and a sum of (\d+)\. What are the two numbers\?$/, ([n, s]) => exactlyOne((o) => { const [x, y] = two(o); return x * y === n && x + y === s; })],
+    [/^Two numbers have a product of (\d+)\. One number is (\d+) more than the other\. What is the smaller number\?$/, ([n, k]) => { const x = divs7(n).filter((d) => d * (d + k) === n); expect(x.length, Q).toBe(1); return is(x[0]); }],
+    [/^\w+ plants (\d+) trees in equal rows\. Each row has more than (\d+) and fewer than (\d+) trees\. How many trees could be in each row\?$/, ([n, lo, hi]) => nums((x) => n % x === 0 && x > lo && x < hi)],
+    // ---- 7.3.1 ----
+    [/^How many factor pairs does (\d+) have\?$/, ([n]) => is(pairs7(n).length)],
+    [/^(\d+) has (\d+) factor pairs\. (?:Three|Four|Five) are (.+)\. Which factor pair is missing\?$/, () => {
+      const m = /^(\d+) has (\d+) factor pairs\. (?:Three|Four|Five) are (.+)\. Which factor pair is missing\?$/.exec(Q)!, n = +m[1], all = pairs7(n), shown = m[3].split(/, | and /);
+      expect(all.length, Q).toBe(+m[2]); shown.forEach((x) => expect(all, Q).toContain(x));
+      const miss = all.filter((x) => !shown.includes(x)); expect(miss.length, Q).toBe(1); return exactlyOne((o) => o === miss[0]);
+    }],
+    [/^Which list shows all the factor pairs of (\d+)\?$/, ([n]) => exactlyOne((o) => o === pairs7(n).join(", "))],
+    [/^How many factors does (\d+) have\?$/, ([n]) => is(divs7(n).length)],
+    [/^Which number has the most factor pairs\?$/, () => { const c = opts.map((o) => pairs7(N(o)).length), mx = Math.max(...c); expect(c.filter((x) => x === mx).length, Q).toBe(1); return exactlyOne((o) => pairs7(N(o)).length === mx); }],
+    // ---- 7.4.1 ----
+    [/^Which number is prime\?$/, () => nums(prime7)],
+    [/^Which number is composite\?$/, () => nums((x) => x > 1 && !prime7(x))],
+    [/^Is (\d+) prime or composite\?$/, ([n]) => exactlyOne((o) => {
+      if (o === `Prime: its only factors are 1 and ${n}`) return prime7(n);
+      if (o === "Neither prime nor composite") return n === 1;
+      const m = /^Composite: (\d+) = (\d+) × (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull();
+      return +m![1] === n && +m![2] * +m![3] === n && +m![2] > 1 && +m![3] > 1;
+    })],
+    [/^How many prime numbers are there from (\d+) to (\d+)\?$/, ([a, b]) => is(Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(prime7).length)],
+    [/^\w+ says (\d+) is prime because it is odd\. Which is true\?$/, ([n]) => { expect(n % 2, Q).toBe(1); return exactlyOne((o) => {
+      if (o.startsWith(`${n} is prime: `)) return prime7(n);
+      const m = /^(\d+) is composite: (\d+) = (\d+) × (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull();
+      return +m![1] === n && +m![2] === n && +m![3] * +m![4] === n && +m![3] > 1 && +m![4] > 1;
+    }); }],
+    // ---- 7.5.1 ----
+    [/^Which number is a multiple of (\d+)\?$/, ([d]) => nums((x) => x % d === 0)],
+    [/^The multiples of (\d+) start (\d+), (\d+), (\d+)\. What is the (\d+)th multiple of (\d+)\?$/, ([d, a, b, c, k, e]) => { expect([a, b, c, e], Q).toEqual([d, 2 * d, 3 * d, d]); return is(k * d); }],
+    [/^Which number is NOT a multiple of (\d+)\?$/, ([d]) => nums((x) => x % d !== 0)],
+    [/^Which number is a multiple of both (\d+) and (\d+)\?$/, ([a, b]) => nums((x) => x % a === 0 && x % b === 0)],
+    [/^How many multiples of (\d+) are there from 1 to (\d+)\?$/, ([d, l]) => is(Math.floor(l / d))],
+    [/^Which sentence is true\?$/, () => exactlyOne((o) => { const m = /^(\d+) is a (multiple|factor) of (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); const x = +m![1], y = +m![3]; return m![2] === "multiple" ? x % y === 0 : y % x === 0; })],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1).map(Number)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -758,6 +831,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   if (id.startsWith("g4-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
   if (id.startsWith("g4-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
+  if (id.startsWith("g4-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   return false;
 }
 

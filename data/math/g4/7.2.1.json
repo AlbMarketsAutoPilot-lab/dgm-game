@@ -1,0 +1,149 @@
+{
+  "id": "g4-7.2.1",
+  "number": "7.2.1",
+  "name": "Choose factors of a given number",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose factors",
+      "text": "A factor of a number divides it with no remainder. To test a number, divide: 126 ÷ 7 = 18, so 7 is a factor of 126. 126 ÷ 4 = 31 R 2 has a remainder, so 4 is not a factor of 126. A remainder is always less than the number you divide by. A factor is never greater than the number; 252 is a multiple of 126, not a factor. Equal rows with none left over need a factor: the number of rows must divide the total. To check a list, test every number in it: one number that is not a factor makes the list wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "The factors of 126 greater than 10 are 14, 18, 21, 42, 63 and 126."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is a factor of 20?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 is a multiple of 20, not a factor: a factor is never greater than the number. 20 ÷ 5 = 4, so 5 × 4 = 20 and 5 is a factor of 20."
+            },
+            {
+              "option": "6",
+              "text": "20 ÷ 6 = 3 R 2: there is a remainder, so 6 is not a factor of 20. 20 ÷ 5 = 4, so 5 × 4 = 20 and 5 is a factor of 20."
+            },
+            {
+              "option": "7",
+              "text": "20 ÷ 7 = 2 R 6: there is a remainder, so 7 is not a factor of 20. 20 ÷ 5 = 4, so 5 × 4 = 20 and 5 is a factor of 20."
+            }
+          ],
+          "right": "5. 20 ÷ 5 = 4, so 5 × 4 = 20 and 5 is a factor of 20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is NOT a factor of 50?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "50 ÷ 10 = 5 with no remainder, so 10 is a factor. 50 ÷ 8 = 6 R 2: there is a remainder, so 8 is not a factor of 50."
+            },
+            {
+              "option": "2",
+              "text": "50 ÷ 2 = 25 with no remainder, so 2 is a factor. 50 ÷ 8 = 6 R 2: there is a remainder, so 8 is not a factor of 50."
+            },
+            {
+              "option": "5",
+              "text": "50 ÷ 5 = 10 with no remainder, so 5 is a factor. 50 ÷ 8 = 6 R 2: there is a remainder, so 8 is not a factor of 50."
+            }
+          ],
+          "right": "8. 50 ÷ 8 = 6 R 2: there is a remainder, so 8 is not a factor of 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is 3 a factor of 57? Divide to find out.",
+          "answer": "Yes: 57 ÷ 3 = 19",
+          "wrong": [
+            {
+              "option": "Yes: 57 ÷ 3 = 20",
+              "text": "3 × 20 = 60, not 57. 3 × 19 = 57 with no remainder, so 3 is a factor of 57."
+            },
+            {
+              "option": "No: 57 ÷ 3 = 18 R 3",
+              "text": "A remainder of 3 makes one more group of 3: nothing is left over. 3 × 19 = 57 with no remainder, so 3 is a factor of 57."
+            },
+            {
+              "option": "No: 57 ÷ 3 = 19 R 1",
+              "text": "3 × 19 = 57, so nothing is left over. 3 × 19 = 57 with no remainder, so 3 is a factor of 57."
+            }
+          ],
+          "right": "Yes: 57 ÷ 3 = 19. 3 × 19 = 57 with no remainder, so 3 is a factor of 57."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 63 stamps to put in equal rows, with none left over. How many rows could Lea make?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "63 ÷ 4 = 15 R 3: 3 would be left over. 63 ÷ 3 = 21: 3 rows of 21 stamps, none left over, because 3 is a factor of 63."
+            },
+            {
+              "option": "2",
+              "text": "63 ÷ 2 = 31 R 1: 1 would be left over. 63 ÷ 3 = 21: 3 rows of 21 stamps, none left over, because 3 is a factor of 63."
+            },
+            {
+              "option": "5",
+              "text": "63 ÷ 5 = 12 R 3: 3 would be left over. 63 ÷ 3 = 21: 3 rows of 21 stamps, none left over, because 3 is a factor of 63."
+            }
+          ],
+          "right": "3. 63 ÷ 3 = 21: 3 rows of 21 stamps, none left over, because 3 is a factor of 63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number greater than 10 is a factor of 77?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "77 ÷ 12 = 6 R 5: there is a remainder, so 12 is not a factor of 77. 11 × 7 = 77, so 11 is a factor of 77."
+            },
+            {
+              "option": "13",
+              "text": "77 ÷ 13 = 5 R 12: there is a remainder, so 13 is not a factor of 77. 11 × 7 = 77, so 11 is a factor of 77."
+            },
+            {
+              "option": "14",
+              "text": "77 ÷ 14 = 5 R 7: there is a remainder, so 14 is not a factor of 77. 11 × 7 = 77, so 11 is a factor of 77."
+            }
+          ],
+          "right": "11. 11 × 7 = 77, so 11 is a factor of 77."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list shows only factors of 72?",
+          "answer": "2, 18 and 36",
+          "wrong": [
+            {
+              "option": "5, 18 and 36",
+              "text": "5 is not a factor: 72 ÷ 5 = 14 R 2. 72 ÷ 2 = 36, 72 ÷ 18 = 4 and 72 ÷ 36 = 2: no remainder, so 2, 18 and 36 are all factors of 72."
+            },
+            {
+              "option": "2, 16 and 36",
+              "text": "16 is not a factor: 72 ÷ 16 = 4 R 8. 72 ÷ 2 = 36, 72 ÷ 18 = 4 and 72 ÷ 36 = 2: no remainder, so 2, 18 and 36 are all factors of 72."
+            },
+            {
+              "option": "2, 18 and 35",
+              "text": "35 is not a factor: 72 ÷ 35 = 2 R 2. 72 ÷ 2 = 36, 72 ÷ 18 = 4 and 72 ÷ 36 = 2: no remainder, so 2, 18 and 36 are all factors of 72."
+            }
+          ],
+          "right": "2, 18 and 36. 72 ÷ 2 = 36, 72 ÷ 18 = 4 and 72 ÷ 36 = 2: no remainder, so 2, 18 and 36 are all factors of 72."
+        }
+      ]
+    }
+  ]
+}

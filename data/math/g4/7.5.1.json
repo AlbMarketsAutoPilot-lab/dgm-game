@@ -1,0 +1,151 @@
+{
+  "id": "g4-7.5.1",
+  "number": "7.5.1",
+  "name": "Choose the multiples of a given number up to 10",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiples",
+      "text": "A multiple of a number is that number times a whole number. The multiples of 12 are 12, 24, 36, 48 and so on: 12 × 1, 12 × 2, 12 × 3, 12 × 4. The 10th multiple of 12 is 120. A number is a multiple of 12 if it divides by 12 with no remainder. A multiple of two numbers is in both lists. If 12 is a factor of 108, then 108 is a multiple of 12. To count the multiples up to a number, find the last one: 12 × 9 = 108 is the last multiple of 12 up to 110, so there are 9."
+    },
+    {
+      "heading": "Example",
+      "text": "120 is a multiple of both 8 and 12: 120 ÷ 8 = 15 and 120 ÷ 12 = 10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is a multiple of 7?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "32 is a multiple of 8, not of 7: 32 ÷ 7 = 4 R 4. 7 × 4 = 28, so 28 is a multiple of 7."
+            },
+            {
+              "option": "29",
+              "text": "29 ÷ 7 = 4 R 1: 29 is not in the 7s, so it is not a multiple of 7. 7 × 4 = 28, so 28 is a multiple of 7."
+            },
+            {
+              "option": "27",
+              "text": "27 ÷ 7 = 3 R 6: 27 is not in the 7s, so it is not a multiple of 7. 7 × 4 = 28, so 28 is a multiple of 7."
+            }
+          ],
+          "right": "28. 7 × 4 = 28, so 28 is a multiple of 7."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The multiples of 6 start 6, 12, 18. What is the 12th multiple of 6?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "That is the 11th multiple; 6 is the 1st. The 12th multiple of 6 is 12 × 6 = 72."
+            },
+            {
+              "option": "18",
+              "text": "6 + 12 adds; multiply instead. The 12th multiple of 6 is 12 × 6 = 72."
+            },
+            {
+              "option": "78",
+              "text": "That is 6 too much. The 12th multiple of 6 is 12 × 6 = 72."
+            }
+          ],
+          "right": "72. The 12th multiple of 6 is 12 × 6 = 72.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is NOT a multiple of 9?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "9 × 9 = 81: it is a multiple of 9. 61 ÷ 9 = 6 R 7: there is a remainder, so 61 is not a multiple of 9."
+            },
+            {
+              "option": "36",
+              "text": "9 × 4 = 36: it is a multiple of 9. 61 ÷ 9 = 6 R 7: there is a remainder, so 61 is not a multiple of 9."
+            },
+            {
+              "option": "45",
+              "text": "9 × 5 = 45: it is a multiple of 9. 61 ÷ 9 = 6 R 7: there is a remainder, so 61 is not a multiple of 9."
+            }
+          ],
+          "right": "61. 61 ÷ 9 = 6 R 7: there is a remainder, so 61 is not a multiple of 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is a multiple of both 4 and 6?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "52 is a multiple of 4, but not of 6: 52 ÷ 6 = 8 R 4. 24 ÷ 4 = 6 and 24 ÷ 6 = 4: 24 is a multiple of both 4 and 6."
+            },
+            {
+              "option": "18",
+              "text": "18 is a multiple of 6, but not of 4: 18 ÷ 4 = 4 R 2. 24 ÷ 4 = 6 and 24 ÷ 6 = 4: 24 is a multiple of both 4 and 6."
+            },
+            {
+              "option": "46",
+              "text": "46 is a multiple of neither: 46 ÷ 4 = 11 R 2 and 46 ÷ 6 = 7 R 4. 24 ÷ 4 = 6 and 24 ÷ 6 = 4: 24 is a multiple of both 4 and 6."
+            }
+          ],
+          "right": "24. 24 ÷ 4 = 6 and 24 ÷ 6 = 4: 24 is a multiple of both 4 and 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many multiples of 8 are there from 1 to 59?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "8 itself is the 1st multiple; count it too. 8 × 7 = 56 is the last multiple of 8 up to 59, so there are 7: 8 × 1 to 8 × 7."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. 8 × 7 = 56 is the last multiple of 8 up to 59, so there are 7: 8 × 1 to 8 × 7."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too little. 8 × 7 = 56 is the last multiple of 8 up to 59, so there are 7: 8 × 1 to 8 × 7."
+            }
+          ],
+          "right": "7. 8 × 7 = 56 is the last multiple of 8 up to 59, so there are 7: 8 × 1 to 8 × 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence is true?",
+          "answer": "24 is a multiple of 3",
+          "wrong": [
+            {
+              "option": "3 is a multiple of 24",
+              "text": "3 is less than 24: 3 is a factor of 24. 3 × 8 = 24, so 24 is a multiple of 3, and 3 is a factor of 24."
+            },
+            {
+              "option": "24 is a factor of 3",
+              "text": "24 is greater than 3, so it cannot be a factor of 3. 3 × 8 = 24, so 24 is a multiple of 3, and 3 is a factor of 24."
+            },
+            {
+              "option": "24 is a multiple of 5",
+              "text": "24 ÷ 5 = 4 R 4: 24 is not a multiple of 5. 3 × 8 = 24, so 24 is a multiple of 3, and 3 is a factor of 24."
+            }
+          ],
+          "right": "24 is a multiple of 3. 3 × 8 = 24, so 24 is a multiple of 3, and 3 is a factor of 24."
+        }
+      ]
+    }
+  ]
+}

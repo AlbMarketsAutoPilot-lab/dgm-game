@@ -1,0 +1,151 @@
+{
+  "id": "g4-7.2.2",
+  "number": "7.2.2",
+  "name": "Choose numbers with a particular product",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers with a product",
+      "text": "Two numbers with a product of 144 are a factor pair of 144, like 9 and 16. If one number is known, divide: 144 ÷ 9 = 16. For three numbers, multiply two of them first, then the third: 2 × 6 is 12, and 12 times 12 is 144. When a sum or a difference is given too, list the factor pairs and test each one; only one pair fits both. In a story with limits, such as rows of more than 10, keep only the factors inside the limits."
+    },
+    {
+      "heading": "Example",
+      "text": "Product 144 and sum 25: 9 and 16, because 9 × 16 = 144 and 9 + 16 = 25."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two numbers have a product of 65. One of them is 5. What is the other number?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. 65 ÷ 5 = 13, because 5 × 13 = 65."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. 65 ÷ 5 = 13, because 5 × 13 = 65."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too little. 65 ÷ 5 = 13, because 5 × 13 = 65."
+            }
+          ],
+          "right": "13. 65 ÷ 5 = 13, because 5 × 13 = 65.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers have a product of 35?",
+          "answer": "5 and 7",
+          "wrong": [
+            {
+              "option": "5 and 30",
+              "text": "5 + 30 = 35 is a sum, not a product. 5 × 7 = 35, so 5 and 7 have a product of 35."
+            },
+            {
+              "option": "6 and 7",
+              "text": "6 × 7 = 42, not 35. 5 × 7 = 35, so 5 and 7 have a product of 35."
+            },
+            {
+              "option": "5 and 8",
+              "text": "5 × 8 = 40, not 35. 5 × 7 = 35, so 5 and 7 have a product of 35."
+            }
+          ],
+          "right": "5 and 7. 5 × 7 = 35, so 5 and 7 have a product of 35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which three numbers have a product of 90?",
+          "answer": "3, 5 and 6",
+          "wrong": [
+            {
+              "option": "3, 5 and 7",
+              "text": "15 × 7 = 105, not 90. 3 × 5 = 15 and 15 × 6 = 90, so 3, 5 and 6 have a product of 90."
+            },
+            {
+              "option": "3, 5 and 82",
+              "text": "3 + 5 + 82 = 90 is a sum, not a product. 3 × 5 = 15 and 15 × 6 = 90, so 3, 5 and 6 have a product of 90."
+            },
+            {
+              "option": "4, 5 and 6",
+              "text": "20 × 6 = 120, not 90. 3 × 5 = 15 and 15 × 6 = 90, so 3, 5 and 6 have a product of 90."
+            }
+          ],
+          "right": "3, 5 and 6. 3 × 5 = 15 and 15 × 6 = 90, so 3, 5 and 6 have a product of 90."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two numbers have a product of 44 and a sum of 15. What are the two numbers?",
+          "answer": "4 and 11",
+          "wrong": [
+            {
+              "option": "2 and 22",
+              "text": "2 × 22 = 44, but 2 + 22 = 24, not 15. 4 × 11 = 44 and 4 + 11 = 15."
+            },
+            {
+              "option": "1 and 44",
+              "text": "1 × 44 = 44, but 1 + 44 = 45, not 15. 4 × 11 = 44 and 4 + 11 = 15."
+            },
+            {
+              "option": "3 and 12",
+              "text": "3 + 12 = 15, but 3 × 12 = 36, not 44. 4 × 11 = 44 and 4 + 11 = 15."
+            }
+          ],
+          "right": "4 and 11. 4 × 11 = 44 and 4 + 11 = 15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two numbers have a product of 48. One number is 8 more than the other. What is the smaller number?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 × 24 = 48, but 24 − 2 = 22, not 8. 4 × 12 = 48 and 12 − 4 = 8, so the numbers are 4 and 12."
+            },
+            {
+              "option": "12",
+              "text": "12 is the larger number. 4 × 12 = 48 and 12 − 4 = 8, so the numbers are 4 and 12."
+            },
+            {
+              "option": "6",
+              "text": "6 × 8 = 48, but 8 − 6 = 2, not 8. 4 × 12 = 48 and 12 − 4 = 8, so the numbers are 4 and 12."
+            }
+          ],
+          "right": "4. 4 × 12 = 48 and 12 − 4 = 8, so the numbers are 4 and 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea plants 56 trees in equal rows. Each row has more than 7 and fewer than 10 trees. How many trees could be in each row?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "56 ÷ 9 = 6 R 2: the rows would not be equal. 8 is a factor of 56, more than 7 and fewer than 10: 7 rows of 8 trees."
+            },
+            {
+              "option": "28",
+              "text": "28 is a factor of 56, but it is not fewer than 10. 8 is a factor of 56, more than 7 and fewer than 10: 7 rows of 8 trees."
+            },
+            {
+              "option": "7",
+              "text": "7 is a factor of 56, but it is not more than 7. 8 is a factor of 56, more than 7 and fewer than 10: 7 rows of 8 trees."
+            }
+          ],
+          "right": "8. 8 is a factor of 56, more than 7 and fewer than 10: 7 rows of 8 trees."
+        }
+      ]
+    }
+  ]
+}
