@@ -7,7 +7,8 @@
 // - amodel: an area model, a rectangle split into parts as wide as the numbers on top (`top`), as tall as the number at
 //   the side, each part's product written inside or a question mark;
 // - darray (Grade 4 Topic 5): an array of dots, `rows` rows of `cols`, the columns in tens with a small gap after each ten;
-//   `split`: the tens part and the ones part in two colors with a dashed line between them.
+//   `split`: the tens part and the ones part in two colors with a dashed line between them;
+// - cstrip (Grade 4 Topic 6): a strip diagram, one row of equal boxes per name, for comparison and multi-step stories.
 // The game's own style: paper card, purple ink outline, soft festival colors; wide and low for small and sideways screens.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -139,4 +140,58 @@ export function darray(rows: number, cols: number, split = false): string {
   }
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += `<circle cx="${f2(xs(c))}" cy="${f2(y0 + r * cell + cell / 2)}" r="7" fill="${split && c >= tensC ? C.leaf : C.deep}" stroke="${INK}" stroke-width="1.2"/>`;
   return svg(W, H, `An array of dots: ${rows} rows of ${cols}${split && tensC && tensC < cols ? `, split into a part ${tensC} wide and a part ${cols - tensC} wide` : ""}.`, s);
+}
+
+/** One part of a strip diagram row: `n` equal boxes (1 if left out), each showing `v` (a question mark, or nothing for
+ * ""); `dash`: a white dashed box (a part that is not there yet, or left over). */
+export type CSeg = { v: number | "?" | ""; n?: number; dash?: boolean };
+/** A strip diagram row: its name, its parts from the left, and its total at the right (`tot`); `fit`: the row is drawn
+ * as long as the longest row (a whole cut into its parts), not box by box. */
+export type CRow = { name: string; segs: CSeg[]; tot?: number | "?"; fit?: boolean };
+const cmN = (v: number) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+/** A strip diagram for comparison and multi-step stories (Grade 4 Topic 6): one row per name, equal boxes as wide as
+ * each other in every row that is not `fit` (so "4 times as many" is 4 boxes against 1); `diff`: the difference as a
+ * dashed box after the shorter of two rows; `whole`: a bracket at the right around all the rows, the total of them all. */
+export function cstrip(rows: CRow[], whole?: number | "?", diff?: number | "?"): string {
+  const slots = (r: CRow) => r.segs.reduce((a, g) => a + (g.n ?? 1), 0);
+  const free = rows.filter((r) => !r.fit), most = Math.max(1, ...free.map(slots));
+  const u = free.length ? Math.max(30, Math.min(64, 270 / most)) : 0, L = free.length ? most * u : 270;
+  const nameW = Math.max(...rows.map((r) => r.name.length)) * 11 + 10, x0 = 8 + nameW, h = 40, gap = 10, y0 = 10;
+  const right = whole !== undefined || rows.some((r) => r.tot !== undefined), xR = x0 + L + 10;
+  const W = x0 + L + (right ? 76 : 10), H = y0 * 2 + rows.length * (h + gap) - gap;
+  const yOf = (i: number) => y0 + i * (h + gap), lenOf = (r: CRow) => (r.fit ? L : slots(r) * u);
+  const label = (x: number, y: number, v: number | "?", anchor = "start") => (v === "?" ? ask(anchor === "start" ? x + 14 : x, y, 14) : txt(x, y + 8, cmN(v), 21, INK, anchor));
+  const inBox = (x: number, y: number, w: number, v: number | "?" | "") => {
+    if (v === "") return "";
+    if (v === "?") return ask(x + w / 2, y + h / 2, Math.min(13, w * 0.3));
+    const t = cmN(v); return txt(x + w / 2, y + h / 2 + 8, t, Math.min(22, (w - 5) / (t.length * 0.6)));
+  };
+  let s = card(W, H);
+  rows.forEach((r, i) => {
+    const y = yOf(i), bw = r.fit ? L / slots(r) : u;
+    s += txt(x0 - 6, y + h / 2 + 7, r.name, 19, INK, "end");
+    let x = x0;
+    r.segs.forEach((g, j) => {
+      for (let k = 0; k < (g.n ?? 1); k++) {
+        s += g.dash ? `<rect x="${f2(x)}" y="${y}" width="${f2(bw)}" height="${h}" fill="#ffffff" stroke="${INK}" stroke-width="1.8" stroke-dasharray="5 3"/>`
+          : `<rect x="${f2(x)}" y="${y}" width="${f2(bw)}" height="${h}" fill="${["#f6d55c", "#9fc5ef", "#f4b0a6", "#a9d6a0"][j % 4]}" ${S2}/>`;
+        s += inBox(x, y, bw, g.v); x += bw;
+      }
+    });
+    if (r.tot !== undefined) {
+      if (lenOf(r) < L) s += `<path d="M${f2(x0 + lenOf(r) + 4)} ${y + h / 2}H${f2(xR - 4)}" stroke="${INK}" stroke-width="1.6" stroke-dasharray="2 4"/>`;
+      s += `<path d="M${f2(xR)} ${y + 3}H${f2(xR + 7)}V${y + h - 3}H${f2(xR)}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>` + label(xR + 13, y + h / 2, r.tot);
+    }
+  });
+  if (diff !== undefined && rows.length === 2) {
+    const [a, b] = rows.map(lenOf), i = a < b ? 0 : 1, y = yOf(i), x = x0 + Math.min(a, b), w = Math.abs(a - b);
+    s += `<rect x="${f2(x)}" y="${y}" width="${f2(w)}" height="${h}" fill="#ffffff" stroke="${C.red}" stroke-width="2" stroke-dasharray="6 4"/>` + inBox(x, y, w, diff);
+  }
+  if (whole !== undefined) {
+    const yt = yOf(0) + 2, yb = yOf(rows.length - 1) + h - 2;
+    s += `<path d="M${f2(xR)} ${yt}H${f2(xR + 9)}V${yb}H${f2(xR)}M${f2(xR + 9)} ${(yt + yb) / 2}H${f2(xR + 14)}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>` + label(xR + 18, (yt + yb) / 2, whole);
+  }
+  const say = (v: number | "?" | "") => (v === "?" ? "a question mark" : v === "" ? "empty" : cmN(v));
+  const said = rows.map((r) => `${r.name}: ${r.segs.map((g) => `${g.n ?? 1} ${g.dash ? "dashed " : ""}box${(g.n ?? 1) > 1 ? "es" : ""} of ${say(g.v)}`).join(" and ")}${r.tot !== undefined ? `, in all ${say(r.tot)}` : ""}`).join("; ");
+  return svg(W, H, `A strip diagram. ${said}${diff !== undefined ? `; the difference is ${say(diff)}` : ""}${whole !== undefined ? `; all together ${say(whole)}` : ""}.`, s);
 }

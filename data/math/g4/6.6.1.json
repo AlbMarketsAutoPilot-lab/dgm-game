@@ -1,0 +1,154 @@
+{
+  "id": "g4-6.6.1",
+  "number": "6.6.1",
+  "name": "Multi-step word problems II",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Longer word problems",
+      "text": "Plan the steps: find the hidden questions, solve them in order, then answer. Some stories go backward: start with the end and undo each change. If something is left over after dividing, decide what it means: more trips or tables for the ones left over. Write an equation with n to show the steps."
+    },
+    {
+      "heading": "Example",
+      "text": "Start? Then 99 come in and 111 go out, leaving 1,000: 1,000 + 111 − 99 = 1,012 at the start."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 23 comic books. Mei has 4 times as many comic books as Sam. Kai has 39 more comic books than Mei. How many comic books do the three have in all?",
+          "answer": "246",
+          "wrong": [
+            {
+              "option": "131",
+              "text": "That is Kai only. Mei: 23 × 4 = 92. Kai: 92 + 39 = 131. In all: 23 + 92 + 131 = 246."
+            },
+            {
+              "option": "256",
+              "text": "That is 10 too much. Mei: 23 × 4 = 92. Kai: 92 + 39 = 131. In all: 23 + 92 + 131 = 246."
+            },
+            {
+              "option": "266",
+              "text": "That is 20 too much. Mei: 23 × 4 = 92. Kai: 92 + 39 = 131. In all: 23 + 92 + 131 = 246."
+            }
+          ],
+          "right": "246. Mei: 23 × 4 = 92. Kai: 92 + 39 = 131. In all: 23 + 92 + 131 = 246.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A camp buys 3 bags of 50 marshmallows. It shares them equally among 6 campfires. Which equation finds n, the number at each campfire?",
+          "answer": "n = (3 × 50) ÷ 6",
+          "wrong": [
+            {
+              "option": "n = (3 × 50) × 6",
+              "text": "Sharing means divide, not multiply. First all the marshmallows, 3 × 50; then share them among 6: n = (3 × 50) ÷ 6."
+            },
+            {
+              "option": "n = (3 + 50) ÷ 6",
+              "text": "3 bags of 50 means multiply, not add. First all the marshmallows, 3 × 50; then share them among 6: n = (3 × 50) ÷ 6."
+            },
+            {
+              "option": "n = (3 × 50) − 6",
+              "text": "Sharing among 6 means divide, not take away 6. First all the marshmallows, 3 × 50; then share them among 6: n = (3 × 50) ÷ 6."
+            }
+          ],
+          "right": "n = (3 × 50) ÷ 6. First all the marshmallows, 3 × 50; then share them among 6: n = (3 × 50) ÷ 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A camp has 7 cabins of 15 campers and 8 counselors. Each boat holds 9 people. How many boat trips are needed to take everyone across the lake?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The 5 people left over need one more trip. People: 7 × 15 + 8 = 113. 113 ÷ 9 = 12 R 5: 12 full trips and 1 more for the 5 left, so 13 trips."
+            },
+            {
+              "option": "5",
+              "text": "5 is the remainder, not the trips. People: 7 × 15 + 8 = 113. 113 ÷ 9 = 12 R 5: 12 full trips and 1 more for the 5 left, so 13 trips."
+            },
+            {
+              "option": "14",
+              "text": "That is 1 too much. People: 7 × 15 + 8 = 113. 113 ÷ 9 = 12 R 5: 12 full trips and 1 more for the 5 left, so 13 trips."
+            }
+          ],
+          "right": "13. People: 7 × 15 + 8 = 113. 113 ÷ 9 = 12 R 5: 12 full trips and 1 more for the 5 left, so 13 trips.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A store gets 93 new games. Then it sells 8 boxes of 12 games. Now it has 173 games. How many games did it have at the start?",
+          "answer": "176",
+          "wrong": [
+            {
+              "option": "170",
+              "text": "Going back, the sold games are added, not taken away. Work back: undo the sale, 173 + 8 × 12 = 269; undo the new games, 269 − 93 = 176."
+            },
+            {
+              "option": "166",
+              "text": "That is 10 too little. Work back: undo the sale, 173 + 8 × 12 = 269; undo the new games, 269 − 93 = 176."
+            },
+            {
+              "option": "362",
+              "text": "The new games came in, so take them away to go back. Work back: undo the sale, 173 + 8 × 12 = 269; undo the new games, 269 − 93 = 176."
+            }
+          ],
+          "right": "176. Work back: undo the sale, 173 + 8 × 12 = 269; undo the new games, 269 − 93 = 176.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A factory makes 693 toys each day for 4 days. It ships them in boxes of 6. How many boxes does it fill?",
+          "answer": "462",
+          "wrong": [
+            {
+              "option": "452",
+              "text": "That is 10 too little. Toys: 693 × 4 = 2,772. Boxes: 2,772 ÷ 6 = 462."
+            },
+            {
+              "option": "442",
+              "text": "That is 20 too little. Toys: 693 × 4 = 2,772. Boxes: 2,772 ÷ 6 = 462."
+            },
+            {
+              "option": "2,772",
+              "text": "2,772 is the toys, not the boxes: divide by 6. Toys: 693 × 4 = 2,772. Boxes: 2,772 ÷ 6 = 462."
+            }
+          ],
+          "right": "462. Toys: 693 × 4 = 2,772. Boxes: 2,772 ÷ 6 = 462.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school has 6 classes of 22 students. Each table seats 7 students. 14 tables are already set up. How many more tables are needed for all the students?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "19 is all the tables; 14 are already set up. Students: 6 × 22 = 132. 132 ÷ 7 = 18 R 6, so 19 tables in all. More: 19 − 14 = 5."
+            },
+            {
+              "option": "6",
+              "text": "That is 1 too much. Students: 6 × 22 = 132. 132 ÷ 7 = 18 R 6, so 19 tables in all. More: 19 − 14 = 5."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too much. Students: 6 × 22 = 132. 132 ÷ 7 = 18 R 6, so 19 tables in all. More: 19 − 14 = 5."
+            }
+          ],
+          "right": "5. Students: 6 × 22 = 132. 132 ÷ 7 = 18 R 6, so 19 tables in all. More: 19 − 14 = 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

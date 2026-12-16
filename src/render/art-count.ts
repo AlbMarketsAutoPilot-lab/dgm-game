@@ -13,7 +13,7 @@ import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
-import { amodel, darray, type LFig, lines, turn } from "./art-lines";
+import { amodel, type CRow, cstrip, darray, type LFig, lines, turn } from "./art-lines";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -137,6 +137,7 @@ export type CountPic =
   | { kind: "turn"; n: number; k: number }
   | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number }
   | { kind: "darray"; rows: number; cols: number; split?: boolean }
+  | { kind: "cstrip"; rows: CRow[]; whole?: number | "?"; diff?: number | "?" }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
@@ -864,6 +865,7 @@ export function countPic(p: CountPic): string {
     case "turn": return turn(p.n, p.k);
     case "amodel": return amodel(p.top, p.side, p.show, p);
     case "darray": return darray(p.rows, p.cols, !!p.split);
+    case "cstrip": return cstrip(p.rows, p.whole, p.diff);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);

@@ -1,0 +1,152 @@
+{
+  "id": "g4-6.5.3",
+  "number": "6.5.3",
+  "name": "Word problems with extra or missing information",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Extra or missing information",
+      "text": "Read the question first, then decide which facts you need. A fact that does not change the answer is extra: leave it out. If a fact you need is not in the story, the problem cannot be solved until you know it. Then solve with the needed facts only."
+    },
+    {
+      "heading": "Example",
+      "text": "A van has 11 rows of 4 seats; 2 dogs ride along. The dogs are not needed to count the seats: 11 × 4 = 44."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A garden has 3 rows of 43 tulips. 94 people visit the garden. How many tulips are in the garden? Which fact is not needed?",
+          "answer": "94 people",
+          "wrong": [
+            {
+              "option": "3 rows",
+              "text": "3 rows is needed. To answer, use 3 rows and 43 tulips in each row: 3 × 43 = 129."
+            },
+            {
+              "option": "43 tulips in each row",
+              "text": "43 tulips in each row is needed. To answer, use 3 rows and 43 tulips in each row: 3 × 43 = 129."
+            },
+            {
+              "option": "None: all are needed",
+              "text": "94 people do not change the answer. To answer, use 3 rows and 43 tulips in each row: 3 × 43 = 129."
+            }
+          ],
+          "right": "94 people. To answer, use 3 rows and 43 tulips in each row: 3 × 43 = 129."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A class reads 34 pages each day for 7 days. The class has 28 students. How many pages does the class read?",
+          "answer": "238",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "7 days of 34 pages means multiply. 34 × 7 = 238."
+            },
+            {
+              "option": "237",
+              "text": "That is 1 too little. 28 students are not needed. 34 × 7 = 238."
+            },
+            {
+              "option": "6,664",
+              "text": "The class reads the pages together: the number of students is not needed. 34 × 7 = 238."
+            }
+          ],
+          "right": "238. 28 students are not needed. 34 × 7 = 238.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A baker puts 12 muffins in each box. How many boxes does the baker fill? What fact is missing?",
+          "answer": "How many muffins the baker has",
+          "wrong": [
+            {
+              "option": "How many muffins go in each box",
+              "text": "That is given: 12 muffins in each box. The story gives 12 muffins in each box; it also needs how many muffins the baker has."
+            },
+            {
+              "option": "How many people are watching",
+              "text": "That does not change the answer. The story gives 12 muffins in each box; it also needs how many muffins the baker has."
+            },
+            {
+              "option": "Nothing: it can be solved",
+              "text": "One number is not enough to find the answer. The story gives 12 muffins in each box; it also needs how many muffins the baker has."
+            }
+          ],
+          "right": "How many muffins the baker has. The story gives 12 muffins in each box; it also needs how many muffins the baker has."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden has 6 rows of 135 tulips. 45 people visit the garden. How many tulips are in the garden?",
+          "answer": "810",
+          "wrong": [
+            {
+              "option": "141",
+              "text": "6 rows of 135 means multiply. 6 × 135 = 810."
+            },
+            {
+              "option": "855",
+              "text": "The visitors are not tulips: that fact is not needed. 6 × 135 = 810."
+            },
+            {
+              "option": "820",
+              "text": "That is 10 too much. 45 people are not needed. 6 × 135 = 810."
+            }
+          ],
+          "right": "810. 45 people are not needed. 6 × 135 = 810.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm has 5 rows of 32 apple trees and 230 pear trees. 6 workers pick fruit. How many trees does the farm have?",
+          "answer": "390",
+          "wrong": [
+            {
+              "option": "160",
+              "text": "The pear trees were left out. Apple trees: 5 × 32 = 160. All the trees: 160 + 230 = 390."
+            },
+            {
+              "option": "267",
+              "text": "5 rows of 32 means multiply. Apple trees: 5 × 32 = 160. All the trees: 160 + 230 = 390."
+            },
+            {
+              "option": "380",
+              "text": "That is 10 too little. The 6 workers are not needed. Apple trees: 5 × 32 = 160. All the trees: 160 + 230 = 390."
+            }
+          ],
+          "right": "390. The 6 workers are not needed. Apple trees: 5 × 32 = 160. All the trees: 160 + 230 = 390.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm has 6 rows of 63 apple trees and 178 pear trees. 7 workers pick fruit. How many trees does the farm have? Which fact is not needed?",
+          "answer": "7 workers",
+          "wrong": [
+            {
+              "option": "6 rows",
+              "text": "The rows are needed to count the apple trees. Use the rows, the trees in each row and the pear trees. Apple trees: 6 × 63 = 378. All the trees: 378 + 178 = 556."
+            },
+            {
+              "option": "63 trees in each row",
+              "text": "The trees in each row are needed. Use the rows, the trees in each row and the pear trees. Apple trees: 6 × 63 = 378. All the trees: 378 + 178 = 556."
+            },
+            {
+              "option": "178 pear trees",
+              "text": "The pear trees are trees too: they are needed. Use the rows, the trees in each row and the pear trees. Apple trees: 6 × 63 = 378. All the trees: 378 + 178 = 556."
+            }
+          ],
+          "right": "7 workers. Use the rows, the trees in each row and the pear trees. Apple trees: 6 × 63 = 378. All the trees: 378 + 178 = 556."
+        }
+      ]
+    }
+  ]
+}

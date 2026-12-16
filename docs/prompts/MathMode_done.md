@@ -1143,7 +1143,33 @@
   and ones parts in two colors with a dashed line; 3 to 6 rows, at most 19 columns so the dots stay readable at
   360 × 640); the in-and-out table (`io`) gained `op: "÷"` ("Rule: divide by 4", commas, wider cells for 4-digit
   numbers; older tables unchanged). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at.
-- **The next session** (Grade 4 Topic 6, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 6 "Use Operations with Whole Numbers to Solve Problems" (M9, 16 Dec 2026), 10 chapters, 6.1.1 to
+  6.6.1, none created (the "Also consider" items are 6.5.2 and 6.5.3):** one file, `src/math/g4/t06.ts`; `checkT6` in
+  `test/math-g4.test.ts` works every answer out again from the question's numbers and words (one pattern per story
+  sentence) and from the strip diagram (its rows, boxes, totals and difference). Grade 3 Topic 11 solves two-step
+  stories within 1,000, and Grade 4 Topics 3 to 5 have one-step "times as many" stories; Topic 6 goes further (Common
+  Core 4.OA.A.1, 4.OA.A.2, 4.OA.A.3): a multiplication equation read as a comparison and the other way, the larger
+  number, the times or the smaller number missing; additive or multiplicative comparison (which operation, which
+  equation for n, the answer, how many more, two comparisons in a row); comparison stories with larger numbers (a
+  2-digit multiplier, how many times as many, how many fewer) and divided by 1-digit numbers (a 0 in the quotient, both
+  amounts together); strip diagrams for multi-step comparisons (in all, how many more, which equation, one box from the
+  whole or from the difference) and for multi-step stories (what is left, a whole and its parts, shares after adding,
+  three steps); multi-step stories with equations for n (brackets that must be there, the value of n); reasonable
+  answers with every 3- and 4-digit number rounded to the nearest hundred (the estimate, which answer is reasonable,
+  yes or no with the estimate; numbers never end in 50); extra or missing information (which fact is not needed, what
+  fact is missing, solving with an extra fact); longer stories (three steps, working back to the start, remainders:
+  one more boat trip, the tables still needed). Grade 4's own story sentences (an aquarium, a train station, a ferry, a
+  bike shop, a recycling center, a pumpkin patch, a science fair, toy factories, a bookstore, a bakery, a farm, a
+  library, a theater, a stadium, a bus company, a garden, a camp, a store). The wrong answers are the slips: adding
+  instead of multiplying and the other way round, multiplying when the other has fewer, one box too many or too few, a
+  step left out, the extra fact used, the remainder ignored. No measurement units, so no Metric and US versions. New
+  picture `cstrip` (`src/render/art-lines.ts`): one row of equal boxes per name (to scale, so "5 times as many" is 5
+  boxes against 1), a row may be drawn full width as a whole cut into parts (`fit`), dashed boxes for what is left, a
+  total at a row's end, a bracket around all rows (`whole`) or a red dashed difference (`diff`); blank boxes are `""`,
+  not null (the probe reads null as a fault). Long story questions shrink the picture on a 360 × 640 phone: the
+  picture is at most about 360 wide and the questions with a picture are kept to four lines. Screenshots at 390 × 844,
+  360 × 640 and 844 × 390 looked at.
+- **The next session** (Grade 4 Topic 7, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

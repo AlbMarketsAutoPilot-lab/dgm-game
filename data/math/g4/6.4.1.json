@@ -1,0 +1,304 @@
+{
+  "id": "g4-6.4.1",
+  "number": "6.4.1",
+  "name": "Multi-step word problems with strip diagrams",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step with strip diagrams",
+      "text": "A strip diagram shows the whole and its parts. Equal groups are equal boxes: multiply to find them. To find what is left, take the parts away from the whole. When amounts are put together and then shared, add first, then divide the total into equal boxes. Write each step and its answer."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop has 1,000 cups and sells 9 boxes of 11: 9 × 11 = 99, so 1,000 − 99 = 901 cups are left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bakery bakes 339 rolls. It sells 3 trays of 12 rolls. How many rolls does it have left?",
+          "answer": "303",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "36 rolls were sold; take them away from 339. Sold: 3 × 12 = 36. Left: 339 − 36 = 303."
+            },
+            {
+              "option": "293",
+              "text": "That is 10 too little. Sold: 3 × 12 = 36. Left: 339 − 36 = 303."
+            },
+            {
+              "option": "327",
+              "text": "That takes away only 1 tray. Sold: 3 × 12 = 36. Left: 339 − 36 = 303."
+            }
+          ],
+          "right": "303. Sold: 3 × 12 = 36. Left: 339 − 36 = 303.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Rolls",
+                "segs": [
+                  {
+                    "v": 12,
+                    "n": 3
+                  },
+                  {
+                    "v": "?",
+                    "dash": true
+                  }
+                ],
+                "tot": 339,
+                "fit": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school buys 5 boxes of 74 markers and 176 more markers. How many markers does it buy in all?",
+          "answer": "546",
+          "wrong": [
+            {
+              "option": "250",
+              "text": "That counts only 1 box. 5 boxes: 5 × 74 = 370. In all: 370 + 176 = 546."
+            },
+            {
+              "option": "370",
+              "text": "The 176 more markers were left out. 5 boxes: 5 × 74 = 370. In all: 370 + 176 = 546."
+            },
+            {
+              "option": "556",
+              "text": "That is 10 too much. 5 boxes: 5 × 74 = 370. In all: 370 + 176 = 546."
+            }
+          ],
+          "right": "546. 5 boxes: 5 × 74 = 370. In all: 370 + 176 = 546.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Markers",
+                "segs": [
+                  {
+                    "v": 74,
+                    "n": 5
+                  },
+                  {
+                    "v": 176
+                  }
+                ],
+                "tot": "?",
+                "fit": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two classes collect 497 and 288 cans. They share all the cans equally among 5 teams. How many cans does each team get?",
+          "answer": "157",
+          "wrong": [
+            {
+              "option": "156",
+              "text": "That is 1 too little. All the cans: 497 + 288 = 785. Each team: 785 ÷ 5 = 157."
+            },
+            {
+              "option": "785",
+              "text": "785 is all the cans; share them among 5 teams. All the cans: 497 + 288 = 785. Each team: 785 ÷ 5 = 157."
+            },
+            {
+              "option": "3,925",
+              "text": "Sharing means divide, not multiply. All the cans: 497 + 288 = 785. Each team: 785 ÷ 5 = 157."
+            }
+          ],
+          "right": "157. All the cans: 497 + 288 = 785. Each team: 785 ÷ 5 = 157.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Cans",
+                "segs": [
+                  {
+                    "v": 497
+                  },
+                  {
+                    "v": 288
+                  }
+                ],
+                "fit": true,
+                "tot": 785
+              },
+              {
+                "name": "Teams",
+                "segs": [
+                  {
+                    "v": "?",
+                    "n": 5
+                  }
+                ],
+                "fit": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana collects 44 shells each day for 4 days and gives 61 shells to a friend. How many shells does Ana have left?",
+          "answer": "115",
+          "wrong": [
+            {
+              "option": "105",
+              "text": "That is 10 too little. Collected: 4 × 44 = 176. Left: 176 − 61 = 115."
+            },
+            {
+              "option": "95",
+              "text": "That is 20 too little. Collected: 4 × 44 = 176. Left: 176 − 61 = 115."
+            },
+            {
+              "option": "85",
+              "text": "That is 30 too little. Collected: 4 × 44 = 176. Left: 176 − 61 = 115."
+            }
+          ],
+          "right": "115. Collected: 4 × 44 = 176. Left: 176 − 61 = 115.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Days",
+                "segs": [
+                  {
+                    "v": 44,
+                    "n": 4
+                  }
+                ],
+                "fit": true
+              },
+              {
+                "name": "Shells",
+                "segs": [
+                  {
+                    "v": 61
+                  },
+                  {
+                    "v": "?",
+                    "dash": true
+                  }
+                ],
+                "fit": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm packs 2 crates of 49 apples and 2 crates of 44 pears. 6 stores share the fruit equally. How many does each store get?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "186",
+              "text": "186 is all the fruit; share it among 6 stores. Apples: 2 × 49 = 98. Pears: 2 × 44 = 88. All: 98 + 88 = 186. Each store: 186 ÷ 6 = 31."
+            },
+            {
+              "option": "32",
+              "text": "That is 1 too much. Apples: 2 × 49 = 98. Pears: 2 × 44 = 88. All: 98 + 88 = 186. Each store: 186 ÷ 6 = 31."
+            },
+            {
+              "option": "33",
+              "text": "That is 2 too much. Apples: 2 × 49 = 98. Pears: 2 × 44 = 88. All: 98 + 88 = 186. Each store: 186 ÷ 6 = 31."
+            }
+          ],
+          "right": "31. Apples: 2 × 49 = 98. Pears: 2 × 44 = 88. All: 98 + 88 = 186. Each store: 186 ÷ 6 = 31.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Fruit",
+                "segs": [
+                  {
+                    "v": 49,
+                    "n": 2
+                  },
+                  {
+                    "v": 44,
+                    "n": 2
+                  }
+                ],
+                "fit": true,
+                "tot": 186
+              },
+              {
+                "name": "Stores",
+                "segs": [
+                  {
+                    "v": "?",
+                    "n": 6
+                  }
+                ],
+                "fit": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bakery bakes 752 rolls. It sells 2 trays of 33 in the morning and 2 trays of 46 in the afternoon. How many rolls are left?",
+          "answer": "594",
+          "wrong": [
+            {
+              "option": "686",
+              "text": "The afternoon trays were not taken away. Morning: 2 × 33 = 66. Afternoon: 2 × 46 = 92. Left: 752 − 66 − 92 = 594."
+            },
+            {
+              "option": "660",
+              "text": "The morning trays were not taken away. Morning: 2 × 33 = 66. Afternoon: 2 × 46 = 92. Left: 752 − 66 − 92 = 594."
+            },
+            {
+              "option": "673",
+              "text": "That takes away only 1 tray of each. Morning: 2 × 33 = 66. Afternoon: 2 × 46 = 92. Left: 752 − 66 − 92 = 594."
+            }
+          ],
+          "right": "594. Morning: 2 × 33 = 66. Afternoon: 2 × 46 = 92. Left: 752 − 66 − 92 = 594.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Rolls",
+                "segs": [
+                  {
+                    "v": 33,
+                    "n": 2
+                  },
+                  {
+                    "v": 46,
+                    "n": 2
+                  },
+                  {
+                    "v": "?",
+                    "dash": true
+                  }
+                ],
+                "tot": 752,
+                "fit": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

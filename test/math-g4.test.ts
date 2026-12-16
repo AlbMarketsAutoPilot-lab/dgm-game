@@ -640,6 +640,116 @@ function checkT5(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 6: comparison and multi-step stories, strip diagrams, reasonable answers, extra or missing facts ----
+const T6T = "([a-z]+(?: [a-z]+)?)";
+const r100t = (n: number) => { expect(n % 100, `${n} rounds one clear way`).not.toBe(50); return round(n, 100); };
+const far6 = (x: number, e: number) => Math.abs(x - e) * 2 > e;
+function checkT6(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const ex = (a: number, d: number) => { expect(a % d, Q).toBe(0); return is(a / d); };
+  const nIs = (n: number) => exactlyOne((o) => o.startsWith("n = ") && Math.abs(ev5(o.slice(4)) - n) < 1e-9);
+  /** The strip diagram: its rows as [name, [value or "?" or null, count, dashed][], total, fit]. */
+  const cs = () => { if (p?.kind !== "cstrip") throw new Error(`no strip diagram: ${Q}`); return p; };
+  const rowIs = (i: number, name: string | null, segs: [number | "?" | "", number, boolean?][], tot?: number | "?", fit = false) => {
+    const r = cs().rows[i]; if (name !== null) expect(r.name, Q).toBe(name);
+    expect(r.segs.map((g) => [g.v, g.n ?? 1, !!g.dash]), Q).toEqual(segs.map(([v, n, d]) => [v, n, !!d])); expect(r.tot, Q).toBe(tot); expect(!!r.fit, Q).toBe(fit);
+  };
+  const cmp2 = (X_: string, a: number | "?", Y_: string, k: number, ya: number | "", o: { whole?: number | "?"; diff?: number | "?" }) => {
+    const c = cs(); expect(c.rows.length).toBe(2); rowIs(0, X_, [[a, 1]]); rowIs(1, Y_, [[ya, k]]); expect([c.whole, c.diff], Q).toEqual([o.whole, o.diff]);
+  };
+  const sent = (o: string) => {
+    const m = /^([\d,]+) is (\d+) times as many as ([\d,]+)$/.exec(o), n = /^([\d,]+) is (\d+) more than ([\d,]+)$/.exec(o);
+    return m ? N(m[1]) === N(m[2]) * N(m[3]) : n ? N(n[1]) === N(n[2]) + N(n[3]) : false;
+  };
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- 6.1.1 ----
+    [/^Which sentence matches (\d+) = (\d+) × (\d+)\?$/, ([P, a, b]) => { expect(N(P)).toBe(N(a) * N(b)); expect(q.answer).toBe(`${P} is ${a} times as many as ${b}`); return exactlyOne(sent); }],
+    [/^Which equation shows that (\d+) is (\d+) times as many as (\d+)\?$/, ([P, k, b]) => { expect(N(P)).toBe(N(k) * N(b)); return exactlyOne((o) => o === `${P} = ${k} × ${b}`); }],
+    [/^What number is (\d+) times as many as ([\d,]+)\?$/, ([k, b]) => is(N(k) * N(b))],
+    [/^([\d,]+) is ___ times as many as (\d+)\. What number goes in the blank\?$/, ([P, b]) => ex(N(P), N(b))],
+    [/^([\d,]+) is (\d+) times as many as ___\. What number goes in the blank\?$/, ([P, k]) => ex(N(P), N(k))],
+    [/^In the strip diagram, B is (\d+) times as many as A\. A is (\d+)\. How much more is B than A\?$/, ([k, a]) => { cmp2("A", N(a), "B", N(k), N(a), { diff: "?" }); return is((N(k) - 1) * N(a)); }],
+    // ---- 6.1.2 and 6.6.1: two comparisons ----
+    [new RegExp(`^(\\w+) has (\\d+) ${T6T}\\. (\\w+) has (\\d+) times as many \\3 as \\1\\. (\\w+) has (\\d+) fewer \\3 than \\4\\. How many \\3 does \\6 have\\?$`), ([, a, , , k, , d]) => is(N(a) * N(k) - N(d))],
+    [new RegExp(`^(\\w+) has (\\d+) ${T6T}\\. (\\w+) has (\\d+) times as many \\3 as \\1\\. (\\w+) has (\\d+) more \\3 than \\4\\. How many \\3 do the three have in all\\?$`), ([, a, , , k, , d]) => is(N(a) + 2 * N(a) * N(k) + N(d))],
+    // ---- 6.1.2: one comparison ----
+    [new RegExp(`^(\\w+) has ([\\d,]+) ${T6T}\\. (?:(\\w+) has (\\d+) (times as many|more) \\3 (as|than) \\1|That is (\\d+) (times as many|more) \\3 (as|than) (\\w+) has)\\. (.+)$`), ([X_, a_, t, Yb, kb, wb, pb, ks, ws, ps, Ys, rest]) => {
+      const big = Yb !== undefined, Y_ = big ? Yb : Ys, k = N(big ? kb : ks), w = big ? wb : ws, a = N(a_), times = w === "times as many";
+      expect(big ? pb : ps).toBe(times ? "as" : "than"); expect(Y_).not.toBe(X_);
+      const n = big ? (times ? a * k : a + k) : times ? a / k : a - k, op = big ? (times ? "Multiplication" : "Addition") : times ? "Division" : "Subtraction";
+      if (rest === `Which operation finds how many ${t} ${Y_} has?`) { expect(Number.isInteger(n)).toBe(true); return exactlyOne((o) => o === op); }
+      if (rest === `How many ${t} does ${Y_} have?`) return is(n);
+      if (rest === `Which equation finds n, the number of ${t} ${Y_} has?`) return nIs(n);
+      expect(rest, Q).toBe(`How many more ${t} does ${Y_} have than ${X_}?`); expect(big && times, Q).toBe(true); return is(a * k - a);
+    }],
+    // ---- 6.2.1 ----
+    [/^A small aquarium has ([\d,]+) fish\. A city aquarium has (\d+) times as many fish\. How many fish does the city aquarium have\?$/, ([b, k]) => is(N(b) * N(k))],
+    [/^A bike shop sells ([\d,]+) bikes in spring and ([\d,]+) bikes in winter\. How many times as many bikes does it sell in spring as in winter\?$/, ([A, B]) => ex(N(A), N(B))],
+    [/^A ferry carries ([\d,]+) people in July\. That is (\d+) times as many people as it carries in January\. How many people does it carry in January\?$/, ([A, k]) => ex(N(A), N(k))],
+    [/^A train station has (\d+) visitors on a quiet day\. On a busy day it has (\d+) times as many visitors\. How many visitors does it have on a busy day\?$/, ([a, k]) => is(N(a) * N(k))],
+    [/^A recycling center collects ([\d,]+) cans\. That is (\d+) times as many cans as a school collects\. How many fewer cans does the school collect\?$/, ([A, k]) => { expect(N(A) % N(k)).toBe(0); return is(N(A) - N(A) / N(k)); }],
+    // ---- 6.2.2 ----
+    [/^(\w+) read ([\d,]+) pages this year\. That is (\d+) times as many pages as (\w+) read\. How many pages did \4 read\?$/, ([, A, k]) => ex(N(A), N(k))],
+    [/^A pumpkin patch sold ([\d,]+) pumpkins in October, (\d+) times as many as in September\. How many did it sell in September\?$/, ([A, k]) => { rowIs(0, "Oct", [["", N(k)]], N(A)); rowIs(1, "Sep", [["?", 1]]); return ex(N(A), N(k)); }],
+    [/^A science fair has ([\d,]+) visitors this year\. That is (\d+) times as many visitors as last year\. Which equation finds n, the number of visitors last year\?$/, ([A, k]) => { expect(N(A) % N(k)).toBe(0); return nIs(N(A) / N(k)); }],
+    [/^A big toy factory makes ([\d,]+) kites a week\. That is (\d+) times as many kites as a small toy factory makes\. How many kites does the small factory make in a week\?$/, ([A, k]) => ex(N(A), N(k))],
+    [/^A bookstore sells ([\d,]+) books in December\. That is (\d+) times as many books as it sells in June\. How many books does it sell in December and June together\?$/, ([A, k]) => { expect(N(A) % N(k)).toBe(0); return is(N(A) + N(A) / N(k)); }],
+    // ---- 6.3.1 ----
+    [new RegExp(`^(\\w+) collected (\\d+) ${T6T}\\. (\\w+) collected (\\d+) times as many \\3\\. How many (more )?\\3 did (?:they collect in all|\\4 collect than \\1)\\?$`), ([X_, a, , Y_, k, more]) => {
+      cmp2(X_, N(a), Y_, N(k), N(a), more ? { diff: "?" } : { whole: "?" }); return is(N(a) * (N(k) + (more ? -1 : 1)));
+    }],
+    [new RegExp(`^The strip diagram shows how many ${T6T} (\\w+) and (\\w+) collected\\. Which equation finds n, the number of \\1 in all\\?$`), ([, X_, Y_]) => {
+      const c = cs(), a = c.rows[0].segs[0].v as number, k = c.rows[1].segs[0].n!; cmp2(X_, a, Y_, k, a, { whole: "?" }); return nIs(a * (k + 1));
+    }],
+    [new RegExp(`^(\\w+) and (\\w+) collected ([\\d,]+) ${T6T} in all\\. \\2 collected (\\d+) times as many \\4 as \\1\\. How many \\4 did \\1 collect\\?$`), ([X_, Y_, W, , k]) => { cmp2(X_, "?", Y_, N(k), "", { whole: N(W) }); return ex(N(W), N(k) + 1); }],
+    [new RegExp(`^(\\w+) collected (\\d+) times as many ${T6T} as (\\w+)\\. \\1 collected ([\\d,]+) more \\3 than \\4\\. How many \\3 did \\4 collect\\?$`), ([Y_, k, , X_, Dd]) => { cmp2(X_, "?", Y_, N(k), "", { diff: N(Dd) }); return ex(N(Dd), N(k) - 1); }],
+    // ---- 6.4.1 ----
+    [/^A bakery bakes ([\d,]+) rolls\. It sells (\d+) trays of (\d+) rolls\. How many rolls does it have left\?$/, ([A, k, v]) => { rowIs(0, "Rolls", [[N(v), N(k)], ["?", 1, true]], N(A), true); return is(N(A) - N(k) * N(v)); }],
+    [/^A school buys (\d+) boxes of (\d+) markers and (\d+) more markers\. How many markers does it buy in all\?$/, ([k, v, a]) => { rowIs(0, "Markers", [[N(v), N(k)], [N(a), 1]], "?", true); return is(N(k) * N(v) + N(a)); }],
+    [/^Two classes collect (\d+) and (\d+) cans\. They share all the cans equally among (\d+) teams\. How many cans does each team get\?$/, ([a, b, d]) => { rowIs(0, "Cans", [[N(a), 1], [N(b), 1]], N(a) + N(b), true); rowIs(1, "Teams", [["?", N(d)]], undefined, true); return ex(N(a) + N(b), N(d)); }],
+    [/^(\w+) collects (\d+) shells each day for (\d+) days and gives (\d+) shells to a friend\. How many shells does \1 have left\?$/, ([, v, k, g]) => { rowIs(0, "Days", [[N(v), N(k)]], undefined, true); rowIs(1, "Shells", [[N(g), 1], ["?", 1, true]], undefined, true); return is(N(v) * N(k) - N(g)); }],
+    [/^A farm packs (\d+) crates of (\d+) apples and (\d+) crates of (\d+) pears\. (\d+) stores share the fruit equally\. How many does each store get\?$/, ([k, v, m, u, d]) => {
+      const T = N(k) * N(v) + N(m) * N(u); rowIs(0, "Fruit", [[N(v), N(k)], [N(u), N(m)]], T, true); rowIs(1, "Stores", [["?", N(d)]], undefined, true); return ex(T, N(d));
+    }],
+    [/^A bakery bakes ([\d,]+) rolls\. It sells (\d+) trays of (\d+) in the morning and (\d+) trays of (\d+) in the afternoon\. How many rolls are left\?$/, ([A, k, v, m, u]) => {
+      rowIs(0, "Rolls", [[N(v), N(k)], [N(u), N(m)], ["?", 1, true]], N(A), true); return is(N(A) - N(k) * N(v) - N(m) * N(u));
+    }],
+    // ---- 6.5.1 ----
+    [/^A theater has (\d+) rows of (\d+) seats and (\d+) more seats on the balcony\. How many seats does it have in all\?$/, ([r, s, b]) => is(N(r) * N(s) + N(b))],
+    [/^A school orders (\d+) boxes of (\d+) pencils\. It gives (\d+) pencils to the art room\. Which equation finds n, the number of pencils left\?$/, ([k, v, g]) => nIs(N(k) * N(v) - N(g))],
+    [/^A library has ([\d,]+) books\. It gives away (\d+) books and puts the rest equally on (\d+) shelves\. How many books go on each shelf\?$/, ([A, g, d]) => ex(N(A) - N(g), N(d))],
+    [/^What is the value of n\? n = (.+)$/, ([e]) => is(ev5(e))],
+    [/^A bakery bakes (\d+) trays of (\d+) rolls\. It sells (\d+) rolls and packs the rest in bags of (\d+)\. How many bags does it fill\?$/, ([t, v, s, d]) => ex(N(t) * N(v) - N(s), N(d))],
+    [/^(\w+) buys (\d+) packs of (\d+) cards and (\d+) packs of (\d+) cards\. Which equation finds n, the number of cards \1 buys\?$/, ([, k, v, m, u]) => nIs(N(k) * N(v) + N(m) * N(u))],
+    // ---- 6.5.2 ----
+    [/^(A school collects (\d+) boxes of (\d+) cans and (\d+) more cans|A stadium has ([\d,]+) seats\. (\d+) schools buy (\d+) tickets each)\. (.+)$/, ([, k1, v1, a1, S, k2, v2, rest]) => {
+      const cans = k1 !== undefined, n = cans ? N(k1) * N(v1) + N(a1) : N(S) - N(k2) * N(v2), e = cans ? N(k1) * r100t(N(v1)) + r100t(N(a1)) : r100t(N(S)) - N(k2) * r100t(N(v2)), ask = cans ? "cans does it collect" : "seats are still free";
+      if (rest === `How many ${ask}? Which answer is reasonable?`) { expect(N(q.answer)).toBe(n); expect(far6(n, e), Q).toBe(false); return exactlyOne((o) => isNum(o) && !far6(N(o), e)); }
+      if (rest === `Round each number to the nearest hundred. About how many ${ask}?`) return is(e);
+      const m = new RegExp(`^\\w+ says the answer is ([\\d,]+) ${cans ? "cans" : "seats"}\\. Use an estimate: is that reasonable\\?$`).exec(rest); expect(m, Q).not.toBeNull();
+      const x = N(m![1]), ok = x === n; expect(far6(x, e), Q).toBe(!ok); return exactlyOne((o) => o === `${ok ? "Yes" : "No"}: the estimate is ${fmt(e)}`);
+    }],
+    // ---- 6.5.3 ----
+    [/^A bus company has (\d+) buses\. Each bus holds (\d+) people\. (\d+) drivers work today\. How many people can all the buses hold\?( Which fact is not needed\?)?$/, ([b, s, d, w]) => (w ? exactlyOne((o) => o === `${d} drivers`) : is(N(b) * N(s)))],
+    [/^A garden has (\d+) rows of (\d+) tulips\. (\d+) people visit the garden\. How many tulips are in the garden\?( Which fact is not needed\?)?$/, ([r, t, v, w]) => (w ? exactlyOne((o) => o === `${v} people`) : is(N(r) * N(t)))],
+    [/^A class reads (\d+) pages each day for (\d+) days\. The class has (\d+) students\. How many pages does the class read\?( Which fact is not needed\?)?$/, ([pp, d, c, w]) => (w ? exactlyOne((o) => o === `${c} students`) : is(N(pp) * N(d)))],
+    [/^A farm has (\d+) rows of (\d+) apple trees and (\d+) pear trees\. (\d+) workers pick fruit\. How many trees does the farm have\?( Which fact is not needed\?)?$/, ([r, t, pr, k, w]) => (w ? exactlyOne((o) => o === `${k} workers`) : is(N(r) * N(t) + N(pr)))],
+    [/^A school orders \d+ boxes of markers\. How many markers does it order\? What fact is missing\?$/, () => exactlyOne((o) => o === "How many markers are in each box")],
+    [/^A baker puts \d+ muffins in each box\. How many boxes does the baker fill\? What fact is missing\?$/, () => exactlyOne((o) => o === "How many muffins the baker has")],
+    [/^A bus has \d+ seats in each row\. How many seats does the bus have\? What fact is missing\?$/, () => exactlyOne((o) => o === "How many rows the bus has")],
+    // ---- 6.6.1 ----
+    [/^A camp buys (\d+) bags of (\d+) marshmallows\. It shares them equally among (\d+) campfires\. Which equation finds n, the number at each campfire\?$/, ([k, v, d]) => { expect((N(k) * N(v)) % N(d)).toBe(0); return nIs(N(k) * N(v) / N(d)); }],
+    [/^A camp has (\d+) cabins of (\d+) campers and (\d+) counselors\. Each boat holds (\d+) people\. How many boat trips are needed to take everyone across the lake\?$/, ([k, c, s, d]) => { const T = N(k) * N(c) + N(s); expect(T % N(d)).not.toBe(0); return is(Math.ceil(T / N(d))); }],
+    [/^A store gets (\d+) new games\. Then it sells (\d+) boxes of (\d+) games\. Now it has (\d+) games\. How many games did it have at the start\?$/, ([m, k, v, r]) => is(N(r) + N(k) * N(v) - N(m))],
+    [/^A factory makes (\d+) toys each day for (\d+) days\. It ships them in boxes of (\d+)\. How many boxes does it fill\?$/, ([pp, d, b]) => ex(N(pp) * N(d), N(b))],
+    [/^A school has (\d+) classes of (\d+) students\. Each table seats (\d+) students\. (\d+) tables are already set up\. How many more tables are needed for all the students\?$/, ([k, c, d, a]) => { const T = N(k) * N(c); expect(T % N(d)).not.toBe(0); return is(Math.ceil(T / N(d)) - N(a)); }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -647,6 +757,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
   if (id.startsWith("g4-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   if (id.startsWith("g4-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
+  if (id.startsWith("g4-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   return false;
 }
 
