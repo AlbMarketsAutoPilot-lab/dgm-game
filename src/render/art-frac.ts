@@ -34,7 +34,7 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const mixedText = (t: number, q: number) => { const w = Math.floor(t / q), r = t % q, g = gcd(r, q); return r ? `${w ? `${w} ` : ""}${r / g}/${q / g}` : String(w); };
 const SHADE = [["#5b8fd9", "#3d6db3"], ["#6fb352", "#4e8c38"], ["#e8862f", "#b8641c"], ["#e8607f", "#b03d5a"]];
 
-export type FBar = { n: number; k: number; lab?: boolean };
+export type FBar = { n: number; k: number; lab?: boolean; k2?: number };
 /** Fraction bars of the same length, one under the other; `one`: a whole bar marked 1 on top. */
 export function fbar(bars: FBar[], one = false, c = 0): string {
   const single = bars.length === 1 && !one, L = single && !bars[0].lab ? 200 : 300, bh = single ? 58 : 40, gap = 10, x0 = 14, y0 = 14, rows = bars.length + (one ? 1 : 0), W = L + 2 * x0, H = y0 * 2 + rows * bh + (rows - 1) * gap;
@@ -44,14 +44,14 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
   for (const b of bars) {
     const u = L / b.n;
     for (let i = 0; i < b.n; i++) {
-      const on = i < b.k;
-      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+      const on = i < b.k, on2 = !on && i < b.k + (b.k2 ?? 0); // k2 (Topic 17): the next parts in a second colour, an added fraction
+      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
       if (b.lab) s += frac(x0 + (i + 0.5) * u, y + bh / 2, 1, b.n, single ? 17 : 13, on ? "#ffffff" : INK);
     }
     s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="none" ${S}/>`;
     y += bh + gap;
   }
-  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded`).join("; ")}.`;
+  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.k2 ? ` and ${b.k2} more in another colour` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
 

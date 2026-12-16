@@ -1,0 +1,155 @@
+{
+  "id": "g3-17.2.1",
+  "number": "17.2.1",
+  "name": "Multiplication patterns: multiples of 10 and 100",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply by a multiple of 100",
+      "text": "A multiple of 100 is a number of hundreds: 700 is 7 hundreds. To multiply by it, use the basic fact, then the product is that many hundreds: write two zeros after it. If the fact already ends in 0, keep its zero and write two more. Each time a factor becomes 10 times as much, so does the product. A multiple of 1000 works the same way with three zeros. For a missing factor, find the basic fact first."
+    },
+    {
+      "heading": "Example",
+      "text": "4 × 30000: 4 × 3 = 12, so it is 12 ten thousands: 120000. 5 × 60000 = 300000, because 5 × 6 = 30 already ends in 0."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the pattern: 7 × 2 = 14, 7 × 20 = 140, 7 × 200 = ___. What number goes in the blank?",
+          "answer": "1400",
+          "wrong": [
+            {
+              "option": "140",
+              "text": "That is 14 tens; 200 is 2 hundreds, so the product is 14 hundreds. Each time the factor is 10 times as much, so is the product: 14, 140, 1400."
+            },
+            {
+              "option": "14000",
+              "text": "One zero too many: that is 14 thousands. Each time the factor is 10 times as much, so is the product: 14, 140, 1400."
+            },
+            {
+              "option": "1500",
+              "text": "That is 100 too many. Each time the factor is 10 times as much, so is the product: 14, 140, 1400."
+            }
+          ],
+          "right": "1400. Each time the factor is 10 times as much, so is the product: 14, 140, 1400.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 2 × 500?",
+          "answer": "1000",
+          "wrong": [
+            {
+              "option": "10000",
+              "text": "One zero too many: that is 10 thousands. 2 × 5 = 10, so 2 × 500 is 10 hundreds: 1000."
+            },
+            {
+              "option": "1100",
+              "text": "That is 100 too many. 2 × 5 = 10, so 2 × 500 is 10 hundreds: 1000."
+            },
+            {
+              "option": "1200",
+              "text": "That is 200 too many. 2 × 5 = 10, so 2 × 500 is 10 hundreds: 1000."
+            }
+          ],
+          "right": "1000. 2 × 5 = 10, so 2 × 500 is 10 hundreds: 1000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × 400 = 3200. What number goes in the blank?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 × 400 = 1600. ___ × 4 hundreds = 32 hundreds, and 8 × 4 = 32: the blank is 8."
+            },
+            {
+              "option": "80",
+              "text": "80 × 400 = 32000. ___ × 4 hundreds = 32 hundreds, and 8 × 4 = 32: the blank is 8."
+            },
+            {
+              "option": "9",
+              "text": "9 × 400 = 3600. ___ × 4 hundreds = 32 hundreds, and 8 × 4 = 32: the blank is 8."
+            }
+          ],
+          "right": "8. ___ × 4 hundreds = 32 hundreds, and 8 × 4 = 32: the blank is 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 × ___ = 600. What number goes in the blank?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "3 × 2 is only 6. 3 × 2 = 6, and 600 is 6 hundreds, so the blank is 2 hundreds: 200."
+            },
+            {
+              "option": "2000",
+              "text": "3 × 2000 is 6000. 3 × 2 = 6, and 600 is 6 hundreds, so the blank is 2 hundreds: 200."
+            },
+            {
+              "option": "300",
+              "text": "That is 100 too many. 3 × 2 = 6, and 600 is 6 hundreds, so the blank is 2 hundreds: 200."
+            }
+          ],
+          "right": "200. 3 × 2 = 6, and 600 is 6 hundreds, so the blank is 2 hundreds: 200.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many zeros are at the end of 5 × 2000?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 are the zeros of 2000, but 5 × 2 = 10 ends in 0 too. 5 × 2 = 10, so 5 × 2000 is 10 thousands: 10000, with 4 zeros at the end."
+            },
+            {
+              "option": "7",
+              "text": "That counts the zeros of 2000 twice. 5 × 2 = 10, so 5 × 2000 is 10 thousands: 10000, with 4 zeros at the end."
+            },
+            {
+              "option": "5",
+              "text": "5 is one zero too many. 5 × 2 = 10, so 5 × 2000 is 10 thousands: 10000, with 4 zeros at the end."
+            }
+          ],
+          "right": "4. 5 × 2 = 10, so 5 × 2000 is 10 thousands: 10000, with 4 zeros at the end.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop sells boxes of 400 paper cranes. Sam buys 5 boxes. How many paper cranes does Sam buy?",
+          "answer": "2000",
+          "wrong": [
+            {
+              "option": "20000",
+              "text": "One zero too many: that is 20 thousands. 5 × 4 = 20, so 5 × 400 is 20 hundreds: 2000."
+            },
+            {
+              "option": "2400",
+              "text": "That is 6 groups: one too many. 5 × 4 = 20, so 5 × 400 is 20 hundreds: 2000."
+            },
+            {
+              "option": "2100",
+              "text": "That is 100 too many. 5 × 4 = 20, so 5 × 400 is 20 hundreds: 2000."
+            }
+          ],
+          "right": "2000. 5 × 4 = 20, so 5 × 400 is 20 hundreds: 2000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "g3-17.6.1",
+  "number": "17.6.1",
+  "name": "Add fractions with like denominators using strip models",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add fractions with the same bottom number",
+      "text": "On a strip, the bottom number tells how many equal parts make the whole, and the top number how many parts there are. To add fractions with the same bottom number, add the top numbers: the parts keep their size, so the bottom number stays. One whole is all the parts, like 7/7. What is left is the whole take away the parts used."
+    },
+    {
+      "heading": "Example",
+      "text": "Two sevenths and four sevenths are six sevenths: 6/7. Three ninths and five ninths are 8/9, and 1/9 is left of the whole."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bar shows 1/8 and 4/8 more. What is 1/8 + 4/8?",
+          "answer": "5/8",
+          "wrong": [
+            {
+              "option": "5/16",
+              "text": "Only the top numbers are added: the parts stay 8ths of the same whole. 1 part and 4 more parts of the same size are 5 parts: 5/8."
+            },
+            {
+              "option": "3/8",
+              "text": "That subtracts; add the parts. 1 part and 4 more parts of the same size are 5 parts: 5/8."
+            },
+            {
+              "option": "6/8",
+              "text": "That is one part too many. 1 part and 4 more parts of the same size are 5 parts: 5/8."
+            }
+          ],
+          "right": "5/8. 1 part and 4 more parts of the same size are 5 parts: 5/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 1,
+                "k2": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/12 + 1/12 + 1/12 + 1/12?",
+          "answer": "4/12",
+          "wrong": [
+            {
+              "option": "4/48",
+              "text": "Only the top numbers are added: each part is still 1/12. 4 parts of 1/12 are 4/12."
+            },
+            {
+              "option": "1/12",
+              "text": "That is one part; there are 4. 4 parts of 1/12 are 4/12."
+            },
+            {
+              "option": "5/12",
+              "text": "That is one part too many. 4 parts of 1/12 are 4/12."
+            }
+          ],
+          "right": "4/12. 4 parts of 1/12 are 4/12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2/4 + ___ = 3/4. What fraction goes in the blank?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "5/4",
+              "text": "That adds; find the part that is missing. 3 parts take away 2 parts leave 1 parts: 2/4 + 1/4 = 3/4."
+            },
+            {
+              "option": "3/4",
+              "text": "3/4 is the sum. 3 parts take away 2 parts leave 1 parts: 2/4 + 1/4 = 3/4."
+            },
+            {
+              "option": "1/8",
+              "text": "The parts keep their size: 4ths. 3 parts take away 2 parts leave 1 parts: 2/4 + 1/4 = 3/4."
+            }
+          ],
+          "right": "1/4. 3 parts take away 2 parts leave 1 parts: 2/4 + 1/4 = 3/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum makes one whole?",
+          "answer": "5/8 + 3/8",
+          "wrong": [
+            {
+              "option": "5/8 + 2/8",
+              "text": "5 + 2 is 7 parts: one less than a whole. One whole is 8/8: 5 parts and 3 parts make 8 parts."
+            },
+            {
+              "option": "5/8 + 4/8",
+              "text": "5 + 4 is 9 parts: more than a whole. One whole is 8/8: 5 parts and 3 parts make 8 parts."
+            },
+            {
+              "option": "6/8 + 4/8",
+              "text": "That is 10 parts: more than a whole. One whole is 8/8: 5 parts and 3 parts make 8 parts."
+            }
+          ],
+          "right": "5/8 + 3/8. One whole is 8/8: 5 parts and 3 parts make 8 parts."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A class reads 3/8 of a book on Monday and 1/8 of it on Tuesday. How much of the book has the class read?",
+          "answer": "4/8",
+          "wrong": [
+            {
+              "option": "4/16",
+              "text": "Only the top numbers are added: the parts stay 8ths of the same whole. 3 parts and 1 more part of the same size are 4 parts: 4/8."
+            },
+            {
+              "option": "2/8",
+              "text": "That subtracts; add the parts. 3 parts and 1 more part of the same size are 4 parts: 4/8."
+            },
+            {
+              "option": "5/8",
+              "text": "That is one part too many. 3 parts and 1 more part of the same size are 4 parts: 4/8."
+            }
+          ],
+          "right": "4/8. 3 parts and 1 more part of the same size are 4 parts: 4/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pizza is cut into 6 equal slices. Ana eats 2/6 of it and Lea eats 1/6 of it. How much of the pizza is left?",
+          "answer": "3/6",
+          "wrong": [
+            {
+              "option": "4/6",
+              "text": "Lea ate some too. They eat 3/6. The whole pizza is 6/6, so 3/6 is left."
+            },
+            {
+              "option": "3/12",
+              "text": "The slices are 6ths of the pizza. They eat 3/6. The whole pizza is 6/6, so 3/6 is left."
+            },
+            {
+              "option": "2/6",
+              "text": "That is only what Ana eats. They eat 3/6. The whole pizza is 6/6, so 3/6 is left."
+            }
+          ],
+          "right": "3/6. They eat 3/6. The whole pizza is 6/6, so 3/6 is left."
+        }
+      ]
+    }
+  ]
+}

@@ -997,6 +997,23 @@
   and costs (a price for each meter or square foot, two prices, two fences; products kept to tens × one digit or a teen
   × one digit). No new picture kind: `figs` with a grid and `rlab` (Topic 6), `peri` (Grade 2). Sizes where area and
   perimeter are the same number (6 by 3, 4 by 4) are left out where they would make two options alike.
+- **Grade 3 Topic 17 "Step Up to Grade 4" (M9, 16 Dec 2026), 13 chapters, 17.1.1 to 17.10.1, none created:** one
+  file, `src/math/g3/t17.ts`; the last Grade 3 Topic, so Grade 3 is complete (Topics 1-17). `checkT17` in
+  `test/math-g3.test.ts` works every answer out again from the question's numbers and words, and from the picture (the
+  area model's parts, the bar's two colors, the labelled bar's parts, the turn's parts, and the lines' points: the
+  angle at the vertex, the directions of two or three lines). Grade 4 Common Core ahead of time, kept small: 10 times as
+  much (4.NBT.A.1, to 10 000s), basic facts × 10, 100, 1000 and tens × tens (4.NBT.B.5 start), 2-digit × tens with an
+  area model, division with remainders and what a remainder means in a story (round up, leave out, the remainder itself,
+  the seats left, a cost; 4.OA.A.3), adding fractions with the same bottom number and writing them as sums of unit
+  fractions or in many ways, mixed numbers like 1 2/6 (4.NF.B.3), points, lines, rays, line segments and angles named
+  with letters (4.G.A.1), acute, right, obtuse and straight angles (from pictures, degrees, clock hands), angles as
+  parts of a 360° turn (4.MD.C.5), parallel, perpendicular and intersecting lines (4.G.A.1-2). No measurement units
+  (degrees only), so no Metric and US versions. New picture kinds in `src/render/art-lines.ts`: `lines` (letters beside
+  each figure, never on an arrowhead; a small square for a right angle), `turn` (a circle in n parts, k shaded, with the
+  angle's arc), `amodel` (an area model); the fraction bar (`fbar`) gained `k2`, a second color. The probe allows
+  answers to 100 000 for this Topic only (`tools/math/dev/probe.ts`): numbers past 1000 are its content. Note for
+  later sessions: after new chapter files are written, delete `node_modules/.vitest-cache` before the tests, or vitest
+  may serve an old list of chapter files and report "Cannot read properties of null (reading 'sets')".
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

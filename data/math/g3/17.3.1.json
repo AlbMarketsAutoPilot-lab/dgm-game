@@ -1,0 +1,155 @@
+{
+  "id": "g3-17.3.1",
+  "number": "17.3.1",
+  "name": "Multiply two multiples of ten",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply two multiples of ten",
+      "text": "A ten times a ten is a hundred. So 2 tens times 3 tens is 2 × 3 = 6 hundreds. To multiply two multiples of ten, multiply the tens digits, then write two zeros. If that fact ends in 0, keep its zero too. Do not add the numbers, and do not write only one zero. For a missing factor, find the basic fact, then remember it is tens."
+    },
+    {
+      "heading": "Example",
+      "text": "300 × 40: 3 hundreds times 4 tens is 12 thousands, 12000. 700 × 50 = 35000, because 7 × 5 = 35 and there are three zeros."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 70 × 20?",
+          "answer": "1400",
+          "wrong": [
+            {
+              "option": "140",
+              "text": "One zero left out: tens times tens make hundreds, so write two zeros. 7 tens × 2 tens = 7 × 2 hundreds = 14 hundreds, so 70 × 20 = 1400."
+            },
+            {
+              "option": "90",
+              "text": "That adds 70 and 20; multiply instead. 7 tens × 2 tens = 7 × 2 hundreds = 14 hundreds, so 70 × 20 = 1400."
+            },
+            {
+              "option": "1300",
+              "text": "That is 100 too few. 7 tens × 2 tens = 7 × 2 hundreds = 14 hundreds, so 70 × 20 = 1400."
+            }
+          ],
+          "right": "1400. 7 tens × 2 tens = 7 × 2 hundreds = 14 hundreds, so 70 × 20 = 1400.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "30 × 50 is 3 tens × 5 tens. How many hundreds is that?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "1500",
+              "text": "1500 is the product; count it in hundreds. A ten times a ten is a hundred, so 3 tens × 5 tens is 3 × 5 = 15 hundreds."
+            },
+            {
+              "option": "150",
+              "text": "Tens times tens are hundreds, not tens. A ten times a ten is a hundred, so 3 tens × 5 tens is 3 × 5 = 15 hundreds."
+            },
+            {
+              "option": "16",
+              "text": "That is 1 too many. A ten times a ten is a hundred, so 3 tens × 5 tens is 3 × 5 = 15 hundreds."
+            }
+          ],
+          "right": "15. A ten times a ten is a hundred, so 3 tens × 5 tens is 3 × 5 = 15 hundreds.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the fact 6 × 8 = 48. What is 60 × 80?",
+          "answer": "4800",
+          "wrong": [
+            {
+              "option": "480",
+              "text": "One zero left out: tens times tens make hundreds, so write two zeros. 6 tens × 8 tens = 6 × 8 hundreds = 48 hundreds, so 60 × 80 = 4800."
+            },
+            {
+              "option": "140",
+              "text": "That adds 60 and 80; multiply instead. 6 tens × 8 tens = 6 × 8 hundreds = 48 hundreds, so 60 × 80 = 4800."
+            },
+            {
+              "option": "48000",
+              "text": "One zero too many: the product is 48 hundreds. 6 tens × 8 tens = 6 × 8 hundreds = 48 hundreds, so 60 × 80 = 4800."
+            }
+          ],
+          "right": "4800. 6 tens × 8 tens = 6 × 8 hundreds = 48 hundreds, so 60 × 80 = 4800.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × 80 = 4800. What number goes in the blank?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 × 80 is only 480. 4800 is 48 hundreds, and 6 × 8 = 48: 6 tens × 8 tens. The blank is 60."
+            },
+            {
+              "option": "50",
+              "text": "That is 10 too few. 4800 is 48 hundreds, and 6 × 8 = 48: 6 tens × 8 tens. The blank is 60."
+            },
+            {
+              "option": "600",
+              "text": "600 × 80 is 48000. 4800 is 48 hundreds, and 6 × 8 = 48: 6 tens × 8 tens. The blank is 60."
+            }
+          ],
+          "right": "60. 4800 is 48 hundreds, and 6 × 8 = 48: 6 tens × 8 tens. The blank is 60.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 50 × 80?",
+          "answer": "4000",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "One zero left out: tens times tens make hundreds, so write two zeros. 5 × 8 = 40, which ends in 0 already. 5 tens × 8 tens = 5 × 8 hundreds = 40 hundreds, so 50 × 80 = 4000. Keep that zero and write two more."
+            },
+            {
+              "option": "40000",
+              "text": "One zero too many: the product is 40 hundreds. 5 × 8 = 40, which ends in 0 already. 5 tens × 8 tens = 5 × 8 hundreds = 40 hundreds, so 50 × 80 = 4000. Keep that zero and write two more."
+            },
+            {
+              "option": "4100",
+              "text": "That is 100 too many. 5 × 8 = 40, which ends in 0 already. 5 tens × 8 tens = 5 × 8 hundreds = 40 hundreds, so 50 × 80 = 4000. Keep that zero and write two more."
+            }
+          ],
+          "right": "4000. 5 × 8 = 40, which ends in 0 already. 5 tens × 8 tens = 5 × 8 hundreds = 40 hundreds, so 50 × 80 = 4000. Keep that zero and write two more.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 20 crayons. A school orders 50 boxes. How many crayons does the school order?",
+          "answer": "1000",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "One zero left out: tens times tens make hundreds, so write two zeros. 5 tens × 2 tens = 5 × 2 hundreds = 10 hundreds, so 50 × 20 = 1000."
+            },
+            {
+              "option": "10000",
+              "text": "One zero too many: the product is 10 hundreds. 5 tens × 2 tens = 5 × 2 hundreds = 10 hundreds, so 50 × 20 = 1000."
+            },
+            {
+              "option": "1100",
+              "text": "That is 100 too many. 5 tens × 2 tens = 5 × 2 hundreds = 10 hundreds, so 50 × 20 = 1000."
+            }
+          ],
+          "right": "1000. 5 tens × 2 tens = 5 × 2 hundreds = 10 hundreds, so 50 × 20 = 1000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

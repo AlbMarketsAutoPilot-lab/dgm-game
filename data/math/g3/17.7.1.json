@@ -1,0 +1,160 @@
+{
+  "id": "g3-17.7.1",
+  "number": "17.7.1",
+  "name": "Decompose fractions into unit fractions",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions are sums of unit fractions",
+      "text": "A unit fraction has 1 on top: 1/7 is one part of 7 equal parts. Every fraction is made of unit fractions: 3/7 is three parts of 1/7, so 3/7 = 1/7 added 3 times. To find the unit fraction, keep the bottom number and put 1 on top. Adding more parts than make a whole gives a fraction bigger than one whole."
+    },
+    {
+      "heading": "Example",
+      "text": "4/9 is 1/9 added 4 times. 11/9 is 1/9 added 11 times: one whole, 9/9, and 2/9 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum of unit fractions is equal to 2/8?",
+          "answer": "1/8 + 1/8",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "That is only 1 parts: 1/8. 2/8 is 2 parts of 1/8: 1/8 + 1/8."
+            },
+            {
+              "option": "1/8 + 1/8 + 1/8",
+              "text": "That is 3 parts: 3/8. 2/8 is 2 parts of 1/8: 1/8 + 1/8."
+            },
+            {
+              "option": "2/8 + 1/8",
+              "text": "That is 3/8, and 2/8 is not a unit fraction. 2/8 is 2 parts of 1/8: 1/8 + 1/8."
+            }
+          ],
+          "right": "1/8 + 1/8. 2/8 is 2 parts of 1/8: 1/8 + 1/8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many 1/6 are in 5/6?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is how many parts make the whole. 5/6 is 5 parts, each 1/6."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too many. 5/6 is 5 parts, each 1/6."
+            },
+            {
+              "option": "8",
+              "text": "That is 3 too many. 5/6 is 5 parts, each 1/6."
+            }
+          ],
+          "right": "5. 5/6 is 5 parts, each 1/6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The shaded part is made of unit fractions. Which sum shows it?",
+          "answer": "1/8 + 1/8",
+          "wrong": [
+            {
+              "option": "1/8 + 1/8 + 1/8",
+              "text": "That counts one part too many. 2 parts are shaded, each 1/8: 1/8 + 1/8 = 2/8."
+            },
+            {
+              "option": "1/2 + 1/2",
+              "text": "Each part is 1/8: the bar is cut into 8. 2 parts are shaded, each 1/8: 1/8 + 1/8 = 2/8."
+            },
+            {
+              "option": "1/8 + 1/8 + 1/8 + 1/8 + 1/8 + 1/8",
+              "text": "That counts the parts that are not shaded. 2 parts are shaded, each 1/8: 1/8 + 1/8 = 2/8."
+            }
+          ],
+          "right": "1/8 + 1/8. 2 parts are shaded, each 1/8: 1/8 + 1/8 = 2/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 2,
+                "lab": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which unit fraction is added again and again to make 7/10?",
+          "answer": "1/10",
+          "wrong": [
+            {
+              "option": "1/7",
+              "text": "The top number counts the parts; their size is 1 over the bottom number. 7/10 is 7 parts of size 1/10: 1/10 added 7 times."
+            },
+            {
+              "option": "7/10",
+              "text": "7/10 is the whole sum, and it is not a unit fraction. 7/10 is 7 parts of size 1/10: 1/10 added 7 times."
+            },
+            {
+              "option": "1/11",
+              "text": "A unit fraction of 7/10 has the same bottom number, 10. 7/10 is 7 parts of size 1/10: 1/10 added 7 times."
+            }
+          ],
+          "right": "1/10. 7/10 is 7 parts of size 1/10: 1/10 added 7 times."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1/4 + 1/4 + 1/4 + 1/4 + 1/4 + 1/4 + 1/4 is more than one whole. What fraction is it?",
+          "answer": "7/4",
+          "wrong": [
+            {
+              "option": "7/28",
+              "text": "Only the top numbers are added: each part stays 1/4. 7 parts of 1/4 are 7/4: 4/4 is one whole, and 3 more."
+            },
+            {
+              "option": "4/7",
+              "text": "The top and bottom numbers are swapped: that is less than one whole. 7 parts of 1/4 are 7/4: 4/4 is one whole, and 3 more."
+            },
+            {
+              "option": "3/4",
+              "text": "That leaves out the whole. 7 parts of 1/4 are 7/4: 4/4 is one whole, and 3 more."
+            }
+          ],
+          "right": "7/4. 7 parts of 1/4 are 7/4: 4/4 is one whole, and 3 more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pizza has 8 equal slices. Tao, Lea and Sam each eat 1 slice. What fraction of the pizza do they eat together?",
+          "answer": "3/8",
+          "wrong": [
+            {
+              "option": "3/24",
+              "text": "Only the top numbers are added: each slice stays 1/8. Each slice is 1/8: 1/8 + 1/8 + 1/8 = 3/8."
+            },
+            {
+              "option": "1/8",
+              "text": "That is one slice; there are 3. Each slice is 1/8: 1/8 + 1/8 + 1/8 = 3/8."
+            },
+            {
+              "option": "5/8",
+              "text": "That is what is left. Each slice is 1/8: 1/8 + 1/8 + 1/8 = 3/8."
+            }
+          ],
+          "right": "3/8. Each slice is 1/8: 1/8 + 1/8 + 1/8 = 3/8."
+        }
+      ]
+    }
+  ]
+}

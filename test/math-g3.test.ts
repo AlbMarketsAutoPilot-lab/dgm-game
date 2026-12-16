@@ -1855,6 +1855,162 @@ function checkT16(q: Question): boolean | null {
   }
   return null;
 }
+/** Topic 17: Step Up to Grade 4 (place value, multiplying by tens, remainders, fractions, lines and angles). */
+const fr17 = (o: string): [number, number] | null => { const m = /^(\d+)\/(\d+)$/.exec(o); return m ? [N(m[1]), N(m[2])] : null; };
+/** The sum of "1/8 + 3/8 + 2/8" (null if it is not a sum of fractions), exactly: the top numbers over a common bottom. */
+const fsum17 = (o: string): number | null => { const ps = o.split(" + ").map(fr17); return ps.every(Boolean) ? sum(ps.map((p) => p![0] / p![1])) : null; };
+const near17 = (x: number | null, y: number) => x !== null && Math.abs(x - y) < 1e-9;
+const KIND17 = (d: number) => (d < 90 ? "acute" : d === 90 ? "right" : d < 180 ? "obtuse" : "straight");
+/** The direction of a line, in degrees from 0 up to 180. */
+const dir17 = (a: number[], b: number[]) => ((Math.atan2(a[1] - b[1], b[0] - a[0]) * 180) / Math.PI + 360) % 180;
+const between17 = (x: number, y: number) => { const d = Math.abs(x - y) % 180; return Math.min(d, 180 - d); };
+const NAME17: Record<string, string> = { point: "a point", line: "a line", ray: "a ray", segment: "a line segment", angle: "an angle" };
+const DEF17: Record<string, string> = { "has one endpoint and goes on forever in one direction": "a ray", "has two endpoints": "a line segment", "goes on forever in both directions and has no endpoints": "a line", "is made of two rays with the same endpoint": "an angle", "is one exact place and has no length": "a point" };
+const LDEF17: Record<string, string> = { "never meet and are always the same distance apart": "parallel", "meet at a right angle": "perpendicular", "cross at one point, but not at a right angle": "intersecting" };
+const THING17: Record<string, string> = { "the two rails of a train track": "parallel", "the lines on a page of a notebook": "parallel", "the top edge and the side edge of a book cover": "perpendicular", "the two lines of a plus sign": "perpendicular", "the two blades of open scissors": "intersecting", "the two strokes of the letter X": "intersecting" };
+/** Pairs of parallel sides and of perpendicular sides (corners with a right angle); -1: it depends on the shape. */
+const SHAPE17: Record<string, [number, number]> = { square: [2, 4], rectangle: [2, 4], trapezoid: [1, -1], rhombus: [2, -1], parallelogram: [2, -1], "right triangle": [0, 1] };
+const LETTER17 = { perp: new Set(["T", "L", "H", "E", "F"]), par: new Set(["H", "N", "Z", "E", "F", "U"]) };
+function checkT17(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 100000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
+  /** One option is the fraction a/b, written with the bottom number b; no other option has its value. */
+  const isF = (a: number, b: number) => { expect(Number.isInteger(a) && a > 0, Q).toBe(true); expect(q.answer, Q).toBe(`${a}/${b}`); return exactlyOne((o) => near17(fsum17(o), a / b)); };
+  const times = (k: number) => exactlyOne((o) => o === (k === 0 ? "The same" : `${10 ** k} times`));
+  /** The place of a digit (0: ones) where it is written once only. */
+  const place = (s: string, d: string, nth = 0) => { const at = [...s].map((c, i) => (c === d ? s.length - 1 - i : -1)).filter((x) => x >= 0); return { at: at[nth], k: at.length }; };
+  const figs = () => { if (p?.kind !== "lines") throw new Error("no lines"); return p; };
+  const dr = (n: number, d: number) => { const qq = Math.floor(n / d); return { q: qq, r: n - qq * d }; };
+  const R: [RegExp, (m: number[], w: string[]) => boolean][] = [
+    // ---- 17-1 place value ----
+    [/^What is 10 times as much as (\d+)\?$/, ([a]) => is(10 * a)],
+    [/^(\d+) is 10 times as much as what number\?$/, ([a]) => { expect(a % 10).toBe(0); return is(a / 10); }],
+    [/^In (\d+), the first (\d) is worth how many times as much as the second \2\?$/, (_, [s, d]) => { const x = place(s, d), y = place(s, d, 1); expect(x.k, Q).toBe(2); return times(x.at - y.at); }],
+    [/^How many (tens|hundreds) are in (\d+)\?$/, ([, n], [u]) => { const k = u === "tens" ? 10 : 100; expect(n % k, Q).toBe(0); return is(n / k); }],
+    [/^The (\d) in (\d+) is worth how many times as much as the \1 in (\d+)\?$/, (_, [d, a, b]) => { const x = place(a, d), y = place(b, d); expect([x.k, y.k], Q).toEqual([1, 1]); expect(x.at).toBeGreaterThanOrEqual(y.at); return times(x.at - y.at); }],
+    // ---- 17-2, 17-3, 17-4 multiplying ----
+    [/^Find the pattern: (\d+) × (\d+) = (\d+), \1 × (\d+) = (\d+), \1 × (\d+) = ___\. What number goes in the blank\?$/, ([a, b, c, d, e, g]) => { expect([a * b, a * d, d, g]).toEqual([c, e, 10 * b, 10 * d]); return is(a * g); }],
+    [/^What is (\d+) × (\d+)\?$/, ([a, b]) => is(a * b)],
+    [/^___ × (\d+) = (\d+)\. What number goes in the blank\?$/, ([b, c]) => is(c / b)],
+    [/^(\d+) × ___ = (\d+)\. What number goes in the blank\?$/, ([a, c]) => is(c / a)],
+    [/^How many zeros are at the end of (\d+) × (\d+)\?$/, ([a, b]) => is(/0*$/.exec(String(a * b))![0].length)],
+    [/^A train carries (\d+) people on each trip\. It makes (\d+) trips\. How many people does it carry in all\?$/, ([m, a]) => is(a * m)],
+    [/^A shop sells boxes of (\d+) paper cranes\. (\w+) buys (\d+) boxes\. How many paper cranes does \2 buy\?$/, ([m, , a]) => is(a * m)],
+    [/^Each lantern string has (\d+) lanterns\. The festival hangs (\d+) strings\. How many lanterns hang in all\?$/, ([m, a]) => is(a * m)],
+    [/^(\d+) × (\d+) is (\d+) tens × (\d+) tens\. How many hundreds is that\?$/, ([a, b, c, d]) => { expect([a, b]).toEqual([10 * c, 10 * d]); return is(c * d); }],
+    [/^Use the fact (\d+) × (\d+) = (\d+)\. What is (\d+) × (\d+)\?$/, ([a, b, c, d, e]) => { expect([a * b, d, e]).toEqual([c, 10 * a, 10 * b]); return is(d * e); }],
+    [/^A theater has (\d+) rows with (\d+) seats in each row\. How many seats are there\?$/, ([a, m]) => is(a * m)],
+    [/^A box holds (\d+) crayons\. A school orders (\d+) boxes\. How many crayons does the school order\?$/, ([m, a]) => is(a * m)],
+    [/^(\w+) folds (\d+) paper stars each day for (\d+) days\. How many paper stars does \1 fold\?$/, ([, m, a]) => is(a * m)],
+    [/^To find (\d+) × (\d+), add (\d+) × \2 = (\d+) and (\d+) × \2 = ___\. What number goes in the blank\?$/, ([a, b, c, d, e]) => { expect([c + e, c * b, c % 10]).toEqual([a, d, 0]); return is(e * b); }],
+    [/^The area model splits (\d+) × (\d+) into two parts\. What is \1 × \2\?$/, ([a, b]) => {
+      if (p?.kind !== "amodel") throw new Error("no area model");
+      expect([sum(p.top), p.top.length, p.top[0] % 10, p.side]).toEqual([a, 2, 0, b]);
+      p.show.forEach((x, i) => { if (x !== null) expect(x).toBe(p.top[i] * b); });
+      return is(a * b);
+    }],
+    [/^Which is equal to (\d+) × (\d+)\?$/, ([a, b]) => exactlyOne((o) => val(o) === a * b)],
+    [/^A school orders (\d+) boxes of pencils\. Each box holds (\d+) pencils\. How many pencils does the school order\?$/, ([n, m]) => is(n * m)],
+    [/^A farmer plants (\d+) rows of rice with (\d+) plants in each row\. How many plants are there\?$/, ([n, m]) => is(n * m)],
+    [/^(\w+) saves (\d+) coins each week for (\d+) weeks\. How many coins does \1 save\?$/, ([, m, n]) => is(n * m)],
+    // ---- 17-5 remainders ----
+    [/^What is (\d+) ÷ (\d+)\?$/, ([n, d]) => { const { q: a, r } = dr(n, d); expect(r, Q).toBeGreaterThan(0); return exactlyOne((o) => o === `${a} R ${r}`); }],
+    [/^What is the remainder when (\d+) is divided by (\d+)\?$/, ([n, d]) => is(n % d)],
+    [/^(\d+) ÷ (\d+) = (\d+) R (\d+)\. Which multiplication checks it\?$/, ([n, d, a, r]) => { expect(dr(n, d)).toEqual({ q: a, r }); return exactlyOne((o) => o === `${d} × ${a} + ${r} = ${n}` || o === `${a} × ${d} + ${r} = ${n}`); }],
+    [/^___ ÷ (\d+) = (\d+) R (\d+)\. What number goes in the blank\?$/, ([d, a, r]) => { expect(r).toBeLessThan(d); return is(a * d + r); }],
+    [/^Which division has a remainder of (\d+)\?$/, ([r]) => exactlyOne((o) => { const m = /^(\d+) ÷ (\d+)$/.exec(o)!; return N(m[1]) % N(m[2]) === r; })],
+    [/^(\d+) children go on a trip\. Each van holds (\d+) children\. How many vans are needed to take all the children\?$/, ([n, d]) => is(Math.ceil(n / d))],
+    [/^A baker has (\d+) buns\. Each box holds (\d+) buns\. How many boxes does the baker need to pack all the buns\?$/, ([n, d]) => is(Math.ceil(n / d))],
+    [/^(\d+) people wait for the boat\. The boat takes (\d+) people on each trip\. How many trips does the boat make to take everyone\?$/, ([n, d]) => is(Math.ceil(n / d))],
+    [/^(\w+) has (\d+) stickers and puts (\d+) stickers on each page\. How many pages are full\?$/, ([, n, d]) => is(Math.floor(n / d))],
+    [/^(\w+) has (\d+) beads\. Each bracelet needs (\d+) beads\. How many bracelets can \1 make\?$/, ([, n, d]) => is(Math.floor(n / d))],
+    [/^(\d+) lanterns are hung in rows of (\d+)\. How many full rows are there\?$/, ([n, d]) => is(Math.floor(n / d))],
+    [/^(\w+) shares (\d+) marbles equally among (\d+) friends, as many as possible each\. How many marbles are left over\?$/, ([, n, d]) => is(n % d)],
+    [/^(\d+) cards are dealt equally to (\d+) players, as many as possible each\. How many cards are left over\?$/, ([n, d]) => is(n % d)],
+    [/^(\d+) children go on a trip\. Each van holds (\d+) children\. The vans are filled one by one\. How many more children could ride in the last van\?$/, ([n, d]) => { expect(n % d, Q).toBeGreaterThan(0); return is(d - (n % d)); }],
+    [/^(\d+) children go rowing\. Each boat holds (\d+) children\. Each boat costs (\d+) dollars\. How many dollars do the boats cost\?$/, ([n, d, c]) => is(Math.ceil(n / d) * c)],
+    // ---- 17-6, 17-7 fractions ----
+    [/^The bar shows (\d+)\/(\d+) and (\d+)\/\2 more\. What is \1\/\2 \+ \3\/\2\?$/, ([a, n, b]) => {
+      if (p?.kind !== "fbar") throw new Error("no bar");
+      expect(p.bars.map((x) => [x.n, x.k, x.k2])).toEqual([[n, a, b]]);
+      return isF(a + b, n);
+    }],
+    [/^What is ((?:1\/\d+ \+ )+1\/\d+)\?$/, (_, [s]) => { const ps = s.split(" + ").map(fr17); expect(new Set(ps.map((x) => x![1])).size).toBe(1); return isF(ps.length, ps[0]![1]); }],
+    [/^(\d+)\/(\d+) \+ ___ = (\d+)\/\2\. What fraction goes in the blank\?$/, ([a, n, c]) => isF(c - a, n)],
+    [/^Which sum makes one whole\?$/, () => exactlyOne((o) => near17(fsum17(o), 1))],
+    [/^\w+ paints (\d+)\/(\d+) of a fence in the morning and (\d+)\/\2 of it in the afternoon\. How much of the fence has \w+ painted\?$/, ([a, n, b]) => isF(a + b, n)],
+    [/^A class reads (\d+)\/(\d+) of a book on Monday and (\d+)\/\2 of it on Tuesday\. How much of the book has the class read\?$/, ([a, n, b]) => isF(a + b, n)],
+    [/^\w+ fills (\d+)\/(\d+) of a jar with red beads and (\d+)\/\2 of it with blue beads\. How much of the jar is full\?$/, ([a, n, b]) => isF(a + b, n)],
+    [/^A pizza is cut into (\d+) equal slices\. (\w+) eats (\d+)\/\1 of it and (\w+) eats (\d+)\/\1 of it\. How much of the pizza is left\?$/, ([n, , a, , b], [, x, , y]) => { expect(x).not.toBe(y); return isF(n - a - b, n); }],
+    [/^Which sum of unit fractions is equal to (\d+)\/(\d+)\?$/, ([k, n]) => exactlyOne((o) => o.split(" + ").every((t) => t === `1/${n}`) && o.split(" + ").length === k)],
+    [/^How many 1\/(\d+) are in (\d+)\/\1\?$/, ([, k]) => is(k)],
+    [/^The shaded part is made of unit fractions\. Which sum shows it\?$/, () => {
+      if (p?.kind !== "fbar") throw new Error("no bar");
+      expect(p.bars.length).toBe(1); const { n, k, lab } = p.bars[0]; expect(lab).toBe(true);
+      return exactlyOne((o) => o.split(" + ").every((t) => t === `1/${n}`) && o.split(" + ").length === k);
+    }],
+    [/^Which unit fraction is added again and again to make (\d+)\/(\d+)\?$/, ([, n]) => exactlyOne((o) => o === `1/${n}`)],
+    [/^((?:1\/\d+ \+ )+1\/\d+) is more than one whole\. What fraction is it\?$/, (_, [s]) => { const ps = s.split(" + ").map(fr17), n = ps[0]![1]; expect(ps.every((x) => x![1] === n)).toBe(true); expect(ps.length).toBeGreaterThan(n); return isF(ps.length, n); }],
+    [/^A pizza has (\d+) equal slices\. (.+) each eat 1 slice\. What fraction of the pizza do they eat together\?$/, ([n], [, who]) => { const ns = who.split(/, | and /); expect(new Set(ns).size).toBe(ns.length); return isF(ns.length, n); }],
+    [/^(\d+)\/(\d+) = (\d+)\/\2 \+ ___\. What fraction goes in the blank\?$/, ([k, n, a]) => isF(k - a, n)],
+    [/^Which is another way to write (\d+)\/(\d+)\?$/, ([k, n]) => exactlyOne((o) => o.split(" + ").length >= 2 && near17(fsum17(o), k / n) && o.split(" + ").every((t) => t.endsWith(`/${n}`)))],
+    [/^Which way of writing (\d+)\/(\d+) is NOT correct\?$/, ([k, n]) => exactlyOne((o) => !near17(fsum17(o), k / n))],
+    [/^(\d+)\/(\d+) = ___\/\2 \+ (\d+)\/\2 \+ (\d+)\/\2\. What number goes in the blank\?$/, ([k, , b, c]) => is(k - b - c)],
+    [/^1 (\d+)\/(\d+) = \2\/\2 \+ ___\. What fraction goes in the blank\?$/, ([a, n]) => isF(a, n)],
+    [/^Which fraction is equal to 1 (\d+)\/(\d+)\?$/, ([a, n]) => { expect(a).toBeLessThan(n); return isF(n + a, n); }],
+    [/^(\w+) has (\d+)\/(\d+) of a cake\. \1 gives (\d+)\/\3 to (\w+) and some to (\w+), and keeps (\d+)\/\3\. How much of the cake does \6 get\?$/, ([, k, n, b, , , c], [x, , , , y, z]) => { expect(new Set([x, y, z]).size).toBe(3); return isF(k - b - c, n); }],
+    // ---- 17-8 points, lines, rays and angles ----
+    [/^What is this figure called\?$/, () => { const g = figs().figs; expect(g.length).toBe(1); expect(g[0].p.length).toBe(g[0].t === "angle" ? 3 : 2); return exactlyOne((o) => o === NAME17[g[0].t]); }],
+    [/^Which figure (.+)\?$/, (_, [d]) => { expect(DEF17[d], d).toBeDefined(); return exactlyOne((o) => o === DEF17[d]); }],
+    [/^Which name fits this figure\?$/, () => { const [g] = figs().figs, [A, B] = g.names; expect(["line", "ray", "segment"]).toContain(g.t); return exactlyOne((o) => o === `${g.t} ${A}${B}` || (g.t !== "ray" && o === `${g.t} ${B}${A}`)); }],
+    [/^Which name fits this angle\?$/, () => { const [g] = figs().figs, [A, V, B] = g.names; expect(g.t).toBe("angle"); return exactlyOne((o) => o === `angle ${A}${V}${B}` || o === `angle ${B}${V}${A}`); }],
+    [/^A drawing has (\d+) rays(?:, (\d+) line segments and (\d+) lines?| and (\d+) line segments)\. How many endpoints are there in all\?$/, ([r, s1, , s2]) => is(r + 2 * (Number.isNaN(s1) ? s2 : s1))],
+    [/^Angle ([A-Z])([A-Z])([A-Z]) is made of two rays\. Which two\?$/, (_, [A, V, B]) => exactlyOne((o) => o === `ray ${V}${A} and ray ${V}${B}` || o === `ray ${V}${B} and ray ${V}${A}`)],
+    [/^What kind of angle is this\?$/, () => {
+      const pic = figs(), [g] = pic.figs, [a, v, b] = g.p, d = Math.round(between17(dir17(v, a), dir17(v, b)) === 90 ? 90 : Math.acos(((a[0] - v[0]) * (b[0] - v[0]) + (a[1] - v[1]) * (b[1] - v[1])) / (Math.hypot(a[0] - v[0], a[1] - v[1]) * Math.hypot(b[0] - v[0], b[1] - v[1]))) * 180 / Math.PI);
+      const k = KIND17(d); expect(!!pic.rt, Q).toBe(k === "right"); if (k !== "right") expect(Math.abs(d - 90), Q).toBeGreaterThanOrEqual(20);
+      return exactlyOne((o) => o === k);
+    }],
+    [/^An angle measures (\d+)°\. What kind of angle is it\?$/, ([d]) => exactlyOne((o) => o === KIND17(d))],
+    [/^Which angle is (acute|obtuse)\?$/, (_, [k]) => exactlyOne((o) => KIND17(N(o.replace("°", ""))) === k)],
+    [/^At (\d+) o'clock, what kind of angle do the hands of a clock make\?$/, ([h]) => exactlyOne((o) => o === KIND17(30 * Math.min(h, 12 - h)))],
+    [/^A ray splits an angle into two angles of (\d+)° and (\d+)°\. What kind of angle is the whole angle\?$/, ([a, b]) => exactlyOne((o) => o === KIND17(a + b))],
+    [/^At which time do the hands of a clock make an? (acute|obtuse|right) angle\?$/, (_, [k]) => exactlyOne((o) => { const h = N(/^(\d+) o'clock$/.exec(o)![1]); return KIND17(30 * Math.min(h, 12 - h)) === k; })],
+    // ---- 17-9 angles as parts of a turn ----
+    [/^A circle is cut into (\d+) equal parts\. How many degrees is the angle of 1 part\?$/, ([n]) => { expect(p).toEqual({ kind: "turn", n, k: 1 }); return is(360 / n); }],
+    [/^The circle is cut into (\d+) equal parts\. The angle turns through (\d+) of them\. How many degrees is the angle\?$/, ([n, k]) => { expect(p).toEqual({ kind: "turn", n, k }); return is((360 / n) * k); }],
+    [/^An angle turns through (\d+)\/(\d+) of a full circle\. How many degrees is it\?$/, ([k, n]) => is((360 / n) * k)],
+    [/^An angle of (\d+)° turns through what fraction of a full circle\?$/, ([a]) => { expect(360 % a).toBe(0); return isF(1, 360 / a); }],
+    [/^A fan blade turns through (\d+)\/(\d+) of a full turn\. How many degrees does it turn\?$/, ([k, n]) => is((360 / n) * k)],
+    [/^A skater spins (\d+)\/(\d+) of a full turn\. How many degrees does the skater spin\?$/, ([k, n]) => is((360 / n) * k)],
+    [/^The hand of a dial moves (\d+)\/(\d+) of the way around\. How many degrees does it turn\?$/, ([k, n]) => is((360 / n) * k)],
+    // ---- 17-10 parallel, perpendicular and intersecting lines ----
+    [/^Which word describes line ([A-Z]{2}) and line ([A-Z]{2}) best\?$/, (_, [x, y]) => {
+      const pic = figs(), g = pic.figs; expect(g.map((l) => [l.t, l.names.join("")])).toEqual([["line", x], ["line", y]]);
+      const a = between17(dir17(g[0].p[0], g[0].p[1]), dir17(g[1].p[0], g[1].p[1])), r = a < 1 ? "parallel" : Math.abs(a - 90) < 1 ? "perpendicular" : "intersecting";
+      if (r === "intersecting") expect(a).toBeGreaterThanOrEqual(30);
+      expect(!!pic.rt, Q).toBe(r === "perpendicular");
+      return exactlyOne((o) => o === r);
+    }],
+    [/^What are lines called that (.+)\?$/, (_, [d]) => { expect(LDEF17[d], d).toBeDefined(); return exactlyOne((o) => o === LDEF17[d]); }],
+    [/^How many pairs of (parallel|perpendicular) sides does an? ([\w ]+) have\?$/, (_, [k, s]) => { const v = SHAPE17[s][k === "parallel" ? 0 : 1]; expect(v, Q).toBeGreaterThanOrEqual(0); return is(v); }],
+    [/^Which capital letter has (perpendicular lines|a pair of parallel lines)\?$/, (_, [k]) => exactlyOne((o) => LETTER17[k.startsWith("perp") ? "perp" : "par"].has(o))],
+    [/^Which two lines are parallel\?$/, () => {
+      const g = figs().figs; expect(g.length).toBe(3);
+      const d = g.map((l) => dir17(l.p[0], l.p[1])), n = g.map((l) => l.names.join(""));
+      const par = [[0, 1], [0, 2], [1, 2]].filter(([i, j]) => between17(d[i], d[j]) < 1);
+      expect(par.length, Q).toBe(1); const [i, j] = par[0];
+      return exactlyOne((o) => o === `${n[i]} and ${n[j]}` || o === `${n[j]} and ${n[i]}`);
+    }],
+    [/^Which word best describes (.+)\?$/, (_, [t]) => { expect(THING17[t], t).toBeDefined(); return exactlyOne((o) => o === THING17[t]); }],
+  ];
+  for (const [re, f] of R) {
+    const m = re.exec(Q);
+    if (m) return f(m.slice(1).map((x) => (x === undefined ? NaN : N(x))), m.slice(1));
+  }
+  return null;
+}
 function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g3-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1872,6 +2028,7 @@ function checkG3(q: Question, id: string): boolean {
   if (id.startsWith("g3-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   if (id.startsWith("g3-15.")) { const t15 = checkT15(q); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
   if (id.startsWith("g3-16.")) { const t16 = checkT16(q); expect(t16, `a Topic 16 question this test does not know: ${q.question}`).not.toBeNull(); return t16!; }
+  if (id.startsWith("g3-17.")) { const t17 = checkT17(q); expect(t17, `a Topic 17 question this test does not know: ${q.question}`).not.toBeNull(); return t17!; }
   return false;
 }
 

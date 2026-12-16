@@ -1,0 +1,108 @@
+// Math mode M9 (Grade 3 Topic 17 "Step Up to Grade 4"): geometry and models drawn from the question's numbers, so the
+// test can read every number back:
+// - lines: points, lines, rays, line segments and angles named by capital letters (a dot and its letter at each named
+//   point, an arrowhead where a figure goes on forever), a small square where two figures meet at a right angle (`rt`);
+// - turn: a circle cut into `n` equal parts, `k` of them shaded from the right, turning up (an angle as a part of a
+//   whole turn), with the angle's arc;
+// - amodel: an area model, a rectangle split into parts as wide as the numbers on top (`top`), as tall as the number at
+//   the side, each part's product written inside or a question mark.
+// The game's own style: paper card, purple ink outline, soft festival colours; wide and low for small and sideways screens.
+import { C, INK, S, S2 } from "./art-kit";
+
+const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
+const svg = (W: number, H: number, label: string, s: string) => `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
+const f2 = (n: number) => n.toFixed(2);
+const txt = (x: number, y: number, t: string | number, size = 18, fill = INK, anchor = "middle") => `<text x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
+const ask = (x: number, y: number, r = 13): string => `<rect x="${f2(x - r)}" y="${f2(y - r)}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + r * 0.55, "?", r * 1.5, C.red)}`;
+
+export type LPt = [number, number];
+const HUES = [C.deep, C.red, C.leaf, C.orange];
+const W0 = 320, H0 = 150;
+/** One figure: its named points in order (a ray from its first point through its second; an angle's vertex in the
+ * middle), each with its letter. */
+export type LFig = { t: "point" | "line" | "ray" | "segment" | "angle"; p: LPt[]; names: string[]; c?: number };
+
+/** An arrowhead at `b`, pointing away from `a`. */
+function head(a: LPt, b: LPt, col: string): string {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / d, uy = (b[1] - a[1]) / d, L = 13, w = 7;
+  const p1: LPt = [b[0] - ux * L - uy * w, b[1] - uy * L + ux * w], p2: LPt = [b[0] - ux * L + uy * w, b[1] - uy * L - ux * w];
+  return `<path d="M${f2(p1[0])} ${f2(p1[1])}L${f2(b[0])} ${f2(b[1])}L${f2(p2[0])} ${f2(p2[1])}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+}
+/** Goes on from b, away from a, by `k` of the length a→b at most, staying on the card. */
+function past(a: LPt, b: LPt, k: number): LPt {
+  const dx = b[0] - a[0], dy = b[1] - a[1], m = 10;
+  for (const [d, v, hi] of [[dx, b[0], W0 - m], [dy, b[1], H0 - m]] as [number, number, number][]) {
+    if (d > 0) k = Math.min(k, (hi - v) / d);
+    if (d < 0) k = Math.min(k, (v - m) / -d);
+  }
+  return [b[0] + dx * Math.max(0, k), b[1] + dy * Math.max(0, k)];
+}
+const seg = (a: LPt, b: LPt, col: string) => `<path d="M${f2(a[0])} ${f2(a[1])}L${f2(b[0])} ${f2(b[1])}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`;
+const dot = (p: LPt, name: string, off: LPt) => `<circle cx="${f2(p[0])}" cy="${f2(p[1])}" r="4.5" fill="${INK}"/>${txt(p[0] + off[0], p[1] + off[1] + 6, name, 19)}`;
+
+/** Where a point's letter goes: away from the figure's middle (an angle's vertex). */
+function off(p: LPt, mid: LPt): LPt {
+  const dx = p[0] - mid[0], dy = p[1] - mid[1], d = Math.hypot(dx, dy) || 1;
+  return [(dx / d) * 15, (dy / d) * 15 - (Math.abs(dy) < 4 ? 12 : 0)];
+}
+/** A letter beside the figure at p (it goes along p→q), never on its arrowhead: across from it, above a flat figure and
+ * left of a steep one, or (`away`) on the side away from that point (outside an angle). */
+function beside(p: LPt, q: LPt, away?: LPt): LPt {
+  const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, u: LPt = [(q[0] - p[0]) / d, (q[1] - p[1]) / d];
+  let n: LPt = [-u[1], u[0]];
+  const flip = away ? n[0] * (away[0] - p[0]) + n[1] * (away[1] - p[1]) > 0 : Math.abs(u[0]) >= 0.5 ? n[1] > 0 : n[0] > 0;
+  if (flip) n = [-n[0], -n[1]];
+  return [n[0] * 17, n[1] * 17 - (n[1] > 0.5 ? 0 : 3)];
+}
+
+/** Points, lines, rays, line segments and angles; `rt`: a right-angle square at [x, y] turned to the angle `deg`. */
+export function lines(figs: LFig[], rt?: [number, number, number]): string {
+  let s = card(W0, H0), label: string[] = [];
+  figs.forEach((f, i) => {
+    const col = HUES[(f.c ?? i) % HUES.length], [a, b, c] = f.p;
+    if (f.t === "line") { const k = Math.max(0.35, 45 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)), e1 = past(b, a, k), e2 = past(a, b, k); s += seg(e1, e2, col) + head(a, e1, col) + head(b, e2, col); label.push(`line ${f.names.join("")}`); }
+    if (f.t === "ray") { const e = past(a, b, 0.4); s += seg(a, e, col) + head(b, e, col); label.push(`ray ${f.names.join("")}`); }
+    if (f.t === "segment") { s += seg(a, b, col); label.push(`line segment ${f.names.join("")}`); }
+    if (f.t === "angle") { const e1 = past(b, a, 0.25), e2 = past(b, c, 0.25); s += seg(b, e1, col) + seg(b, e2, col) + head(b, e1, col) + head(b, e2, col); label.push(`angle ${f.names.join("")}`); }
+    if (f.t === "point") label.push(`point ${f.names[0]}`);
+    // a single point's letter sits above it; an angle's vertex away from both sides; the others beside the figure
+    f.p.forEach((p, k) => {
+      const o: LPt = f.t === "point" ? [0, -18] : f.t === "angle" ? (k === 1 ? off(p, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]) : beside(p, b, k === 0 ? c : a))
+        : beside(p, f.p[k === 0 ? 1 : 0]);
+      s += dot(p, f.names[k], o);
+    });
+  });
+  if (rt) s += `<path d="M0 -12H12V0" transform="translate(${rt[0]} ${rt[1]}) rotate(${rt[2]})" fill="none" ${S2}/>`;
+  return svg(W0, H0, `${label.join(", ")}.`, s);
+}
+
+/** A circle cut into n equal parts, k of them shaded from the right, turning up: an angle that is k/n of a turn. */
+export function turn(n: number, k: number): string {
+  const W = 220, H = 180, cx = W / 2, cy = 92, r = 74;
+  const P = (i: number): LPt => [cx + r * Math.cos((-2 * Math.PI * i) / n), cy + r * Math.sin((-2 * Math.PI * i) / n)];
+  let s = card(W, H);
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffffff" ${S2}/>`;
+  if (k > 0) {
+    const [ex, ey] = P(k), big = 2 * k > n ? 1 : 0;
+    s += `<path d="M${cx} ${cy}L${cx + r} ${cy}A${r} ${r} 0 ${big} 0 ${f2(ex)} ${f2(ey)}Z" fill="${C.gold}" ${S2}/>`;
+  }
+  for (let i = 0; i < n; i++) { const [x, y] = P(i); s += `<path d="M${cx} ${cy}L${f2(x)} ${f2(y)}" stroke="${INK}" stroke-width="${i === 0 || i === k ? 3 : 1.6}"/>`; }
+  const ar = 22, [ax, ay] = [cx + ar * Math.cos((-2 * Math.PI * k) / n), cy + ar * Math.sin((-2 * Math.PI * k) / n)];
+  s += `<path d="M${cx + ar} ${cy}A${ar} ${ar} 0 ${2 * k > n ? 1 : 0} 0 ${f2(ax)} ${f2(ay)}" fill="none" stroke="${C.red}" stroke-width="2.6"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;
+  return svg(W, H, `A circle cut into ${n} equal parts; ${k} of them are shaded, an angle that turns through ${k} of the ${n} parts.`, s);
+}
+
+/** An area model: parts as wide as the numbers on top, as tall as `side`; inside each, its product or a question mark. */
+export function amodel(top: number[], side: number, show: (number | null)[]): string {
+  const total = top.reduce((a, b) => a + b, 0), L = 260, lx = 52, ty = 40, h = 90, W = lx + L + 16, H = ty + h + 14;
+  const ws = top.map((t) => Math.max(56, (t / total) * L)), k = L / ws.reduce((a, b) => a + b, 0);
+  let s = card(W, H), x = lx;
+  top.forEach((t, i) => {
+    const w = ws[i] * k;
+    s += `<rect x="${f2(x)}" y="${ty}" width="${f2(w)}" height="${h}" fill="${i % 2 ? "#b4dea0" : "#a9c6f0"}" ${S2}/>` + txt(x + w / 2, ty - 12, t, 20);
+    s += show[i] === null ? ask(x + w / 2, ty + h / 2) : txt(x + w / 2, ty + h / 2 + 7, show[i]!, 20);
+    x += w;
+  });
+  s += `<rect x="${lx}" y="${ty}" width="${L}" height="${h}" fill="none" ${S}/>` + txt(lx - 12, ty + h / 2 + 7, side, 20, INK, "end");
+  return svg(W, H, `An area model ${top.join(" + ")} wide and ${side} tall; inside: ${show.map((v) => (v === null ? "a question mark" : v)).join(", ")}.`, s);
+}
