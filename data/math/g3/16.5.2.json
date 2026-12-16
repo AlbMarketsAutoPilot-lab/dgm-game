@@ -1,0 +1,264 @@
+{
+  "id": "g3-16.5.2",
+  "number": "16.5.2",
+  "name": "Create rectangles and squares with a given area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make rectangles and squares with an area",
+      "text": "A rectangle with a given area has rows of the same length: rows × squares in a row is the area. A square has as many rows as squares in a row. A figure with the right number of squares is not a rectangle when its rows are not equal. A perimeter can choose between rectangles with the same area: the 2 sides together are half the perimeter."
+    },
+    {
+      "heading": "Example",
+      "text": "Area 120 and perimeter 46: 15 by 8, since 15 × 8 = 120 and 15 and 8 make 23, half of 46."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid has sides of 1 unit. Which figure is a rectangle with an area of 8 square units?",
+          "answer": "Figure C",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A has 8 squares, but it is not a rectangle. Figure C is 2 rows of 4: 2 × 4 = 8 square units."
+            },
+            {
+              "option": "Figure B",
+              "text": "Figure B is a rectangle with an area of 2 × 5 = 10. Figure C is 2 rows of 4: 2 × 4 = 8 square units."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has a perimeter of 8, but an area of 4. Figure C is 2 rows of 4: 2 × 4 = 8 square units."
+            }
+          ],
+          "right": "Figure C. Figure C is 2 rows of 4: 2 × 4 = 8 square units.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "  #",
+                  "  #",
+                  "###",
+                  "###"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "#####",
+                  "#####"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "####",
+                  "####"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##"
+                ],
+                "name": "D"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid has sides of 1 unit. Which figure is a square with an area of 9 square units?",
+          "answer": "Figure C",
+          "wrong": [
+            {
+              "option": "Figure A",
+              "text": "Figure A is a square with an area of 2 × 2 = 4. Figure C has 3 rows of 3: 3 × 3 = 9 square units, and its sides are equal."
+            },
+            {
+              "option": "Figure B",
+              "text": "Figure B is a square with an area of 4 × 4 = 16. Figure C has 3 rows of 3: 3 × 3 = 9 square units, and its sides are equal."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D has 9 squares, but it is not a square. Figure C has 3 rows of 3: 3 × 3 = 9 square units, and its sides are equal."
+            }
+          ],
+          "right": "Figure C. Figure C has 3 rows of 3: 3 × 3 = 9 square units, and its sides are equal.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "##",
+                  "##"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "####",
+                  "####",
+                  "####",
+                  "####"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "#  ",
+                  "## ",
+                  "###",
+                  "###"
+                ],
+                "name": "D"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square of the grid has sides of 1 unit. Which figure is a rectangle with an area of 12 square units?",
+          "answer": "Figure A",
+          "wrong": [
+            {
+              "option": "Figure B",
+              "text": "Figure B has a perimeter of 12, but an area of 6. Figure A is 3 rows of 4: 3 × 4 = 12 square units."
+            },
+            {
+              "option": "Figure C",
+              "text": "Figure C has 12 squares, but it is not a rectangle. Figure A is 3 rows of 4: 3 × 4 = 12 square units."
+            },
+            {
+              "option": "Figure D",
+              "text": "Figure D is a rectangle with an area of 3 × 5 = 15. Figure A is 3 rows of 4: 3 × 4 = 12 square units."
+            }
+          ],
+          "right": "Figure A. Figure A is 3 rows of 4: 3 × 4 = 12 square units.",
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "####",
+                  "####",
+                  "####"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###"
+                ],
+                "name": "B"
+              },
+              {
+                "cells": [
+                  " ##  ",
+                  " ####",
+                  "#### ",
+                  " ##  "
+                ],
+                "name": "C"
+              },
+              {
+                "cells": [
+                  "#####",
+                  "#####",
+                  "#####"
+                ],
+                "name": "D"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam has 16 unit squares and uses all of them to make one square. How many squares long is each side of the square?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Too few by 1. A square has equal rows and columns: 4 × 4 = 16."
+            },
+            {
+              "option": "2",
+              "text": "Too few by 2. A square has equal rows and columns: 4 × 4 = 16."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too few. A square has equal rows and columns: 4 × 4 = 16."
+            }
+          ],
+          "right": "4. A square has equal rows and columns: 4 × 4 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei makes a rectangle with an area of 18 square units and a perimeter of 22 units. How long is its longer side, in units?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "A side of 6 gives the area, but not a perimeter of 22. 9 and 2: 9 × 2 = 18, and 2 × 9 = 18 and 2 × 2 = 4; 18 + 4 = 22."
+            },
+            {
+              "option": "2",
+              "text": "2 is the shorter side. 9 and 2: 9 × 2 = 18, and 2 × 9 = 18 and 2 × 2 = 4; 18 + 4 = 22."
+            },
+            {
+              "option": "11",
+              "text": "11 is both sides together, half the perimeter. 9 and 2: 9 × 2 = 18, and 2 × 9 = 18 and 2 × 2 = 4; 18 + 4 = 22."
+            }
+          ],
+          "right": "9. 9 and 2: 9 × 2 = 18, and 2 × 9 = 18 and 2 × 2 = 4; 18 + 4 = 22.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rectangle has an area of 20 square units and a perimeter of 24 units?",
+          "answer": "10 by 2",
+          "wrong": [
+            {
+              "option": "5 by 4",
+              "text": "Its area is 20, but its perimeter is 18. 10 × 2 = 20, and 2 × 10 = 20 and 2 × 2 = 4; 20 + 4 = 24."
+            },
+            {
+              "option": "11 by 1",
+              "text": "Its perimeter is 24, but its area is 11. 10 × 2 = 20, and 2 × 10 = 20 and 2 × 2 = 4; 20 + 4 = 24."
+            },
+            {
+              "option": "10 by 3",
+              "text": "Its area is 30. 10 × 2 = 20, and 2 × 10 = 20 and 2 × 2 = 4; 20 + 4 = 24."
+            }
+          ],
+          "right": "10 by 2. 10 × 2 = 20, and 2 × 10 = 20 and 2 × 2 = 4; 20 + 4 = 24."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g3-16.3.2",
+  "number": "16.3.2",
+  "name": "Find the missing side length of a rectangle: word problems",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing sides in stories",
+      "text": "Draw the shape and write the lengths you know. A square: the perimeter ÷ 4. A rectangle: take away the 2 sides you know, then halve what is left. When the length is 2 times the width, going around makes 6 widths: perimeter ÷ 6. A fence along 3 sides: take away the one long side; the 2 widths are left."
+    },
+    {
+      "heading": "Example",
+      "text": "A field with a perimeter of 600 m and a length of 200 m: 600 take away 400 leaves 200, so it is 100 m wide."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A square garden has a perimeter of 72 m. How long is each side, in meters?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Too few by 1. A square has 4 equal sides: 72 ÷ 4 = 18."
+            },
+            {
+              "option": "16",
+              "text": "Too few by 2. A square has 4 equal sides: 72 ÷ 4 = 18."
+            },
+            {
+              "option": "36",
+              "text": "36 is 2 sides. A square has 4 equal sides: 72 ÷ 4 = 18."
+            }
+          ],
+          "right": "18. A square has 4 equal sides: 72 ÷ 4 = 18.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rug shaped like a rectangle has a perimeter of 52 ft. It is 16 ft long. How wide is it, in feet?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "20 is both widths together; halve it. Take away the 2 lengths, 2 × 16 = 32: 52 − 32 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            },
+            {
+              "option": "36",
+              "text": "There are 2 lengths, not 1. Take away the 2 lengths, 2 × 16 = 32: 52 − 32 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            },
+            {
+              "option": "26",
+              "text": "26 is a length and a width together. Take away the 2 lengths, 2 × 16 = 32: 52 − 32 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            }
+          ],
+          "right": "10. Take away the 2 lengths, 2 × 16 = 32: 52 − 32 = 20. Half of it is 1 width: 20 ÷ 2 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai uses 80 m of fence to go around a pen shaped like a rectangle. The pen is 15 m wide. How long is the pen, in meters?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Too few by 1. Take away the 2 widths, 2 × 15 = 30: 80 − 30 = 50. Half of it is 1 length: 50 ÷ 2 = 25."
+            },
+            {
+              "option": "23",
+              "text": "Too few by 2. Take away the 2 widths, 2 × 15 = 30: 80 − 30 = 50. Half of it is 1 length: 50 ÷ 2 = 25."
+            },
+            {
+              "option": "50",
+              "text": "50 is both lengths together; halve it. Take away the 2 widths, 2 × 15 = 30: 80 − 30 = 50. Half of it is 1 length: 50 ÷ 2 = 25."
+            }
+          ],
+          "right": "25. Take away the 2 widths, 2 × 15 = 30: 80 − 30 = 50. Half of it is 1 length: 50 ÷ 2 = 25.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rug shaped like a rectangle has a perimeter of 46 ft. It is 13 ft long. How wide is it, in feet?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Too few by 1. Take away the 2 lengths, 2 × 13 = 26: 46 − 26 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            },
+            {
+              "option": "20",
+              "text": "20 is both widths together; halve it. Take away the 2 lengths, 2 × 13 = 26: 46 − 26 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            },
+            {
+              "option": "33",
+              "text": "There are 2 lengths, not 1. Take away the 2 lengths, 2 × 13 = 26: 46 − 26 = 20. Half of it is 1 width: 20 ÷ 2 = 10."
+            }
+          ],
+          "right": "10. Take away the 2 lengths, 2 × 13 = 26: 46 − 26 = 20. Half of it is 1 width: 20 ÷ 2 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A picture frame shaped like a rectangle is 2 times as long as it is wide. Its perimeter is 42 cm. How wide is the frame, in centimeters?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Too few by 1. A length is 2 widths, so around the frame are 2 + 1 + 2 + 1 = 6 widths: 42 ÷ 6 = 7."
+            },
+            {
+              "option": "14",
+              "text": "14 is the length. A length is 2 widths, so around the frame are 2 + 1 + 2 + 1 = 6 widths: 42 ÷ 6 = 7."
+            },
+            {
+              "option": "21",
+              "text": "21 is a length and a width together. A length is 2 widths, so around the frame are 2 + 1 + 2 + 1 = 6 widths: 42 ÷ 6 = 7."
+            }
+          ],
+          "right": "7. A length is 2 widths, so around the frame are 2 + 1 + 2 + 1 = 6 widths: 42 ÷ 6 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A garden lies along a wall. Mei puts 39 m of fence along its other 3 sides. The side along the wall is 27 m long. How wide is the garden, in meters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is both widths together; halve it. The fence has 1 long side and 2 widths. Take away the long side: 39 − 27 = 12. 12 ÷ 2 = 6."
+            },
+            {
+              "option": "27",
+              "text": "27 is the long side. The fence has 1 long side and 2 widths. Take away the long side: 39 − 27 = 12. 12 ÷ 2 = 6."
+            },
+            {
+              "option": "13",
+              "text": "The 3 sides are not all the same length. The fence has 1 long side and 2 widths. Take away the long side: 39 − 27 = 12. 12 ÷ 2 = 6."
+            }
+          ],
+          "right": "6. The fence has 1 long side and 2 widths. Take away the long side: 39 − 27 = 12. 12 ÷ 2 = 6.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

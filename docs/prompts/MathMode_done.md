@@ -982,6 +982,21 @@
   drawn where they help and left out where the question asks for that attribute. Seen at 390x844, 360x640 and
   844x390: sentence answers shrank the picture on the small phone and overflowed sideways, so every answer is a short
   phrase ("4 right angles", "Yes: 4 equal sides", "No: sides cross").
+- **Grade 3 Topic 16 "Solve Perimeter Problems" (M9, 16 Dec 2026), 17 chapters, 16.1.1 to 16.6.3, none created:** one
+  file, `src/math/g3/t16.ts`; the "Also consider" items are 16.1.2, 16.1.3, 16.2.2, 16.2.3, 16.3.2, 16.4.2, 16.5.3,
+  16.5.4, 16.6.2 and 16.6.3. `checkT16` in `test/math-g3.test.ts` works every answer out again from the picture (sides
+  around grid figures, the sides of figures drawn to scale, the lengths on polygons) or from the question's numbers.
+  Grade 2 Topic 14 adds the sides of rectangles, squares, triangles and 5-sided shapes to 99 and finds a missing side of a
+  small rectangle; Grade 3 Topic 6 brings area. Topic 16 goes further (Common Core 3.MD.D.8, with 3.OA.D.8, 3.NBT.A.2-3
+  and 3.MD.C.7): figures on grids that go in and out (the rectangle around them is a mistake), L and U figures with
+  sides to find first, 2 × length + 2 × width and 4 × side, equal-sided polygons (k × side) and sums past 100, stories
+  (fences, ribbon, trim, laps, a side along a wall), missing sides (÷ 4, ÷ 6, ÷ 8, half of what is left, "2 times as
+  long", 3 sides along a wall), the same perimeter with different areas and the same area with different perimeters
+  (greatest, smallest, how many rectangles), the area from a perimeter and the perimeter from an area, rectangles and
+  squares picked by their area on grids, two rectangles compared, area or perimeter for a job (the answer with its unit),
+  and costs (a price for each meter or square foot, two prices, two fences; products kept to tens × one digit or a teen
+  × one digit). No new picture kind: `figs` with a grid and `rlab` (Topic 6), `peri` (Grade 2). Sizes where area and
+  perimeter are the same number (6 by 3, 4 by 4) are left out where they would make two options alike.
 - **The next session** (Grade 3, when the owner sends it; its set-up follows Grade 2's in `docs/prompts/MathMode_M9_G2.md`): its prompt is `docs/prompts/MathMode_M9_G2m.md`, with every working rule, the owner's decisions and every technical note; the owner's working rules are in "Working rules for every M9
   session" above.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

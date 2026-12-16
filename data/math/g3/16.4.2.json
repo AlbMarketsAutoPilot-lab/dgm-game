@@ -1,0 +1,177 @@
+{
+  "id": "g3-16.4.2",
+  "number": "16.4.2",
+  "name": "Relationship between area and perimeter: find the area",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the area from the perimeter",
+      "text": "First find the sides, then multiply. A square: perimeter ÷ 4 is a side, then side × side. A rectangle: take away the 2 sides you know, halve what is left for the missing side, then length × width. The perimeter itself is not the area."
+    },
+    {
+      "heading": "Example",
+      "text": "A square with a perimeter of 48 cm has sides of 12 cm and an area of 144 square cm."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A square has a perimeter of 12 inches. What is its area, in square inches?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 is one side; now multiply. Each side: 12 ÷ 4 = 3. Area: 3 × 3 = 9."
+            },
+            {
+              "option": "6",
+              "text": "2 × 3 is not the area. Each side: 12 ÷ 4 = 3. Area: 3 × 3 = 9."
+            },
+            {
+              "option": "8",
+              "text": "Too few by 1. Each side: 12 ÷ 4 = 3. Area: 3 × 3 = 9."
+            }
+          ],
+          "right": "9. Each side: 12 ÷ 4 = 3. Area: 3 × 3 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The perimeter of the rectangle is 24 inches. What is its area, in square inches?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "24 is the perimeter. The 2 missing sides: 24 − 10 = 14, so each is 7. Area: 5 × 7 = 35."
+            },
+            {
+              "option": "7",
+              "text": "7 is the missing side; now multiply. The 2 missing sides: 24 − 10 = 14, so each is 7. Area: 5 × 7 = 35."
+            },
+            {
+              "option": "70",
+              "text": "14 is both missing sides; halve it first. The 2 missing sides: 24 − 10 = 14, so each is 7. Area: 5 × 7 = 35."
+            }
+          ],
+          "right": "35. The 2 missing sides: 24 − 10 = 14, so each is 7. Area: 5 × 7 = 35.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 5,
+            "h": 7,
+            "labels": [
+              "5 in.",
+              null,
+              null,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea's garden is a rectangle with 26 m of fence around it. It is 8 m long. What is its area, in square meters?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "10 is both widths; halve it first. Take away the 2 lengths: 26 − 16 = 10, so it is 5 m wide. Area: 8 × 5 = 40."
+            },
+            {
+              "option": "41",
+              "text": "Too many by 1. Take away the 2 lengths: 26 − 16 = 10, so it is 5 m wide. Area: 8 × 5 = 40."
+            },
+            {
+              "option": "42",
+              "text": "Too many by 2. Take away the 2 lengths: 26 − 16 = 10, so it is 5 m wide. Area: 8 × 5 = 40."
+            }
+          ],
+          "right": "40. Take away the 2 lengths: 26 − 16 = 10, so it is 5 m wide. Area: 8 × 5 = 40.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The perimeter of the rectangle is 22 centimeters. What is its area, in square centimeters?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "22 is the perimeter. The 2 missing sides: 22 − 14 = 8, so each is 4. Area: 7 × 4 = 28."
+            },
+            {
+              "option": "4",
+              "text": "4 is the missing side; now multiply. The 2 missing sides: 22 − 14 = 8, so each is 4. Area: 7 × 4 = 28."
+            },
+            {
+              "option": "27",
+              "text": "Too few by 1. The 2 missing sides: 22 − 14 = 8, so each is 4. Area: 7 × 4 = 28."
+            }
+          ],
+          "right": "28. The 2 missing sides: 22 − 14 = 8, so each is 4. Area: 7 × 4 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rlab",
+            "w": 7,
+            "h": 4,
+            "labels": [
+              "7 cm",
+              null,
+              null,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square and a rectangle both have a perimeter of 20 cm. The rectangle is 7 cm long. How much greater is the area of the square, in square centimeters?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same perimeter does not mean the same area. The square: sides of 5, area 5 × 5 = 25. The rectangle: 7 by 3, area 7 × 3 = 21. 25 − 21 = 4."
+            },
+            {
+              "option": "25",
+              "text": "25 is the area of the square. The square: sides of 5, area 5 × 5 = 25. The rectangle: 7 by 3, area 7 × 3 = 21. 25 − 21 = 4."
+            },
+            {
+              "option": "21",
+              "text": "21 is the area of the rectangle. The square: sides of 5, area 5 × 5 = 25. The rectangle: 7 by 3, area 7 × 3 = 21. 25 − 21 = 4."
+            }
+          ],
+          "right": "4. The square: sides of 5, area 5 × 5 = 25. The rectangle: 7 by 3, area 7 × 3 = 21. 25 − 21 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei's garden is a rectangle with 22 m of fence around it. It is 8 m long. What is its area, in square meters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "22 is the fence, the perimeter. Take away the 2 lengths: 22 − 16 = 6, so it is 3 m wide. Area: 8 × 3 = 24."
+            },
+            {
+              "option": "3",
+              "text": "3 is the width; now multiply. Take away the 2 lengths: 22 − 16 = 6, so it is 3 m wide. Area: 8 × 3 = 24."
+            },
+            {
+              "option": "48",
+              "text": "6 is both widths; halve it first. Take away the 2 lengths: 22 − 16 = 6, so it is 3 m wide. Area: 8 × 3 = 24."
+            }
+          ],
+          "right": "24. Take away the 2 lengths: 22 − 16 = 6, so it is 3 m wide. Area: 8 × 3 = 24.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

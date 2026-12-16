@@ -1,0 +1,191 @@
+{
+  "id": "g3-16.4.1",
+  "number": "16.4.1",
+  "name": "Rectangles with the same perimeter and different areas",
+  "description": "Grade 3 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators, with fixed Grade 3 story sentences where only names, things and numbers change; no voice. Set 1 is its generator (src/math/g3/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g3/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same perimeter, different areas",
+      "text": "Rectangles can have the same perimeter and different areas. Half the perimeter is a length and a width together; each way to split it is a rectangle. The closer a rectangle is to a square, the greater its area; the longer and thinner, the smaller. A rectangle turned is the same rectangle."
+    },
+    {
+      "heading": "Example",
+      "text": "A perimeter of 40 units: 19 by 1 has an area of 19, 15 by 5 an area of 75, 10 by 10 an area of 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square of the grid has sides of 1 unit. Rectangles A and B have the same perimeter. How much greater is the area of rectangle A, in square units?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same perimeter does not mean the same area. Both have a perimeter of 16 units. A: 3 × 5 = 15. B: 1 × 7 = 7. 15 − 7 = 8."
+            },
+            {
+              "option": "15",
+              "text": "15 is the area of rectangle A. Both have a perimeter of 16 units. A: 3 × 5 = 15. B: 1 × 7 = 7. 15 − 7 = 8."
+            },
+            {
+              "option": "9",
+              "text": "Too many by 1. Both have a perimeter of 16 units. A: 3 × 5 = 15. B: 1 × 7 = 7. 15 − 7 = 8."
+            }
+          ],
+          "right": "8. Both have a perimeter of 16 units. A: 3 × 5 = 15. B: 1 × 7 = 7. 15 − 7 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#####",
+                  "#####",
+                  "#####"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "#######"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "All these rectangles have a perimeter of 20 feet. Which one has the greatest area?",
+          "answer": "5 ft by 5 ft",
+          "wrong": [
+            {
+              "option": "9 ft by 1 ft",
+              "text": "Its area is 9 × 1 = 9, and 5 × 5 = 25. All have a perimeter of 20 feet; the closer to a square, the greater the area."
+            },
+            {
+              "option": "6 ft by 4 ft",
+              "text": "Its area is 6 × 4 = 24, and 5 × 5 = 25. All have a perimeter of 20 feet; the closer to a square, the greater the area."
+            },
+            {
+              "option": "7 ft by 3 ft",
+              "text": "Its area is 7 × 3 = 21, and 5 × 5 = 25. All have a perimeter of 20 feet; the closer to a square, the greater the area."
+            }
+          ],
+          "right": "5 ft by 5 ft. 5 × 5 = 25 square feet. All have a perimeter of 20 feet; the closer to a square, the greater the area."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rectangle has the same perimeter as a rectangle 7 ft by 3 ft, but a different area?",
+          "answer": "9 ft by 1 ft",
+          "wrong": [
+            {
+              "option": "3 ft by 7 ft",
+              "text": "That is the same rectangle turned: same area too. A rectangle 7 ft by 3 ft has a perimeter of 20 feet and an area of 21 square feet. 9 ft by 1 ft: perimeter 20, area 9."
+            },
+            {
+              "option": "21 ft by 1 ft",
+              "text": "Same area, 21, but a perimeter of 44. A rectangle 7 ft by 3 ft has a perimeter of 20 feet and an area of 21 square feet. 9 ft by 1 ft: perimeter 20, area 9."
+            },
+            {
+              "option": "7 ft by 4 ft",
+              "text": "Its perimeter is 22, not 20. A rectangle 7 ft by 3 ft has a perimeter of 20 feet and an area of 21 square feet. 9 ft by 1 ft: perimeter 20, area 9."
+            }
+          ],
+          "right": "9 ft by 1 ft. A rectangle 7 ft by 3 ft has a perimeter of 20 feet and an area of 21 square feet. 9 ft by 1 ft: perimeter 20, area 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square of the grid has sides of 1 unit. Rectangles A and B have the same perimeter. How much greater is the area of rectangle A, in square units?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is the area of rectangle A. Both have a perimeter of 16 units. A: 2 × 6 = 12. B: 1 × 7 = 7. 12 − 7 = 5."
+            },
+            {
+              "option": "7",
+              "text": "7 is the area of rectangle B. Both have a perimeter of 16 units. A: 2 × 6 = 12. B: 1 × 7 = 7. 12 − 7 = 5."
+            },
+            {
+              "option": "6",
+              "text": "Too many by 1. Both have a perimeter of 16 units. A: 2 × 6 = 12. B: 1 × 7 = 7. 12 − 7 = 5."
+            }
+          ],
+          "right": "5. Both have a perimeter of 16 units. A: 2 × 6 = 12. B: 1 × 7 = 7. 12 − 7 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "######",
+                  "######"
+                ],
+                "name": "A"
+              },
+              {
+                "cells": [
+                  "#######"
+                ],
+                "name": "B"
+              }
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All these rectangles have a perimeter of 26 feet. Which one has the smallest area?",
+          "answer": "10 ft by 3 ft",
+          "wrong": [
+            {
+              "option": "8 ft by 5 ft",
+              "text": "Its area is 8 × 5 = 40, and 10 × 3 = 30. All have a perimeter of 26 feet; the longer and thinner, the smaller the area."
+            },
+            {
+              "option": "9 ft by 4 ft",
+              "text": "Its area is 9 × 4 = 36, and 10 × 3 = 30. All have a perimeter of 26 feet; the longer and thinner, the smaller the area."
+            },
+            {
+              "option": "7 ft by 6 ft",
+              "text": "Its area is 7 × 6 = 42, and 10 × 3 = 30. All have a perimeter of 26 feet; the longer and thinner, the smaller the area."
+            }
+          ],
+          "right": "10 ft by 3 ft. 10 × 3 = 30 square feet. All have a perimeter of 26 feet; the longer and thinner, the smaller the area."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many different rectangles with whole-number sides have a perimeter of 22 centimeters? Count 7 cm by 4 cm and 4 cm by 7 cm as the same rectangle.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "One rectangle was missed. The two sides of each rectangle make 11, half the perimeter: 10 and 1, 9 and 2, 8 and 3, 7 and 4, 6 and 5. That is 5."
+            },
+            {
+              "option": "3",
+              "text": "Too few by 2. The two sides of each rectangle make 11, half the perimeter: 10 and 1, 9 and 2, 8 and 3, 7 and 4, 6 and 5. That is 5."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too few. The two sides of each rectangle make 11, half the perimeter: 10 and 1, 9 and 2, 8 and 3, 7 and 4, 6 and 5. That is 5."
+            }
+          ],
+          "right": "5. The two sides of each rectangle make 11, half the perimeter: 10 and 1, 9 and 2, 8 and 3, 7 and 4, 6 and 5. That is 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
