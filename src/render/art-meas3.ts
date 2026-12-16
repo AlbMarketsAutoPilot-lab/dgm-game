@@ -12,7 +12,7 @@ const svg = (W: number, H: number, label: string, s: string) => `<svg class="art
 const f2 = (n: number) => n.toFixed(2);
 const txt = (x: number, y: number, t: string | number, size = 16, anchor = "middle", fill = INK) => `<text x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
 
-export type Beaker = { max: number; step: number; lab: number; v: number; unit: "mL" | "L" };
+export type Beaker = { max: number; step: number; lab: number; v: number; unit: "mL" | "L" | "gal" };
 /** One or two measuring beakers side by side: wide and low, so the numbers stay large on a small or sideways screen. */
 export function beaker(cups: Beaker[]): string {
   const digits = Math.max(...cups.map((b) => String(b.max).length)), lw = digits * 14 + 14, gw = 118, one = lw + gw + 30, W = one * cups.length + 10, H = 212;
@@ -34,7 +34,7 @@ export function beaker(cups: Beaker[]): string {
 }
 
 /** A kitchen scale with a half-round dial from 0 (left) to `max` (right), the needle at `v`: wide and low. */
-export function dial(max: number, step: number, lab: number, v: number, unit: "g" | "kg"): string {
+export function dial(max: number, step: number, lab: number, v: number, unit: "g" | "kg" | "oz" | "lb"): string {
   const W = 320, H = 222, cx = W / 2, cy = 172, R = 140;
   const at = (val: number, r: number): [number, number] => { const a = Math.PI * (1 - val / max); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
   let s = card(W, H);

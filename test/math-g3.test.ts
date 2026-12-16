@@ -1528,13 +1528,20 @@ const faceOf = (p: CountPic | undefined): number | null => { if (p?.kind !== "cl
 const digOf = (p: CountPic | undefined) => { if (p?.kind !== "digital") throw new Error("no digital clock"); return (p.h % 12) * 60 + p.m; };
 const VOL14: Record<string, [number, string]> = { eyedropper: [1, "mL"], teaspoon: [5, "mL"], "juice box": [200, "mL"], "glass of milk": [250, "mL"], "soup bowl": [400, "mL"], "water bottle": [1, "L"], "watering can": [8, "L"], bucket: [10, "L"], "kitchen sink": [30, "L"], bathtub: [200, "L"] };
 const MASS14: Record<string, [number, string]> = { "paper clip": [1, "g"], grape: [5, "g"], crayon: [10, "g"], egg: [50, "g"], apple: [200, "g"], pineapple: [1, "kg"], cat: [4, "kg"], bicycle: [15, "kg"], "big dog": [30, "kg"], horse: [500, "kg"] };
-const UNIT14: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms" };
-const small14 = (v: number, u: string) => (u === "L" || u === "kg" ? 1000 * v : v);
+// US (owner, 11 Dec 2026): cups and gallons, ounces and pounds; quarts and cups (4), pounds and ounces (16) in conversions
+const VOL14US: Record<string, [number, string]> = { mug: [1, "c"], "soup bowl": [2, "c"], teapot: [4, "c"], pitcher: [8, "c"], "milk jug": [1, "gal"], "watering can": [2, "gal"], bucket: [5, "gal"], "fish tank": [20, "gal"], bathtub: [50, "gal"] };
+const MASS14US: Record<string, [number, string]> = { "slice of bread": [1, "oz"], egg: [2, "oz"], banana: [4, "oz"], baseball: [5, "oz"], apple: [6, "oz"], "loaf of bread": [1, "lb"], cat: [10, "lb"], bicycle: [30, "lb"], "big dog": [70, "lb"], horse: [1000, "lb"] };
+const BOTH14US: Record<string, string> = { "the juice in a jug": "a measuring cup and quarts", "the water in a fish tank": "a measuring cup and gallons", "the milk in a glass": "a measuring cup and cups", "the mass of a backpack": "a scale and pounds", "the mass of a watermelon": "a scale and pounds", "the mass of a strawberry": "a scale and ounces" };
+const R14: Record<string, number> = { quart: 4, quarts: 4, pound: 16, pounds: 16, cup: 1, cups: 1, ounce: 1, ounces: 1 };
+const amt14us = (s: string): number | null => { const m = /^(\d+) (quarts?|cups?|pounds?|ounces?)$/.exec(s); return m ? N(m[1]) * R14[m[2]] : null; };
+const UNIT14: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms", c: "cups", gal: "gallons", oz: "ounces", lb: "pounds" };
+const small14 = (v: number, u: string) => (u === "L" || u === "kg" ? 1000 * v : u === "gal" || u === "lb" ? 16 * v : v);
 const thing14 = (t: string) => t.replace(/^(a|an) /i, "").toLowerCase();
 const TOOL14: Record<string, string> = { "how heavy a pumpkin is": "a scale", "the mass of a bag of rice": "a scale", "how much water is in a pot": "a measuring cup", "how much milk is in a jug": "a measuring cup", "how long a pencil is": "a ruler", "how wide a book is": "a ruler", "how long a lunch break lasts": "a clock", "how hot the soup is": "a thermometer" };
 const BOTH14: Record<string, string> = { "the juice in a jug": "a measuring cup and liters", "the water in a fish tank": "a measuring cup and liters", "the medicine in a spoon": "a measuring cup and milliliters", "the mass of a backpack": "a scale and kilograms", "the mass of a watermelon": "a scale and kilograms", "the mass of a strawberry": "a scale and grams" };
 const amt14 = (s: string): number | null => { const m = /^([\d,]+) (L|mL|kg|g|liters|milliliters|kilograms|grams)$/.exec(s); if (!m) return null; const v = N(m[1].replace(/,/g, "")); return /^(L|kg|liters|kilograms)$/.test(m[2]) ? 1000 * v : v; };
 function checkT14(q: Question): boolean | null {
+  const US = /\b(cups?|gallons?|quarts?|ounces?|pounds?)\b/i.test(JSON.stringify([q.question, q.answer, q.wrong]).replace(/measuring cups?/gi, "")), VOL = US ? VOL14US : VOL14, MASS = US ? MASS14US : MASS14, BOTH = US ? BOTH14US : BOTH14;
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => q.optionPics![o] as CountPic;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
   const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
@@ -1586,37 +1593,44 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^The ferry leaves at ([\d:_, ]+)\. What time goes in the blank\?$/.exec(Q))) { const s = m[1].split(", "), i = s.indexOf("___"), l = s.map((x) => (x === "___" ? 0 : T(x))), k = m12(l[1] - l[0]); expect(i).toBeGreaterThan(1); for (let j = 1; j < l.length; j++) if (j !== i && j !== i + 1) expect(m12(l[j] - l[j - 1])).toBe(k); expect(m12(l[i + 1] - l[i - 1])).toBe(2 * k); return time(l[i - 1] + k, false); }
   if ((m = /^The first puppet show starts at (\S+)\. A new show starts every (\d+) minutes\. When does the (\d)th show start\?$/.exec(Q))) return time(T(m[1]) + (N(m[3]) - 1) * N(m[2]), false);
   // ---- 14-4, 14-6: units, estimates, tools ----
-  if ((m = /^Which unit would you use to measure (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(UNIT14[u][0].toUpperCase() + UNIT14[u].slice(1)); }
-  if ((m = /^Which is the best estimate for (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [v, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(`${v} ${UNIT14[u]}`); }
-  if ((m = /^Which (holds|has a mass of) about 1 (liter|milliliter|kilogram|gram)\?$/.exec(Q))) { const tab = m[1] === "holds" ? VOL14 : MASS14, u = { liter: "L", milliliter: "mL", kilogram: "kg", gram: "g" }[m[2]]!; return exactlyOne((o) => { const x = tab[thing14(o)]; expect(x, o).toBeDefined(); const r = small14(x[0], x[1]) / small14(1, u); return r >= 0.25 && r <= 4; }); }
-  if ((m = /^Which list goes from least to most (liquid volume|mass)\?$/.exec(Q))) { const tab = m[1] === "mass" ? MASS14 : VOL14; return exactlyOne((o) => { const v = o.split(", ").map((x) => { const t = tab[thing14(x)]; expect(t, x).toBeDefined(); return small14(t[0], t[1]); }); return v.every((x, i) => i === 0 || x > v[i - 1]); }); }
+  if ((m = /^Which unit would you use to measure (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [, u] = m[1] ? VOL[thing14(m[1])] : MASS[thing14(m[2])]; return one(UNIT14[u][0].toUpperCase() + UNIT14[u].slice(1)); }
+  if ((m = /^Which is the best estimate for (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [v, u] = m[1] ? VOL[thing14(m[1])] : MASS[thing14(m[2])]; return one(`${v} ${UNIT14[u]}`); }
+  if ((m = /^Which (holds|has a mass of) about 1 (liter|milliliter|kilogram|gram|cup|gallon|ounce|pound)\?$/.exec(Q))) { const tab = m[1] === "holds" ? VOL : MASS, u = { liter: "L", milliliter: "mL", kilogram: "kg", gram: "g", cup: "c", gallon: "gal", ounce: "oz", pound: "lb" }[m[2]]!; return exactlyOne((o) => { const x = tab[thing14(o)]; expect(x, o).toBeDefined(); const r = small14(x[0], x[1]) / small14(1, u); return r >= 0.25 && r <= 4; }); }
+  if ((m = /^Which list goes from least to most (liquid volume|mass)\?$/.exec(Q))) { const tab = m[1] === "mass" ? MASS : VOL; return exactlyOne((o) => { const v = o.split(", ").map((x) => { const t = tab[thing14(x)]; expect(t, x).toBeDefined(); return small14(t[0], t[1]); }); return v.every((x, i) => i === 0 || x > v[i - 1]); }); }
   if ((m = /^Which tool would you use to find (.+)\?$/.exec(Q))) return one(TOOL14[m[1]][0].toUpperCase() + TOOL14[m[1]].slice(1));
   if ((m = /^(\w+) uses (a [\w ]+)\. What can \1 find out\?$/.exec(Q))) return exactlyOne((o) => TOOL14[o[0].toLowerCase() + o.slice(1)] === m![2]);
-  if ((m = /^Which tool shows (\w+)\?$/.exec(Q))) { const t = /grams|kilograms/.test(m[1]) ? "A scale" : /liters|milliliters/.test(m[1]) ? "A measuring cup" : "A ruler"; return one(t); }
-  if ((m = /^Which tool and unit would you use to measure (.+)\?$/.exec(Q))) return one(BOTH14[m[1]][0].toUpperCase() + BOTH14[m[1]].slice(1));
+  if ((m = /^Which tool shows (\w+)\?$/.exec(Q))) { const t = /grams|kilograms|pounds|ounces/.test(m[1]) ? "A scale" : /liters|milliliters|cups|quarts/.test(m[1]) ? "A measuring cup" : "A ruler"; return one(t); }
+  if ((m = /^Which tool and unit would you use to measure (.+)\?$/.exec(Q))) return one(BOTH[m[1]][0].toUpperCase() + BOTH[m[1]].slice(1));
   // ---- 14-5, 14-7: conversions, beakers, scales ----
+  if ((m = /^How many (cups|ounces) are in (\d) (quarts|pounds)\?$/.exec(Q))) return one(`${R14[m[3]] * N(m[2])} ${m[1]}`);
+  if ((m = /^(\d+) (cups|ounces) = ___ (quarts|pounds)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1]) / R14[m[3]]);
+  if ((m = /^Compare (\d+ (?:quarts|pounds)) and (\d+ (?:cups|ounces))\. Which is true\?$/.exec(Q))) return exactlyOne((o) => { const r = /^(.+) ([<>=]) (.+)$/.exec(o); if (!r) return false; const [a, b] = [amt14us(r[1]), amt14us(r[3])]; return a !== null && b !== null && (r[2] === "<" ? a < b : r[2] === ">" ? a > b : a === b); });
+  if (Q === "Which amount is the greatest?" && US) { const v = opts.map((o) => { const x = amt14us(o); expect(x, o).not.toBeNull(); return x!; }); return exactlyOne((o) => amt14us(o) === Math.max(...v)); }
+  if ((m = /^(\d) (quarts?|pounds?) and (\d+) (cups?|ounces?) is how many (cups|ounces)\?$/.exec(Q))) return one(`${R14[m[2]] * N(m[1]) + N(m[3])} ${m[5]}`);
   if ((m = /^How many (milliliters|grams) are in (\d) (liters|kilograms)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![2]) && o.endsWith(m![1]));
   if ((m = /^([\d,]+) (milliliters|grams) = ___ (liters|kilograms)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1].replace(",", "")) / 1000);
   if ((m = /^Compare (\d+ (?:L|kg)) and ([\d,]+ (?:mL|g))\. Which is true\?$/.exec(Q))) return exactlyOne((o) => { const r = /^(.+) ([<>=]) (.+)$/.exec(o); if (!r) return false; const [a, b] = [amt14(r[1]), amt14(r[3])]; return a !== null && b !== null && (r[2] === "<" ? a < b : r[2] === ">" ? a > b : a === b); });
   if (Q === "Which amount is the greatest?") { const v = opts.map((o) => { const x = amt14(o); expect(x, o).not.toBeNull(); return x!; }); return exactlyOne((o) => amt14(o) === Math.max(...v)); }
   if ((m = /^(\d) (L|kg) and (\d+) (mL|g) is how many (milliliters|grams)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![1]) + N(m![3]) && o.endsWith(` ${m![4]}`));
   const bk = () => { if (p?.kind !== "beaker") throw new Error("no beaker"); for (const b of p.cups) { expect(b.v % b.step).toBe(0); expect(b.lab % b.step).toBe(0); expect(b.max % b.lab).toBe(0); expect(b.v > 0 && b.v < b.max).toBe(true); } return p.cups.map((b) => b.v); };
-  if (Q === "How many milliliters of water are in the beaker?") { const v = bk(); expect(v.length).toBe(1); return is(v[0]); }
-  if (Q === "How many more milliliters fill the beaker to its top mark?") { bk(); return is((p as { cups: { max: number; v: number }[] }).cups[0].max - (p as { cups: { v: number }[] }).cups[0].v); }
-  if ((m = /^\w+ pours both beakers into one jug\. How many milliliters of water are in the jug\?$/.exec(Q))) { const v = bk(); return is(v[0] + v[1]); }
-  if ((m = /^How many more milliliters of water are in the (first|second) beaker than in the other one\?$/.exec(Q))) { const v = bk(), [a, b] = m[1] === "first" ? v : [v[1], v[0]]; expect(a).toBeGreaterThan(b); return is(a - b); }
+  if (/^How many (milliliters|gallons) of water are in the (beaker|tank)\?$/.test(Q)) { const v = bk(); expect(v.length).toBe(1); return is(v[0]); }
+  if (/^How many more (milliliters|gallons) fill the (beaker|tank) to its top mark\?$/.test(Q)) { bk(); return is((p as { cups: { max: number; v: number }[] }).cups[0].max - (p as { cups: { v: number }[] }).cups[0].v); }
+  if ((m = /^\w+ pours both (?:beakers|tanks) into one (jug|pool)\. How many (?:milliliters|gallons) of water are in the \1\?$/.exec(Q))) { const v = bk(); return is(v[0] + v[1]); }
+  if ((m = /^How many more (?:milliliters|gallons) of water are in the (first|second) (?:beaker|tank) than in the other one\?$/.exec(Q))) { const v = bk(), [a, b] = m[1] === "first" ? v : [v[1], v[0]]; expect(a).toBeGreaterThan(b); return is(a - b); }
   const dl = () => { if (p?.kind !== "dial") throw new Error("no scale"); expect(p.v % p.step).toBe(0); expect(p.lab % p.step).toBe(0); expect(p.v > 0 && p.v < p.max).toBe(true); return p; };
-  if ((m = /^The scale shows the mass of [\w ]+\. How many (grams|kilograms) is it\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); return is(d.v); }
-  if ((m = /^The scale shows the mass of [\w ]+\. How many more (grams|kilograms) would make the needle point at (\d+)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); expect(d.max).toBe(N(m[2])); return is(d.max - d.v); }
-  if ((m = /^The scale shows the mass of (\d) equal [\w ]+\. What is the mass of one, in kilograms\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("kg"); expect(d.v % N(m[1])).toBe(0); return is(d.v / N(m[1])); }
-  if ((m = /^The bowl alone has a mass of (\d+) grams\. The scale shows the bowl with (\w+) in it\. What is the mass of the \2, in grams\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("g"); return is(d.v - N(m[1])); }
+  if ((m = /^The scale shows the mass of [\w ]+\. How many (grams|kilograms|ounces|pounds) is it\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); return is(d.v); }
+  if ((m = /^The scale shows the mass of [\w ]+\. How many more (grams|kilograms|ounces|pounds) would make the needle point at (\d+)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); expect(d.max).toBe(N(m[2])); return is(d.max - d.v); }
+  if ((m = /^The scale shows the mass of (\d) equal [\w ]+\. What is the mass of one, in (kilograms|pounds)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[2]); expect(d.v % N(m[1])).toBe(0); return is(d.v / N(m[1])); }
+  if ((m = /^The bowl alone has a mass of (\d+) (grams|ounces)\. The scale shows the bowl with (\w+) in it\. What is the mass of the \3, in \2\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[2]); return is(d.v - N(m[1])); }
   // ---- 14-8: measurement word problems ----
+  if ((m = /^\w+'s cart carries (\d+) pounds of sand\. Another cart carries (\d+) pounds of gravel\. What is the total mass of both loads, in pounds\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^A water tank holds (\d+) gallons\. \w+ uses (\d+) gallons to water the garden\. How many gallons are left in the tank\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
   if ((m = /^\w+'s bag of rice has a mass of (\d+) grams\. A bag of beans has a mass of (\d+) grams\. What is the total mass of both bags, in grams\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
   if ((m = /^A jug holds (\d+) mL of juice\. \w+ pours out (\d+) mL\. How many milliliters of juice are left in the jug\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
-  if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice)\. How many (liters|kilograms) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
-  if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
-  if ((m = /^A pumpkin has a mass of (\d) kilograms\. A watermelon has (\d) kilograms more than the pumpkin\. What is the mass of both together, in kilograms\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[2]));
-  if ((m = /^A fish tank holds (\d+) liters\. (\w+) fills it with a (\d)-liter bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
+  if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice|quarts of water|pounds of rice)\. How many (liters|kilograms|quarts|pounds) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
+  if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water|pounds of rice|quarts of soup|quarts of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters|pounds|quarts) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
+  if ((m = /^A pumpkin has a mass of (\d) (kilograms|pounds)\. A watermelon has (\d) \2 more than the pumpkin\. What is the mass of both together, in \2\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[3]));
+  if ((m = /^A fish tank holds (\d+) (?:liters|quarts)\. (\w+) fills it with a (\d)-(?:liter|quart) bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
   // ---- 14-9: two steps ----
   if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays soccer for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
     || (m = /^(\w+) starts to clean the fish tank at (\S+)\. Emptying it takes (\d+) minutes and filling it takes (\d+) minutes\. When is \1 done\?$/.exec(Q))) return time(T(m[2]) + N(m[3]) + N(m[4]), false);
@@ -2085,7 +2099,7 @@ describe("Grade 3 chapters", () => {
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           // a US question is read with Metric unit words (its own numbers), so one pattern checks both systems
-          expect(checkG3(c.id.endsWith("/us") ? metricQ(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          expect(checkG3(c.id.endsWith("/us") && !c.id.startsWith("g3-14.") ? metricQ(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
           if (c.id.endsWith("/us") || G3.find((x) => x.id === c.id)?.us) {
             const all = JSON.stringify(q), other = c.id.endsWith("/us") ? METRIC_U : US_U;
             expect(other.exec(all)?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();

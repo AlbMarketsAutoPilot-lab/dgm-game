@@ -132,7 +132,7 @@ export type CountPic =
   | { kind: "sbars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
   | { kind: "tally3"; rows: [string, number][] }
   | { kind: "beaker"; cups: Beaker[] }
-  | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" }
+  | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
   | { kind: "amodel"; top: number[]; side: number; show: (number | null)[] }

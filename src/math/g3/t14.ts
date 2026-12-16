@@ -17,6 +17,7 @@ import { cap, ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd,
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
 import { C, re } from "./shared";
+import { both, isUS, sys } from "../both";
 
 type Gen = (rnd: Rnd, level: Level) => Question;
 type Cand = [number, string];
@@ -364,32 +365,42 @@ const ptNth: Gen = (rnd, level) => {
 // ---- 14-4 to 14-7: liquid volume and mass ----
 type Thing3 = [string, number, string];
 /** Things and how much they hold (a good estimate, with clear gaps). */
-const VOL: Thing3[] = [["an eyedropper", 1, "mL"], ["a teaspoon", 5, "mL"], ["a juice box", 200, "mL"], ["a glass of milk", 250, "mL"], ["a soup bowl", 400, "mL"], ["a water bottle", 1, "L"], ["a watering can", 8, "L"], ["a bucket", 10, "L"], ["a kitchen sink", 30, "L"], ["a bathtub", 200, "L"]];
-const MASS: Thing3[] = [["a paper clip", 1, "g"], ["a grape", 5, "g"], ["a crayon", 10, "g"], ["an egg", 50, "g"], ["an apple", 200, "g"], ["a pineapple", 1, "kg"], ["a cat", 4, "kg"], ["a bicycle", 15, "kg"], ["a big dog", 30, "kg"], ["a horse", 500, "kg"]];
-const UNIT: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms" };
+const VOL_M: Thing3[] = [["an eyedropper", 1, "mL"], ["a teaspoon", 5, "mL"], ["a juice box", 200, "mL"], ["a glass of milk", 250, "mL"], ["a soup bowl", 400, "mL"], ["a water bottle", 1, "L"], ["a watering can", 8, "L"], ["a bucket", 10, "L"], ["a kitchen sink", 30, "L"], ["a bathtub", 200, "L"]];
+const MASS_M: Thing3[] = [["a paper clip", 1, "g"], ["a grape", 5, "g"], ["a crayon", 10, "g"], ["an egg", 50, "g"], ["an apple", 200, "g"], ["a pineapple", 1, "kg"], ["a cat", 4, "kg"], ["a bicycle", 15, "kg"], ["a big dog", 30, "kg"], ["a horse", 500, "kg"]];
+// Metric and US (owner, 11 Dec 2026): the US version measures liquids in cups and gallons (quarts in the conversions) and
+// mass in ounces and pounds, with its own things and numbers.
+const VOL_US: Thing3[] = [["a mug", 1, "c"], ["a soup bowl", 2, "c"], ["a teapot", 4, "c"], ["a pitcher", 8, "c"], ["a milk jug", 1, "gal"], ["a watering can", 2, "gal"], ["a bucket", 5, "gal"], ["a fish tank", 20, "gal"], ["a bathtub", 50, "gal"]];
+const MASS_US: Thing3[] = [["a slice of bread", 1, "oz"], ["an egg", 2, "oz"], ["a banana", 4, "oz"], ["a baseball", 5, "oz"], ["an apple", 6, "oz"], ["a loaf of bread", 1, "lb"], ["a cat", 10, "lb"], ["a bicycle", 30, "lb"], ["a big dog", 70, "lb"], ["a horse", 1000, "lb"]];
+const VOL = () => sys(VOL_M, VOL_US), MASS = () => sys(MASS_M, MASS_US);
+/** The small and the big unit of liquid volume (vol) or mass, in the version being made. */
+const SB = (vol: boolean): [string, string] => (vol ? sys(["mL", "L"], ["c", "gal"]) : sys(["g", "kg"], ["oz", "lb"]));
+const isBig = (x: string) => ["L", "kg", "gal", "lb"].includes(x);
+const UNIT: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms", c: "cups", gal: "gallons", oz: "ounces", lb: "pounds" };
 const un = (v: number, u: string) => `${v} ${v === 1 ? UNIT[u].slice(0, -1) : UNIT[u]}`;
-const ml = (v: number, u: string) => (u === "L" || u === "kg" ? v * 1000 : v);
+const ml = (v: number, u: string) => (isBig(u) ? v * (u === "L" || u === "kg" ? 1000 : 16) : v);
 /** "Which unit would you use to measure how much water a bucket holds?" (or the mass of a bicycle) */
 const unitQ = (rnd: Rnd, level: Level, vol: boolean, big: boolean): Question => {
-  const [t, , u] = pick(rnd, (vol ? VOL : MASS).filter(([, v, x]) => (x === "L" || x === "kg") === big && !(v === 1 && big)));
-  const R = cap(UNIT[u]), other = UNIT[vol ? (big ? "mL" : "L") : big ? "g" : "kg"];
+  const [t, , u] = pick(rnd, (vol ? VOL() : MASS()).filter(([, v, x]) => isBig(x) === big && !(v === 1 && big)));
+  const R = cap(UNIT[u]), other = UNIT[SB(vol)[big ? 0 : 1]];
   const q = vol ? `Which unit would you use to measure how much ${t} holds?` : `Which unit would you use to measure the mass of ${t}?`;
-  const w = vol ? (big ? `${cap(t)} holds a lot: measure it in liters. A milliliter is only a few drops.` : `${cap(t)} holds only a little: measure it in milliliters. A liter is a whole bottle.`) : big ? `${cap(t)} is heavy: measure it in kilograms. A gram is as light as a paper clip.` : `${cap(t)} is light: measure it in grams. A kilogram is as heavy as a pineapple.`;
-  const c: TCand[] = [[cap(other), `${cap(other)} are ${big ? "too small" : "too big"} for ${t}. ${w}`], vol ? [pick(rnd, ["Kilograms", "Grams"]), `That measures mass, not how much it holds. ${w}`] : [pick(rnd, ["Liters", "Milliliters"]), `That measures how much something holds, not mass. ${w}`], [pick(rnd, ["Meters", "Centimeters"]), `That measures length. ${w}`]];
+  const w = isUS()
+    ? vol ? (big ? `${cap(t)} holds a lot: measure it in gallons. A cup is only a mug.` : `${cap(t)} holds only a little: measure it in cups. A gallon is a whole milk jug.`) : big ? `${cap(t)} is heavy: measure it in pounds. An ounce is as light as a slice of bread.` : `${cap(t)} is light: measure it in ounces. A pound is as heavy as a loaf of bread.`
+    : vol ? (big ? `${cap(t)} holds a lot: measure it in liters. A milliliter is only a few drops.` : `${cap(t)} holds only a little: measure it in milliliters. A liter is a whole bottle.`) : big ? `${cap(t)} is heavy: measure it in kilograms. A gram is as light as a paper clip.` : `${cap(t)} is light: measure it in grams. A kilogram is as heavy as a pineapple.`;
+  const c: TCand[] = [[cap(other), `${cap(other)} are ${big ? "too small" : "too big"} for ${t}. ${w}`], vol ? [pick(rnd, sys(["Kilograms", "Grams"], ["Pounds", "Ounces"])), `That measures mass, not how much it holds. ${w}`] : [pick(rnd, sys(["Liters", "Milliliters"], ["Gallons", "Cups"])), `That measures how much something holds, not mass. ${w}`], [pick(rnd, sys(["Meters", "Centimeters"], ["Feet", "Inches"])), `That measures length. ${w}`]];
   return textQ(level, q, R, c, `${R}. ${w}`);
 };
 /** "Which is the best estimate for how much a bucket holds?" */
 const estQ = (rnd: Rnd, level: Level, vol: boolean): Question => {
-  const [t, v, u] = pick(rnd, (vol ? VOL : MASS).filter(([, v]) => v >= 4 && v <= 500)), big = u === "L" || u === "kg", o = vol ? (big ? "mL" : "L") : big ? "g" : "kg";
+  const [t, v, u] = pick(rnd, (vol ? VOL() : MASS()).filter(([, v]) => v >= 4 && v <= 500)), big = isBig(u), o = SB(vol)[big ? 0 : 1];
   const R = `${v} ${UNIT[u]}`, q = vol ? `Which is the best estimate for how much ${t} holds?` : `Which is the best estimate for the mass of ${t}?`;
-  const bench = vol ? "A water bottle holds about 1 liter, and a teaspoon about 5 milliliters." : "A paper clip is about 1 gram, and a pineapple about 1 kilogram.";
+  const bench = isUS() ? (vol ? "A milk jug holds about 1 gallon, and a mug about 1 cup." : "A slice of bread is about 1 ounce, and a loaf of bread about 1 pound.") : vol ? "A water bottle holds about 1 liter, and a teaspoon about 5 milliliters." : "A paper clip is about 1 gram, and a pineapple about 1 kilogram.";
   const w = `${cap(t)} ${vol ? "holds" : "has a mass of"} about ${R}. ${bench}`;
-  const c: TCand[] = [[`${v} ${UNIT[o]}`, `${big ? "That is far too little" : "That is far too much"}: the unit is wrong. ${w}`], [`${fm(v * 100)} ${UNIT[u]}`, `That is far too much. ${w}`], [v % 100 === 0 ? `${v / 100} ${UNIT[u]}` : `${fm(v * 10)} ${UNIT[o]}`, v % 100 === 0 ? `That is far too little. ${w}` : `That is far too ${big ? "little" : "much"}. ${w}`]];
+  const c: TCand[] = [[`${v} ${UNIT[o]}`, `${big ? "That is far too little" : "That is far too much"}: the unit is wrong. ${w}`], [`${fm(v * 100)} ${UNIT[u]}`, `That is far too much. ${w}`], isUS() ? [`${fm(v * 1000)} ${UNIT[u]}`, `That is far too much. ${w}`] : [v % 100 === 0 ? `${v / 100} ${UNIT[u]}` : `${fm(v * 10)} ${UNIT[o]}`, v % 100 === 0 ? `That is far too little. ${w}` : `That is far too ${big ? "little" : "much"}. ${w}`]];
   return textQ(level, q, R, c, `${R}. ${w}`);
 };
 /** "Which holds about 1 liter?" / "Which has a mass of about 1 gram?" */
 const aboutOne = (rnd: Rnd, level: Level, vol: boolean, big: boolean): Question => {
-  const list = vol ? VOL : MASS, u = vol ? (big ? "L" : "mL") : big ? "kg" : "g", [t] = list.find(([, v, x]) => v === 1 && x === u)!;
+  const list = vol ? VOL() : MASS(), u = SB(vol)[big ? 1 : 0], [t] = list.find(([, v, x]) => v === 1 && x === u)!;
   const far = list.filter(([, v, x]) => Math.max(ml(v, x), ml(1, u)) / Math.min(ml(v, x), ml(1, u)) >= 10);
   const q = vol ? `Which holds about 1 ${UNIT[u].slice(0, -1)}?` : `Which has a mass of about 1 ${UNIT[u].slice(0, -1)}?`;
   const w = `${cap(t)} ${vol ? "holds" : "has a mass of"} about 1 ${UNIT[u].slice(0, -1)}.`;
@@ -397,9 +408,9 @@ const aboutOne = (rnd: Rnd, level: Level, vol: boolean, big: boolean): Question 
 };
 /** "Which list goes from least to most mass?" (4 things) */
 const orderQ = (rnd: Rnd, level: Level, vol: boolean): Question => {
-  const four = re(() => { const l = shuffled(rnd, vol ? VOL : MASS).slice(0, 4).sort((a, b) => ml(a[1], a[2]) - ml(b[1], b[2])); return l.every((x, i) => i === 0 || ml(x[1], x[2]) >= 4 * ml(l[i - 1][1], l[i - 1][2])) ? l : undefined; });
+  const four = re(() => { const l = shuffled(rnd, vol ? VOL() : MASS()).slice(0, 4).sort((a, b) => ml(a[1], a[2]) - ml(b[1], b[2])); return l.every((x, i) => i === 0 || ml(x[1], x[2]) >= 4 * ml(l[i - 1][1], l[i - 1][2])) ? l : undefined; });
   const s = (l: Thing3[]) => cap(l.map(([t]) => t.replace(/^(a|an) /, "")).join(", ")), R = s(four);
-  const w = `${four.map(([t, v, u], i) => `${i ? t : cap(t)} ${i ? "" : vol ? "holds " : "has a mass of "}about ${un(v, u)}`).join(", ")}. 1 ${vol ? "liter is 1,000 milliliters" : "kilogram is 1,000 grams"}.`;
+  const w = `${four.map(([t, v, u], i) => `${i ? t : cap(t)} ${i ? "" : vol ? "holds " : "has a mass of "}about ${un(v, u)}`).join(", ")}. ${isUS() ? (vol ? "1 gallon is 16 cups" : "1 pound is 16 ounces") : vol ? "1 liter is 1,000 milliliters" : "1 kilogram is 1,000 grams"}.`;
   const sw = (i: number, j: number) => { const l = [...four]; [l[i], l[j]] = [l[j], l[i]]; return l; };
   return textQ(level, `Which list goes from least to most ${vol ? "liquid volume" : "mass"}?`, R, [[s(sw(0, 1)), `The first two are the wrong way round. ${w}`], [s(sw(2, 3)), `The last two are the wrong way round. ${w}`], [s([...four].reverse()), `That goes from most to least. ${w}`]], `${R}. ${w}`);
 };
@@ -426,25 +437,57 @@ const toolUse: Gen = (rnd, level) => {
 };
 /** "Which tool shows kilograms?" */
 const toolUnit: Gen = (rnd, level) => {
-  const [tool, u] = pick(rnd, [["a scale", "kilograms"], ["a scale", "grams"], ["a measuring cup", "milliliters"], ["a measuring cup", "liters"], ["a ruler", "centimeters"]] as [string, string][]), w = `${u === "kilograms" || u === "grams" ? "Mass" : u === "centimeters" ? "Length" : "Liquid volume"} is measured in ${u}. ${toolWhy(tool)}.`;
+  const [tool, u] = pick(rnd, sys([["a scale", "kilograms"], ["a scale", "grams"], ["a measuring cup", "milliliters"], ["a measuring cup", "liters"], ["a ruler", "centimeters"]], [["a scale", "pounds"], ["a scale", "ounces"], ["a measuring cup", "cups"], ["a measuring cup", "quarts"], ["a ruler", "inches"]]) as [string, string][]), w = `${/grams|pounds|ounces/.test(u) ? "Mass" : /centimeters|inches/.test(u) ? "Length" : "Liquid volume"} is measured in ${u}. ${toolWhy(tool)}.`;
   return textQ(level, `Which tool shows ${u}?`, cap(tool), shuffled(rnd, TOOLS.filter((x) => x !== tool)).map((x): TCand => [cap(x), `${toolWhy(x)}, not in ${u}. ${w}`]), `${cap(tool)}. ${w}`);
 };
 /** "Which tool and unit would you use to measure the juice in a jug?" */
 const toolBoth: Gen = (rnd, level) => {
-  const vol = pick(rnd, [true, false]), [task, tool, u] = vol ? pick(rnd, [["the juice in a jug", "a measuring cup", "liters"], ["the water in a fish tank", "a measuring cup", "liters"], ["the medicine in a spoon", "a measuring cup", "milliliters"]]) : pick(rnd, [["the mass of a backpack", "a scale", "kilograms"], ["the mass of a watermelon", "a scale", "kilograms"], ["the mass of a strawberry", "a scale", "grams"]]);
-  const R = `${cap(tool)} and ${u}`, other = vol ? (u === "liters" ? "kilograms" : "grams") : u === "kilograms" ? "liters" : "milliliters", oTool = vol ? "a scale" : "a measuring cup", w = `${toolWhy(tool)} in ${u}.`;
-  return textQ(level, `Which tool and unit would you use to measure ${task}?`, R, [[`${cap(tool)} and ${other}`, `${cap(other)} do not fit ${tool}: ${vol ? "kilograms and grams measure mass" : "liters and milliliters measure liquid volume"}. ${w}`], [`${cap(oTool)} and ${u}`, `${toolWhy(oTool)}. ${w}`], [`A ruler and centimeters`, `A ruler measures length. ${w}`]], `${R}. ${w}`);
+  const vol = pick(rnd, [true, false]), [task, tool, u] = vol ? pick(rnd, sys([["the juice in a jug", "a measuring cup", "liters"], ["the water in a fish tank", "a measuring cup", "liters"], ["the medicine in a spoon", "a measuring cup", "milliliters"]], [["the juice in a jug", "a measuring cup", "quarts"], ["the water in a fish tank", "a measuring cup", "gallons"], ["the milk in a glass", "a measuring cup", "cups"]])) : pick(rnd, sys([["the mass of a backpack", "a scale", "kilograms"], ["the mass of a watermelon", "a scale", "kilograms"], ["the mass of a strawberry", "a scale", "grams"]], [["the mass of a backpack", "a scale", "pounds"], ["the mass of a watermelon", "a scale", "pounds"], ["the mass of a strawberry", "a scale", "ounces"]]));
+  const R = `${cap(tool)} and ${u}`, other = isUS() ? (vol ? (u === "cups" ? "ounces" : "pounds") : u === "pounds" ? "gallons" : "cups") : vol ? (u === "liters" ? "kilograms" : "grams") : u === "kilograms" ? "liters" : "milliliters", oTool = vol ? "a scale" : "a measuring cup", w = `${toolWhy(tool)} in ${u}.`;
+  return textQ(level, `Which tool and unit would you use to measure ${task}?`, R, [[`${cap(tool)} and ${other}`, `${cap(other)} do not fit ${tool}: ${isUS() ? (vol ? "pounds and ounces measure mass" : "gallons and cups measure liquid volume") : vol ? "kilograms and grams measure mass" : "liters and milliliters measure liquid volume"}. ${w}`], [`${cap(oTool)} and ${u}`, `${toolWhy(oTool)}. ${w}`], [`A ruler and ${sys("centimeters", "inches")}`, `A ruler measures length. ${w}`]], `${R}. ${w}`);
 };
 
+// US conversions: 1 quart is 4 cups, 1 pound is 16 ounces.
+const USC = (vol: boolean): [string, string, number, string, string] => (vol ? ["quarts", "cups", 4, "quart", "cup"] : ["pounds", "ounces", 16, "pound", "ounce"]);
+const ua = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+/** "How many cups are in 6 quarts?" */
+const cvToUS = (vol: boolean): Gen => (rnd, level) => {
+  const [B, S, R, b] = USC(vol), k = int(rnd, 2, 9), w = `1 ${b} is ${R} ${S}, so ${k} ${B} are ${k} × ${R} = ${k * R} ${S}.`;
+  return textQ(level, `How many ${S} are in ${k} ${B}?`, `${k * R} ${S}`, [[`${k * 10} ${S}`, `1 ${b} is ${R} ${S}, not 10. ${w}`], [`${k + R} ${S}`, `That adds ${k} and ${R}; ${k} groups of ${R} multiply. ${w}`], [`${k} ${S}`, `${cap(S)} are smaller than ${B}: there are more of them. ${w}`]], `${k * R} ${S}. ${w}`);
+};
+/** "28 cups = ___ quarts. What number goes in the blank?" */
+const cvBackUS = (vol: boolean): Gen => (rnd, level) => {
+  const [B, S, R, b] = USC(vol), k = int(rnd, 3, 9), w = `${R} ${S} make 1 ${b}, so ${k * R} ${S} make ${k * R} ÷ ${R} = ${k} ${B}.`;
+  return nqU(level, `${k * R} ${S} = ___ ${B}. What number goes in the blank?`, k, [[k + 1, `${k + 1} ${B} would be ${R * (k + 1)} ${S}. ${w}`], [k - 1, `${k - 1} ${B} would be ${R * (k - 1)} ${S}. ${w}`], [2 * k, `${2 * k} ${B} would be ${2 * R * k} ${S}. ${w}`]], `${k}. ${w}`, 1, {}, 1000);
+};
+/** "Compare 3 quarts and 13 cups. Which is true?" */
+const cvCmpUS = (vol: boolean): Gen => (rnd, level) => {
+  const [B, S, R] = USC(vol), k = int(rnd, 2, 8), x = re(() => { const x = int(rnd, R + 1, 10 * R); return x % R && Math.abs(x - R * k) <= 2 * R ? x : undefined; });
+  const big = `${k} ${B}`, sm = `${x} ${S}`, gt = R * k > x, R0 = `${big} ${gt ? ">" : "<"} ${sm}`, w = `${big} = ${R * k} ${S}, and ${R * k} ${gt ? ">" : "<"} ${x}.`;
+  return textQ(level, `Compare ${big} and ${sm}. Which is true?`, R0, [[`${big} ${gt ? "<" : ">"} ${sm}`, `Change ${big} to ${S} first. ${w}`], [`${big} = ${sm}`, `They are not the same amount. ${w}`], [`${big} = ${k} ${S}`, `${cap(USC(vol)[3])} is ${R} ${S}, so ${big} is not ${k} ${S}. ${w}`]], `${R0}. ${w}`);
+};
+/** "Which amount is the greatest?" (quarts and cups, or pounds and ounces) */
+const cvMostUS = (vol: boolean): Gen => (rnd, level) => {
+  const [B, S, R, b, s1] = USC(vol), l = re(() => { const xs = [R * int(rnd, 1, 4), R * int(rnd, 1, 4), int(rnd, R + 1, 5 * R), int(rnd, R + 1, 5 * R)]; return new Set(xs).size === 4 && xs.filter((x) => x % R).length >= 2 ? xs : undefined; });
+  const am = (x: number) => (x % R ? ua(x, s1, S) : ua(x / R, b, B)), top = Math.max(...l), w = `Write all in ${S}: ${l.map((x) => `${am(x)} = ${x}`).join(", ")}. ${top} is the greatest.`;
+  return textQ(level, "Which amount is the greatest?", am(top), l.filter((x) => x !== top).map((x): TCand => [am(x), `${am(x)} is ${x} ${S}, less than ${top}. ${w}`]), `${am(top)}. ${w}`);
+};
+/** "2 quarts and 3 cups is how many cups?" */
+const cvJoinUS = (vol: boolean): Gen => (rnd, level) => {
+  const [B, S, R, b, s1] = USC(vol), [k, r] = re(() => { const k = int(rnd, 1, 8), r = int(rnd, 1, R - 1); return new Set([R * k + r, k + r, 10 * k + r, R * (k + r)]).size === 4 ? [k, r] : undefined; }), v = R * k + r, w = `${ua(k, b, B)} is ${R * k} ${S}; ${R * k} and ${r} more is ${v} ${S}.`;
+  return textQ(level, `${ua(k, b, B)} and ${ua(r, s1, S)} is how many ${S}?`, `${v} ${S}`, [[`${k + r} ${S}`, `That adds ${k} and ${r}; change ${ua(k, b, B)} to ${S} first. ${w}`], [`${10 * k + r} ${S}`, `1 ${b} is ${R} ${S}, not 10. ${w}`], [`${R * (k + r)} ${S}`, `Only the ${B} change to ${S}. ${w}`]], `${v} ${S}. ${w}`);
+};
 /** Convert: "How many milliliters are in 4 liters?" (or grams in kilograms). */
 const cvTo = (vol: boolean): Gen => (rnd, level) => {
   if (!vol) rnd();
+  if (isUS()) return cvToUS(vol)(rnd, level);
   const [B, S] = vol ? ["liters", "milliliters"] : ["kilograms", "grams"], k = int(rnd, 2, 9), w = `1 ${B.slice(0, -1)} is 1,000 ${S}, so ${k} ${B} are ${k} × 1,000 = ${fm(1000 * k)} ${S}.`;
   return textQ(level, `How many ${S} are in ${k} ${B}?`, `${fm(1000 * k)} ${S}`, [[`${k * 100} ${S}`, `One zero is missing: 1 ${B.slice(0, -1)} is 1,000 ${S}, not 100. ${w}`], [`${fm(10000 * k)} ${S}`, `One zero too many. ${w}`], [`${k} ${S}`, `${S[0].toUpperCase() + S.slice(1)} are much smaller than ${B}: there are many more of them. ${w}`]], `${fm(1000 * k)} ${S}. ${w}`);
 };
 /** "6,000 grams = ___ kilograms. What number goes in the blank?" */
 const cvBack = (vol: boolean): Gen => (rnd, level) => {
   if (!vol) rnd();
+  if (isUS()) return cvBackUS(vol)(rnd, level);
   const [B, S] = vol ? ["liters", "milliliters"] : ["kilograms", "grams"], k = int(rnd, 4, 9), w = `1,000 ${S} make 1 ${B.slice(0, -1)}, so ${fm(1000 * k)} ${S} make ${k} ${B}.`;
   return nqU(level, `${fm(1000 * k)} ${S} = ___ ${B}. What number goes in the blank?`, k, [[10 * k, `${10 * k} ${B} would be ${fm(10000 * k)} ${S}. ${w}`], [100 * k, `${100 * k} ${B} would be ${fm(100000 * k)} ${S}. ${w}`], [k + 1, `${k + 1} ${B} would be ${fm(1000 * k + 1000)} ${S}. ${w}`]], `${k}. ${w}`, 1, {}, 1000);
 };
@@ -452,6 +495,7 @@ const amt = (v: number, vol: boolean) => (v % 1000 === 0 ? `${v / 1000} ${vol ? 
 /** "Compare 3 L and 2,500 mL. Which is true?" */
 const cvCmp = (vol: boolean): Gen => (rnd, level) => {
   if (!vol) rnd();
+  if (isUS()) return cvCmpUS(vol)(rnd, level);
   const k = int(rnd, 2, 8), s = re(() => { const x = 100 * int(rnd, 5, 95); return x !== 1000 * k && x % 1000 && Math.abs(x - 1000 * k) <= 3000 ? x : undefined; }), [B, S] = vol ? ["L", "mL"] : ["kg", "g"];
   const big = `${k} ${B}`, sm = `${fm(s)} ${S}`, R = `${big} ${1000 * k > s ? ">" : "<"} ${sm}`, w = `${big} = ${fm(1000 * k)} ${S}, and ${fm(1000 * k)} ${1000 * k > s ? ">" : "<"} ${fm(s)}.`;
   return textQ(level, `Compare ${big} and ${sm}. Which is true?`, R, [[`${big} ${1000 * k > s ? "<" : ">"} ${sm}`, `Change ${big} to ${S} first. ${w}`], [`${big} = ${sm}`, `They are not the same amount. ${w}`], [`${big} = ${k} ${S}`, `1 ${B} is 1,000 ${S}, so ${big} is not ${k} ${S}. ${w}`]], `${R}. ${w}`);
@@ -459,6 +503,7 @@ const cvCmp = (vol: boolean): Gen => (rnd, level) => {
 /** "Which amount is the greatest?" (4 amounts in both units) */
 const cvMost = (vol: boolean): Gen => (rnd, level) => {
   if (!vol) rnd();
+  if (isUS()) return cvMostUS(vol)(rnd, level);
   const l = re(() => { const a = 1000 * int(rnd, 1, 4), xs = [a, 1000 * int(rnd, 1, 4), 100 * int(rnd, 5, 45), 100 * int(rnd, 5, 45)]; return new Set(xs).size === 4 && xs.filter((x) => x % 1000).length >= 2 ? xs : undefined; });
   const top = Math.max(...l), R = amt(top, vol), w = `Write all in ${vol ? "milliliters" : "grams"}: ${l.map((x) => `${amt(x, vol)} = ${fm(x)}`).join(", ")}. ${fm(top)} is the greatest.`;
   return textQ(level, `Which amount is the greatest?`, R, l.filter((x) => x !== top).map((x): TCand => [amt(x, vol), `${amt(x, vol)} is ${fm(x)} ${vol ? "mL" : "g"}, less than ${fm(top)}. ${w}`]), `${R}. ${w}`);
@@ -466,44 +511,50 @@ const cvMost = (vol: boolean): Gen => (rnd, level) => {
 /** "2 L and 350 mL is how many milliliters?" */
 const cvJoin = (vol: boolean): Gen => (rnd, level) => {
   if (!vol) rnd();
+  if (isUS()) return cvJoinUS(vol)(rnd, level);
   const k = int(rnd, 1, 8), r = 10 * int(rnd, 11, 95), v = 1000 * k + r, [B, S, s] = vol ? ["L", "mL", "milliliters"] : ["kg", "g", "grams"], w = `${k} ${B} is ${fm(1000 * k)} ${S}; ${fm(1000 * k)} and ${r} more is ${fm(v)} ${S}.`;
   return textQ(level, `${k} ${B} and ${r} ${S} is how many ${s}?`, `${fm(v)} ${S}`, [[`${k + r} ${S}`, `That adds ${k} and ${r}; change ${k} ${B} to ${S} first. ${w}`], [`${fm(100 * k + r)} ${S}`, `1 ${B} is 1,000 ${S}, not 100. ${w}`], [`${fm(10000 * k + r)} ${S}`, `One zero too many. ${w}`]], `${fm(v)} ${S}. ${w}`);
 };
 
 /** Beakers: [max, step, lab] in mL. */
+// US: a water tank in gallons
+const BEAK_US: [number, number, number][] = [[20, 1, 5], [40, 2, 10], [50, 2, 10], [100, 5, 25], [60, 2, 10], [80, 4, 20]];
+const BU = () => sys("mL", "gal"), BW = () => sys("milliliters", "gallons"), BK = () => sys("beaker", "tank");
 const BEAK: [number, number, number][] = [[500, 50, 100], [1000, 100, 200], [200, 10, 50], [400, 20, 100], [1000, 50, 250], [500, 25, 100]];
 const beak = (rnd: Rnd, level: Level, onLab: boolean) => {
-  const [max, step, lab] = pick(rnd, L3(level, BEAK.slice(0, 2), BEAK.slice(2, 6), BEAK.slice(2, 6)));
+  const B0 = sys(BEAK, BEAK_US), [max, step, lab] = pick(rnd, L3(level, B0.slice(0, 2), B0.slice(2, 6), B0.slice(2, 6)));
   const v = re(() => { const x = step * int(rnd, 3, max / step - 3); return (x % lab === 0) === onLab ? x : undefined; });
-  return { max, step, lab, v, unit: "mL" as const };
+  return { max, step, lab, v, unit: BU() as "mL" | "gal" };
 };
-const beakW = (b: { step: number; lab: number; v: number }) => `The numbers are ${b.lab} apart and each small mark is ${b.step} mL. The water is at ${b.v % b.lab ? `${(b.v % b.lab) / b.step} mark${(b.v % b.lab) / b.step > 1 ? "s" : ""} past ${b.v - (b.v % b.lab)}` : `the line for ${b.v}`}: ${b.v} mL.`;
-/** "How many milliliters of water are in the beaker?" */
+const beakW = (b: { step: number; lab: number; v: number }) => `The numbers are ${b.lab} apart and each small mark is ${b.step} ${BU()}. The water is at ${b.v % b.lab ? `${(b.v % b.lab) / b.step} mark${(b.v % b.lab) / b.step > 1 ? "s" : ""} past ${b.v - (b.v % b.lab)}` : `the line for ${b.v}`}: ${b.v} ${BU()}.`;
+/** `How many ${BW()} of water are in the ${BK()}?` */
 const bkRead = (onLab: boolean): Gen => (rnd, level) => {
   const b = beak(rnd, level, onLab), w = beakW(b), base = b.v - (b.v % b.lab), off = (b.v % b.lab) / b.step;
   const c: Cand[] = [[b.v + b.step, `That is one mark too high. ${w}`], [b.v - b.step, `That is one mark too low. ${w}`]];
-  if (off) c.unshift([base + off, `Each small mark is ${b.step} mL, not 1. ${w}`], [base + b.lab, `The water has not reached ${base + b.lab}. ${w}`]);
-  return nqU(level, "How many milliliters of water are in the beaker?", b.v, c, `${b.v}. ${w}`, b.step, { pic: { kind: "beaker", cups: [b] } }, b.max);
+  if (off) c.unshift([base + off, `Each small mark is ${b.step} ${BU()}, not 1. ${w}`], [base + b.lab, `The water has not reached ${base + b.lab}. ${w}`]);
+  return nqU(level, `How many ${BW()} of water are in the ${BK()}?`, b.v, c, `${b.v}. ${w}`, b.step, { pic: { kind: "beaker", cups: [b] } }, b.max);
 };
-/** "How many more milliliters fill the beaker to its top mark?" */
+/** `How many more ${BW()} fill the ${BK()} to its top mark?` */
 const bkFill: Gen = (rnd, level) => {
-  const b = beak(rnd, level, rnd() < 0.5), w = `${beakW(b)} The top mark is ${b.max} mL: ${b.max} − ${b.v} = ${b.max - b.v} mL more.`;
-  return nqU(level, "How many more milliliters fill the beaker to its top mark?", b.max - b.v, [[b.v, `${b.v} mL is the water now. ${w}`], [b.max, `${b.max} mL is the top mark. ${w}`], [b.max - b.v + b.step, `Count the marks again. ${w}`]], `${b.max - b.v}. ${w}`, b.step, { pic: { kind: "beaker", cups: [b] } }, 1000);
+  const b = beak(rnd, level, rnd() < 0.5), w = `${beakW(b)} The top mark is ${b.max} ${BU()}: ${b.max} − ${b.v} = ${b.max - b.v} ${BU()} more.`;
+  return nqU(level, `How many more ${BW()} fill the ${BK()} to its top mark?`, b.max - b.v, [[b.v, `${b.v} ${BU()} is the water now. ${w}`], [b.max, `${b.max} ${BU()} is the top mark. ${w}`], [b.max - b.v + b.step, `Count the marks again. ${w}`]], `${b.max - b.v}. ${w}`, b.step, { pic: { kind: "beaker", cups: [b] } }, 1000);
 };
 /** Two beakers: all the water together, or how much more in one. */
 const bkTwo = (more: boolean): Gen => (rnd, level) => {
-  const [max, step, lab] = pick(rnd, BEAK.filter(([m]) => m === 500)), [x, y] = re(() => { const a = step * int(rnd, 3, max / step - 3), b = step * int(rnd, 3, max / step - 3); return Math.abs(a - b) >= 3 * step && (a % lab || b % lab) ? [a, b] : undefined; });
+  const [max, step, lab] = pick(rnd, sys(BEAK, BEAK_US).filter(([m]) => m === sys(500, 50))), [x, y] = re(() => { const a = step * int(rnd, 3, max / step - 3), b = step * int(rnd, 3, max / step - 3); return Math.abs(a - b) >= 3 * step && (a % lab || b % lab) ? [a, b] : undefined; });
   const cups = [x, y].map((v) => ({ max, step, lab, v, unit: "mL" as const }));
-  const w = `The first beaker has ${x} mL and the second ${y} mL. ${more ? `${Math.max(x, y)} − ${Math.min(x, y)} = ${Math.abs(x - y)}.` : `${x} + ${y} = ${x + y}.`}`;
-  if (more) { const i = x > y ? "first" : "second"; return nqU(level, `How many more milliliters of water are in the ${i} beaker than in the other one?`, Math.abs(x - y), [[x + y, `That adds them; find the difference. ${w}`], [Math.max(x, y), `That is all the water in the ${i} beaker. ${w}`], [Math.min(x, y), `That is the other beaker. ${w}`]], `${Math.abs(x - y)}. ${w}`, step, { pic: { kind: "beaker", cups } }, 1000); }
-  return nqU(level, `${who(rnd)} pours both beakers into one jug. How many milliliters of water are in the jug?`, x + y, [[Math.abs(x - y), `That is the difference; pour both in, so add. ${w}`], [x, `That is only the first beaker. ${w}`], [y, `That is only the second beaker. ${w}`]], `${x + y}. ${w}`, step, { pic: { kind: "beaker", cups } }, 1000);
+  const w = `The first ${BK()} has ${x} ${BU()} and the second ${y} ${BU()}. ${more ? `${Math.max(x, y)} − ${Math.min(x, y)} = ${Math.abs(x - y)}.` : `${x} + ${y} = ${x + y}.`}`;
+  if (more) { const i = x > y ? "first" : "second"; return nqU(level, `How many more ${BW()} of water are in the ${i} ${BK()} than in the other one?`, Math.abs(x - y), [[x + y, `That adds them; find the difference. ${w}`], [Math.max(x, y), `That is all the water in the ${i} ${BK()}. ${w}`], [Math.min(x, y), `That is the other ${BK()}. ${w}`]], `${Math.abs(x - y)}. ${w}`, step, { pic: { kind: "beaker", cups } }, 1000); }
+  return nqU(level, `${who(rnd)} pours both ${BK()}s into one ${sys("jug", "pool")}. How many ${BW()} of water are in the ${sys("jug", "pool")}?`, x + y, [[Math.abs(x - y), `That is the difference; pour both in, so add. ${w}`], [x, `That is only the first ${BK()}. ${w}`], [y, `That is only the second ${BK()}. ${w}`]], `${x + y}. ${w}`, step, { pic: { kind: "beaker", cups } }, 1000);
 };
 
 /** Scales: [max, step, lab, unit]. */
+const DIAL_US: [number, number, number, "oz" | "lb"][] = [[16, 1, 4, "oz"], [10, 1, 2, "lb"], [40, 2, 10, "oz"], [20, 1, 5, "lb"], [50, 2, 10, "lb"], [100, 5, 25, "lb"]];
+const ON_US: Record<"oz" | "lb", string[]> = { oz: ["a block of cheese", "a bunch of grapes", "a box of tea", "a jar of jam"], lb: ["a pumpkin", "a bag of potatoes", "a suitcase", "a sack of rice"] };
 const DIAL: [number, number, number, "g" | "kg"][] = [[1000, 50, 200, "g"], [10, 1, 2, "kg"], [500, 20, 100, "g"], [20, 1, 5, "kg"], [50, 2, 10, "kg"], [200, 10, 50, "g"]];
 const ON: Record<"g" | "kg", string[]> = { g: ["a bag of flour", "a block of cheese", "a bunch of grapes", "a box of tea"], kg: ["a pumpkin", "a bag of potatoes", "a suitcase", "a sack of rice"] };
 const dialOf = (rnd: Rnd, level: Level, onLab: boolean) => {
-  const [max, step, lab, unit] = pick(rnd, L3(level, DIAL.slice(0, 2), DIAL.slice(2, 6), DIAL.slice(2, 6)));
+  const D0: [number, number, number, "g" | "kg" | "oz" | "lb"][] = sys<[number, number, number, "g" | "kg" | "oz" | "lb"][]>(DIAL, DIAL_US), [max, step, lab, unit] = pick(rnd, L3(level, D0.slice(0, 2), D0.slice(2, 6), D0.slice(2, 6)));
   const v = re(() => { const x = step * int(rnd, 3, max / step - 3); return (x % lab === 0) === onLab ? x : undefined; });
   return { kind: "dial" as const, max, step, lab, v, unit };
 };
@@ -514,37 +565,37 @@ const scRead = (onLab: boolean): Gen => (rnd, level) => {
   const c: Cand[] = [[d.v + d.step, `That is one mark too far. ${w}`], [d.v - d.step, `That is one mark too few. ${w}`]];
   if (off && d.step > 1) c.unshift([base + off, `Each small mark is ${d.step} ${d.unit}, not 1. ${w}`]);
   if (off) c.unshift([base + d.lab, `The needle has not reached ${base + d.lab}. ${w}`]);
-  return nqU(level, `The scale shows the mass of ${pick(rnd, ON[d.unit])}. How many ${U} is it?`, d.v, c, `${d.v}. ${w}`, d.step, { pic: d }, d.max);
+  return nqU(level, `The scale shows the mass of ${pick(rnd, { ...ON, ...ON_US }[d.unit])}. How many ${U} is it?`, d.v, c, `${d.v}. ${w}`, d.step, { pic: d }, d.max);
 };
 /** "How many more grams would make the needle point at 1000?" */
 const scMore: Gen = (rnd, level) => {
   const d = dialOf(rnd, level, rnd() < 0.5), w = `${dialW(d)} ${d.max} − ${d.v} = ${d.max - d.v} ${d.unit} more.`, U = UNIT[d.unit];
-  return nqU(level, `The scale shows the mass of ${pick(rnd, ON[d.unit])}. How many more ${U} would make the needle point at ${d.max}?`, d.max - d.v, [[d.v, `${d.v} ${d.unit} is the mass now. ${w}`], [d.max, `${d.max} is the end of the dial. ${w}`], [d.max - d.v + d.step, `Count the marks again. ${w}`]], `${d.max - d.v}. ${w}`, d.step, { pic: d }, 1000);
+  return nqU(level, `The scale shows the mass of ${pick(rnd, { ...ON, ...ON_US }[d.unit])}. How many more ${U} would make the needle point at ${d.max}?`, d.max - d.v, [[d.v, `${d.v} ${d.unit} is the mass now. ${w}`], [d.max, `${d.max} is the end of the dial. ${w}`], [d.max - d.v + d.step, `Count the marks again. ${w}`]], `${d.max - d.v}. ${w}`, d.step, { pic: d }, 1000);
 };
 /** "The scale shows the mass of 4 equal melons. What is the mass of one melon in kilograms?" */
 const scEach: Gen = (rnd, level) => {
   const [max, step, lab] = pick(rnd, [[20, 1, 5], [50, 2, 10]] as [number, number, number][]), [k, a] = re(() => { const k = int(rnd, 3, 6), a = int(rnd, 3, 9); return k !== a && k * a <= max - 3 * step && (k * a) % step === 0 && (k * a) % lab ? [k, a] : undefined; });
-  const d = { kind: "dial" as const, max, step, lab, v: k * a, unit: "kg" as const }, t = pick(rnd, ["melons", "pumpkins", "bags of rice", "bags of sand"]), w = `${dialW(d)} ${k} equal ${t} have a mass of ${k * a} kg, so one has ${k * a} ÷ ${k} = ${a} kg.`;
+  const d = { kind: "dial" as const, max, step, lab, v: k * a, unit: sys("kg", "lb") as "kg" | "lb" }, t = pick(rnd, ["melons", "pumpkins", "bags of rice", "bags of sand"]), w = `${dialW(d)} ${k} equal ${t} have a mass of ${k * a} kg, so one has ${k * a} ÷ ${k} = ${a} kg.`;
   return nqU(level, `The scale shows the mass of ${k} equal ${t}. What is the mass of one, in kilograms?`, a, [[k * a, `${k * a} kg is all ${k} together. ${w}`], [k * a - k, `That takes ${k} away; share ${k * a} into ${k} equal parts. ${w}`], [a + 1, `${k} × ${a + 1} = ${k * (a + 1)}, not ${k * a}. ${w}`]], `${a}. ${w}`, 1, { pic: d }, 100);
 };
 /** "The bowl alone has a mass of 200 grams. The scale shows the bowl with cherries in it. What is the mass of the cherries?" */
 const scLess: Gen = (rnd, level) => {
-  const bowl = pick(rnd, [100, 150, 200, 250]), d0 = { kind: "dial" as const, max: 1000, step: 50, lab: 200, unit: "g" as const }, v = re(() => { const x = 50 * int(rnd, 8, 19); return x % 100 && x - bowl >= 150 ? x : undefined; });
-  const d = { ...d0, v }, t = pick(rnd, ["cherries", "nuts", "berries", "rice"]), w = `${dialW(d)} Take away the bowl: ${v} − ${bowl} = ${v - bowl} g.`;
-  return nqU(level, `The bowl alone has a mass of ${bowl} grams. The scale shows the bowl with ${t} in it. What is the mass of the ${t}, in grams?`, v - bowl, [[v, `${v} g is the bowl and the ${t} together. ${w}`], [v + bowl, `Take the bowl away; do not add it. ${w}`], [v - bowl - 100, `Subtract again: ${v} − ${bowl}. ${w}`]], `${v - bowl}. ${w}`, 50, { pic: d }, 1500);
+  const us = isUS(), G = us ? "ounces" : "grams", bowl = pick(rnd, us ? [4, 6, 8] : [100, 150, 200, 250]), d0 = { kind: "dial" as const, max: us ? 40 : 1000, step: us ? 2 : 50, lab: us ? 10 : 200, unit: (us ? "oz" : "g") as "g" | "oz" }, v = re(() => { const x = us ? 2 * int(rnd, 8, 19) : 50 * int(rnd, 8, 19); return x % (us ? 10 : 100) && x - bowl >= (us ? 6 : 150) ? x : undefined; });
+  const d = { ...d0, v }, t = pick(rnd, ["cherries", "nuts", "berries", "rice"]), w = `${dialW(d)} Take away the bowl: ${v} − ${bowl} = ${v - bowl} ${d.unit}.`;
+  return nqU(level, `The bowl alone has a mass of ${bowl} ${G}. The scale shows the bowl with ${t} in it. What is the mass of the ${t}, in ${G}?`, v - bowl, [[v, `${v} ${d.unit} is the bowl and the ${t} together. ${w}`], [v + bowl, `Take the bowl away; do not add it. ${w}`], [v - bowl - (us ? 2 : 100), `Subtract again: ${v} − ${bowl}. ${w}`]], `${v - bowl}. ${w}`, us ? 2 : 50, { pic: d }, 1500);
 };
 
 // ---- 14-8: measurement word problems ----
 /** "A bag of rice has a mass of 456 grams and a bag of beans 238 grams. What is their total mass, in grams?" */
 const wpAdd: Gen = (rnd, level) => {
   const [a, b] = re(() => { const a = int(rnd, 215, 589), b = int(rnd, 124, 398); return a + b <= 1000 && (a % 10) + (b % 10) >= 10 && a % 10 && b % 10 ? [a, b] : undefined; }), S = a + b, n = who(rnd);
-  const w = `Put the masses together: ${a} + ${b} = ${S} grams.`;
-  return nqU(level, `${n}'s bag of rice has a mass of ${a} grams. A bag of beans has a mass of ${b} grams. What is the total mass of both bags, in grams?`, S, [[a - b, `That is the difference; "total" means add. ${w}`], [S - 10, `The regrouped ten is missing. ${w}`], [S + 100, `Add the hundreds again. ${w}`]], `${S}. ${w}`, 10, {}, 1200);
+  const w = `Put the masses together: ${a} + ${b} = ${S} ${sys("grams", "pounds")}.`;
+  return nqU(level, sys(`${n}'s bag of rice has a mass of ${a} grams. A bag of beans has a mass of ${b} grams. What is the total mass of both bags, in grams?`, `${n}'s cart carries ${a} pounds of sand. Another cart carries ${b} pounds of gravel. What is the total mass of both loads, in pounds?`), S, [[a - b, `That is the difference; "total" means add. ${w}`], [S - 10, `The regrouped ten is missing. ${w}`], [S + 100, `Add the hundreds again. ${w}`]], `${S}. ${w}`, 10, {}, 1200);
 };
 /** "A jug holds 900 mL of juice. Kai pours out 375 mL. How many milliliters are left?" */
 const wpSub: Gen = (rnd, level) => {
-  const [a, b] = re(() => { const a = 50 * int(rnd, 10, 20), b = int(rnd, 126, a - 110); return b % 10 && b % 5 ? [a, b] : undefined; }), n = who(rnd), w = `Take the poured juice away: ${a} − ${b} = ${a - b} mL.`;
-  return nqU(level, `A jug holds ${a} mL of juice. ${n} pours out ${b} mL. How many milliliters of juice are left in the jug?`, a - b, [[a + b, `Pouring out takes juice away; subtract. ${w}`], [b, `${b} mL is what was poured out. ${w}`], [a - b + 10, `Regroup again. ${w}`]], `${a - b}. ${w}`, 10, {}, 2000);
+  const [a, b] = re(() => { const a = 50 * int(rnd, 10, 20), b = int(rnd, 126, a - 110); return b % 10 && b % 5 ? [a, b] : undefined; }), n = who(rnd), w = sys(`Take the poured juice away: ${a} − ${b} = ${a - b} mL.`, `Take the water used away: ${a} − ${b} = ${a - b} gallons.`);
+  return nqU(level, sys(`A jug holds ${a} mL of juice. ${n} pours out ${b} mL. How many milliliters of juice are left in the jug?`, `A water tank holds ${a} gallons. ${n} uses ${b} gallons to water the garden. How many gallons are left in the tank?`), a - b, [[a + b, sys(`Pouring out takes juice away; subtract. ${w}`, `Using water takes it away; subtract. ${w}`)], [b, sys(`${b} mL is what was poured out. ${w}`, `${b} gallons is what was used. ${w}`)], [a - b + 10, `Regroup again. ${w}`]], `${a - b}. ${w}`, 10, {}, 2000);
 };
 /** "A bottle holds 3 liters of water. How many liters do 7 bottles hold?" */
 const wpMul: Gen = (rnd, level) => {
@@ -653,15 +704,26 @@ const T14I = {
 /** Each chapter's set 1 starts at another place of the seed, so neighboring chapters do not show the same times. */
 const sk = (n: number, q: GkChapter["quiz"]): GkChapter["quiz"] => (rnd) => { for (let i = 0; i < n; i++) rnd(); return q(rnd); };
 let K = 0;
+// US introductions (owner, 11 Dec 2026): cups, quarts and gallons, ounces and pounds.
+const T14U = {
+  uv: I("Cups and gallons", "Liquid volume is how much a container holds. A cup is about what a mug holds; a gallon is a big milk jug. 1 gallon is 16 cups, and 1 quart is 4 cups. Use gallons for big containers and cups for small ones. Pounds and ounces measure mass, and feet measure length, not liquid volume. A good estimate compares with a thing you know.", "A large pot holds about 12 cups. A kitchen sink holds about 15 gallons. A swimming pool holds thousands of gallons."),
+  cv: I("Quarts and cups, pounds and ounces", "1 quart is 4 cups, and 1 pound is 16 ounces. To change quarts to cups, multiply by 4. To change cups to quarts, see how many fours there are. To compare two amounts, write both in the same unit first. An amount like 1 quart and 2 cups is 4 and 2 more cups.", "10 quarts is 40 cups. 48 cups is 12 quarts. 11 quarts is more than 42 cups, because 11 quarts is 44 cups."),
+  bk: I("Read a tank", "A water tank has marks on its side. First find what each small mark is: look at two numbers next to each other and count the marks between them. Then find the top of the water: read the number just below it and add the marks above that number. To find how much more fills the tank, take the water from the top mark. For two tanks, read each one, then add or subtract.", "Numbers 300 apart with 3 marks between them: each mark is 100 gallons. Water 2 marks past 600 is 800 gallons. A tank to 1,500 gallons needs 700 gallons more."),
+  um: I("Ounces and pounds", "Mass is how heavy something is. An ounce (oz) is very light: about a slice of bread. A pound (lb) is about a loaf of bread. 1 pound is 16 ounces. Use ounces for light things and pounds for heavy ones. Gallons measure liquid volume, and feet length, not mass. A good estimate compares with a thing you know.", "A pencil case has a mass of about 12 ounces. A sack of flour has a mass of about 25 pounds. A car has a mass of more than 3,000 pounds."),
+  tl: I("Measuring tools", "Each tool measures one thing. A scale measures mass, in ounces or pounds. A measuring cup measures liquid volume, in cups, quarts or gallons. A ruler measures length, in inches or feet. A clock measures time, and a thermometer how hot or cold something is. Choose the tool for what you want to find out, then a unit that fits.", "To find how much a melon weighs, use a scale and pounds. To find how long a table is, use a measuring tape and feet. To find how much tea is in a teapot, use a measuring cup and cups."),
+  sc: I("Read a scale", "A scale with a dial has numbers around it. First find what each small mark is: look at two numbers next to each other and count the marks between them. Then read the number just before the needle and add the marks after it. For equal things together, divide the mass by how many there are. To find what is in a bowl, take the bowl's mass away.", "Numbers 400 apart with 4 marks between: each mark is 100 lb. A needle 3 marks past 400 shows 700 lb. A bowl of 300 oz with soup at 1,400 oz holds 1,100 oz of soup."),
+  cm: I("Pounds and ounces, quarts and cups", "1 pound is 16 ounces, and 1 quart is 4 cups. To change pounds to ounces, multiply by 16. To change ounces to pounds, see how many sixteens there are. To compare, write both amounts in the same unit first. An amount like 3 pounds and 2 ounces is 48 and 2 more ounces.", "11 pounds is 176 ounces. 40 cups is 10 quarts. 180 ounces is more than 11 pounds, because 11 pounds is 176 ounces."),
+  wp: I("Mass and volume problems", "Read what the story asks. Put amounts together: add. Take some away or compare: subtract. Equal containers: multiply the amount in one by how many there are. Share equally: divide. Some stories need two steps: find the missing amount first, then use it. Keep the same unit all the way through.", "A crate holds 12 lb of apples; 11 crates hold 132 lb. 1,000 gallons of water less 450 gallons leaves 550 gallons. A bag of 16 lb shared into 2 equal parts gives 8 lb each."),
+};
 const C14 = (id: string, intro: IntroPart[], quiz: GkChapter["quiz"]) => C(id, intro, sk(K++, quiz));
 export const CHAPTERS: GkChapter[] = [
   C14("14.1.1", T14I.rd, T14.rd), C14("14.1.2", T14I.wd, T14.wd), C14("14.1.3", T14I.mc, T14.mc), C14("14.1.4", T14I.ad, T14.ad),
   C14("14.2.1", T14I.el, T14.el), C14("14.2.2", T14I.ew, T14.ew), C14("14.2.3", T14I.et, T14.et),
   C14("14.3.1", T14I.es, T14.es), C14("14.3.2", T14I.tp, T14.tp),
-  C14("14.4.1", T14I.uv, T14.uv),
-  C14("14.5.1", T14I.cv, T14.cv), C14("14.5.2", T14I.bk, T14.bk),
-  C14("14.6.1", T14I.um, T14.um), C14("14.6.2", T14I.tl, T14.tl),
-  C14("14.7.1", T14I.sc, T14.sc), C14("14.7.2", T14I.cm, T14.cm),
-  C14("14.8.1", T14I.wp, T14.wp),
+  both(C14("14.4.1", T14I.uv, T14.uv), "metric", T14U.uv),
+  both(C14("14.5.1", T14I.cv, T14.cv), "metric", T14U.cv), both(C14("14.5.2", T14I.bk, T14.bk), "metric", T14U.bk),
+  both(C14("14.6.1", T14I.um, T14.um), "metric", T14U.um), both(C14("14.6.2", T14I.tl, T14.tl), "metric", T14U.tl),
+  both(C14("14.7.1", T14I.sc, T14.sc), "metric", T14U.sc), both(C14("14.7.2", T14I.cm, T14.cm), "metric", T14U.cm),
+  both(C14("14.8.1", T14I.wp, T14.wp), "metric", T14U.wp),
   C14("14.9.1", T14I.tw, T14.tw),
 ];
