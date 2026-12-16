@@ -680,11 +680,11 @@ function checkT12(q: Question): boolean | null {
   const lenT = (t: string) => { const it = two().items.find((x) => x.t === t); expect(it, t).toBeDefined(); return it!.len; };
   let m: RegExpExecArray | null;
   // measuring with objects
-  if ((m = /^Each cube is 1 inch long\. How long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "cube" && p.layout === "ok" && p.t === m[1]).toBe(true); return isL((p as { n: number }).n, "inches"); }
-  if ((m = /^Each paper clip is (\d+) inches long\. How many inches long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "clip" && p.layout === "ok" && p.t === m[2]).toBe(true); return is(N(m[1]) * (p as { n: number }).n); }
-  if ((m = /^Each craft stick is (\d+) inches long\. The (\w+) is (\d+) craft sticks long\. How many inches long is the \2\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
+  if ((m = /^Each cube is 1 (inch|centimeter) long\. How long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "cube" && p.layout === "ok" && p.t === m[2]).toBe(true); return isL((p as { n: number }).n, m[1] === "inch" ? "inches" : "centimeters"); }
+  if ((m = /^Each paper clip is (\d+) (?:inches|centimeters) long\. How many (?:inches|centimeters) long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "clip" && p.layout === "ok" && p.t === m[2]).toBe(true); return is(N(m[1]) * (p as { n: number }).n); }
+  if ((m = /^Each craft stick is (\d+) (?:inches|centimeters) long\. The (\w+) is (\d+) craft sticks long\. How many (?:inches|centimeters) long is the \2\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
   if ((m = /^The (\w+) is (\d+) of Dad's steps long\. One of Dad's steps is as long as (\d+) of (\w+)'s steps\. How many of \4's steps long is the \1\?$/.exec(Q))) return is(N(m[2]) * N(m[3]));
-  if ((m = /^The (\w+) is (\d+) rulers long and (\d+) inches more\. Each ruler is 12 inches long\. How many inches long is the \1\?$/.exec(Q))) return is(12 * N(m[2]) + N(m[3]));
+  if ((m = /^The (\w+) is (\d+) rulers long and (\d+) (inches|centimeters) more\. Each ruler is (12|30) \4 long\. How many \4 long is the \1\?$/.exec(Q))) { expect(m[5] === "12").toBe(m[4] === "inches"); return is(N(m[5]) * N(m[2]) + N(m[3])); }
   // the unit that fits
   if ((m = /^Which would you measure in (\w+)\?$/.exec(Q))) return exactlyOne((o) => fits12(thing12(o), m![1]));
   if ((m = /^(\w+) or (\w+): which fits how (long|tall) an? ([\w ]+) is\?$/.exec(Q))) {
@@ -2186,7 +2186,12 @@ function checkG2(q: Question, id = ""): boolean {
 /** The heavy check runs on the newest Grade 2 Topic only; G2_TOPIC=<n> another, MATH_ALL=1 every chapter. */
 const NEWEST = String(Math.max(...G2.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G2_TOPIC ?? NEWEST);
-const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`));
+// a chapter with Metric and US units (owner, 11 Dec 2026) is checked in both systems: its US version as "<id>/us"
+const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`))
+  .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
+// never both systems in one question or introduction ("a yard" is a garden)
+const METRIC_U = /\b(\d+ (cm|m|km|mL|L|g|kg)|(square |sq )?(centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?)|meter stick)\b/;
+const US_U = /\b(\d+ (in\.|ft|yd|mi|oz|lb|qt|gal|yards?|miles?|ounces?|pounds?|quarts?|gallons?)|(square |sq )?(inch|inches|foot|feet|yards|miles|ounces|pounds|quarts|gallons)|yardstick)\b/;
 
 describe("Grade 2 chapters", () => {
   it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
@@ -2198,6 +2203,13 @@ describe("Grade 2 chapters", () => {
       expect(ch.intro).toEqual(c.intro);
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
       expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
+      expect(!!ch.us, c.id).toBe(!!c.us);
+      if (c.us) {
+        expect(ch.us!.sets[0].questions, c.id).toEqual(c.us.quiz(seeded(1)));
+        expect(ch.us!.intro).toEqual(c.us.intro);
+        expect(US_U.exec(JSON.stringify(c.intro))?.[0], c.id).toBeUndefined();
+        expect(METRIC_U.exec(JSON.stringify(c.us.intro))?.[0], `${c.id}/us`).toBeUndefined();
+      }
     }
   });
 
@@ -2228,6 +2240,10 @@ describe("Grade 2 chapters", () => {
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           expect(checkG2(q, c.id), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
+          if (c.id.endsWith("/us") || G2.find((x) => x.id === c.id)?.us) {
+            const other = c.id.endsWith("/us") ? METRIC_U : US_U;
+            expect(other.exec(JSON.stringify(q))?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();
+          }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
           for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
           const has = (t: string, e: string) => new RegExp(`(?<![\\d:$])${e.replace(/[$.]/g, (x) => `\\${x}`)}(?![\\d¢])`).test(t);
