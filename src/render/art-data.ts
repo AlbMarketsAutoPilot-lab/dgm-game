@@ -78,8 +78,24 @@ export function bars(labels: string[], vals: number[], max: number, by: number, 
 }
 
 /** A table, its kinds across (flat and wide, so it stays readable above the answers on a phone): the head word, then
- * each kind with its number under it (tally marks with `marks`); the number of `ask` a red question mark. */
-export function table(head: [string, string], rows: [string, number][], marks = false, ask_?: number): string {
+ * each kind with its number under it (tally marks with `marks`); the number of `ask` a red question mark. `comma`
+ * (Grade 4): numbers past 999 written with commas, and the kinds down the side (a number like 345,678 needs a wide cell;
+ * across, four of them were too small to read on a 360 × 640 phone). */
+export function table(head: [string, string], rows: [string, number][], marks = false, ask_?: number, comma = false): string {
+  const say = (v: number) => (comma ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : v);
+  if (comma) {
+    const c1 = Math.max(90, Math.max(...[head[0], ...rows.map(([l]) => l)].map((l) => l.length)) * 14 + 26), c2 = Math.max(140, Math.max(...rows.map(([, v]) => String(say(v)).length)) * 16 + 28);
+    const rh = 40, x0 = 8, y0 = 8, W = x0 * 2 + c1 + c2, H = y0 * 2 + (rows.length + 1) * rh;
+    let t = card(W, H) + `<rect x="${x0}" y="${y0}" width="${c1 + c2}" height="${rh}" rx="5" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>`
+      + txt(x0 + c1 / 2, y0 + 28, head[0], 23) + txt(x0 + c1 + c2 / 2, y0 + 28, head[1], 23);
+    rows.forEach(([l, v], i) => {
+      const y = y0 + (i + 1) * rh;
+      t += `<rect x="${x0}" y="${y}" width="${c1}" height="${rh}" fill="none" stroke="#d8c8a8" stroke-width="1.2"/><rect x="${x0 + c1}" y="${y}" width="${c2}" height="${rh}" fill="none" stroke="#d8c8a8" stroke-width="1.2"/>`
+        + (l === "?" ? ask(x0 + c1 / 2, y + rh / 2, 13) : txt(x0 + c1 / 2, y + 28, l, 23, INK, "middle", 600))
+        + (i === ask_ ? ask(x0 + c1 + c2 / 2, y + rh / 2, 13) : txt(x0 + c1 + c2 / 2, y + 29, say(v), 25));
+    });
+    return svg(W, H, `A table, ${head[0]} and ${head[1]}: ${rows.map(([l, v], i) => `${l === "?" ? "a question mark" : l} ${i === ask_ ? "a question mark" : say(v)}`).join(", ")}.`, t);
+  }
   const hw = 92, most = Math.max(...rows.map(([, v]) => v)), cw = Math.max(104, Math.max(...rows.map(([l]) => l.length)) * 12 + 18, marks ? Math.ceil(most / 5) * 38 + 14 : 0);
   const rh = 42, x0 = 8, y0 = 8, W = x0 * 2 + hw + rows.length * cw, H = y0 * 2 + 2 * rh;
   let s = card(W, H) + `<rect x="${x0}" y="${y0}" width="${hw}" height="${2 * rh}" rx="5" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>`

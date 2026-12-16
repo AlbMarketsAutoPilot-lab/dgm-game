@@ -1,0 +1,155 @@
+{
+  "id": "g4-1.3.2",
+  "number": "1.3.2",
+  "name": "Missing digits in inequalities",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing digits",
+      "text": "To find the digits that make a comparison true, try each digit from 0 to 9 in the box and compare the two numbers from the left. Find the first place with different digits. If the box digit is equal to the other number's digit, the places to its right decide. The greatest or least digit that works is the answer to such a question; count all the digits that work for how many."
+    },
+    {
+      "heading": "Example",
+      "text": "4□2,000 < 412,000: with 0, 402,000 < 412,000 is true. With 1 the numbers are equal, and with 2 to 9 the box number is greater. Only 0 works."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digit can go in the box to make this true? 1□,093 < 15,093",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "With 5, 15,093 is not less than 15,093. The digits that work are 0, 1, 2, 3 and 4."
+            },
+            {
+              "option": "6",
+              "text": "With 6, 16,093 is not less than 15,093. The digits that work are 0, 1, 2, 3 and 4."
+            },
+            {
+              "option": "7",
+              "text": "With 7, 17,093 is not less than 15,093. The digits that work are 0, 1, 2, 3 and 4."
+            }
+          ],
+          "right": "2. 12,093 < 15,093. Compare from the left: the first different digits are in the thousands place, 5 and 2, so 15,093 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which digit can go in the box to make this true? 43,2□1 < 43,251",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "With 5, 43,251 is not less than 43,251. The digits that work are 0, 1, 2, 3 and 4."
+            },
+            {
+              "option": "6",
+              "text": "With 6, 43,261 is not less than 43,251. The digits that work are 0, 1, 2, 3 and 4."
+            },
+            {
+              "option": "7",
+              "text": "With 7, 43,271 is not less than 43,251. The digits that work are 0, 1, 2, 3 and 4."
+            }
+          ],
+          "right": "2. 43,221 < 43,251. Compare from the left: the first different digits are in the tens place, 5 and 2, so 43,251 is greater.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the greatest digit that can go in the box to make this true? 8□2,650 < 832,650",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "With 3, 832,650 is not less than 832,650. The digits that work are 0, 1 and 2. So the greatest is 2: 822,650 < 832,650."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 842,650 is not less than 832,650. The digits that work are 0, 1 and 2. So the greatest is 2: 822,650 < 832,650."
+            },
+            {
+              "option": "5",
+              "text": "With 5, 852,650 is not less than 832,650. The digits that work are 0, 1 and 2. So the greatest is 2: 822,650 < 832,650."
+            }
+          ],
+          "right": "2. The digits that work are 0, 1 and 2. So the greatest is 2: 822,650 < 832,650.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the least digit that can go in the box to make this true? 736,3□9 > 736,359",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "With 5, 736,359 is not greater than 736,359. The digits that work are 6, 7, 8 and 9. So the least is 6: 736,369 > 736,359."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 736,349 is not greater than 736,359. The digits that work are 6, 7, 8 and 9. So the least is 6: 736,369 > 736,359."
+            },
+            {
+              "option": "7",
+              "text": "7 works too, but it is not the least digit that works. The digits that work are 6, 7, 8 and 9. So the least is 6: 736,369 > 736,359."
+            }
+          ],
+          "right": "6. The digits that work are 6, 7, 8 and 9. So the least is 6: 736,369 > 736,359.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the least digit that can go in the box to make this true? 68□,013 > 686,091",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "With 6, 686,013 is not greater than 686,091. The digits that work are 7, 8 and 9. So the least is 7: 687,013 > 686,091."
+            },
+            {
+              "option": "5",
+              "text": "With 5, 685,013 is not greater than 686,091. The digits that work are 7, 8 and 9. So the least is 7: 687,013 > 686,091."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 684,013 is not greater than 686,091. The digits that work are 7, 8 and 9. So the least is 7: 687,013 > 686,091."
+            }
+          ],
+          "right": "7. The digits that work are 7, 8 and 9. So the least is 7: 687,013 > 686,091.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many different digits can go in the box to make this true? 155,7□5 > 155,785",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "One digit that works was missed. Try each digit from 0 to 9: only 9 works, so 1 digit."
+            },
+            {
+              "option": "2",
+              "text": "That counts a digit that does not work. Try each digit from 0 to 9: only 9 works, so 1 digit."
+            },
+            {
+              "option": "9",
+              "text": "That counts the digits that do not work. Try each digit from 0 to 9: only 9 works, so 1 digit."
+            }
+          ],
+          "right": "1. Try each digit from 0 to 9: only 9 works, so 1 digit.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

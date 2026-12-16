@@ -1,0 +1,154 @@
+{
+  "id": "g4-1.4.1",
+  "number": "1.4.1",
+  "name": "Rounding: up to hundred thousands place",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Round whole numbers",
+      "text": "To round to a place, look at the digit just to its right. If it is 5 or more, round up: the digit in the place grows by 1. If it is less than 5, round down: the digit stays. Then write zeros in all the places to the right. If the digit in the place is 9 and you round up, regroup: 10 of the place make 1 of the next place. A number rounds to a number when it is less than half a step away."
+    },
+    {
+      "heading": "Example",
+      "text": "748,215 rounds to 748,000 to the nearest thousand, to 750,000 to the nearest ten thousand and to 700,000 to the nearest hundred thousand. 39,600 rounds to 40,000 to the nearest thousand."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round 55,243 to the nearest thousand.",
+          "answer": "55,000",
+          "wrong": [
+            {
+              "option": "54,000",
+              "text": "That is 1,000 too little. Look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            },
+            {
+              "option": "53,000",
+              "text": "That is 2,000 too little. Look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            },
+            {
+              "option": "52,000",
+              "text": "That is 3,000 too little. Look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            }
+          ],
+          "right": "55,000. Look at the hundreds digit: 2, less than 5, so round down: 55,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round 32,046 to the nearest ten thousand.",
+          "answer": "30,000",
+          "wrong": [
+            {
+              "option": "20,000",
+              "text": "That is 10,000 too little. Look at the thousands digit: 2, less than 5, so round down: 30,000."
+            },
+            {
+              "option": "40,000",
+              "text": "That rounds the wrong way. Look at the thousands digit: 2, less than 5, so round down: 30,000."
+            },
+            {
+              "option": "32,000",
+              "text": "That rounds to the nearest thousand. Look at the thousands digit: 2, less than 5, so round down: 30,000."
+            }
+          ],
+          "right": "30,000. Look at the thousands digit: 2, less than 5, so round down: 30,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round 727,570 to the nearest hundred thousand.",
+          "answer": "700,000",
+          "wrong": [
+            {
+              "option": "800,000",
+              "text": "That rounds the wrong way. Look at the ten thousands digit: 2, less than 5, so round down: 700,000."
+            },
+            {
+              "option": "730,000",
+              "text": "That rounds to the nearest ten thousand. Look at the ten thousands digit: 2, less than 5, so round down: 700,000."
+            },
+            {
+              "option": "727,570",
+              "text": "Rounding writes zeros to the right of the hundred thousands place. Look at the ten thousands digit: 2, less than 5, so round down: 700,000."
+            }
+          ],
+          "right": "700,000. Look at the ten thousands digit: 2, less than 5, so round down: 700,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round 212,453 to the nearest hundred.",
+          "answer": "212,500",
+          "wrong": [
+            {
+              "option": "212,400",
+              "text": "That rounds the wrong way. Look at the tens digit: 5, 5 or more, so round up: 212,500."
+            },
+            {
+              "option": "212,450",
+              "text": "That rounds to the nearest ten. Look at the tens digit: 5, 5 or more, so round up: 212,500."
+            },
+            {
+              "option": "212,553",
+              "text": "Rounding writes zeros to the right of the hundreds place. Look at the tens digit: 5, 5 or more, so round up: 212,500."
+            }
+          ],
+          "right": "212,500. Look at the tens digit: 5, 5 or more, so round up: 212,500.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Round 595,190 to the nearest ten thousand.",
+          "answer": "600,000",
+          "wrong": [
+            {
+              "option": "590,000",
+              "text": "That rounds the wrong way. Look at the thousands digit: 5, 5 or more, so round up; 9 ten thousands and 1 more make 10, so regroup: 600,000."
+            },
+            {
+              "option": "605,190",
+              "text": "Rounding writes zeros to the right of the ten thousands place. Look at the thousands digit: 5, 5 or more, so round up; 9 ten thousands and 1 more make 10, so regroup: 600,000."
+            },
+            {
+              "option": "610,000",
+              "text": "That is 10,000 too much. Look at the thousands digit: 5, 5 or more, so round up; 9 ten thousands and 1 more make 10, so regroup: 600,000."
+            }
+          ],
+          "right": "600,000. Look at the thousands digit: 5, 5 or more, so round up; 9 ten thousands and 1 more make 10, so regroup: 600,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number rounds to 930,000 when rounded to the nearest ten thousand?",
+          "answer": "933,998",
+          "wrong": [
+            {
+              "option": "941,651",
+              "text": "941,651 rounds to 940,000. Look at the thousands digit: 1, less than 5, so round down: 940,000."
+            },
+            {
+              "option": "918,145",
+              "text": "918,145 rounds to 920,000. Look at the thousands digit: 8, 5 or more, so round up: 920,000."
+            },
+            {
+              "option": "949,626",
+              "text": "949,626 rounds to 950,000. Look at the thousands digit: 9, 5 or more, so round up: 950,000."
+            }
+          ],
+          "right": "933,998. Look at the thousands digit: 3, less than 5, so round down: 930,000."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g4-1.2.3",
+  "number": "1.2.3",
+  "name": "Convert between place values: up to hundred thousands",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Convert between places",
+      "text": "To count how many of a place are in a number, read all the digits from that place to the left: 412,000 is 412 thousands. One place to the right, the count is 10 times bigger: 412,000 is also 4,120 hundreds. One place to the left, it is 10 times smaller. To find a number from a count, multiply by the place. To join two counts, find each value and add."
+    },
+    {
+      "heading": "Example",
+      "text": "412,000 is 412 thousands, 4,120 hundreds or 41,200 tens. 7 hundred thousands and 15 thousands make 700,000 and 15,000: 715,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many thousands are in 12,000?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is only the thousands digit. 12,000 is 12 thousands: 12 × 1,000 = 12,000. Count all the thousands, also those in the bigger places."
+            },
+            {
+              "option": "1",
+              "text": "That counts the next place to the left. 12,000 is 12 thousands: 12 × 1,000 = 12,000. Count all the thousands, also those in the bigger places."
+            },
+            {
+              "option": "11",
+              "text": "That is 1 too little. 12,000 is 12 thousands: 12 × 1,000 = 12,000. Count all the thousands, also those in the bigger places."
+            }
+          ],
+          "right": "12. 12,000 is 12 thousands: 12 × 1,000 = 12,000. Count all the thousands, also those in the bigger places.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "98 thousands is what number?",
+          "answer": "98,000",
+          "wrong": [
+            {
+              "option": "9,800",
+              "text": "That is 98 hundreds. 98 thousands are 98 × 1,000 = 98,000."
+            },
+            {
+              "option": "1,098",
+              "text": "That adds 1,000; multiply instead. 98 thousands are 98 × 1,000 = 98,000."
+            },
+            {
+              "option": "97,000",
+              "text": "That is 1,000 too little. 98 thousands are 98 × 1,000 = 98,000."
+            }
+          ],
+          "right": "98,000. 98 thousands are 98 × 1,000 = 98,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "77 ten thousands = ___ hundreds. What number goes in the blank?",
+          "answer": "7,700",
+          "wrong": [
+            {
+              "option": "770",
+              "text": "That is one place too few. 77 ten thousands are 770,000, and 770,000 is 7,700 hundreds."
+            },
+            {
+              "option": "77",
+              "text": "The number of ten thousands is not the number of hundreds. 77 ten thousands are 770,000, and 770,000 is 7,700 hundreds."
+            },
+            {
+              "option": "77,000",
+              "text": "That is one place too many. 77 ten thousands are 770,000, and 770,000 is 7,700 hundreds."
+            }
+          ],
+          "right": "7,700. 77 ten thousands are 770,000, and 770,000 is 7,700 hundreds.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many tens are in 767,130?",
+          "answer": "76,713",
+          "wrong": [
+            {
+              "option": "767,130",
+              "text": "That counts the next place to the right. 767,130 is 76,713 tens: 76,713 × 10 = 767,130. Count all the tens, also those in the bigger places."
+            },
+            {
+              "option": "76,714",
+              "text": "That is 1 too much. 767,130 is 76,713 tens: 76,713 × 10 = 767,130. Count all the tens, also those in the bigger places."
+            },
+            {
+              "option": "76,715",
+              "text": "That is 2 too much. 767,130 is 76,713 tens: 76,713 × 10 = 767,130. Count all the tens, also those in the bigger places."
+            }
+          ],
+          "right": "76,713. 767,130 is 76,713 tens: 76,713 × 10 = 767,130. Count all the tens, also those in the bigger places.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5,940 tens = ___ hundreds. What number goes in the blank?",
+          "answer": "594",
+          "wrong": [
+            {
+              "option": "5,940",
+              "text": "That is one place too many. 5,940 tens are 59,400, and 59,400 is 594 hundreds."
+            },
+            {
+              "option": "59,400",
+              "text": "59,400 counts ones. 5,940 tens are 59,400, and 59,400 is 594 hundreds."
+            },
+            {
+              "option": "595",
+              "text": "That is 1 too much. 5,940 tens are 59,400, and 59,400 is 594 hundreds."
+            }
+          ],
+          "right": "594. 5,940 tens are 59,400, and 59,400 is 594 hundreds.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 ten thousands and 29 hundreds make what number?",
+          "answer": "32,900",
+          "wrong": [
+            {
+              "option": "30,029",
+              "text": "29 hundreds are 2,900, not 29. 3 ten thousands are 30,000 and 29 hundreds are 2,900: together 32,900."
+            },
+            {
+              "option": "30,290",
+              "text": "29 hundreds are 2,900, not 290. 3 ten thousands are 30,000 and 29 hundreds are 2,900: together 32,900."
+            },
+            {
+              "option": "59,000",
+              "text": "29 hundreds are 2,900, not 29,000. 3 ten thousands are 30,000 and 29 hundreds are 2,900: together 32,900."
+            }
+          ],
+          "right": "32,900. 3 ten thousands are 30,000 and 29 hundreds are 2,900: together 32,900.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

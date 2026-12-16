@@ -1,0 +1,150 @@
+{
+  "id": "g4-1.2.4",
+  "number": "1.2.4",
+  "name": "Identify place value names to hundred thousands",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Place value names",
+      "text": "The places, from the right: ones, tens, hundreds, then thousands, ten thousands, hundred thousands. A comma comes after the thousands. To name the place of a digit, count the places from the right. To find the digit in a place, count to that place. One place to the left of a place is worth 10 times as much: one place to the left of the hundreds is the thousands. Each step further left is 10 times more again."
+    },
+    {
+      "heading": "Example",
+      "text": "In 803,415: 8 is in the hundred thousands place, 0 in the ten thousands, 3 in the thousands, 4 in the hundreds, 1 in the tens and 5 in the ones."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 51,473, the 4 is in which place?",
+          "answer": "hundreds",
+          "wrong": [
+            {
+              "option": "tens",
+              "text": "The tens digit of 51,473 is 7. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 4 is in the hundreds place."
+            },
+            {
+              "option": "thousands",
+              "text": "The thousands digit of 51,473 is 1. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 4 is in the hundreds place."
+            },
+            {
+              "option": "ones",
+              "text": "The ones digit of 51,473 is 3. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 4 is in the hundreds place."
+            }
+          ],
+          "right": "hundreds. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 4 is in the hundreds place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 83,265, what digit is in the hundreds place?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is in the tens place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The hundreds digit is 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is in the thousands place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The hundreds digit is 2."
+            },
+            {
+              "option": "5",
+              "text": "5 is in the ones place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The hundreds digit is 2."
+            }
+          ],
+          "right": "2. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The hundreds digit is 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In 547,239, the 7 is in which place?",
+          "answer": "thousands",
+          "wrong": [
+            {
+              "option": "hundreds",
+              "text": "The hundreds digit of 547,239 is 2. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 7 is in the thousands place."
+            },
+            {
+              "option": "ten thousands",
+              "text": "The ten thousands digit of 547,239 is 4. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 7 is in the thousands place."
+            },
+            {
+              "option": "tens",
+              "text": "The tens digit of 547,239 is 3. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 7 is in the thousands place."
+            }
+          ],
+          "right": "thousands. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The 7 is in the thousands place."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number has a 3 in the tens place?",
+          "answer": "47,636",
+          "wrong": [
+            {
+              "option": "31,850",
+              "text": "In 31,850 the 3 is in the ten thousands place: 30,000."
+            },
+            {
+              "option": "40,553",
+              "text": "In 40,553 the 3 is in the ones place: 3."
+            },
+            {
+              "option": "47,388",
+              "text": "In 47,388 the 3 is in the hundreds place: 300."
+            }
+          ],
+          "right": "47,636. Its 3 is in the tens place: 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which place is two places to the left of the thousands place?",
+          "answer": "hundred thousands",
+          "wrong": [
+            {
+              "option": "ten thousands",
+              "text": "The ten thousands place is 1 place to the left. Each place to the left is worth 10 times as much: thousands, ten thousands, hundred thousands. Two places to the left of the thousands is the hundred thousands place."
+            },
+            {
+              "option": "thousands",
+              "text": "The thousands place is the place itself. Each place to the left is worth 10 times as much: thousands, ten thousands, hundred thousands. Two places to the left of the thousands is the hundred thousands place."
+            },
+            {
+              "option": "hundreds",
+              "text": "The hundreds place is 1 place to the right. Each place to the left is worth 10 times as much: thousands, ten thousands, hundred thousands. Two places to the left of the thousands is the hundred thousands place."
+            }
+          ],
+          "right": "hundred thousands. Each place to the left is worth 10 times as much: thousands, ten thousands, hundred thousands. Two places to the left of the thousands is the hundred thousands place."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which place is worth 1,000 times as much as the tens place?",
+          "answer": "ten thousands",
+          "wrong": [
+            {
+              "option": "hundred thousands",
+              "text": "The hundred thousands place is 4 places to the left. Each place to the left is worth 10 times as much: tens, hundreds, thousands, ten thousands. Three places to the left of the tens is the ten thousands place."
+            },
+            {
+              "option": "thousands",
+              "text": "The thousands place is 2 places to the left. Each place to the left is worth 10 times as much: tens, hundreds, thousands, ten thousands. Three places to the left of the tens is the ten thousands place."
+            },
+            {
+              "option": "hundreds",
+              "text": "The hundreds place is 1 place to the left. Each place to the left is worth 10 times as much: tens, hundreds, thousands, ten thousands. Three places to the left of the tens is the ten thousands place."
+            }
+          ],
+          "right": "ten thousands. Each place to the left is worth 10 times as much: tens, hundreds, thousands, ten thousands. Three places to the left of the tens is the ten thousands place."
+        }
+      ]
+    }
+  ]
+}

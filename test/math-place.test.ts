@@ -6,17 +6,19 @@ import { describe, expect, it } from "vitest";
 import { G1 } from "../src/math/g1";
 import { G2 } from "../src/math/g2";
 import { G3 } from "../src/math/g3";
+import { G4 } from "../src/math/g4";
 import { seeded } from "../src/math/gk";
 
 describe("where the right number stands among the 4", () => {
-  for (const [grade, list] of [["Grade 1", G1], ["Grade 2", G2], ["Grade 3", G3]] as const) {
+  for (const [grade, list] of [["Grade 1", G1], ["Grade 2", G2], ["Grade 3", G3], ["Grade 4", G4]] as const) {
     it(`${grade}: each of the 4 places holds the right number in 20% to 30% of number questions`, () => {
       const place = [0, 0, 0, 0];
       // a grade with few chapters yet gets more seeds, so that it has enough number questions
       const seeds = Math.max(5, Math.ceil(1200 / list.length));
       for (const c of list) for (let s = 1; s <= seeds; s++) for (const q of c.quiz(seeded(s))) {
-        const o = [q.answer, ...q.wrong.map((w) => w.option)];
-        if (o.every((x) => /^\d+$/.test(x))) place[o.map(Number).sort((a, b) => a - b).indexOf(Number(q.answer))]++;
+        // Grade 4 writes numbers past 999 with commas (345,678): read without them
+        const o = [q.answer, ...q.wrong.map((w) => w.option)].map((x) => (/^\d{1,3}(,\d{3})+$/.test(x) ? x.replace(/,/g, "") : x));
+        if (o.every((x) => /^\d+$/.test(x))) place[o.map(Number).sort((a, b) => a - b).indexOf(Number(o[0]))]++;
       }
       const all = place.reduce((a, b) => a + b, 0), share = place.map((p) => Math.round((1000 * p) / all) / 10);
       expect(all).toBeGreaterThan(3000);

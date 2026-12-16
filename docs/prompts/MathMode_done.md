@@ -1040,7 +1040,22 @@
     inches (US) with own objects and US introductions (`T15U`).
   - Tests: Grade 3 checks a US question through `metricQ` (Topic 14 raw); Grade 2 checks US questions raw with widened
     patterns.
-- **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 set up, Topic 1 "Generalize Place Value Understanding" (M9, 16 Dec 2026), 17 chapters, 1.1.1 to 1.5.2,
+  none created:** set up like Grade 3: `src/math/g4.ts`, `src/math/g4/shared.ts` and `src/math/g4/t01.ts`,
+  `course.ts`, `course.json` (grade g4), `make-gk.mjs`, `tools/math/dev/all.ts`, `test/math-quiz.test.ts`,
+  `test/math-place.test.ts` and the new `test/math-g4.test.ts` (`checkT1` works every answer out again with its own
+  number names, rounding and comparing, and from the table picture). Grade 4 writes numbers of 1,000 and more with
+  commas (`cm`, `nqC` in `g4/shared.ts`; the test forbids four digits in a row in every text); number names in US
+  style ("forty-five thousand, three hundred six"). Content to 1,000,000 (4.NBT.A.1-3): standard, expanded and word
+  form, spelling, value of a digit, 10 times / one tenth, converting between places (e.g. 34 thousands = 340 hundreds),
+  comparing (also missing digits), ordering, rounding to any place up to hundred thousands, In/Out rounding tables,
+  tables of data, and "is the argument right?" questions. Intro numbers are kept out of the questions (`RES` and
+  `fresh`; `PAIRS` keeps intro sums like "600,000 + 5,000" out of shuffled expanded forms). Tables with `comma: true`
+  (`src/render/art-data.ts`) are drawn upright (names down the side), so big numbers stay readable on a phone. The
+  probe allows answers to 1,000,000 for Grade 4 and reads numbers with commas; its intro check (and the test's) matches
+  whole numbers only. No measurement units, so no Metric and US versions. Open point: at 360 × 640, a long question
+  with four one-line answers leaves a table small (1.4.2 "Which In number has the wrong Out?", 1.5.1 "Is … right?").
+- **The next session** (Grade 4 Topic 2, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

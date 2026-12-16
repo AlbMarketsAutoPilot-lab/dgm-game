@@ -122,7 +122,7 @@ export type CountPic =
   | { kind: "groups"; t: Thing; sizes: number[]; loose?: number; wrap?: number }
   | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
   | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
-  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number }
+  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number; comma?: boolean }
   | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
   | { kind: "strip"; k: number; size: number | "?"; total: number | "?" }
@@ -848,7 +848,7 @@ export function countPic(p: CountPic): string {
     case "groups": return groups(p.t, p.sizes, p.loose, p.wrap);
     case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
     case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
-    case "table": return table(p.head, p.rows, !!p.marks, p.ask);
+    case "table": return table(p.head, p.rows, !!p.marks, p.ask, !!p.comma);
     case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
     case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
     case "strip": return strip(p.k, p.size, p.total);

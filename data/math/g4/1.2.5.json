@@ -1,0 +1,154 @@
+{
+  "id": "g4-1.2.5",
+  "number": "1.2.5",
+  "name": "Place value review",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Place value review",
+      "text": "The places, from the right: ones, tens, hundreds, then thousands, ten thousands, hundred thousands. A comma comes after the thousands. A digit is worth the digit times its place; one place further left is worth 10 times as much. Expanded form adds the values of the digits; in standard form write 0 in each empty place. In words, read the thousands, then the last three digits; in digits, write 3 digits after the comma. To count the thousands or hundreds in a number, read all the digits from that place to the left."
+    },
+    {
+      "heading": "Example",
+      "text": "In 238,651 the 3 is in the ten thousands place: 30,000. 702,060 = 700,000 + 2,000 + 60, seven hundred two thousand, sixty. 412,000 is 412 thousands."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 321,468, what digit is in the ten thousands place?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 is in the thousands place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The ten thousands digit is 2."
+            },
+            {
+              "option": "3",
+              "text": "3 is in the hundred thousands place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The ten thousands digit is 2."
+            },
+            {
+              "option": "4",
+              "text": "4 is in the hundreds place. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The ten thousands digit is 2."
+            }
+          ],
+          "right": "2. Name the places from the right: ones, tens, hundreds, thousands, ten thousands, hundred thousands. The ten thousands digit is 2.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of the 7 in 90,173?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the digit; its value depends on its place. The 7 is in the tens place, so it is worth 7 tens: 70."
+            },
+            {
+              "option": "60",
+              "text": "That is 10 too little. The 7 is in the tens place, so it is worth 7 tens: 70."
+            },
+            {
+              "option": "50",
+              "text": "That is 20 too little. The 7 is in the tens place, so it is worth 7 tens: 70."
+            }
+          ],
+          "right": "70. The 7 is in the tens place, so it is worth 7 tens: 70.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the standard form of 700,000 + 20,000 + 7,000 + 9?",
+          "answer": "727,009",
+          "wrong": [
+            {
+              "option": "7,279",
+              "text": "The empty places need zeros. Write each digit in its place, and 0 in an empty place: 7 hundred thousands, 2 ten thousands, 7 thousands, 0 hundreds, 0 tens and 9 ones."
+            },
+            {
+              "option": "720,709",
+              "text": "The 7 belongs in the thousands place: 7,000, not 700. Write each digit in its place, and 0 in an empty place: 7 hundred thousands, 2 ten thousands, 7 thousands, 0 hundreds, 0 tens and 9 ones."
+            },
+            {
+              "option": "97,009",
+              "text": "The 7 belongs in the hundred thousands place: 700,000, not 70,000. Write each digit in its place, and 0 in an empty place: 7 hundred thousands, 2 ten thousands, 7 thousands, 0 hundreds, 0 tens and 9 ones."
+            }
+          ],
+          "right": "727,009. Write each digit in its place, and 0 in an empty place: 7 hundred thousands, 2 ten thousands, 7 thousands, 0 hundreds, 0 tens and 9 ones.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write three hundred sixty-five thousand, five hundred eight in digits.",
+          "answer": "365,508",
+          "wrong": [
+            {
+              "option": "365,580",
+              "text": "365,580 is three hundred sixty-five thousand, five hundred eighty. Three hundred sixty-five thousand is 365,000, and five hundred eight more makes 365,508: after the comma there are always 3 digits."
+            },
+            {
+              "option": "366,508",
+              "text": "That is 1,000 too much. Three hundred sixty-five thousand is 365,000, and five hundred eight more makes 365,508: after the comma there are always 3 digits."
+            },
+            {
+              "option": "367,508",
+              "text": "That is 2,000 too much. Three hundred sixty-five thousand is 365,000, and five hundred eight more makes 365,508: after the comma there are always 3 digits."
+            }
+          ],
+          "right": "365,508. Three hundred sixty-five thousand is 365,000, and five hundred eight more makes 365,508: after the comma there are always 3 digits.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "55,400 tens = ___ thousands. What number goes in the blank?",
+          "answer": "554",
+          "wrong": [
+            {
+              "option": "553",
+              "text": "That is 1 too little. 55,400 tens are 554,000, and 554,000 is 554 thousands."
+            },
+            {
+              "option": "552",
+              "text": "That is 2 too little. 55,400 tens are 554,000, and 554,000 is 554 thousands."
+            },
+            {
+              "option": "5,540",
+              "text": "That is one place too many. 55,400 tens are 554,000, and 554,000 is 554 thousands."
+            }
+          ],
+          "right": "554. 55,400 tens are 554,000, and 554,000 is 554 thousands.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The 2 in 92,101 is worth how many times as much as the 2 in 398,602?",
+          "answer": "1,000 times",
+          "wrong": [
+            {
+              "option": "10 times",
+              "text": "10 times as much is for 1 place apart. In 92,101 the 2 is in the thousands place: 2,000. In 398,602 it is in the ones place: 2. 3 places to the left is worth 1,000 times as much."
+            },
+            {
+              "option": "100 times",
+              "text": "100 times as much is for 2 places apart. In 92,101 the 2 is in the thousands place: 2,000. In 398,602 it is in the ones place: 2. 3 places to the left is worth 1,000 times as much."
+            },
+            {
+              "option": "The same",
+              "text": "The same digit is worth more in a place further left. In 92,101 the 2 is in the thousands place: 2,000. In 398,602 it is in the ones place: 2. 3 places to the left is worth 1,000 times as much."
+            }
+          ],
+          "right": "1,000 times. In 92,101 the 2 is in the thousands place: 2,000. In 398,602 it is in the ones place: 2. 3 places to the left is worth 1,000 times as much."
+        }
+      ]
+    }
+  ]
+}

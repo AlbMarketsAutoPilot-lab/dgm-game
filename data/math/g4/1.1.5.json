@@ -1,0 +1,155 @@
+{
+  "id": "g4-1.1.5",
+  "number": "1.1.5",
+  "name": "Place value word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Place value stories",
+      "text": "A box of 10,000 counts as 10,000 things: multiply each kind of box by its size and add. To pack things in boxes of 1,000, count the thousands in the number. Adding 10,000 changes only the ten thousands digit (if it is not 9). To make the greatest number from some digits, put the greatest digit in the biggest place, then the next. For the least, start with the least digit that is not 0, then 0, then the others from least to greatest."
+    },
+    {
+      "heading": "Example",
+      "text": "401,000 cards fill 401 boxes of 1,000. 10,000 more than 563,200 is 573,200. With 1, 0, 5, 8 and 3: the greatest is 85,310, the least 10,358."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A store has 2 boxes of 10,000 craft sticks, 6 boxes of 1,000 craft sticks and 9 packs of 100 craft sticks. How many craft sticks does the store have?",
+          "answer": "26,900",
+          "wrong": [
+            {
+              "option": "269",
+              "text": "Each box counts as its size, not as 1. 2 × 10,000 = 20,000, 6 × 1,000 = 6,000 and 9 × 100 = 900: together 26,900."
+            },
+            {
+              "option": "26,090",
+              "text": "A pack holds 100, not 10. 2 × 10,000 = 20,000, 6 × 1,000 = 6,000 and 9 × 100 = 900: together 26,900."
+            },
+            {
+              "option": "8,900",
+              "text": "A big box holds 10,000, not 1,000. 2 × 10,000 = 20,000, 6 × 1,000 = 6,000 and 9 × 100 = 900: together 26,900."
+            }
+          ],
+          "right": "26,900. 2 × 10,000 = 20,000, 6 × 1,000 = 6,000 and 9 × 100 = 900: together 26,900.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A city has 43,205 people. What is the value of the 4 in 43,205?",
+          "answer": "40,000",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the digit; its value depends on its place. The 4 is in the ten thousands place, so it is worth 4 ten thousands: 40,000."
+            },
+            {
+              "option": "400,000",
+              "text": "That is the value one place to the left. The 4 is in the ten thousands place, so it is worth 4 ten thousands: 40,000."
+            },
+            {
+              "option": "4,000,000",
+              "text": "That is two places to the left. The 4 is in the ten thousands place, so it is worth 4 ten thousands: 40,000."
+            }
+          ],
+          "right": "40,000. The 4 is in the ten thousands place, so it is worth 4 ten thousands: 40,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A factory makes 990,000 paper cups. It packs them in boxes of 10,000. How many boxes does it fill?",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That counts boxes of 100,000. 990,000 is 99 ten thousands, so it fills 99 boxes of 10,000."
+            },
+            {
+              "option": "98",
+              "text": "That is 1 too little. 990,000 is 99 ten thousands, so it fills 99 boxes of 10,000."
+            },
+            {
+              "option": "97",
+              "text": "That is 2 too little. 990,000 is 99 ten thousands, so it fills 99 boxes of 10,000."
+            }
+          ],
+          "right": "99. 990,000 is 99 ten thousands, so it fills 99 boxes of 10,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A number has 7 hundred thousands, 2 ten thousands, 4 hundreds and 3 tens. What is the number?",
+          "answer": "720,430",
+          "wrong": [
+            {
+              "option": "7,243",
+              "text": "The empty places need zeros. Write each digit in its place and 0 in the empty places: 7 hundred thousands, 2 ten thousands, 0 thousands, 4 hundreds, 3 tens and 0 ones."
+            },
+            {
+              "option": "724,030",
+              "text": "The 4 belongs in the hundreds place: 400, not 4,000. Write each digit in its place and 0 in the empty places: 7 hundred thousands, 2 ten thousands, 0 thousands, 4 hundreds, 3 tens and 0 ones."
+            },
+            {
+              "option": "900,430",
+              "text": "The 2 belongs in the ten thousands place: 20,000, not 200,000. Write each digit in its place and 0 in the empty places: 7 hundred thousands, 2 ten thousands, 0 thousands, 4 hundreds, 3 tens and 0 ones."
+            }
+          ],
+          "right": "720,430. Write each digit in its place and 0 in the empty places: 7 hundred thousands, 2 ten thousands, 0 thousands, 4 hundreds, 3 tens and 0 ones.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A library has 307,437 books. It gives away 100 books. How many books does it have now?",
+          "answer": "307,337",
+          "wrong": [
+            {
+              "option": "307,537",
+              "text": "That adds 100. Taking away 100 changes only the hundreds digit, from 4 to 3: 307,337."
+            },
+            {
+              "option": "307,427",
+              "text": "That changes the tens digit. Taking away 100 changes only the hundreds digit, from 4 to 3: 307,337."
+            },
+            {
+              "option": "307,437",
+              "text": "That is 100 too much. Taking away 100 changes only the hundreds digit, from 4 to 3: 307,337."
+            }
+          ],
+          "right": "307,337. Taking away 100 changes only the hundreds digit, from 4 to 3: 307,337.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use each of the digits 2, 6, 4, 0 and 3 once. What is the least 5-digit number you can make?",
+          "answer": "20,346",
+          "wrong": [
+            {
+              "option": "2,346",
+              "text": "That starts with 0, so it has only 4 digits. Put the least digit that is not 0 first, since a 5-digit number cannot start with 0, then 0 and the others from least to greatest: 20,346."
+            },
+            {
+              "option": "20,345",
+              "text": "That is 1 too little. Put the least digit that is not 0 first, since a 5-digit number cannot start with 0, then 0 and the others from least to greatest: 20,346."
+            },
+            {
+              "option": "20,364",
+              "text": "Swap the last two digits back: the smaller digit goes in the bigger place. Put the least digit that is not 0 first, since a 5-digit number cannot start with 0, then 0 and the others from least to greatest: 20,346."
+            }
+          ],
+          "right": "20,346. Put the least digit that is not 0 first, since a 5-digit number cannot start with 0, then 0 and the others from least to greatest: 20,346.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
