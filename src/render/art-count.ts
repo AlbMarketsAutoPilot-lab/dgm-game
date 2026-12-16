@@ -13,7 +13,7 @@ import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
-import { amodel, type LFig, lines, turn } from "./art-lines";
+import { amodel, darray, type LFig, lines, turn } from "./art-lines";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -115,7 +115,7 @@ export type CountPic =
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
   | { kind: "bar"; parts: number[]; ask: number }
   | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
-  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" }
+  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" | "÷" }
   | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"]; carryH?: number | "?" }
   | { kind: "pairs"; t: Thing; n: number }
   | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number }
@@ -136,6 +136,7 @@ export type CountPic =
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
   | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number }
+  | { kind: "darray"; rows: number; cols: number; split?: boolean }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
@@ -862,6 +863,7 @@ export function countPic(p: CountPic): string {
     case "lines": return lines(p.figs, p.rt);
     case "turn": return turn(p.n, p.k);
     case "amodel": return amodel(p.top, p.side, p.show, p);
+    case "darray": return darray(p.rows, p.cols, !!p.split);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);

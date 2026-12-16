@@ -1119,7 +1119,31 @@
   versions. The area model (`amodel`) gained split sides (`left`, a question mark at a side with `askLeft`): two rows,
   the parts row by row; the one-row models are drawn as before. Screenshots at 390 × 844, 360 × 640 and 844 × 390
   looked at.
-- **The next session** (Grade 4 Topic 5, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 5 "Use Strategies and Properties to Divide by 1-Digit Numbers" (M9, 16 Dec 2026), 22 chapters,
+  5.1.1 to 5.10.1, none created (the "Also consider" items are 5.4.3, 5.5.2, 5.6.2, 5.8.3 and 5.9.3):** one file,
+  `src/math/g4/t05.ts`; `checkT5` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the picture (the area model's tops, side and parts, the array's rows and columns and its tens and
+  ones parts, the table's In and Out numbers and rule). Grade 3 Topic 17 divides to 99 with quotients to 12 (the
+  quotient and remainder, the check, the missing dividend, remainder stories); Topic 5 goes further (Common Core
+  4.NBT.B.6, 4.OA.A.3, 4.OA.A.2): division patterns to thousands and facts whose dividend ends in 0 (4,000 ÷ 5 = 800);
+  numbers ending in zeros (how many tens, a missing dividend or divisor, a child's extra zero, how much greater,
+  stories: equal shares, equal groups, times as many, two steps); compatible-number estimates for 3-digit (tens) and
+  4-digit (hundreds) dividends (the estimate, the best compatible numbers, between which two numbers, more or less,
+  how many digits, stories, is an answer reasonable); in 5.4.1 ("quotients up to 10") Grade 4 forms only: between which
+  two multiples, the greatest remainder possible, a missing divisor, which division has a given quotient and
+  remainder, a child's remainder that is too big, the greatest remainder of four; remainder stories with quotients 11
+  to 30 (one more, full groups, the remainder, how many more fill a group) and what the remainder means (four choices:
+  add 1, the quotient, the remainder, quotient + remainder); partial quotients (what is left, how many more groups,
+  which partial quotients, a child who stopped, the quotient with its remainder, the check); division area models with
+  2 or 3 parts (a top, a part, the side, the dividend, which division, the quotient); dot arrays split into tens and
+  ones; sharing by place value (how many tens each group gets, a child who did not regroup); in-and-out tables that
+  divide (a missing Out or In, the rule); 4-digit dividends (the place of the first digit, a 0 in the quotient, a digit
+  in a box); multi-step remainder stories. Basic facts use divisors and quotients 3 to 9. No measurement units, so no
+  Metric and US versions. New picture `darray` (`src/render/art-lines.ts`: dots in rows, a gap after each ten, the tens
+  and ones parts in two colors with a dashed line; 3 to 6 rows, at most 19 columns so the dots stay readable at
+  360 × 640); the in-and-out table (`io`) gained `op: "÷"` ("Rule: divide by 4", commas, wider cells for 4-digit
+  numbers; older tables unchanged). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at.
+- **The next session** (Grade 4 Topic 6, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

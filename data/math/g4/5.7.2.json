@@ -1,0 +1,190 @@
+{
+  "id": "g4-5.7.2",
+  "number": "5.7.2",
+  "name": "Divide 2-digit numbers by 1-digit numbers using arrays",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide with arrays",
+      "text": "Split each row of an array into tens and ones. The tens part and the ones part each have the same number of rows. Divide each part by the number of rows, then add: the tens part gives the tens of the quotient and the ones part gives the ones. Both parts must be divided."
+    },
+    {
+      "heading": "Example",
+      "text": "98 dots in 2 rows: the tens part has 80 dots, 80 ÷ 2 = 40; the ones part has 18, 18 ÷ 2 = 9; 40 + 9 = 49."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This array shows 55 ÷ 5, split into a tens part and a ones part. How many dots are in the tens part?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is one row of the part. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 1 = 5: 50 ÷ 5 = 10 and 5 ÷ 5 = 1; 10 + 1 = 11."
+            },
+            {
+              "option": "5",
+              "text": "That is the ones part. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 1 = 5: 50 ÷ 5 = 10 and 5 ÷ 5 = 1; 10 + 1 = 11."
+            },
+            {
+              "option": "55",
+              "text": "55 is the whole array. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 1 = 5: 50 ÷ 5 = 10 and 5 ÷ 5 = 1; 10 + 1 = 11."
+            }
+          ],
+          "right": "50. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 1 = 5: 50 ÷ 5 = 10 and 5 ÷ 5 = 1; 10 + 1 = 11.",
+          "shuffle": true,
+          "pic": {
+            "kind": "darray",
+            "rows": 5,
+            "cols": 11,
+            "split": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This array shows 95 ÷ 5, split into a tens part and a ones part. How many dots are in the ones part?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is one row of the part. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 9 = 45: 50 ÷ 5 = 10 and 45 ÷ 5 = 9; 10 + 9 = 19."
+            },
+            {
+              "option": "50",
+              "text": "That is the tens part. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 9 = 45: 50 ÷ 5 = 10 and 45 ÷ 5 = 9; 10 + 9 = 19."
+            },
+            {
+              "option": "95",
+              "text": "95 is the whole array. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 9 = 45: 50 ÷ 5 = 10 and 45 ÷ 5 = 9; 10 + 9 = 19."
+            }
+          ],
+          "right": "45. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 9 = 45: 50 ÷ 5 = 10 and 45 ÷ 5 = 9; 10 + 9 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "darray",
+            "rows": 5,
+            "cols": 19,
+            "split": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This array shows 78 ÷ 6, split into a tens part and a ones part. What is 78 ÷ 6?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is 1 too much. The tens part is 6 × 10 = 60 dots and the ones part is 6 × 3 = 18: 60 ÷ 6 = 10 and 18 ÷ 6 = 3; 10 + 3 = 13."
+            },
+            {
+              "option": "15",
+              "text": "That is 2 too much. The tens part is 6 × 10 = 60 dots and the ones part is 6 × 3 = 18: 60 ÷ 6 = 10 and 18 ÷ 6 = 3; 10 + 3 = 13."
+            },
+            {
+              "option": "16",
+              "text": "That is 3 too much. The tens part is 6 × 10 = 60 dots and the ones part is 6 × 3 = 18: 60 ÷ 6 = 10 and 18 ÷ 6 = 3; 10 + 3 = 13."
+            }
+          ],
+          "right": "13. The tens part is 6 × 10 = 60 dots and the ones part is 6 × 3 = 18: 60 ÷ 6 = 10 and 18 ÷ 6 = 3; 10 + 3 = 13.",
+          "shuffle": true,
+          "pic": {
+            "kind": "darray",
+            "rows": 6,
+            "cols": 13,
+            "split": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which way of splitting 85 ÷ 5 matches this array?",
+          "answer": "(50 ÷ 5) + (35 ÷ 5)",
+          "wrong": [
+            {
+              "option": "(50 ÷ 5) + 35",
+              "text": "The ones part must be divided by 5 too. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 7 = 35: 50 ÷ 5 = 10 and 35 ÷ 5 = 7; 10 + 7 = 17."
+            },
+            {
+              "option": "(50 ÷ 5) − (35 ÷ 5)",
+              "text": "The two parts are added. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 7 = 35: 50 ÷ 5 = 10 and 35 ÷ 5 = 7; 10 + 7 = 17."
+            },
+            {
+              "option": "(10 ÷ 5) + (7 ÷ 5)",
+              "text": "The parts are 50 and 35 dots, not 10 and 7. The tens part is 5 × 10 = 50 dots and the ones part is 5 × 7 = 35: 50 ÷ 5 = 10 and 35 ÷ 5 = 7; 10 + 7 = 17."
+            }
+          ],
+          "right": "(50 ÷ 5) + (35 ÷ 5). The tens part is 5 × 10 = 50 dots and the ones part is 5 × 7 = 35: 50 ÷ 5 = 10 and 35 ÷ 5 = 7; 10 + 7 = 17.",
+          "pic": {
+            "kind": "darray",
+            "rows": 5,
+            "cols": 17,
+            "split": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This array shows 76 ÷ 4, split into a tens part and a ones part. How many dots are in each row of the ones part?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 is the number of rows. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 9 = 36: 40 ÷ 4 = 10 and 36 ÷ 4 = 9; 10 + 9 = 19."
+            },
+            {
+              "option": "8",
+              "text": "That is 1 too little. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 9 = 36: 40 ÷ 4 = 10 and 36 ÷ 4 = 9; 10 + 9 = 19."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too little. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 9 = 36: 40 ÷ 4 = 10 and 36 ÷ 4 = 9; 10 + 9 = 19."
+            }
+          ],
+          "right": "9. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 9 = 36: 40 ÷ 4 = 10 and 36 ÷ 4 = 9; 10 + 9 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "darray",
+            "rows": 4,
+            "cols": 19,
+            "split": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This array shows 68 ÷ 4, split into a tens part and a ones part. What is 68 ÷ 4?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only the tens part. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 7 = 28: 40 ÷ 4 = 10 and 28 ÷ 4 = 7; 10 + 7 = 17."
+            },
+            {
+              "option": "18",
+              "text": "That is 1 too much. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 7 = 28: 40 ÷ 4 = 10 and 28 ÷ 4 = 7; 10 + 7 = 17."
+            },
+            {
+              "option": "19",
+              "text": "That is 2 too much. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 7 = 28: 40 ÷ 4 = 10 and 28 ÷ 4 = 7; 10 + 7 = 17."
+            }
+          ],
+          "right": "17. The tens part is 4 × 10 = 40 dots and the ones part is 4 × 7 = 28: 40 ÷ 4 = 10 and 28 ÷ 4 = 7; 10 + 7 = 17.",
+          "shuffle": true,
+          "pic": {
+            "kind": "darray",
+            "rows": 4,
+            "cols": 17,
+            "split": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "g4-5.2.1",
+  "number": "5.2.1",
+  "name": "Estimate quotients using compatible numbers: 1-digit divisors",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate with compatible numbers",
+      "text": "Compatible numbers are easy to divide in your head. Change the dividend to the nearest number that is a basic fact times ten, keep the divisor, and divide. The exact quotient is between two such quotients. If you made the dividend smaller, the exact quotient is more than the estimate; if you made it larger, it is less."
+    },
+    {
+      "heading": "Example",
+      "text": "To estimate 562 ÷ 8, think 560 ÷ 8: 56 tens ÷ 8 = 7 tens = 70. 562 is between 560 and 640, so 562 ÷ 8 is between 70 and 80."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compatible numbers to estimate 444 ÷ 5. What is the estimate?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "900",
+              "text": "That is one zero too many. 444 is close to 450, which is 45 tens; 45 ÷ 5 = 9, so 450 ÷ 5 = 90."
+            },
+            {
+              "option": "100",
+              "text": "That is 10 too much. 444 is close to 450, which is 45 tens; 45 ÷ 5 = 9, so 450 ÷ 5 = 90."
+            },
+            {
+              "option": "110",
+              "text": "That is 20 too much. 444 is close to 450, which is 45 tens; 45 ÷ 5 = 9, so 450 ÷ 5 = 90."
+            }
+          ],
+          "right": "90. 444 is close to 450, which is 45 tens; 45 ÷ 5 = 9, so 450 ÷ 5 = 90.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which compatible numbers give the best estimate for 143 ÷ 3?",
+          "answer": "150 ÷ 3",
+          "wrong": [
+            {
+              "option": "120 ÷ 3",
+              "text": "120 is also easy to divide by 3, but it is farther from 143 than 150. 143 is close to 150, which is 15 tens; 15 ÷ 3 = 5, so 150 ÷ 3 = 50."
+            },
+            {
+              "option": "140 ÷ 3",
+              "text": "140 is near 143, but 14 ÷ 3 is not a basic fact. 143 is close to 150, which is 15 tens; 15 ÷ 3 = 5, so 150 ÷ 3 = 50."
+            },
+            {
+              "option": "150 ÷ 4",
+              "text": "Keep the divisor 3; change only the dividend. 143 is close to 150, which is 15 tens; 15 ÷ 3 = 5, so 150 ÷ 3 = 50."
+            }
+          ],
+          "right": "150 ÷ 3. 143 is close to 150, which is 15 tens; 15 ÷ 3 = 5, so 150 ÷ 3 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use compatible numbers to estimate 187 ÷ 4. What is the estimate?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "A zero was lost. 187 is close to 200, which is 20 tens; 20 ÷ 4 = 5, so 200 ÷ 4 = 50."
+            },
+            {
+              "option": "40",
+              "text": "160 is farther from 187 than 200. 187 is close to 200, which is 20 tens; 20 ÷ 4 = 5, so 200 ÷ 4 = 50."
+            },
+            {
+              "option": "30",
+              "text": "That is 20 too little. 187 is close to 200, which is 20 tens; 20 ÷ 4 = 5, so 200 ÷ 4 = 50."
+            }
+          ],
+          "right": "50. 187 is close to 200, which is 20 tens; 20 ÷ 4 = 5, so 200 ÷ 4 = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "394 ÷ 5 is between which two numbers?",
+          "answer": "70 and 80",
+          "wrong": [
+            {
+              "option": "7 and 8",
+              "text": "394 ÷ 5 is not between 7 and 8. 350 ÷ 5 = 70 and 400 ÷ 5 = 80; 394 is between 350 and 400."
+            },
+            {
+              "option": "700 and 800",
+              "text": "394 ÷ 5 is not between 700 and 800. 350 ÷ 5 = 70 and 400 ÷ 5 = 80; 394 is between 350 and 400."
+            },
+            {
+              "option": "80 and 90",
+              "text": "394 ÷ 5 is not between 80 and 90. 350 ÷ 5 = 70 and 400 ÷ 5 = 80; 394 is between 350 and 400."
+            }
+          ],
+          "right": "70 and 80. 350 ÷ 5 = 70 and 400 ÷ 5 = 80; 394 is between 350 and 400."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao estimates 554 ÷ 7 with 560 ÷ 7 = 80. Is the exact quotient more or less than 80?",
+          "answer": "Less: the dividend was made larger",
+          "wrong": [
+            {
+              "option": "More: the dividend was made smaller",
+              "text": "Compare 554 with 560. 554 was changed to 560, a larger dividend, so the exact quotient is less than 80."
+            },
+            {
+              "option": "More: the dividend was made larger",
+              "text": "Compare 554 with 560. 554 was changed to 560, a larger dividend, so the exact quotient is less than 80."
+            },
+            {
+              "option": "Less: the dividend was made smaller",
+              "text": "Compare 554 with 560. 554 was changed to 560, a larger dividend, so the exact quotient is less than 80."
+            }
+          ],
+          "right": "Less: the dividend was made larger. 554 was changed to 560, a larger dividend, so the exact quotient is less than 80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use compatible numbers to estimate 487 ÷ 8. What is the estimate?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "A zero was lost. 487 is close to 480, which is 48 tens; 48 ÷ 8 = 6, so 480 ÷ 8 = 60."
+            },
+            {
+              "option": "600",
+              "text": "That is one zero too many. 487 is close to 480, which is 48 tens; 48 ÷ 8 = 6, so 480 ÷ 8 = 60."
+            },
+            {
+              "option": "70",
+              "text": "560 is farther from 487 than 480. 487 is close to 480, which is 48 tens; 48 ÷ 8 = 6, so 480 ÷ 8 = 60."
+            }
+          ],
+          "right": "60. 487 is close to 480, which is 48 tens; 48 ÷ 8 = 6, so 480 ÷ 8 = 60.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

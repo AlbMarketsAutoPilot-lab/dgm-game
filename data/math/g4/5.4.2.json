@@ -1,0 +1,155 @@
+{
+  "id": "g4-5.4.2",
+  "number": "5.4.2",
+  "name": "One-step word problems involving remainders",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Remainder stories",
+      "text": "Divide, then read the question again to decide what the remainder means. If everyone or everything needs a place, add 1 to the quotient. If only full groups count, use the quotient and leave the remainder out. If the question asks how many are left over, the answer is the remainder. To fill one more group, take the remainder from the divisor."
+    },
+    {
+      "heading": "Example",
+      "text": "101 people, 2 to a rowboat: 101 ÷ 2 = 50 R 1, so 51 boats are needed; 50 boats are full; 1 person is left over; 1 more person fills the last boat."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "58 students go to a museum. Each car holds 3 students. How many cars are needed so every student has a seat?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That is 1 too much. 58 ÷ 3 = 19 R 1: 19 full groups and 1 left over, so one more is needed: 20."
+            },
+            {
+              "option": "22",
+              "text": "That is 2 too much. 58 ÷ 3 = 19 R 1: 19 full groups and 1 left over, so one more is needed: 20."
+            },
+            {
+              "option": "23",
+              "text": "That is 3 too much. 58 ÷ 3 = 19 R 1: 19 full groups and 1 left over, so one more is needed: 20."
+            }
+          ],
+          "right": "20. 58 ÷ 3 = 19 R 1: 19 full groups and 1 left over, so one more is needed: 20.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A class has 59 stickers and gives 3 stickers to each student. How many students get 3 stickers?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is how many are left over. 59 ÷ 3 = 19 R 2: 19 full groups; the 2 left over are not enough for another."
+            },
+            {
+              "option": "18",
+              "text": "That is 1 too little. 59 ÷ 3 = 19 R 2: 19 full groups; the 2 left over are not enough for another."
+            },
+            {
+              "option": "17",
+              "text": "That is 2 too little. 59 ÷ 3 = 19 R 2: 19 full groups; the 2 left over are not enough for another."
+            }
+          ],
+          "right": "19. 59 ÷ 3 = 19 R 2: 19 full groups; the 2 left over are not enough for another.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "98 chairs are set out in rows of 4, as many full rows as possible. How many chairs are in the last row, which is not full?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "24 is how many full groups. 98 ÷ 4 = 24 R 2: 24 full groups of 4, and 2 left over."
+            },
+            {
+              "option": "4",
+              "text": "A full group has 4. 98 ÷ 4 = 24 R 2: 24 full groups of 4, and 2 left over."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. 98 ÷ 4 = 24 R 2: 24 full groups of 4, and 2 left over."
+            }
+          ],
+          "right": "2. 98 ÷ 4 = 24 R 2: 24 full groups of 4, and 2 left over.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A coach has 76 tennis balls. Each can holds 5 balls. How many cans are needed to hold all the balls?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "15 leaves 1 without a place. 76 ÷ 5 = 15 R 1: 15 full groups and 1 left over, so one more is needed: 16."
+            },
+            {
+              "option": "17",
+              "text": "That is 1 too much. 76 ÷ 5 = 15 R 1: 15 full groups and 1 left over, so one more is needed: 16."
+            },
+            {
+              "option": "18",
+              "text": "That is 2 too much. 76 ÷ 5 = 15 R 1: 15 full groups and 1 left over, so one more is needed: 16."
+            }
+          ],
+          "right": "16. 76 ÷ 5 = 15 R 1: 15 full groups and 1 left over, so one more is needed: 16.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A baker has 80 muffins and fills boxes of 6. How many more muffins are needed to fill one more box?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 muffins are left over; the box needs 6. 80 ÷ 6 = 13 R 2: the last box has 2, so 6 − 2 = 4 more fill it."
+            },
+            {
+              "option": "6",
+              "text": "The box already has 2. 80 ÷ 6 = 13 R 2: the last box has 2, so 6 − 2 = 4 more fill it."
+            },
+            {
+              "option": "14",
+              "text": "That is how many boxes in all. 80 ÷ 6 = 13 R 2: the last box has 2, so 6 − 2 = 4 more fill it."
+            }
+          ],
+          "right": "4. 80 ÷ 6 = 13 R 2: the last box has 2, so 6 − 2 = 4 more fill it.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A florist has 71 roses and makes bunches of 3 roses. How many full bunches can the florist make?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is how many are left over. 71 ÷ 3 = 23 R 2: 23 full groups; the 2 left over are not enough for another."
+            },
+            {
+              "option": "22",
+              "text": "That is 1 too little. 71 ÷ 3 = 23 R 2: 23 full groups; the 2 left over are not enough for another."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too little. 71 ÷ 3 = 23 R 2: 23 full groups; the 2 left over are not enough for another."
+            }
+          ],
+          "right": "23. 71 ÷ 3 = 23 R 2: 23 full groups; the 2 left over are not enough for another.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

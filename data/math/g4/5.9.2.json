@@ -1,0 +1,155 @@
+{
+  "id": "g4-5.9.2",
+  "number": "5.9.2",
+  "name": "Divide larger numbers by 1-digit numbers: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stories with larger numbers",
+      "text": "Find the total and how many groups or how many in each group, then divide, place by place. \"Times as many\" works backward: divide by how many times. If something is left over, read the question: is the answer the remainder, the quotient, or one more?"
+    },
+    {
+      "heading": "Example",
+      "text": "9,996 seeds in 2 equal bags: 9,996 ÷ 2 = 4,998 seeds in each bag."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A city plants 9,945 trees equally in 5 parks. How many trees does each park get?",
+          "answer": "1,989",
+          "wrong": [
+            {
+              "option": "1,101",
+              "text": "Regroup what is left over in each place. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            },
+            {
+              "option": "1,988",
+              "text": "That is 1 too little. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            },
+            {
+              "option": "1,987",
+              "text": "That is 2 too little. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            }
+          ],
+          "right": "1,989. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A factory packs 1,446 toy cars in boxes of 6. How many boxes does it fill?",
+          "answer": "241",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Regroup what is left over in each place. 1,446 ÷ 6 = 241: 6 × 241 = 1,446."
+            },
+            {
+              "option": "240",
+              "text": "That is 1 too little. 1,446 ÷ 6 = 241: 6 × 241 = 1,446."
+            },
+            {
+              "option": "239",
+              "text": "That is 2 too little. 1,446 ÷ 6 = 241: 6 × 241 = 1,446."
+            }
+          ],
+          "right": "241. 1,446 ÷ 6 = 241: 6 × 241 = 1,446.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A stadium has 4,293 seats. That is 3 times as many seats as a school gym has. How many seats does the gym have?",
+          "answer": "1,431",
+          "wrong": [
+            {
+              "option": "1,031",
+              "text": "Regroup what is left over in each place. The stadium has 3 times as many, so 4,293 ÷ 3 = 1,431: 3 × 1,431 = 4,293."
+            },
+            {
+              "option": "1,430",
+              "text": "That is 1 too little. The stadium has 3 times as many, so 4,293 ÷ 3 = 1,431: 3 × 1,431 = 4,293."
+            },
+            {
+              "option": "1,429",
+              "text": "That is 2 too little. The stadium has 3 times as many, so 4,293 ÷ 3 = 1,431: 3 × 1,431 = 4,293."
+            }
+          ],
+          "right": "1,431. The stadium has 3 times as many, so 4,293 ÷ 3 = 1,431: 3 × 1,431 = 4,293.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A printer prints 3,828 flyers and bundles them in stacks of 5, as many full stacks as possible. How many flyers are left over?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "765",
+              "text": "765 is how many full stacks. 3,828 ÷ 5 = 765 R 3: 5 × 765 = 3,825 and 3,825 + 3 = 3,828."
+            },
+            {
+              "option": "5",
+              "text": "A full stack has 5. 3,828 ÷ 5 = 765 R 3: 5 × 765 = 3,825 and 3,825 + 3 = 3,828."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too much. 3,828 ÷ 5 = 765 R 3: 5 × 765 = 3,825 and 3,825 + 3 = 3,828."
+            }
+          ],
+          "right": "3. 3,828 ÷ 5 = 765 R 3: 5 × 765 = 3,825 and 3,825 + 3 = 3,828.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7,873 people take a boat tour. Each boat carries 9 people. How many boat trips are needed to take everyone?",
+          "answer": "875",
+          "wrong": [
+            {
+              "option": "874",
+              "text": "874 trips leave 7 people behind. 7,873 ÷ 9 = 874 R 7: 9 × 874 = 7,866 and 7,866 + 7 = 7,873. The 7 left over need one more trip: 875."
+            },
+            {
+              "option": "7",
+              "text": "7 is how many are left over. 7,873 ÷ 9 = 874 R 7: 9 × 874 = 7,866 and 7,866 + 7 = 7,873. The 7 left over need one more trip: 875."
+            },
+            {
+              "option": "873",
+              "text": "That is 2 too little. 7,873 ÷ 9 = 874 R 7: 9 × 874 = 7,866 and 7,866 + 7 = 7,873. The 7 left over need one more trip: 875."
+            }
+          ],
+          "right": "875. 7,873 ÷ 9 = 874 R 7: 9 × 874 = 7,866 and 7,866 + 7 = 7,873. The 7 left over need one more trip: 875.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm picks 3,914 apples in the morning and 3,358 apples in the afternoon. It packs all of them equally into 4 crates. How many apples go in each crate?",
+          "answer": "1,818",
+          "wrong": [
+            {
+              "option": "978",
+              "text": "Add both amounts first. 3,914 + 3,358 = 7,272; 7,272 ÷ 4 = 1,818."
+            },
+            {
+              "option": "1,010",
+              "text": "Regroup what is left over in each place. 3,914 + 3,358 = 7,272; 7,272 ÷ 4 = 1,818."
+            },
+            {
+              "option": "1,817",
+              "text": "That is 1 too little. 3,914 + 3,358 = 7,272; 7,272 ÷ 4 = 1,818."
+            }
+          ],
+          "right": "1,818. 3,914 + 3,358 = 7,272; 7,272 ÷ 4 = 1,818.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

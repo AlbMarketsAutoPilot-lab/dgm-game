@@ -1,0 +1,152 @@
+{
+  "id": "g4-5.6.1",
+  "number": "5.6.1",
+  "name": "Divide using partial quotients with remainders",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial quotients with remainders",
+      "text": "Take away groups of the divisor in big steps: hundreds of groups, tens of groups, then ones. Write how many groups each step takes. Stop when what is left is less than the divisor: that is the remainder. Add the groups to find the quotient. Check: the divisor times the quotient, plus the remainder, is the dividend."
+    },
+    {
+      "heading": "Example",
+      "text": "999 ÷ 2: 400 groups use 800, 199 left; 90 groups use 180, 19 left; 9 groups use 18, 1 left: 499 R 1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 876 ÷ 9, first take away 90 groups of 9, which is 810. How much is left?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "867",
+              "text": "90 groups of 9 are 810, not 9. 876 − 810 = 66."
+            },
+            {
+              "option": "1,686",
+              "text": "Take away; do not add. 876 − 810 = 66."
+            },
+            {
+              "option": "810",
+              "text": "810 is what is taken away. 876 − 810 = 66."
+            }
+          ],
+          "right": "66. 876 − 810 = 66.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "542 ÷ 7: 70 groups of 7 make 490, and 52 is left. How many more groups of 7 are in 52?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 too little. 7 × 7 = 49, and 52 − 49 = 3 is less than 7: 7 more groups."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. 7 × 7 = 49, and 52 − 49 = 3 is less than 7: 7 more groups."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too little. 7 × 7 = 49, and 52 − 49 = 3 is less than 7: 7 more groups."
+            }
+          ],
+          "right": "7. 7 × 7 = 49, and 52 − 49 = 3 is less than 7: 7 more groups.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use partial quotients to find 508 ÷ 9.",
+          "answer": "56 R 4",
+          "wrong": [
+            {
+              "option": "50 R 58",
+              "text": "58 still holds more groups of 9: keep going. 508 − 450 = 58 (50 groups of 9), 58 − 54 = 4 (6 groups of 9); 50 + 6 = 56. 4 is left: 56 R 4."
+            },
+            {
+              "option": "55 R 13",
+              "text": "The remainder 13 is not less than 9: one more group fits. 508 − 450 = 58 (50 groups of 9), 58 − 54 = 4 (6 groups of 9); 50 + 6 = 56. 4 is left: 56 R 4."
+            },
+            {
+              "option": "57 R 4",
+              "text": "57 groups of 9 make 513, more than 508. 508 − 450 = 58 (50 groups of 9), 58 − 54 = 4 (6 groups of 9); 50 + 6 = 56. 4 is left: 56 R 4."
+            }
+          ],
+          "right": "56 R 4. 508 − 450 = 58 (50 groups of 9), 58 − 54 = 4 (6 groups of 9); 50 + 6 = 56. 4 is left: 56 R 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the remainder of 157 ÷ 3?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is 1 too little. 3 × 52 = 156 and 157 − 156 = 1, less than 3: 52 R 1."
+            },
+            {
+              "option": "52",
+              "text": "52 is the quotient. 3 × 52 = 156 and 157 − 156 = 1, less than 3: 52 R 1."
+            },
+            {
+              "option": "4",
+              "text": "A remainder of 4 is not less than 3. 3 × 52 = 156 and 157 − 156 = 1, less than 3: 52 R 1."
+            }
+          ],
+          "right": "1. 3 × 52 = 156 and 157 − 156 = 1, less than 3: 52 R 1.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation checks 237 ÷ 4 = 59 R 1?",
+          "answer": "4 × 59 + 1 = 237",
+          "wrong": [
+            {
+              "option": "4 × 59 = 237",
+              "text": "4 × 59 is 236: add the remainder. Multiply the quotient by the divisor, then add the remainder: 4 × 59 = 236, and 236 + 1 = 237."
+            },
+            {
+              "option": "4 × 59 − 1 = 237",
+              "text": "The remainder is added, not taken away. Multiply the quotient by the divisor, then add the remainder: 4 × 59 = 236, and 236 + 1 = 237."
+            },
+            {
+              "option": "4 × 60 = 237",
+              "text": "The remainder is added after multiplying. Multiply the quotient by the divisor, then add the remainder: 4 × 59 = 236, and 236 + 1 = 237."
+            }
+          ],
+          "right": "4 × 59 + 1 = 237. Multiply the quotient by the divisor, then add the remainder: 4 × 59 = 236, and 236 + 1 = 237."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use partial quotients to find 773 ÷ 3.",
+          "answer": "257 R 2",
+          "wrong": [
+            {
+              "option": "200 R 173",
+              "text": "173 still holds more groups of 3: keep going. 773 − 600 = 173 (200 groups of 3), 173 − 150 = 23 (50 groups of 3), 23 − 21 = 2 (7 groups of 3); 200 + 50 + 7 = 257. 2 is left: 257 R 2."
+            },
+            {
+              "option": "256 R 5",
+              "text": "The remainder 5 is not less than 3: one more group fits. 773 − 600 = 173 (200 groups of 3), 173 − 150 = 23 (50 groups of 3), 23 − 21 = 2 (7 groups of 3); 200 + 50 + 7 = 257. 2 is left: 257 R 2."
+            },
+            {
+              "option": "258 R 2",
+              "text": "258 groups of 3 make 774, more than 773. 773 − 600 = 173 (200 groups of 3), 173 − 150 = 23 (50 groups of 3), 23 − 21 = 2 (7 groups of 3); 200 + 50 + 7 = 257. 2 is left: 257 R 2."
+            }
+          ],
+          "right": "257 R 2. 773 − 600 = 173 (200 groups of 3), 173 − 150 = 23 (50 groups of 3), 23 − 21 = 2 (7 groups of 3); 200 + 50 + 7 = 257. 2 is left: 257 R 2."
+        }
+      ]
+    }
+  ]
+}

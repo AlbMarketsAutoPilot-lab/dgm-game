@@ -5,7 +5,9 @@
 // - turn: a circle cut into `n` equal parts, `k` of them shaded from the right, turning up (an angle as a part of a
 //   whole turn), with the angle's arc;
 // - amodel: an area model, a rectangle split into parts as wide as the numbers on top (`top`), as tall as the number at
-//   the side, each part's product written inside or a question mark.
+//   the side, each part's product written inside or a question mark;
+// - darray (Grade 4 Topic 5): an array of dots, `rows` rows of `cols`, the columns in tens with a small gap after each ten;
+//   `split`: the tens part and the ones part in two colors with a dashed line between them.
 // The game's own style: paper card, purple ink outline, soft festival colors; wide and low for small and sideways screens.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -122,3 +124,19 @@ export function amodel(top: number[], side: number, show: (number | null)[], o: 
   return svg(W, H, `An area model ${tops.join(" + ")} wide and ${o.askSide ? "a question mark" : side} tall; ${inside}.`, s);
 }
 
+
+/** An array of dots for division (Grade 4 Topic 5): `rows` equal rows of `cols` dots, a small gap after every ten
+ * columns so the tens can be counted; `split`: the tens part blue and the ones part green, a dashed line between. */
+export function darray(rows: number, cols: number, split = false): string {
+  const cell = 21, gap = 9, x0 = 16, y0 = 14, tensC = cols - (cols % 10), xs = (c: number) => x0 + c * cell + Math.floor(c / 10) * gap + cell / 2;
+  const W = x0 * 2 + cols * cell + Math.floor((cols - 1) / 10) * gap, H = y0 * 2 + rows * cell;
+  let s = card(W, H);
+  if (split && tensC && tensC < cols) {
+    s += `<rect x="${x0 - 5}" y="${y0 - 5}" width="${f2(xs(tensC - 1) + cell / 2 - x0 + 10)}" height="${rows * cell + 10}" rx="8" fill="#a9c6f0" opacity=".55"/>`;
+    s += `<rect x="${f2(xs(tensC) - cell / 2 - 5)}" y="${y0 - 5}" width="${f2(xs(cols - 1) - xs(tensC) + cell + 10)}" height="${rows * cell + 10}" rx="8" fill="#b4dea0" opacity=".7"/>`;
+    const lx = (xs(tensC - 1) + xs(tensC)) / 2;
+    s += `<path d="M${f2(lx)} ${y0 - 8}V${y0 + rows * cell + 8}" stroke="${C.red}" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+  }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) s += `<circle cx="${f2(xs(c))}" cy="${f2(y0 + r * cell + cell / 2)}" r="7" fill="${split && c >= tensC ? C.leaf : C.deep}" stroke="${INK}" stroke-width="1.2"/>`;
+  return svg(W, H, `An array of dots: ${rows} rows of ${cols}${split && tensC && tensC < cols ? `, split into a part ${tensC} wide and a part ${cols - tensC} wide` : ""}.`, s);
+}

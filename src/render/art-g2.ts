@@ -85,21 +85,23 @@ export function barCmp(big: number, small: number, ask_: "big" | "small" | "diff
 
 /** An input/output table: "Rule: add 23" on top (a blank when the rule is to be found), then the In row and the Out row;
  * `ask`: the cell with a red question mark (row and column). `op` "−" (Topic 5): "Rule: subtract 23", and a rule to be
- * found is a blank alone, so the picture does not tell whether to add or take away. */
-export function io(rule: number | undefined, ins: number[], outs: number[], ask?: ["in" | "out", number], op?: "−"): string {
-  const k = ins.length, lw = 64, cw = 60, rh = 48, top = 52, W = lw + k * cw + 24, H = top + 2 * rh + 14, x0 = 12;
-  let s = card(W, H) + `<text x="${x0 + 4}" y="34" font-size="22" font-weight="700" fill="${INK}">Rule:${op && rule === undefined ? "" : op ? ` subtract ${rule}` : ` add ${rule ?? ""}`}</text>`;
-  if (rule === undefined) s += `<path d="M${x0 + (op ? 72 : 118)} 38h44" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+ * found is a blank alone, so the picture does not tell whether to add or take away. `op` "÷" (Grade 4 Topic 5): "Rule:
+ * divide by 6" (a blank after "divide by" when the rule is to be found), numbers with commas, cells as wide as they need. */
+export function io(rule: number | undefined, ins: number[], outs: number[], ask?: ["in" | "out", number], op?: "−" | "÷"): string {
+  const dv = op === "÷", say = (v: number) => (dv ? v.toLocaleString("en-US") : String(v));
+  const k = ins.length, lw = 64, cw = dv ? Math.max(60, 15 * Math.max(...[...ins, ...outs].map((v) => say(v).length)) + 18) : 60, rh = 48, top = 52, W = lw + k * cw + 24, H = top + 2 * rh + 14, x0 = 12;
+  let s = card(W, H) + `<text x="${x0 + 4}" y="34" font-size="22" font-weight="700" fill="${INK}">Rule:${dv ? ` divide by ${rule ?? ""}` : op && rule === undefined ? "" : op ? ` subtract ${rule}` : ` add ${rule ?? ""}`}</text>`;
+  if (rule === undefined) s += `<path d="M${x0 + (dv ? 142 : op ? 72 : 118)} 38h44" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
   (["in", "out"] as const).forEach((row, r) => {
     const y = top + r * rh, l = row === "in" ? ins : outs;
     s += `<rect x="${x0}" y="${y}" width="${lw}" height="${rh}" fill="#efe2c4" ${S2}/>` + num(x0 + lw / 2, y + rh / 2 + 8, row === "in" ? "In" : "Out", 21);
     l.forEach((v, c) => {
       const cx = x0 + lw + c * cw;
-      s += `<rect x="${cx}" y="${y}" width="${cw}" height="${rh}" fill="${FILL[r]}55" ${S2}/>` + (ask && ask[0] === row && ask[1] === c ? ask_(cx + cw / 2, y + rh / 2) : num(cx + cw / 2, y + rh / 2 + 9, v, 25));
+      s += `<rect x="${cx}" y="${y}" width="${cw}" height="${rh}" fill="${FILL[r]}55" ${S2}/>` + (ask && ask[0] === row && ask[1] === c ? ask_(cx + cw / 2, y + rh / 2) : num(cx + cw / 2, y + rh / 2 + 9, say(v), 25));
     });
   });
-  const said = ins.map((v, c) => `in ${ask && ask[0] === "in" && ask[1] === c ? "a question mark" : v}, out ${ask && ask[0] === "out" && ask[1] === c ? "a question mark" : outs[c]}`).join("; ");
-  return svg(W, H, `An input and output table, the rule: ${op ? (rule === undefined ? "not shown" : `subtract ${rule}`) : `add ${rule ?? "an unknown number"}`}; ${said}.`, s);
+  const said = ins.map((v, c) => `in ${ask && ask[0] === "in" && ask[1] === c ? "a question mark" : say(v)}, out ${ask && ask[0] === "out" && ask[1] === c ? "a question mark" : say(outs[c])}`).join("; ");
+  return svg(W, H, `An input and output table, the rule: ${dv ? `divide by ${rule ?? "an unknown number"}` : op ? (rule === undefined ? "not shown" : `subtract ${rule}`) : `add ${rule ?? "an unknown number"}`}; ${said}.`, s);
 }
 
 /** A column addition (Topic 4): the numbers one under another, tens under tens and ones under ones (T and O on top, H

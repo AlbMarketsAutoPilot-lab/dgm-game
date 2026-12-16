@@ -1,0 +1,236 @@
+{
+  "id": "g4-5.5.2",
+  "number": "5.5.2",
+  "name": "Divide 2-digit numbers by 1-digit numbers using area models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models for division",
+      "text": "An area model shows a division as a rectangle. The divisor is the height at the side. The dividend is split into parts that are easy to divide, written inside. The number on top of each part is that part divided by the divisor. Add the numbers on top to find the quotient. A part inside is its top times the side; the dividend is all the parts added."
+    },
+    {
+      "heading": "Example",
+      "text": "98 ÷ 2: side 2; parts 80 and 18 inside; tops 40 and 9; quotient 49."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 84 ÷ 7. What number goes where the question mark is on top?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "14 is the part inside, not the number on top. The part under the question mark is 14 and the side is 7: 14 ÷ 7 = 2."
+            },
+            {
+              "option": "7",
+              "text": "Divide by 7; do not subtract. The part under the question mark is 14 and the side is 7: 14 ÷ 7 = 2."
+            },
+            {
+              "option": "12",
+              "text": "12 is the whole quotient. The part under the question mark is 14 and the side is 7: 14 ÷ 7 = 2."
+            }
+          ],
+          "right": "2. The part under the question mark is 14 and the side is 7: 14 ÷ 7 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              2
+            ],
+            "side": 7,
+            "show": [
+              70,
+              14
+            ],
+            "wide": true,
+            "askTop": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 96 ÷ 6. What number goes in the part with the question mark?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Multiply the top by the side; do not add. The part is 6 wide and 6 tall: 6 × 6 = 36."
+            },
+            {
+              "option": "6",
+              "text": "6 is the number on top. The part is 6 wide and 6 tall: 6 × 6 = 36."
+            },
+            {
+              "option": "360",
+              "text": "That is one zero too many. The part is 6 wide and 6 tall: 6 × 6 = 36."
+            }
+          ],
+          "right": "36. The part is 6 wide and 6 tall: 6 × 6 = 36.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              6
+            ],
+            "side": 6,
+            "show": [
+              60,
+              null
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area model shows 76 ÷ 4. What number goes where the question mark is on top?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is 10 too little. The part under the question mark is 40 and the side is 4: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "40",
+              "text": "40 is the part inside, not the number on top. The part under the question mark is 40 and the side is 4: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "36",
+              "text": "Divide by 4; do not subtract. The part under the question mark is 40 and the side is 4: 40 ÷ 4 = 10."
+            }
+          ],
+          "right": "10. The part under the question mark is 40 and the side is 4: 40 ÷ 4 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              9
+            ],
+            "side": 4,
+            "show": [
+              40,
+              36
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division does this area model show?",
+          "answer": "96 ÷ 8 = 12",
+          "wrong": [
+            {
+              "option": "96 ÷ 8 = 10",
+              "text": "10 is only the first number on top. 80 ÷ 8 = 10, 16 ÷ 8 = 2; 10 + 2 = 12, so 96 ÷ 8 = 12."
+            },
+            {
+              "option": "80 ÷ 8 = 10",
+              "text": "That is only the first part. 80 ÷ 8 = 10, 16 ÷ 8 = 2; 10 + 2 = 12, so 96 ÷ 8 = 12."
+            },
+            {
+              "option": "96 ÷ 8 = 3",
+              "text": "The tops are 10 and 2, not single digits. 80 ÷ 8 = 10, 16 ÷ 8 = 2; 10 + 2 = 12, so 96 ÷ 8 = 12."
+            }
+          ],
+          "right": "96 ÷ 8 = 12. 80 ÷ 8 = 10, 16 ÷ 8 = 2; 10 + 2 = 12, so 96 ÷ 8 = 12.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              2
+            ],
+            "side": 8,
+            "show": [
+              80,
+              16
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area model shows a division. What number goes where the question mark is at the side?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. 60 is 10 times the side: 60 ÷ 10 = 6."
+            },
+            {
+              "option": "14",
+              "text": "14 is the quotient, on top. 60 is 10 times the side: 60 ÷ 10 = 6."
+            },
+            {
+              "option": "50",
+              "text": "Divide; do not subtract. 60 is 10 times the side: 60 ÷ 10 = 6."
+            }
+          ],
+          "right": "6. 60 is 10 times the side: 60 ÷ 10 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              4
+            ],
+            "side": 6,
+            "show": [
+              60,
+              24
+            ],
+            "wide": true,
+            "askSide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area model shows 56 ÷ 4. What is the quotient?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The number under the question mark must be found and added too. 40 ÷ 4 = 10, 16 ÷ 4 = 4; 10 + 4 = 14, so 56 ÷ 4 = 14."
+            },
+            {
+              "option": "13",
+              "text": "That is 1 too little. 40 ÷ 4 = 10, 16 ÷ 4 = 4; 10 + 4 = 14, so 56 ÷ 4 = 14."
+            },
+            {
+              "option": "12",
+              "text": "That is 2 too little. 40 ÷ 4 = 10, 16 ÷ 4 = 4; 10 + 4 = 14, so 56 ÷ 4 = 14."
+            }
+          ],
+          "right": "14. 40 ÷ 4 = 10, 16 ÷ 4 = 4; 10 + 4 = 14, so 56 ÷ 4 = 14.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              10,
+              4
+            ],
+            "side": 4,
+            "show": [
+              40,
+              16
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        }
+      ]
+    }
+  ]
+}

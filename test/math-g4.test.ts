@@ -490,12 +490,163 @@ function checkT4(q: Question): boolean | null {
   return null;
 }
 
+const ev5 = (e: string): number => { const s = e.replace(/,/g, "").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-"); expect(/^[\d\s+\-*/()]+$/.test(s), e).toBe(true); return Function(`return (${s});`)() as number; };
+const divR = (n: number, d: number) => `${fmt(Math.floor(n / d))} R ${n % d}`;
+/** "a = b", or "a ÷ b = q R r" with r less than b. */
+const eq5 = (s: string): boolean => {
+  const [l, r, ...x] = s.split(" = "); if (x.length || r === undefined) return false;
+  const m = /^([\d,]+) R (\d+)$/.exec(r);
+  if (m) { const [a, b, ...y] = l.split(" ÷ "); return !y.length && b !== undefined && isNum(a) && /^\d+$/.test(b) && N(a) === N(b) * N(m[1]) + N(m[2]) && N(m[2]) < N(b); }
+  return Math.abs(ev5(l) - ev5(r)) < 1e-9;
+};
+/** The estimate with compatible numbers: the dividend to the nearest multiple of the divisor times 10 (3 digits) or 100 (4 digits). */
+const est5 = (n: number, d: number) => { const s = n >= 1000 ? 100 : 10, c = round(n, d * s); expect(Math.abs(n - c) * 2 < d * s, `${n} ÷ ${d}: one nearest compatible number`).toBe(true); return c; };
+const MORE5 = (n: number, c: number) => (n < c ? "Less: the dividend was made larger" : "More: the dividend was made smaller");
+const PLACE5 = ["ones", "tens", "hundreds", "thousands"];
+function checkT5(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const ex = (a: string, d: string) => { expect(N(a) % N(d), Q).toBe(0); return is(N(a) / N(d)); };
+  const up = (a: string, d: string) => { expect(N(a) % N(d), Q).not.toBe(0); return is(Math.ceil(N(a) / N(d))); };
+  const down = (a: string, d: string) => { expect(N(a) % N(d), Q).not.toBe(0); return is(Math.floor(N(a) / N(d))); };
+  const left = (a: string, d: string) => { expect(N(a) % N(d), Q).not.toBe(0); return is(N(a) % N(d)); };
+  const ans = (a: string, d: string) => (N(a) % N(d) ? exactlyOne((o) => o === divR(N(a), N(d))) : ex(a, d));
+  const es = (a: string, d: string) => is(est5(N(a), N(d)) / N(d));
+  /** A division area model: the quotient's place values on top, the divisor at the side, each part inside its top times the side. */
+  const dm = () => {
+    if (p?.kind !== "amodel" || p.left) throw new Error(`no division area model: ${Q}`);
+    expect(p.wide).toBe(true); p.top.forEach((t) => expect(/^[1-9]0*$/.test(String(t)), Q).toBe(true));
+    p.show.forEach((v, i) => { if (v !== null) expect(v, Q).toBe(p.top[i] * p.side); });
+    return { m: p, q: p.top.reduce((a, b) => a + b, 0), n: p.top.reduce((a, b) => a + b, 0) * p.side };
+  };
+  const da = (split: boolean) => { if (p?.kind !== "darray") throw new Error(`no array: ${Q}`); expect(!!p.split, Q).toBe(split); expect(p.cols % 10, Q).not.toBe(0); return p; };
+  const tb = (rule: boolean) => {
+    if (p?.kind !== "io" || p.op !== "÷") throw new Error(`no division table: ${Q}`);
+    expect(p.rule === undefined, Q).toBe(!rule); const d = p.ins[0] / p.outs[0];
+    p.ins.forEach((v, i) => expect(v, Q).toBe(p.outs[i] * d)); return { t: p, d };
+  };
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- patterns and zeros ----
+    [/^Use the fact ([\d,]+) ÷ (\d+) = (\d+)\. What is ([\d,]+) ÷ \2\?$/, ([a, d, f, n]) => { expect(eq5(`${a} ÷ ${d} = ${f}`)).toBe(true); return ex(n, d); }],
+    [/^((?:[\d,]+ ÷ \d+ = [\d,]+, )+[\d,]+ ÷ \d+ = [\d,]+)\. What is ([\d,]+) ÷ (\d+)\?$/, ([l, n, d]) => { l.split(", ").forEach((s) => expect(eq5(s), s).toBe(true)); return ex(n, d); }],
+    [/^Which division has the quotient ([\d,]+)\?$/, ([n]) => exactlyOne((o) => ev5(o) === N(n))],
+    [/^Find ([\d,]+) ÷ (\d+)\.$/, ([a, d]) => ans(a, d)],
+    [/^([\d,]+) ÷ (\d+) is ([\d,]+) (tens|hundreds) ÷ \2\. How many \4 is the quotient\?$/, ([a, d, k, u]) => { const s = u === "tens" ? 10 : 100; expect(N(k) * s).toBe(N(a)); return ex(k, d); }],
+    [/^\w+ says ([\d,]+) ÷ (\d+) = ([\d,]+)\. What is the right quotient\?$/, ([a, d, c]) => { expect(N(c) * N(d)).not.toBe(N(a)); return ex(a, d); }],
+    [/^How much greater is (.+) than (.+)\?$/, ([a, b]) => is(ev5(a) - ev5(b))],
+    [/^A school shares ([\d,]+) sheets of paper equally among (\d+) classes\. How many sheets does each class get\?$/, ([a, d]) => ex(a, d)],
+    [/^A farm packs ([\d,]+) eggs equally into (\d+) trucks\. How many eggs go in each truck\?$/, ([a, d]) => ex(a, d)],
+    [/^A zoo has ([\d,]+) visitors in (\d+) days, the same number each day\. How many visitors come each day\?$/, ([a, d]) => ex(a, d)],
+    [/^A printer has ([\d,]+) stickers\. It puts (\d+) stickers on each sheet\. How many sheets does it fill\?$/, ([a, d]) => ex(a, d)],
+    [/^A team sells ([\d,]+) raffle tickets in packs of (\d+)\. How many packs does it sell\?$/, ([a, d]) => ex(a, d)],
+    [/^A garden center plants ([\d,]+) seeds, (\d+) in each pot\. How many pots does it fill\?$/, ([a, d]) => ex(a, d)],
+    [/^A city library has ([\d,]+) books\. That is (\d+) times as many books as a school library has\. How many books does the school library have\?$/, ([a, d]) => ex(a, d)],
+    [/^A zoo has ([\d,]+) visitors in (\d+) days, the same number each day\. How many visitors come in (\d+) days\?$/, ([a, d, k]) => { expect(N(a) % N(d)).toBe(0); return is((N(a) / N(d)) * N(k)); }],
+    // ---- estimates ----
+    [/^Use compatible numbers to estimate ([\d,]+) ÷ (\d+)\. What is the estimate\?$/, ([a, d]) => es(a, d)],
+    [/^About how much is ([\d,]+) ÷ (\d+)\? Choose the closest estimate\.$/, ([a, d]) => es(a, d)],
+    [/^Which compatible numbers give the best estimate for ([\d,]+) ÷ (\d+)\?$/, ([a, d]) => exactlyOne((o) => o === `${fmt(est5(N(a), N(d)))} ÷ ${d}`)],
+    [/^([\d,]+) ÷ (\d+) is between which two numbers\?$/, ([a, d]) => { const s = N(a) >= 1000 ? 100 : 10, v = N(a) / N(d); return exactlyOne((o) => { const [x, y] = o.split(" and ").map(N); return x < v && v < y && y - x === s && x % s === 0; }); }],
+    [/^\w+ estimates ([\d,]+) ÷ (\d+) with ([\d,]+) ÷ \2 = ([\d,]+)\. Is the exact quotient more or less than \4\?$/, ([a, d, c, e]) => { expect(N(c)).toBe(est5(N(a), N(d))); expect(N(e) * N(d)).toBe(N(c)); return exactlyOne((o) => o === MORE5(N(a), N(c))); }],
+    [/^How many digits does the quotient ([\d,]+) ÷ (\d+) have\?$/, ([a, d]) => exactlyOne((o) => o === `${String(Math.floor(N(a) / N(d))).length} digits`)],
+    [/^A school has ([\d,]+) books to share equally among (\d+) classrooms\. About how many books will each classroom get\?$/, ([a, d]) => es(a, d)],
+    [/^A farm packs ([\d,]+) apples equally into (\d+) trucks\. About how many apples are in each truck\?$/, ([a, d]) => es(a, d)],
+    [/^A bakery makes ([\d,]+) cookies in (\d+) days, about the same number each day\. About how many cookies does it make each day\?$/, ([a, d]) => es(a, d)],
+    [/^A theater sells ([\d,]+) tickets for (\d+) shows, about the same number for each show\. About how many tickets are sold for each show\?$/, ([a, d]) => es(a, d)],
+    [/^A toy factory puts (\d+) toys in each box\. About how many boxes does it need for ([\d,]+) toys\?$/, ([d, a]) => es(a, d)],
+    [/^A school shares ([\d,]+) pencils equally among (\d+) classes\. \w+ says each class gets about ([\d,]+) pencils\. Use an estimate: is that reasonable\?$/, ([a, d, x]) => {
+      const E = est5(N(a), N(d)) / N(d), ok = Math.abs(N(x) - E) * 2 <= E; if (ok) expect(N(x)).toBe(Math.floor(N(a) / N(d))); else expect(Math.abs(N(x) - E) > E / 2 * 1.5, Q).toBe(true);
+      return exactlyOne((o) => o === `${ok ? "Yes" : "No"}: the estimate is ${fmt(E)}`);
+    }],
+    [/^A farm packs ([\d,]+) apples equally into (\d+) trucks\. \w+ estimates ([\d,]+) ÷ \2 = ([\d,]+)\. Is the exact number in each truck more or less than \4\?$/, ([a, d, c, e]) => { expect(N(c)).toBe(est5(N(a), N(d))); expect(N(e) * N(d)).toBe(N(c)); return exactlyOne((o) => o === MORE5(N(a), N(c))); }],
+    // ---- remainders ----
+    [/^(\d+) is between which two multiples of (\d+)\?$/, ([a, d]) => { expect(N(a) % N(d)).not.toBe(0); return exactlyOne((o) => { const [x, y] = o.split(" and ").map(N); return x % N(d) === 0 && y - x === N(d) && x < N(a) && N(a) < y; }); }],
+    [/^When a number is divided by (\d+), what is the greatest remainder it can have\?$/, ([d]) => is(N(d) - 1)],
+    [/^Which division has the quotient (\d+) and the remainder (\d+)\?$/, ([k, r]) => exactlyOne((o) => { const [a, b] = o.split(" ÷ ").map(N); return Math.floor(a / b) === N(k) && a % b === N(r); })],
+    [/^\w+ found ([\d,]+) ÷ (\d+) = ([\d,]+) R (\d+)\. What is the right answer\?$/, ([a, d, c, r]) => { expect(`${c} R ${r}`).not.toBe(divR(N(a), N(d))); return exactlyOne((o) => o === divR(N(a), N(d))); }],
+    [/^Which division has the greatest remainder\?$/, () => { const rs = opts.map((o) => { const [a, b] = o.split(" ÷ ").map(N); return a % b; }); expect(new Set(rs).size).toBe(4); return exactlyOne((o) => { const [a, b] = o.split(" ÷ ").map(N); return a % b === Math.max(...rs); }); }],
+    [/^(\d+) students go to a museum\. Each car holds (\d+) students\. How many cars are needed so every student has a seat\?$/, ([a, d]) => up(a, d)],
+    [/^A coach has (\d+) tennis balls\. Each can holds (\d+) balls\. How many cans are needed to hold all the balls\?$/, ([a, d]) => up(a, d)],
+    [/^A florist has (\d+) roses and makes bunches of (\d+) roses\. How many full bunches can the florist make\?$/, ([a, d]) => down(a, d)],
+    [/^A class has (\d+) stickers and gives (\d+) stickers to each student\. How many students get \2 stickers\?$/, ([a, d]) => down(a, d)],
+    [/^A farmer packs (\d+) eggs in cartons of (\d+), filling as many cartons as possible\. How many eggs are left over\?$/, ([a, d]) => left(a, d)],
+    [/^(\d+) chairs are set out in rows of (\d+), as many full rows as possible\. How many chairs are in the last row, which is not full\?$/, ([a, d]) => left(a, d)],
+    [/^A baker has (\d+) muffins and fills boxes of (\d+)\. How many more muffins are needed to fill one more box\?$/, ([a, d]) => { expect(N(a) % N(d)).not.toBe(0); return is(N(d) - (N(a) % N(d))); }],
+    ...([["up", /^(\d+) hikers cross a river in boats that carry (\d+) hikers each\. \1 ÷ \2 = (.+)\. How many boat trips are needed for everyone\?$/], ["down", /^A gardener has (\d+) seeds and plants (\d+) in each pot\. \1 ÷ \2 = (.+)\. How many pots get \2 seeds\?$/],
+      ["rem", /^A library puts (\d+) books on shelves, (\d+) on each shelf, filling as many shelves as possible\. \1 ÷ \2 = (.+)\. How many books are on the shelf that is not full\?$/], ["down", /^(\d+) stickers are shared equally among (\d+) friends, as many as possible each\. \1 ÷ \2 = (.+)\. How many stickers does each friend get\?$/]] as const)
+      .map(([k, re]): [RegExp, (m: string[]) => boolean] => [re, ([a, d, e]) => {
+        expect(e).toBe(divR(N(a), N(d))); const k5 = Math.floor(N(a) / N(d)), r5 = N(a) % N(d); expect(r5, Q).toBeGreaterThan(1);
+        return exactlyOne((o) => o === (k === "up" ? `${k5 + 1}: add 1 to the quotient` : k === "down" ? `${k5}: the quotient` : `${r5}: the remainder`));
+      }]),
+    // ---- partial quotients, area models ----
+    [/^To find ([\d,]+) ÷ (\d+), first take away (\d+) groups of \2, which is ([\d,]+)\. How much is left\?$/, ([a, d, k, t]) => { expect(N(k) * N(d)).toBe(N(t)); expect(N(t)).toBeLessThan(N(a)); return is(N(a) - N(t)); }],
+    [/^([\d,]+) ÷ (\d+): (\d+) groups of \2 make ([\d,]+), and (\d+) is left\. How many more groups of \2 are in \5\?$/, ([a, d, k, t, l]) => { expect(N(k) * N(d)).toBe(N(t)); expect(N(a) - N(t)).toBe(N(l)); return is(Math.floor(N(l) / N(d))); }],
+    [/^Use partial quotients to find ([\d,]+) ÷ (\d+)\.$/, ([a, d]) => ans(a, d)],
+    [/^Which partial quotients give (\d+) ÷ (\d+)\?$/, ([a, d]) => exactlyOne((o) => o.split(" + ").map(N).reduce((x, y) => x + y, 0) * N(d) === N(a))],
+    [/^\w+ took away (\d+) groups of (\d+) from (\d+) and stopped with (\d+) left\. What is \3 ÷ \2\?$/, ([k, d, a, l]) => { expect(N(a) - N(k) * N(d)).toBe(N(l)); return ex(a, d); }],
+    [/^What is the remainder of ([\d,]+) ÷ (\d+)\?$/, ([a, d]) => left(a, d)],
+    [/^Which equation checks ([\d,]+) ÷ (\d+) = (\d+) R (\d+)\?$/, ([a, d, k, r]) => { expect(eq5(`${a} ÷ ${d} = ${k} R ${r}`)).toBe(true); return exactlyOne((o) => eq5(o)); }],
+    [/^The area model shows ([\d,]+) ÷ (\d+)\. What number goes where the question mark is on top\?$/, ([a, d]) => { const { m, n } = dm(); expect([n, m.side]).toEqual([N(a), N(d)]); const j = m.askTop!; expect(m.show[j]).not.toBeNull(); return is(m.show[j]! / m.side); }],
+    [/^The area model shows ([\d,]+) ÷ (\d+)\. What number goes in the part with the question mark\?$/, ([a, d]) => { const { m, n } = dm(); expect([n, m.side]).toEqual([N(a), N(d)]); expect(m.show.filter((v) => v === null).length).toBe(1); return is(m.top[m.show.indexOf(null)] * m.side); }],
+    [/^The area model shows ([\d,]+) ÷ (\d+)\. What is the quotient\?$/, ([a, d]) => { const { m, n } = dm(); expect([n, m.side]).toEqual([N(a), N(d)]); expect(m.askTop).toBeDefined(); expect(m.show.every((v) => v !== null)).toBe(true); return ex(a, d); }],
+    [/^The area model shows a division\. What number goes where the question mark is at the side\?$/, () => { const { m } = dm(); expect(m.askSide).toBe(true); return is(m.show[0]! / m.top[0]); }],
+    [/^This area model shows a division by (\d+)\. What is the dividend\?$/, ([d]) => { const { m } = dm(); expect(m.side).toBe(N(d)); return is(m.show.reduce((x, y) => x! + y!, 0)!); }],
+    [/^Which division does this area model show\?$/, () => { const { m } = dm(); expect(m.show.every((v) => v !== null)).toBe(true); const s = m.show.reduce((x, y) => x! + y!, 0)!; return exactlyOne((o) => o === `${fmt(s)} ÷ ${m.side} = ${fmt(s / m.side)}` && s / m.side === m.top.reduce((x, y) => x + y, 0)); }],
+    // ---- arrays ----
+    [/^(.+) tells how many dots are in each row of this array\. What number goes in the blank\?$/, ([e]) => { const a = da(false); expect(e.split("___").length).toBe(2); return exactlyOne((o) => e.replace("___", o) === `${a.rows * a.cols} ÷ ${a.rows} = ${a.cols}`); }],
+    [/^Which division sentence tells how many (rows this array has|dots are in each row of this array)\?$/, ([w]) => { const a = da(false), T = a.rows * a.cols; return exactlyOne((o) => o === (w.startsWith("rows") ? `${T} ÷ ${a.cols} = ${a.rows}` : `${T} ÷ ${a.rows} = ${a.cols}`)); }],
+    [/^This array shows (\d+) ÷ (\d+), split into a tens part and a ones part\. (.+)$/, ([t, d, w]) => {
+      const a = da(true); expect([a.rows * a.cols, a.rows]).toEqual([N(t), N(d)]); const tn = tn4(a.cols), on = on4(a.cols);
+      if (w === "How many dots are in the tens part?") return is(a.rows * tn);
+      if (w === "How many dots are in the ones part?") return is(a.rows * on);
+      if (w === "How many dots are in each row of the ones part?") return is(on);
+      expect(w).toBe(`What is ${t} ÷ ${d}?`); return ex(t, d);
+    }],
+    [/^Which way of splitting (\d+) ÷ (\d+) matches this array\?$/, ([t, d]) => { const a = da(true); expect([a.rows * a.cols, a.rows]).toEqual([N(t), N(d)]); return exactlyOne((o) => o === `(${a.rows * tn4(a.cols)} ÷ ${a.rows}) + (${a.rows * on4(a.cols)} ÷ ${a.rows})` && ev5(o) === a.cols); }],
+    // ---- sharing, tables, larger numbers ----
+    [/^(\d+) is (\d+) tens and (\d) ones\. To find \1 ÷ (\d+), first share the \2 tens equally among \4 groups\. How many tens does each group get\?$/, ([a, t, o, d]) => { expect(N(t) * 10 + N(o)).toBe(N(a)); return is(Math.floor(N(t) / N(d))); }],
+    [/^\w+ found ([\d,]+) ÷ (\d+) = ([\d,]+)\. Check with multiplication\. What is the right quotient\?$/, ([a, d, c]) => { expect(N(c) * N(d)).not.toBe(N(a)); return ex(a, d); }],
+    [/^A school shares ([\d,]+) crayons equally among (\d+) tables\. How many crayons does each table get\?$/, ([a, d]) => ex(a, d)],
+    [/^A park has ([\d,]+) trees in (\d+) equal rows\. How many trees are in each row\?$/, ([a, d]) => ex(a, d)],
+    [/^A bakery packs ([\d,]+) rolls in bags of (\d+)\. How many bags does it fill\?$/, ([a, d]) => ex(a, d)],
+    [/^A coach puts ([\d,]+) cones in stacks of (\d+)\. How many stacks are there\?$/, ([a, d]) => ex(a, d)],
+    [/^A city plants ([\d,]+) trees equally in (\d+) parks\. How many trees does each park get\?$/, ([a, d]) => ex(a, d)],
+    [/^A museum shares ([\d,]+) postcards equally among (\d+) gift shops\. How many postcards does each shop get\?$/, ([a, d]) => ex(a, d)],
+    [/^A factory packs ([\d,]+) toy cars in boxes of (\d+)\. How many boxes does it fill\?$/, ([a, d]) => ex(a, d)],
+    [/^A farm puts ([\d,]+) strawberries in baskets of (\d+)\. How many baskets does it fill\?$/, ([a, d]) => ex(a, d)],
+    [/^(\w+) has ([\d,]+) cards\. That is (\d+) times as many cards as (\w+) has\. How many cards does \4 have\?$/, ([, a, d]) => ex(a, d)],
+    [/^A stadium has ([\d,]+) seats\. That is (\d+) times as many seats as a school gym has\. How many seats does the gym have\?$/, ([a, d]) => ex(a, d)],
+    [/^A teacher has (\d+) pencils and buys (\d+) more\. The teacher shares all of them equally among (\d+) tables\. How many pencils does each table get\?$/, ([a, b, d]) => ex(fmt(N(a) + N(b)), d)],
+    [/^A farm picks ([\d,]+) apples in the morning and ([\d,]+) apples in the afternoon\. It packs all of them equally into (\d+) crates\. How many apples go in each crate\?$/, ([a, b, d]) => ex(fmt(N(a) + N(b)), d)],
+    [/^([\d,]+) stickers are shared equally among (\d+) players, as many as possible each\. How many stickers are left over\?$/, ([a, d]) => left(a, d)],
+    [/^A printer prints ([\d,]+) flyers and bundles them in stacks of (\d+), as many full stacks as possible\. How many flyers are left over\?$/, ([a, d]) => left(a, d)],
+    [/^([\d,]+) people take a boat tour\. Each boat carries (\d+) people\. How many boat trips are needed to take everyone\?$/, ([a, d]) => up(a, d)],
+    [/^The rule is divide by (\d+)\. What number goes where the question mark is in the (Out|In) row\?$/, ([d, w]) => { const { t } = tb(true); expect(t.rule).toBe(N(d)); const [row, j] = t.ask!; expect(row).toBe(w.toLowerCase()); return is(row === "out" ? t.ins[j] / N(d) : t.outs[j] * N(d)); }],
+    [/^This table has the rule divide by ___\. What number goes in the blank\?$/, () => { const { t, d } = tb(false); expect(t.ask).toBeUndefined(); return is(d); }],
+    [/^In ([\d,]+) ÷ (\d+), which place does the first digit of the quotient go in\?$/, ([a, d]) => exactlyOne((o) => o === `The ${PLACE5[String(Math.floor(N(a) / N(d))).length - 1]} place`)],
+    [/^What digit goes in the box\? ([\d,]+) ÷ (\d+) = (\d*)□(\d*)$/, ([a, d, x, y]) => exactlyOne((o) => /^\d$/.test(o) && N(`${x}${o}${y}`) * N(d) === N(a))],
+    // ---- multi-step stories with remainders ----
+    [/^A school has (\d+) classes of (\d+) students\. Each van holds (\d+) students\. How many vans are needed to take all the students\?$/, ([k, n, d]) => up(fmt(N(k) * N(n)), d)],
+    [/^A baker makes (\d+) trays of (\d+) cookies\. Each box holds (\d+) cookies\. How many boxes can be filled\?$/, ([k, n, d]) => down(fmt(N(k) * N(n)), d)],
+    [/^A club buys (\d+) boxes of (\d+) pencils\. It gives (\d+) pencils to each member, as many members as possible\. How many pencils are left over\?$/, ([k, n, d]) => left(fmt(N(k) * N(n)), d)],
+    [/^(\d+) players and (\d+) parents go to a game\. Each van holds (\d+) people\. How many vans are needed\?$/, ([a, b, d]) => up(fmt(N(a) + N(b)), d)],
+    [/^A farm collects (\d+) eggs, and (\d+) of them break\. The rest are packed in boxes of (\d+)\. How many boxes are filled\?$/, ([a, b, d]) => down(fmt(N(a) - N(b)), d)],
+    [/^A school has (\d+) classes of (\d+) students\. Each table seats (\d+) students\. All tables are full except the last one\. How many more students could sit at the last table\?$/, ([k, n, d]) => { const T = N(k) * N(n); expect(T % N(d)).not.toBe(0); return is(N(d) - (T % N(d))); }],
+    // ---- a blank in one or more equations (a missing dividend or divisor; a quotient with its remainder) ----
+    [/^(.+)\. What number goes in the blank\?$/, ([s]) => { const g = s.split(/\. |, /); expect(g.filter((x) => x.includes("___")).length, Q).toBe(1); return exactlyOne((o) => isNum(o) && g.every((x) => eq5(x.replace("___", o)))); }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   if (id.startsWith("g4-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
   if (id.startsWith("g4-4.")) { const t4 = checkT4(q); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
+  if (id.startsWith("g4-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
   return false;
 }
 
@@ -535,8 +686,8 @@ describe("Grade 4 chapters", () => {
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer,
       // and no worked result in bold is an answer (numbers compared without commas)
       const text = dc(c.intro.map((p) => p.text).join(" "));
-      // from Topic 3 on, products (×) too
-      const exprs = [...text.matchAll(c.id.startsWith("g4-1.") || c.id.startsWith("g4-2.") ? /(\d+) ([+−]) (\d+)/g : /(\d+) ([+−×]) (\d+)/g)].map((x) => x[0]);
+      // from Topic 3 on, products (×) too; from Topic 5 on, quotients (÷)
+      const exprs = [...text.matchAll(c.id.startsWith("g4-1.") || c.id.startsWith("g4-2.") ? /(\d+) ([+−]) (\d+)/g : /(\d+) ([+−×÷]) (\d+)/g)].map((x) => x[0]);
       const bolds = [...text.matchAll(/\*\*(.+?)\*\*/g)].map((x) => x[1]);
       for (let k = 0; k < RUNS; k++) {
         const qs = c.quiz(rnd), pq = qs.map(plain);

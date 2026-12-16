@@ -1,0 +1,151 @@
+{
+  "id": "g4-5.3.1",
+  "number": "5.3.1",
+  "name": "Estimate quotients",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate greater quotients",
+      "text": "With a 4-digit dividend, use a compatible number in hundreds: a basic fact times 100, the nearest one to the dividend. The estimate tells how big the quotient is. Look at the first digit: if it can be shared by the divisor, the quotient starts in the thousands place; if not, regroup and start in the hundreds place. The quotient is between two compatible quotients."
+    },
+    {
+      "heading": "Example",
+      "text": "9,820 ÷ 2 is about 10,000 ÷ 2 = 5,000. 1,610 ÷ 2: 1 thousand cannot be shared by 2, so start with 16 hundreds: about 800, three digits."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compatible numbers to estimate 4,438 ÷ 5. What is the estimate?",
+          "answer": "900",
+          "wrong": [
+            {
+              "option": "9,000",
+              "text": "That is one zero too many. 4,438 is close to 4,500, which is 45 hundreds; 45 ÷ 5 = 9, so 4,500 ÷ 5 = 900."
+            },
+            {
+              "option": "1,000",
+              "text": "That is 100 too much. 4,438 is close to 4,500, which is 45 hundreds; 45 ÷ 5 = 9, so 4,500 ÷ 5 = 900."
+            },
+            {
+              "option": "1,100",
+              "text": "That is 200 too much. 4,438 is close to 4,500, which is 45 hundreds; 45 ÷ 5 = 9, so 4,500 ÷ 5 = 900."
+            }
+          ],
+          "right": "900. 4,438 is close to 4,500, which is 45 hundreds; 45 ÷ 5 = 9, so 4,500 ÷ 5 = 900.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many digits does the quotient 7,486 ÷ 7 have?",
+          "answer": "4 digits",
+          "wrong": [
+            {
+              "option": "5 digits",
+              "text": "That is one digit too many. 7 thousands can be shared by 7, so the quotient starts in the thousands place: 4 digits."
+            },
+            {
+              "option": "3 digits",
+              "text": "That is one digit too few. 7 thousands can be shared by 7, so the quotient starts in the thousands place: 4 digits."
+            },
+            {
+              "option": "6 digits",
+              "text": "That is two digits too many. 7 thousands can be shared by 7, so the quotient starts in the thousands place: 4 digits."
+            }
+          ],
+          "right": "4 digits. 7 thousands can be shared by 7, so the quotient starts in the thousands place: 4 digits."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which compatible numbers give the best estimate for 1,372 ÷ 5?",
+          "answer": "1,500 ÷ 5",
+          "wrong": [
+            {
+              "option": "1,000 ÷ 5",
+              "text": "1,000 is also easy to divide by 5, but it is farther from 1,372 than 1,500. 1,372 is close to 1,500, which is 15 hundreds; 15 ÷ 5 = 3, so 1,500 ÷ 5 = 300."
+            },
+            {
+              "option": "1,400 ÷ 5",
+              "text": "1,400 is near 1,372, but 14 ÷ 5 is not a basic fact. 1,372 is close to 1,500, which is 15 hundreds; 15 ÷ 5 = 3, so 1,500 ÷ 5 = 300."
+            },
+            {
+              "option": "1,500 ÷ 6",
+              "text": "Keep the divisor 5; change only the dividend. 1,372 is close to 1,500, which is 15 hundreds; 15 ÷ 5 = 3, so 1,500 ÷ 5 = 300."
+            }
+          ],
+          "right": "1,500 ÷ 5. 1,372 is close to 1,500, which is 15 hundreds; 15 ÷ 5 = 3, so 1,500 ÷ 5 = 300."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3,084 ÷ 5 is between which two numbers?",
+          "answer": "600 and 700",
+          "wrong": [
+            {
+              "option": "60 and 70",
+              "text": "3,084 ÷ 5 is not between 60 and 70. 3,000 ÷ 5 = 600 and 3,500 ÷ 5 = 700; 3,084 is between 3,000 and 3,500."
+            },
+            {
+              "option": "6,000 and 7,000",
+              "text": "3,084 ÷ 5 is not between 6,000 and 7,000. 3,000 ÷ 5 = 600 and 3,500 ÷ 5 = 700; 3,084 is between 3,000 and 3,500."
+            },
+            {
+              "option": "700 and 800",
+              "text": "3,084 ÷ 5 is not between 700 and 800. 3,000 ÷ 5 = 600 and 3,500 ÷ 5 = 700; 3,084 is between 3,000 and 3,500."
+            }
+          ],
+          "right": "600 and 700. 3,000 ÷ 5 = 600 and 3,500 ÷ 5 = 700; 3,084 is between 3,000 and 3,500."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam estimates 1,544 ÷ 5 with 1,500 ÷ 5 = 300. Is the exact quotient more or less than 300?",
+          "answer": "More: the dividend was made smaller",
+          "wrong": [
+            {
+              "option": "Less: the dividend was made larger",
+              "text": "Compare 1,544 with 1,500. 1,544 was changed to 1,500, a smaller dividend, so the exact quotient is more than 300."
+            },
+            {
+              "option": "More: the dividend was made larger",
+              "text": "Compare 1,544 with 1,500. 1,544 was changed to 1,500, a smaller dividend, so the exact quotient is more than 300."
+            },
+            {
+              "option": "Less: the dividend was made smaller",
+              "text": "Compare 1,544 with 1,500. 1,544 was changed to 1,500, a smaller dividend, so the exact quotient is more than 300."
+            }
+          ],
+          "right": "More: the dividend was made smaller. 1,544 was changed to 1,500, a smaller dividend, so the exact quotient is more than 300."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "About how much is 2,762 ÷ 9? Choose the closest estimate.",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "3,000",
+              "text": "That is about ten times too much. 2,762 is close to 2,700, which is 27 hundreds; 27 ÷ 9 = 3, so 2,700 ÷ 9 = 300."
+            },
+            {
+              "option": "400",
+              "text": "3,600 is farther from 2,762 than 2,700. 2,762 is close to 2,700, which is 27 hundreds; 27 ÷ 9 = 3, so 2,700 ÷ 9 = 300."
+            },
+            {
+              "option": "500",
+              "text": "That is 200 too much. 2,762 is close to 2,700, which is 27 hundreds; 27 ÷ 9 = 3, so 2,700 ÷ 9 = 300."
+            }
+          ],
+          "right": "300. 2,762 is close to 2,700, which is 27 hundreds; 27 ÷ 9 = 3, so 2,700 ÷ 9 = 300.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

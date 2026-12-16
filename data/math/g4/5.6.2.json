@@ -1,0 +1,245 @@
+{
+  "id": "g4-5.6.2",
+  "number": "5.6.2",
+  "name": "Divide 3-digit numbers by 1-digit numbers using area models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models: 3-digit dividends",
+      "text": "Split the dividend into hundreds, tens and ones that the divisor shares easily. Write each part inside the rectangle and the divisor at the side. Each number on top is a part divided by the divisor. The quotient is the sum of the numbers on top; the dividend is the sum of the parts inside; the side is a part divided by its top."
+    },
+    {
+      "heading": "Example",
+      "text": "998 ÷ 2: parts 800, 180 and 18; tops 400, 90 and 9; quotient 499."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 632 ÷ 2. What number goes in the part with the question mark?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That is one zero too many. The part is 6 wide and 2 tall: 6 × 2 = 12."
+            },
+            {
+              "option": "13",
+              "text": "That is 1 too much. The part is 6 wide and 2 tall: 6 × 2 = 12."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too much. The part is 6 wide and 2 tall: 6 × 2 = 12."
+            }
+          ],
+          "right": "12. The part is 6 wide and 2 tall: 6 × 2 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              300,
+              10,
+              6
+            ],
+            "side": 2,
+            "show": [
+              600,
+              20,
+              null
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 784 ÷ 4. What number goes where the question mark is on top?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. The part under the question mark is 24 and the side is 4: 24 ÷ 4 = 6."
+            },
+            {
+              "option": "24",
+              "text": "24 is the part inside, not the number on top. The part under the question mark is 24 and the side is 4: 24 ÷ 4 = 6."
+            },
+            {
+              "option": "20",
+              "text": "Divide by 4; do not subtract. The part under the question mark is 24 and the side is 4: 24 ÷ 4 = 6."
+            }
+          ],
+          "right": "6. The part under the question mark is 24 and the side is 4: 24 ÷ 4 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              100,
+              90,
+              6
+            ],
+            "side": 4,
+            "show": [
+              400,
+              360,
+              24
+            ],
+            "wide": true,
+            "askTop": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This area model shows a division by 9. What is the dividend?",
+          "answer": "558",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "62 is the quotient. The dividend is the whole area: 540 + 18 = 558."
+            },
+            {
+              "option": "540",
+              "text": "Add every part. The dividend is the whole area: 540 + 18 = 558."
+            },
+            {
+              "option": "557",
+              "text": "That is 1 too little. The dividend is the whole area: 540 + 18 = 558."
+            }
+          ],
+          "right": "558. The dividend is the whole area: 540 + 18 = 558.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              60,
+              2
+            ],
+            "side": 9,
+            "show": [
+              540,
+              18
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division does this area model show?",
+          "answer": "441 ÷ 3 = 147",
+          "wrong": [
+            {
+              "option": "441 ÷ 3 = 100",
+              "text": "100 is only the first number on top. 300 ÷ 3 = 100, 120 ÷ 3 = 40, 21 ÷ 3 = 7; 100 + 40 + 7 = 147, so 441 ÷ 3 = 147."
+            },
+            {
+              "option": "300 ÷ 3 = 100",
+              "text": "That is only the first part. 300 ÷ 3 = 100, 120 ÷ 3 = 40, 21 ÷ 3 = 7; 100 + 40 + 7 = 147, so 441 ÷ 3 = 147."
+            },
+            {
+              "option": "441 ÷ 3 = 12",
+              "text": "The tops are 100 and 40 and 7, not single digits. 300 ÷ 3 = 100, 120 ÷ 3 = 40, 21 ÷ 3 = 7; 100 + 40 + 7 = 147, so 441 ÷ 3 = 147."
+            }
+          ],
+          "right": "441 ÷ 3 = 147. 300 ÷ 3 = 100, 120 ÷ 3 = 40, 21 ÷ 3 = 7; 100 + 40 + 7 = 147, so 441 ÷ 3 = 147.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              100,
+              40,
+              7
+            ],
+            "side": 3,
+            "show": [
+              300,
+              120,
+              21
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area model shows a division. What number goes where the question mark is at the side?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "174",
+              "text": "174 is the quotient, on top. 300 is 100 times the side: 300 ÷ 100 = 3."
+            },
+            {
+              "option": "200",
+              "text": "Divide; do not subtract. 300 is 100 times the side: 300 ÷ 100 = 3."
+            },
+            {
+              "option": "4",
+              "text": "100 × 4 = 400, not 300. 300 is 100 times the side: 300 ÷ 100 = 3."
+            }
+          ],
+          "right": "3. 300 is 100 times the side: 300 ÷ 100 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              100,
+              70,
+              4
+            ],
+            "side": 3,
+            "show": [
+              300,
+              210,
+              12
+            ],
+            "wide": true,
+            "askSide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area model shows 790 ÷ 5. What is the quotient?",
+          "answer": "158",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "The number under the question mark must be found and added too. 500 ÷ 5 = 100, 250 ÷ 5 = 50, 40 ÷ 5 = 8; 100 + 50 + 8 = 158, so 790 ÷ 5 = 158."
+            },
+            {
+              "option": "790",
+              "text": "790 is the dividend. 500 ÷ 5 = 100, 250 ÷ 5 = 50, 40 ÷ 5 = 8; 100 + 50 + 8 = 158, so 790 ÷ 5 = 158."
+            },
+            {
+              "option": "1,580",
+              "text": "That is one zero too many. 500 ÷ 5 = 100, 250 ÷ 5 = 50, 40 ÷ 5 = 8; 100 + 50 + 8 = 158, so 790 ÷ 5 = 158."
+            }
+          ],
+          "right": "158. 500 ÷ 5 = 100, 250 ÷ 5 = 50, 40 ÷ 5 = 8; 100 + 50 + 8 = 158, so 790 ÷ 5 = 158.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              100,
+              50,
+              8
+            ],
+            "side": 5,
+            "show": [
+              500,
+              250,
+              40
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        }
+      ]
+    }
+  ]
+}
