@@ -1014,6 +1014,15 @@
   answers to 100 000 for this Topic only (`tools/math/dev/probe.ts`): numbers past 1000 are its content. Note for
   later sessions: after new chapter files are written, delete `node_modules/.vitest-cache` before the tests, or vitest
   may serve an old list of chapter files and report "Cannot read properties of null (reading 'sets')".
+- **Units conversion, Grade 3 Topic 16 (owner, 16 Dec 2026):** all 16 chapters now have a Metric version (main) and a
+  US version (`us`), each with its own whole numbers; 16.5.2 has no units and stays single. How it is built, for the
+  next Topics: in `src/math/g3/t16.ts` a flag `US` set by `usQuiz` while the US quiz runs; `SM()` (cm or in.) and
+  `BG()` (m or ft) pick the unit; `CU(id, intro, quiz)` makes both versions, its US introduction rewritten by `usText`
+  (centimeters to inches, meters to feet, square meters to square feet). Objects that suit one system swap: a
+  playground, patio, edging and stage curtain (Metric) for a rug, trim and board (US). No chapter title names a unit,
+  so no title note. Tests: `math-g3.test.ts` checks every answer again in both systems (`${id}/us` entries) and that a
+  question or introduction of one system never shows the other's units; `tools/math/dev/all.ts` lists each `us`
+  version as `${id}/us` for stress and probe. Next: Topic 14 (Topic 15 has no units), then down, then Grades 2, 1, K.
 - **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own

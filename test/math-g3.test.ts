@@ -1737,9 +1737,9 @@ const periP = (p: CountPic | undefined) => { if (p?.kind !== "peri") throw new E
 const sides16 = (o: string) => { const m = /^(\d+)(?: \S+)? by (\d+)(?: \S+)?$/.exec(o); expect(m, o).not.toBeNull(); return [N(m![1]), N(m![2])]; };
 const pOf = (o: string) => { const [a, b] = sides16(o); return 2 * (a + b); };
 const aOf = (o: string) => { const [a, b] = sides16(o); return a * b; };
-const AREA16 = [/^\w+ puts carpet on a floor (\d+) m long and (\d+) m wide\. How much carpet covers the whole floor\?$/, /^\w+ plants grass on a lawn (\d+) ft long and (\d+) ft wide\. How much ground does the grass cover\?$/, /^\w+ paints a wall (\d+) ft long and (\d+) ft high\. How much wall gets paint\?$/, /^\w+ covers a tray (\d+) in\. long and (\d+) in\. wide with paper\. How much paper covers the tray\?$/];
-const PER16 = [/^\w+ puts a fence around a garden (\d+) m long and (\d+) m wide\. How much fence goes all around\?$/, /^\w+ sews trim around the edge of a rug (\d+) ft long and (\d+) ft wide\. How much trim is needed\?$/, /^\w+ puts a border around a board (\d+) ft long and (\d+) ft wide\. How much border goes around it\?$/, /^\w+ glues ribbon around a card (\d+) in\. long and (\d+) in\. wide\. How much ribbon is needed\?$/];
-const UNIT16 = (q: string) => (/ m (long|wide)/.test(q) ? "m" : / ft /.test(q) ? "ft" : "in.");
+const AREA16 = [/^\w+ puts carpet on a floor (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How much carpet covers the whole floor\?$/, /^\w+ plants grass on a lawn (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much ground does the grass cover\?$/, /^\w+ paints a wall (\d+) (?:ft|m) long and (\d+) (?:ft|m) high\. How much wall gets paint\?$/, /^\w+ covers a tray (\d+) (?:in\.|cm) long and (\d+) (?:in\.|cm) wide with paper\. How much paper covers the tray\?$/];
+const PER16 = [/^\w+ puts a fence around a garden (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How much fence goes all around\?$/, /^\w+ sews trim around the edge of a (?:rug|stage curtain) (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much trim is needed\?$/, /^\w+ puts a border around a (?:board|playground) (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much border goes around it\?$/, /^\w+ glues ribbon around a card (\d+) (?:in\.|cm) long and (\d+) (?:in\.|cm) wide\. How much ribbon is needed\?$/];
+const UNIT16 = (q: string) => (/ m (long|wide|high)/.test(q) ? "m" : / ft (long|wide|high)/.test(q) ? "ft" : / cm (long|wide)/.test(q) ? "cm" : "in.");
 const PER_JOBS16 = ["A fence around a yard", "Trim around a rug", "A frame around a photo", "Ribbon around a card", "A border around a board"];
 const AREA_JOBS16 = ["Carpet for a floor", "Paint for a wall", "Grass seed for a lawn", "Tiles for a kitchen floor", "Paper to cover a desk"];
 function checkT16(q: Question): boolean | null {
@@ -1780,11 +1780,11 @@ function checkT16(q: Question): boolean | null {
     [/^What is the perimeter of the (\w+), in (\w+)\?$/, (_, [n]) => { const r = periP(p); expect(r.labels.length).toBe(SIDES16[n]); return is(sum(r.labels.map(lab16))); }],
     [/^All (\d+) sides of the (\w+) are the same length\. What is its perimeter, in (\w+)\?$/, ([k], [, n]) => { expect(SIDES16[n]).toBe(k); expect(periP(p).labels.length).toBe(k); return is(k * lab16(periP(p).labels[0])); }],
     [/^A triangle has sides of (\d+), (\d+) and (\d+) (\w+)\. A square has sides of (\d+) \4\. How much longer is the perimeter of the square, in \4\?$/, ([a, b, c, , s]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(4 * s - a - b - c); }],
-    [/^\w+ puts a fence around a garden shaped like a rectangle, (\d+) m long and (\d+) m wide\. How many meters of fence are needed\?$/, ([l, w]) => is(2 * (l + w))],
-    [/^\w+ glues ribbon once around a square card with sides of (\d+) cm\. How many centimeters of ribbon are used\?$/, ([s]) => is(4 * s)],
-    [/^A flag shaped like a triangle has sides of (\d+) in\., (\d+) in\. and (\d+) in\. \w+ sews trim all around it\. How many inches of trim are used\?$/, ([a, b, c]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(a + b + c); }],
-    [/^(\w+) runs (\d+) times around a field shaped like a rectangle, (\d+) m long and (\d+) m wide\. How many meters does \1 run\?$/, ([, k, l, w]) => is(k * 2 * (l + w))],
-    [/^A garden is (\d+) m long and (\d+) m wide\. One long side is along a wall\. \w+ puts a fence along the other 3 sides\. How many meters of fence are needed\?$/, ([l, w]) => { expect(l).toBeGreaterThan(w); return is(l + 2 * w); }],
+    [/^\w+ puts a fence around a garden shaped like a rectangle, (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many (?:meters|feet) of fence are needed\?$/, ([l, w]) => is(2 * (l + w))],
+    [/^\w+ glues ribbon once around a square card with sides of (\d+) (?:cm|in)\. How many (?:centimeters|inches) of ribbon are used\?$/, ([s]) => is(4 * s)],
+    [/^A flag shaped like a triangle has sides of (\d+) (?:in\.|cm), (\d+) (?:in\.|cm) and (\d+) (?:in|cm)\. \w+ sews trim all around it\. How many (?:inches|centimeters) of trim are used\?$/, ([a, b, c]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(a + b + c); }],
+    [/^(\w+) runs (\d+) times around a field shaped like a rectangle, (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many (?:meters|feet) does \1 run\?$/, ([, k, l, w]) => is(k * 2 * (l + w))],
+    [/^A garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. One long side is along a wall\. \w+ puts a fence along the other 3 sides\. How many (?:meters|feet) of fence are needed\?$/, ([l, w]) => { expect(l).toBeGreaterThan(w); return is(l + 2 * w); }],
     // ---- 16-3 ----
     [/^The figure is a square with a perimeter of (\d+) (\w+)\. What is the length of the side with the question mark, in \2\?$/, ([P]) => { expect(periP(p).labels).toEqual(["?", "", "", ""]); return is(P / 4); }],
     [/^All (\d+) sides of the (\w+) are the same length\. Its perimeter is (\d+) (\w+)\. What is the length of each side, in \4\?$/, ([k, , P]) => { expect(periP(p).labels[0]).toBe("?"); return is(P / k); }],
@@ -1795,11 +1795,11 @@ function checkT16(q: Question): boolean | null {
       expect(r.labels.length).toBe(SIDES16[n]); expect(r.labels.filter((l) => l === "?").length).toBe(1);
       return is(P - sum(r.labels.filter((l) => l !== "?").map(lab16)));
     }],
-    [/^A rug shaped like a rectangle has a perimeter of (\d+) ft\. It is (\d+) ft long\. How wide is it, in feet\?$/, ([P, l]) => is((P - 2 * l) / 2)],
-    [/^A square garden has a perimeter of (\d+) m\. How long is each side, in meters\?$/, ([P]) => is(P / 4)],
-    [/^\w+ uses (\d+) m of fence to go around a pen shaped like a rectangle\. The pen is (\d+) m wide\. How long is the pen, in meters\?$/, ([P, w]) => is((P - 2 * w) / 2)],
-    [/^A picture frame shaped like a rectangle is 2 times as long as it is wide\. Its perimeter is (\d+) cm\. How wide is the frame, in centimeters\?$/, ([P]) => is(P / 6)],
-    [/^A garden lies along a wall\. \w+ puts (\d+) m of fence along its other 3 sides\. The side along the wall is (\d+) m long\. How wide is the garden, in meters\?$/, ([F, l]) => { const w = (F - l) / 2; expect(w).toBeLessThan(l); return is(w); }],
+    [/^(?:A rug|A playground|A patio) shaped like a rectangle has a perimeter of (\d+) (?:ft|m)\. It is (\d+) (?:ft|m) long\. How wide is it, in (?:feet|meters)\?$/, ([P, l]) => is((P - 2 * l) / 2)],
+    [/^A square garden has a perimeter of (\d+) (?:m|ft)\. How long is each side, in (?:meters|feet)\?$/, ([P]) => is(P / 4)],
+    [/^\w+ uses (\d+) (?:m|ft) of fence to go around a pen shaped like a rectangle\. The pen is (\d+) (?:m|ft) wide\. How long is the pen, in (?:meters|feet)\?$/, ([P, w]) => is((P - 2 * w) / 2)],
+    [/^A picture frame shaped like a rectangle is 2 times as long as it is wide\. Its perimeter is (\d+) (?:cm|in)\. How wide is the frame, in (?:centimeters|inches)\?$/, ([P]) => is(P / 6)],
+    [/^A garden lies along a wall\. \w+ puts (\d+) (?:m|ft) of fence along its other 3 sides\. The side along the wall is (\d+) (?:m|ft) long\. How wide is the garden, in (?:meters|feet)\?$/, ([F, l]) => { const w = (F - l) / 2; expect(w).toBeLessThan(l); return is(w); }],
     // ---- 16-4 ----
     [/^Each square of the grid has sides of 1 unit\. Rectangles A and B have the same perimeter\. How much greater is the area of rectangle A, in square units\?$/, () => { const [a, b] = rect2(); expect(around16(a)).toBe(around16(b)); return is(cellArea(a) - cellArea(b)); }],
     [/^All these rectangles have a perimeter of (\d+) (\w+)\. Which one has the (greatest|smallest) area\?$/, ([P], [, , w]) => { for (const o of opts) expect(pOf(o)).toBe(P); const ar = opts.map(aOf), best = w === "greatest" ? Math.max(...ar) : Math.min(...ar); return exactlyOne((o) => aOf(o) === best); }],
@@ -1807,8 +1807,8 @@ function checkT16(q: Question): boolean | null {
     [/^How many different rectangles with whole-number sides have a perimeter of (\d+) (\w+)\? Count .+ as the same rectangle\.$/, ([P]) => { let n = 0; for (let a = 1; 2 * a <= P / 2; a++) n++; return is(n); }],
     [/^A square has a perimeter of (\d+) (\w+)\. What is its area, in square \2\?$/, ([P]) => is((P / 4) ** 2)],
     [/^The perimeter of the rectangle is (\d+) (\w+)\. What is its area, in square \2\?$/, ([P], [, u]) => { const f = rlabOf(p, u); expect(f.ask).toBe(3); expect(sum(f.sides)).toBe(P); return is(f.area); }],
-    [/^\w+'s garden is a rectangle with (\d+) m of fence around it\. It is (\d+) m long\. What is its area, in square meters\?$/, ([P, l]) => is(l * (P / 2 - l))],
-    [/^A square and a rectangle both have a perimeter of (\d+) cm\. The rectangle is (\d+) cm long\. How much greater is the area of the square, in square centimeters\?$/, ([P, l]) => is((P / 4) ** 2 - l * (P / 2 - l))],
+    [/^\w+'s garden is a rectangle with (\d+) (?:m|ft) of fence around it\. It is (\d+) (?:m|ft) long\. What is its area, in square (?:meters|feet)\?$/, ([P, l]) => is(l * (P / 2 - l))],
+    [/^A square and a rectangle both have a perimeter of (\d+) (?:cm|in)\. The rectangle is (\d+) (?:cm|in\.) long\. How much greater is the area of the square, in square (?:centimeters|inches)\?$/, ([P, l]) => is((P / 4) ** 2 - l * (P / 2 - l))],
     // ---- 16-5 ----
     [/^Each square of the grid has sides of 1 unit\. Rectangles A and B have the same area\. How much longer is the perimeter of rectangle A, in units\?$/, () => { const [a, b] = rect2(); expect(cellArea(a)).toBe(cellArea(b)); return is(around16(a) - around16(b)); }],
     [/^All these rectangles have an area of (\d+) square (\w+)\. Which one has the (greatest|smallest) perimeter\?$/, ([N0], [, , w]) => { for (const o of opts) expect(aOf(o)).toBe(N0); const ps = opts.map(pOf), best = w === "greatest" ? Math.max(...ps) : Math.min(...ps); return exactlyOne((o) => pOf(o) === best); }],
@@ -1821,7 +1821,7 @@ function checkT16(q: Question): boolean | null {
     [/^Which rectangle has an area of (\d+) square units and a perimeter of (\d+) units\?$/, ([n, P]) => exactlyOne((o) => aOf(o) === n && pOf(o) === P)],
     [/^A square has an area of (\d+) square (\w+)\. What is its perimeter, in \2\?$/, ([n]) => is(4 * Math.sqrt(n))],
     [/^The area of the rectangle is (\d+) square (\w+)\. What is its perimeter, in \2\?$/, ([n], [, u]) => { const f = rlabOf(p, u); expect(f.ask).toBe(3); expect(f.area).toBe(n); return is(sum(f.sides)); }],
-    [/^A rug shaped like a rectangle has an area of (\d+) square feet\. It is (\d+) feet long\. How many feet of trim go all the way around it\?$/, ([n, l]) => is(2 * (l + n / l))],
+    [/^(?:A rug|A playground|A patio) shaped like a rectangle has an area of (\d+) square (?:feet|meters)\. It is (\d+) (?:feet|meters) long\. How many (?:feet|meters) of (?:trim|edging) go all the way around it\?$/, ([n, l]) => is(2 * (l + n / l))],
     [/^A rectangle has an area of (\d+) square (\w+) and is (\d+) \2 wide\. A square has the same perimeter\. How long is each side of the square, in \2\?$/, ([n, , w]) => is((w + n / w) / 2)],
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Which is true\?$/, ([a, , b, c, d]) => {
       const t = (o: string) => { const m = /^Same (area|perimeter); ([AB]) has the (longer perimeter|greater area)$/.exec(o)!; expect(m, o).not.toBeNull();
@@ -1833,16 +1833,16 @@ function checkT16(q: Question): boolean | null {
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Both have a perimeter of (\d+) \w+\. How much greater is the area of rectangle B, in square \w+\?$/, ([a, , b, c, d, P]) => { expect([2 * (a + b), 2 * (c + d)]).toEqual([P, P]); return is(c * d - a * b); }],
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Both have an area of (\d+) square \w+\. How much longer is the perimeter of rectangle A, in \w+\?$/, ([a, , b, c, d, n]) => { expect([a * b, c * d]).toEqual([n, n]); return is(2 * (a + b - c - d)); }],
     // ---- 16-6 ----
-    [/^\w+ has (\d+) cm of ribbon and glues it once around a square card with sides of (\d+) cm\. How many centimeters of ribbon are left\?$/, ([r, s]) => is(r - 4 * s)],
-    [/^A pool shaped like a rectangle is (\d+) m long\. Its width is (\d+) m less than its length\. What is its perimeter, in meters\?$/, ([l, d]) => is(2 * (2 * l - d))],
-    [/^\w+ puts (\d+) square tiles with sides of (\d+) cm in a row, side by side\. What is the perimeter of the rectangle they make, in centimeters\?$/, ([k, s]) => is(2 * (k * s + s))],
-    [/^A garden shaped like a rectangle is (\d+) m long and (\d+) m wide\. A square garden has the same perimeter\. How long is each side of the square garden, in meters\?$/, ([l, w]) => is((l + w) / 2)],
-    [/^(\w+)'s garden is a square with sides of (\d+) m\. (\w+)'s garden is (\d+) m long and (\d+) m wide\. How many more meters of fence does \3 need than \1 to go all around\?$/, ([, s, , l, w]) => is(2 * (l + w) - 4 * s)],
+    [/^\w+ has (\d+) (?:cm|in\.) of ribbon and glues it once around a square card with sides of (\d+) (?:cm|in)\. How many (?:centimeters|inches) of ribbon are left\?$/, ([r, s]) => is(r - 4 * s)],
+    [/^A pool shaped like a rectangle is (\d+) (?:m|ft) long\. Its width is (\d+) (?:m|ft) less than its length\. What is its perimeter, in (?:meters|feet)\?$/, ([l, d]) => is(2 * (2 * l - d))],
+    [/^\w+ puts (\d+) square tiles with sides of (\d+) (?:cm|in\.) in a row, side by side\. What is the perimeter of the rectangle they make, in (?:centimeters|inches)\?$/, ([k, s]) => is(2 * (k * s + s))],
+    [/^A garden shaped like a rectangle is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. A square garden has the same perimeter\. How long is each side of the square garden, in (?:meters|feet)\?$/, ([l, w]) => is((l + w) / 2)],
+    [/^(\w+)'s garden is a square with sides of (\d+) (?:m|ft)\. (\w+)'s garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many more (?:meters|feet) of fence does \3 need than \1 to go all around\?$/, ([, s, , l, w]) => is(2 * (l + w) - 4 * s)],
     [/^Which job needs the (perimeter|area)\?$/, (_, [w]) => exactlyOne((o) => (w === "perimeter" ? PER_JOBS16 : AREA_JOBS16).includes(o))],
-    [/^Fence costs \$(\d+) for each meter\. \w+'s garden is (\d+) m long and (\d+) m wide\. How many dollars does a fence all around the garden cost\?$/, ([c, l, w]) => is(c * 2 * (l + w))],
-    [/^Carpet costs \$(\d+) for each square foot\. \w+'s room is (\d+) ft long and (\d+) ft wide\. How many dollars does carpet for the whole floor cost\?$/, ([c, l, w]) => is(c * l * w)],
-    [/^A garden is (\d+) m long and (\d+) m wide\. Fence costs \$(\d+) for each meter, and grass seed costs \$(\d+) for each square meter\. How many dollars do the fence around the garden and the seed for all of it cost together\?$/, ([l, w, a, b]) => is(a * 2 * (l + w) + b * l * w)],
-    [/^\w+ wants a fence around a garden (\d+) m long and (\d+) m wide\. Fence A costs \$(\d+) for each meter, and fence B costs \$(\d+) for each meter\. How many dollars less does fence B cost\?$/, ([l, w, a, b]) => is(2 * (l + w) * (a - b))],
+    [/^Fence costs \$(\d+) for each (?:meter|foot)\. \w+'s garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many dollars does a fence all around the garden cost\?$/, ([c, l, w]) => is(c * 2 * (l + w))],
+    [/^Carpet costs \$(\d+) for each square (?:foot|meter)\. \w+'s room is (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How many dollars does carpet for the whole floor cost\?$/, ([c, l, w]) => is(c * l * w)],
+    [/^A garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. Fence costs \$(\d+) for each (?:meter|foot), and grass seed costs \$(\d+) for each square (?:meter|foot)\. How many dollars do the fence around the garden and the seed for all of it cost together\?$/, ([l, w, a, b]) => is(a * 2 * (l + w) + b * l * w)],
+    [/^\w+ wants a fence around a garden (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. Fence A costs \$(\d+) for each (?:meter|foot), and fence B costs \$(\d+) for each (?:meter|foot)\. How many dollars less does fence B cost\?$/, ([l, w, a, b]) => is(2 * (l + w) * (a - b))],
   ];
   for (const [re, f] of R) {
     const m = re.exec(Q);
@@ -2035,7 +2035,12 @@ function checkG3(q: Question, id: string): boolean {
 /** The heavy check runs on the newest Grade 3 Topic only; G3_TOPIC=<n> another, MATH_ALL=1 every chapter. */
 const NEWEST = String(Math.max(...G3.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G3_TOPIC ?? NEWEST);
-const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}`));
+// a chapter with Metric and US units (owner, 11 Dec 2026) is checked in both systems: its US version as "<id>/us"
+const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}`))
+  .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
+/** The units of each system: a question (with its options, corrections and picture) uses one system only. */
+const METRIC_U = /\b(\d+ (cm|m|km|mL|L|g|kg)|(square |sq )?(centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?))\b/;
+const US_U = /\b(\d+ (in\.|ft|yd|mi|oz|lb|qt|gal|cups?|yards?|miles?|ounces?|pounds?|quarts?|gallons?)|(square |sq )?(inch|inches|foot|feet|yards|miles|ounces|pounds|quarts|gallons))\b/; // "a yard" is a garden
 const RUNS = Number(process.env.G3_RUNS ?? 2000);
 
 describe("Grade 3 chapters", () => {
@@ -2046,6 +2051,9 @@ describe("Grade 3 chapters", () => {
       const e = g3.find((x) => x.id === c.id)!, ch = loadChapter(e)!;
       expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
       expect(ch.intro).toEqual(c.intro);
+      expect(!!ch.us, c.id).toBe(!!c.us);
+      if (c.us) { expect(ch.us!.sets[0].questions, c.id).toEqual(c.us.quiz(seeded(1))); expect(ch.us!.intro).toEqual(c.us.intro); }
+      if (c.us) { expect(US_U.exec(JSON.stringify(c.intro))?.[0], c.id).toBeUndefined(); expect(METRIC_U.exec(JSON.stringify(c.us.intro))?.[0], `${c.id}/us`).toBeUndefined(); }
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
       expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
     }
@@ -2076,6 +2084,10 @@ describe("Grade 3 chapters", () => {
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           expect(checkG3(q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          if (c.id.endsWith("/us") || G3.find((x) => x.id === c.id)?.us) {
+            const all = JSON.stringify(q), other = c.id.endsWith("/us") ? METRIC_U : US_U;
+            expect(other.exec(all)?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();
+          }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
           for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
         }
