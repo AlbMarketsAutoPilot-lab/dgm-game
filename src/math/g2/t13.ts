@@ -13,6 +13,7 @@ import { COL14, convex14, corners14, CURVE14, equal14, lens14, numQ, OPEN14, SH1
 import type { CountPic, Share, SolidKind, VennItem } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { C, cut13, type P13, pickShare13, sh13, shareP13, way13, WAYS13 } from "./shared";
+import { both } from "../both";
 
 type S13 = { pts: P13; open?: boolean; curve?: boolean };
 const NM13: Record<number, string> = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon" };
@@ -807,7 +808,7 @@ export const CHAPTERS: GkChapter[] = [
   C("13.2.3", T13I.sort2D, T13.sort2D),
   C("13.2.4", T13I.squareCorners, T13.squareCorners),
   C("13.3.1", T13I.draw, T13.draw),
-  C("13.3.2", T13I.equalSides, T13.equalSides),
+  both(C("13.3.2", T13I.equalSides, T13.equalSides), "us"),
   C("13.4.1", T13I.cubes, T13.cubes),
   C("13.4.2", T13I.name3D, T13.name3D),
   C("13.4.3", T13I.countVEF, T13.countVEF),

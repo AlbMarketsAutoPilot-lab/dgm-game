@@ -896,9 +896,9 @@ function checkT13(q: Question): boolean | null {
   if ((m = /^(\w+) joins the two ends with one straight line\. What polygon does \1 make\?$/.exec(Q))) { const s = geoOf(p); expect(s.open).toBe(true); expect(cut13(s.pts, true).length).toBe(s.pts.length); return exactlyOne((o) => o === art13(NM13[sides13(s.pts)])); }
   if ((m = /^How many sides of this polygon are (\d) units? long\?$/.exec(Q))) return is(lens13(one()).filter((x) => x === N(m![1])).length);
   if (Q === "Which polygon has all its sides the same length?") return polyOpt(equal13);
-  if ((m = /^An? (\w+) has (\d) equal sides\. Each side is (\d) inches long\. How many inches long are all its sides together\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); return is(N(m[2]) * N(m[3])); }
-  if ((m = /^An? (\w+) has (\d) equal sides\. All its sides together are (\d+) inches long\. How many inches long is each side\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); expect(N(m[3]) % N(m[2])).toBe(0); return is(N(m[3]) / N(m[2])); }
-  if ((m = /^Every side of an? (\w+) and of an? (\w+) is (\d) inches long\. How many inches are all their sides together\?$/.exec(Q))) return is((NS13[m[1]] + NS13[m[2]]) * N(m[3]));
+  if ((m = /^An? (\w+) has (\d) equal sides\. Each side is (\d) (?:inches|centimeters) long\. How many (?:inches|centimeters) long are all its sides together\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); return is(N(m[2]) * N(m[3])); }
+  if ((m = /^An? (\w+) has (\d) equal sides\. All its sides together are (\d+) (?:inches|centimeters) long\. How many (?:inches|centimeters) long is each side\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); expect(N(m[3]) % N(m[2])).toBe(0); return is(N(m[3]) / N(m[2])); }
+  if ((m = /^Every side of an? (\w+) and of an? (\w+) is (\d) (?:inches|centimeters) long\. How many (?:inches|centimeters) are all their sides together\?$/.exec(Q))) return is((NS13[m[1]] + NS13[m[2]]) * N(m[3]));
   if (Q === "How many units long are all the sides of this rectangle together?") { const x = one(); expect(sides13(x) === 4 && sq13(x) === 4).toBe(true); return is(sum(lens13(x))); }
   // ---- 13-4: cubes and other solids ----
   if (/^Which is true about every face of a (cube|number cube)\?$/.test(Q)) return exactlyOne((o) => o === "It is a square.");
