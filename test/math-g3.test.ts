@@ -1617,7 +1617,7 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^A pumpkin has a mass of (\d) kilograms\. A watermelon has (\d) kilograms more than the pumpkin\. What is the mass of both together, in kilograms\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[2]));
   if ((m = /^A fish tank holds (\d+) liters\. (\w+) fills it with a (\d)-liter bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
   // ---- 14-9: two steps ----
-  if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays football for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
+  if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays soccer for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
     || (m = /^(\w+) starts to clean the fish tank at (\S+)\. Emptying it takes (\d+) minutes and filling it takes (\d+) minutes\. When is \1 done\?$/.exec(Q))) return time(T(m[2]) + N(m[3]) + N(m[4]), false);
   if ((m = /^(\w+) finished baking at (\S+)\. Mixing took (\d+) minutes and baking took (\d+) minutes\. When did \1 start\?$/.exec(Q))
     || (m = /^(The) concert ended at (\S+)\. The music played for (\d+) minutes, after a speech of (\d+) minutes\. When did the speech begin\?$/.exec(Q))) return time(T(m[2]) - N(m[3]) - N(m[4]), false);
