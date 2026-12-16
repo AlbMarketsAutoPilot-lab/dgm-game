@@ -1,6 +1,6 @@
 // Math mode M9, Grade 3 Topic 5
 // ==== Topic 5: Fluently Multiply and Divide within 100. Grade 3 Topics 1 to 4 give multiplication and division their
-// meanings, every fact to 10 × 10 and the fact families. Topic 5 practises them with structure (Common Core 3.OA.C.7,
+// meanings, every fact to 10 × 10 and the fact families. Topic 5 practices them with structure (Common Core 3.OA.C.7,
 // 3.OA.D.9, 3.OA.B.5, 3.OA.A.3, 3.NBT.A.3): patterns in the multiplication table (the step of a row, even rows, turned
 // cells, two rows added, a double row), 2, 4, 6, 8 and 10 by doubling and from 10; the table to find a missing factor (a
 // row or a column with a question mark, between two numbers, one more group, two parts) and to check divisions; pairs

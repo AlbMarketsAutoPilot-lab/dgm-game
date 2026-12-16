@@ -41,7 +41,7 @@ const geo13 = (s: S13, c: number): CountPic => ({ kind: "geo", shape: { ...s, c 
 const many13 = (rnd: Rnd, items: S13[], letters = false): CountPic => { const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]); return { kind: "geoMany", items: items.map((s, i) => ({ ...s, c: cs[i % 6] })), ...(letters ? { letters: true, grid: true } : {}) }; };
 const re13 = <T,>(f: () => T | undefined): T => { for (;;) { const x = f(); if (x !== undefined) return x; } };
 const LET13 = ["A", "B", "C", "D", "E", "F"];
-/** A question whose 4 answers are polygons on dot paper (each of its own colour). */
+/** A question whose 4 answers are polygons on dot paper (each of its own color). */
 function pickPoly13(rnd: Rnd, level: Level, question: string, right: S13, why: string, wrongs: [S13, string][], extra: Partial<Question> = {}): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]), ws = wrongs.slice(0, 3);
   if (ws.length < 3) throw new Error(`pickPoly13: ${question}`);

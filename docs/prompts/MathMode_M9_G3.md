@@ -52,7 +52,7 @@ As Grade 2 was set up (`docs/prompts/MathMode_M9_G2.md`, "Setting up Grade 2"):
    only when it is opened, one file per grade in the build; never import a grade file statically).
 4. `tools/math/make-gk.mjs`: load `G3` with its own Grade 3 `description`, and count it.
 5. `tools/math/dev/all.ts`: add `G3` to `ALL`.
-6. `test/math-g3.test.ts`, modelled on `test/math-g2.test.ts` (read its first 120 lines and its last 80, not all):
+6. `test/math-g3.test.ts`, modeled on `test/math-g2.test.ts` (read its first 120 lines and its last 80, not all):
    every chapter has its file, set 1 is seed 1, intros under 880 letters, the long check on the newest Topic
    (`G3_TOPIC`, `MATH_ALL=1`), `repeatsBelow` against Grade 2 (and Grade 1), `checkG3(q, id)` with one `checkTN` per
    Topic that works out every answer again. Add `G3` to `test/math-place.test.ts`.

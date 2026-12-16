@@ -98,7 +98,7 @@ const penguin=()=>{ K=.96;
    +shine("M24 34q4-14 18-20",2.6,.5)+spark(88,22,4.4)+spark(10,40,3.2));
 };
 
-// ---- Otter: floating on its back, holding its favourite shell ----
+// ---- Otter: floating on its back, holding its favorite shell ----
 const otter=()=>{ K=.96;
   const sil=`<ellipse cx="50" cy="80" rx="44" ry="12"/><path d="M20 84Q16 56 50 52Q84 56 80 84Z"/><ellipse cx="50" cy="40" rx="27" ry="23"/>`;
   return sticker(sil,

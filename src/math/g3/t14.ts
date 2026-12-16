@@ -571,7 +571,7 @@ const wpFill: Gen = (rnd, level) => {
 // ---- 14-9: start and end times, two steps ----
 type Two = (n: string, x: string, a: number, b: number) => string;
 const TWO_END: Two[] = [
-  (n, x, a, b) => `${n} gets to the park at ${x}. ${n} plays football for ${a} minutes and then rests for ${b} minutes. What time is it when ${n} leaves?`,
+  (n, x, a, b) => `${n} gets to the park at ${x}. ${n} plays soccer for ${a} minutes and then rests for ${b} minutes. What time is it when ${n} leaves?`,
   (n, x, a, b) => `${n} starts to clean the fish tank at ${x}. Emptying it takes ${a} minutes and filling it takes ${b} minutes. When is ${n} done?`,
 ];
 const TWO_START: Two[] = [
@@ -584,7 +584,7 @@ const two = (rnd: Rnd, level: Level) => re(() => {
   if (a === b || (a % 5 === 0 && b % 5 === 0)) return undefined;
   return (level === "easy" ? MM(s) + a + b < 60 : MM(s) + a + b > 60 && MM(s) + a + b < 120) && e % 60 ? [s, a, b] : undefined;
 });
-/** "Sam gets to the park at 4:07. Sam plays football for 18 minutes and then rests for 15 minutes. What time is it when Sam leaves?" */
+/** "Sam gets to the park at 4:07. Sam plays soccer for 18 minutes and then rests for 15 minutes. What time is it when Sam leaves?" */
 const twEnd: Gen = (rnd, level) => {
   const [s, a, b] = two(rnd, level), e = s + a + b, w = `${a} + ${b} = ${a + b} minutes in all. ${endW(s, a + b)}`;
   return tq(level, pick(rnd, TWO_END)(who(rnd), tm(s), a, b), e, [[s + a, `That counts only the first ${a} minutes. ${w}`], [s + b, `That counts only the ${b} minutes. ${w}`], ...endC(s, a + b, w)], w);
@@ -650,7 +650,7 @@ const T14I = {
   tw: I("Start and end times in two steps", "A two-step time story has two waits. For the end time, add both waits to the start time. For the start time, count back both waits from the end time: the start is always earlier. Add the two waits first, then count up or back across the hour. For hours and minutes, count the hours first, then the minutes. After 12 noon the time is p.m.", "A trip starts at 12:40. The drive takes 35 minutes and lunch 30 minutes: 65 minutes, which is 1 hour 5 minutes, so 1:45. A race ends at 1:10 after 20 and 25 minutes: 45 minutes before 1:10 is 12:25."),
 };
 
-/** Each chapter's set 1 starts at another place of the seed, so neighbouring chapters do not show the same times. */
+/** Each chapter's set 1 starts at another place of the seed, so neighboring chapters do not show the same times. */
 const sk = (n: number, q: GkChapter["quiz"]): GkChapter["quiz"] => (rnd) => { for (let i = 0; i < n; i++) rnd(); return q(rnd); };
 let K = 0;
 const C14 = (id: string, intro: IntroPart[], quiz: GkChapter["quiz"]) => C(id, intro, sk(K++, quiz));

@@ -10,7 +10,7 @@
 You are the front-end developer and writer of *Don't Get Mad!*, a free family race game (web + Android). Resources are
 scarce (Claude Pro allowance), so work lean.
 
-1. **Never change anything without the owner's approval.** Not the design, not a text, not a behaviour, not "a small
+1. **Never change anything without the owner's approval.** Not the design, not a text, not a behavior, not "a small
    improvement" you noticed. Propose first (with a screenshot or a table), wait for "approved", then build exactly what
    was approved. If you find a bug while working, report it with your proposed fix and wait. This is the owner's most
    important rule; breaking it has cost a lot of time before.
@@ -46,7 +46,7 @@ How it works today (`src/ui/app.ts`): every **person** holding a Bonus card is a
 player lands on, "Spoil Blue's luck?" (`bonusAttack` decision). With several people holding cards this can mean many
 questions per round, which slows the game and becomes tiring.
 
-R14 allows cancelling any other player's reward, so **not asking means not offering a choice the rule allows**: this is
+R14 allows canceling any other player's reward, so **not asking means not offering a choice the rule allows**: this is
 the owner's decision, and R14 itself must not change.
 
 1. **Measure first:** with the engine (`npm run test:sim` helpers or a small script, not the UI), how many attack
@@ -56,7 +56,7 @@ the owner's decision, and R14 itself must not change.
    - a per-person switch on the start screen, e.g. "Ask me about spoiling others' luck: always / big luck only / never";
    - asking only for big rewards (a jump forward of N squares or more, the Shortcut jackpot, the swap with the leader);
    - remembering "never ask me again this game" from a button in the question itself.
-   Whatever is proposed: the default must keep today's behaviour unless the owner decides otherwise, and a person who
+   Whatever is proposed: the default must keep today's behavior unless the owner decides otherwise, and a person who
    chose "never" simply keeps the card (the engine gets `false`, exactly as "Let it go").
 3. After approval: build it, keep it on the device only if it is remembered between games (`localStorage` in
    `try` / `catch`, the game works when storage is blocked), and add tests for the pure part (which rewards count as
@@ -102,5 +102,5 @@ Process (each step waits for the owner's "approved"):
 
 - Part A: code in `src/ui/*`, tests in `test/*`. Part B: texts in the files listed above, a line in `docs/GCD.md` §9.2.
 - `docs/PROJECT_PLAN.md`: add a Step 5b row (with this prompt) and mark it done with a one-line summary; update
-  `src/ui/README.md` if behaviour changed.
+  `src/ui/README.md` if behavior changed.
 - Commit and push to your session's branch after each approved part. Open a pull request only when the owner asks.

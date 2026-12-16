@@ -1,6 +1,6 @@
 // Math mode M9, Kindergarten Topic 5 (split from src/math/gk.ts, audit T2: one file per Topic).
 // ==== Topic 5: Classify and Count Data ====
-import type { CountPic, LanternColour, Thing } from "../../render/art-count";
+import type { CountPic, LanternColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { cap, card, counting, countKind, countWrong, ex, four, type GkChapter, int, isAre, LC, make, many, NOUN, of, pick, type Rnd, seedOf, shuffled, slug, two } from "./shared";
 import { has, howManyMore, MATCH, PAIRS, sentences, twoNums, type Words } from "./t02";
@@ -14,40 +14,41 @@ export function pickOne(rnd: Rnd, level: Level, question: string, opts: Opt[], e
   return make(level, question, right.label, wrong.map((w) => [w.label, w.why]), `${right.label}. ${right.why}`, { optionPics: Object.fromEntries([right, ...wrong].map((o) => [o.label, o.pic])), ...extra });
 }
 export const an = (s: string) => (/^[aeiou]/.test(s) ? `an ${s}` : `a ${s}`);
-const lanternOne = (c: LanternColour): CountPic => ({ kind: "strings", rows: [[c]] });
+const lanternOne = (c: LanternColor): CountPic => ({ kind: "strings", rows: [[c]] });
 /** "a, b and c" */
 const listing = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
-/** A line of lanterns where every colour is together (sorted), and different mixed orders of the same lanterns. */
-const sortedLine = (cs: LanternColour[], ns: number[]) => cs.flatMap((c, i) => many(ns[i], c) as LanternColour[]);
+/** A line of lanterns where every color is together (sorted), and different mixed orders of the same lanterns. */
+const sortedLine = (cs: LanternColor[], ns: number[]) => cs.flatMap((c, i) => many(ns[i], c) as LanternColor[]);
 const isSorted = (line: string[]) => line.every((c, i) => i === 0 || c === line[i - 1] || !line.slice(0, i).includes(c));
 
-/** "Which lantern belongs with these lanterns?" (the question's string: lanterns of one colour). */
-function belongsColour(rnd: Rnd, level: Level): Question {
+/** "Which lantern belongs with these lanterns?" (the question's string: lanterns of one color). */
+function belongsColor(rnd: Rnd, level: Level): Question {
   const [c, d, e] = shuffled(rnd, LC), n = int(rnd, 2, 4);
-  const opt = (x: LanternColour): Opt => ({ label: an(`${x} lantern`), pic: lanternOne(x), ok: x === c, why: x === c ? `Like all the lanterns on the string, it is ${c}.` : `It is ${x}, and the lanterns on the string are ${c}. Look at the colour.` });
+  const opt = (x: LanternColor): Opt => ({ label: an(`${x} lantern`), pic: lanternOne(x), ok: x === c, why: x === c ? `Like all the lanterns on the string, it is ${c}.` : `It is ${x}, and the lanterns on the string are ${c}. Look at the color.` });
   return pickOne(rnd, level, "Which lantern belongs with these lanterns?", [opt(c), opt(d), opt(e), { label: "a coin", pic: { kind: "one", t: "coin" }, ok: false, why: `A coin is not a lantern, and it is not ${c}.` }], { pic: { kind: "strings", rows: [many(n, c)] } });
 }
 
-/** "Which string is sorted by colour?" (each colour together on one string; the others mixed). */
-function sortedString(rnd: Rnd, level: Level, colours: 2 | 3): Question {
-  // enough lanterns that three different mixed orders exist: 2 colours, 2–3 of each; 3 colours, 1–2 of each and at least one 2
-  const cs = shuffled(rnd, LC).slice(0, colours), ns = cs.map(() => (colours === 2 ? int(rnd, 2, 3) : int(rnd, 1, 2)));
-  if (colours === 3 && !ns.includes(2)) ns[int(rnd, 0, 2)] = 2;
-  const good = sortedLine(cs, ns), opts: Opt[] = [{ label: good.join(", "), pic: { kind: "strings", rows: [good] }, ok: true, why: `Each colour is together: ${listing(cs.map((c) => `the ${c} lanterns`))}.` }];
+/** "Which string is sorted by color?" (each color together on one string; the others mixed). */
+function sortedString(rnd: Rnd, level: Level, colors: 2 | 3): Question {
+  // enough lanterns that three different mixed orders exist: 2 colors, 2–3 of each; 3 colors, 1–2 of each and at least one 2
+  const cs = shuffled(rnd, LC).slice(0, colors), ns = cs.map(() => (colors === 2 ? int(rnd, 2, 3) : int(rnd, 1, 2)));
+  if (colors === 3 && !ns.includes(2)) ns[int(rnd, 0, 2)] = 2;
+  const good = sortedLine(cs, ns), opts: Opt[] = [{ label: good.join(", "), pic: { kind: "strings", rows: [good] }, ok: true, why: `Each color is together: ${listing(cs.map((c) => `the ${c} lanterns`))}.` }];
   for (let k = 0; opts.length < 4 && k < 200; k++) {
     const mix = shuffled(rnd, good);
     if (isSorted(mix) || opts.some((o) => o.label === mix.join(", "))) continue;
-    opts.push({ label: mix.join(", "), pic: { kind: "strings", rows: [mix] }, ok: false, why: "The colours are mixed on this string. Sorted by colour means each colour is together." });
+    opts.push({ label: mix.join(", "), pic: { kind: "strings", rows: [mix] }, ok: false, why: "The colors are mixed on this string. Sorted by color means each color is together." });
   }
-  return pickOne(rnd, level, "Which string is sorted by colour?", opts);
+  // the voice clip was recorded as "…by colour" (same sound): its file keeps that name
+  return pickOne(rnd, level, "Which string is sorted by color?", opts, { say: "q-which-string-is-sorted-by-colour" });
 }
 
-/** "Sort the lanterns by colour. How many groups are there?" / "Sort the things. How many groups are there?" */
+/** "Sort the lanterns by color. How many groups are there?" / "Sort the things. How many groups are there?" */
 function groupsCount(rnd: Rnd, level: Level, pic: CountPic, names: string[], what: string): Question {
   const k = names.length, opts = four(rnd, k, 1, 5);
-  return make(level, what === "lanterns" ? "Sort the lanterns by colour. How many groups are there?" : "Sort the things. How many groups are there?", String(k),
-    opts.filter((o) => o !== k).map((o) => [String(o), `There ${isAre(k)} ${k} ${what === "lanterns" ? (k === 1 ? "colour" : "colours") : (k === 1 ? "kind" : "kinds")} here: ${listing(names)}. Each makes one group, so not ${o}.`]),
-    `${k}. ${cap(listing(names))}: one group for each ${what === "lanterns" ? "colour" : "kind"}.`, { pic });
+  return make(level, what === "lanterns" ? "Sort the lanterns by color. How many groups are there?" : "Sort the things. How many groups are there?", String(k),
+    opts.filter((o) => o !== k).map((o) => [String(o), `There ${isAre(k)} ${k} ${what === "lanterns" ? (k === 1 ? "color" : "colors") : (k === 1 ? "kind" : "kinds")} here: ${listing(names)}. Each makes one group, so not ${o}.`]),
+    `${k}. ${cap(listing(names))}: one group for each ${what === "lanterns" ? "color" : "kind"}.`, { pic, ...(what === "lanterns" ? { say: "q-sort-the-lanterns-by-colour-how-many-groups-are-there" } : {}) }); // clip recorded as "colour"
 }
 
 /** "Which one is the same as this one?" (by kind; or, `bySize`, the same shape and size). */
@@ -170,16 +171,16 @@ function rightGraph(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: 
 
 const SHAPES5: Thing[] = ["coin", "mooncake", "star", "heart", "circle", "square"];
 const T5 = {
-  colour: (rnd: Rnd): Question[] => {
+  color: (rnd: Rnd): Question[] => {
     const [t1, , t3] = shuffled(rnd, LC), r = int(rnd, 2, 4), o = int(rnd, 1, 6 - r), other = pick(rnd, LC.filter((c) => c !== t1));
-    const cs = shuffled(rnd, LC).slice(0, int(rnd, 2, 3)), line = shuffled(rnd, cs.flatMap((c) => many(int(rnd, 1, 2), c) as LanternColour[]));
+    const cs = shuffled(rnd, LC).slice(0, int(rnd, 2, 3)), line = shuffled(rnd, cs.flatMap((c) => many(int(rnd, 1, 2), c) as LanternColor[]));
     const r2 = int(rnd, 2, 4), o2 = int(rnd, 1, 2), otherC = pick(rnd, LC.filter((c) => c !== t3));
-    let rows: LanternColour[][];
-    do { const all = shuffled(rnd, [...many(r2, t3), ...many(o2, otherC)] as LanternColour[]), cut = int(rnd, 1, all.length - 1); rows = [all.slice(0, cut), all.slice(cut)]; }
+    let rows: LanternColor[][];
+    do { const all = shuffled(rnd, [...many(r2, t3), ...many(o2, otherC)] as LanternColor[]), cut = int(rnd, 1, all.length - 1); rows = [all.slice(0, cut), all.slice(cut)]; }
     while (!rows.every((x) => x.length <= 4) || rows[0].filter((c) => c === t3).length < 1 || rows[1].filter((c) => c === t3).length < 1);
     const top = rows[0].filter((c) => c === t3).length;
-    return [belongsColour(rnd, "easy"),
-      countKind(rnd, "easy", `How many ${t1} lanterns are there?`, [`${t1} lantern`, `${t1} lanterns`], "lanterns", r, [{ noun: [`${other} lantern`, `${other} lanterns`], n: o }], { kind: "strings", rows: [shuffled(rnd, [...many(r, t1), ...many(o, other)] as LanternColour[])] }, 1, 6),
+    return [belongsColor(rnd, "easy"),
+      countKind(rnd, "easy", `How many ${t1} lanterns are there?`, [`${t1} lantern`, `${t1} lanterns`], "lanterns", r, [{ noun: [`${other} lantern`, `${other} lanterns`], n: o }], { kind: "strings", rows: [shuffled(rnd, [...many(r, t1), ...many(o, other)] as LanternColor[])] }, 1, 6),
       sortedString(rnd, "medium", 2), groupsCount(rnd, "medium", { kind: "strings", rows: [line] }, LC.filter((c) => cs.includes(c)), "lanterns"),
       countKind(rnd, "hard", `How many ${t3} lanterns are there?`, [`${t3} lantern`, `${t3} lanterns`], "lanterns", r2, [{ noun: [`${otherC} lantern`, `${otherC} lanterns`], n: o2 }], { kind: "strings", rows }, 1, 6, [top, r2 - top], "string"),
       sortedString(rnd, "hard", 3)];
@@ -230,13 +231,13 @@ const T5 = {
   },
 };
 
-const SORT: IntroPart = { heading: "Sorting", text: "To sort, put things that are alike in the same group: the same colour, the same kind, the same size, or the same number of holes. Each group holds only one kind." };
+const SORT: IntroPart = { heading: "Sorting", text: "To sort, put things that are alike in the same group: the same color, the same kind, the same size, or the same number of holes. Each group holds only one kind." };
 const I5 = {
-  colour: [SORT, { heading: "Sorted by colour", text: "A line is sorted by colour when each colour is together. Each colour makes one group. Lanterns of each colour also have their own shape." }, ex("Shells in a line: white, white, pink, pink. The white shells are together and the pink shells are together, so they are **sorted**.")],
+  color: [SORT, { heading: "Sorted by color", text: "A line is sorted by color when each color is together. Each color makes one group. Lanterns of each color also have their own shape." }, ex("Shells in a line: white, white, pink, pink. The white shells are together and the pink shells are together, so they are **sorted**.")],
   same: [{ heading: "Same and different", text: "Things are the same when they have the same kind, shape and size. A group is all the same when no thing in it is different. Look at the kind, then at the size." }, ex("Two apples and a bird: the bird is **different**.")],
   twoGroups: [SORT, { heading: "Two groups", text: "Two kinds mixed together sort into two groups. Count each group, then compare them." }, MATCH, ex("Apples and birds: put the apples in one group and the birds in another. That is **2** groups.")],
-  buttons: [SORT, { heading: "Buttons", text: "Buttons can have 2 holes or 4 holes. Count the holes of each button to know its group. Its colour does not matter here." }, ex("A shirt button with 4 holes goes in the group of buttons with **4** holes.")],
-  sortCount: [SORT, { heading: "Count each group", text: "After sorting, count each group. The group with the greatest number has the most; the group with the least number has the fewest." }, ex("Shells: 2 white, 5 pink, 3 grey. The pink shells are the **most**.")],
+  buttons: [SORT, { heading: "Buttons", text: "Buttons can have 2 holes or 4 holes. Count the holes of each button to know its group. Its color does not matter here." }, ex("A shirt button with 4 holes goes in the group of buttons with **4** holes.")],
+  sortCount: [SORT, { heading: "Count each group", text: "After sorting, count each group. The group with the greatest number has the most; the group with the least number has the fewest." }, ex("Shells: 2 white, 5 pink, 3 gray. The pink shells are the **most**.")],
   venn: [{ heading: "Two rings", text: "The left ring is for stars, and the right ring is for big shapes. A big star belongs to both, so it sits where the rings meet. Shapes that are neither stay outside." }, { heading: "Counting in rings", text: "Everything inside a ring belongs to it, the middle too. \"Only in the left ring\" leaves out the middle." }, ex("A small apple is not big: it stays **outside** a ring for big things.")],
   compare: [SORT, { heading: "Compare the groups", text: "Count each group. A greater number means more; a less number means fewer. The greatest is the most, the least is the fewest." }, ex("4 apples and 2 birds: there are **more** apples.")],
   graph: [{ heading: "Picture graphs", text: "A picture graph has one row for each kind: the picture at the start of the row tells the kind. Count the pictures in a row to know how many." }, { heading: "Comparing rows", text: "The pictures line up in columns. The row that goes further has more; the pictures with nothing beside them in the other row show how many more." }, ex("A row of 4 apples and a row of 2 birds: the apple row goes further, so there are **2** more apples.")],
@@ -245,7 +246,7 @@ const I5 = {
 
 /** The chapters of Topic 5, in course order. */
 export const CHAPTERS: GkChapter[] = [
-  { id: "gk-5.1.1", intro: I5.colour, quiz: T5.colour },
+  { id: "gk-5.1.1", intro: I5.color, quiz: T5.color },
   { id: "gk-5.1.2", intro: I5.same, quiz: T5.same },
   { id: "gk-5.1.3", intro: I5.twoGroups, quiz: T5.twoGroups },
   { id: "gk-5.1.4", intro: I5.buttons, quiz: T5.buttons },

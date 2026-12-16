@@ -49,7 +49,7 @@ function notWhy(k: FlatKind, fam: Fam): string {
 const FLAT_NAME: Partial<Record<FlatKind, string>> = { oval: "an oval", semicircle: "a half circle", rhombus: "a diamond", trapezoid: "a trapezoid", parallelogram: "a slanted shape", pentagon: "a pentagon", octagon: "an octagon", curvedTriangle: "a shape with a curved side", openTriangle: "an open shape" };
 export const flatName = (k: FlatKind) => FLAT_NAME[k] ?? an(FLAT[k].fam!);
 export const flatPic = (s: FlatKind, c: number, rot = 0): CountPic => ({ kind: "flat", s, c, rot });
-/** Four flat shapes as the answers, each its own colour (so the labels differ); `pred` true for exactly one. */
+/** Four flat shapes as the answers, each its own color (so the labels differ); `pred` true for exactly one. */
 export function flatPick(rnd: Rnd, level: Level, question: string, right: FlatKind, wrongs: FlatKind[], why: (k: FlatKind) => string, rightWhy: string, rots: (k: FlatKind) => number = () => 0): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]), list = [right, ...wrongs];
   return pickOne(rnd, level, question, list.map((k, i) => ({ label: `${an(COLOUR[cs[i]])} ${flatName(k).replace(/^an? /, "")}`, pic: flatPic(k, cs[i], rots(k)), ok: i === 0, why: i === 0 ? rightWhy : why(k) })));
@@ -67,7 +67,7 @@ function notA(rnd: Rnd, level: Level, fam: Fam): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]), rots = [0, ...shuffled(rnd, fam === "circle" || fam === "rectangle" ? [0, 0, 90] : fam === "square" ? [0, 45, 0] : [0, 30, 180])];
   const list = [odd, ...mem];
   return pickOne(rnd, level, `Which shape is not ${an(fam)}?`, list.map((k, i) => ({ label: `${an(COLOUR[cs[i]])} ${flatName(k).replace(/^an? /, "")}`, pic: flatPic(k, cs[i], fam === "rectangle" ? 0 : rots[i]), ok: i === 0,
-    why: i === 0 ? `${notWhy(k, fam)} The others are ${fam}s, even turned or in another colour.` : `This is ${an(fam)}: ${DESC[fam]}. A turn or a colour does not change a shape.` })));
+    why: i === 0 ? `${notWhy(k, fam)} The others are ${fam}s, even turned or in another color.` : `This is ${an(fam)}: ${DESC[fam]}. A turn or a color does not change a shape.` })));
 }
 /** Flat and solid shapes mixed (for counting). */
 type GItem = { s: FlatKind | SolidKind; c: number; rot: number };
@@ -76,7 +76,7 @@ const groupPic = (rnd: Rnd, list: (FlatKind | SolidKind)[]): CountPic => ({ kind
 function countFam(rnd: Rnd, level: Level, fam: Fam, n: number, others: number): Question {
   const list: FlatKind[] = [...Array.from({ length: n }, (_, i) => MEMBERS[fam][i % MEMBERS[fam].length]), ...Array.from({ length: others }, (_, i) => LOOKS[fam][i % LOOKS[fam].length])];
   const noun: Noun = [fam, `${fam}s`], opts = four(rnd, n, 0, 8);
-  return make(level, `How many ${fam}s are there?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o > n ? `You counted shapes that are not ${fam}s. ${cap(DESC[fam].replace(/^it /, `${an(fam)} `))}.` : `Some ${fam}s were left out: they can be turned, big or small, of any colour.`]),
+  return make(level, `How many ${fam}s are there?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o > n ? `You counted shapes that are not ${fam}s. ${cap(DESC[fam].replace(/^it /, `${an(fam)} `))}.` : `Some ${fam}s were left out: they can be turned, big or small, of any color.`]),
     `${n}. ${cap(DESC[fam].replace(/^it /, `${an(fam)} `))}. ${there(n, noun)}`, { pic: groupPic(rnd, list) });
 }
 /** "How many sides does a triangle have?" / corners. */
@@ -169,7 +169,7 @@ function countSolid(rnd: Rnd, level: Level, want: "solid" | "flat", n: number, o
 function countSolids(rnd: Rnd, level: Level, want: Solid4, n: number, others: number): Question {
   const list: SolidKind[] = [...Array(n).fill(want), ...Array.from({ length: others }, (_, i) => (["sphere", "cube", "cone", "cylinder", "box", "pyramid"] as SolidKind[]).filter((x) => x !== want)[i % 5])];
   const opts = four(rnd, n, 0, 8), noun: Noun = [want, `${want}s`];
-  return make(level, `How many ${want}s are there?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o > n ? `You counted shapes that are not ${want}s. ${cap(SDESC[want].replace(/^it /, `${an(want)} `))}.` : `Some ${want}s were left out: they can be any colour.`]),
+  return make(level, `How many ${want}s are there?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o > n ? `You counted shapes that are not ${want}s. ${cap(SDESC[want].replace(/^it /, `${an(want)} `))}.` : `Some ${want}s were left out: they can be any color.`]),
     `${n}. ${cap(SDESC[want].replace(/^it /, `${an(want)} `))}. ${there(n, noun)}`, { pic: groupPic(rnd, list) });
 }
 /** "Which shape has no flat faces?" */
@@ -319,7 +319,7 @@ const T12 = {
   frontBehind: (rnd: Rnd): Question[] => six((i, level) => frontBehind(rnd, level, i % 2 ? "in front of" : "behind", i >= 4 ? 4 : 3)),
 };
 export const FLAT2D: IntroPart = { heading: "Flat shapes", text: "A circle is round all the way, with no corners. A triangle is closed, with 3 straight sides and 3 corners. A square has 4 equal sides and 4 square corners. A rectangle has 4 sides and 4 square corners. A hexagon has 6 sides and 6 corners." };
-const SAME_SHAPE: IntroPart = { heading: "Turned or coloured", text: "A shape stays the same shape when it is turned, big or small, or of another colour. Look at its sides and corners, not its colour." };
+const SAME_SHAPE: IntroPart = { heading: "Turned or colored", text: "A shape stays the same shape when it is turned, big or small, or of another color. Look at its sides and corners, not its color." };
 export const SOLID3D: IntroPart = { heading: "Solid shapes", text: "A sphere is round all over, like a ball. A cube has 6 flat faces, all squares. A cone has one flat face, a circle, and a point. A cylinder has two flat faces, both circles, and a curved side." };
 const FLATSOLID: IntroPart = { heading: "Flat or solid", text: "A flat shape is like a shape cut out of paper. A solid shape stands up: you could hold it in your hand, and it has a shadow." };
 const exStar = ex("A star has 5 points: it is not a circle, a triangle, a square, a rectangle or a hexagon. It is **a star**.");
@@ -329,7 +329,7 @@ const I12 = {
   flatSolid: [FLATSOLID, ex("A drawing of a ball on paper is flat; the ball you play with is **solid**.")],
   circles: [{ heading: "Circles", text: "A circle is round all the way, the same all around, with no straight sides and no corners. An oval is stretched long, and half a circle has a straight side: they are not circles." }, SAME_SHAPE, exStar],
   triangles: [{ heading: "Triangles", text: "A triangle has 3 straight sides and 3 corners, and it is closed: its sides all meet. A shape with a curved side, or with a gap, is not a triangle." }, SAME_SHAPE, exStar],
-  sortCircles: [{ heading: "Sorting circles", text: "Put the circles together: every shape that is round all the way, big or small, of any colour. Ovals and half circles go in another group." }, exStar],
+  sortCircles: [{ heading: "Sorting circles", text: "Put the circles together: every shape that is round all the way, big or small, of any color. Ovals and half circles go in another group." }, exStar],
   curved: [{ heading: "Curved and straight", text: "A straight side is a line. A curved part bends, like the edge of a circle. Some shapes have only straight sides, some are curved all the way round, and some have both. A circle has no corners." }, exStar],
   squares: [{ heading: "Squares", text: "A square has 4 sides, all the same length, and 4 square corners, like the corner of a page. A long rectangle is not a square, and neither is a diamond with pointed corners." }, SAME_SHAPE, exStar],
   rectangles: [{ heading: "Rectangles", text: "A rectangle has 4 straight sides and 4 square corners, like the corner of a page. A slanted shape has 4 sides, but its corners are not square corners." }, SAME_SHAPE, exStar],

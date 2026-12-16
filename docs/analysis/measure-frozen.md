@@ -121,7 +121,7 @@ Landed = % of players who land on it (and it takes effect) in a game. Win % if l
 | 118 | R | Advance to 124 | 12.8 | 20.9 | -0.1 |
 | 123 | R | Throw 3 times, move the total | 10.1 | 23.3 | 2.6 |
 | 128 | P | Go to nearest punishment and do it | 9.8 | 19 | -3.2 |
-| 133 | P | Hotel reservation cancelled, go to 109 | 16.2 | 19.2 | -4.3 |
+| 133 | P | Hotel reservation canceled, go to 109 | 16.2 | 19.2 | -4.3 |
 | 138 | R | Follow the snake - become Snake Leader | 19.3 | 41.7 | 18.2 |
 | 143 | P | The other players double what they throw | 12.7 | 20.9 | -1.8 |
 | 148 | P | Go in prison again | 13.2 | 18.7 | -4.5 |

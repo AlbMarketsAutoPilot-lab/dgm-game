@@ -23,7 +23,7 @@ You are the writer and game designer of *Don't Get Mad!*. Resources are scarce (
 
 - The paper board is the creation; the digital game keeps its soul (GCD §1).
 - **Family / kids-safe rating** (C2): no violence, crime, police, prison, robbery, hospital, lottery, alcohol, gambling. The paper texts that use these must be retold as neutral travel moments (R13). The trap stays as a mechanic, with a new neutral name.
-- **Not childish** (C3): a 6-year-old understands every text, and a 25-year-old smiles. No numbers read aloud; every event has a colour **and** an icon.
+- **Not childish** (C3): a 6-year-old understands every text, and a 25-year-old smiles. No numbers read aloud; every event has a color **and** an icon.
 - **One journey** (P4): the board is one continuous trip; each square is the next moment of the same adventure.
 - The owner will judge the story only **after seeing it written square by square** (GCD §16).
 - Keep it simple: at most one short sentence per square (about 8 words), plus an icon name.

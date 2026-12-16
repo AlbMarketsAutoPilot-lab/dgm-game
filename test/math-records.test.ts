@@ -55,7 +55,7 @@ describe("the Records", () => {
     const course = [ch("g4", 1), ...[1, 2, 3, 4, 5, 6].map((n) => ch("g5", n)), ch("g6", 1)];
     const tiger = { ...person({ "g5-1.1.2": "111111" }), age: 10 };
     expect(course.map((e) => chapterState(tiger, e, course))).toEqual(["open", "open", "done", "open", "open", "open", "locked", "locked"]);
-    const grown = { ...person({}), age: 14 }; // starts at Grade 6: Grades 4 and 5 are open to practise
+    const grown = { ...person({}), age: 14 }; // starts at Grade 6: Grades 4 and 5 are open to practice
     expect(course.map((e) => chapterState(grown, e, course))).toEqual(["open", "open", "open", "open", "open", "open", "open", "open"]);
   });
 });

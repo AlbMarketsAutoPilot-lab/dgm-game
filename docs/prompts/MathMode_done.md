@@ -11,8 +11,8 @@
   to 3", 1.4.1 "Count lanterns - up to 5", 1.7.1 "Find zero - 0 to 5"). One Topic at a time (owner).
 - **Picture questions** (owner: "be creative", like an online counting exercise): a question can carry a picture drawn
   by the code from its numbers (`pic` in the chapter file, `src/render/art-count.ts`): a frame of boxes, or strings of
-  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each colour has its own shape** (red round, yellow tall,
-  green wide), so colour is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
+  festival lanterns at dusk. Lit paper lanterns, gentle sway; **each color has its own shape** (red round, yellow tall,
+  green wide), so color is never alone. Answers that are small whole numbers are shown in counting order (1, 2, 3, 4),
   everything else shuffled. Layout (approved): the question, its picture and the answers grouped in the middle on phones
   held upright; question and picture left, answers right on wider screens; the picture as large as the room allows,
   never cut. The correction shows the picture again under the question.
@@ -25,9 +25,9 @@
   140 KB per introduction, 7 KB per question clip (about 5 MB for all of Kindergarten).
 - **Chapter gk-1.1.1** (texts and pictures approved word for word): number chapter, generator
   `src/math/gen-count-lanterns.ts` (set 1 = the approved questions). Answers always 1–4 (4 = "you counted all the
-  lanterns"). Easy: one string, 1–3 lanterns of one colour, the two easy numbers differ. Medium: one string of 4 lanterns
-  in two colours, count one colour (1–3). Hard: two strings, 4 lanterns, the asked colour on both (2–3). Only numbers,
-  colours, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
+  lanterns"). Easy: one string, 1–3 lanterns of one color, the two easy numbers differ. Medium: one string of 4 lanterns
+  in two colors, count one color (1–3). Hard: two strings, 4 lanterns, the asked color on both (2–3). Only numbers,
+  colors, order and counting words change. `test/math-gen-count.test.ts` checks all 264 questions it can make (one
   right answer, counted again from the picture; every correction true of its picture); `test/math-chapters.test.ts`
   checks every chapter file and its voice clips.
 - **The whole Topic without a round per chapter** (owner, 30 Nov 2026: "we are going way too slow … work independently for
@@ -78,10 +78,10 @@
   then choose a number greater / less than / equal to it, one more and one less (with pictures in rows of 5, on ten
   frames, "Which picture shows one more coin than this one?", "What is one more than 6?", "One more than ___ is 7.").
   The owner's first image ends at "Greater than or less than": taken as the last "Also consider" of Lesson 4-4.
-- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by colour (the festival
-  lanterns, whose colours also have their own shapes, so colour is never alone; "Which string is sorted by colour?",
+- **Topic 5 "Classify and Count Data"** (owner's list, 9 chapters 5.1.1 to 5.4.1): sorting by color (the festival
+  lanterns, whose colors also have their own shapes, so color is never alone; "Which string is sorted by color?",
   "How many groups?"), same and different (one thing, its shape and size; groups all the same or with one different),
-  sorting into two groups, sewing buttons with 2 or 4 holes (their colour only for variety), sort and count three kinds
+  sorting into two groups, sewing buttons with 2 or 4 holes (their color only for variety), sort and count three kinds
   (the most, the fewest), a Venn diagram (left ring stars, right ring big shapes; the ring names are in the question,
   not on the picture), picture graphs (one row per kind, its picture at the start: count a row, compare, how many more)
   and "Which picture graph shows these things?". New pictures: buttons, one thing big or small, the Venn diagram, the
@@ -93,7 +93,7 @@
   make. From Grade 1 on, word problems follow the Content-safety rule as written. **Word problems have no voice**
   (owner, 30 Nov 2026: their names, things and numbers would make about 12,000 clips, some 70 MB; a parent reads them).
 - **Topic 6 "Understand Addition"** (owner's list, 23 chapters 6.1.1 to 6.8.4): putting together (cube trains of two
-  colours, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
+  colors, addition pictures: two groups with a + between them), adding to, taking apart ("This train has 7 cubes. 4 are
   red. How many are blue?", "10 is 3 and ___", "3 + ___ = 7"), addition sentences ("Which addition sentence matches the
   picture?": one true sentence with the picture's own numbers; the others false, or true with other numbers), words into
   a sentence ("Three plus four equals seven."), ways to make a number, "Which picture shows 3 + 4?", and word problems
@@ -115,7 +115,7 @@
   (`voiced` in `src/math/gk.ts`, checked by the test). Clips no question uses any more are removed.
 - **Topic 8 "More Addition and Subtraction"** (owner's list, 25 chapters, and 8.9.1 "Find the missing part of 10 - ten
   frames" created for Lesson 8-9, which lists none; 26 chapters 8.1.1 to 8.10.3): taking apart 5, 6, 7, 8, 9 and 10
-  (a cube train in two colours, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
+  (a cube train in two colors, "8 is 3 and ___", "3 + ___ = 8", which sentence shows how the train is taken apart, a
   way to make it, which pair makes it), related facts ("3 + 4 = 7, so 7 − 4 = ___"), addition and subtraction by turns
   (sentences, word problems with and without pictures), completing sentences to 5 and to 10, and the missing part of 10
   on ten frames.
@@ -160,13 +160,13 @@
   chapters with 5 hand-written blocks; every picture is drawn from its data and the test checks every answer from it
   against its own table of shape facts. From Grade 1 on, the Content-safety rule applies as written.
 - **Topic 12 "Identify and Describe Shapes"** (owner's list, 26 chapters 12.1.1 to 12.7.5, none created). New pictures
-  (`src/render/art-shapes.ts`): flat shapes cut out of coloured paper (circle, triangles of three kinds, square,
+  (`src/render/art-shapes.ts`): flat shapes cut out of colored paper (circle, triangles of three kinds, square,
   rectangles, hexagon, and the look-alikes: oval, half circle, diamond, trapezoid, slanted shape, pentagon, octagon, a
   shape with a curved side, an open shape), shaded solid shapes (sphere, cube, cone, cylinder, and as wrong answers a
   long box and a pyramid), things shaped like them (clock, cookie, flag, sandwich, window, picture frame, door,
   envelope, honeycomb, nut; ball, orange, dice, gift, ice cream, party hat, can, candle), mixed groups, a wooden shelf
   of two rows, and pairs on a table (front and back). Questions: flat or solid, "Which shape is a circle?" (turned,
-  coloured, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
+  colored, big or small: still the shape), "Which shape is not a triangle?", counting a kind among look-alikes,
   sides, corners, curved parts, equal sides, square corners, the names of flat and solid shapes, faces ("What flat
   shape is at the bottom of a cone?"), "What shape is the clock?", "Which thing is shaped like a cube?", "Which thing
   has the same shape as this one?", above / below and beside / next to on the shelf (the one above is not beside), in
@@ -245,7 +245,7 @@
   counting on from the first number ("Count on to add 6 + 3. Start at 6. Which numbers do you say?": the slips are
   saying the start again, one count too many or too few, a skipped number), counting on from the greater number ("To
   add 2 + 7, start at 7 and count on 2"), counting back 1 or 2, doubles (models: equal groups, a ten frame with equal
-  rows, a train of two colours; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
+  rows, a train of two colors; "Which picture shows a double?", "Which is a doubles fact?", "Which double makes 8?"),
   doubles plus one ("3 + 3 = 6, so 3 + 4 = ___", "Which is a doubles-plus-one fact?"), ten frames (fill, empty boxes,
   "Which ten frame shows 7 stars?", facts with 5), any order and related facts, think addition, take-from stories with
   the change unknown ("Mei gives some to Tao. Now Mei has 5. How many shells did Mei give away?", "Some fly away", "loses
@@ -409,7 +409,7 @@
   and half hour on clock faces (also with only 12, 3, 6, 9) and digital clocks, an hour or half an hour later or
   earlier, early or late, comparing clocks, clues and time patterns. New `src/render/art-time.ts`: `clock` (where each
   hand points, so wrong drawings like "short hand on the 7" at 7:30 can be answers), `digital`, `coins` (sizes and
-  colours as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
+  colors as in life, the value written). Quiz screen: a picture question with picture answers, wider than tall, now
   puts the question on the left and the answers 2 × 2 on the right (`qpic` in `src/ui/quiz.ts`; before, the answers
   were cut off). The Topic 13 forms sit first in `checkG1`.
 - **Grade 1, Topic 14 "Reason with Shapes and Their Attributes"** (owner's list, 25 chapters 14.1.1 to 14.9.2, none
@@ -418,7 +418,7 @@
   turned or slanted (sides and vertices to 8, a point on a straight side is no vertex), what every triangle, square,
   rectangle or hexagon has, what two shapes share or only one has, open and closed, sorting rules and the odd one out,
   square corners and equal sides (a square is a rectangle, a rectangle need not be a square), why a shape is or is not
-  one (open, unequal sides, the wrong count; colour, size and turning never matter), riddles, straws; composing with up
+  one (open, unequal sides, the wrong count; color, size and turning never matter), riddles, straws; composing with up
   to 4 pieces (which pieces, the piece in the gap, the shape they make, pattern blocks, two steps: each rectangle of 2
   squares); solids: faces, vertices and edges (more, the same, in all), naming solids turned, tracing faces, what rolls
   or stacks, things around us, towers and prisms of small cubes, Venn diagrams of shapes and of solids. New
@@ -548,7 +548,7 @@
   that tell a story, argued about (who is right, which does NOT tell it). No new picture kind (`bar` and `barCmp`), so
   no screenshots.
 - **Grade 2 Topic 8 "Work with Time and Money"** (owner's list, 8 lessons 8-1 to 8-8, 22 chapters 8.1.1 to 8.8.2,
-  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the grey
+  none created). The "also consider" titles became 8.2.4, 8.4.2, 8.4.3, 8.6.3, 8.6.4, 8.7.2, 8.7.3 and 8.8.2; the gray
   counter "(71)" after 8.6.2's title is not part of it; 8.8.2's title is cut at the image's bottom edge and was
   completed as "Elapsed time word problems: find the elapsed time", and taken as the last chapter of 8-8 (the image may
   go on below it). Grade 1 Topic 13 reads clocks to the hour and half hour and Grade 1 Topic 16 names coins and counts
@@ -793,7 +793,7 @@
   figure, the corners of a drawn figure with every written side checked against its true length). Owner's answer, 11
   Dec 2026, at this first Grade 3 measurement Topic: idea chapters use generators, like Kindergarten, Grade 1 and Grade
   2 (Grade 3's own story sentences). Grade 2 Topic 13 tiles rectangles and counts squares by rows and columns; Topic 6
-  goes further (Common Core 3.MD.C.5-7): area as unit squares (a coloured part, the greatest area, how much greater),
+  goes further (Common Core 3.MD.C.5-7): area as unit squares (a colored part, the greatest area, how much greater),
   figures made or changed to a given area (add, take away, nothing, rows already used, figures from many squares),
   other units (triangles, small rectangles, big tiles of 4) and changing between them, figures picked by their area
   (not, two together, squares counted as triangles as the trap), rectangles with a given area (how many, not, made
@@ -806,7 +806,7 @@
   rectangles or a rectangle take away its cut-out (L and U shapes), rectangles with missing squares (the corner counted
   once) and the area between two rectangles (a missing side, a path all around). The introductions use sides of 11 to
   15 and areas past 100, with no sum or difference written with + or − and no result in bold. Two new picture kinds in
-  `src/render/art-g3.ts`: `figs` (figures of unit squares, one or four with letters, colours, half squares, squares cut
+  `src/render/art-g3.ts`: `figs` (figures of unit squares, one or four with letters, colors, half squares, squares cut
   into 2 units, grid paper, a rectangle's outline with missing squares) and `rlab` (a figure drawn to scale with its
   sides written outside: a corner or the middle cut out of the top, a rectangle inside, dashed cuts, letters); `area`
   from Topic 5. Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at (the side labels made bigger and the
@@ -957,10 +957,10 @@
   60), time patterns (the next time, the gap, a blank, gaps of more than an hour, the nth show), liters and
   milliliters, grams and kilograms (the right unit, estimates, about 1 unit, ordering four things, measuring tools and
   units), conversions (1 L = 1,000 mL, 1 kg = 1,000 g; blanks, compare, the greatest, joined amounts), beakers and
-  scales read (labelled and unlabelled marks, how much more, two beakers, equal things, a bowl taken away), word
+  scales read (labeled and unlabeled marks, how much more, two beakers, equal things, a bowl taken away), word
   problems that add, subtract, multiply, divide and take two steps, and two-step start and end times. The times of
   14-1 never use 12 o'clock; the introductions do. Each chapter's set 1 starts at another place of the seed (`sk`),
-  so neighbouring chapters do not show the same times. New pictures `beaker` and `dial` in `src/render/art-meas3.ts`,
+  so neighboring chapters do not show the same times. New pictures `beaker` and `dial` in `src/render/art-meas3.ts`,
   seen at 390x844, 360x640 and 844x390: a tall beaker and a round dial were too small on the small phone and
   sideways, so the beaker is wide and low and the scale has a half-round dial, with numbers every 200 g on a 1,000 g
   dial; readings stay 3 marks from either end, so every wrong number is a whole number of marks away.
@@ -1000,7 +1000,7 @@
 - **Grade 3 Topic 17 "Step Up to Grade 4" (M9, 16 Dec 2026), 13 chapters, 17.1.1 to 17.10.1, none created:** one
   file, `src/math/g3/t17.ts`; the last Grade 3 Topic, so Grade 3 is complete (Topics 1-17). `checkT17` in
   `test/math-g3.test.ts` works every answer out again from the question's numbers and words, and from the picture (the
-  area model's parts, the bar's two colors, the labelled bar's parts, the turn's parts, and the lines' points: the
+  area model's parts, the bar's two colors, the labeled bar's parts, the turn's parts, and the lines' points: the
   angle at the vertex, the directions of two or three lines). Grade 4 Common Core ahead of time, kept small: 10 times as
   much (4.NBT.A.1, to 10 000s), basic facts × 10, 100, 1000 and tens × tens (4.NBT.B.5 start), 2-digit × tens with an
   area model, division with remainders and what a remainder means in a story (round up, leave out, the remainder itself,
@@ -1027,5 +1027,5 @@
 - **The session before** (Kindergarten from Topic 9 on): the prompt and every working rule and technical note are in
   `docs/prompts/MathMode_M9_K2.md` (owner, 1 Dec 2026: "I want an identical job as you did").
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
-  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licences
+  7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licenses
   pages (wording for approval).

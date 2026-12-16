@@ -12,7 +12,7 @@ describe("copyright and privacy", () => {
     expect(setup).toContain('href="./privacy.html"');
   });
 
-  it("every sound in the game is credited in the third-party licences and on the copyright page", () => {
+  it("every sound in the game is credited in the third-party licenses and on the copyright page", () => {
     const sounds = fs.readdirSync(new URL("../src/assets/sounds", import.meta.url)).filter((f) => f.endsWith(".mp3"));
     const credits = read("public/licenses/third-party.txt"), page = read("public/copyright.html");
     expect(sounds.length).toBeGreaterThan(0);

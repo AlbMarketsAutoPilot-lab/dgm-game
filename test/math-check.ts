@@ -59,12 +59,12 @@ export const SING = new Map<string, string>([...Object.values(NOUN).map(([s, p])
 
 /** How many of `what` ("coins", "cubes", "stickers", "red lanterns" …) the picture holds, from its data. */
 export function countIn(p: CountPic, what: string): number {
-  const colour = /^(red|yellow|green) lanterns$/.exec(what)?.[1];
+  const color = /^(red|yellow|green) lanterns$/.exec(what)?.[1];
   const is = (t: string) => what === "stickers" ? t.endsWith("sticker") : PLURAL.get(what) === t;
   switch (p.kind) {
     case "frame": return p.cells.filter((c) => c && is(c)).length;
     case "group": return p.rows.flat().filter(is).length;
-    case "strings": return p.rows.flat().filter((c) => (colour ? c === colour : what === "lanterns")).length;
+    case "strings": return p.rows.flat().filter((c) => (color ? c === color : what === "lanterns")).length;
     case "cubes": expect(what).toBe("cubes"); return p.towers.flat().length;
     case "box": expect(what).toBe("lanterns"); return p.n;
     case "pair": return [...p.top, ...p.bottom].filter(is).length;
@@ -392,7 +392,7 @@ export function check(q: Question): void {
   // ---- Topic 6: addition ----
   const OP = (o: string) => (q.optionPics ?? {})[o] as CountPic;
   const nums = (t: string) => (t.match(/\d+/g) ?? []).map(Number);
-  /** The two parts a picture shows: the two groups of an addition picture, the two colours of a cube train, the two kinds on a frame. */
+  /** The two parts a picture shows: the two groups of an addition picture, the two colors of a cube train, the two kinds on a frame. */
   const partsOf = (p: CountPic): number[] => {
     if (p.kind === "sum") return [p.a.length, p.b.length];
     if (p.kind === "cubes") { const l = p.towers.flat(), k = [...new Set(l)]; return k.map((c) => l.filter((x) => x === c).length); }
@@ -439,13 +439,13 @@ export function check(q: Question): void {
   const pics = q.optionPics ?? {}, P = (o: string) => pics[o] as CountPic;
   const groupOf = (p: CountPic) => (p.kind === "group" ? p.rows.flat() : p.kind === "strings" ? p.rows.flat() : []);
   if (q.question === "Which lantern belongs with these lanterns?") { const c = groupOf(q.pic!)[0]; return exactlyOne((o) => P(o).kind === "strings" && groupOf(P(o)).join() === c); }
-  if (q.question === "Which string is sorted by colour?") {
+  if (q.question === "Which string is sorted by color?") {
     const together = (l: string[]) => l.every((c, i) => i === 0 || c === l[i - 1] || !l.slice(0, i).includes(c));
     const sorted = (x: string[]) => [...x].sort().join();
     for (const o of opts) expect(sorted(groupOf(P(o)))).toBe(sorted(groupOf(P(q.answer))));
     return exactlyOne((o) => together(groupOf(P(o))));
   }
-  if (q.question === "Sort the lanterns by colour. How many groups are there?" || q.question === "Sort the things. How many groups are there?") return exactlyOne((o) => Number(o) === new Set(groupOf(q.pic!)).size);
+  if (q.question === "Sort the lanterns by color. How many groups are there?" || q.question === "Sort the things. How many groups are there?") return exactlyOne((o) => Number(o) === new Set(groupOf(q.pic!)).size);
   if (q.question === "Which one is the same as this one?" || q.question === "Which one is the same shape and size as this one?") {
     const me = q.pic as { t: string; big?: boolean }, size = q.question.includes("size");
     return exactlyOne((o) => { const x = P(o) as { t: string; big?: boolean }; return x.t === me.t && (!size || (x.big ?? true) === (me.big ?? true)); });

@@ -117,7 +117,7 @@ before it goes into the code.
 
 | Square | Area | New |
 |---|---|---|
-| 7 | Home Town | **The Candle Walk:** by old custom a traveller to the Lantern Festival carries a lit candle to the end of their street; next turn you move exactly 1 square. |
+| 7 | Home Town | **The Candle Walk:** by old custom a traveler to the Lantern Festival carries a lit candle to the end of their street; next turn you move exactly 1 square. |
 | 15 | Countryside | The Bog is removed. |
 | 20 | Countryside | **The Village Bus:** forward to 36 (jumps over the tree; the Forest effect applies). |
 | 30 / 45 / 85 | Forest / Mountains / Big City | Bonus card, each with its own story (45 was the Bog boots). |
@@ -127,7 +127,7 @@ before it goes into the code.
 | 54 | Mountains | Needs a new destination (its old one, 67, is no longer the Lodge): phase B. |
 | 69 | Seaside | **The Dragon Boat:** forward to 97 (see below). |
 | 74 | Seaside | **The Storm:** back to 57. |
-| 79 | Big City | **The Swap Market** (new blue ◆ colour and icon): give one card if you hold one, otherwise take one; with 3–4 players you choose the player (only those who can receive / have a card are offered); with 2 players it is automatic; nothing happens if no card can move. The Bonus card cannot cancel it. |
+| 79 | Big City | **The Swap Market** (new blue ◆ color and icon): give one card if you hold one, otherwise take one; with 3–4 players you choose the player (only those who can receive / have a card are offered); with 2 players it is automatic; nothing happens if no card can move. The Bonus card cannot cancel it. |
 | 91 | Big City | **Asleep on the Train:** back to 71 (exactly 20). |
 | 100 | Big City | Back to 82, for **everyone**; new story for the Big City. |
 
@@ -165,7 +165,7 @@ you are bumped Home and the deal ends; a player who swaps onto 97 (Plot Twist, a
 One top 10 on the device, whoever played. Each person has a clock from leaving Home to the finish; it keeps running
 after a bump. **Changed by the owner in phase E (26 Nov 2026):** the clock never pauses and is never saved: any
 interruption voids the time for good (see "Owner decisions in phase E"). Only wins by people count (robots may play).
-Columns: rank · player colour · time · date · number of players · destination. Messages for a top-10 time and for a
+Columns: rank · player color · time · date · number of players · destination. Messages for a top-10 time and for a
 time outside the top 10: approved in phase E.
 
 ### Postcards
@@ -243,7 +243,7 @@ approved by the owner after seeing it.
   use the approved patterns, for everyone. No square numbers on screen except the "→ 24" label.
 - **Mr. Lin's figure** is the owner's own picture (`src/assets/guide/mr-lin.webp`, white background removed), in a round
   medallion at the top right of his panel, his name on its left, breathing gently. The panel has a little space around
-  it in the colour around the board. His welcome and his area announcements play the "lantern-out" sound. The use
+  it in the color around the board. His welcome and his area announcements play the "lantern-out" sound. The use
   rights of the tool that made the picture are to be checked by the owner before release (phase G).
 - **Texts** (C2, all approved word for word, in `src/ui/app.ts`): the questions, buttons, notifications, labels and
   boxes. At Home and at the fallen tree Mr. Lin speaks in his own words ("To begin your journey, you may leave your fate
@@ -252,7 +252,7 @@ approved by the owner after seeing it.
   everywhere (finish square, start screen, the winner's postcard). The old welcome popup is gone.
 - **Win popup:** "{p} made it!", Mr. Lin's finish story, "New game" · "Postcard album". A **Records** button (the
   ranking of finish times) comes with the leaderboard in phase E.
-- **Board:** event squares are striped in their kind's colour (green ▲, red ▼, blue ◆ for the Swap Market); the area
+- **Board:** event squares are striped in their kind's color (green ▲, red ▼, blue ◆ for the Swap Market); the area
   signs (`areaSign()`) say "Now entering"; the last arrow into the festival shows.
 - **Squares 96 and 99** tell of the lantern's flame instead of keys: "The Flame Goes Out" and "Out Again!", with two new
   pictures (a lantern on the cobbles, no pole, no houses); the rules are unchanged.

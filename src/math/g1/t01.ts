@@ -2,13 +2,13 @@
 // ==== Topic 1: Understand Addition and Subtraction (owner, 1 Dec 2026: word problems with generators, like Kindergarten) ====
 import { ADD, addQ, awayPic, cap, CROSS, ex, exAdd, exSub, FACTS, four, type GkChapter, int, make, many, MATCH, MINUS, NAMES, NOUN, of, oneTrue, onFrom, type Opt, PARTS, pick, pickOne, type Rnd, sentencePickSub, shuffled, six, STORY, STORY_PICS, STORY7, storyQ, storySentence, storySentenceSub, storySub, SUB, subQ, SUBSENT, sumPic, THINGS4, train2, trainOff, W } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
-import type { CountPic, CubeColour, Thing } from "../../render/art-count";
+import type { CountPic, CubeColor, Thing } from "../../render/art-count";
 import { addendStory, addStory, apartStory, C, CHANGE, changeQ, cmpStory, cmpUnknown, COMPARE, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, hopsPic, JUMPS1, leftDiff, leftSum, leftWhole, lineJumps, lp1, MODEL_SENT, MOREFEWER, NOTWAY1, noun, SENT1, sk1, START1, startAdd, startSub, STORIES1, TF1, togetherStory, trueOne, trueSides, wayNot, whyGreater } from "./shared";
 
 /** A cube-train story of two children's cubes put together (red and blue, as the picture shows them). */
 function joinTrains(rnd: Rnd, level: Level, a: number, b: number, withPic: boolean): Question {
   const [N, M] = shuffled(rnd, NAMES);
-  const pic: CountPic = { kind: "cubes", towers: [[...many(a, "red"), ...many(b, "blue")] as CubeColour[]], across: true, slots: 10 };
+  const pic: CountPic = { kind: "cubes", towers: [[...many(a, "red"), ...many(b, "blue")] as CubeColor[]], across: true, slots: 10 };
   return addQ(rnd, level, `${N} has ${of(a, ["red cube", "red cubes"])}. ${M} has ${of(b, ["blue cube", "blue cubes"])}. They join them into one train. How many cubes are in the train?`, a, b,
     `${N}'s red cubes`, `${M}'s blue cubes`, withPic ? { pic } : {});
 }
@@ -79,7 +79,7 @@ function modelsMatch(rnd: Rnd, level: Level, a: number, b: number, kind: 0 | 1 |
   const model = (x: number, y: number): [string, CountPic] => [
     [`a number line: from ${x}, ${y} ${y === 1 ? "jump" : "jumps"}`, hopsPic(x, y)],
     [`a ten frame: ${x} and ${y}`, { kind: "frame", cells: [...many(x, c), ...many(y, d), ...many(10 - x - y, null)] }],
-    [`a cube train: ${x} and ${y}`, { kind: "cubes", towers: [[...many(x, "red"), ...many(y, "blue")] as CubeColour[]], across: true, slots: 10 }],
+    [`a cube train: ${x} and ${y}`, { kind: "cubes", towers: [[...many(x, "red"), ...many(y, "blue")] as CubeColor[]], across: true, slots: 10 }],
     [`two groups: ${x} and ${y}`, sumPic(t, x, y)],
   ][kind] as [string, CountPic];
   const opts: Opt[] = [{ label: model(a, b)[0], pic: model(a, b)[1], ok: true, why: `It shows ${a} and ${b}: ${a} + ${b} = ${a + b}.` }];
@@ -92,11 +92,11 @@ function modelsMatch(rnd: Rnd, level: Level, a: number, b: number, kind: 0 | 1 |
 }
 /** "Which model shows 9 − 4 = 5?" (number lines back, things crossed out or cube trains) */
 function modelsMatchSub(rnd: Rnd, level: Level, n: number, k: number, kind: 0 | 1 | 2): Question {
-  const t = pick(rnd, THINGS4), colour = pick(rnd, ["red", "blue", "yellow", "green"] as CubeColour[]);
+  const t = pick(rnd, THINGS4), color = pick(rnd, ["red", "blue", "yellow", "green"] as CubeColor[]);
   const model = (x: number, y: number): [string, CountPic] => [
     [`a number line: from ${x}, ${y} ${y === 1 ? "jump" : "jumps"} back`, hopsPic(x, y, true)],
     [`${of(x, NOUN[t])} with ${y} crossed out`, awayPic(t, x, y)],
-    [`a train of ${x} cubes with ${y} taken off`, { kind: "trainAway", n: x, k: y, colour } as CountPic],
+    [`a train of ${x} cubes with ${y} taken off`, { kind: "trainAway", n: x, k: y, color } as CountPic],
   ][kind] as [string, CountPic];
   const opts: Opt[] = [{ label: model(n, k)[0], pic: model(n, k)[1], ok: true, why: `It shows ${n} take away ${k}: ${n} ${MINUS} ${k} = ${n - k}.` }];
   for (const [x, y] of shuffled(rnd, [[n + 1, k], [n, k + 1], [n - 1, k], [n, k - 1], [n, n - k], [n + 1, k + 1], [n - 1, k - 1], [n + 2, k], [n - 2, k], [n, k - 2]] as [number, number][])) {
@@ -232,9 +232,9 @@ const T1 = {
   addModel: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i, true); return i % 3 === 1 ? eqPick(rnd, level, "Which number sentence does the model show?", a, b, hopsPic(a, b), "+") : modelsMatch(rnd, level, a, b, (i % 4) as 0 | 1 | 2 | 3); }),
   subModelPick: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 3 === 1 ? eqPick(rnd, level, "Which number sentence does the model show?", n, k, hopsPic(n, k, true), "−") : modelsMatchSub(rnd, level, n, k, (i % 3) as 0 | 1 | 2); }),
 };
-const MODELS1: IntroPart = { heading: "Models", text: "A model shows a sentence: a number line (start at the dot, one jump for each number added), a ten frame or cube train (one colour for each part), or two groups. Its two parts are the sentence's numbers, in the same order." };
+const MODELS1: IntroPart = { heading: "Models", text: "A model shows a sentence: a number line (start at the dot, one jump for each number added), a ten frame or cube train (one color for each part), or two groups. Its two parts are the sentence's numbers, in the same order." };
 const MODELSSUB1: IntroPart = { heading: "Models", text: "A model of taking away: a number line (start at the dot and jump back), things crossed out, or cubes taken off a train. It starts with the first number and takes away the second." };
-const CUBES1: IntroPart = { heading: "Cube trains", text: "One colour shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added." };
+const CUBES1: IntroPart = { heading: "Cube trains", text: "One color shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added." };
 const TAKEN1: IntroPart = { heading: "How many came off?", text: "If you know the whole train and how many cubes are left, count on from what is left to the whole: that is how many came off." };
 const ONEPART: IntroPart = { heading: "One part unknown", text: "If a story tells the whole and one part, find the other part: count on from the part to the whole." };
 const SOMEMORE: IntroPart = { heading: "Some more", text: "If a story says \"some more\", that number is missing: write ___ for it, as in 20 + ___ = 23." };
@@ -242,7 +242,7 @@ const COMPAREPIC: IntroPart = { heading: "Comparing", text: "Things with no part
 const WORDSEQ1: IntroPart = { heading: "Words and numbers", text: "Plus is +; equals and \"is the same as\" are =. \"Twenty-three is the same as twenty plus three\" is 23 = 20 + 3; \"Twenty plus what number makes twenty-three?\" is 20 + ___ = 23." };
 const exCubes = ex("A train of 20 red cubes and some blue cubes has 23 cubes: count on from twenty, so there are **3** blue cubes.");
 const PICSTORY: IntroPart = { heading: "Stories with pictures", text: "The picture shows the story: the first group is what there was, the second group is what was added. Count on from the first group." };
-const TRAINS: IntroPart = { heading: "Cube trains", text: "A cube train can show a story: one colour for each group. Join the two groups into one train and count all the cubes." };
+const TRAINS: IntroPart = { heading: "Cube trains", text: "A cube train can show a story: one color for each group. Join the two groups into one train and count all the cubes." };
 const BOTH: IntroPart = { heading: "Both parts unknown", text: "A number can be made of two parts in many ways. When a story tells only the whole, any two numbers that add up to it could be right: add each pair to check it." };
 const exBoth = ex("Twelve apples in two bags: 6 and 6, 10 and 2, or 7 and 5. Each pair makes **12**, so each could be right.");
 const exCmp = ex("Ana has 15 apples and Kai has 11. Count on from eleven: twelve, thirteen, fourteen, fifteen. Ana has **4** more apples, and Kai has 4 fewer: 15 − 11 = 4.");

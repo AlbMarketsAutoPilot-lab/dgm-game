@@ -1,6 +1,6 @@
 // Math mode M9, Kindergarten Topic 6 (split from src/math/gk.ts, audit T2: one file per Topic).
 // ==== Topic 6: Understand Addition (owner, 30 Nov 2026: Kindergarten word problems have generators too) ====
-import type { CountPic, CubeColour, Thing } from "../../render/art-count";
+import type { CountPic, CubeColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { cap, CUBES, ex, four, type GkChapter, int, isAre, make, many, NOUN, of, pick, type Rnd, shuffled, W } from "./shared";
 import { pairMakes, partOf } from "./t03";
@@ -11,8 +11,8 @@ export const NAMES = ["Mei", "Tao", "Ana", "Sam", "Lea", "Kai"];
 export const onFrom = (a: number, b: number) => Array.from({ length: b }, (_, i) => W(a + i + 1)).join(", ");
 /** Two parts for a sum up to `max` (each at least 1). */
 const parts = (rnd: Rnd, lo: number, max: number): [number, number] => { const s = int(rnd, Math.max(2, lo), max), a = int(rnd, 1, s - 1); return [a, s - a]; };
-/** A cube train of a cubes of one colour and b of another (joined). */
-export const train2 = (rnd: Rnd, a: number, b: number): CountPic => { const [c, d] = shuffled(rnd, CUBES); return { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColour[]], across: true, slots: 10 }; };
+/** A cube train of a cubes of one color and b of another (joined). */
+export const train2 = (rnd: Rnd, a: number, b: number): CountPic => { const [c, d] = shuffled(rnd, CUBES); return { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColor[]], across: true, slots: 10 }; };
 export const sumPic = (t: Thing, a: number, b: number, u: Thing = t): CountPic => ({ kind: "sum", a: many(a, t), b: many(b, u) });
 
 /** The answer to a + b: corrections for each wrong total (only the first part, only the second, counted wrong). */
@@ -119,12 +119,12 @@ export function modelPick(rnd: Rnd, level: Level, a: number, b: number, t: Thing
   }
   return pickOne(rnd, level, `Which picture shows ${a} + ${b}?`, opts);
 }
-/** "7 cubes: 4 are red. How many are blue?" (a train taken apart in two colours). */
+/** "7 cubes: 4 are red. How many are blue?" (a train taken apart in two colors). */
 export function takeApart(rnd: Rnd, level: Level, a: number, b: number): Question {
-  const [c, d] = ["red", "blue"] as CubeColour[], n = a + b, opts = four(rnd, b, 0, 10); // always red and blue: one voice clip per pair of numbers
+  const [c, d] = ["red", "blue"] as CubeColor[], n = a + b, opts = four(rnd, b, 0, 10); // always red and blue: one voice clip per pair of numbers
   return make(level, `This train has ${n} cubes. ${a} ${isAre(a)} ${c}. How many are ${d}?`, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
     o === n ? `${n} is all the cubes. Count only the ${d} ones.` : o === a ? `${a} is the ${c} cubes. Count the ${d} ones.` : `${a} and ${o} make ${a + o}, not ${n}.`]),
-  `${b}. ${a} ${c} and ${b} ${d} make ${n}: ${a} + ${b} = ${n}.`, { pic: { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColour[]], across: true, slots: 10 } });
+  `${b}. ${a} ${c} and ${b} ${d} make ${n}: ${a} + ${b} = ${n}.`, { pic: { kind: "cubes", towers: [[...many(a, c), ...many(b, d)] as CubeColor[]], across: true, slots: 10 } });
 }
 
 export const ADD = (to: number): IntroPart => ({ heading: "Adding", text: `To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to ${to}.` });
@@ -184,7 +184,7 @@ const T6 = {
   wordProblems: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return storyQ(rnd, level, i % 2 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
 };
 export const I6 = {
-  cubes: (to: number) => [ADD(to), { heading: "Cube trains", text: "A train of two colours shows two groups put together. Count the cubes of one colour, then count on with the other colour." }, SENT, exAdd],
+  cubes: (to: number) => [ADD(to), { heading: "Cube trains", text: "A train of two colors shows two groups put together. Count the cubes of one color, then count on with the other color." }, SENT, exAdd],
   trainWords: (to: number) => [ADD(to), STORY, { heading: "Cube trains", text: "A cube train can show a story: the first cubes are what there was, the cubes added are the more. Count them all." }, exAdd],
   takeApart: [PARTS, SENT, { heading: "Which pair makes it?", text: "Add each pair by counting on: the pair that ends on the number makes it." }, ex("Twelve is 10 and ___: count on from ten, eleven, twelve. That is 2 numbers, so the part is **2**.")],
   pictures: [ADD(10), SENT, exAdd],

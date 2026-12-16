@@ -3,8 +3,8 @@
 // - beaker: one or two measuring beakers, a mark every `step` on the glass (longer marks with a number every `lab`), the
 //   unit (mL or L) over the numbers, water up to `v`;
 // - dial: a kitchen scale with a round dial from 0 to `max` (a mark every `step`, a number every `lab`), its unit (g or
-//   kg) under the centre, the red needle at `v`, an empty tray on top (the question names what lies on it).
-// The game's own style: paper card, purple ink outline, soft festival colours; numbers large enough for a small phone.
+//   kg) under the center, the red needle at `v`, an empty tray on top (the question names what lies on it).
+// The game's own style: paper card, purple ink outline, soft festival colors; numbers large enough for a small phone.
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;

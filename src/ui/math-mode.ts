@@ -35,7 +35,7 @@ const MT = {
   welcomeTitle: "Math mode is on",
   welcome: (nick: string) => `Welcome, ${nick}! From now on, your math progress is kept on this device under your nickname. Each new game, pick your nickname to play with Math mode.`,
   understand: "I understand",
-  whoTitle: (colour: string) => `Who plays ${colour}?`,
+  whoTitle: (color: string) => `Who plays ${color}?`,
   who: "Pick your nickname to play with Math mode, so I can show you the right math questions and keep your math progress.",
   newNick: "A new nickname",
   inviteTitle: "Math mode",

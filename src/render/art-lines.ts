@@ -6,7 +6,7 @@
 //   whole turn), with the angle's arc;
 // - amodel: an area model, a rectangle split into parts as wide as the numbers on top (`top`), as tall as the number at
 //   the side, each part's product written inside or a question mark.
-// The game's own style: paper card, purple ink outline, soft festival colours; wide and low for small and sideways screens.
+// The game's own style: paper card, purple ink outline, soft festival colors; wide and low for small and sideways screens.
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;

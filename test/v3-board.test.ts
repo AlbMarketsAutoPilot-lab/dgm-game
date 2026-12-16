@@ -91,7 +91,7 @@ describe("Lantern Festival (v3): texts and pictures", () => {
     expect(Object.keys(LF.notes ?? {}).length).toBe(30); // phase B and C patterns; M5 (owner, 29 Nov 2026): the old area effects out, the bonuses and the "no" notes in
     // "swapMarket" is kept for the partner choice, written with the buttons in phase C.
     for (const k of MOMENT_KEYS.filter((m) => m !== "swapMarket")) expect(LF.moments?.[k]?.guide, `moment ${k}`).toBeTruthy();
-    // Step I phase F: Mr. Lin's words when the die is passed, and where a traveller stands in each area
+    // Step I phase F: Mr. Lin's words when the die is passed, and where a traveler stands in each area
     for (const k of STANDING_KEYS) expect(LF.standing?.[k], `standing ${k}`).toBeTruthy();
     for (const a of LF.areas) expect(a.at, `area ${a.name} at`).toBeTruthy();
   });

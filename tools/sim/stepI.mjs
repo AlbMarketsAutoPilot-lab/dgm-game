@@ -66,7 +66,7 @@ md.push("### Bonus cards (per game, all players together; everyone starts with 1
 t(["Row", "Won on 30/45/85", "Seaside card", "Moved at the Swap Market", "Used at Home", "Used at the tree", "Robot forced (3rd throw)", "Cancelled a red square", "Cancelled an area punishment"],
   ROWS.map(([name, { r }]) => { const g = r.cards.gotPerGame, u = r.cards.usedPerGame; return [name, g.square, g.seaside, r.cards.swapMarketMovesPerGame, u.home, u.tree, u.forced, u.square, u.area]; }));
 md.push("### Places (per game, all players together)", "");
-t(["Row", "Stuck at the tree", "Dragon Boat rides", "…missed the 4", "Games won by the boat's 4", "Gifted 6", "Forest backward (incl. cancelled)", "Mountains double", "Seaside swap or card", "…of which a card", "Big City swap or lost turn", "…of which a lost turn", "Area entry undone by the square's event", "Runs of 3 / 4 / 5 / 6+ sixes"],
+t(["Row", "Stuck at the tree", "Dragon Boat rides", "…missed the 4", "Games won by the boat's 4", "Gifted 6", "Forest backward (incl. canceled)", "Mountains double", "Seaside swap or card", "…of which a card", "Big City swap or lost turn", "…of which a lost turn", "Area entry undone by the square's event", "Runs of 3 / 4 / 5 / 6+ sixes"],
   ROWS.map(([name, { r }]) => { const p = r.places, f = p.areaEffectsPerGame; return [name, p.treeStuckPerGame, p.boatRidesPerGame, p.boatMissesPerGame, pct(p.pctWinsByBoat), f.gifted6, f.backward, f.double, f.swapAhead, p.seasideCardPerGame, f.swapBehind, p.bigCityLoseTurnPerGame, p.areaSkippedByEventPerGame, r.sixes.runsOf3_4_5_6PerGame.join(" / ")]; }));
 
 const text = md.join("\n");

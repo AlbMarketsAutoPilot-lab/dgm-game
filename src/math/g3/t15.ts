@@ -112,7 +112,7 @@ const stR = (p: P, n: number): St => ({ s: rtW(n), ok: rt(p) === n });
 const stK = (p: P, n: number): St => ({ s: kW(n), ok: par15(p) === n });
 const stE = (p: P, e: boolean): St => ({ s: e ? "all sides equal" : "sides not all equal", ok: eq(p) === e });
 
-/** A question whose 4 answers are shapes on dot paper, each in its own colour. */
+/** A question whose 4 answers are shapes on dot paper, each in its own color. */
 function pickShapes(rnd: Rnd, level: Level, question: string, right: P, why: string, wrongs: [P, string][], o: Partial<GeoShape> = {}, what = "shape"): Question {
   const cs = shuffled(rnd, [0, 1, 2, 3, 4, 5]);
   if (wrongs.length < 3) throw new Error(`pickShapes: ${question}`);

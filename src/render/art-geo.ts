@@ -1,6 +1,6 @@
 // Math mode M9 (Grade 1, Topic 14 "Reason with Shapes and Their Attributes"): shapes drawn on dot paper from their
 // corners (any triangle, square, rectangle, pentagon, hexagon, open or closed), several shapes on one card, a Venn
-// diagram with two labelled rings, pieces put together into a bigger shape (or with one piece missing), solid shapes
+// diagram with two labeled rings, pieces put together into a bigger shape (or with one piece missing), solid shapes
 // stacked into a new shape, and solids turned on their side. Every picture is drawn from its data, so the test can work
 // out every answer from that data. The game's style: the purple ink outline, soft shadows, paper cards.
 import { C, INK, S, S2 } from "./art-kit";
@@ -80,7 +80,7 @@ export function geo(s: GeoShape): string {
   const ox = u - x0 * u, oy = u - y0 * u;
   return svg(W, H, `On dot paper: ${SIDES(s)}${s.open ? ", open" : ", closed"}.`, card(W, H) + dots(ox, oy, u, x0 - 1, y0 - 1, x1 + 1, y1 + 1).replace(/<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)"[^>]*\/>/g, (m, cx, cy) => (Number(cx) < 4 || Number(cy) < 4 || Number(cx) > W - 4 || Number(cy) > H - 4 ? "" : m)) + shapeAt(s, ox, oy, u) + (s.over ? overDots(ox, oy, u, x0, y0, x1, y1) : ""));
 }
-/** Dots drawn over a shape (dark, so they show on its colour). */
+/** Dots drawn over a shape (dark, so they show on its color). */
 const overDots = (ox: number, oy: number, u: number, x0: number, y0: number, x1: number, y1: number) => {
   let d = "";
   for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) d += `<circle cx="${f2(ox + x * u)}" cy="${f2(oy + y * u)}" r="${f2(Math.max(2.2, u / 11))}" fill="${INK}" opacity=".7"/>`;

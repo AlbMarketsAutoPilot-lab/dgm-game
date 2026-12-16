@@ -33,7 +33,7 @@ export function lenThing(t: LenThing, x: number, y: number, len: number): string
       + `<path d="M${f2(e - 17)} ${y - 6}Q${f2(e - 4)} ${y - 6} ${e} ${y}Q${f2(e - 4)} ${y + 6} ${f2(e - 17)} ${y + 6}Z" fill="#6b4f34" ${S2} stroke-width="1.4"/><path d="M${f2(e - 7)} ${y - 1}Q${f2(e - 2)} ${y} ${e} ${y}" stroke="#e8607f" stroke-width="2.4" fill="none"/>`;
   }
 }
-/** A thing standing on the ground (y the ground), its whole height h, centred at x. */
+/** A thing standing on the ground (y the ground), its whole height h, centered at x. */
 export function hThing(t: HThing, x: number, y: number, h: number): string {
   const top = y - h;
   switch (t) {
@@ -83,7 +83,7 @@ export function heights(items: { t: HThing; h: number; lift: number }[], labels 
 
 /** A small cup of water (the unit of capacity). */
 const cupIcon = (x: number, y: number) => `<path d="M${x - 6} ${y - 7}H${x + 6}L${x + 4.5} ${y + 5}H${x - 4.5}Z" fill="#fffdf6" ${S2} stroke-width="1.2"/><path d="M${x - 5} ${y - 3}H${x + 5}L${x + 4} ${y + 4}H${x - 4}Z" fill="#7fc8f8"/>`;
-/** A container, its size growing with the cups it holds, centred at x, standing on y. */
+/** A container, its size growing with the cups it holds, centered at x, standing on y. */
 function containerPic(c: Container, x: number, y: number, cups: number): string {
   const k = 0.8 + cups * 0.09, w = 34 * k, h = 34 * k;
   switch (c) {

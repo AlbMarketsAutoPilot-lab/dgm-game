@@ -45,7 +45,7 @@ export const GUIDE: Page[] = [
   },
   {
     pic: areasShot, alt: 'A token entering a new area: the sign "Now entering · Mountains"', title: "Areas",
-    text: "The board has <b>6 areas</b>. The first time you enter a new area with your own roll, a short math quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveller ahead, or one more turn. You are told which as you arrive. Computer players get no area bonus.",
+    text: "The board has <b>6 areas</b>. The first time you enter a new area with your own roll, a short math quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveler ahead, or one more turn. You are told which as you arrive. Computer players get no area bonus.",
   },
   {
     pic: bumpShot, alt: "A bump: Blue lands on Red's square, Red goes back Home and needs no 6 to leave", title: "Bump!",

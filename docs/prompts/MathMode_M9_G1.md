@@ -94,8 +94,8 @@ docs/prompts/MathMode_M9_G1.md, "Building a Topic", word for word.
 - **Answers order:** small whole numbers are shown in counting order unless the order gives the answer away
   (greater / less, missing numbers or parts, one / ten more or less): then `shuffle: true`.
 - **Pictures** are drawn from the question's data (never a fixed image), in the game's style (purple ink outline, soft
-  shadow, paper card, the Lantern Festival's things), detailed, never childish, **no people**. Colour is never alone
-  (each lantern colour has its own shape). Picture answers of one question have the same size. Things of real life
+  shadow, paper card, the Lantern Festival's things), detailed, never childish, **no people**. Color is never alone
+  (each lantern color has its own shape). Picture answers of one question have the same size. Things of real life
   agree with life (a bigger container holds more; the heavier thing goes down on the scale). Existing kinds in
   `art-count.ts`, `art-shapes.ts`, `art-measure.ts`: frames (5, 10, 20, 30 boxes), strings of lanterns, groups, cubes
   (towers, trains, two trains), box, pair, one, venn, graph, sum, away, trainAway, chart (to 20, 30, 50, 100, 120),
@@ -167,7 +167,7 @@ anywhere, change and start unknown, models, true or false), never Kindergarten's
   corrections so they do not start that way unless they mean it ("Some … were left out", "counted two times").
 - Grammar: "1 mooncake" / "2 mooncakes", "is" / "are" (`of()`, `isAre()`, `has()`).
 - Option labels are shown in the correction ("Right answer: a pink square. …"): make them read well and unique (a
-  colour word, "two circles and an oval").
+  color word, "two circles and an oval").
 - Two numbers equal in a pair ("3 + 3") can make two options the same: choose different numbers where it matters.
 - Changing a shared helper changes earlier chapters: add a parameter with the old value as its default, then check
   with `git status data/math` that no earlier file changed.
@@ -180,6 +180,6 @@ anywhere, change and start unknown, models, true or false), never Kindergarten's
 ## Still open (do not decide alone)
 
 - **The stand-in rule** (above).
-- **The voice credit** wording on the copyright and licences pages (Kokoro, Apache 2.0; Kindergarten keeps its
+- **The voice credit** wording on the copyright and licenses pages (Kokoro, Apache 2.0; Kindergarten keeps its
   voice).
 - **Merging** branch claude/math-M9 to main: only when the owner asks.

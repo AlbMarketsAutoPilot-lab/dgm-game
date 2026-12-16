@@ -6,13 +6,13 @@
 // - io: an input/output table (Topic 3): the rule on top, then a row of In numbers and a row of Out numbers;
 // - col: a column addition (Topic 4; since Topic 10 three-digit, a new hundred over the hundreds), with the new tens over the tens, and the sum under the line, or the partial sums (tens, ones, sum) beside it;
 //   with op "−" a column subtraction (Topic 6), a broken ten shown over the first number (its digits crossed out).
-// The game's own style: paper card, purple ink outline, soft festival colours.
+// The game's own style: paper card, purple ink outline, soft festival colors.
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
 const svg = (W: number, H: number, label: string, s: string) => `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
 const num = (x: number, y: number, t: string | number, size = 16, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
-/** A box with a red question mark, centred on (x, y) (big enough to read on a phone, M9 screenshots). */
+/** A box with a red question mark, centered on (x, y) (big enough to read on a phone, M9 screenshots). */
 const ask = (x: number, y: number): string => `<rect x="${x - 17}" y="${y - 17}" width="34" height="34" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${num(x, y + 9, "?", 26, C.red)}`;
 const ask_ = ask;
 const sign = (k: number) => `${k > 0 ? "+" : "−"}${Math.abs(k)}`;
@@ -104,7 +104,7 @@ export function io(rule: number | undefined, ins: number[], outs: number[], ask?
 
 /** A column addition (Topic 4): the numbers one under another, tens under tens and ones under ones (T and O on top, H
  * too when a number has 3 digits), + before the last one, a line, then the rows under it. `below`: the sum alone, or the
- * partial sums (the tens, the ones, then their total after a second line, labelled); an empty list leaves the answer row
+ * partial sums (the tens, the ones, then their total after a second line, labeled); an empty list leaves the answer row
  * blank. `carry`: the small number over the tens (the new tens), or "?". Every "?" is a red box. `op` "−" (Topic 6): a
  * column subtraction of two numbers; `trade`: a ten broken, the first number's tens and ones digits crossed out and the
  * new tens and the new ones (13) written over them, either one "?". */

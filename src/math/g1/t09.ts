@@ -354,7 +354,7 @@ const WORDS9: IntroPart = { heading: "Greater than, less than, equal to", text: 
 const SYM9: IntroPart = { heading: "The symbols >, < and =", text: "> means is greater than; < means is less than; = means is equal to. The open side always faces the greater number. Read from left to right." };
 const BLOCKS9: IntroPart = { heading: "Comparing blocks", text: "Count the rods for the tens and the single cubes for the ones. More blocks in all does not mean greater: the side with more rods is greater." };
 const STORY9: IntroPart = { heading: "Comparing in stories", text: "More means a greater number; fewer means a smaller number. \"Could have\" means many numbers work: choose the one that fits. More than one number but fewer than another means between them. On a number line, greater numbers are to the right." };
-const ORDER9: IntroPart = { heading: "Putting numbers in order", text: "From least to greatest: start with the number with the fewest tens; for the same tens, the fewer ones first. From greatest to least, the other way. Each number must fit between its neighbours." };
+const ORDER9: IntroPart = { heading: "Putting numbers in order", text: "From least to greatest: start with the number with the fewest tens; for the same tens, the fewer ones first. From greatest to least, the other way. Each number must fit between its neighbors." };
 const GUESS9: IntroPart = { heading: "Clues", text: "A clue tells something about the number: how many tens or ones, or what it is greater or less than. The number must fit every clue, not only one. Check each answer with each clue." };
 const I9 = {
   oneTen: [ONETEN9, ex("1 less than 100 is **99**, and 10 less than 100 is **90**.")],

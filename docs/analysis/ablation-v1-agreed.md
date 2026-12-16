@@ -38,7 +38,7 @@ Excitement wants: lead changes ↑, late overtakes ↑, close finishes ↑, firs
 | 118 | Advance to 124 | 0 | +0.01 | +0.1 | -0.2 | +0.3 | 0 | +0.1 | +0.1 | +0.05 |
 | 123 | Throw 3 times, move the total | -0.1 | +0.02 | +0.1 | -0.5 | -0.2 | -0.09 | 0 | 0 | -0.06 |
 | 128 | Go to nearest punishment and do it | +0.1 | -0.02 | -0.6 | +0.1 | +0.4 | +0.08 | +0.1 | +0.1 | -0.69 |
-| 133 | Hotel reservation cancelled, go to 109 | +0.2 | -0.07 | -0.8 | +0.8 | +0.2 | +0.15 | +0.2 | +0.1 | -0.04 |
+| 133 | Hotel reservation canceled, go to 109 | +0.2 | -0.07 | -0.8 | +0.8 | +0.2 | +0.15 | +0.2 | +0.1 | -0.04 |
 | 138 | Follow the snake - become Snake Leader | -0.6 | +0.19 | +2.7 | +3.5 | -0.7 | -0.73 | -0.6 | -0.5 | -0.06 |
 | 143 | The other players double what they throw | 0 | -0.01 | +0.1 | 0 | +0.5 | -0.02 | 0 | +0.1 | +0.01 |
 | 148 | Go in prison again | +0.5 | -0.1 | -1.2 | +0.8 | +0.8 | +0.26 | +0.3 | +0.1 | -0.09 |

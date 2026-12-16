@@ -25,7 +25,7 @@ Impact = win % when the die put the player on the tile minus win % when the die 
 | 7 | S | slowNext | Busy crossing | 25.1 | -1.1 |
 | 10 | B | jump | Early bus | 21.4 | 2 |
 | 12 | B | extraRoll | Bus arrives | 21.1 | 0.9 |
-| 15 | S | wait | Flat tyre | 17.7 | -0.3 |
+| 15 | S | wait | Flat tire | 17.7 | -0.3 |
 | 17 | B | jump | Tractor ride | 19.8 | 1.6 |
 | 20 | B | jump | Hot-air balloon | 19.5 | 2.9 |
 | 22 | B | rollSum | Four-leaf clover | 17.7 | 1.8 |
@@ -43,7 +43,7 @@ Impact = win % when the die put the player on the tile minus win % when the die 
 | 47 | S | skip | Bridge repairs | 19.9 | -1.9 |
 | 48 | C | choice | Path through the reeds | 23.3 | 0.6 |
 | 50 | S | jump | Wrong turn | 21.9 | -3.5 |
-| 51 | place | place | Harbour | 28.7 | 1.1 |
+| 51 | place | place | Harbor | 28.7 | 1.1 |
 | 53 | B | jump | Mountain bus | 28.8 | 3.9 |
 | 54 | C | choice | Cable car | 23.3 | 0.9 |
 | 56 | S | jump | Muddy slide | 14.4 | -3.5 |

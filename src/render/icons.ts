@@ -1,4 +1,4 @@
-// Line icons for every `icon` name in the board files (GCD §14: every event has a colour and an icon).
+// Line icons for every `icon` name in the board files (GCD §14: every event has a color and an icon).
 // SVG path data on a 24 × 24 grid, drawn with the purple ink pen. Simple shapes, so they read at small sizes.
 
 const c = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
@@ -35,7 +35,7 @@ export const ICONS: Record<string, string> = {
 const paths = new Map<string, Path2D>();
 
 /**
- * Draws icon `name` centred on (x, y), `size` units wide, with the current stroke style.
+ * Draws icon `name` centered on (x, y), `size` units wide, with the current stroke style.
  * Unknown names draw a question mark so a missing icon is visible, never silent.
  */
 export function drawIcon(ctx: CanvasRenderingContext2D, name: string, x: number, y: number, size: number, width = 1.7): void {

@@ -166,7 +166,7 @@ const I11 = {
   learnTens: [SKIP, TENS11, exHundred],
   hundredChart: [CHART100, FWD, ex("On a chart past 100, the box after 109 holds **110**: it starts a new row.")],
   pictures: [COUNT100, TENS11, ex("Beads in rows of ten: four full rows and 3 more. Ten, twenty, thirty, forty, then forty-one, forty-two, forty-three: **43** beads.")],
-  sequences: [COUNT100, SKIP, { heading: "Missing numbers", text: "Look at how the line counts: by ones, each number is one more; by tens, each number is ten more. The missing number fits between its neighbours." }, exHundred],
+  sequences: [COUNT100, SKIP, { heading: "Missing numbers", text: "Look at how the line counts: by ones, each number is one more; by tens, each number is ten more. The missing number fits between its neighbors." }, exHundred],
   structure: [CHART100, ex("On a chart past 100, ten more than 101 is the box right below it: **111**.")],
 };
 

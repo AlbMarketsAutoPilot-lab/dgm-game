@@ -49,7 +49,7 @@ export class Notes {
     const el = document.createElement("p");
     el.className = `note ${it.tone}`;
     el.innerHTML = (it.seat === null ? "" : tokenSvg(it.seat, "tok", true)) + `<span>${it.html}</span>`;
-    if (it.seat !== null) el.style.setProperty("--who", PLAYERS[it.seat].colour);
+    if (it.seat !== null) el.style.setProperty("--who", PLAYERS[it.seat].color);
     this.list.replaceChildren(el);
     this.shown = el;
     this.since = performance.now();

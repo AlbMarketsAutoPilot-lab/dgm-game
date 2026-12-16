@@ -1,20 +1,20 @@
-// The four tokens: buttons, each with its own colour AND shape (GCD §8.1, §14: never colour alone).
+// The four tokens: buttons, each with its own color AND shape (GCD §8.1, §14: never color alone).
 import { esc } from "../render/html";
 import { giftInner } from "../render/art-gifts";
 
 export interface PlayerStyle {
   name: string;
-  colour: string;
+  color: string;
   /** A darker shade for text on paper. */
   text: string;
   shape: "round" | "flower" | "square" | "hexagon";
 }
 
 export const PLAYERS: PlayerStyle[] = [
-  { name: "Blue", colour: "#3d74c4", text: "#24508f", shape: "round" },
-  { name: "Red", colour: "#d8433b", text: "#a5261f", shape: "flower" },
-  { name: "Green", colour: "#3c9d4f", text: "#24702f", shape: "square" },
-  { name: "Yellow", colour: "#f2c230", text: "#8a6a00", shape: "hexagon" },
+  { name: "Blue", color: "#3d74c4", text: "#24508f", shape: "round" },
+  { name: "Red", color: "#d8433b", text: "#a5261f", shape: "flower" },
+  { name: "Green", color: "#3c9d4f", text: "#24702f", shape: "square" },
+  { name: "Yellow", color: "#f2c230", text: "#8a6a00", shape: "hexagon" },
 ];
 
 const INK = "#4b2377";
@@ -43,12 +43,12 @@ export function setSeatIcons(f: ((seat: number) => string | null) | null): void 
 }
 
 /** A seat playing with a gift (M7, owner 30 Nov 2026): the gift inside a very slim frame in the seat's own shape and
- * colour, so shape and colour are never lost. */
+ * color, so shape and color are never lost. */
 export function giftTokenSvg(seat: number, gift: string, cls = "token", hidden = false): string {
   const p = PLAYERS[seat], o = outline(p.shape), k = p.shape === "hexagon" ? 1.07 : p.shape === "flower" ? 1 : 1.1;
   return `<svg class="${cls}" viewBox="0 0 100 100" ${hidden ? `aria-hidden="true"` : `role="img" aria-label="${esc(p.name)}"`}>`
     + `<g transform="translate(50 50) scale(${k}) translate(-50 -50)"><g fill="none" stroke="${INK}" stroke-width="9" stroke-linejoin="round">${o}</g>`
-    + `<g fill="none" stroke="${p.colour}" stroke-width="6" stroke-linejoin="round">${o}</g><g fill="#fbf7ec">${o}</g></g>`
+    + `<g fill="none" stroke="${p.color}" stroke-width="6" stroke-linejoin="round">${o}</g><g fill="#fbf7ec">${o}</g></g>`
     + `<g transform="translate(50 51) scale(.86) translate(-50 -49)">${giftInner(gift)}</g></svg>`;
 }
 
@@ -60,8 +60,8 @@ export function tokenSvg(seat: number, cls = "token", hidden = false): string {
   const p = PLAYERS[seat], o = outline(p.shape);
   return `<svg class="${cls}" viewBox="0 0 100 100" ${hidden ? `aria-hidden="true"` : `role="img" aria-label="${esc(p.name)}"`}>`
     + `<g fill="${INK}" transform="translate(3 4)" opacity=".25">${o}</g>`
-    + `<g fill="${p.colour}" stroke="${INK}" stroke-width="5" stroke-linejoin="round">${o}</g>`
-    + `<g fill="${p.colour}">${o}</g>`
+    + `<g fill="${p.color}" stroke="${INK}" stroke-width="5" stroke-linejoin="round">${o}</g>`
+    + `<g fill="${p.color}">${o}</g>`
     + `<circle cx="50" cy="50" r="22" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="3"/>`
     + [[42, 42], [58, 42], [42, 58], [58, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="#f7f1e3" stroke="${INK}" stroke-width="2"/>`).join("")
     + `<path d="M28 30q8-10 20-12" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></svg>`;

@@ -46,7 +46,7 @@ export function digital(h: number, m: number): string {
 export type Coin = "p" | "n" | "d" | "q" | "h" | "u";
 export const COIN_VALUE: Record<Coin, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 };
 const COIN_R: Record<Coin, number> = { p: 21, n: 23, d: 19, q: 26, h: 28.5, u: 27 };
-/** One coin centred at x, y: its size and colour as in life (the penny copper, the others silver), its value written. */
+/** One coin centered at x, y: its size and color as in life (the penny copper, the others silver), its value written. */
 function coin(c: Coin, x: number, y: number): string {
   const r = COIN_R[c], copper = c === "p", gold = c === "u", fill = copper ? "#d98b55" : gold ? "#e9c45a" : "#cfd6de", rim = copper ? "#b0673a" : gold ? "#b48a22" : "#9aa5b1", ink = copper ? "#6e2f1f" : gold ? "#5a3d0a" : "#3a2f45";
   const ridges = c === "d" || c === "q" || c === "h" ? Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * 2 * Math.PI; return `M${f2(x + (r - 1) * Math.sin(a))} ${f2(y - (r - 1) * Math.cos(a))}L${f2(x + (r - 4) * Math.sin(a))} ${f2(y - (r - 4) * Math.cos(a))}`; }).join("") : "";

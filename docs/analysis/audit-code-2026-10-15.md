@@ -186,7 +186,7 @@ off their squares in portrait, landscape and zoomed in; offline start works.
 | S3 | `src/render/html.ts` `esc()`: board text, region and landmark names, player names, postcard text and picture labels go through it; plain-text places (button labels, stamps) get the plain name | `test/html.test.ts` (markup in a board file is shown as text) |
 | S4 | `?fast` only in development and the test build | the browser test checks the published build has no fast-forward |
 | P2 | The players' bar, the turn line and the hand are drawn again only when they change | the browser games |
-| U4 | Tokens waiting on Start are smaller and in the lower half; "START: a 6 to enter" is centred above them | seen on screen |
+| U4 | Tokens waiting on Start are smaller and in the lower half; "START: a 6 to enter" is centered above them | seen on screen |
 | U5 | Escape closes the popup on top (and the album, and the guide); the board is one Tab stop, the arrow keys walk it, Enter or Space tells what a square does, with a yellow ring on the square; a page heading; the album is a dialog that takes the focus | browser test: keyboard; accessibility scan with no serious or critical problem on the guide, start screen, album and game screen |
 | Guide | "How to play": 4 short pages (the race, a 6 to set off, good and bad squares, lanterns and the exact finish), shown once on a device before the start screen, Skip / Back / Next, arrow keys, Escape; and from "How to play" on the start screen. **Texts are a draft for the owner's approval** (`src/ui/guide.ts`) | browser test: first visit; all sizes |
 | U7 | Built with the owner's choices (§8) | §8 |
@@ -227,9 +227,9 @@ the start screen; "Let's go!" is narrower there, so all stay on one line.
 | What | Built | Tested |
 |---|---|---|
 | Notice | "© 2026 Connect AL · Copyright · Privacy" at the foot of the start screen (on a phone held sideways, under the players) | all 19 screen sizes; accessibility scan |
-| Copyright page | `public/copyright.html`: all rights reserved; what is protected (code, boards, texts, pictures, name and look); what players may do; what needs written permission; material by others and its licences; how to report copying | browser test: link, page, way back; accessibility scan; opens offline |
+| Copyright page | `public/copyright.html`: all rights reserved; what is protected (code, boards, texts, pictures, name and look); what players may do; what needs written permission; material by others and its licenses; how to report copying | browser test: link, page, way back; accessibility scan; opens offline |
 | Privacy Policy | `public/privacy.html`, written for Google Play's user-data rules: no personal data collected; what the game keeps on the device (4 things, each named) and how to delete it; hosting (GitHub Pages, Google Play); no permissions beyond vibration; children; changes; contact | `test/legal.test.ts`: every storage key in the code is named in the policy (a new one fails the test until the policy says it) |
-| Licences | `LICENSE` (all rights reserved), `package.json` `"license": "UNLICENSED"`; `public/licenses/third-party.txt` with the font's SIL Open Font License (which must travel with the font), the CC0 sound credits and Vite's MIT notice | `test/legal.test.ts`: every sound file credited |
+| Licenses | `LICENSE` (all rights reserved), `package.json` `"license": "UNLICENSED"`; `public/licenses/third-party.txt` with the font's SIL Open Font License (which must travel with the font), the CC0 sound credits and Vite's MIT notice | `test/legal.test.ts`: every sound file credited |
 
 The pages are plain HTML with no script and their own strict security policy; the offline worker stores them with the
 rest of the game. Contact on both pages: the project's GitHub issues page.

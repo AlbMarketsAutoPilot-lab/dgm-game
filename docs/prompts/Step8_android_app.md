@@ -39,7 +39,7 @@ The owner's KAJ app (`com.kaj.game`, its `MainActivity` shown to the session on 
 | Full screen, bars hidden (a swipe shows them for a moment), camera cut-out passed to the page (`--cut-*`) | Same (D6). |
 | Web engine stopped by Android (low memory) → the game opens again | Same. The start screen then offers "Continue game", which already exists. |
 | App paused or phone locked → `webView.onPause()`, so the page goes quiet | Same. The game already goes silent when it is hidden. |
-| Background colour while loading | The game's ink purple `#4b2377` (D7). |
+| Background color while loading | The game's ink purple `#4b2377` (D7). |
 
 What the web game must not do inside the app (Step B):
 - **Register its offline worker:** all the files are already on the phone, and the worker could keep an old version.
@@ -57,7 +57,7 @@ What the web game must not do inside the app (Step B):
 | D4 | Where the Android Studio project lives | In this repository, folder `android/`, so every session sees the same code. The owner builds from it on his PC |
 | D5 | Who puts code on GitHub | The session pushes only after the owner's "approved" for that step, then opens a pull request; the owner merges |
 | D6 | Screen edges | As in KAJ: full screen, bars hidden, a swipe shows them for a moment. The page keeps its buttons clear of the camera cut-out |
-| D7 | Loading colour | The game's ink purple `#4b2377` |
+| D7 | Loading color | The game's ink purple `#4b2377` |
 | D8 | Links on the copyright and privacy pages | Open in the phone's browser. **The app never asks for online access or any other access.** Giving internet access when opening a link is the user's own choice |
 | D9 | Permissions | **None. If any permission is required, that part is removed** (rule 8) |
 | D10 | Backup | **As KAJ: `android:allowBackup="true"`** (owner, 16 Oct: "do as KAJ, change privacy"). `privacy.html` is changed to say so; its new text is approved by the owner before it is built. No outside access; for everything on privacy, follow the KAJ example |
@@ -89,7 +89,7 @@ What the web game must not do inside the app (Step B):
   copyright and privacy pages returns to the game. Then all the existing checks (`npm run typecheck`, `npm test`,
   `npm run build`, `npm run test:browser`).
 - **Step C: the Android project in `android/`.** `MainActivity.java` (KAJ's, adapted as in section 2), the manifest
-  with no permissions (D9) and backup as in KAJ (D10), the colours, the name (D2), the icon (D11, shown first). Plus
+  with no permissions (D9) and backup as in KAJ (D10), the colors, the name (D2), the icon (D11, shown first). Plus
   one command that builds the game and copies it into the app, like KAJ's `npm run android:assets`. The session asks
   the owner for the KAJ app's `AndroidManifest.xml` and Gradle files, so the privacy and backup settings are exactly
   KAJ's.
@@ -228,7 +228,7 @@ public class MainActivity extends ComponentActivity {
     private static final String START_URL = "https://" + HOST + "/assets/index.html";
     // The game's "Leave" button opens this address; the app then closes (owner, 2026-10-10).
     private static final String LEAVE_URL = "kaj://leave";
-    // The game's background colour (style.css), shown while the game loads (audit U1).
+    // The game's background color (style.css), shown while the game loads (audit U1).
     private static final int BACKGROUND = Color.rgb(0x0a, 0x3a, 0x40);
 
     private WebViewAssetLoader loader;
@@ -423,7 +423,7 @@ public class MainActivity extends ComponentActivity {
 
 What Step C changes for *Don't Get Mad!* (everything else as KAJ; each point is in section 3 or Step B):
 
-- package and app ID `com.dontgetmad.game` (D1), name "Don’t Get Mad" (D2), loading colour `#4b2377` (D7);
+- package and app ID `com.dontgetmad.game` (D1), name "Don’t Get Mad" (D2), loading color `#4b2377` (D7);
 - the Back button calls `window.dgmBack ? (window.dgmBack() ? 1 : 0) : 0`: `1` = the page showed "Leave this game?";
   `0` = the app closes (D13). On the copyright and privacy pages (no `dgmBack`), Back first returns to the game page;
 - no `kaj://leave`: Leave in this game goes back to the start screen;

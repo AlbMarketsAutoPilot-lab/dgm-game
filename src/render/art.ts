@@ -1,4 +1,4 @@
-// Animated storybook illustrations for the event squares (GCD §14: every event has a colour and an icon; P6 the
+// Animated storybook illustrations for the event squares (GCD §14: every event has a color and an icon; P6 the
 // hand-made look). Each one is inline SVG on a 100 × 100 grid with its own CSS animation (transform and opacity
 // only, so it stays light on phones). Animations run only while the square is on screen and stop entirely with
 // the system setting "reduce motion" (see board.css).

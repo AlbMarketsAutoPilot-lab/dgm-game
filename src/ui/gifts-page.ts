@@ -21,7 +21,7 @@ export const GT = {
   none: "Gifts belong to nicknames. Make a nickname in Math Quizzes and win math points to unlock gift icons.",
   // one player's gifts
   both: (points: string, gifts: string) => `${points} · ${gifts}`,
-  frame: "Your icon plays inside your seat's colour, so every player is still told apart.",
+  frame: "Your icon plays inside your seat's color, so every player is still told apart.",
   need: (n: number) => `You need ${n} math points to unlock this icon.`,
   use: "Use this icon to play games if you want.",
   playWith: "Play with this icon",
@@ -38,7 +38,7 @@ function giftCard(g: Gift, have: boolean, chosen: boolean): string {
     + (have ? `<button class="g-pick${chosen ? "" : " primary"}" data-g="${esc(g.id)}">${esc(chosen ? GT.token : GT.playWith)}</button>` : "") + `</article>`;
 }
 
-/** One player's gifts: their points and gifts, the line about the seat's colour, then every gift by collection. */
+/** One player's gifts: their points and gifts, the line about the seat's color, then every gift by collection. */
 function playerPage(p: MathPerson): string {
   const sc = scoreOf(p), have = new Set(giftsOf(p).map((g) => g.id)), count = GT.count(have.size, GIFTS.length);
   const top = sc.chapters.length ? GT.both(GT.points(sc.points, sc.total), count) : count;

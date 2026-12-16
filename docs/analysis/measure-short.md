@@ -106,7 +106,7 @@ Landed = % of players who land on it (and it takes effect) in a game. Win % if l
 | 49 | P | Police - go in prison | 16.7 | 18.7 | -1.3 |
 | 54 | R | Get some vacation, go to hotel | 20.5 | 24.3 | 3.2 |
 | 61 | R | Throw 3 times, move the total | 18.3 | 24 | 2.1 |
-| 66 | P | Hotel reservation cancelled, go to 109 | 10.6 | 19.6 | -4.8 |
+| 66 | P | Hotel reservation canceled, go to 109 | 10.6 | 19.6 | -4.8 |
 | 69 | R | Follow the snake - become Snake Leader | 21 | 40.5 | 18.4 |
 | 72 | P | The other players double what they throw | 19.4 | 21.7 | -4.7 |
 | 74 | P | Go in prison again | 15.2 | 17.7 | -5.3 |

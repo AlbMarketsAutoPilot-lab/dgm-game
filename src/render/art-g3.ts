@@ -13,13 +13,13 @@
 // - sbars: a scaled bar graph (Topic 7): a line and a number every `by` (2, 5, 10, 50, 100), bars standing or lying across
 //   that can end halfway between two lines, the bar of `ask` not drawn (a red question mark);
 // - tally3: a tally chart with words (Topic 7): one row per kind, bundles of 5 tally marks.
-// The game's own style: paper card, purple ink outline, soft festival colours.
+// The game's own style: paper card, purple ink outline, soft festival colors.
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
 const svg = (W: number, H: number, label: string, s: string) => `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
 const num = (x: number, y: number, t: string | number, size = 16, fill = INK) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
-/** A box with a red question mark, centred on (x, y). */
+/** A box with a red question mark, centered on (x, y). */
 const ask = (x: number, y: number, r = 17): string => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${num(x, y + r * 0.53, "?", r * 1.53, C.red)}`;
 const FILL = ["#f6d55c", "#9fc5ef", "#f4b0a6", "#a9d6a0"];
 

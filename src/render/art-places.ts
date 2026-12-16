@@ -23,7 +23,7 @@ export const PLACES: Record<string, Art> = {
     svg: `<rect x="-5" y="30" width="110" height="75" fill="${C.mud}"/>`
       + [[22, 78, 0], [50, 62, 0.8], [76, 46, 1.6]].map(([x, y, dl]) =>
         `<ellipse cx="${x}" cy="${y + 2}" rx="18" ry="5" fill="none" stroke="#b08b62" stroke-width="2"${A("ripple", { d: 2.6, dl, s: 1.5 })}/>`
-        + `<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${C.grey}" ${S}/><path d="M${x - 7} ${y - 2}q5-3 10 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`).join("")
+        + `<ellipse cx="${x}" cy="${y}" rx="14" ry="7" fill="${C.gray}" ${S}/><path d="M${x - 7} ${y - 2}q5-3 10 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`).join("")
       + `<g${A("hop", { a: 12, d: 1.4 })}><ellipse cx="50" cy="54" rx="9" ry="6" fill="${C.leaf}" ${S2}/>`
       + `<circle cx="46" cy="49" r="3" fill="#fff" ${S2}/><circle cx="54" cy="49" r="3" fill="#fff" ${S2}/><circle cx="46" cy="49" r="1.2" fill="${INK}"/><circle cx="54" cy="49" r="1.2" fill="${INK}"/></g>`,
     css: "",
@@ -56,7 +56,7 @@ export const PLACES: Record<string, Art> = {
   },
 
   tent: { // Base Camp (landmark)
-    svg: `<path d="M-5 72l34-44 20 24 18-30 38 50z" fill="${C.grey}" ${S}/><path d="M23 36l6-8 6 8-6-2zM61 30l6-8 7 10-7-3z" fill="${C.snow}" ${S2}/>`
+    svg: `<path d="M-5 72l34-44 20 24 18-30 38 50z" fill="${C.gray}" ${S}/><path d="M23 36l6-8 6 8-6-2zM61 30l6-8 7 10-7-3z" fill="${C.snow}" ${S2}/>`
       + ground(84) + `<path d="M20 84L48 40l28 44z" fill="${C.orange}" ${S}/><path d="M42 84l6-24 6 24z" fill="${C.dark}" ${S2}/>`
       + `<path d="M48 40V26" ${S}/><g${A("sway", { r: 16, d: 0.6, o: [48, 26] })}><path d="M48 26l12 4-12 4z" fill="${C.red}" ${S2}/></g>`
       + `<path d="M74 92l16-5M74 87l16 5" stroke="${C.dbrown}" stroke-width="4" stroke-linecap="round"/>`
@@ -67,7 +67,7 @@ export const PLACES: Record<string, Art> = {
   },
 
   cabin: { // Mountain Lodge (landmark)
-    svg: `<path d="M-5 60l30-36 22 24 20-28 38 44z" fill="${C.grey}" ${S}/>` + ground(86, C.snow)
+    svg: `<path d="M-5 60l30-36 22 24 20-28 38 44z" fill="${C.gray}" ${S}/>` + ground(86, C.snow)
       + `<rect x="68" y="22" width="8" height="18" fill="${C.dbrown}" ${S2}/>` + puffs(72, 18, 3, C.white, 3)
       + `<rect x="24" y="52" width="52" height="34" fill="${C.brown}" ${S}/><path d="M24 60h52M24 68h52M24 76h52" ${S2} opacity=".5"/>`
       + `<path d="M16 54L50 28l34 26z" fill="${C.dbrown}" ${S}/><path d="M22 50L50 28l28 22c-8-4-12 0-16-2s-8-6-12-4-8 4-12 2-6 2-10 4z" fill="${C.snow}" ${S2}/>`
@@ -86,7 +86,7 @@ export const PLACES: Record<string, Art> = {
       }).join("")
       + `<path d="M50 38V18" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"${A("spin", { d: 5, o: [50, 38] })}/>`
       + `<path d="M50 38h12" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"${A("spin", { d: 60, o: [50, 38] })}/><circle cx="50" cy="38" r="3" fill="${C.red}" ${S2}/>`
-      + `<g${A("hop", { a: 4, d: 1.5 })}><path d="M12 92c0-7 12-7 12 0z" fill="${C.grey}" ${S2}/><circle cx="21" cy="87" r="1.1" fill="${INK}"/></g>`,
+      + `<g${A("hop", { a: 4, d: 1.5 })}><path d="M12 92c0-7 12-7 12 0z" fill="${C.gray}" ${S2}/><circle cx="21" cy="87" r="1.1" fill="${INK}"/></g>`,
     css: "",
   },
 

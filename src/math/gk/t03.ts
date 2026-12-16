@@ -11,7 +11,7 @@ export const ten = (rnd: Rnd, t: Thing, n: number, anyBoxes = false): CountPic =
   return { kind: "frame", cells: anyBoxes ? shuffled(rnd, cells) : cells };
 };
 /** A train of connecting cubes lying across (room for 10). */
-const train = (rnd: Rnd, n: number, mixedColours = false): CountPic => ({ kind: "cubes", towers: [tower(rnd, n, mixedColours)], across: true, slots: 10 });
+const train = (rnd: Rnd, n: number, mixedColors = false): CountPic => ({ kind: "cubes", towers: [tower(rnd, n, mixedColors)], across: true, slots: 10 });
 const ringOf = (list: Thing[]): CountPic => ({ kind: "group", rows: [list], bg: "card", ring: true });
 /** Two different numbers for a level: up to U, easy U−3…U, medium U−2…U, hard U−1…U. */
 const nums3 = (rnd: Rnd, up: Up10, level: Level): [number, number] => two(rnd, up - (level === "easy" ? 3 : level === "medium" ? 2 : 1), up);
@@ -238,7 +238,7 @@ const I3 = {
   rings: (u: Up10) => [COUNT10, RING, ONLY, ex(`Shells in a ring: start at the top one and go round, ${counting(u === 7 ? 8 : 6)}, back at the start. There are **${u === 7 ? 8 : 6}** shells.`)],
   stickers: [COUNT10, { heading: "Stickers", text: "Count each sticker once, in rows or spread out. When the question asks for one kind, count only that kind." }, PICK, exBirds(6)],
   pictures: [COUNT10, ONLY, exBirds(6)],
-  order: [{ heading: "Counting order", text: "Counting order goes up, one more each time, all the way to ten. If two numbers are swapped, or the line counts down, it is not in counting order." }, { heading: "Missing numbers", text: "Count along the line and find the number that fits between its neighbours." }, ex("Is 12, 11 in counting order? No: counting goes up, so it is **11, 12**.")],
+  order: [{ heading: "Counting order", text: "Counting order goes up, one more each time, all the way to ten. If two numbers are swapped, or the line counts down, it is not in counting order." }, { heading: "Missing numbers", text: "Count along the line and find the number that fits between its neighbors." }, ex("Is 12, 11 in counting order? No: counting goes up, so it is **11, 12**.")],
   forward: [{ heading: "Count forward", text: "Counting forward means going on, one more each time. To find the next numbers, say the line of numbers and go on: the first number you add is one more than the last one." }, ex("Ten, eleven, ___: count forward, and the next number is **12**.")],
   beforeAfter: [{ heading: "Before, after, between", text: "The number right after another is one more; the number right before it is one less. A number between two others comes after the first and before the second." }, ex("Between eleven and thirteen comes **12**.")],
   next: [{ heading: "Counting on", text: "When we count, each number comes right after the one before it. To find the next number, say the line of numbers and go on one more. The number before is the one we say just before it." }, ex("Ten, eleven, ___: the next number is **12**.")],

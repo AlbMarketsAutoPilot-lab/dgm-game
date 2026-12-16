@@ -52,7 +52,7 @@ WHAT THE CHANGE TOUCHES (checked in the code on 22 Oct; verify again):
 * Rules document: docs/GCD.md R14, R17, R18, R21 rewritten with today's date and "owner, 22 Oct 2026".
 
 THE GUIDE (src/ui/guide.ts, 8 slides; current texts were approved on 21 Oct, PR #31):
-* Change only the slides the new rules touch (slide 2 start, slide 3 lanterns, slide 5 or 6 for the shield, maybe 7 "Bump!": add that a lantern cannot undo a bump). Do not touch pictures or colours (Green ▲ and red ▼ stay coloured).
+* Change only the slides the new rules touch (slide 2 start, slide 3 lanterns, slide 5 or 6 for the shield, maybe 7 "Bump!": add that a lantern cannot undo a bump). Do not touch pictures or colors (Green ▲ and red ▼ stay colored).
 * No story words at all: a new player does not know the story. Say "the last square", never "festival".
 * Be explicit: "roll a 6" (never just "a 6" or "get a 6"), "win on the last square".
 * Show me every slide's text for approval, with the word count against today's text, then check all slides fit every screen size (tools/browser/screens.mjs).

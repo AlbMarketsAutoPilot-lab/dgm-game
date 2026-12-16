@@ -7,14 +7,14 @@
 //   not drawn yet (a red question mark at its start);
 // - table: a table of kinds across, each with its number under it (or tally marks with `marks`), the number of `ask` a
 //   red question mark.
-// The game's own style: paper card, purple ink outline, soft festival colours.
+// The game's own style: paper card, purple ink outline, soft festival colors.
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
 const svg = (W: number, H: number, label: string, s: string) => `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="${label}">${s}</svg>`;
 const txt = (x: number, y: number, t: string | number, size = 16, fill = INK, anchor = "middle", weight = 700) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
 const ask = (x: number, y: number, r = 15): string => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + r * 0.55, "?", r * 1.5, C.red)}`;
-/** Soft bar colours (each bar its own, with a darker edge), in the festival's paper tones. */
+/** Soft bar colors (each bar its own, with a darker edge), in the festival's paper tones. */
 const BAR = [["#e8a0a0", "#b0453a"], ["#9cc0ea", "#3d6db3"], ["#a8d49a", "#4e8c38"], ["#f2cf6e", "#c99a1c"]];
 
 /** A line plot from `from` to `to` (whole lengths), `xs[i]` X's over the length from + i; `unit` "in" or "cm" names the

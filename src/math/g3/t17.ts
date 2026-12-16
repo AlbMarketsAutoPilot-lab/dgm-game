@@ -14,7 +14,7 @@
 // endpoint letter not first, the vertex letter not in the middle, one part of a turn taken for the whole. Introductions
 // use numbers past the questions' ranges (3-digit divisions, ten thousands, sevenths and ninths, ninths of a turn).
 // No measurement units (angles are in degrees only). New picture kinds lines, turn, amodel (src/render/art-lines.ts),
-// and fbar's second colour (k2). ====
+// and fbar's second color (k2). ====
 import type { CountPic } from "../../render/art-count";
 import type { LFig, LPt } from "../../render/art-lines";
 import { ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
@@ -326,7 +326,7 @@ const ufHow: Gen = (rnd, level) => {
   const n = pick(rnd, DEN), k = int(rnd, 2, n - 1), w = `${f(k, n)} is ${k} parts, each ${f(1, n)}.`;
   return nqU(level, `How many ${f(1, n)} are in ${f(k, n)}?`, k, [[n, `${n} is how many parts make the whole. ${w}`], [k + 1, `One too many. ${w}`], [k - 1, `One too few. ${w}`]], `${k}. ${w}`, 1);
 };
-/** "The shaded part is made of unit fractions. Which sum shows it?" (a bar with each part labelled) */
+/** "The shaded part is made of unit fractions. Which sum shows it?" (a bar with each part labeled) */
 const ufBar: Gen = (rnd, level) => {
   const n = pick(rnd, [3, 4, 5, 6, 8]), k = int(rnd, 2, Math.min(3, n - 1)), w = `${k} parts are shaded, each ${f(1, n)}: ${units(k, n)} = ${f(k, n)}.`;
   return textQ(level, "The shaded part is made of unit fractions. Which sum shows it?", units(k, n), [[units(k + 1, n), `That counts one part too many. ${w}`], [units(k, k), `Each part is ${f(1, n)}: the bar is cut into ${n}. ${w}`], [units(n - k, n), `That counts the parts that are not shaded. ${w}`], [units(k - 1, n), `That counts one part too few. ${w}`]].filter(([o]) => o !== units(k, n) && o !== ""), `${units(k, n)}. ${w}`, { pic: { kind: "fbar", bars: [{ n, k, lab: true }] } });

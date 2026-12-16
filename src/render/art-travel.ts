@@ -11,7 +11,7 @@ function train(body: string, back = false, steam = true): string {
     + `<path d="M60 74V30h22v44z" fill="${body}" ${S}/><rect x="56" y="25" width="30" height="7" rx="2" fill="${C.dark}" ${S2}/>`
     + `<rect x="65" y="36" width="12" height="12" rx="2" fill="${C.glass}" ${S2}/>`
     + `<rect x="16" y="52" width="16" height="22" rx="4" fill="${C.dark}" ${S}/>`
-    + `<path d="M33 46V32h9v14" fill="${C.dark}" ${S}/><path d="M16 74l-6 7h20z" fill="${C.grey}" ${S2}/>`
+    + `<path d="M33 46V32h9v14" fill="${C.dark}" ${S}/><path d="M16 74l-6 7h20z" fill="${C.gray}" ${S2}/>`
     + `<circle cx="22" cy="60" r="3.4" fill="${C.yellow}" ${S2}${A("flicker", { d: 0.8 })}/>`
     + `</g>` + wheel(40, 77, 7.5, C.dark, 0.7, back) + wheel(56, 77, 7.5, C.dark, 0.7, back) + wheel(73, 77, 7.5, C.dark, 0.7, back)
     + (steam ? puffs(37, 28, 4, C.white, 2.2) : "");
@@ -26,7 +26,7 @@ export const TRAVEL: Record<string, Art> = {
       + `<rect x="53" y="35" width="15" height="13" rx="2" fill="${C.glass}" ${S2}/>`
       + `<circle cx="60" cy="44" r="4.5" fill="${C.skin}" ${S2}/><path d="M54 41h12l-2-5h-8z" fill="${C.yellow}" ${S2}/>`
       + `<rect x="22" y="38" width="5" height="12" fill="${C.dark}" ${S2}/></g>`
-      + puffs(24, 34, 3, C.grey, 2) + wheel(64, 70, 14, C.dark, 1.1) + wheel(24, 74, 9, C.dark, 0.75),
+      + puffs(24, 34, 3, C.gray, 2) + wheel(64, 70, 14, C.dark, 1.1) + wheel(24, 74, 9, C.dark, 0.75),
     css: "",
   },
 
@@ -48,7 +48,7 @@ export const TRAVEL: Record<string, Art> = {
     css: "",
   },
 
-  sailboat: { // "Free boat ride to the Harbour. Best day ever."
+  sailboat: { // "Free boat ride to the Harbor. Best day ever."
     svg: sun(82, 18, 7) + water(74)
       + `<g${A("tilt", { r: 5, d: 1.8, o: [50, 76], rev: true })}>`
       + `<path d="M16 66h66l-10 12H26z" fill="${C.brown}" ${S}/><path d="M50 66V12" ${S}/>`

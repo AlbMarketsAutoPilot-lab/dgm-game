@@ -4,7 +4,7 @@
 //   unit fraction written in each part (`lab`), a whole bar marked 1 on top (`one`);
 // - fline: a number line from 0 to `to` wholes, each whole cut into n equal parts (a tick for every part, the wholes
 //   taller and numbered), fractions written under some ticks (`labs`), letters over some ticks (`pts`), a red dot
-//   (`dot`), a coloured stretch from tick a to tick b (`seg`), a red question mark under a tick (`ask`), hops of one part
+//   (`dot`), a colored stretch from tick a to tick b (`seg`), a red question mark under a tick (`ask`), hops of one part
 //   each from 0 (`hops`);
 // - flines (Topic 13): fraction number lines of the same length one under the other, so equal fractions line up;
 // - flplot: a line plot of lengths in halves or fourths of an inch, an X for each thing over its length, the X's of
@@ -17,12 +17,12 @@ const svg = (W: number, H: number, label: string, s: string) => `<svg class="art
 const f2 = (n: number) => n.toFixed(2);
 const txt = (x: number, y: number, t: string | number, size = 16, fill = INK, anchor = "middle") => `<text x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
 const ask = (x: number, y: number, r = 13): string => `<rect x="${f2(x - r)}" y="${f2(y - r)}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + r * 0.55, "?", r * 1.5, C.red)}`;
-/** A stacked fraction k/n centred on x, its bar at y. */
+/** A stacked fraction k/n centered on x, its bar at y. */
 const frac = (x: number, y: number, k: number, n: number, size = 14, fill = INK) => {
   const w = size * (Math.max(String(k).length, String(n).length) * 0.62 + 0.3);
   return txt(x, y - size * 0.22, k, size, fill) + `<path d="M${f2(x - w / 2)} ${f2(y)}H${f2(x + w / 2)}" stroke="${fill}" stroke-width="1.6"/>` + txt(x, y + size * 0.92, n, size, fill);
 };
-/** A whole number, a fraction, or a whole number and a fraction (2 1/4), centred on x, the fraction's bar at y. */
+/** A whole number, a fraction, or a whole number and a fraction (2 1/4), centered on x, the fraction's bar at y. */
 function mixed(x: number, y: number, t: number, q: number, size = 14): string {
   const w = Math.floor(t / q), r = t % q, g = gcd(r, q);
   if (!r) return txt(x, y + size * 0.4, w, size * 1.35);
@@ -44,14 +44,14 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
   for (const b of bars) {
     const u = L / b.n;
     for (let i = 0; i < b.n; i++) {
-      const on = i < b.k, on2 = !on && i < b.k + (b.k2 ?? 0); // k2 (Topic 17): the next parts in a second colour, an added fraction
+      const on = i < b.k, on2 = !on && i < b.k + (b.k2 ?? 0); // k2 (Topic 17): the next parts in a second color, an added fraction
       s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
       if (b.lab) s += frac(x0 + (i + 0.5) * u, y + bh / 2, 1, b.n, single ? 17 : 13, on ? "#ffffff" : INK);
     }
     s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="none" ${S}/>`;
     y += bh + gap;
   }
-  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.k2 ? ` and ${b.k2} more in another colour` : ""}`).join("; ")}.`;
+  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.k2 ? ` and ${b.k2} more in another color` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
 

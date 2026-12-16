@@ -28,7 +28,7 @@ export const RT = {
   quizzes: "Quizzes",
   remove: "Delete this nickname", // M7 (owner-approved, 30 Nov 2026), at the bottom of its Quizzes page
   detailsLine: "Each chapter with its 6 answers: ▲ right, ▼ wrong. A chapter taken again keeps its best result.", // 30 Nov 2026
-  practise: "Practise this chapter",
+  practice: "Practice this chapter",
   again: "Try this chapter again",
   locked: "Opens when the chapters before it are done.",
   soon: "Coming soon", // as in the quiz (M3)
@@ -57,7 +57,7 @@ const summary = (sc: ReturnType<typeof scoreOf>) =>
   `<p class="r-rating">${esc(RT.rating(sc.percent))}</p>${lanternRow(sc.halves)}<p class="r-points">${esc(RT.points(sc.points, sc.total))}</p>`;
 
 /** One chapter on the Quizzes page: done (its points and 6 answers, "Try this chapter again"), open (the quiz board's 6
- * lanterns, "Practise this chapter"), or locked (the lanterns dimmed, and when it opens). Until M9 most chapters have no
+ * lanterns, "Practice this chapter"), or locked (the lanterns dimmed, and when it opens). Until M9 most chapters have no
  * questions yet: "Coming soon". */
 function chapterCard(p: MathPerson, e: ChapterEntry): string {
   const state = chapterState(p, e), ready = hasTexts(e), done = p.done[e.id];
@@ -65,11 +65,11 @@ function chapterCard(p: MathPerson, e: ChapterEntry): string {
   if (done) {
     const tiles = [...done].map((x, i) => `<span class="qz-tile ${LEVELS[i]}">${mark(x === "1")}<b>${esc(pts(x === "1" ? POINTS[LEVELS[i]] : 0))}</b></span>`).join("");
     body = `<p class="r-points">${esc(RT.points(chapterPoints(done), 20))}</p><div class="qz-tally" role="img" aria-label="${[...done].map((x) => (x === "1" ? "▲" : "▼")).join(" ")}">${tiles}</div>`;
-    link = ready ? `<button class="r-practise" data-ch="${esc(e.id)}">${esc(RT.again)}</button>` : "";
+    link = ready ? `<button class="r-practice" data-ch="${esc(e.id)}">${esc(RT.again)}</button>` : "";
   } else {
     body = `<div class="r-lans${state === "locked" ? " dim" : ""}" aria-hidden="true">${LEVELS.map((l) => lantern(l)).join("")}</div>`;
     link = state === "locked" ? `<p class="r-locked">${esc(RT.locked)}</p>`
-      : ready ? `<button class="r-practise" data-ch="${esc(e.id)}">${esc(RT.practise)}</button>` : `<p class="r-soon">${esc(RT.soon)}</p>`;
+      : ready ? `<button class="r-practice" data-ch="${esc(e.id)}">${esc(RT.practice)}</button>` : `<p class="r-soon">${esc(RT.soon)}</p>`;
   }
   return `<article class="r-card r-ch ${state}"><h4><span class="r-num">${esc(e.number)}</span> ${esc(e.short)}</h4>${body}${link}</article>`;
 }
@@ -185,11 +185,11 @@ export function showRecords(): Promise<void> {
         const show = (grade: string) => {
           const p = findPerson(nick) ?? people[Number(b.dataset.i)]; // read again: a quiz may have just changed it
           page(p.nick, quizzesPage(p, grade), list);
-          el.querySelectorAll<HTMLButtonElement>(".r-practise").forEach((c) => (c.onclick = () => void takeQuiz(nick, c.dataset.ch!).then(() => {
+          el.querySelectorAll<HTMLButtonElement>(".r-practice").forEach((c) => (c.onclick = () => void takeQuiz(nick, c.dataset.ch!).then(() => {
             const top = el.scrollTop;
             show(grade);
             el.scrollTop = top; // back where the chapter was
-            el.querySelector<HTMLButtonElement>(`.r-practise[data-ch="${c.dataset.ch}"]`)?.focus({ preventScroll: true });
+            el.querySelector<HTMLButtonElement>(`.r-practice[data-ch="${c.dataset.ch}"]`)?.focus({ preventScroll: true });
           })));
           // M7: Mr. Lin asks first; deleted, the list comes back without it (and a saved game it played in ends)
           el.querySelector<HTMLButtonElement>(".r-del")!.onclick = () => void confirmDelete(p.nick, inSavedGame(p.nick)).then((yes) => {

@@ -13,7 +13,7 @@ import type { CountPic } from "../src/render/art-count";
 
 const N = (x: string) => Number(x);
 const nums = (t: string) => (t.match(/\d+/g) ?? []).map(N);
-/** The two groups a picture shows (an addition picture, a train of two colours). */
+/** The two groups a picture shows (an addition picture, a train of two colors). */
 const partsOf = (p: CountPic): number[] => {
   if (p.kind === "sum") return [p.a.length, p.b.length];
   if (p.kind === "cubes") { const l = p.towers.flat(); return [...new Set(l)].map((c) => l.filter((x) => x === c).length); }

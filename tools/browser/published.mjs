@@ -184,7 +184,7 @@ export async function checkPublished(browser, pub, report) {
   }
 
   // 2b. Copyright and privacy (owner, 15 Oct, for Google Play): the notice on the start screen, its two links, the
-  // pages and their way back; the third-party licences; no security-policy violation
+  // pages and their way back; the third-party licenses; no security-policy violation
   {
     const { ctx, page, errors } = await newPage(browser);
     await page.goto(url + "/"); await page.waitForSelector(".setup .go");
@@ -197,12 +197,12 @@ export async function checkPublished(browser, pub, report) {
       if (!ok) seen.push(`${link} page`);
       if (link === "Copyright") {
         const r = await page.request.get(url + "/licenses/third-party.txt"), t = r.ok() ? await r.text() : "";
-        if (!(t.includes("SIL OPEN FONT LICENSE") && t.includes("CC0") && t.includes("MIT License"))) seen.push("third-party licences");
+        if (!(t.includes("SIL OPEN FONT LICENSE") && t.includes("CC0") && t.includes("MIT License"))) seen.push("third-party licenses");
       }
       await page.locator("a.back").click();
       if (!(await page.locator(".setup .go").waitFor({ timeout: 8000 }).then(() => true, () => false))) seen.push(`back from ${link}`);
     }
-    report.add(G, "copyright and privacy: the notice on the start screen, both pages, the licences, back to the game", notice && !seen.length && !errors.length,
+    report.add(G, "copyright and privacy: the notice on the start screen, both pages, the licenses, back to the game", notice && !seen.length && !errors.length,
       [!notice && "no notice", ...seen, ...errors].filter(Boolean).join(", "));
     await ctx.close();
   }

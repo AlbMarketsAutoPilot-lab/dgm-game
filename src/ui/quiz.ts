@@ -106,7 +106,7 @@ function styleArt(): void {
 }
 const pic = (name: string, cls: string) => `<div class="qz-pic ${cls}" aria-hidden="true">${artFor(name, "")}</div>`;
 /** The level's paper lantern on each question square (owner, 29 Nov 2026): green Easy, yellow Medium, red Hard,
- * swaying like the game's lanterns (still with "reduce motion"). The colour is never alone: the column says the level. */
+ * swaying like the game's lanterns (still with "reduce motion"). The color is never alone: the column says the level. */
 const LANTERN: Record<Level, [string, string]> = { easy: ["#6fb352", "#4e8c38"], medium: [C.yellow, "#c99a1c"], hard: [C.red, "#a8322b"] };
 export const lantern = (l: Level) => {
   const [fill, rib] = LANTERN[l], x = 15, y = 1, o = `stroke="${INK}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -294,7 +294,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
     }
 
     /** A question with a picture (M9): side by side on screens wider than tall; the picture as large as the room left by
-     * the question (and, upright, the answers) allows, the whole group centred: no empty band, nothing cut. */
+     * the question (and, upright, the answers) allows, the whole group centered: no empty band, nothing cut. */
     function fitPicture(body: HTMLElement): void {
       const cols = body.clientWidth > body.clientHeight * 1.2;
       body.classList.toggle("cols", cols);
@@ -395,7 +395,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
       return `<p class="qz-sub qz-gift"><span class="qz-gifts" aria-hidden="true">${ids.map((id) => giftSvg(id)).join("")}</span>${esc(QT.unlocked(ids.length))}</p>`;
     }
 
-    /** "Quiz complete!": the festival's lanterns, and the 6 answers as the board left them (▲ / ▼ on their level's colour). */
+    /** "Quiz complete!": the festival's lanterns, and the 6 answers as the board left them (▲ / ▼ on their level's color). */
     function finish(lastRight: number): void {
       const q = quiz!;
       frame(`${pic("lanterns", "qz-mid-pic")}${lastRight ? `<p class="qz-stamp">${esc(QT.right(lastRight))}</p>` : ""}

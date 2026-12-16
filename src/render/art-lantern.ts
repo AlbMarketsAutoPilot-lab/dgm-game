@@ -1,5 +1,5 @@
 // Step I phase B10 (owner, 26 Nov 2026): the new pictures of the Lantern Festival, in the game's own style (the purple
-// ink outline, flat colours, one shaded side, one gentle motion; no text on pictures). Approved by the owner on
+// ink outline, flat colors, one shaded side, one gentle motion; no text on pictures). Approved by the owner on
 // 26 Nov 2026 after seeing them (the Dragon Boat and the Swap Market redrawn without people). Names are new, so the v2
 // board's pictures stay as they are until phase C.
 import { A, C, INK, S, S2, waves } from "./art-kit";
@@ -20,7 +20,7 @@ const wheel = (x: number, y: number, r: number) => `<g${A("spin", { d: 1.2, o: [
 /** A head with hair, no face (as the game's other people). */
 const head = (x: number, y: number, r = 3.4, hair: string = C.dbrown) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.skin}" ${S2}/>`
   + `<path d="M${x - r} ${y - 0.3}a${r} ${r} 0 0 1 ${2 * r} 0q${-r} ${-1.5 * r * 0.45} ${-2 * r} 0z" fill="${hair}"/>`;
-const leaf = (x: number, y: number, colour: string = C.leaf) => `<path d="M${x} ${y}q3-3.4 7 0-4 3.4-7 0z" fill="${colour}"/><path d="M${x} ${y}h7" stroke="#00000033" stroke-width=".8"/>`;
+const leaf = (x: number, y: number, color: string = C.leaf) => `<path d="M${x} ${y}q3-3.4 7 0-4 3.4-7 0z" fill="${color}"/><path d="M${x} ${y}h7" stroke="#00000033" stroke-width=".8"/>`;
 /** A red paper lantern hanging at (x, y), swaying. */
 const paperLantern = (x: number, y: number, k = 1) => `<g${A("sway", { r: 6, d: 2.6, o: [x, y] })}><path d="M${x} ${y}v${5 * k}" ${S2}/>`
   + `<rect x="${x - 3 * k}" y="${y + 5 * k}" width="${6 * k}" height="${2 * k}" rx="0.8" fill="${C.gold}" ${S2}/>`
@@ -97,7 +97,7 @@ export const LANTERN_ART: Record<string, Art> = {
     css: "",
   },
   "lantern-out": { // The Flame Goes Out (owner, 26 Nov 2026; replaces "Forgot Your Keys"): an evening street of an old town;
-    // a traveller's red paper lantern stands on the cobbles (owner: no pole, no person), rocking in the wind, its flame
+    // a traveler's red paper lantern stands on the cobbles (owner: no pole, no person), rocking in the wind, its flame
     // just blown out: a wisp of smoke rises from it.
     box: "0 0 100 100",
     svg: nightStreet() + gusts([30, 56])
