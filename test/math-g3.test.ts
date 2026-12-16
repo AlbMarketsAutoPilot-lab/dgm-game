@@ -2,6 +2,7 @@
 // generator with seed 1; thousands of quizzes per chapter of the newest Topic are checked: 2 easy, 2 medium, 2 hard; 4
 // different answers, exactly one right, worked out here again from the question's numbers, words and picture; no voice
 // at all (children read); nothing Grade 2 or Grade 1 asks with the same numbers (pedagogical rule 2).
+import { metricQ } from "../src/math/both";
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
@@ -585,8 +586,8 @@ function checkT5(q: Question): boolean | null {
     [/^\w+ reads (\d+) pages each day for (\d+) days, then (\d+) more pages\. How many pages does \w+ read\?$/, ([n, k, m]) => { stripMul(k, n); return is(k * n + m); }],
     [/^Tickets cost (\d+) dollars each\. \w+ buys (\d+) tickets and pays with a 100-dollar bill\. How much change does \w+ get\?$/, ([n, k]) => { stripMul(k, n); return is(100 - k * n); }],
     [/^(\d+) stickers are shared equally by (\d+) friends\. How many stickers does each friend get\? Use the strip model\.$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
-    [/^A ribbon (\d+) inches long is cut into (\d+) equal pieces\. How many inches long is each piece\?$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
-    [/^A board (\d+) inches long is cut into pieces (\d+) inches long\. How many pieces are there\?$/, ([s, n]) => is(s / n)],
+    [/^A ribbon (\d+) (?:inches|centimeters) long is cut into (\d+) equal pieces\. How many (?:inches|centimeters) long is each piece\?$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
+    [/^A board (\d+) (?:inches|centimeters) long is cut into pieces (\d+) (?:inches|centimeters) long\. How many pieces are there\?$/, ([s, n]) => is(s / n)],
     [/^(\d+) pens are packed equally in (\d+) boxes\. How many pens are in (\d+) of the boxes\?$/, ([s, k, j]) => { stripDiv(k, s); return is((s / k) * j); }],
     [/^(\d+) friends share the cost of a (\d+)-dollar gift equally\. \w+ has (\d+) dollars\. How many more dollars does \w+ need\?$/, ([k, s, h]) => { stripDiv(k, s); return is(s / k - h); }],
     [/^There are (\d+) vans\. Each van carries (\d+) children\. How many children are in the vans\?$/, ([k, n]) => is(k * n)],
@@ -699,12 +700,12 @@ function checkT6(q: Question): boolean | null {
     [/^\w+'s \w+ is a square with sides of (\d+) (\w+)\. What is its area in square \2\?$/, ([s]) => is(s * s)],
     [/^\w+ covers a floor (\d+) (\w+) by (\d+) \2 with tiles of 1 square (\w+)\. How many tiles does \w+ need\?$/, ([a, , b], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(a * b); }],
     [/^\w+'s garden is (\d+) m by (\d+) m\. \w+'s garden is (\d+) m by (\d+) m\. How much greater is the area of \w+'s garden, in square meters\?$/, ([a, b, c, d]) => is(c * d - a * b)],
-    [/^\w+ covers a floor (\d+) feet by (\d+) feet with tiles of 1 square foot\. The tiles come in boxes of (\d+)\. How many boxes does \w+ need\?$/, ([a, b, k]) => is((a * b) / k)],
+    [/^\w+ covers a floor (\d+) (?:m|ft) by (\d+) (?:m|ft) with tiles of 1 square (?:foot|meter)\. The tiles come in boxes of (\d+)\. How many boxes does \w+ need\?$/, ([a, b, k]) => is((a * b) / k)],
     [/^A park has two lawns shaped like rectangles\. One is (\d+) m by (\d+) m, the other (\d+) m by (\d+) m\. What is their total area in square meters\?$/, ([a, b, c, d]) => is(a * b + c * d)],
     [/^\w+'s \w+ is a rectangle with an area of (\d+) square (\w+)\. It is (\d+) \2 wide\. How long is it, in \2\?$/, ([a, , w]) => is(a / w)],
     [/^\w+'s \w+ is a square with an area of (\d+) square (\w+)\. How long is each side, in \2\?$/, ([a]) => is(Math.sqrt(a))],
     [/^\w+ uses all of (\d+) tiles of 1 square (\w+) to make a rectangle (\d+) (\w+) wide\. How long is the rectangle, in \4\?$/, ([n, , w], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(n / w); }],
-    [/^\w+'s table top is (\d+) feet by (\d+) feet\. \w+'s mat has the same area and is (\d+) feet wide\. How long is \w+'s mat, in feet\?$/, ([a, b, c]) => is((a * b) / c)],
+    [/^\w+'s (?:table top|garden) is (\d+) (?:m|ft) by (\d+) (?:m|ft)\. \w+'s (?:mat|patio) has the same area and is (\d+) (?:m|ft) wide\. How long is \w+'s (?:mat|patio), in (?:feet|meters)\?$/, ([a, b, c]) => is((a * b) / c)],
     [/^A garden (\d+) m wide has an area of (\d+) square meters\. A second garden is also \1 m wide, and its area is (\d+) square meters greater\. How long is the second garden, in meters\?$/, ([w, a, d]) => is((a + d) / w)],
     [/^Which multiplication gives the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return exactlyOne((o) => val(o) === r * c); }],
     [/^Multiply the number of rows by the number of squares in a row\. What is the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return is(r * c); }],
@@ -2083,7 +2084,8 @@ describe("Grade 3 chapters", () => {
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
-          expect(checkG3(q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          // a US question is read with Metric unit words (its own numbers), so one pattern checks both systems
+          expect(checkG3(c.id.endsWith("/us") ? metricQ(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
           if (c.id.endsWith("/us") || G3.find((x) => x.id === c.id)?.us) {
             const all = JSON.stringify(q), other = c.id.endsWith("/us") ? METRIC_U : US_U;
             expect(other.exec(all)?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();

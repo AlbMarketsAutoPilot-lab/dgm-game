@@ -16,6 +16,7 @@ import type { CountPic, Thing } from "../../render/art-count";
 import { ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
+import { both } from "../both";
 import { C, D, gp, M, nm, nq, PICT, re, X } from "./shared";
 
 type Gen = (rnd: Rnd, level: Level) => Question;
@@ -656,7 +657,7 @@ export const CHAPTERS: GkChapter[] = [
   C("5.3.2", T5I.e11, T5.e11),
   C("5.3.3", T5I.grid, T5.grid),
   C("5.4.1", T5I.smul, T5.smul),
-  C("5.4.2", T5I.sdiv, T5.sdiv),
+  both(C("5.4.2", T5I.sdiv, T5.sdiv), "us"),
   C("5.4.3", T5I.wp, T5.wp),
   C("5.5.1", T5I.eg, T5.eg),
   C("5.6.1", T5I.ss, T5.ss),
