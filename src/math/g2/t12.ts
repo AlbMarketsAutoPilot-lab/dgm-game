@@ -11,6 +11,7 @@ import type { CountPic, LenThing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
 import { C, nq9, re9 } from "./shared";
+import { both, isUS } from "../both";
 import { absDig10 } from "./t10";
 
 type U12 = "in" | "ft" | "yd" | "mi" | "cm" | "m";
@@ -79,7 +80,7 @@ function clipIn12(rnd: Rnd, level: Level): Question {
 }
 /** "Each craft stick is 5 inches long. The rope is 4 craft sticks long. How many inches long is the rope?" */
 function stickIn12(rnd: Rnd, level: Level, ks: number[], ns: [number, number]): Question {
-  const k = pick(rnd, ks), n = int(rnd, ...ns), x = pick(rnd, STUFF12), r = k * n, why = `Count by ${k}s, once for each stick: ${Array.from({ length: n }, (_, i) => k * (i + 1)).join(", ")}.`;
+  const k = pick(rnd, isUS() ? ks : [5, 10]), n = int(rnd, ...ns), x = pick(rnd, STUFF12), r = k * n, why = `Count by ${k}s, once for each stick: ${Array.from({ length: n }, (_, i) => k * (i + 1)).join(", ")}.`;
   return nq9(level, `Each craft stick is ${k} inches long. The ${x} is ${n} craft sticks long. How many inches long is the ${x}?`, r, [[n, `${n} counts the sticks, not the inches. ${why}`], [n + k, `Do not add ${k} and ${n}: each stick is ${k} inches. ${why}`], [r - k, `A stick was missed. ${why}`], [r + k, `One stick too many. ${why}`]], `${r}. ${why}`, {}, 100);
 }
 /** "The rug is 6 of Dad's steps long. One of Dad's steps is as long as 2 of Mia's steps. How many of Mia's steps long is the rug?" */
@@ -89,8 +90,9 @@ function steps12(rnd: Rnd, level: Level): Question {
 }
 /** "A shelf is 3 rulers long and 5 inches more. Each ruler is 12 inches long. How many inches long is the shelf?" */
 function rulers12(rnd: Rnd, level: Level): Question {
-  const n = int(rnd, 2, 3), e = int(rnd, 2, 9), x = pick(rnd, ["shelf", "bench", "table", "window"]), r = 12 * n + e, why = `${Array.from({ length: n }, () => 12).join(" and ")} make ${12 * n}; ${e} more make ${r}.`;
-  return nq9(level, `The ${x} is ${n} rulers long and ${e} inches more. Each ruler is 12 inches long. How many inches long is the ${x}?`, r, [[n + e, `${n} counts the rulers: each ruler is 12 inches. ${why}`], [12 * n, `The ${e} inches more are left out. ${why}`], [12 + e, `There are ${n} rulers, not 1. ${why}`], [12 * (n + 1) + e, `One ruler too many. ${why}`]], `${r}. ${why}`, {}, 100);
+  // Metric: a ruler of 30 centimeters (the US one is 12 inches)
+  const R = isUS() ? 12 : 30, n = int(rnd, 2, 3), e = int(rnd, 2, 9), x = pick(rnd, ["shelf", "bench", "table", "window"]), r = R * n + e, why = `${Array.from({ length: n }, () => R).join(" and ")} make ${R * n}; ${e} more make ${r}.`;
+  return nq9(level, `The ${x} is ${n} rulers long and ${e} inches more. Each ruler is ${R} inches long. How many inches long is the ${x}?`, r, [[n + e, `${n} counts the rulers: each ruler is ${R} inches. ${why}`], [R * n, `The ${e} inches more are left out. ${why}`], [R + e, `There are ${n} rulers, not 1. ${why}`], [R * (n + 1) + e, `One ruler too many. ${why}`]], `${r}. ${why}`, {}, 100);
 }
 
 // ---- 12-1, 12-3, 12-6: the unit that fits ----
@@ -163,7 +165,7 @@ function benchCount12(rnd: Rnd, level: Level, s: Sys12, k: number): Question {
     ? [["A small paper clip is about 1 inch long", "in", "paper clips", ["ribbon", "string", "stick"], [4, 9]], ["Dad's shoe is about 1 foot long", "ft", "of Dad's shoes", ["rug", "bench", "rope"], [4, 9]], ["A big step is about 1 yard long", "yd", "big steps", ["hall", "path", "garden"], [12, 30]]]
     : [["A fingertip is about 1 centimeter wide", "cm", "fingertips", ["eraser", "shell", "leaf"], [3, 9]], ["A big step is about 1 meter long", "m", "big steps", ["hall", "path", "garden"], [12, 40]]];
   const [b, u, un, xs, nr] = B[k % B.length], n = int(rnd, ...nr), x = pick(rnd, xs), right = L12(n, u), why = `Each of the ${n} ${un.replace(/^of /, "")} is about ${L12(1, u)}: about ${right}.`;
-  const others: [string, string][] = s === "c" ? UNITS12.c.filter((y) => y !== u).map((y) => [L12(n, y), `The unit is ${pl12(u)}, not ${pl12(y)}. ${why}`]) : [[L12(n, u === "cm" ? "m" : "cm"), `The unit is ${pl12(u)}. ${why}`], [L12(n, u === "cm" ? "in" : "ft"), `That is not the unit of the ${un.replace(/^of /, "")}. ${why}`]];
+  const others: [string, string][] = s === "c" ? UNITS12.c.filter((y) => y !== u).map((y) => [L12(n, y), `The unit is ${pl12(u)}, not ${pl12(y)}. ${why}`]) : [[L12(n, u === "cm" ? "m" : "cm"), `The unit is ${pl12(u)}. ${why}`], [L12(10 * n, u), `Each one is about ${L12(1, u)}, not 10. ${why}`]];
   return textQ(level, `${b}. The ${x} is about ${n} ${un} long. About how long is the ${x}?`, right, [...others, [L12(1, u), `That is just one of them. ${why}`]], `${right}. ${why}`);
 }
 /** "A bed is about 6 feet long. A board is a little longer than the bed. About how long is the board?" */
@@ -236,7 +238,8 @@ function cmpU12(rnd: Rnd, level: Level, s: Sys12): Question {
 // ---- 12-2, 12-5, 12-9: rulers ----
 const TO12 = { in: 10, cm: 12 } as const;
 type RU12 = "in" | "cm";
-const otherU12 = (u: RU12): U12 => (u === "in" ? "cm" : "in");
+// Metric and US (owner, 11 Dec 2026): never both systems in one question, so the wrong unit is the bigger one of the same system.
+const otherU12 = (u: RU12): U12 => (u === "in" ? "ft" : "m");
 /** A thing on a ruler: its length (whole units, or not with `near`) and its start. */
 function onRuler12(rnd: Rnd, u: RU12, lens: [number, number], froms: [number, number], near = false, not?: LenThing) {
   return re9(() => {
@@ -384,9 +387,11 @@ function lineCmp12(rnd: Rnd, level: Level, u: U12): Question {
   return nq9(level, `${N}'s rope is ${L12(a, u)} long. ${N} ties on ${L12(k, u)} more, as the number line shows. How many ${pl12(u)} long is the rope now?`, r, [[r - 10, `The ones make a new ten. ${why}`], [k, `${k} is the piece tied on. ${why}`], [a + 10 * Math.floor(k / 10), `That is the first jump only. ${why}`]], `${r}. ${why}`, { pic: { kind: "open", start: a, steps: [10 * Math.floor(k / 10), k % 10] } }, 200);
 }
 
+/** The ruler unit of the version being made (Metric and US, owner, 11 Dec 2026). */
+const RS = (): RU12 => (isUS() ? "in" : "cm");
 const T12 = {
   // 12-1
-  objects: (rnd: Rnd): Question[] => six((i, level) => [cubeIn12, (r: Rnd, l: Level) => benchCount12(r, l, "c", 0), (r: Rnd, l: Level) => stickIn12(r, l, [2, 3, 5], [3, 5]), steps12, clipIn12, rulers12][i](rnd, level)),
+  objects: (rnd: Rnd): Question[] => six((i, level) => [cubeIn12, (r: Rnd, l: Level) => benchCount12(r, l, isUS() ? "c" : "m", 0), (r: Rnd, l: Level) => stickIn12(r, l, [2, 3, 5], [3, 5]), steps12, clipIn12, rulers12][i](rnd, level)),
   inFt: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => inWhich12(r, l, "c", "in", ["ft"]), (r: Rnd, l: Level) => inWhich12(r, l, "c", "ft", ["in"]), (r: Rnd, l: Level) => why12(r, l, "c"), (r: Rnd, l: Level) => why12(r, l, "c"),
     (r: Rnd, l: Level) => mixed12(r, l, "c"), (r: Rnd, l: Level) => list12(r, l, "c", pick(r, ["in", "ft"] as U12[]))][i](rnd, level)),
   estC: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => about12(r, l, "c", ["in"]), (r: Rnd, l: Level) => bench12(r, l, "c", pick(r, ["in", "ft", "yd"] as const)), (r: Rnd, l: Level) => about12(r, l, "c", ["ft"]),
@@ -425,8 +430,8 @@ const T12 = {
   rulerIn: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => twoR12(r, l, "in", "diff", true), (r: Rnd, l: Level) => twoR12(r, l, "in", "sum", true), (r: Rnd, l: Level) => twoR12(r, l, "in", "which", true),
     (r: Rnd, l: Level) => plusR12(r, l, "in", false, [1, 3]), (r: Rnd, l: Level) => twoR12(r, l, "in", "diff", false), (r: Rnd, l: Level) => twoR12(r, l, "in", "which", false)][i](rnd, level)),
   // 12-9 (created)
-  precise: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => readR12(r, l, "in", [2, 7], [0, 0], true), (r: Rnd, l: Level) => precise12(r, l, pick(r, ["in", "cm"] as RU12[])), (r: Rnd, l: Level) => readR12(r, l, "cm", [4, 9], [1, 4], true),
-    lineUp12, (r: Rnd, l: Level) => unitPrec12(r, l, pick(r, ["c", "m"] as Sys12[])), (r: Rnd, l: Level) => readR12(r, l, pick(r, ["in", "cm"] as RU12[]), [4, 8], [2, 5], true)][i](rnd, level)),
+  precise: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => readR12(r, l, RS(), [2, 7], [0, 0], true), (r: Rnd, l: Level) => precise12(r, l, RS()), (r: Rnd, l: Level) => readR12(r, l, RS(), [4, 9], [1, 4], true),
+    lineUp12, (r: Rnd, l: Level) => unitPrec12(r, l, isUS() ? "c" : "m"), (r: Rnd, l: Level) => readR12(r, l, RS(), [4, 8], [2, 5], true)][i](rnd, level)),
 };
 
 const OBJ12I: IntroPart = { heading: "Measuring with objects", text: "Lay objects of one size end to end, with no gaps, and count them. When you know how long one object is, count by its length: cubes 1 inch long count 1, 2, 3; clips 2 inches long count by 2s. A ruler is 12 inches: for a few rulers and some inches more, count 12 for each ruler, then add the inches. A benchmark helps: a small paper clip is about 1 inch, so 6 clips are about 6 inches. A smaller unit fits more times: if a big step is as long as 2 small steps, count 2 small steps for each big one." };
@@ -440,10 +445,21 @@ const CONVM12I: IntroPart = { heading: "Centimeters and meters", text: "100 cent
 const RULER12I = (u: "inch" | "centimeter", p: string): IntroPart => ({ heading: `Using a ${u} ruler`, text: `Line up one end of the thing with the 0 mark: the mark at the other end is its length in ${p}. The length is the number of spaces between the marks, not the number of marks. If the thing starts at another mark, count the spaces from its start to its end: the end alone, or the start alone, is not the length. A thing some units longer is that many more; some units shorter, that many less.` });
 const TOOL12I = (s: Sys12): IntroPart => { const [r, y] = TOOL12[s], [rl, yl] = s === "c" ? ["12 inches", "3 feet"] : ["30 centimeters", "100 centimeters"];
   return { heading: "Choosing a tool", text: `${cap(r)} is ${rl} long: use it for short things. ${cap(y)} is ${yl} long: use it for longer straight things, like a table, so you move it fewer times. A measuring tape bends: it measures around things, like a jar; a ruler and a stick cannot. A balance scale weighs; it does not measure length. When a thing is a few tools long, count the tool's length once for each.` }; };
-const CMP12I: IntroPart = { heading: "Comparing lengths", text: "Compare lengths in the same unit. How much longer: subtract the shorter from the longer, or count on from the shorter. If one is some units longer than another, the other is shorter: subtract, do not add. Change meters to centimeters (100 each), feet or yards to inches (12 or 36 each) first. Two steps: one step at a time. On a number line, start at the first length and jump on." };
+const CMP12I: IntroPart = { heading: "Comparing lengths", text: "Compare lengths in the same unit. How much longer: subtract the shorter from the longer, or count on from the shorter. If one is some units longer than another, the other is shorter: subtract, do not add. Change meters to centimeters (100 each) first. Two steps: one step at a time. On a number line, start at the first length and jump on." };
+const CMP12C: IntroPart = { ...CMP12I, text: CMP12I.text.replace("Change meters to centimeters (100 each) first.", "Change feet or yards to inches (12 or 36 each) first.") };
 const RCMP12I: IntroPart = { heading: "Measure, then compare", text: "Measure each thing: count the spaces from its start to its end. How much longer: the difference of the two lengths. End to end: add the two lengths. Which is longer: the one with more spaces. If they do not start at the same mark, compare the lengths, not where they end. A thing some units longer than the one shown is that many more." };
-const PREC12I: IntroPart = { heading: "Measuring precisely", text: "Line up one end with 0, or count the spaces from where it starts. When the end is between two marks, the length is the nearer mark. Always write the unit: 9 alone does not say inches or centimeters. A smaller unit tells a length more exactly: 25 inches tells more than about 2 feet. Mistakes to avoid: reading only the end when it does not start at 0, or counting the marks instead of the spaces." };
+const OBJ12M: IntroPart = { heading: "Measuring with objects", text: "Lay objects of one size end to end, with no gaps, and count them. When you know how long one object is, count by its length: cubes 1 centimeter long count 1, 2, 3; sticks 5 centimeters long count by 5s. A ruler is 30 centimeters: for a few rulers and some centimeters more, count 30 for each ruler, then add the centimeters. A benchmark helps: a fingertip is about 1 centimeter wide, so 6 fingertips are about 6 centimeters. A smaller unit fits more times: if a big step is as long as 2 small steps, count 2 small steps for each big one." };
+const PREC12M: IntroPart = { heading: "Measuring precisely", text: "Line up one end with 0, or count the spaces from where it starts. When the end is between two marks, the length is the nearer mark. Always write the unit: 9 alone does not say centimeters or meters. A smaller unit tells a length more exactly: 125 centimeters tells more than about 1 meter. Mistakes to avoid: reading only the end when it does not start at 0, or counting the marks instead of the spaces." };
+const PREC12I: IntroPart = { heading: "Measuring precisely", text: "Line up one end with 0, or count the spaces from where it starts. When the end is between two marks, the length is the nearer mark. Always write the unit: 9 alone does not say inches or feet. A smaller unit tells a length more exactly: 25 inches tells more than about 2 feet. Mistakes to avoid: reading only the end when it does not start at 0, or counting the marks instead of the spaces." };
 
+// Metric and US (owner, 11 Dec 2026): 12.1.1 and 12.9.1 follow the chosen system; every other chapter is one system,
+// and its other version is its twin chapter of the other system (inches or feet and centimeters or meters teach the
+// same skill): 12.1.2 and 12.3.1 with 12.6.1, 12.1.3 with 12.6.2, 12.1.4 with 12.7.2, 12.2.1 with 12.5.1, 12.4.1 with
+// 12.7.1, 12.8.1 with 12.8.3, 12.8.2 with 12.8.4. Each chapter keeps its title.
+const T12M = {
+  objects: [OBJ12M, ex("A bench is 4 cardboard tubes long, and each tube is 20 centimeters: count 20, 40, 60, 80, so **the bench is 80 centimeters long**.")],
+  precise: [PREC12M, ex("A twig starts at 0 and ends between the 8 and 9 marks, nearer to 9: **it is about 9 centimeters long**.")],
+};
 const T12I = {
   objects: [OBJ12I, ex("A bench is 4 cardboard tubes long, and each tube is 10 inches: count 10, 20, 30, 40, so **the bench is 40 inches long**.")],
   inFt: [INFT12I, ex("A garden hose is long: **use feet, because it is long**. A ring is short: use inches.")],
@@ -459,28 +475,34 @@ const T12I = {
   diffM: [CONVM12I, ex("A wall is 6 meters and 4 centimeters long: 600 and 4, so **the wall is 604 centimeters long**.")],
   cmpM: [CMP12I, ex("A red scarf is 103 centimeters and a blue one 68: count on 2 to 70, 30 to 100, 3 to 103, so **the red scarf is 35 centimeters longer**.")],
   rulerCm: [RCMP12I, ex("A comb from the 1 mark to the 12 mark is 11 centimeters; a twig from 0 to 9 is 9: **the comb is longer by 2 centimeters**.")],
-  cmpC: [CMP12I, ex("A red scarf is 103 inches and a blue one 68: count on 2 to 70, 30 to 100, 3 to 103, so **the red scarf is 35 inches longer**.")],
+  cmpC: [CMP12C, ex("A red scarf is 103 inches and a blue one 68: count on 2 to 70, 30 to 100, 3 to 103, so **the red scarf is 35 inches longer**.")],
   rulerIn: [RCMP12I, ex("A comb from 0 to the 10 mark is 10 inches; a twig from the 3 mark to the 7 mark is 4: **the comb is longer by 6 inches**.")],
   precise: [PREC12I, ex("A twig starts at 0 and ends between the 8 and 9 marks, nearer to 9: **it is about 9 inches long**.")],
 };
 
 /** The chapters of Topic 12, in course order. */
+type K12 = keyof typeof T12;
+/** A chapter of one system (`own`) whose other version is its twin chapter (`other`); `metric`: `own` is the Metric one. */
+const twin = (id: string, own: K12, other: K12, metric = false): GkChapter => {
+  const [m, u] = metric ? [own, other] : [other, own];
+  return { ...C(id, T12I[m], T12[m]), us: { intro: T12I[u], quiz: C(id, T12I[u], T12[u]).quiz } };
+};
 export const CHAPTERS: GkChapter[] = [
-  C("12.1.1", T12I.objects, T12.objects),
-  C("12.1.2", T12I.inFt, T12.inFt),
-  C("12.1.3", T12I.estC, T12.estC),
-  C("12.1.4", T12I.diffC, T12.diffC),
-  C("12.2.1", T12I.inRuler, T12.inRuler),
-  C("12.3.1", T12I.inFtYd, T12.inFtYd),
-  C("12.4.1", T12I.toolsC, T12.toolsC),
-  C("12.5.1", T12I.cmRuler, T12.cmRuler),
-  C("12.6.1", T12I.cmM, T12.cmM),
-  C("12.6.2", T12I.estM, T12.estM),
-  C("12.7.1", T12I.toolsM, T12.toolsM),
-  C("12.7.2", T12I.diffM, T12.diffM),
-  C("12.8.1", T12I.cmpM, T12.cmpM),
-  C("12.8.2", T12I.rulerCm, T12.rulerCm),
-  C("12.8.3", T12I.cmpC, T12.cmpC),
-  C("12.8.4", T12I.rulerIn, T12.rulerIn),
-  C("12.9.1", T12I.precise, T12.precise),
+  both(C("12.1.1", T12I.objects, T12.objects), "us", T12M.objects),
+  twin("12.1.2", "inFt", "cmM"),
+  twin("12.1.3", "estC", "estM"),
+  twin("12.1.4", "diffC", "diffM"),
+  twin("12.2.1", "inRuler", "cmRuler"),
+  twin("12.3.1", "inFtYd", "cmM"),
+  twin("12.4.1", "toolsC", "toolsM"),
+  twin("12.5.1", "cmRuler", "inRuler", true),
+  twin("12.6.1", "cmM", "inFt", true),
+  twin("12.6.2", "estM", "estC", true),
+  twin("12.7.1", "toolsM", "toolsC", true),
+  twin("12.7.2", "diffM", "diffC", true),
+  twin("12.8.1", "cmpM", "cmpC", true),
+  twin("12.8.2", "rulerCm", "rulerIn", true),
+  twin("12.8.3", "cmpC", "cmpM"),
+  twin("12.8.4", "rulerIn", "rulerCm"),
+  both(C("12.9.1", T12I.precise, T12.precise), "us", T12M.precise),
 ];

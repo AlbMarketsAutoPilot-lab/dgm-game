@@ -12,6 +12,7 @@ import type { CountPic } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
+import { both } from "../both";
 import { C, checked, dO, eqQ, ev, fillIn, holds, M, offW, sides, solve, total, trueQ, two } from "./shared";
 import { numsIn3 } from "./t03";
 import { listW, many2, solveN } from "./t04";
@@ -396,15 +397,15 @@ const T7I = {
 /** The chapters of Topic 7, in course order. */
 export const CHAPTERS: GkChapter[] = [
   C("7.1.1", T7I.modelsAS, T7.modelsAS),
-  C("7.1.2", T7I.modelsCmp, T7.modelsCmp),
-  C("7.2.1", T7I.wordMix, T7.wordMix),
-  C("7.3.1", T7I.unknown, T7.unknown),
+  both(C("7.1.2", T7I.modelsCmp, T7.modelsCmp), "us"),
+  both(C("7.2.1", T7I.wordMix, T7.wordMix), "us"),
+  both(C("7.3.1", T7I.unknown, T7.unknown), "us"),
   C("7.4.1", T7I.two20, T7.two20),
   C("7.5.1", T7I.two100, T7.two100),
   C("7.6.1", T7I.balAdd, T7.balAdd),
   C("7.6.2", T7I.balSub, T7.balSub),
   C("7.7.1", T7I.balMix, T7.balMix),
   C("7.7.2", T7I.signs, T7.signs),
-  C("7.8.1", T7I.noReg, T7.noReg),
-  C("7.8.2", T7I.writeSent, T7.writeSent),
+  both(C("7.8.1", T7I.noReg, T7.noReg), "us"),
+  both(C("7.8.2", T7I.writeSent, T7.writeSent), "us"),
 ];

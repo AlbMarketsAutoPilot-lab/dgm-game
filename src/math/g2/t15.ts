@@ -10,16 +10,24 @@ import { cap, ex, type GkChapter, int, many, NAMES, NOUN, type Opt, pick, pickOn
 import type { CountPic, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
+import { both, sys } from "../both";
 import { C, lv, nq9, re9, total } from "./shared";
 import { L12, pl12, some12, UW12 } from "./t12";
 
 type LT15 = { one: string; many: string; unit: "in" | "cm"; lo: number; hi: number };
-/** Things measured for line plots, with real lengths (whole inches or centimeters). */
-const LT15: LT15[] = [
-  { one: "shell", many: "shells", unit: "in", lo: 2, hi: 9 },
-  { one: "leaf", many: "leaves", unit: "in", lo: 3, hi: 11 },
+/** Things measured for line plots, with real lengths: whole centimeters in Metric, whole inches in US (owner, 11 Dec 2026). */
+const LT15M: LT15[] = [
+  { one: "shell", many: "shells", unit: "cm", lo: 4, hi: 12 },
+  { one: "leaf", many: "leaves", unit: "cm", lo: 6, hi: 14 },
   { one: "pencil", many: "pencils", unit: "cm", lo: 8, hi: 17 },
   { one: "crayon", many: "crayons", unit: "cm", lo: 5, hi: 12 },
+  { one: "ribbon", many: "ribbons", unit: "cm", lo: 15, hi: 24 },
+];
+const LT15U: LT15[] = [
+  { one: "shell", many: "shells", unit: "in", lo: 2, hi: 9 },
+  { one: "leaf", many: "leaves", unit: "in", lo: 3, hi: 11 },
+  { one: "stick", many: "sticks", unit: "in", lo: 4, hi: 12 },
+  { one: "feather", many: "feathers", unit: "in", lo: 3, hi: 10 },
   { one: "ribbon", many: "ribbons", unit: "in", lo: 6, hi: 14 },
 ];
 /** A line plot's data: `xs[i]` things are from + i long. */
@@ -27,7 +35,7 @@ type P15 = { t: LT15; from: number; to: number; xs: number[] };
 /** Line plot data by level: easy 6 lengths and 9-13 things, medium 7 and 12-17, hard 8 and 15-22; at most 5 X's over a
  * length (`top` fewer for plots as answers), one tallest column, at most two empty lengths, never both ends empty. */
 function plot15(rnd: Rnd, l: number, top = 5, sp?: number): P15 {
-  const t = pick(rnd, LT15), span = sp ?? [5, 6, 7][l], [n0, n1] = [[9, 13], [12, 17], [15, 22]][l];
+  const t = pick(rnd, sys(LT15M, LT15U)), span = sp ?? [5, 6, 7][l], [n0, n1] = [[9, 13], [12, 17], [15, 22]][l];
   return re9(() => {
     const from = int(rnd, t.lo, t.hi - span), xs = Array.from({ length: span + 1 }, () => int(rnd, 0, top)), n = total(xs), mx = Math.max(...xs);
     if (n < Math.min(n0, (span + 1) * top - 4) || n > n1 || xs.filter((k) => k === mx).length !== 1 || xs.filter((k) => k === 0).length > 2 || (xs[0] === 0 && xs[span] === 0)) return undefined;
@@ -526,11 +534,16 @@ const T15I = {
   bWhich: [CLUE15I, BAR15I, ex("Kites got 21 votes, boats as many as kites, and drums 5 fewer than boats: **the drum bar ends at 16**. Then check each graph bar by bar.")],
   bRead2: [BAR15I, TWO15I, ex("Kites 21, boats 14, drums 17 and fans 7: **boats and fans together got as many votes as kites**. Kites and boats make 35, so **drums need 18 more votes**.")],
 };
+/** US introductions of 15.1.1 and 15.2.1 (owner, 11 Dec 2026): sticks in inches. */
+const T15U: Record<"lpRead" | "lpMake", IntroPart[]> = {
+  lpRead: [LP15I, LPQ15I, ex("Sticks of 6 to 11 inches with 2, 4, 3, 1, 0 and 2 X's: **12 sticks in all**, and the tallest column is over 8. Longer than 8: the X's over 9 and 11, **3 sticks**. The first X is over 6 and the last over 11: **5 inches apart**.")],
+  lpMake: [LPMK15I, LPMS15I, ex("Sticks of 9, 6, 9, 8, 6 and 9 inches: a line from 6 to 9, **three X's over 9**, two over 6, one over 8 and none over 7.")],
+};
 
 /** The chapters of Topic 15, in course order. */
 export const CHAPTERS: GkChapter[] = [
-  C("15.1.1", T15I.lpRead, T15.lpRead),
-  C("15.2.1", T15I.lpMake, T15.lpMake),
+  both(C("15.1.1", T15I.lpRead, T15.lpRead), "metric", T15U.lpRead),
+  both(C("15.2.1", T15I.lpMake, T15.lpMake), "metric", T15U.lpMake),
   C("15.3.1", T15I.barTable, T15.barTable),
   C("15.3.2", T15I.barMake, T15.barMake),
   C("15.4.1", T15I.gMake, T15.gMake),

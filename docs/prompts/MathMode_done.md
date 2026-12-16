@@ -1014,6 +1014,32 @@
   answers to 100 000 for this Topic only (`tools/math/dev/probe.ts`): numbers past 1000 are its content. Note for
   later sessions: after new chapter files are written, delete `node_modules/.vitest-cache` before the tests, or vitest
   may serve an old list of chapter files and report "Cannot read properties of null (reading 'sets')".
+- **Units conversion, Grade 3 Topic 16 (owner, 16 Dec 2026):** all 16 chapters now have a Metric version (main) and a
+  US version (`us`), each with its own whole numbers; 16.5.2 has no units and stays single. How it is built, for the
+  next Topics: in `src/math/g3/t16.ts` a flag `US` set by `usQuiz` while the US quiz runs; `SM()` (cm or in.) and
+  `BG()` (m or ft) pick the unit; `CU(id, intro, quiz)` makes both versions, its US introduction rewritten by `usText`
+  (centimeters to inches, meters to feet, square meters to square feet). Objects that suit one system swap: a
+  playground, patio, edging and stage curtain (Metric) for a rug, trim and board (US). No chapter title names a unit,
+  so no title note. Tests: `math-g3.test.ts` checks every answer again in both systems (`${id}/us` entries) and that a
+  question or introduction of one system never shows the other's units; `tools/math/dev/all.ts` lists each `us`
+  version as `${id}/us` for stress and probe. Next: Topic 14 (Topic 15 has no units), then down, then Grades 2, 1, K.
+- **Units conversion, rest of Grade 3 and Grade 2 (owner, 16 Dec 2026):** done for Grade 3 Topics 5 (5.4.2), 6, 12,
+  13 and 14, and Grade 2 Topics 7, 12, 13 (13.3.2), 14, 15 (15.1.1, 15.2.1) and 16 (16.7.1). Grade 1 (Topic 12: "a cup
+  of water" is not a measurement, owner) and Kindergarten (Topic 14 "cups", voiced) stay as they are. The shared helper
+  is `src/math/both.ts` (Topic 16 of Grade 3 keeps its own `CU`): `isUS()` and `sys(metric, us)` let a Topic pick
+  numbers, objects and units; `both(ch, native, otherIntro?)` runs the quiz in both systems and maps unit words with
+  `toUS`/`toMetric` (km–mi, cm–in., m–ft, kg–lb, L–qt, square units; "yard" only as a length; grams, mL, cups and
+  ounces get their own numbers through `sys`). `native` "us" marks a chapter first written in inches. Notes:
+  - Grade 3 12.7.1 and 12.7.2 ("…to the nearest fourth inch") keep their titles; Metric measures to the half
+    centimeter, with lengths doubled so the ruler reads clearly.
+  - Grade 3 13.8.2: Metric recipes in liters with liquid ingredients and a jug; US keeps cups and a scoop.
+  - Grade 3 Topic 14: US uses cups, quarts, gallons, ounces and pounds with own tables (`VOL_US`, `MASS_US`), a water
+    tank in gallons for beakers and dials in ounces and pounds; 8 own US introductions (`T14U`).
+  - Grade 2 Topics 12 and 14: a chapter about one system (inches, or centimeters) has its mirror chapter of the other
+    system as its other version (`twin`), keeping its title. Grade 2 15.1.1/15.2.1 measure in centimeters (Metric) or
+    inches (US) with own objects and US introductions (`T15U`).
+  - Tests: Grade 3 checks a US question through `metricQ` (Topic 14 raw); Grade 2 checks US questions raw with widened
+    patterns.
 - **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own

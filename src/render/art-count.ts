@@ -132,14 +132,14 @@ export type CountPic =
   | { kind: "sbars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
   | { kind: "tally3"; rows: [string, number][] }
   | { kind: "beaker"; cups: Beaker[] }
-  | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" }
+  | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
   | { kind: "amodel"; top: number[]; side: number; show: (number | null)[] }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
-  | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number };
+  | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number; unit?: "in" | "cm" };
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -865,6 +865,6 @@ export function countPic(p: CountPic): string {
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);
-    case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss);
+    case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss, p.unit);
   }
 }

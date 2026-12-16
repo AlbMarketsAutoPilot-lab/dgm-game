@@ -20,6 +20,7 @@ import { ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from ".
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
 import { C, M, nq, re, X } from "./shared";
+import { both, isUS, sys } from "../both";
 
 type Gen = (rnd: Rnd, level: Level) => Question;
 const Q6 = (...f: Gen[]) => (rnd: Rnd): Question[] => six((i, level) => f[i](rnd, level));
@@ -33,7 +34,9 @@ const E = (a: number, b: number) => `${a} ${X} ${b}`;
 type U = { l: string; one: string; ab: string };
 const CM: U = { l: "centimeters", one: "centimeter", ab: "cm" }, MT: U = { l: "meters", one: "meter", ab: "m" };
 const IN: U = { l: "inches", one: "inch", ab: "in." }, FT: U = { l: "feet", one: "foot", ab: "ft" };
-const UNITS = [CM, MT, IN, FT];
+/** Metric and US (owner, 11 Dec 2026): the units of the version being made (src/math/both.ts). */
+const SM = (): U => (isUS() ? IN : CM), BG = (): U => (isUS() ? FT : MT);
+const units = () => [SM(), BG()];
 const len = (n: number, u: U) => `${n} ${u.ab}`;
 const sq = (n: number, u: U) => `${n} sq ${u.ab}`;
 /** "10 sq in. Why" (no second period after "in."). */
@@ -234,9 +237,9 @@ function mrSame(rnd: Rnd, level: Level): Question {
 }
 
 // ---- 6-3: square units ----
-function suTile(units: U[]) {
+function suTile(big: boolean) {
   return (rnd: Rnd, level: Level): Question => {
-    const u = pick(rnd, units), [r, c] = re(() => { const r = int(rnd, L3(level, 2, 4, 4), L3(level, 4, 6, 6)), c = int(rnd, L3(level, 3, 5, 5), L3(level, 6, 8, 8)); return r !== c ? [r, c] : undefined; }), n = r * c;
+    const u = big ? BG() : SM(), [r, c] = re(() => { const r = int(rnd, L3(level, 2, 4, 4), L3(level, 4, 6, 6)), c = int(rnd, L3(level, 3, 5, 5), L3(level, 6, 8, 8)); return r !== c ? [r, c] : undefined; }), n = r * c;
     const R = sq(n, u), why = `${rowsOf(r, c)} squares: ${E(r, c)} = ${n}, and each square is 1 square ${u.one}.`;
     return textQ(level, `Each square is 1 square ${u.one}. What is the area of the rectangle?`, R, [[len(n, u), `Area is measured in square ${u.l}: write sq ${u.ab}. ${why}`], [len(2 * (r + c), u), `${len(2 * (r + c), u)} is the length around the rectangle. Area counts the squares. ${why}`], [sq(r + c, u), `Adding ${r} and ${c} does not count the squares. ${why}`], [sq(n + c, u), `That counts one row twice. ${why}`]], say(R, why), { pic: one(rect(r, c)) });
   };
@@ -244,22 +247,22 @@ function suTile(units: U[]) {
 const SMALL: [string, boolean][] = [["a stamp", true], ["a sticky note", true], ["a playing card", true], ["a bookmark", true], ["a classroom floor", false], ["a playground", false], ["a garden", false], ["a tennis court", false]];
 const SMALL_US: [string, boolean][] = [["a photo", true], ["a postcard", true], ["a coaster", true], ["a stamp", true], ["a bedroom floor", false], ["a hallway floor", false], ["a wall of a room", false], ["a porch floor", false]];
 function suUnit(rnd: Rnd, level: Level): Question {
-  const metric = rnd() < 0.5, [thing, small] = pick(rnd, metric ? SMALL : SMALL_US), [s, b] = metric ? [CM, MT] : [IN, FT], u = small ? s : b, o = small ? b : s;
+  const metric = !isUS(), [thing, small] = pick(rnd, metric ? SMALL : SMALL_US), [s, b] = metric ? [CM, MT] : [IN, FT], u = small ? s : b, o = small ? b : s;
   const R = `square ${u.l}`, why = `${thing[0].toUpperCase()}${thing.slice(1)} is ${small ? "small" : "big"}: square ${u.l} fit best.`;
   return textQ(level, `Which unit is best to measure the area of ${thing}?`, R, [[`square ${o.l}`, `A square ${o.one} is far too ${small ? "big" : "small"} for ${thing}. ${why}`], [u.l, `${u.l[0].toUpperCase()}${u.l.slice(1)} measure length, not area: area needs square units. ${why}`], [o.l, `${o.l[0].toUpperCase()}${o.l.slice(1)} measure length, and area needs square units. ${why}`]], say(R, why));
 }
 function suRows(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [r, c] = re(() => { const r = int(rnd, 4, 8), c = int(rnd, 5, 9); return r !== c ? [r, c] : undefined; }), n = r * c, nm = who(rnd), R = sq(n, u), why = `${rowsOf(r, c)} tiles: ${E(r, c)} = ${n} tiles of 1 square ${u.one}.`;
+  const u = pick(rnd, units()), [r, c] = re(() => { const r = int(rnd, 4, 8), c = int(rnd, 5, 9); return r !== c ? [r, c] : undefined; }), n = r * c, nm = who(rnd), R = sq(n, u), why = `${rowsOf(r, c)} tiles: ${E(r, c)} = ${n} tiles of 1 square ${u.one}.`;
   return textQ(level, `${nm} covers a rectangle with tiles of 1 square ${u.one}: ${rowsOf(r, c)} tiles. What is the area of the rectangle?`, R, [[sq(r + c, u), `Adding ${r} and ${c} does not count the tiles. ${why}`], [len(n, u), `Area is measured in square ${u.l}. ${why}`], [len(2 * (r + c), u), `That is the length around, not the area. ${why}`], [sq(n - c, u), `That leaves one row out. ${why}`]], say(R, why));
 }
 function suCmp(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, [FT, MT]), [r1, c1, r2, c2] = re(() => { const a = [int(rnd, 4, 9), int(rnd, 4, 9), int(rnd, 3, 8), int(rnd, 3, 8)]; return a[0] * a[1] > a[2] * a[3] && a[0] * a[1] - a[2] * a[3] <= 30 && a[0] * a[1] !== 2 * a[2] * a[3] ? a : undefined; });
+  const u = BG(), [r1, c1, r2, c2] = re(() => { const a = [int(rnd, 4, 9), int(rnd, 4, 9), int(rnd, 3, 8), int(rnd, 3, 8)]; return a[0] * a[1] > a[2] * a[3] && a[0] * a[1] - a[2] * a[3] <= 30 && a[0] * a[1] !== 2 * a[2] * a[3] ? a : undefined; });
   const A = r1 * c1, B = r2 * c2, d = A - B, R = sq(d, u), why = `Floor A is ${E(r1, c1)} = ${A} sq ${u.ab} and floor B is ${E(r2, c2)} = ${B} sq ${u.ab}: ${A} ${M} ${B} = ${d}.`;
   const sums = r1 + c1 - (r2 + c2);
   return textQ(level, `Floor A is covered with ${rowsOf(r1, c1)} tiles of 1 square ${u.one}. Floor B has ${rowsOf(r2, c2)} of the same tiles. How much greater is the area of floor A?`, R, [[sq(A, u), `${A} sq ${u.ab} is the area of floor A. ${why}`], [len(d, u), `Area is measured in square ${u.l}. ${why}`], ...(sums > 0 && sums !== d ? [[sq(sums, u), `Compare the areas, not the rows and tiles added. ${why}`] as [string, string]] : []), [sq(B, u), `${B} sq ${u.ab} is the area of floor B. ${why}`]], say(R, why));
 }
 function suMore(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [r, c] = re(() => { const r = int(rnd, 4, 8), c = int(rnd, 5, 9); return r !== c ? [r, c] : undefined; }), n = (r + 1) * c, nm = who(rnd), R = sq(n, u);
+  const u = pick(rnd, units()), [r, c] = re(() => { const r = int(rnd, 4, 8), c = int(rnd, 5, 9); return r !== c ? [r, c] : undefined; }), n = (r + 1) * c, nm = who(rnd), R = sq(n, u);
   const why = `Now there are ${rowsOf(r + 1, c)} tiles: ${E(r + 1, c)} = ${n}.`;
   return textQ(level, `${nm} covers a rectangle with tiles of 1 square ${u.one}: ${rowsOf(r, c)} tiles. Then ${nm} adds one more row. What is the new area?`, R, [[sq(r * c + 1, u), `One more row is ${c} tiles, not 1. ${why}`], [sq(r * c, u), `That is the area before the new row. ${why}`], [len(n, u), `Area is measured in square ${u.l}. ${why}`], [sq(r * (c + 1), u), `That adds a tile to each row, not a row. ${why}`]], say(R, why));
 }
@@ -302,7 +305,7 @@ function onGrid(rnd: Rnd, whole: number, k: number, W: number, H: number): strin
 }
 function gridArea(k: number) {
   return (rnd: Rnd, level: Level): Question => {
-    const [W, H] = [L3(level, 6, 7, 8), L3(level, 5, 5, 6)], whole = int(rnd, L3(level, 6, 8, 11), L3(level, 10, 12, 16)), u = pick(rnd, UNITS), g = onGrid(rnd, whole, k, W, H), n = whole + k / 2;
+    const [W, H] = [L3(level, 6, 7, 8), L3(level, 5, 5, 6)], whole = int(rnd, L3(level, 6, 8, 11), L3(level, 10, 12, 16)), u = pick(rnd, units()), g = onGrid(rnd, whole, k, W, H), n = whole + k / 2;
     const why = k ? `${whole} whole squares and ${k} half squares: ${k} halves make ${k / 2} whole, so ${n} square ${u.l}.` : `Count the yellow squares: ${whole}, each 1 square ${u.one}.`;
     const cands: [number, string][] = k ? [[whole + k, `Each triangle is half a square: you counted it as a whole one. ${why}`], [whole, `The ${k} half squares make ${k / 2} more. ${why}`]] : [[W * H, `${W * H} is the whole grid. ${why}`], [W * H - whole, `${W * H - whole} is the white part. ${why}`]];
     return nq(level, `Each square of the grid is 1 square ${u.one}. What is the area of the yellow figure in square ${u.l}?`, n, cands, `${n}. ${why}`, { pic: one(g, { grid: true }) });
@@ -310,7 +313,7 @@ function gridArea(k: number) {
 }
 function gridWhite(k: number) {
   return (rnd: Rnd, level: Level): Question => {
-    const [W, H] = [L3(level, 6, 7, 8), L3(level, 5, 5, 6)], whole = int(rnd, L3(level, 6, 7, 10), L3(level, 10, 11, 14)), u = pick(rnd, UNITS), g = onGrid(rnd, whole, k, W, H), a = whole + k / 2, n = W * H - a;
+    const [W, H] = [L3(level, 6, 7, 8), L3(level, 5, 5, 6)], whole = int(rnd, L3(level, 6, 7, 10), L3(level, 10, 11, 14)), u = pick(rnd, units()), g = onGrid(rnd, whole, k, W, H), a = whole + k / 2, n = W * H - a;
     const why = `The grid is ${E(H, W)} = ${W * H} square ${u.l}; the yellow figure is ${a}${k ? ` (${k} halves make ${k / 2})` : ""}. ${W * H} ${M} ${a} = ${n}.`;
     return nq(level, `Each square of the grid is 1 square ${u.one}. What is the area of the white part of the grid in square ${u.l}?`, n, [[a, `${a} is the yellow figure. ${why}`], [W * H, `${W * H} is the whole grid. ${why}`], ...(k ? [[W * H - whole - k, `The half squares are halves, not whole squares. ${why}`] as [number, string]] : [])], `${n}. ${why}`, { pic: one(g, { grid: true }) });
   };
@@ -319,21 +322,21 @@ function gridWhite(k: number) {
 // ---- 6-4: rectangles and squares ----
 const rl = (w: number, h: number, top: string | null, left: string | null): CountPic => ({ kind: "rlab", w, h, labels: [top, null, null, left] });
 function rsRect(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h] = re(() => { const w = int(rnd, L3(level, 3, 6, 6), L3(level, 8, 10, 10)), h = int(rnd, L3(level, 2, 4, 4), L3(level, 6, 9, 9)); return w !== h ? [w, h] : undefined; }), n = w * h;
+  const u = pick(rnd, units()), [w, h] = re(() => { const w = int(rnd, L3(level, 3, 6, 6), L3(level, 8, 10, 10)), h = int(rnd, L3(level, 2, 4, 4), L3(level, 6, 9, 9)); return w !== h ? [w, h] : undefined; }), n = w * h;
   const why = `Area = length ${X} width: ${E(w, h)} = ${n} square ${u.l}.`;
   return nq(level, `What is the area of the rectangle in square ${u.l}?`, n, [[2 * (w + h), `${2 * (w + h)} is the length around the rectangle, not its area. ${why}`], [w + h, `Adding the sides does not give the area. ${why}`], [w * (h - 1), `That leaves one row out. ${why}`]], `${n}. ${why}`, { pic: rl(w, h, len(w, u), len(h, u)) });
 }
 function rsSq(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), s = int(rnd, 3, 9), why = `All 4 sides of a square are ${s} ${u.l}: ${E(s, s)} = ${s * s}.`;
+  const u = pick(rnd, units()), s = int(rnd, 3, 9), why = `All 4 sides of a square are ${s} ${u.l}: ${E(s, s)} = ${s * s}.`;
   return nq(level, `The figure is a square. What is its area in square ${u.l}?`, s * s, [[4 * s, `${4 * s} is the length around the square. ${why}`], [2 * s, `${E(s, 2)} is not the area. ${why}`], [s * s + s, `That counts one row twice. ${why}`]], `${s * s}. ${why}`, { pic: rl(s, s, len(s, u), null) });
 }
 function rsCmp(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w1, h1, w2, h2] = re(() => { const a = [int(rnd, 4, 10), int(rnd, 3, 9), int(rnd, 3, 9), int(rnd, 3, 9)]; return a[0] !== a[1] && a[2] !== a[3] && a[0] * a[1] > a[2] * a[3] ? a : undefined; });
+  const u = pick(rnd, units()), [w1, h1, w2, h2] = re(() => { const a = [int(rnd, 4, 10), int(rnd, 3, 9), int(rnd, 3, 9), int(rnd, 3, 9)]; return a[0] !== a[1] && a[2] !== a[3] && a[0] * a[1] > a[2] * a[3] ? a : undefined; });
   const A = w1 * h1, B = w2 * h2, d = A - B, s = w1 + h1 - (w2 + h2), why = `A is ${E(w1, h1)} = ${A} and B is ${E(w2, h2)} = ${B}: ${A} ${M} ${B} = ${d}.`;
   return nq(level, `Rectangle A is ${w1} ${u.l} by ${h1} ${u.l}. Rectangle B is ${w2} ${u.l} by ${h2} ${u.l}. How much greater is the area of rectangle A, in square ${u.l}?`, d, [[A, `${A} is the area of rectangle A. ${why}`], [B, `${B} is the area of rectangle B. ${why}`], ...(s > 0 && s !== d ? [[s, `Compare the areas, not the sides added. ${why}`] as [number, string]] : [])], `${d}. ${why}`);
 }
 function rsWhich(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h, a, b] = re(() => {
+  const u = pick(rnd, units()), [w, h, a, b] = re(() => {
     const w = int(rnd, 3, 10), h = int(rnd, 3, 10), N = w * h, a = int(rnd, 2, 12), b = N / 2 - a;
     return w !== h && N % 2 === 0 && b >= 2 && b <= 14 && a !== b && a * b !== N ? [w, h, a, b] : undefined;
   }), N = w * h, o = (x: number, y: number) => `${x} ${u.ab} by ${y} ${u.ab}`, R = o(w, h), why = `${E(w, h)} = ${N} square ${u.l}.`;
@@ -341,49 +344,49 @@ function rsWhich(rnd: Rnd, level: Level): Question {
   return textQ(level, `Which rectangle has an area of ${N} square ${u.l}?`, R, l.filter(([x, y]) => x >= 2 && x * y !== N).map(([x, y, t]): [string, string] => [o(x, y), `${t || `${E(x, y)} = ${x * y} square ${u.l}, not ${N}.`} ${why}`]), say(R, why));
 }
 function rsSame(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), s = int(rnd, 4, 9), d = int(rnd, 1, Math.min(3, s - 2)), A = s * s, B = (s + d) * (s - d), why = `The square is ${E(s, s)} = ${A} and the rectangle is ${E(s + d, s - d)} = ${B}: ${A} ${M} ${B} = ${d * d}.`;
+  const u = pick(rnd, units()), s = int(rnd, 4, 9), d = int(rnd, 1, Math.min(3, s - 2)), A = s * s, B = (s + d) * (s - d), why = `The square is ${E(s, s)} = ${A} and the rectangle is ${E(s + d, s - d)} = ${B}: ${A} ${M} ${B} = ${d * d}.`;
   return nq(level, `A square has sides of ${s} ${u.l}. A rectangle is ${s + d} ${u.l} by ${s - d} ${u.l}. How much greater is the area of the square, in square ${u.l}?`, d * d, [[0, `They have the same length around, ${4 * s} ${u.l}, but not the same area. ${why}`], [A, `${A} is the area of the square. ${why}`], [B, `${B} is the area of the rectangle. ${why}`]], `${d * d}. ${why}`);
 }
 
 // ---- 6-4: missing sides ----
 function msSide(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h] = re(() => { const w = int(rnd, L3(level, 2, 5, 5), L3(level, 9, 10, 10)), h = int(rnd, L3(level, 2, 6, 6), L3(level, 9, 10, 10)); return w !== h && w * h <= L3(level, 45, 100, 100) ? [w, h] : undefined; });
+  const u = pick(rnd, units()), [w, h] = re(() => { const w = int(rnd, L3(level, 2, 5, 5), L3(level, 9, 10, 10)), h = int(rnd, L3(level, 2, 6, 6), L3(level, 9, 10, 10)); return w !== h && w * h <= L3(level, 45, 100, 100) ? [w, h] : undefined; });
   const A = w * h, topKnown = rnd() < 0.5, why = `Area = length ${X} width, so the missing side is ${A} ÷ ${w} = ${h} ${u.l}.`;
   return nq(level, `The area of the rectangle is ${A} square ${u.l}. What is the length of the side with the question mark, in ${u.l}?`, h, [[A - w, `Taking the side away does not undo ${X}: divide. ${why}`], [w, `${w} is the side you know. ${why}`], [A, `${A} is the area. ${why}`]], `${h}. ${why}`, { pic: topKnown ? rl(w, h, len(w, u), "?") : ({ kind: "rlab", w: h, h: w, labels: ["?", null, null, len(w, u)] } as CountPic) });
 }
 function msSq(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), s = int(rnd, 3, 10), A = s * s, why = `${E(s, s)} = ${A}: the number that times itself makes ${A} is ${s}.`;
+  const u = pick(rnd, units()), s = int(rnd, 3, 10), A = s * s, why = `${E(s, s)} = ${A}: the number that times itself makes ${A} is ${s}.`;
   return nq(level, `A square has an area of ${A} square ${u.l}. How long is each side, in ${u.l}?`, s, [...(A % 4 === 0 && A / 4 !== s ? [[A / 4, `Dividing by 4 finds a side from the length around, not from the area. ${why}`] as [number, string]] : []), ...(A % 2 === 0 ? [[A / 2, `Half the area is not a side. ${why}`] as [number, string]] : []), [A, `${A} is the area. ${why}`]], `${s}. ${why}`);
 }
 function msSame(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [a, b, c] = re(() => { const a = int(rnd, 3, 9), b = int(rnd, 4, 10), c = int(rnd, 2, 9), N = a * b; return N % c === 0 && ![a, b].includes(c) && ![a, b, c].includes(N / c) && N / c <= 20 ? [a, b, c] : undefined; });
+  const u = pick(rnd, units()), [a, b, c] = re(() => { const a = int(rnd, 3, 9), b = int(rnd, 4, 10), c = int(rnd, 2, 9), N = a * b; return N % c === 0 && ![a, b].includes(c) && ![a, b, c].includes(N / c) && N / c <= 20 ? [a, b, c] : undefined; });
   const N = a * b, n = N / c, why = `A is ${E(a, b)} = ${N} square ${u.l}, so B is ${N} ÷ ${c} = ${n} ${u.l} long.`;
   return nq(level, `Rectangles A and B have the same area. Rectangle A is ${a} ${u.l} by ${b} ${u.l}. Rectangle B is ${c} ${u.l} wide. How long is rectangle B, in ${u.l}?`, n, [[N, `${N} is the area. ${why}`], [N - c, `Taking ${c} away does not undo ${X}: divide. ${why}`], [b, `${b} is a side of rectangle A. ${why}`]], `${n}. ${why}`);
 }
 function msPair(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), s = int(rnd, 4, 9), N = s * (s + 1), o = (x: number, y: number) => `${x} ${u.ab} and ${y} ${u.ab}`, R = o(s, s + 1), why = `${s} and ${s + 1} are 1 apart, and ${E(s, s + 1)} = ${N}.`;
+  const u = pick(rnd, units()), s = int(rnd, 4, 9), N = s * (s + 1), o = (x: number, y: number) => `${x} ${u.ab} and ${y} ${u.ab}`, R = o(s, s + 1), why = `${s} and ${s + 1} are 1 apart, and ${E(s, s + 1)} = ${N}.`;
   const others = PAIRS(N).filter(([x, y]) => y - x > 1 && x >= 2).map(([x, y]): [string, string] => [o(x, y), `${E(x, y)} = ${N}, but ${x} and ${y} are not 1 apart. ${why}`]);
   const near = [[s + 1, s + 2], [s - 1, s]].map(([x, y]): [string, string] => [o(x, y), `${x} and ${y} are 1 apart, but ${E(x, y)} = ${x * y}, not ${N}. ${why}`]);
   return textQ(level, `A rectangle has an area of ${N} square ${u.l}. One side is 1 ${u.one} longer than the other. What are its side lengths?`, R, [...others.slice(0, 2), ...shuffled(rnd, near)], say(R, why));
 }
 function msSqRect(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [s, a] = re(() => { const s = pick(rnd, [4, 6, 8, 9, 10]), a = int(rnd, 2, 12); return a !== s && (s * s) % a === 0 && (s * s) / a <= 20 && (s * s) / a !== a ? [s, a] : undefined; });
+  const u = pick(rnd, units()), [s, a] = re(() => { const s = pick(rnd, [4, 6, 8, 9, 10]), a = int(rnd, 2, 12); return a !== s && (s * s) % a === 0 && (s * s) / a <= 20 && (s * s) / a !== a ? [s, a] : undefined; });
   const A = s * s, n = A / a, why = `The square is ${E(s, s)} = ${A} square ${u.l}, so the rectangle is ${A} ÷ ${a} = ${n} ${u.l} long.`;
   return nq(level, `A square and a rectangle have the same area. The square has sides of ${s} ${u.l}. The rectangle is ${a} ${u.l} wide. How long is the rectangle, in ${u.l}?`, n, [[A, `${A} is the area. ${why}`], [s, `${s} is the side of the square. ${why}`], [A - a, `Taking ${a} away does not undo ${X}: divide. ${why}`]], `${n}. ${why}`);
 }
 
 // ---- 6-4: area stories ----
-const PLACE: [string, U][] = [["garden", MT], ["rug", FT], ["poster", IN], ["playground", MT], ["photo", IN], ["patio", FT]];
+const PLACE: [string, () => U][] = [["garden", BG], ["rug", BG], ["poster", SM], ["playground", BG], ["photo", SM], ["patio", BG]];
 function awRect(rnd: Rnd, level: Level): Question {
-  const [thing, u] = pick(rnd, PLACE), [w, h] = re(() => { const w = int(rnd, 3, 9), h = int(rnd, 2, 8); return w !== h ? [w, h] : undefined; }), nm = who(rnd), n = w * h, why = `Area = length ${X} width: ${E(w, h)} = ${n} square ${u.l}.`;
+  const [thing, uf] = pick(rnd, PLACE), u = uf(), [w, h] = re(() => { const w = int(rnd, 3, 9), h = int(rnd, 2, 8); return w !== h ? [w, h] : undefined; }), nm = who(rnd), n = w * h, why = `Area = length ${X} width: ${E(w, h)} = ${n} square ${u.l}.`;
   return nq(level, `${nm}'s ${thing} is a rectangle ${w} ${u.l} long and ${h} ${u.l} wide. What is its area in square ${u.l}?`, n, [[2 * (w + h), `${2 * (w + h)} ${u.l} is the length around it. ${why}`], [w + h, `Adding the sides does not give the area. ${why}`], [w * (h + 1), `That is one row too many. ${why}`]], `${n}. ${why}`);
 }
 function awSq(rnd: Rnd, level: Level): Question {
-  const [thing, u] = pick(rnd, PLACE), s = int(rnd, 3, 9), nm = who(rnd), why = `A square's sides are equal: ${E(s, s)} = ${s * s} square ${u.l}.`;
+  const [thing, uf] = pick(rnd, PLACE), u = uf(), s = int(rnd, 3, 9), nm = who(rnd), why = `A square's sides are equal: ${E(s, s)} = ${s * s} square ${u.l}.`;
   return nq(level, `${nm}'s ${thing} is a square with sides of ${s} ${u.l}. What is its area in square ${u.l}?`, s * s, [[4 * s, `${4 * s} ${u.l} is the length around it. ${why}`], [2 * s, `${E(s, 2)} is not the area. ${why}`], [s * s + s, `That is one row too many. ${why}`]], `${s * s}. ${why}`);
 }
 function awTiles(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, [FT, MT]), [w, h] = re(() => { const w = int(rnd, 6, 10), h = int(rnd, 5, 9); return w !== h ? [w, h] : undefined; }), nm = who(rnd), n = w * h, why = `The tiles cover the whole floor: ${E(w, h)} = ${n} tiles.`;
+  const u = BG(), [w, h] = re(() => { const w = int(rnd, 6, 10), h = int(rnd, 5, 9); return w !== h ? [w, h] : undefined; }), nm = who(rnd), n = w * h, why = `The tiles cover the whole floor: ${E(w, h)} = ${n} tiles.`;
   return nq(level, `${nm} covers a floor ${w} ${u.l} by ${h} ${u.l} with tiles of 1 square ${u.one}. How many tiles does ${nm} need?`, n, [[2 * (w + h), `Tiles cover the whole floor, not only the edge around it. ${why}`], [w + h, `Adding the sides does not give the area. ${why}`], [n - w, `That leaves one row out. ${why}`]], `${n}. ${why}`);
 }
 function awCmp(rnd: Rnd, level: Level): Question {
@@ -394,7 +397,7 @@ function awCmp(rnd: Rnd, level: Level): Question {
 function awBoxes(rnd: Rnd, level: Level): Question {
   const [w, h, b] = re(() => { const w = int(rnd, 5, 10), h = int(rnd, 4, 10), b = pick(rnd, [4, 5, 6, 8, 9, 10]); return w !== h && w * h <= 100 && (w * h) % b === 0 && (w * h) / b >= 3 && b !== (w * h) / b ? [w, h, b] : undefined; });
   const n = (w * h) / b, nm = who(rnd), why = `${E(w, h)} = ${w * h} tiles, and ${w * h} ÷ ${b} = ${n} boxes.`;
-  return nq(level, `${nm} covers a floor ${w} feet by ${h} feet with tiles of 1 square foot. The tiles come in boxes of ${b}. How many boxes does ${nm} need?`, n, [[w * h, `${w * h} is the number of tiles. ${why}`], [w * h - b, `Taking one box away does not count the boxes. ${why}`], [w + h, `Adding the sides does not give the area. ${why}`]], `${n}. ${why}`);
+  return nq(level, `${nm} covers a floor ${w} m by ${h} m with tiles of 1 square ${sys("meter", "foot")}. The tiles come in boxes of ${b}. How many boxes does ${nm} need?`, n, [[w * h, `${w * h} is the number of tiles. ${why}`], [w * h - b, `Taking one box away does not count the boxes. ${why}`], [w + h, `Adding the sides does not give the area. ${why}`]], `${n}. ${why}`);
 }
 function awTwo(rnd: Rnd, level: Level): Question {
   const [a, b, c, d] = re(() => { const x = [int(rnd, 3, 9), int(rnd, 3, 9), int(rnd, 2, 8), int(rnd, 2, 8)]; return x[0] !== x[1] && x[2] !== x[3] && x[0] * x[1] + x[2] * x[3] <= 150 ? x : undefined; });
@@ -404,22 +407,22 @@ function awTwo(rnd: Rnd, level: Level): Question {
 
 // ---- 6-4: missing sides in stories ----
 function mwSide(rnd: Rnd, level: Level): Question {
-  const [thing, u] = pick(rnd, PLACE), [w, h] = re(() => { const w = int(rnd, L3(level, 2, 5, 5), L3(level, 9, 10, 10)), h = int(rnd, L3(level, 3, 6, 6), L3(level, 9, 10, 10)); return w !== h && w * h <= L3(level, 45, 100, 100) ? [w, h] : undefined; });
+  const [thing, uf] = pick(rnd, PLACE), u = uf(), [w, h] = re(() => { const w = int(rnd, L3(level, 2, 5, 5), L3(level, 9, 10, 10)), h = int(rnd, L3(level, 3, 6, 6), L3(level, 9, 10, 10)); return w !== h && w * h <= L3(level, 45, 100, 100) ? [w, h] : undefined; });
   const A = w * h, nm = who(rnd), why = `Area = length ${X} width, so the length is ${A} ÷ ${w} = ${h} ${u.l}.`;
   return nq(level, `${nm}'s ${thing} is a rectangle with an area of ${A} square ${u.l}. It is ${w} ${u.l} wide. How long is it, in ${u.l}?`, h, [[A - w, `Taking the width away does not undo ${X}: divide. ${why}`], [w, `${w} is the width. ${why}`], [A, `${A} is the area. ${why}`]], `${h}. ${why}`);
 }
 function mwSq(rnd: Rnd, level: Level): Question {
-  const [thing, u] = pick(rnd, PLACE), s = int(rnd, 3, 10), A = s * s, nm = who(rnd), why = `A square's sides are equal, and ${E(s, s)} = ${A}.`;
+  const [thing, uf] = pick(rnd, PLACE), u = uf(), s = int(rnd, 3, 10), A = s * s, nm = who(rnd), why = `A square's sides are equal, and ${E(s, s)} = ${A}.`;
   return nq(level, `${nm}'s ${thing} is a square with an area of ${A} square ${u.l}. How long is each side, in ${u.l}?`, s, [...(A % 4 === 0 && A / 4 !== s ? [[A / 4, `Dividing by 4 finds a side from the length around, not from the area. ${why}`] as [number, string]] : []), ...(A % 2 === 0 ? [[A / 2, `Half the area is not a side. ${why}`] as [number, string]] : []), [A, `${A} is the area. ${why}`]], `${s}. ${why}`);
 }
 function mwTiles(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, [FT, MT]), [w, h] = re(() => { const w = int(rnd, 3, 8), h = int(rnd, 4, 10); return w !== h ? [w, h] : undefined; }), N = w * h, nm = who(rnd), why = `${N} tiles of 1 square ${u.one} make ${N} square ${u.l}: ${N} ÷ ${w} = ${h} ${u.l} long.`;
+  const u = BG(), [w, h] = re(() => { const w = int(rnd, 3, 8), h = int(rnd, 4, 10); return w !== h ? [w, h] : undefined; }), N = w * h, nm = who(rnd), why = `${N} tiles of 1 square ${u.one} make ${N} square ${u.l}: ${N} ÷ ${w} = ${h} ${u.l} long.`;
   return nq(level, `${nm} uses all of ${N} tiles of 1 square ${u.one} to make a rectangle ${w} ${u.l} wide. How long is the rectangle, in ${u.l}?`, h, [[N - w, `Taking the width away does not undo ${X}: divide. ${why}`], [w, `${w} is the width. ${why}`], [N, `${N} is the number of tiles. ${why}`]], `${h}. ${why}`);
 }
 function mwSame(rnd: Rnd, level: Level): Question {
   const [p, q] = shuffled(rnd, NAMES).slice(0, 2), [a, b, c] = re(() => { const a = int(rnd, 3, 9), b = int(rnd, 4, 10), c = int(rnd, 2, 9), N = a * b; return N % c === 0 && ![a, b].includes(c) && ![a, b, c].includes(N / c) && N / c <= 20 ? [a, b, c] : undefined; });
-  const N = a * b, n = N / c, why = `${p}'s table top is ${E(a, b)} = ${N} square feet, so the mat is ${N} ÷ ${c} = ${n} feet long.`;
-  return nq(level, `${p}'s table top is ${a} feet by ${b} feet. ${q}'s mat has the same area and is ${c} feet wide. How long is ${q}'s mat, in feet?`, n, [[N, `${N} is the area. ${why}`], [N - c, `Taking ${c} away does not undo ${X}: divide. ${why}`], [b, `${b} feet is a side of the table top. ${why}`]], `${n}. ${why}`);
+  const N = a * b, n = N / c, why = `${p}'s ${sys("garden", "table top")} is ${E(a, b)} = ${N} square meters, so the ${sys("patio", "mat")} is ${N} ÷ ${c} = ${n} meters long.`;
+  return nq(level, `${p}'s ${sys("garden", "table top")} is ${a} m by ${b} m. ${q}'s ${sys("patio", "mat")} has the same area and is ${c} m wide. How long is ${q}'s ${sys("patio", "mat")}, in meters?`, n, [[N, `${N} is the area. ${why}`], [N - c, `Taking ${c} away does not undo ${X}: divide. ${why}`], [b, `${b} m is a side of the ${sys("garden", "table top")}. ${why}`]], `${n}. ${why}`);
 }
 function mwMore(rnd: Rnd, level: Level): Question {
   const [w, h1, h2] = re(() => { const w = int(rnd, 3, 8), h1 = int(rnd, 3, 9), h2 = int(rnd, h1 + 1, h1 + 5); return w * h2 <= 100 && w !== h1 && w !== h2 ? [w, h1, h2] : undefined; });
@@ -491,7 +494,7 @@ function cxSentence(rnd: Rnd, level: Level): Question {
 /** A w × h figure with a corner nw × nh cut out at the top right (nx = w − nw), split into A (left) and B (right). */
 const Lr = (rnd: Rnd, lv: Level) => re(() => { const w = int(rnd, L3(lv, 4, 6, 7), L3(lv, 7, 9, 10)), h = int(rnd, L3(lv, 3, 4, 5), L3(lv, 6, 7, 8)), nw = int(rnd, 1, w - 2), nh = int(rnd, 1, h - 2); return [w, h, nw, nh] as [number, number, number, number]; });
 function cxRl(rnd: Rnd, level: Level, ask: "all" | "B"): Question {
-  const u = pick(rnd, UNITS), [w, h, nw, nh] = Lr(rnd, level), nx = w - nw, A = nx * h, B = nw * (h - nh), n = A + B;
+  const u = pick(rnd, units()), [w, h, nw, nh] = Lr(rnd, level), nx = w - nw, A = nx * h, B = nw * (h - nh), n = A + B;
   const pic: CountPic = { kind: "rlab", w, h, notch: [nx, nw, nh], labels: [len(nx, u), null, null, len(h - nh, u), len(w, u), len(h, u)], cuts: [[nx, nh, nx, h]], marks: [[nx / 2, h / 2, "A"], [nx + nw / 2, nh + (h - nh) / 2, "B"]] };
   const why = `A is ${E(nx, h)} = ${A}. B is ${w} ${M} ${nx} = ${nw} wide and ${h - nh} tall: ${E(nw, h - nh)} = ${B}.`;
   if (ask === "B") return nq(level, `The figure is split into rectangles A and B. What is the area of rectangle B in square ${u.l}?`, B, [[w * (h - nh), `B is ${nw} ${u.l} wide, not ${w}. ${why}`], [A, `${A} is rectangle A. ${why}`], [nw * h, `B is ${h - nh} ${u.l} tall, not ${h}. ${why}`]], `${B}. ${why}`, { pic });
@@ -507,7 +510,7 @@ function cx3(rnd: Rnd, level: Level): Question {
 /** A w × h figure with nw × nh cut out of the middle of its top, nx from the left, r from the right. */
 const Ur = (rnd: Rnd, lv: Level) => re(() => { const w = int(rnd, 7, 10), h = int(rnd, L3(lv, 4, 4, 5), 7), nx = int(rnd, 2, 3), nw = int(rnd, 3, 4), nh = int(rnd, 1, h - 2), r = w - nx - nw; return r >= 2 ? [w, h, nx, nw, nh, r] as number[] : undefined; });
 function cxU(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h, nx, nw, nh, r] = Ur(rnd, level), A = nx * h, Cc = r * h, B = nw * (h - nh), n = A + B + Cc;
+  const u = pick(rnd, units()), [w, h, nx, nw, nh, r] = Ur(rnd, level), A = nx * h, Cc = r * h, B = nw * (h - nh), n = A + B + Cc;
   const pic: CountPic = { kind: "rlab", w, h, notch: [nx, nw, nh], labels: [len(nx, u), len(nh, u), null, null, len(r, u), null, len(w, u), len(h, u)], cuts: [[nx, nh, nx, h], [nx + nw, nh, nx + nw, h]], marks: [[nx / 2, h / 2, "A"], [nx + nw / 2, nh + (h - nh) / 2, "B"], [w - r / 2, h / 2, "C"]] };
   const why = `A is ${E(nx, h)} = ${A} and C is ${E(r, h)} = ${Cc}. B is ${nw} wide (${w} take away ${nx} and ${r}) and ${h - nh} tall: ${E(nw, h - nh)} = ${B}. Together ${n}.`;
   return nq(level, `The figure is split into rectangles A, B and C. What is its area in square ${u.l}?`, n, [[w * h, `${w * h} is the rectangle around it; the cut-out is not part of the figure. ${why}`], [A + Cc, `Rectangle B is part of the figure too. ${why}`], [A + Cc + nw * h, `B is ${h - nh} ${u.l} tall, not ${h}. ${why}`]], `${n}. ${why}`, { pic });
@@ -516,7 +519,7 @@ function cxU(rnd: Rnd, level: Level): Question {
 // ---- 6-6: area of complex figures ----
 function cxFull(where: "right" | "left") {
   return (rnd: Rnd, level: Level): Question => {
-    const u = pick(rnd, UNITS), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh;
+    const u = pick(rnd, units()), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh;
     const pic: CountPic = where === "right"
       ? { kind: "rlab", w, h, notch: [w - nw, nw, nh], labels: [len(w - nw, u), len(nh, u), len(nw, u), len(h - nh, u), len(w, u), len(h, u)] }
       : { kind: "rlab", w, h, notch: [0, nw, nh], labels: [len(w - nw, u), len(h, u), len(w, u), len(h - nh, u), len(nw, u), len(nh, u)] };
@@ -526,7 +529,7 @@ function cxFull(where: "right" | "left") {
 }
 function cxPart(where: "right" | "left") {
   return (rnd: Rnd, level: Level): Question => {
-    const u = pick(rnd, UNITS), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh, nx = w - nw;
+    const u = pick(rnd, units()), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh, nx = w - nw;
     const pic: CountPic = where === "right"
       ? { kind: "rlab", w, h, notch: [nx, nw, nh], labels: [len(nx, u), null, null, len(h - nh, u), len(w, u), len(h, u)] }
       : { kind: "rlab", w, h, notch: [0, nw, nh], labels: [len(nx, u), len(h, u), len(w, u), len(h - nh, u), null, null] };
@@ -535,13 +538,13 @@ function cxPart(where: "right" | "left") {
   };
 }
 function cxWay(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh, R = `${E(w, h)} ${M} ${E(nw, nh)}`, why = `The rectangle around it, take away the cut-out corner: ${w * h} ${M} ${nw * nh} = ${n}.`;
+  const u = pick(rnd, units()), [w, h, nw, nh] = Lr(rnd, level), n = w * h - nw * nh, R = `${E(w, h)} ${M} ${E(nw, nh)}`, why = `The rectangle around it, take away the cut-out corner: ${w * h} ${M} ${nw * nh} = ${n}.`;
   const pic: CountPic = { kind: "rlab", w, h, notch: [w - nw, nw, nh], labels: [len(w - nw, u), len(nh, u), len(nw, u), len(h - nh, u), len(w, u), len(h, u)] };
   const l: [string, number, string][] = [[E(w, h), w * h, `That keeps the cut-out corner. ${why}`], [`${E(w, h)} ${M} ${E(nw, h)}`, w * h - nw * h, `The corner is ${nh} tall, not ${h}. ${why}`], [`${E(w, h)} ${M} ${nw}`, w * h - nw, `Take away the corner's area, not one side. ${why}`], [`${E(w, h)} ${M} ${E(w, nh)}`, w * h - w * nh, `The corner is ${nw} wide, not ${w}. ${why}`]];
   return textQ(level, "Which shows the area of the figure?", R, l.filter(([, v]) => v !== n).map(([o, , t]): [string, string] => [o, t]), say(R, why), { pic });
 }
 function cxU2(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [w, h, nx, nw, nh, r] = Ur(rnd, level), n = w * h - nw * nh;
+  const u = pick(rnd, units()), [w, h, nx, nw, nh, r] = Ur(rnd, level), n = w * h - nw * nh;
   const pic: CountPic = { kind: "rlab", w, h, notch: [nx, nw, nh], labels: [len(nx, u), len(nh, u), len(nw, u), null, len(r, u), len(h, u), len(w, u), null] };
   const why = `The rectangle around it is ${E(w, h)} = ${w * h}; the cut-out is ${E(nw, nh)} = ${nw * nh}: ${w * h} ${M} ${nw * nh} = ${n}.`;
   return nq(level, `What is the area of the figure in square ${u.l}?`, n, [[w * h, `${w * h} keeps the cut-out. ${why}`], [w * h - nw * h, `The cut-out is ${nh} tall, not ${h}. ${why}`], [nx * h + r * h, `The part under the cut-out belongs to the figure too. ${why}`]], `${n}. ${why}`, { pic });
@@ -573,7 +576,7 @@ function mqNeed(rnd: Rnd, level: Level): Question {
 /** A W × H rectangle with an a × b one inside it, at least 3 squares each way (room for its labels) and 1 from each side. */
 const hole = (rnd: Rnd, lv: Level) => re(() => { const W = int(rnd, L3(lv, 6, 7, 7), L3(lv, 8, 10, 10)), H = int(rnd, L3(lv, 5, 6, 6), L3(lv, 6, 8, 8)), a = int(rnd, 3, W - 2), b = int(rnd, 3, H - 2); return a !== b && W * H - a * b > 0 ? [W, H, a, b, int(rnd, 1, W - a - 1), int(rnd, 1, H - b - 1)] : undefined; });
 function btArea(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [W, H, a, b, x, y] = hole(rnd, level), n = W * H - a * b, why = `The big rectangle is ${E(W, H)} = ${W * H} and the white one ${E(a, b)} = ${a * b}: ${W * H} ${M} ${a * b} = ${n}.`;
+  const u = pick(rnd, units()), [W, H, a, b, x, y] = hole(rnd, level), n = W * H - a * b, why = `The big rectangle is ${E(W, H)} = ${W * H} and the white one ${E(a, b)} = ${a * b}: ${W * H} ${M} ${a * b} = ${n}.`;
   return nq(level, `What is the area of the yellow part, between the two rectangles, in square ${u.l}?`, n, [[W * H, `${W * H} is the whole big rectangle. ${why}`], [a * b, `${a * b} is the white rectangle. ${why}`], [(W - a) * (H - b), `Taking away the sides does not give the area between: take away the areas. ${why}`]], `${n}. ${why}`, { pic: { kind: "rlab", w: W, h: H, labels: [len(W, u), null, null, len(H, u)], hole: [x, y, a, b], holeLabels: [len(a, u), len(b, u)] } });
 }
 function btWord(rnd: Rnd, level: Level): Question {
@@ -581,7 +584,7 @@ function btWord(rnd: Rnd, level: Level): Question {
   return nq(level, `${nm}'s garden is ${W} m by ${H} m. A pond in it is ${a} m by ${b} m, and the rest is grass. How many square meters are grass?`, n, [[W * H, `${W * H} is the whole garden. ${why}`], [a * b, `${a * b} is the pond. ${why}`], [(W - a) * (H - b), `Taking away the sides does not give the area: take away the areas. ${why}`]], `${n}. ${why}`);
 }
 function btMiss(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS), [W, H, a, b, x, y] = hole(rnd, level), N = W * H - a * b, why = `The white rectangle is ${W * H} ${M} ${N} = ${a * b}, and ${a * b} ÷ ${a} = ${b}.`;
+  const u = pick(rnd, units()), [W, H, a, b, x, y] = hole(rnd, level), N = W * H - a * b, why = `The white rectangle is ${W * H} ${M} ${N} = ${a * b}, and ${a * b} ÷ ${a} = ${b}.`;
   return nq(level, `The yellow part has an area of ${N} square ${u.l}. What is the length of the side with the question mark, in ${u.l}?`, b, [[a * b, `${a * b} is the white rectangle's area; divide it by its width. ${why}`], [H - b, `Find the white rectangle's area first. ${why}`], [W * H, `${W * H} is the big rectangle. ${why}`]], `${b}. ${why}`, { pic: { kind: "rlab", w: W, h: H, labels: [len(W, u), null, null, len(H, u)], hole: [x, y, a, b], holeLabels: [len(a, u), "?"] } });
 }
 function btPath(rnd: Rnd, level: Level): Question {
@@ -595,7 +598,7 @@ const T6 = {
   nu: Q6(nuTile("tri"), nuTile("half"), nuTo, nuFrom, nuBig, nuMix),
   sel: Q6(selHas("tri"), selHas("half"), selHas("plain"), selNot, selTwo, selNot),
   mr: Q6(mrWhich, mrRow, mrHowMany, mrNot, mrRemake, mrSame),
-  su: Q6(suTile([CM, IN]), suUnit, suTile([MT, FT]), suRows, suCmp, suMore),
+  su: Q6(suTile(false), suUnit, suTile(true), suRows, suCmp, suMore),
   same: Q6(samePair("easy"), sameNeed, samePair("medium"), sameRect, samePair("hard"), sameRect),
   grid: Q6(gridArea(0), gridArea(0), gridArea(2), gridWhite(0), gridArea(4), gridWhite(2)),
   rs: Q6(rsRect, rsSq, rsRect, rsCmp, rsWhich, rsSame),
@@ -616,12 +619,12 @@ const MKI: IntroPart = { heading: "Figures with a given area", text: "To make a 
 const NUI: IntroPart = { heading: "Other units of area", text: "Area can be measured with any unit that covers a figure with no gaps and no overlaps: squares, triangles or small rectangles. Count the units. When each square is cut into 2 triangles, the area in triangles is double the area in squares, and the area in squares is half the area in triangles. Smaller units make a bigger number. A big tile that covers the same as 4 small tiles counts as 4 small tiles. To put two areas together, change them to the same unit first." };
 const SELI: IntroPart = { heading: "Choosing figures by area", text: "To find a figure with a given area, find the area of each figure in the unit asked. When each square is cut into 2 triangles or 2 small rectangles, count those units, or count the squares and double. A figure with as many squares as the number asked does not have that many triangles: it has twice as many. Figures with the same number of units have the same area, even with different shapes. For two figures together, put their areas together." };
 const MRI: IntroPart = { heading: "Rectangles with a given area", text: "A rectangle of unit squares has equal rows: its area is rows × squares in each row. To make a rectangle with a given area, find two numbers that multiply to make it; each pair is a rectangle. A rectangle turned, 11 rows of 12 or 12 rows of 11, is the same rectangle. Do not forget 1 row of all the squares. Two numbers that only add up to the area do not make it. Squares in each row = area ÷ rows. The same squares in new rows keep the same area." };
-const SUI: IntroPart = { heading: "Square units", text: "Area is measured in square units. A square centimeter (sq cm) has sides of 1 cm, a square meter (sq m) sides of 1 m, a square inch (sq in.) sides of 1 inch, a square foot (sq ft) sides of 1 foot. Small things are measured in square centimeters or square inches; big ones, like floors, in square meters or square feet. Centimeters, meters, inches and feet measure length, not area. A tiled rectangle: rows × tiles in each row, with the square unit. One more row adds a whole row of tiles." };
+const SUI: IntroPart = { heading: "Square units", text: "Area is measured in square units. A square centimeter (sq cm) has sides of 1 cm, a square meter (sq m) sides of 1 m. Small things are measured in square centimeters; big ones, like floors, in square meters. Centimeters and meters measure length, not area. A tiled rectangle: rows × tiles in each row, with the square unit. One more row adds a whole row of tiles." };
 const SAMEI: IntroPart = { heading: "The same area", text: "Two figures have the same area when they cover the same number of unit squares, even with different shapes. Find the area of each figure, then compare. Two half squares make one whole square. A rectangle has an area of rows × squares in each row: look for a figure with that many squares, not with the rows and squares added. To give a figure the same area as another, add the difference." };
 const GRIDI: IntroPart = { heading: "Area on grids", text: "On grid paper each square is 1 square unit, such as 1 square centimeter. Count the squares inside the figure. A square cut from corner to corner gives 2 half squares: 2 halves make 1 whole square unit, so count the halves and halve that number. The white part of a grid is the whole grid take away the figure: the grid's area is its rows × columns." };
 const RSI: IntroPart = { heading: "Area of rectangles and squares", text: "The area of a rectangle is its length × its width, in square units. A square has 4 equal sides, so its area is side × side. Do not add the sides: all 4 sides added give the length around, not the area. To compare two rectangles, find both areas and take the smaller away. Rectangles with the same length around can have different areas. To find a rectangle with a given area, check length × width of each." };
 const MSI: IntroPart = { heading: "Missing side lengths", text: "Area = length × width, so a missing side = area ÷ the side you know. Taking the side away from the area does not work. For a square, find the number that times itself makes the area. When two rectangles have the same area, find the area of the first, then divide it by the side you know of the second. When one side is 1 longer than the other, look for two numbers next to each other that multiply to make the area." };
-const AWI: IntroPart = { heading: "Area stories", text: "Find the length and the width, then multiply: the area is in square units. A square's sides are equal. A floor covered with tiles of 1 square foot takes as many tiles as its area. For boxes of tiles, divide the tiles by the number in a box. To compare two areas, find both and take the smaller away. For two places, find each area, then put them together. The length around is not the area." };
+const AWI: IntroPart = { heading: "Area stories", text: "Find the length and the width, then multiply: the area is in square units. A square's sides are equal. A floor covered with tiles of 1 square meter takes as many tiles as its area. For boxes of tiles, divide the tiles by the number in a box. To compare two areas, find both and take the smaller away. For two places, find each area, then put them together. The length around is not the area." };
 const MWI: IntroPart = { heading: "Missing sides in stories", text: "When a story gives the area and one side, the other side = area ÷ the side you know; check that side × side makes the area. Taking the side away from the area does not work. A square's sides are equal: find the number that times itself makes the area. Tiles of 1 square unit, all used, make that many square units. With the same area as another place, find that area first. With a greater area, put the extra with the first area, then divide." };
 const MUI: IntroPart = { heading: "Multiply to find the area", text: "A rectangle made of unit squares has equal rows. Instead of counting one by one, multiply: rows × squares in each row = the area in square units. Adding the rows and the squares in a row does not give the area. One more row adds a whole row of squares. To compare two rectangles, multiply for each, then take the smaller away." };
 const DPI: IntroPart = { heading: "Area and the distributive property", text: "A rectangle can be split into two smaller rectangles with the same number of rows. The whole area is the two parts' areas put together: rows × the left part's side and rows × the right part's side. The two sides must make the whole side. To find a part's area from the whole, take the other part away. To find a part's side, divide its area by the rows." };
@@ -636,13 +639,13 @@ const T6I = {
   nu: [NUI, ex("A rectangle of 45 squares is 90 triangles. 104 triangles make 52 squares. 13 big tiles of 4 small tiles each cover 52 small tiles.")],
   sel: [SELI, ex("A figure of 13 squares has an area of 26 triangles. Figures of 13 and 14 squares together cover 54 triangles.")],
   mr: [MRI, ex("Area 44: 1 row of 44, 2 rows of 22 and 4 rows of 11 are 3 different rectangles. 4 rows of 11 made again in 2 rows have 22 squares in each row.")],
-  su: [SUI, ex("A wall with 11 rows of 12 tiles of 1 sq ft: 132 sq ft. A 12th row makes 144 sq ft.")],
+  su: [SUI, ex("A wall with 11 rows of 12 tiles of 1 sq m: 132 sq m. A 12th row makes 144 sq m.")],
   same: [SAMEI, ex("A rectangle of 11 rows of 12 and a figure of 132 squares have the same area. A figure of 130 squares needs 2 more.")],
   grid: [GRIDI, ex("21 whole squares and 6 half squares: an area of 24 square units. On a grid of 11 rows of 12, the white part around it is 108 square units.")],
-  rs: [RSI, ex("A rectangle 12 m by 11 m: 132 sq m. A square with sides of 12 ft: 144 sq ft; a rectangle 13 ft by 11 ft has the same length around, but 143 sq ft.")],
-  ms: [MSI, ex("Area 132 sq cm, one side 12 cm: 132 ÷ 12 = 11 cm. A square of 144 sq in. has sides of 12 in. Area 156 sq ft, sides 1 foot apart: 12 ft and 13 ft.")],
-  aw: [AWI, ex("A hall 12 m by 11 m has an area of 132 sq m. A floor of 144 sq ft takes 144 tiles: 12 boxes of 12.")],
-  mw: [MWI, ex("A hall of 132 sq m is 11 m wide: 132 ÷ 11 = 12 m long. A square room of 144 sq ft has sides of 12 ft. A hall 11 m wide with 11 sq m more is 13 m long.")],
+  rs: [RSI, ex("A rectangle 12 m by 11 m: 132 sq m. A square with sides of 12 m: 144 sq m; a rectangle 13 m by 11 m has the same length around, but 143 sq m.")],
+  ms: [MSI, ex("Area 132 sq cm, one side 12 cm: 132 ÷ 12 = 11 cm. A square of 144 sq cm has sides of 12 cm. Area 156 sq m, sides 1 meter apart: 12 m and 13 m.")],
+  aw: [AWI, ex("A hall 12 m by 11 m has an area of 132 sq m. A floor of 144 sq m takes 144 tiles: 12 boxes of 12.")],
+  mw: [MWI, ex("A hall of 132 sq m is 11 m wide: 132 ÷ 11 = 12 m long. A square room of 144 sq m has sides of 12 m. A hall 11 m wide with 11 sq m more is 13 m long.")],
   mu: [MUI, ex("11 rows of 12 unit squares: 11 × 12 = 132 square units. A 12th row makes 144 square units.")],
   dp: [DPI, ex("12 rows split into parts 6 and 7 wide: 12 × 6 = 72 and 12 × 7 = 84, so 12 × 13 = 156. If the whole is 156 and one part 72, the other is 84, and 84 ÷ 12 = 7.")],
   cx1: [CX1I, ex("A figure split into 12 by 11 and 3 by 4: 132 and 12 make 144 square units. A bottom of 15 with a left part 12 long leaves a right part 3 long.")],
@@ -657,17 +660,17 @@ export const CHAPTERS: GkChapter[] = [
   C("6.2.1", T6I.nu, T6.nu),
   C("6.2.2", T6I.sel, T6.sel),
   C("6.2.3", T6I.mr, T6.mr),
-  C("6.3.1", T6I.su, T6.su),
+  both(C("6.3.1", T6I.su, T6.su)),
   C("6.3.2", T6I.same, T6.same),
-  C("6.3.3", T6I.grid, T6.grid),
-  C("6.4.1", T6I.rs, T6.rs),
-  C("6.4.2", T6I.ms, T6.ms),
-  C("6.4.3", T6I.aw, T6.aw),
-  C("6.4.4", T6I.mu, T6.mu),
-  C("6.4.5", T6I.mw, T6.mw),
-  C("6.5.1", T6I.dp, T6.dp),
-  C("6.6.1", T6I.cx1, T6.cx1),
-  C("6.6.2", T6I.cx2, T6.cx2),
-  C("6.7.1", T6I.mq, T6.mq),
-  C("6.7.2", T6I.bt, T6.bt),
+  both(C("6.3.3", T6I.grid, T6.grid)),
+  both(C("6.4.1", T6I.rs, T6.rs)),
+  both(C("6.4.2", T6I.ms, T6.ms)),
+  both(C("6.4.3", T6I.aw, T6.aw)),
+  both(C("6.4.4", T6I.mu, T6.mu)),
+  both(C("6.4.5", T6I.mw, T6.mw)),
+  both(C("6.5.1", T6I.dp, T6.dp)),
+  both(C("6.6.1", T6I.cx1, T6.cx1)),
+  both(C("6.6.2", T6I.cx2, T6.cx2)),
+  both(C("6.7.1", T6I.mq, T6.mq)),
+  both(C("6.7.2", T6I.bt, T6.bt)),
 ];

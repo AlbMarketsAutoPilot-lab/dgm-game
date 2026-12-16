@@ -2,6 +2,7 @@
 // generator with seed 1; thousands of quizzes per chapter of the newest Topic are checked: 2 easy, 2 medium, 2 hard; 4
 // different answers, exactly one right, worked out here again from the question's numbers, words and picture; no voice
 // at all (children read); nothing Grade 2 or Grade 1 asks with the same numbers (pedagogical rule 2).
+import { metricQ } from "../src/math/both";
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { COURSE, loadChapter, questionsFor, type Question } from "../src/math/course";
@@ -585,8 +586,8 @@ function checkT5(q: Question): boolean | null {
     [/^\w+ reads (\d+) pages each day for (\d+) days, then (\d+) more pages\. How many pages does \w+ read\?$/, ([n, k, m]) => { stripMul(k, n); return is(k * n + m); }],
     [/^Tickets cost (\d+) dollars each\. \w+ buys (\d+) tickets and pays with a 100-dollar bill\. How much change does \w+ get\?$/, ([n, k]) => { stripMul(k, n); return is(100 - k * n); }],
     [/^(\d+) stickers are shared equally by (\d+) friends\. How many stickers does each friend get\? Use the strip model\.$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
-    [/^A ribbon (\d+) inches long is cut into (\d+) equal pieces\. How many inches long is each piece\?$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
-    [/^A board (\d+) inches long is cut into pieces (\d+) inches long\. How many pieces are there\?$/, ([s, n]) => is(s / n)],
+    [/^A ribbon (\d+) (?:inches|centimeters) long is cut into (\d+) equal pieces\. How many (?:inches|centimeters) long is each piece\?$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
+    [/^A board (\d+) (?:inches|centimeters) long is cut into pieces (\d+) (?:inches|centimeters) long\. How many pieces are there\?$/, ([s, n]) => is(s / n)],
     [/^(\d+) pens are packed equally in (\d+) boxes\. How many pens are in (\d+) of the boxes\?$/, ([s, k, j]) => { stripDiv(k, s); return is((s / k) * j); }],
     [/^(\d+) friends share the cost of a (\d+)-dollar gift equally\. \w+ has (\d+) dollars\. How many more dollars does \w+ need\?$/, ([k, s, h]) => { stripDiv(k, s); return is(s / k - h); }],
     [/^There are (\d+) vans\. Each van carries (\d+) children\. How many children are in the vans\?$/, ([k, n]) => is(k * n)],
@@ -699,12 +700,12 @@ function checkT6(q: Question): boolean | null {
     [/^\w+'s \w+ is a square with sides of (\d+) (\w+)\. What is its area in square \2\?$/, ([s]) => is(s * s)],
     [/^\w+ covers a floor (\d+) (\w+) by (\d+) \2 with tiles of 1 square (\w+)\. How many tiles does \w+ need\?$/, ([a, , b], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(a * b); }],
     [/^\w+'s garden is (\d+) m by (\d+) m\. \w+'s garden is (\d+) m by (\d+) m\. How much greater is the area of \w+'s garden, in square meters\?$/, ([a, b, c, d]) => is(c * d - a * b)],
-    [/^\w+ covers a floor (\d+) feet by (\d+) feet with tiles of 1 square foot\. The tiles come in boxes of (\d+)\. How many boxes does \w+ need\?$/, ([a, b, k]) => is((a * b) / k)],
+    [/^\w+ covers a floor (\d+) (?:m|ft) by (\d+) (?:m|ft) with tiles of 1 square (?:foot|meter)\. The tiles come in boxes of (\d+)\. How many boxes does \w+ need\?$/, ([a, b, k]) => is((a * b) / k)],
     [/^A park has two lawns shaped like rectangles\. One is (\d+) m by (\d+) m, the other (\d+) m by (\d+) m\. What is their total area in square meters\?$/, ([a, b, c, d]) => is(a * b + c * d)],
     [/^\w+'s \w+ is a rectangle with an area of (\d+) square (\w+)\. It is (\d+) \2 wide\. How long is it, in \2\?$/, ([a, , w]) => is(a / w)],
     [/^\w+'s \w+ is a square with an area of (\d+) square (\w+)\. How long is each side, in \2\?$/, ([a]) => is(Math.sqrt(a))],
     [/^\w+ uses all of (\d+) tiles of 1 square (\w+) to make a rectangle (\d+) (\w+) wide\. How long is the rectangle, in \4\?$/, ([n, , w], [, u, , v]) => { expect(AB[u]).toBe(AB[v]); return is(n / w); }],
-    [/^\w+'s table top is (\d+) feet by (\d+) feet\. \w+'s mat has the same area and is (\d+) feet wide\. How long is \w+'s mat, in feet\?$/, ([a, b, c]) => is((a * b) / c)],
+    [/^\w+'s (?:table top|garden) is (\d+) (?:m|ft) by (\d+) (?:m|ft)\. \w+'s (?:mat|patio) has the same area and is (\d+) (?:m|ft) wide\. How long is \w+'s (?:mat|patio), in (?:feet|meters)\?$/, ([a, b, c]) => is((a * b) / c)],
     [/^A garden (\d+) m wide has an area of (\d+) square meters\. A second garden is also \1 m wide, and its area is (\d+) square meters greater\. How long is the second garden, in meters\?$/, ([w, a, d]) => is((a + d) / w)],
     [/^Which multiplication gives the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return exactlyOne((o) => val(o) === r * c); }],
     [/^Multiply the number of rows by the number of squares in a row\. What is the area of the rectangle in square units\?$/, () => { const [r, c] = rect(); return is(r * c); }],
@@ -1191,7 +1192,7 @@ const DEN12: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, sixths
 /** "3/4", "2 1/2", "3" as [top, bottom]; null if not a number. */
 const rat12 = (o: string): [number, number] | null => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(o); if (m) return [(m[1] ? N(m[1]) * N(m[3]) : 0) + N(m[2]), N(m[3])]; return /^\d+$/.test(o) ? [N(o), 1] : null; };
 const same12 = (o: string, k: number, n: number) => { const r = rat12(o); return !!r && r[0] * n === k * r[1]; };
-const inch12 = (o: string) => { const m = /^(.+) inch(?:es)?$/.exec(o); return m ? rat12(m[1]) : null; };
+const inch12 = (o: string) => { const m = /^(.+) centimeters?$/.exec(o); return m ? rat12(m[1]) : null; };
 type Sh12 = { n: number; k: number; gone: number; fair: boolean; A: number; areas: number[] };
 function sh12(p: CountPic | undefined): Sh12 {
   if (p?.kind !== "share") throw new Error("no share");
@@ -1304,30 +1305,30 @@ function checkT12(q: Question): boolean | null {
   if ((m = /^(\w+) says the red dot is at (\S+)\. Is \1 right\?$/.exec(Q))) { const L = fl12(p); expect(same12(m[2], L.dot!, L.n)).toBe(false); return exactlyOne((o) => o.startsWith("No: it is ") && same12(o.slice(10), L.dot!, L.n)); }
   if ((m = /^What fraction of the way from 0 to 1 is (orange|NOT orange)\?$/.exec(Q))) { const L = fl12(p), [a, b] = L.seg!; return fr(m[1] === "orange" ? b - a : L.n - (b - a), L.n); }
   if (/^How long is the orange part, as a fraction of the way from 0 to 1\?$/.test(Q)) { const L = fl12(p), [a, b] = L.seg!; return fr(b - a, L.n); }
-  if ((m = /^A trail from 0 to 1 is 1 mile, cut into (\d+) equal parts\. \w+ has walked from 0 to the red dot\. What fraction of the mile is still ahead\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return fr(L.n - L.dot!, L.n); }
-  if (/^The number line shows 1 mile\. \w+ walks from point A to point B\. What fraction of a mile is that\?$/.test(Q)) { const L = fl12(p), t = (l: string) => L.pts!.find(([, x]) => x === l)![0]; return fr(t("B") - t("A"), L.n); }
+  if ((m = /^A trail from 0 to 1 is 1 kilometer, cut into (\d+) equal parts\. \w+ has walked from 0 to the red dot\. What fraction of the kilometer is still ahead\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(N(m[1])); return fr(L.n - L.dot!, L.n); }
+  if (/^The number line shows 1 kilometer\. \w+ walks from point A to point B\. What fraction of a kilometer is that\?$/.test(Q)) { const L = fl12(p), t = (l: string) => L.pts!.find(([, x]) => x === l)![0]; return fr(t("B") - t("A"), L.n); }
   if ((m = /^How many (\w+) is it from 0 to the red dot\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(DEN12[m[1]]); return is(L.dot!); }
   if (/^Which fraction names the number in the box\?$/.test(Q)) { const L = fl12(p); expect(L.ask! % L.n).toBe(0); return fr(L.ask!, L.n); }
   if ((m = /^A point is (\d+)\/(\d+) past (\d+) on a number line\. Which fraction names it\?$/.exec(Q))) { const n = N(m[2]); return fr(N(m[3]) * n + N(m[1]), n); }
   // 12-6 and 12-7: rulers and line plots
   if (p?.kind === "ruler") {
     const qq = p.q ? 4 : 2, it = (t: string) => p.items.find((x) => x.t === t)!, nr = (t: string) => near12(it(t).len, qq);
-    if ((m = /^To the nearest 1\/(\d) inch/.exec(Q))) expect(N(m[1])).toBe(qq);
+    if ((m = /^To the nearest 1\/(\d) centimeter/.exec(Q))) expect(N(m[1])).toBe(qq);
     if ((m = /^How long is the (\w+)\?$/.exec(Q))) { expect(it(m[1]).len * qq).toBe(nr(m[1])); return inches(nr(m[1]), qq); }
-    if ((m = /^To the nearest 1\/\d inch, how long is the (\w+)\?$/.exec(Q))) return inches(nr(m[1]), qq);
-    if ((m = /^Which thing is (.+) long, to the nearest 1\/\d inch\?$/.exec(Q))) { const r = inch12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o); return !!x && near12(x.len, qq) * r[1] === r[0] * qq; }); }
-    if ((m = /^To the nearest 1\/\d inch, how much longer is the (\w+) than the (\w+)\?$/.exec(Q))) return inches(nr(m[1]) - nr(m[2]), qq);
+    if ((m = /^To the nearest 1\/\d centimeter, how long is the (\w+)\?$/.exec(Q))) return inches(nr(m[1]), qq);
+    if ((m = /^Which thing is (.+) long, to the nearest 1\/\d centimeter\?$/.exec(Q))) { const r = inch12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o); return !!x && near12(x.len, qq) * r[1] === r[0] * qq; }); }
+    if ((m = /^To the nearest 1\/\d centimeter, how much longer is the (\w+) than the (\w+)\?$/.exec(Q))) return inches(nr(m[1]) - nr(m[2]), qq);
     if ((m = /^\w+ lays the (\w+) and the (\w+) end to end\. How long are they together\?$/.exec(Q))) { for (const t of [m[1], m[2]]) expect(it(t).len * qq).toBe(nr(t)); return inches(nr(m[1]) + nr(m[2]), qq); }
     return null;
   }
-  if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) inch: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
+  if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) centimeter: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
   if (p?.kind === "flplot") {
     const val = (i: number) => (p.from + i) / p.q, at = (s: string) => { const r = rat12(s)!; return r[0] / r[1]; }, xs = p.xs, tot = xs.reduce((a, b) => a + b, 0);
-    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) inches long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) centimeters long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
     if ((m = /^\w+ measured (\d+) \w+\. The X's over (.+) are rubbed out\. How many X's go there\?$/.exec(Q))) { const i = xs.findIndex((_, j) => val(j) === at(m![2])); expect(p.from + i).toBe(p.miss); expect(tot).toBe(N(m[1])); return is(xs[i]); }
-    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) inches\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) centimeters\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
     if (/^The line plot shows the lengths of \w+'s \w+\. How much longer is the longest than the shortest\?$/.test(Q)) { const on = xs.map((x, i) => (x ? p.from + i : NaN)).filter((x) => !Number.isNaN(x)); return inches(Math.max(...on) - Math.min(...on), p.q); }
-    if ((m = /^The line plot shows \w+'s \w+\. \w+ finds (\d+) more of (.+) inches\. How many are \2 inches or longer now\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) >= at(m![2]))) + N(m[1]));
+    if ((m = /^The line plot shows \w+'s \w+\. \w+ finds (\d+) more of (.+) centimeters\. How many are \2 centimeters or longer now\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) >= at(m![2]))) + N(m[1]));
     return null;
   }
   // 12-8: word problems
@@ -1443,7 +1444,7 @@ function checkT13(q: Question): boolean | null {
   if ((m = /^Order from (least to greatest|greatest to least): (.+)\.$/.exec(Q))) { const g = list(m[2]); return exactlyOne((o) => bag13(list(o)) === bag13(g) && sorted(list(o), m![1].startsWith("least"))); }
   if ((m = /^Order (.+) from least to greatest\. Which fraction comes second\?$/.exec(Q))) { const g = [...list(m[1])].sort((a, b) => v13(a) - v13(b)); return one(g[1]); }
   if (/^The models are the same size\. Order their shaded parts from least to greatest\.$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }); return exactlyOne((o) => { const l = list(o).map((x) => "ABCD".indexOf(x)); return l.length === 4 && new Set(l).size === 4 && l.every((x, i) => i === 0 || vs[l[i - 1]] < vs[x]); }); }
-  if ((m = /^(\w+) (runs|walks) (\S+) of a mile, (\w+) \2 (\S+) of a mile and (\w+) \2 (\S+) of a mile\. Which list orders them from least to most\?$/.exec(Q))) { const f: Record<string, string> = { [m[1]]: m[3], [m[4]]: m[5], [m[6]]: m[7] }; return exactlyOne((o) => { const l = list(o); return bag13(l) === bag13(Object.keys(f)) && sorted(l.map((x) => f[x]), true); }); }
+  if ((m = /^(\w+) (runs|walks) (\S+) of a kilometer, (\w+) \2 (\S+) of a kilometer and (\w+) \2 (\S+) of a kilometer\. Which list orders them from least to most\?$/.exec(Q))) { const f: Record<string, string> = { [m[1]]: m[3], [m[4]]: m[5], [m[6]]: m[7] }; return exactlyOne((o) => { const l = list(o); return bag13(l) === bag13(Object.keys(f)) && sorted(l.map((x) => f[x]), true); }); }
   if (/^Models A, B and C are the same size\. Which model shows the greatest fraction\?$/.test(Q)) { if (p?.kind !== "shares") throw new Error("no shares"); const vs = p.items.map((it) => { const s = sh12({ kind: "share", s: it }); return s.k / s.n; }), i = vs.indexOf(Math.max(...vs)); expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(`Model ${"ABC"[i]}`); }
   if ((m = /^\d+\/___ > (\d+)\/(\d+)\. Which number could go in the blank\?$/.exec(Q))) return exactlyOne((o) => N(o) < N(m![2]) && N(o) > N(m![1]));
   if ((m = /^(\w+) writes (\S+) < (\S+) because (\d+) < (\d+)\. Is \1 right\?$/.exec(Q))) { expect(holds13(`${m[2]} < ${m[3]}`)).toBe(false); return one(`No: 1/${m[4]} parts are bigger, so ${m[2]} > ${m[3]}`); }
@@ -1500,11 +1501,11 @@ function checkT13(q: Question): boolean | null {
   if (/^\w+ shows \S+ on a long strip and \S+ on a short strip to compare them\. What is wrong\?$/.test(Q)) return one("The wholes must be the same size");
   if ((m = /^(\w+) says (\S+) > (\S+) because \d+ > \d+ and \d+ > \d+\. Is \1 right\?$/.exec(Q))) { expect(eq13(m[2], m[3])).toBe(true); return one(`No: they are equal, ${m[3]} = ${m[2]}`); }
   if ((m = /^(\w+) says (\S+) < (\S+)\. Which reason shows \1 is right\?$/.exec(Q))) { expect(v13(m[2]) < 1 && v13(m[3]) > 1).toBe(true); return one(`${m[2]} is less than 1 and ${m[3]} is more than 1`); }
-  if ((m = /^A recipe needs (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which is true\?$/.exec(Q))) return who({ [`More ${m[2]}`]: m[1], [`More ${m[4]}`]: m[3] }, "The same of each");
-  if ((m = /^A recipe needs (\d+)\/(\d+) cup of \w+\. \w+ has only a 1\/(\d+) cup scoop\. How many full scoops does \w+ need\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
-  if ((m = /^A recipe needs (\S+) cup of \w+\. Is that more or less than 1\/2 cup\?$/.exec(Q))) { const v = v13(m[1]); return one(v < 0.5 ? "Less than 1/2 cup" : v === 0.5 ? "Exactly 1/2 cup" : v > 1 ? "More than 1 cup" : "More than 1/2 cup"); }
-  if ((m = /^A recipe needs (\S+) cup of (\w+), (\S+) cup of (\w+) and (\S+) cup of (\w+)\. Which does it need the most of\?$/.exec(Q))) { const vs = [m[1], m[3], m[5]].map(v13), i = vs.indexOf(Math.max(...vs)), g = [m[2], m[4], m[6]][i]; expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(g[0].toUpperCase() + g.slice(1)); }
-  if ((m = /^A recipe needs (\S+) cup of \w+\. \w+ uses (\S+) cup\. Which is true\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => { const r = /^It is (just right|too much|too little): (\S+ [<>=] \S+)$/.exec(o); if (!r || !holds13(r[2])) return false; const [a, s, b] = r[2].split(" "); return a === y && b === x && ({ "=": "just right", ">": "too much", "<": "too little" } as Record<string, string>)[s] === r[1]; }); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of (\w+) and (\S+) (?:cup|liter) of (\w+)\. Which is true\?$/.exec(Q))) return who({ [`More ${m[2]}`]: m[1], [`More ${m[4]}`]: m[3] }, "The same of each");
+  if ((m = /^A recipe needs (\d+)\/(\d+) (?:cup|liter) of \w+\. \w+ has only a 1\/(\d+) (?:cup|liter) (?:scoop|jug)\. How many full (?:scoops|jugs) does \w+ need\?$/.exec(Q))) return is((N(m[1]) * N(m[3])) / N(m[2]));
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of \w+\. Is that more or less than 1\/2 (?:cup|liter)\?$/.exec(Q))) { const v = v13(m[1]); const u = / liter/.test(Q) ? "liter" : "cup"; return one(v < 0.5 ? `Less than 1/2 ${u}` : v === 0.5 ? `Exactly 1/2 ${u}` : v > 1 ? `More than 1 ${u}` : `More than 1/2 ${u}`); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of (\w+), (\S+) (?:cup|liter) of (\w+) and (\S+) (?:cup|liter) of (\w+)\. Which does it need the most of\?$/.exec(Q))) { const vs = [m[1], m[3], m[5]].map(v13), i = vs.indexOf(Math.max(...vs)), g = [m[2], m[4], m[6]][i]; expect(vs.filter((x) => x === vs[i]).length).toBe(1); return one(g[0].toUpperCase() + g.slice(1)); }
+  if ((m = /^A recipe needs (\S+) (?:cup|liter) of \w+\. \w+ uses (\S+) (?:cup|liter)\. Which is true\?$/.exec(Q))) { const [x, y] = [m[1], m[2]]; return exactlyOne((o) => { const r = /^It is (just right|too much|too little): (\S+ [<>=] \S+)$/.exec(o); if (!r || !holds13(r[2])) return false; const [a, s, b] = r[2].split(" "); return a === y && b === x && ({ "=": "just right", ">": "too much", "<": "too little" } as Record<string, string>)[s] === r[1]; }); }
   // the comparisons without a picture
   if (/^(?:Which comparison is true|Compare \S+ and \S+\. Which is true|Use (?:1\/2|1) to compare \S+ and \S+\. Which is true)\?$/.test(Q)) { expect(opts.every((o) => holds13(o) !== null), Q).toBe(true); return trueOne(); }
   return null;
@@ -1527,13 +1528,20 @@ const faceOf = (p: CountPic | undefined): number | null => { if (p?.kind !== "cl
 const digOf = (p: CountPic | undefined) => { if (p?.kind !== "digital") throw new Error("no digital clock"); return (p.h % 12) * 60 + p.m; };
 const VOL14: Record<string, [number, string]> = { eyedropper: [1, "mL"], teaspoon: [5, "mL"], "juice box": [200, "mL"], "glass of milk": [250, "mL"], "soup bowl": [400, "mL"], "water bottle": [1, "L"], "watering can": [8, "L"], bucket: [10, "L"], "kitchen sink": [30, "L"], bathtub: [200, "L"] };
 const MASS14: Record<string, [number, string]> = { "paper clip": [1, "g"], grape: [5, "g"], crayon: [10, "g"], egg: [50, "g"], apple: [200, "g"], pineapple: [1, "kg"], cat: [4, "kg"], bicycle: [15, "kg"], "big dog": [30, "kg"], horse: [500, "kg"] };
-const UNIT14: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms" };
-const small14 = (v: number, u: string) => (u === "L" || u === "kg" ? 1000 * v : v);
+// US (owner, 11 Dec 2026): cups and gallons, ounces and pounds; quarts and cups (4), pounds and ounces (16) in conversions
+const VOL14US: Record<string, [number, string]> = { mug: [1, "c"], "soup bowl": [2, "c"], teapot: [4, "c"], pitcher: [8, "c"], "milk jug": [1, "gal"], "watering can": [2, "gal"], bucket: [5, "gal"], "fish tank": [20, "gal"], bathtub: [50, "gal"] };
+const MASS14US: Record<string, [number, string]> = { "slice of bread": [1, "oz"], egg: [2, "oz"], banana: [4, "oz"], baseball: [5, "oz"], apple: [6, "oz"], "loaf of bread": [1, "lb"], cat: [10, "lb"], bicycle: [30, "lb"], "big dog": [70, "lb"], horse: [1000, "lb"] };
+const BOTH14US: Record<string, string> = { "the juice in a jug": "a measuring cup and quarts", "the water in a fish tank": "a measuring cup and gallons", "the milk in a glass": "a measuring cup and cups", "the mass of a backpack": "a scale and pounds", "the mass of a watermelon": "a scale and pounds", "the mass of a strawberry": "a scale and ounces" };
+const R14: Record<string, number> = { quart: 4, quarts: 4, pound: 16, pounds: 16, cup: 1, cups: 1, ounce: 1, ounces: 1 };
+const amt14us = (s: string): number | null => { const m = /^(\d+) (quarts?|cups?|pounds?|ounces?)$/.exec(s); return m ? N(m[1]) * R14[m[2]] : null; };
+const UNIT14: Record<string, string> = { mL: "milliliters", L: "liters", g: "grams", kg: "kilograms", c: "cups", gal: "gallons", oz: "ounces", lb: "pounds" };
+const small14 = (v: number, u: string) => (u === "L" || u === "kg" ? 1000 * v : u === "gal" || u === "lb" ? 16 * v : v);
 const thing14 = (t: string) => t.replace(/^(a|an) /i, "").toLowerCase();
 const TOOL14: Record<string, string> = { "how heavy a pumpkin is": "a scale", "the mass of a bag of rice": "a scale", "how much water is in a pot": "a measuring cup", "how much milk is in a jug": "a measuring cup", "how long a pencil is": "a ruler", "how wide a book is": "a ruler", "how long a lunch break lasts": "a clock", "how hot the soup is": "a thermometer" };
 const BOTH14: Record<string, string> = { "the juice in a jug": "a measuring cup and liters", "the water in a fish tank": "a measuring cup and liters", "the medicine in a spoon": "a measuring cup and milliliters", "the mass of a backpack": "a scale and kilograms", "the mass of a watermelon": "a scale and kilograms", "the mass of a strawberry": "a scale and grams" };
 const amt14 = (s: string): number | null => { const m = /^([\d,]+) (L|mL|kg|g|liters|milliliters|kilograms|grams)$/.exec(s); if (!m) return null; const v = N(m[1].replace(/,/g, "")); return /^(L|kg|liters|kilograms)$/.test(m[2]) ? 1000 * v : v; };
 function checkT14(q: Question): boolean | null {
+  const US = /\b(cups?|gallons?|quarts?|ounces?|pounds?)\b/i.test(JSON.stringify([q.question, q.answer, q.wrong]).replace(/measuring cups?/gi, "")), VOL = US ? VOL14US : VOL14, MASS = US ? MASS14US : MASS14, BOTH = US ? BOTH14US : BOTH14;
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question, OP = (o: string) => q.optionPics![o] as CountPic;
   const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
   const is = (n: number) => { expect(Number.isInteger(n) && n > 0 && n <= 1000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => /^\d+$/.test(o) && N(o) === n); };
@@ -1585,37 +1593,44 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^The ferry leaves at ([\d:_, ]+)\. What time goes in the blank\?$/.exec(Q))) { const s = m[1].split(", "), i = s.indexOf("___"), l = s.map((x) => (x === "___" ? 0 : T(x))), k = m12(l[1] - l[0]); expect(i).toBeGreaterThan(1); for (let j = 1; j < l.length; j++) if (j !== i && j !== i + 1) expect(m12(l[j] - l[j - 1])).toBe(k); expect(m12(l[i + 1] - l[i - 1])).toBe(2 * k); return time(l[i - 1] + k, false); }
   if ((m = /^The first puppet show starts at (\S+)\. A new show starts every (\d+) minutes\. When does the (\d)th show start\?$/.exec(Q))) return time(T(m[1]) + (N(m[3]) - 1) * N(m[2]), false);
   // ---- 14-4, 14-6: units, estimates, tools ----
-  if ((m = /^Which unit would you use to measure (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(UNIT14[u][0].toUpperCase() + UNIT14[u].slice(1)); }
-  if ((m = /^Which is the best estimate for (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [v, u] = m[1] ? VOL14[thing14(m[1])] : MASS14[thing14(m[2])]; return one(`${v} ${UNIT14[u]}`); }
-  if ((m = /^Which (holds|has a mass of) about 1 (liter|milliliter|kilogram|gram)\?$/.exec(Q))) { const tab = m[1] === "holds" ? VOL14 : MASS14, u = { liter: "L", milliliter: "mL", kilogram: "kg", gram: "g" }[m[2]]!; return exactlyOne((o) => { const x = tab[thing14(o)]; expect(x, o).toBeDefined(); const r = small14(x[0], x[1]) / small14(1, u); return r >= 0.25 && r <= 4; }); }
-  if ((m = /^Which list goes from least to most (liquid volume|mass)\?$/.exec(Q))) { const tab = m[1] === "mass" ? MASS14 : VOL14; return exactlyOne((o) => { const v = o.split(", ").map((x) => { const t = tab[thing14(x)]; expect(t, x).toBeDefined(); return small14(t[0], t[1]); }); return v.every((x, i) => i === 0 || x > v[i - 1]); }); }
+  if ((m = /^Which unit would you use to measure (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [, u] = m[1] ? VOL[thing14(m[1])] : MASS[thing14(m[2])]; return one(UNIT14[u][0].toUpperCase() + UNIT14[u].slice(1)); }
+  if ((m = /^Which is the best estimate for (?:how much (.+) holds|the mass of (.+))\?$/.exec(Q))) { const [v, u] = m[1] ? VOL[thing14(m[1])] : MASS[thing14(m[2])]; return one(`${v} ${UNIT14[u]}`); }
+  if ((m = /^Which (holds|has a mass of) about 1 (liter|milliliter|kilogram|gram|cup|gallon|ounce|pound)\?$/.exec(Q))) { const tab = m[1] === "holds" ? VOL : MASS, u = { liter: "L", milliliter: "mL", kilogram: "kg", gram: "g", cup: "c", gallon: "gal", ounce: "oz", pound: "lb" }[m[2]]!; return exactlyOne((o) => { const x = tab[thing14(o)]; expect(x, o).toBeDefined(); const r = small14(x[0], x[1]) / small14(1, u); return r >= 0.25 && r <= 4; }); }
+  if ((m = /^Which list goes from least to most (liquid volume|mass)\?$/.exec(Q))) { const tab = m[1] === "mass" ? MASS : VOL; return exactlyOne((o) => { const v = o.split(", ").map((x) => { const t = tab[thing14(x)]; expect(t, x).toBeDefined(); return small14(t[0], t[1]); }); return v.every((x, i) => i === 0 || x > v[i - 1]); }); }
   if ((m = /^Which tool would you use to find (.+)\?$/.exec(Q))) return one(TOOL14[m[1]][0].toUpperCase() + TOOL14[m[1]].slice(1));
   if ((m = /^(\w+) uses (a [\w ]+)\. What can \1 find out\?$/.exec(Q))) return exactlyOne((o) => TOOL14[o[0].toLowerCase() + o.slice(1)] === m![2]);
-  if ((m = /^Which tool shows (\w+)\?$/.exec(Q))) { const t = /grams|kilograms/.test(m[1]) ? "A scale" : /liters|milliliters/.test(m[1]) ? "A measuring cup" : "A ruler"; return one(t); }
-  if ((m = /^Which tool and unit would you use to measure (.+)\?$/.exec(Q))) return one(BOTH14[m[1]][0].toUpperCase() + BOTH14[m[1]].slice(1));
+  if ((m = /^Which tool shows (\w+)\?$/.exec(Q))) { const t = /grams|kilograms|pounds|ounces/.test(m[1]) ? "A scale" : /liters|milliliters|cups|quarts/.test(m[1]) ? "A measuring cup" : "A ruler"; return one(t); }
+  if ((m = /^Which tool and unit would you use to measure (.+)\?$/.exec(Q))) return one(BOTH[m[1]][0].toUpperCase() + BOTH[m[1]].slice(1));
   // ---- 14-5, 14-7: conversions, beakers, scales ----
+  if ((m = /^How many (cups|ounces) are in (\d) (quarts|pounds)\?$/.exec(Q))) return one(`${R14[m[3]] * N(m[2])} ${m[1]}`);
+  if ((m = /^(\d+) (cups|ounces) = ___ (quarts|pounds)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1]) / R14[m[3]]);
+  if ((m = /^Compare (\d+ (?:quarts|pounds)) and (\d+ (?:cups|ounces))\. Which is true\?$/.exec(Q))) return exactlyOne((o) => { const r = /^(.+) ([<>=]) (.+)$/.exec(o); if (!r) return false; const [a, b] = [amt14us(r[1]), amt14us(r[3])]; return a !== null && b !== null && (r[2] === "<" ? a < b : r[2] === ">" ? a > b : a === b); });
+  if (Q === "Which amount is the greatest?" && US) { const v = opts.map((o) => { const x = amt14us(o); expect(x, o).not.toBeNull(); return x!; }); return exactlyOne((o) => amt14us(o) === Math.max(...v)); }
+  if ((m = /^(\d) (quarts?|pounds?) and (\d+) (cups?|ounces?) is how many (cups|ounces)\?$/.exec(Q))) return one(`${R14[m[2]] * N(m[1]) + N(m[3])} ${m[5]}`);
   if ((m = /^How many (milliliters|grams) are in (\d) (liters|kilograms)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![2]) && o.endsWith(m![1]));
   if ((m = /^([\d,]+) (milliliters|grams) = ___ (liters|kilograms)\. What number goes in the blank\?$/.exec(Q))) return is(N(m[1].replace(",", "")) / 1000);
   if ((m = /^Compare (\d+ (?:L|kg)) and ([\d,]+ (?:mL|g))\. Which is true\?$/.exec(Q))) return exactlyOne((o) => { const r = /^(.+) ([<>=]) (.+)$/.exec(o); if (!r) return false; const [a, b] = [amt14(r[1]), amt14(r[3])]; return a !== null && b !== null && (r[2] === "<" ? a < b : r[2] === ">" ? a > b : a === b); });
   if (Q === "Which amount is the greatest?") { const v = opts.map((o) => { const x = amt14(o); expect(x, o).not.toBeNull(); return x!; }); return exactlyOne((o) => amt14(o) === Math.max(...v)); }
   if ((m = /^(\d) (L|kg) and (\d+) (mL|g) is how many (milliliters|grams)\?$/.exec(Q))) return exactlyOne((o) => amt14(o) === 1000 * N(m![1]) + N(m![3]) && o.endsWith(` ${m![4]}`));
   const bk = () => { if (p?.kind !== "beaker") throw new Error("no beaker"); for (const b of p.cups) { expect(b.v % b.step).toBe(0); expect(b.lab % b.step).toBe(0); expect(b.max % b.lab).toBe(0); expect(b.v > 0 && b.v < b.max).toBe(true); } return p.cups.map((b) => b.v); };
-  if (Q === "How many milliliters of water are in the beaker?") { const v = bk(); expect(v.length).toBe(1); return is(v[0]); }
-  if (Q === "How many more milliliters fill the beaker to its top mark?") { bk(); return is((p as { cups: { max: number; v: number }[] }).cups[0].max - (p as { cups: { v: number }[] }).cups[0].v); }
-  if ((m = /^\w+ pours both beakers into one jug\. How many milliliters of water are in the jug\?$/.exec(Q))) { const v = bk(); return is(v[0] + v[1]); }
-  if ((m = /^How many more milliliters of water are in the (first|second) beaker than in the other one\?$/.exec(Q))) { const v = bk(), [a, b] = m[1] === "first" ? v : [v[1], v[0]]; expect(a).toBeGreaterThan(b); return is(a - b); }
+  if (/^How many (milliliters|gallons) of water are in the (beaker|tank)\?$/.test(Q)) { const v = bk(); expect(v.length).toBe(1); return is(v[0]); }
+  if (/^How many more (milliliters|gallons) fill the (beaker|tank) to its top mark\?$/.test(Q)) { bk(); return is((p as { cups: { max: number; v: number }[] }).cups[0].max - (p as { cups: { v: number }[] }).cups[0].v); }
+  if ((m = /^\w+ pours both (?:beakers|tanks) into one (jug|pool)\. How many (?:milliliters|gallons) of water are in the \1\?$/.exec(Q))) { const v = bk(); return is(v[0] + v[1]); }
+  if ((m = /^How many more (?:milliliters|gallons) of water are in the (first|second) (?:beaker|tank) than in the other one\?$/.exec(Q))) { const v = bk(), [a, b] = m[1] === "first" ? v : [v[1], v[0]]; expect(a).toBeGreaterThan(b); return is(a - b); }
   const dl = () => { if (p?.kind !== "dial") throw new Error("no scale"); expect(p.v % p.step).toBe(0); expect(p.lab % p.step).toBe(0); expect(p.v > 0 && p.v < p.max).toBe(true); return p; };
-  if ((m = /^The scale shows the mass of [\w ]+\. How many (grams|kilograms) is it\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); return is(d.v); }
-  if ((m = /^The scale shows the mass of [\w ]+\. How many more (grams|kilograms) would make the needle point at (\d+)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); expect(d.max).toBe(N(m[2])); return is(d.max - d.v); }
-  if ((m = /^The scale shows the mass of (\d) equal [\w ]+\. What is the mass of one, in kilograms\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("kg"); expect(d.v % N(m[1])).toBe(0); return is(d.v / N(m[1])); }
-  if ((m = /^The bowl alone has a mass of (\d+) grams\. The scale shows the bowl with (\w+) in it\. What is the mass of the \2, in grams\?$/.exec(Q))) { const d = dl(); expect(d.unit).toBe("g"); return is(d.v - N(m[1])); }
+  if ((m = /^The scale shows the mass of [\w ]+\. How many (grams|kilograms|ounces|pounds) is it\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); return is(d.v); }
+  if ((m = /^The scale shows the mass of [\w ]+\. How many more (grams|kilograms|ounces|pounds) would make the needle point at (\d+)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[1]); expect(d.max).toBe(N(m[2])); return is(d.max - d.v); }
+  if ((m = /^The scale shows the mass of (\d) equal [\w ]+\. What is the mass of one, in (kilograms|pounds)\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[2]); expect(d.v % N(m[1])).toBe(0); return is(d.v / N(m[1])); }
+  if ((m = /^The bowl alone has a mass of (\d+) (grams|ounces)\. The scale shows the bowl with (\w+) in it\. What is the mass of the \3, in \2\?$/.exec(Q))) { const d = dl(); expect(UNIT14[d.unit]).toBe(m[2]); return is(d.v - N(m[1])); }
   // ---- 14-8: measurement word problems ----
+  if ((m = /^\w+'s cart carries (\d+) pounds of sand\. Another cart carries (\d+) pounds of gravel\. What is the total mass of both loads, in pounds\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^A water tank holds (\d+) gallons\. \w+ uses (\d+) gallons to water the garden\. How many gallons are left in the tank\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
   if ((m = /^\w+'s bag of rice has a mass of (\d+) grams\. A bag of beans has a mass of (\d+) grams\. What is the total mass of both bags, in grams\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
   if ((m = /^A jug holds (\d+) mL of juice\. \w+ pours out (\d+) mL\. How many milliliters of juice are left in the jug\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
-  if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice)\. How many (liters|kilograms) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
-  if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
-  if ((m = /^A pumpkin has a mass of (\d) kilograms\. A watermelon has (\d) kilograms more than the pumpkin\. What is the mass of both together, in kilograms\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[2]));
-  if ((m = /^A fish tank holds (\d+) liters\. (\w+) fills it with a (\d)-liter bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
+  if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice|quarts of water|pounds of rice)\. How many (liters|kilograms|quarts|pounds) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
+  if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water|pounds of rice|quarts of soup|quarts of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters|pounds|quarts) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
+  if ((m = /^A pumpkin has a mass of (\d) (kilograms|pounds)\. A watermelon has (\d) \2 more than the pumpkin\. What is the mass of both together, in \2\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[3]));
+  if ((m = /^A fish tank holds (\d+) (?:liters|quarts)\. (\w+) fills it with a (\d)-(?:liter|quart) bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
   // ---- 14-9: two steps ----
   if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays soccer for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
     || (m = /^(\w+) starts to clean the fish tank at (\S+)\. Emptying it takes (\d+) minutes and filling it takes (\d+) minutes\. When is \1 done\?$/.exec(Q))) return time(T(m[2]) + N(m[3]) + N(m[4]), false);
@@ -1737,9 +1752,9 @@ const periP = (p: CountPic | undefined) => { if (p?.kind !== "peri") throw new E
 const sides16 = (o: string) => { const m = /^(\d+)(?: \S+)? by (\d+)(?: \S+)?$/.exec(o); expect(m, o).not.toBeNull(); return [N(m![1]), N(m![2])]; };
 const pOf = (o: string) => { const [a, b] = sides16(o); return 2 * (a + b); };
 const aOf = (o: string) => { const [a, b] = sides16(o); return a * b; };
-const AREA16 = [/^\w+ puts carpet on a floor (\d+) m long and (\d+) m wide\. How much carpet covers the whole floor\?$/, /^\w+ plants grass on a lawn (\d+) ft long and (\d+) ft wide\. How much ground does the grass cover\?$/, /^\w+ paints a wall (\d+) ft long and (\d+) ft high\. How much wall gets paint\?$/, /^\w+ covers a tray (\d+) in\. long and (\d+) in\. wide with paper\. How much paper covers the tray\?$/];
-const PER16 = [/^\w+ puts a fence around a garden (\d+) m long and (\d+) m wide\. How much fence goes all around\?$/, /^\w+ sews trim around the edge of a rug (\d+) ft long and (\d+) ft wide\. How much trim is needed\?$/, /^\w+ puts a border around a board (\d+) ft long and (\d+) ft wide\. How much border goes around it\?$/, /^\w+ glues ribbon around a card (\d+) in\. long and (\d+) in\. wide\. How much ribbon is needed\?$/];
-const UNIT16 = (q: string) => (/ m (long|wide)/.test(q) ? "m" : / ft /.test(q) ? "ft" : "in.");
+const AREA16 = [/^\w+ puts carpet on a floor (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How much carpet covers the whole floor\?$/, /^\w+ plants grass on a lawn (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much ground does the grass cover\?$/, /^\w+ paints a wall (\d+) (?:ft|m) long and (\d+) (?:ft|m) high\. How much wall gets paint\?$/, /^\w+ covers a tray (\d+) (?:in\.|cm) long and (\d+) (?:in\.|cm) wide with paper\. How much paper covers the tray\?$/];
+const PER16 = [/^\w+ puts a fence around a garden (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How much fence goes all around\?$/, /^\w+ sews trim around the edge of a (?:rug|stage curtain) (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much trim is needed\?$/, /^\w+ puts a border around a (?:board|playground) (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How much border goes around it\?$/, /^\w+ glues ribbon around a card (\d+) (?:in\.|cm) long and (\d+) (?:in\.|cm) wide\. How much ribbon is needed\?$/];
+const UNIT16 = (q: string) => (/ m (long|wide|high)/.test(q) ? "m" : / ft (long|wide|high)/.test(q) ? "ft" : / cm (long|wide)/.test(q) ? "cm" : "in.");
 const PER_JOBS16 = ["A fence around a yard", "Trim around a rug", "A frame around a photo", "Ribbon around a card", "A border around a board"];
 const AREA_JOBS16 = ["Carpet for a floor", "Paint for a wall", "Grass seed for a lawn", "Tiles for a kitchen floor", "Paper to cover a desk"];
 function checkT16(q: Question): boolean | null {
@@ -1780,11 +1795,11 @@ function checkT16(q: Question): boolean | null {
     [/^What is the perimeter of the (\w+), in (\w+)\?$/, (_, [n]) => { const r = periP(p); expect(r.labels.length).toBe(SIDES16[n]); return is(sum(r.labels.map(lab16))); }],
     [/^All (\d+) sides of the (\w+) are the same length\. What is its perimeter, in (\w+)\?$/, ([k], [, n]) => { expect(SIDES16[n]).toBe(k); expect(periP(p).labels.length).toBe(k); return is(k * lab16(periP(p).labels[0])); }],
     [/^A triangle has sides of (\d+), (\d+) and (\d+) (\w+)\. A square has sides of (\d+) \4\. How much longer is the perimeter of the square, in \4\?$/, ([a, b, c, , s]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(4 * s - a - b - c); }],
-    [/^\w+ puts a fence around a garden shaped like a rectangle, (\d+) m long and (\d+) m wide\. How many meters of fence are needed\?$/, ([l, w]) => is(2 * (l + w))],
-    [/^\w+ glues ribbon once around a square card with sides of (\d+) cm\. How many centimeters of ribbon are used\?$/, ([s]) => is(4 * s)],
-    [/^A flag shaped like a triangle has sides of (\d+) in\., (\d+) in\. and (\d+) in\. \w+ sews trim all around it\. How many inches of trim are used\?$/, ([a, b, c]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(a + b + c); }],
-    [/^(\w+) runs (\d+) times around a field shaped like a rectangle, (\d+) m long and (\d+) m wide\. How many meters does \1 run\?$/, ([, k, l, w]) => is(k * 2 * (l + w))],
-    [/^A garden is (\d+) m long and (\d+) m wide\. One long side is along a wall\. \w+ puts a fence along the other 3 sides\. How many meters of fence are needed\?$/, ([l, w]) => { expect(l).toBeGreaterThan(w); return is(l + 2 * w); }],
+    [/^\w+ puts a fence around a garden shaped like a rectangle, (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many (?:meters|feet) of fence are needed\?$/, ([l, w]) => is(2 * (l + w))],
+    [/^\w+ glues ribbon once around a square card with sides of (\d+) (?:cm|in)\. How many (?:centimeters|inches) of ribbon are used\?$/, ([s]) => is(4 * s)],
+    [/^A flag shaped like a triangle has sides of (\d+) (?:in\.|cm), (\d+) (?:in\.|cm) and (\d+) (?:in|cm)\. \w+ sews trim all around it\. How many (?:inches|centimeters) of trim are used\?$/, ([a, b, c]) => { expect(a + b > c && b + c > a && a + c > b).toBe(true); return is(a + b + c); }],
+    [/^(\w+) runs (\d+) times around a field shaped like a rectangle, (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many (?:meters|feet) does \1 run\?$/, ([, k, l, w]) => is(k * 2 * (l + w))],
+    [/^A garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. One long side is along a wall\. \w+ puts a fence along the other 3 sides\. How many (?:meters|feet) of fence are needed\?$/, ([l, w]) => { expect(l).toBeGreaterThan(w); return is(l + 2 * w); }],
     // ---- 16-3 ----
     [/^The figure is a square with a perimeter of (\d+) (\w+)\. What is the length of the side with the question mark, in \2\?$/, ([P]) => { expect(periP(p).labels).toEqual(["?", "", "", ""]); return is(P / 4); }],
     [/^All (\d+) sides of the (\w+) are the same length\. Its perimeter is (\d+) (\w+)\. What is the length of each side, in \4\?$/, ([k, , P]) => { expect(periP(p).labels[0]).toBe("?"); return is(P / k); }],
@@ -1795,11 +1810,11 @@ function checkT16(q: Question): boolean | null {
       expect(r.labels.length).toBe(SIDES16[n]); expect(r.labels.filter((l) => l === "?").length).toBe(1);
       return is(P - sum(r.labels.filter((l) => l !== "?").map(lab16)));
     }],
-    [/^A rug shaped like a rectangle has a perimeter of (\d+) ft\. It is (\d+) ft long\. How wide is it, in feet\?$/, ([P, l]) => is((P - 2 * l) / 2)],
-    [/^A square garden has a perimeter of (\d+) m\. How long is each side, in meters\?$/, ([P]) => is(P / 4)],
-    [/^\w+ uses (\d+) m of fence to go around a pen shaped like a rectangle\. The pen is (\d+) m wide\. How long is the pen, in meters\?$/, ([P, w]) => is((P - 2 * w) / 2)],
-    [/^A picture frame shaped like a rectangle is 2 times as long as it is wide\. Its perimeter is (\d+) cm\. How wide is the frame, in centimeters\?$/, ([P]) => is(P / 6)],
-    [/^A garden lies along a wall\. \w+ puts (\d+) m of fence along its other 3 sides\. The side along the wall is (\d+) m long\. How wide is the garden, in meters\?$/, ([F, l]) => { const w = (F - l) / 2; expect(w).toBeLessThan(l); return is(w); }],
+    [/^(?:A rug|A playground|A patio) shaped like a rectangle has a perimeter of (\d+) (?:ft|m)\. It is (\d+) (?:ft|m) long\. How wide is it, in (?:feet|meters)\?$/, ([P, l]) => is((P - 2 * l) / 2)],
+    [/^A square garden has a perimeter of (\d+) (?:m|ft)\. How long is each side, in (?:meters|feet)\?$/, ([P]) => is(P / 4)],
+    [/^\w+ uses (\d+) (?:m|ft) of fence to go around a pen shaped like a rectangle\. The pen is (\d+) (?:m|ft) wide\. How long is the pen, in (?:meters|feet)\?$/, ([P, w]) => is((P - 2 * w) / 2)],
+    [/^A picture frame shaped like a rectangle is 2 times as long as it is wide\. Its perimeter is (\d+) (?:cm|in)\. How wide is the frame, in (?:centimeters|inches)\?$/, ([P]) => is(P / 6)],
+    [/^A garden lies along a wall\. \w+ puts (\d+) (?:m|ft) of fence along its other 3 sides\. The side along the wall is (\d+) (?:m|ft) long\. How wide is the garden, in (?:meters|feet)\?$/, ([F, l]) => { const w = (F - l) / 2; expect(w).toBeLessThan(l); return is(w); }],
     // ---- 16-4 ----
     [/^Each square of the grid has sides of 1 unit\. Rectangles A and B have the same perimeter\. How much greater is the area of rectangle A, in square units\?$/, () => { const [a, b] = rect2(); expect(around16(a)).toBe(around16(b)); return is(cellArea(a) - cellArea(b)); }],
     [/^All these rectangles have a perimeter of (\d+) (\w+)\. Which one has the (greatest|smallest) area\?$/, ([P], [, , w]) => { for (const o of opts) expect(pOf(o)).toBe(P); const ar = opts.map(aOf), best = w === "greatest" ? Math.max(...ar) : Math.min(...ar); return exactlyOne((o) => aOf(o) === best); }],
@@ -1807,8 +1822,8 @@ function checkT16(q: Question): boolean | null {
     [/^How many different rectangles with whole-number sides have a perimeter of (\d+) (\w+)\? Count .+ as the same rectangle\.$/, ([P]) => { let n = 0; for (let a = 1; 2 * a <= P / 2; a++) n++; return is(n); }],
     [/^A square has a perimeter of (\d+) (\w+)\. What is its area, in square \2\?$/, ([P]) => is((P / 4) ** 2)],
     [/^The perimeter of the rectangle is (\d+) (\w+)\. What is its area, in square \2\?$/, ([P], [, u]) => { const f = rlabOf(p, u); expect(f.ask).toBe(3); expect(sum(f.sides)).toBe(P); return is(f.area); }],
-    [/^\w+'s garden is a rectangle with (\d+) m of fence around it\. It is (\d+) m long\. What is its area, in square meters\?$/, ([P, l]) => is(l * (P / 2 - l))],
-    [/^A square and a rectangle both have a perimeter of (\d+) cm\. The rectangle is (\d+) cm long\. How much greater is the area of the square, in square centimeters\?$/, ([P, l]) => is((P / 4) ** 2 - l * (P / 2 - l))],
+    [/^\w+'s garden is a rectangle with (\d+) (?:m|ft) of fence around it\. It is (\d+) (?:m|ft) long\. What is its area, in square (?:meters|feet)\?$/, ([P, l]) => is(l * (P / 2 - l))],
+    [/^A square and a rectangle both have a perimeter of (\d+) (?:cm|in)\. The rectangle is (\d+) (?:cm|in\.) long\. How much greater is the area of the square, in square (?:centimeters|inches)\?$/, ([P, l]) => is((P / 4) ** 2 - l * (P / 2 - l))],
     // ---- 16-5 ----
     [/^Each square of the grid has sides of 1 unit\. Rectangles A and B have the same area\. How much longer is the perimeter of rectangle A, in units\?$/, () => { const [a, b] = rect2(); expect(cellArea(a)).toBe(cellArea(b)); return is(around16(a) - around16(b)); }],
     [/^All these rectangles have an area of (\d+) square (\w+)\. Which one has the (greatest|smallest) perimeter\?$/, ([N0], [, , w]) => { for (const o of opts) expect(aOf(o)).toBe(N0); const ps = opts.map(pOf), best = w === "greatest" ? Math.max(...ps) : Math.min(...ps); return exactlyOne((o) => pOf(o) === best); }],
@@ -1821,7 +1836,7 @@ function checkT16(q: Question): boolean | null {
     [/^Which rectangle has an area of (\d+) square units and a perimeter of (\d+) units\?$/, ([n, P]) => exactlyOne((o) => aOf(o) === n && pOf(o) === P)],
     [/^A square has an area of (\d+) square (\w+)\. What is its perimeter, in \2\?$/, ([n]) => is(4 * Math.sqrt(n))],
     [/^The area of the rectangle is (\d+) square (\w+)\. What is its perimeter, in \2\?$/, ([n], [, u]) => { const f = rlabOf(p, u); expect(f.ask).toBe(3); expect(f.area).toBe(n); return is(sum(f.sides)); }],
-    [/^A rug shaped like a rectangle has an area of (\d+) square feet\. It is (\d+) feet long\. How many feet of trim go all the way around it\?$/, ([n, l]) => is(2 * (l + n / l))],
+    [/^(?:A rug|A playground|A patio) shaped like a rectangle has an area of (\d+) square (?:feet|meters)\. It is (\d+) (?:feet|meters) long\. How many (?:feet|meters) of (?:trim|edging) go all the way around it\?$/, ([n, l]) => is(2 * (l + n / l))],
     [/^A rectangle has an area of (\d+) square (\w+) and is (\d+) \2 wide\. A square has the same perimeter\. How long is each side of the square, in \2\?$/, ([n, , w]) => is((w + n / w) / 2)],
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Which is true\?$/, ([a, , b, c, d]) => {
       const t = (o: string) => { const m = /^Same (area|perimeter); ([AB]) has the (longer perimeter|greater area)$/.exec(o)!; expect(m, o).not.toBeNull();
@@ -1833,16 +1848,16 @@ function checkT16(q: Question): boolean | null {
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Both have a perimeter of (\d+) \w+\. How much greater is the area of rectangle B, in square \w+\?$/, ([a, , b, c, d, P]) => { expect([2 * (a + b), 2 * (c + d)]).toEqual([P, P]); return is(c * d - a * b); }],
     [/^Rectangle A is (\d+) (cm|m|in\.|ft) by (\d+) \2\.? Rectangle B is (\d+) \2 by (\d+) \2\.? Both have an area of (\d+) square \w+\. How much longer is the perimeter of rectangle A, in \w+\?$/, ([a, , b, c, d, n]) => { expect([a * b, c * d]).toEqual([n, n]); return is(2 * (a + b - c - d)); }],
     // ---- 16-6 ----
-    [/^\w+ has (\d+) cm of ribbon and glues it once around a square card with sides of (\d+) cm\. How many centimeters of ribbon are left\?$/, ([r, s]) => is(r - 4 * s)],
-    [/^A pool shaped like a rectangle is (\d+) m long\. Its width is (\d+) m less than its length\. What is its perimeter, in meters\?$/, ([l, d]) => is(2 * (2 * l - d))],
-    [/^\w+ puts (\d+) square tiles with sides of (\d+) cm in a row, side by side\. What is the perimeter of the rectangle they make, in centimeters\?$/, ([k, s]) => is(2 * (k * s + s))],
-    [/^A garden shaped like a rectangle is (\d+) m long and (\d+) m wide\. A square garden has the same perimeter\. How long is each side of the square garden, in meters\?$/, ([l, w]) => is((l + w) / 2)],
-    [/^(\w+)'s garden is a square with sides of (\d+) m\. (\w+)'s garden is (\d+) m long and (\d+) m wide\. How many more meters of fence does \3 need than \1 to go all around\?$/, ([, s, , l, w]) => is(2 * (l + w) - 4 * s)],
+    [/^\w+ has (\d+) (?:cm|in\.) of ribbon and glues it once around a square card with sides of (\d+) (?:cm|in)\. How many (?:centimeters|inches) of ribbon are left\?$/, ([r, s]) => is(r - 4 * s)],
+    [/^A pool shaped like a rectangle is (\d+) (?:m|ft) long\. Its width is (\d+) (?:m|ft) less than its length\. What is its perimeter, in (?:meters|feet)\?$/, ([l, d]) => is(2 * (2 * l - d))],
+    [/^\w+ puts (\d+) square tiles with sides of (\d+) (?:cm|in\.) in a row, side by side\. What is the perimeter of the rectangle they make, in (?:centimeters|inches)\?$/, ([k, s]) => is(2 * (k * s + s))],
+    [/^A garden shaped like a rectangle is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. A square garden has the same perimeter\. How long is each side of the square garden, in (?:meters|feet)\?$/, ([l, w]) => is((l + w) / 2)],
+    [/^(\w+)'s garden is a square with sides of (\d+) (?:m|ft)\. (\w+)'s garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many more (?:meters|feet) of fence does \3 need than \1 to go all around\?$/, ([, s, , l, w]) => is(2 * (l + w) - 4 * s)],
     [/^Which job needs the (perimeter|area)\?$/, (_, [w]) => exactlyOne((o) => (w === "perimeter" ? PER_JOBS16 : AREA_JOBS16).includes(o))],
-    [/^Fence costs \$(\d+) for each meter\. \w+'s garden is (\d+) m long and (\d+) m wide\. How many dollars does a fence all around the garden cost\?$/, ([c, l, w]) => is(c * 2 * (l + w))],
-    [/^Carpet costs \$(\d+) for each square foot\. \w+'s room is (\d+) ft long and (\d+) ft wide\. How many dollars does carpet for the whole floor cost\?$/, ([c, l, w]) => is(c * l * w)],
-    [/^A garden is (\d+) m long and (\d+) m wide\. Fence costs \$(\d+) for each meter, and grass seed costs \$(\d+) for each square meter\. How many dollars do the fence around the garden and the seed for all of it cost together\?$/, ([l, w, a, b]) => is(a * 2 * (l + w) + b * l * w)],
-    [/^\w+ wants a fence around a garden (\d+) m long and (\d+) m wide\. Fence A costs \$(\d+) for each meter, and fence B costs \$(\d+) for each meter\. How many dollars less does fence B cost\?$/, ([l, w, a, b]) => is(2 * (l + w) * (a - b))],
+    [/^Fence costs \$(\d+) for each (?:meter|foot)\. \w+'s garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. How many dollars does a fence all around the garden cost\?$/, ([c, l, w]) => is(c * 2 * (l + w))],
+    [/^Carpet costs \$(\d+) for each square (?:foot|meter)\. \w+'s room is (\d+) (?:ft|m) long and (\d+) (?:ft|m) wide\. How many dollars does carpet for the whole floor cost\?$/, ([c, l, w]) => is(c * l * w)],
+    [/^A garden is (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. Fence costs \$(\d+) for each (?:meter|foot), and grass seed costs \$(\d+) for each square (?:meter|foot)\. How many dollars do the fence around the garden and the seed for all of it cost together\?$/, ([l, w, a, b]) => is(a * 2 * (l + w) + b * l * w)],
+    [/^\w+ wants a fence around a garden (\d+) (?:m|ft) long and (\d+) (?:m|ft) wide\. Fence A costs \$(\d+) for each (?:meter|foot), and fence B costs \$(\d+) for each (?:meter|foot)\. How many dollars less does fence B cost\?$/, ([l, w, a, b]) => is(2 * (l + w) * (a - b))],
   ];
   for (const [re, f] of R) {
     const m = re.exec(Q);
@@ -2035,7 +2050,12 @@ function checkG3(q: Question, id: string): boolean {
 /** The heavy check runs on the newest Grade 3 Topic only; G3_TOPIC=<n> another, MATH_ALL=1 every chapter. */
 const NEWEST = String(Math.max(...G3.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G3_TOPIC ?? NEWEST);
-const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}`));
+// a chapter with Metric and US units (owner, 11 Dec 2026) is checked in both systems: its US version as "<id>/us"
+const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}`))
+  .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
+/** The units of each system: a question (with its options, corrections and picture) uses one system only. */
+const METRIC_U = /\b(\d+ (cm|m|km|mL|L|g|kg)|(square |sq )?(centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?))\b/;
+const US_U = /\b(\d+ (in\.|ft|yd|mi|oz|lb|qt|gal|cups?|yards?|miles?|ounces?|pounds?|quarts?|gallons?)|(square |sq )?(inch|inches|foot|feet|yards|miles|ounces|pounds|quarts|gallons))\b/; // "a yard" is a garden
 const RUNS = Number(process.env.G3_RUNS ?? 2000);
 
 describe("Grade 3 chapters", () => {
@@ -2046,6 +2066,9 @@ describe("Grade 3 chapters", () => {
       const e = g3.find((x) => x.id === c.id)!, ch = loadChapter(e)!;
       expect(ch.sets[0].questions, c.id).toEqual(c.quiz(seeded(1)));
       expect(ch.intro).toEqual(c.intro);
+      expect(!!ch.us, c.id).toBe(!!c.us);
+      if (c.us) { expect(ch.us!.sets[0].questions, c.id).toEqual(c.us.quiz(seeded(1))); expect(ch.us!.intro).toEqual(c.us.intro); }
+      if (c.us) { expect(US_U.exec(JSON.stringify(c.intro))?.[0], c.id).toBeUndefined(); expect(METRIC_U.exec(JSON.stringify(c.us.intro))?.[0], `${c.id}/us`).toBeUndefined(); }
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
       expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
     }
@@ -2075,7 +2098,12 @@ describe("Grade 3 chapters", () => {
           expect(q.right.startsWith(q.answer), q.right).toBe(true);
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
-          expect(checkG3(q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          // a US question is read with Metric unit words (its own numbers), so one pattern checks both systems
+          expect(checkG3(c.id.endsWith("/us") && !c.id.startsWith("g3-14.") ? metricQ(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          if (c.id.endsWith("/us") || G3.find((x) => x.id === c.id)?.us) {
+            const all = JSON.stringify(q), other = c.id.endsWith("/us") ? METRIC_U : US_U;
+            expect(other.exec(all)?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();
+          }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
           for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
         }

@@ -4,5 +4,6 @@ import { GK, seeded } from "../../../src/math/gk";
 import { G1 } from "../../../src/math/g1";
 import { G2 } from "../../../src/math/g2";
 import { G3 } from "../../../src/math/g3";
-export const ALL = [...GK, ...G1, ...G2, ...G3];
+// A chapter with Metric and US units (owner, 11 Dec 2026) is listed twice: its Metric version, then "<id>/us".
+export const ALL = [...GK, ...G1, ...G2, ...G3].flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz, us: undefined }] : [c]));
 export { seeded };

@@ -106,9 +106,9 @@ function storyAnswer(q: string): number | null {
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) points\. How many fewer points does \3 score than \1\?/, ([a, b]) => a - b],
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\. How many points does \3 score\?/, ([a, b]) => a + b],
     [/^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) fewer points than \1\. How many points does \3 score\?/, ([a, b]) => a - b],
-    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a + b],
-    [/^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a - b],
-    [/^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\. How much higher does \1's kite fly than \3's kite\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) lower than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a + b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) higher than (\w+)'s kite\. How high does \4's kite fly\?/, ([a, b]) => a - b],
+    [/^(\w+)'s kite flies (\d+) (?:feet|meters) high\. (\w+)'s kite flies (\d+) (?:feet|meters) high\. How much higher does \1's kite fly than \3's kite\?/, ([a, b]) => a - b],
     [/^(\d+) people sit on a bus\. At the first stop, (\d+) people get on\. At the next stop, (\d+) people get off\. How many people are on the bus now\?/, ([a, b, c]) => a + b - c],
     [/^A garden has (\d+) red flowers and (\d+) yellow flowers\. \w+ picks (\d+) of them\. How many flowers are still in the garden\?/, ([a, b, c]) => a + b - c],
     [/^A shelf holds (\d+) jars\. \w+ takes (\d+) jars off it, then puts (\d+) new jars on it\. How many jars are on the shelf now\?/, ([a, b, c]) => a - b + c],
@@ -132,9 +132,9 @@ function storyBar(q: string): CountPic {
   // Topic 7
   if ((m = /^There are (\d+) cars in a parking lot\. (\d+) of them are red\./.exec(q))) return { kind: "bar", parts: [N(m[2]), N(m[1]) - N(m[2])], ask: 1 };
   if ((m = /^(\w+) scores (\d+) points in a game\. (\w+) scores (\d+) more points than \1\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[4]), small: N(m[2]), ask: "big", names: [m[3], m[1]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet lower than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. That is (\d+) feet higher than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
-  if ((m = /^(\w+)'s kite flies (\d+) feet high\. (\w+)'s kite flies (\d+) feet high\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[4]), ask: "diff", names: [m[1], m[3]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) lower than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]) + N(m[3]), small: N(m[2]), ask: "big", names: [m[4], m[1]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. That is (\d+) (?:feet|meters) higher than (\w+)'s kite\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[2]) - N(m[3]), ask: "small", names: [m[1], m[4]] };
+  if ((m = /^(\w+)'s kite flies (\d+) (?:feet|meters) high\. (\w+)'s kite flies (\d+) (?:feet|meters) high\./.exec(q))) return { kind: "barCmp", big: N(m[2]), small: N(m[4]), ask: "diff", names: [m[1], m[3]] };
   throw new Error(`a story with no bar diagram in this test: ${q}`);
 }
 
@@ -680,11 +680,11 @@ function checkT12(q: Question): boolean | null {
   const lenT = (t: string) => { const it = two().items.find((x) => x.t === t); expect(it, t).toBeDefined(); return it!.len; };
   let m: RegExpExecArray | null;
   // measuring with objects
-  if ((m = /^Each cube is 1 inch long\. How long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "cube" && p.layout === "ok" && p.t === m[1]).toBe(true); return isL((p as { n: number }).n, "inches"); }
-  if ((m = /^Each paper clip is (\d+) inches long\. How many inches long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "clip" && p.layout === "ok" && p.t === m[2]).toBe(true); return is(N(m[1]) * (p as { n: number }).n); }
-  if ((m = /^Each craft stick is (\d+) inches long\. The (\w+) is (\d+) craft sticks long\. How many inches long is the \2\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
+  if ((m = /^Each cube is 1 (inch|centimeter) long\. How long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "cube" && p.layout === "ok" && p.t === m[2]).toBe(true); return isL((p as { n: number }).n, m[1] === "inch" ? "inches" : "centimeters"); }
+  if ((m = /^Each paper clip is (\d+) (?:inches|centimeters) long\. How many (?:inches|centimeters) long is the (\w+)\?$/.exec(Q))) { expect(p?.kind === "measure" && p.unit === "clip" && p.layout === "ok" && p.t === m[2]).toBe(true); return is(N(m[1]) * (p as { n: number }).n); }
+  if ((m = /^Each craft stick is (\d+) (?:inches|centimeters) long\. The (\w+) is (\d+) craft sticks long\. How many (?:inches|centimeters) long is the \2\?$/.exec(Q))) return is(N(m[1]) * N(m[3]));
   if ((m = /^The (\w+) is (\d+) of Dad's steps long\. One of Dad's steps is as long as (\d+) of (\w+)'s steps\. How many of \4's steps long is the \1\?$/.exec(Q))) return is(N(m[2]) * N(m[3]));
-  if ((m = /^The (\w+) is (\d+) rulers long and (\d+) inches more\. Each ruler is 12 inches long\. How many inches long is the \1\?$/.exec(Q))) return is(12 * N(m[2]) + N(m[3]));
+  if ((m = /^The (\w+) is (\d+) rulers long and (\d+) (inches|centimeters) more\. Each ruler is (12|30) \4 long\. How many \4 long is the \1\?$/.exec(Q))) { expect(m[5] === "12").toBe(m[4] === "inches"); return is(N(m[5]) * N(m[2]) + N(m[3])); }
   // the unit that fits
   if ((m = /^Which would you measure in (\w+)\?$/.exec(Q))) return exactlyOne((o) => fits12(thing12(o), m![1]));
   if ((m = /^(\w+) or (\w+): which fits how (long|tall) an? ([\w ]+) is\?$/.exec(Q))) {
@@ -896,9 +896,9 @@ function checkT13(q: Question): boolean | null {
   if ((m = /^(\w+) joins the two ends with one straight line\. What polygon does \1 make\?$/.exec(Q))) { const s = geoOf(p); expect(s.open).toBe(true); expect(cut13(s.pts, true).length).toBe(s.pts.length); return exactlyOne((o) => o === art13(NM13[sides13(s.pts)])); }
   if ((m = /^How many sides of this polygon are (\d) units? long\?$/.exec(Q))) return is(lens13(one()).filter((x) => x === N(m![1])).length);
   if (Q === "Which polygon has all its sides the same length?") return polyOpt(equal13);
-  if ((m = /^An? (\w+) has (\d) equal sides\. Each side is (\d) inches long\. How many inches long are all its sides together\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); return is(N(m[2]) * N(m[3])); }
-  if ((m = /^An? (\w+) has (\d) equal sides\. All its sides together are (\d+) inches long\. How many inches long is each side\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); expect(N(m[3]) % N(m[2])).toBe(0); return is(N(m[3]) / N(m[2])); }
-  if ((m = /^Every side of an? (\w+) and of an? (\w+) is (\d) inches long\. How many inches are all their sides together\?$/.exec(Q))) return is((NS13[m[1]] + NS13[m[2]]) * N(m[3]));
+  if ((m = /^An? (\w+) has (\d) equal sides\. Each side is (\d) (?:inches|centimeters) long\. How many (?:inches|centimeters) long are all its sides together\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); return is(N(m[2]) * N(m[3])); }
+  if ((m = /^An? (\w+) has (\d) equal sides\. All its sides together are (\d+) (?:inches|centimeters) long\. How many (?:inches|centimeters) long is each side\?$/.exec(Q))) { expect(NS13[m[1]]).toBe(N(m[2])); expect(N(m[3]) % N(m[2])).toBe(0); return is(N(m[3]) / N(m[2])); }
+  if ((m = /^Every side of an? (\w+) and of an? (\w+) is (\d) (?:inches|centimeters) long\. How many (?:inches|centimeters) are all their sides together\?$/.exec(Q))) return is((NS13[m[1]] + NS13[m[2]]) * N(m[3]));
   if (Q === "How many units long are all the sides of this rectangle together?") { const x = one(); expect(sides13(x) === 4 && sq13(x) === 4).toBe(true); return is(sum(lens13(x))); }
   // ---- 13-4: cubes and other solids ----
   if (/^Which is true about every face of a (cube|number cube)\?$/.test(Q)) return exactlyOne((o) => o === "It is a square.");
@@ -1080,7 +1080,7 @@ function checkT14(q: Question): boolean | null {
     }
     return is(P - L.reduce((a, x) => a + (x ? x[0] : 0), 0));
   }
-  if (Q === "The dots are 1 centimeter apart. Find the perimeter in centimeters.") {
+  if (/^The dots are 1 (centimeter|inch) apart\. Find the perimeter in (centimeters|inches)\.$/.test(Q)) {
     if (p?.kind !== "geo") throw new Error("no geo picture"); const pts = p.shape.pts;
     expect(p.shape.over, Q).toBe(true);
     return is(pts.reduce((a, pt, i) => { const n = pts[(i + 1) % pts.length]; expect(pt[0] === n[0] || pt[1] === n[1]).toBe(true); return a + Math.abs(n[0] - pt[0]) + Math.abs(n[1] - pt[1]); }, 0));
@@ -1112,7 +1112,7 @@ function checkT14(q: Question): boolean | null {
   }
   if ((m = /^The red (\w+) is (\d+) (\w+) shorter than the blue \1\. The red \1 is (\d+) \3 long\. Which equation can you use to find the blue \1's length\?$/.exec(Q))) { unit(m[3]); return eqFor(N(m[2]) + N(m[4]), N(m[2]), N(m[4])); }
   if ((m = /^The green (\w+) is (\d+) (\w+) long\. The blue \1 is (\d+) \3 longer than the green \1\. The red \1 is (\d+) \3 shorter than the blue \1\. How many \3 long is the red \1\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) + N(m[4]) - N(m[5])); }
-  if ((m = /^(\w+) is (\d+) inches shorter than \1's dad\. \1 is (\d+) inches tall\. How many inches tall is \1's dad\?$/.exec(Q))) return is(N(m[2]) + N(m[3]));
+  if ((m = /^(\w+) is (\d+) (inches|centimeters) shorter than \1's dad\. \1 is (\d+) \3 tall\. How many \3 tall is \1's dad\?$/.exec(Q))) return is(N(m[2]) + N(m[4]));
   // ---- 14-3: the change or the start unknown ----
   if ((m = /^A ([\w ]+) was (\d+) (\w+) tall\. Now it is (\d+) \3 tall\. How many \3 did it grow\?$/.exec(Q))) {
     unit(m[3]); const [a, b] = [N(m[2]), N(m[4])];
@@ -1149,14 +1149,15 @@ function checkT14(q: Question): boolean | null {
   // ---- 14-5: a measuring tape ----
   const tape = () => { if (p?.kind !== "tape") throw new Error(`no tape: ${Q}`); for (const it of p.items) expect(it.from >= p.from && it.from + it.len <= p.to && Number.isInteger(it.len), Q).toBe(true); return p; };
   if ((m = /^How many (centimeters|inches) long is the ribbon\? Use the measuring tape\.$/.exec(Q))) { const T = tape(); expect(T.items.length === 1 && T.items[0].t === "ribbon" && AB14[m[1]] === T.unit, Q).toBe(true); return is(T.items[0].len); }
-  if ((m = /^How many centimeters longer is the ribbon than the (\w+)\?$/.exec(Q))) {
-    const T = tape(), r = T.items.find((x) => x.t === "ribbon"), o = T.items.find((x) => x.t === m![1]); expect(T.unit === "cm" && T.items.length === 2 && !!r && !!o, Q).toBe(true);
+  if ((m = /^How many (centimeters|inches) longer is the ribbon than the (\w+)\?$/.exec(Q))) {
+    const T = tape(), r = T.items.find((x) => x.t === "ribbon"), o = T.items.find((x) => x.t === m![2]); expect(T.unit === AB14[m[1]] && T.items.length === 2 && !!r && !!o, Q).toBe(true);
     return is(r!.len - o!.len);
   }
-  if (Q === "The two ribbons lie end to end on the measuring tape. How many centimeters long are they together?") {
-    const T = tape(), [a, b] = T.items; expect(T.items.length === 2 && b.from === a.from + a.len && T.unit === "cm", Q).toBe(true); return is(a.len + b.len);
+  if ((m = /^The two ribbons lie end to end on the measuring tape\. How many (centimeters|inches) long are they together\?$/.exec(Q))) {
+    const T = tape(), [a, b] = T.items; expect(T.items.length === 2 && b.from === a.from + a.len && T.unit === AB14[m[1]], Q).toBe(true); return is(a.len + b.len);
   }
   if (Q === "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?") { const T = tape(); expect(T.items.length === 1 && T.unit === "cm", Q).toBe(true); return is(100 - T.items[0].len); }
+  if (Q === "1 yard is 36 inches. How many more inches of ribbon would make 1 yard?") { const T = tape(); expect(T.items.length === 1 && T.unit === "in", Q).toBe(true); return is(36 - T.items[0].len); }
   return null;
 }
 
@@ -1463,7 +1464,7 @@ function checkT16(q: Question, id: string): boolean | null {
   }
   if ((m = /^A shop has (\d+) red (\w+) and (\d+) blue \2\. Then it gets (\d+) more \2\. How many \2 does the shop have now\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a + b + c); }
   if ((m = /^A school has (\d+) (\w+)\. It gives away (\d+) \2, then (\d+) more \2\. How many \2 are left\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a - b - c); }
-  if ((m = /^One hill is (\d+) meters high and another hill is (\d+) meters high\. How many meters higher is the first hill\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^One hill is (\d+) (meters|feet) high and another hill is (\d+) \2 high\. How many \2 higher is the first hill\?$/.exec(Q))) return is(N(m[1]) - N(m[3]));
   // ---- 16-9 and 16-10: equal parts and fractions ----
   if (Q === "Into how many equal parts is this shape cut?") { const s = shOf(); expect(eq13(s)).toBe(true); return is(s.parts.length); }
   if (Q === "This shape is cut into equal parts. What are the parts called?") { const s = shOf(); expect(eq13(s)).toBe(true); return exactlyOne((o) => o === NAME16[s.parts.length]); }
@@ -2186,7 +2187,12 @@ function checkG2(q: Question, id = ""): boolean {
 /** The heavy check runs on the newest Grade 2 Topic only; G2_TOPIC=<n> another, MATH_ALL=1 every chapter. */
 const NEWEST = String(Math.max(...G2.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G2_TOPIC ?? NEWEST);
-const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`));
+// a chapter with Metric and US units (owner, 11 Dec 2026) is checked in both systems: its US version as "<id>/us"
+const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`))
+  .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
+// never both systems in one question or introduction ("a yard" is a garden)
+const METRIC_U = /\b(\d+ (cm|m|km|mL|L|g|kg)|(square |sq )?(centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?)|meter stick)\b/;
+const US_U = /\b(\d+ (in\.|ft|yd|mi|oz|lb|qt|gal|yards?|miles?|ounces?|pounds?|quarts?|gallons?)|(square |sq )?(inch|inches|foot|feet|yards|miles|ounces|pounds|quarts|gallons)|yardstick)\b/;
 
 describe("Grade 2 chapters", () => {
   it("every chapter has its file, set 1 is its generator with seed 1, and introductions are short", () => {
@@ -2198,6 +2204,13 @@ describe("Grade 2 chapters", () => {
       expect(ch.intro).toEqual(c.intro);
       expect(questionsFor(ch, seeded(9))).toEqual(c.quiz(seeded(9)));
       expect(c.intro.map((p) => p.heading + p.text).join("").length, c.id).toBeLessThan(880);
+      expect(!!ch.us, c.id).toBe(!!c.us);
+      if (c.us) {
+        expect(ch.us!.sets[0].questions, c.id).toEqual(c.us.quiz(seeded(1)));
+        expect(ch.us!.intro).toEqual(c.us.intro);
+        expect(US_U.exec(JSON.stringify(c.intro))?.[0], c.id).toBeUndefined();
+        expect(METRIC_U.exec(JSON.stringify(c.us.intro))?.[0], `${c.id}/us`).toBeUndefined();
+      }
     }
   });
 
@@ -2228,6 +2241,10 @@ describe("Grade 2 chapters", () => {
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           expect(checkG2(q, c.id), `a Grade 2 question this test does not know: ${q.question}`).toBe(true);
+          if (c.id.endsWith("/us") || G2.find((x) => x.id === c.id)?.us) {
+            const other = c.id.endsWith("/us") ? METRIC_U : US_U;
+            expect(other.exec(JSON.stringify(q))?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();
+          }
           for (const e of exprs) expect(q.question.includes(e) || q.answer.startsWith(e), `${c.id}: the introduction's ${e} in ${q.question}`).toBe(false);
           for (const b of bolds) expect(q.answer, `${c.id}: the introduction's result ${b} is an answer`).not.toBe(b);
           const has = (t: string, e: string) => new RegExp(`(?<![\\d:$])${e.replace(/[$.]/g, (x) => `\\${x}`)}(?![\\d¢])`).test(t);

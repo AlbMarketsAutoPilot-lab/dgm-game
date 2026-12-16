@@ -12,6 +12,7 @@ import { cap, ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } fr
 import { textQ } from "../g1";
 import type { CountPic } from "../../render/art-count";
 import { C, nq9, re9 } from "./shared";
+import { both, isUS, sys } from "../both";
 import { absDig10 } from "./t10";
 import { COL12, L12, pl12, some12, UW12 } from "./t12";
 import { ell13 } from "./t13";
@@ -38,7 +39,8 @@ const ad14 = (rnd: Rnd, ra: [number, number], rb: [number, number], ten: boolean
 const swap14 = (n: number) => 10 * (n % 10) + Math.floor(n / 10);
 /** Long things in each unit, with colors (comparing stories). */
 const LONG14: Record<U14, string[]> = { in: ["ribbon", "string", "scarf"], cm: ["ribbon", "string", "scarf"], ft: ["rope", "hose", "fence"], m: ["rope", "hose", "fence"], yd: ["rope", "fence"] };
-const UNITS14: U14[] = ["in", "cm", "ft", "m"];
+// Metric and US (owner, 11 Dec 2026): the units of the version being made (src/math/both.ts)
+const UNITS14 = (): U14[] => (isUS() ? ["in", "ft"] : ["cm", "m"]);
 
 // ---- 14-1: how much longer or shorter ----
 /** "The red ribbon is 52 inches long. The blue ribbon is 35 inches long. How many inches shorter is the blue ribbon?" */
@@ -51,7 +53,7 @@ function shorter14(rnd: Rnd, level: Level, u: U14, lo: number, hi: number, brk: 
 }
 /** "Ana is 52 inches tall. Kai is 41 inches tall. How many inches taller is Ana than Kai?" (or trees, towers; shorter). */
 function taller14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), [lo, hi] = u === "in" ? [38, 59] : u === "m" ? [12, 45] : [21, 95], [a, b] = pr14(rnd, lo, hi, false), d = a - b;
+  const u = pick(rnd, UNITS14()), [lo, hi] = u === "in" ? [38, 59] : u === "m" ? [12, 45] : [21, 95], [a, b] = pr14(rnd, lo, hi, false), d = a - b;
   const [A, B] = u === "in" ? some12(rnd, NAMES, 2) : u === "cm" ? ["the red tower", "the blue tower"] : ["the oak tree", "the pine tree"], tall = rnd() < 0.5;
   const why = `Take the shorter height from the taller one: ${a} − ${b} = ${d}. ${cap(tall ? A : B)} is ${L12(d, u)} ${tall ? "taller" : "shorter"}.`;
   return nq14(level, `${cap(A)} is ${L12(a, u)} tall. ${cap(B)} is ${L12(b, u)} tall. How many ${pl12(u)} ${tall ? `taller is ${A} than ${B}` : `shorter is ${B} than ${A}`}?`, d,
@@ -59,7 +61,7 @@ function taller14(rnd: Rnd, level: Level): Question {
 }
 /** "The red ribbon is 64 centimeters long, the blue one 41, the green one 46 and the yellow one 29. Which two ribbons differ by 18 centimeters?" */
 function whichTwo14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]);
   return re9(() => {
     const ls = [0, 1, 2, 3].map(() => int(rnd, 21, 95));
     if (new Set(ls).size < 4 || ls.some((v) => v % 10 === 0)) return undefined;
@@ -74,7 +76,7 @@ function whichTwo14(rnd: Rnd, level: Level): Question {
 }
 /** "The board is 92 inches long. Two sticks, 27 inches and 38 inches long, lie end to end along it. How many inches shorter are the two sticks together than the board?" */
 function bothDiff14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), [x, ys] = u === "in" || u === "cm" ? ["board", "sticks"] : ["fence", "ropes"];
+  const u = pick(rnd, UNITS14()), [x, ys] = u === "in" || u === "cm" ? ["board", "sticks"] : ["fence", "ropes"];
   return re9(() => {
     const a = int(rnd, 71, 98), [p, q] = ad14(rnd, [15, 35], [15, 35], true), s = p + q, r = a - s;
     if (r < 11 || a % 10 === 0) return undefined;
@@ -85,7 +87,7 @@ function bothDiff14(rnd: Rnd, level: Level): Question {
 }
 /** "The red rope is 84 feet long. The blue rope is 17 feet shorter than the red rope. The green rope is 39 feet long. How many feet longer is the blue rope than the green rope?" */
 function chain14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]);
   return re9(() => {
     const a = int(rnd, 61, 95), d1 = int(rnd, 11, 29), b = a - d1, g = int(rnd, 15, 59), r = b - g;
     if (r < 5 || [a, d1, g].some((v) => v % 10 === 0)) return undefined;
@@ -166,16 +168,16 @@ const HOUSE14: P14 = [[0, 0.45], [0.5, 0], [1, 0.45], [1, 1.05], [0, 1.05]];
 const QUAD14: P14[] = [[[0.25, 0], [0.9, 0], [1.15, 0.8], [0, 0.8]], [[0, 0], [1, 0.1], [0.9, 0.8], [0.15, 0.7]]];
 const lab14 = (v: number, u: U14) => `${v} ${AB14[u]}`;
 const plus14 = (l: number[]) => l.join(" + ");
-const RU14: U14[] = ["cm", "in"];
+const RU14 = (): U14[] => [isUS() ? "in" : "cm"];
 /** "How many centimeters is the perimeter of the rectangle?" (all four sides labeled). */
 function periAll14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), l = int(rnd, 6, 15), w = int(rnd, 3, Math.min(9, l - 1)), P = 2 * (l + w), why = `Add all 4 sides: ${plus14([l, w, l, w])} = ${P}.`;
+  const u = pick(rnd, RU14()), l = int(rnd, 6, 15), w = int(rnd, 3, Math.min(9, l - 1)), P = 2 * (l + w), why = `Add all 4 sides: ${plus14([l, w, l, w])} = ${P}.`;
   return nq14(level, `How many ${pl12(u)} is the perimeter of the rectangle?`, P, [[l + w, `The perimeter goes all the way around: 4 sides, not 2. ${why}`], [2 * l + w, `One side was missed. ${why}`], [4 * l, `Only 2 sides are ${l} long. ${why}`]],
     `${P}. ${why}`, { pic: peri14(rect14(l, w), [lab14(l, u), lab14(w, u), lab14(l, u), lab14(w, u)], int(rnd, 0, 5)) });
 }
 /** "How many inches is the perimeter of the square?" (one side labeled). */
 function periSq14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), s = int(rnd, 6, 12), P = 4 * s, why = `A square has 4 equal sides: ${plus14([s, s, s, s])} = ${P}.`;
+  const u = pick(rnd, RU14()), s = int(rnd, 6, 12), P = 4 * s, why = `A square has 4 equal sides: ${plus14([s, s, s, s])} = ${P}.`;
   return nq14(level, `How many ${pl12(u)} is the perimeter of the square?`, P, [[s, `${s} is one side. The perimeter goes all the way around. ${why}`], [2 * s, `A square has 4 sides, not 2. ${why}`], [3 * s, `One side was missed. ${why}`]],
     `${P}. ${why}`, { pic: peri14(SQ14, [lab14(s, u), "", "", ""], int(rnd, 0, 5)) });
 }
@@ -183,7 +185,7 @@ function periSq14(rnd: Rnd, level: Level): Question {
 const two14 = (rnd: Rnd, u: U14, l: number, w: number, ask = false) => peri14(rect14(l, w), [lab14(l, u), ask ? "?" : lab14(w, u), "", ""], int(rnd, 0, 5));
 /** "How many centimeters is the perimeter of the rectangle?" (two sides labeled, two-digit). */
 function periTwo14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const l = int(rnd, 12, 29), w = int(rnd, 5, 15), P = 2 * (l + w);
     if (w >= l || P > 99 || l % 10 === 0) return undefined;
@@ -193,13 +195,13 @@ function periTwo14(rnd: Rnd, level: Level): Question {
 }
 /** "Which addition finds the perimeter of the rectangle?" */
 function periAdd14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), l = int(rnd, 11, 29), w = int(rnd, 4, Math.min(15, l - 2)), right = plus14([l, w, l, w]), why = `A rectangle has 4 sides, and opposite sides are equal: ${right}.`;
+  const u = pick(rnd, RU14()), l = int(rnd, 11, 29), w = int(rnd, 4, Math.min(15, l - 2)), right = plus14([l, w, l, w]), why = `A rectangle has 4 sides, and opposite sides are equal: ${right}.`;
   return textQ(level, "Which addition finds the perimeter of the rectangle?", right, shuffled(rnd, [[plus14([l, w]), `That adds 2 sides only. ${why}`], [plus14([l, l, l, l]), `Only 2 sides are ${l} long. ${why}`], [plus14([l, w, l]), `One side is missing. ${why}`]]),
     `${right}. ${why}`, { pic: two14(rnd, u, l, w) });
 }
 /** "The perimeter of the rectangle is 50 centimeters. How many centimeters long is the side with the question mark?" */
 function periMiss14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const l = int(rnd, 11, 25), w = int(rnd, 4, 15), P = 2 * (l + w);
     if (w === l || l % 10 === 0 || P > 99) return undefined;
@@ -210,7 +212,7 @@ function periMiss14(rnd: Rnd, level: Level): Question {
 }
 /** "A rectangle is 16 centimeters long and 9 centimeters wide. A square has sides of 14 centimeters. How many centimeters longer is the square's perimeter?" */
 function periCmp14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const l = int(rnd, 11, 19), w = int(rnd, 4, 9), s = int(rnd, 11, 24), R = 2 * (l + w), S = 4 * s, d = S - R;
     if (d < 2 || S > 99 || s === l) return undefined;
@@ -221,7 +223,7 @@ function periCmp14(rnd: Rnd, level: Level): Question {
 }
 /** "How many centimeters is the perimeter of the triangle?" */
 function triP14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const a = int(rnd, 5, 19), b = int(rnd, 5, 19), c = int(rnd, Math.abs(a - b) + 2, Math.min(19, a + b - 2)), P = a + b + c;
     if (new Set([a, b, c]).size < 2) return undefined;
@@ -239,14 +241,14 @@ function dotP14(rnd: Rnd, level: Level): Question {
 }
 /** "How many inches is the perimeter of the shape?" (a pentagon like a house). */
 function houseP14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), r = int(rnd, 8, 15), h = int(rnd, 6, 14), b = int(rnd, r + 1, Math.min(2 * r - 1, 24)), P = 2 * r + 2 * h + b, L = [r, r, h, b, h];
+  const u = pick(rnd, RU14()), r = int(rnd, 8, 15), h = int(rnd, 6, 14), b = int(rnd, r + 1, Math.min(2 * r - 1, 24)), P = 2 * r + 2 * h + b, L = [r, r, h, b, h];
   const why = `Add all 5 sides: ${plus14(L)} = ${P}.`;
   return nq14(level, `How many ${pl12(u)} is the perimeter of the shape?`, P, [[P - h, `The shape has 5 sides: one was missed. ${why}`], [r + h + b, `Each side counts, also the equal ones. ${why}`], [P - 10, `The ones make a new ten. ${why}`], [P + 10, `Check the tens: 10 too many. ${why}`]],
     `${P}. ${why}`, { pic: peri14(HOUSE14, L.map((v) => lab14(v, u)), int(rnd, 0, 5)) });
 }
 /** "How many centimeters is the perimeter of the shape?" (4 different sides, two-digit). */
 function quadP14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const L = [0, 1, 2, 3].map(() => int(rnd, 12, 29)), P = L.reduce((x, y) => x + y, 0);
     if (P > 99 || new Set(L).size < 4 || L.some((v) => v % 10 === 0)) return undefined;
@@ -257,7 +259,7 @@ function quadP14(rnd: Rnd, level: Level): Question {
 }
 /** "The perimeter of the shape is 84 centimeters. How many centimeters long is the side with the question mark?" */
 function missP14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const L = [0, 1, 2, 3].map(() => int(rnd, 11, 29)), P = L.reduce((x, y) => x + y, 0), k = int(rnd, 0, 3), known = P - L[k], ks = L.filter((_, i) => i !== k);
     if (P > 99 || L.some((v) => v % 10 === 0) || new Set(L).size < 4) return undefined;
@@ -269,7 +271,7 @@ function missP14(rnd: Rnd, level: Level): Question {
 }
 /** "A triangle has sides of 14, 17 and 19 inches. A square has sides of 13 inches. Which has the longer perimeter, and by how much?" */
 function cmpShapes14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), ab = AB14[u];
+  const u = pick(rnd, RU14()), ab = AB14[u];
   return re9(() => {
     const a = int(rnd, 11, 25), b = int(rnd, 11, 25), c = int(rnd, Math.abs(a - b) + 2, Math.min(29, a + b - 2)), T = a + b + c, s = int(rnd, 9, 19), S = 4 * s, d = Math.abs(S - T), d3 = Math.abs(3 * s - T);
     if (d < 2 || T > 99 || S === T || d3 === d || d3 === 0 || d > 20) return undefined;
@@ -281,13 +283,13 @@ function cmpShapes14(rnd: Rnd, level: Level): Question {
 }
 /** Perimeter stories. "A garden is a rectangle, 9 feet long and 6 feet wide. How many feet of fence go all the way around it?" */
 function fenceRect14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["ft", "m"] as U14[]), l = int(rnd, 6, 15), w = int(rnd, 3, Math.min(9, l - 1)), P = 2 * (l + w), why = `All the way around: ${plus14([l, w, l, w])} = ${P}.`;
+  const u = pick(rnd, [isUS() ? "ft" : "m"] as U14[]), l = int(rnd, 6, 15), w = int(rnd, 3, Math.min(9, l - 1)), P = 2 * (l + w), why = `All the way around: ${plus14([l, w, l, w])} = ${P}.`;
   return nq14(level, `A garden is a rectangle, ${L12(l, u)} long and ${L12(w, u)} wide. How many ${pl12(u)} of fence go all the way around it?`, P,
     [[l + w, `A rectangle has 4 sides: add all of them. ${why}`], [2 * l + w, `One side was missed. ${why}`], [4 * l, `Only 2 sides are ${l} long. ${why}`]], `${P}. ${why}`);
 }
 /** "A flag is a triangle with sides of 9, 12 and 15 inches. How many inches of trim go all the way around it?" */
 function flagTri14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const a = int(rnd, 6, 19), b = int(rnd, 6, 19), c = int(rnd, Math.abs(a - b) + 2, Math.min(19, a + b - 2)), P = a + b + c;
     if (new Set([a, b, c]).size < 3) return undefined;
@@ -298,7 +300,7 @@ function flagTri14(rnd: Rnd, level: Level): Question {
 }
 /** "Tao walks once around a park shaped like a rectangle, 32 yards long and 14 yards wide. How many yards does Tao walk?" */
 function parkWalk14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["yd", "m"] as U14[]), N = pick(rnd, NAMES);
+  const u = pick(rnd, [isUS() ? "yd" : "m"] as U14[]), N = pick(rnd, NAMES);
   return re9(() => {
     const l = int(rnd, 21, 34), w = int(rnd, 11, 15), P = 2 * (l + w);
     if (P > 99 || l % 10 === 0 || (l % 10) + (w % 10) < 10) return undefined;
@@ -309,13 +311,13 @@ function parkWalk14(rnd: Rnd, level: Level): Question {
 }
 /** "Sam puts tape all the way around a square tile with sides of 17 inches. How many inches of tape does Sam use?" */
 function tileTape14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14), N = pick(rnd, NAMES), s = re9(() => { const x = int(rnd, 13, 24); return x % 10 === 0 ? undefined : x; }), P = 4 * s, why = `A square has 4 equal sides: ${s} + ${s} = ${2 * s}, ${2 * s} + ${s} = ${3 * s}, ${3 * s} + ${s} = ${P}.`;
+  const u = pick(rnd, RU14()), N = pick(rnd, NAMES), s = re9(() => { const x = int(rnd, 13, 24); return x % 10 === 0 ? undefined : x; }), P = 4 * s, why = `A square has 4 equal sides: ${s} + ${s} = ${2 * s}, ${2 * s} + ${s} = ${3 * s}, ${3 * s} + ${s} = ${P}.`;
   return nq14(level, `${N} puts tape all the way around a square tile with sides of ${L12(s, u)}. How many ${pl12(u)} of tape does ${N} use?`, P,
     [[s, `${s} is one side. ${why}`], [2 * s, `A square has 4 sides, not 2. ${why}`], [3 * s, `One side was missed. ${why}`], [P - 10, `Check the tens: 10 too few. ${why}`]], `${P}. ${why}`);
 }
 /** "Kai puts a fence around a garden 15 meters long and 9 meters wide. 20 meters of fence are up already. How many more meters are needed?" */
 function fenceMore14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["ft", "m"] as U14[]), N = pick(rnd, NAMES);
+  const u = pick(rnd, [isUS() ? "ft" : "m"] as U14[]), N = pick(rnd, NAMES);
   return re9(() => {
     const l = int(rnd, 12, 25), w = int(rnd, 6, 15), P = 2 * (l + w), up = int(rnd, 11, P - 11), r = P - up;
     if (P > 99 || w >= l || up % 10 === 0) return undefined;
@@ -326,7 +328,7 @@ function fenceMore14(rnd: Rnd, level: Level): Question {
 }
 /** "A flower bed is a triangle. Its border, all the way around, is 60 inches long. Two sides are 18 inches and 25 inches. How many inches long is the third side?" */
 function borderMiss14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, RU14);
+  const u = pick(rnd, RU14());
   return re9(() => {
     const a = int(rnd, 12, 35), b = int(rnd, 12, 35), c = int(rnd, Math.abs(a - b) + 2, a + b - 2), P = a + b + c;
     if (P > 99 || [a, b, c].some((v) => v % 10 === 0) || new Set([a, b, c]).size < 3) return undefined;
@@ -339,26 +341,26 @@ function borderMiss14(rnd: Rnd, level: Level): Question {
 // ---- 14-2: comparison stories, the bigger or the smaller length unknown ----
 /** "The blue rope is 34 feet long. The red rope is 25 feet longer than the blue rope. How many feet long is the red rope?" */
 function bigAdd14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [21, 59], [11, 39], false), b = s + d, why = `The red ${x} is the longer one: ${s} + ${d} = ${b}.`;
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [21, 59], [11, 39], false), b = s + d, why = `The red ${x} is the longer one: ${s} + ${d} = ${b}.`;
   return nq14(level, `The blue ${x} is ${L12(s, u)} long. The red ${x} is ${L12(d, u)} longer than the blue ${x}. How many ${pl12(u)} long is the red ${x}?`, b,
     [[Math.abs(s - d), `Longer than the blue ${x}: add to its length. ${why}`], [d, `${d} is how much longer, not the red ${x}. ${why}`], [b + 10, `Add the tens again. ${why}`]], `${b}. ${why}`, { pic: { kind: "barCmp", big: b, small: s, ask: "big", names: ["red", "blue"] } });
 }
 /** "The oak tree is 68 feet tall. The pine tree is 25 feet shorter than the oak tree. How many feet tall is the pine tree?" */
 function smallSub14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["cm", "ft", "m"] as U14[]), [A, B] = u === "cm" ? ["red tower", "blue tower"] : ["oak tree", "pine tree"], [a, d] = pr14(rnd, u === "m" ? 25 : 41, u === "m" ? 49 : 98, false, 11, 11, u === "m" ? 19 : 39), r = a - d;
+  const u = pick(rnd, sys(["cm", "m"], ["in", "ft"]) as U14[]), [A, B] = u === "cm" || u === "in" ? ["red tower", "blue tower"] : ["oak tree", "pine tree"], [a, d] = pr14(rnd, u === "m" ? 25 : 41, u === "m" ? 49 : 98, false, 11, 11, u === "m" ? 19 : 39), r = a - d;
   const why = `The ${B} is the shorter one: ${a} − ${d} = ${r}.`;
   return nq14(level, `The ${A} is ${L12(a, u)} tall. The ${B} is ${L12(d, u)} shorter than the ${A}. How many ${pl12(u)} tall is the ${B}?`, r,
     [[a + d, `Shorter than the ${A}: take away from its height. ${why}`], [d, `${d} is how much shorter, not the ${B}. ${why}`], [r + 10, `Subtract the tens too. ${why}`]], `${r}. ${why}`);
 }
 /** "The red ribbon is 19 centimeters shorter than the blue ribbon. The red ribbon is 46 centimeters long. How many centimeters long is the blue ribbon?" */
 function misBig14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [31, 69], [12, 29], true), b = s + d, why = `The red ${x} is shorter, so the blue one is longer: ${s} + ${d} = ${b}.`;
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [31, 69], [12, 29], true), b = s + d, why = `The red ${x} is shorter, so the blue one is longer: ${s} + ${d} = ${b}.`;
   return nq14(level, `The red ${x} is ${L12(d, u)} shorter than the blue ${x}. The red ${x} is ${L12(s, u)} long. How many ${pl12(u)} long is the blue ${x}?`, b,
     [[s - d, `"Shorter" is said of the red ${x}; the blue one is the longer. ${why}`], [d, `${d} is the difference. ${why}`], [b - 10, `The ones make a new ten. ${why}`], [b + 10, `Check the tens: 10 too many. ${why}`]], `${b}. ${why}`, { pic: { kind: "barCmp", big: b, small: s, ask: "big", names: ["blue", "red"] } });
 }
 /** "The red rope is 18 feet shorter than the blue rope. The red rope is 47 feet long. Which equation can you use to find the blue rope's length?" */
 function misEq14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [31, 69], [12, 29], true), sw = swap14(d);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]), [s, d] = ad14(rnd, [31, 69], [12, 29], true), sw = swap14(d);
   const right = rnd() < 0.5 ? `${s} + ${d} = ?` : `? − ${d} = ${s}`, why = `The blue ${x} is longer: ${s} + ${d} = ?, or ? − ${d} = ${s}.`;
   const w: [string, string][] = [[`${s} − ${d} = ?`, `The red ${x} is the shorter one, so the blue one is more than ${s}. ${why}`], [`? + ${d} = ${s}`, `That makes the blue ${x} the shorter one. ${why}`]];
   if (sw !== d && sw % 10 !== 0) w.push([`${s} + ${sw} = ?`, `The digits of ${d} were swapped. ${why}`]);
@@ -367,7 +369,7 @@ function misEq14(rnd: Rnd, level: Level): Question {
 }
 /** "The green hose is 36 feet long. The blue hose is 24 feet longer than the green hose. The red hose is 17 feet shorter than the blue hose. How many feet long is the red hose?" */
 function chain2_14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, LONG14[u]);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, LONG14[u]);
   return re9(() => {
     const g = int(rnd, 21, 49), d1 = int(rnd, 12, 39), b = g + d1, d2 = int(rnd, 11, 29), r = b - d2;
     if (b > 99 || r === g || r < 11 || [g, d1, d2].some((v) => v % 10 === 0)) return undefined;
@@ -379,11 +381,13 @@ function chain2_14(rnd: Rnd, level: Level): Question {
 /** "Kai is 23 inches shorter than Kai's dad. Kai is 49 inches tall. How many inches tall is Kai's dad?" */
 function dad14(rnd: Rnd, level: Level): Question {
   const N = pick(rnd, NAMES);
+  // Metric: in centimeters (a child of 121 to 139, a dad of 165 to 189); US: in inches
+  const U: U14 = isUS() ? "in" : "cm", [k0, k1, D0, D1] = isUS() ? [38, 55, 64, 76] : [121, 139, 165, 189];
   return re9(() => {
-    const k = int(rnd, 38, 55), D = int(rnd, 64, 76), d = D - k;
+    const k = int(rnd, k0, k1), D = int(rnd, D0, D1), d = D - k;
     if (k % 10 === 0 || d % 10 === 0 || (k % 10) + (d % 10) < 10) return undefined;
     const why = `${N} is the shorter one, so Dad is taller: ${k} + ${d} = ${D}.`;
-    return nq14(level, `${N} is ${L12(d, "in")} shorter than ${N}'s dad. ${N} is ${L12(k, "in")} tall. How many inches tall is ${N}'s dad?`, D,
+    return nq14(level, `${N} is ${L12(d, U)} shorter than ${N}'s dad. ${N} is ${L12(k, U)} tall. How many ${pl12(U)} tall is ${N}'s dad?`, D,
       [[k - d, `"Shorter" is said of ${N}; Dad is the taller one: add. ${why}`], [d, `${d} is the difference. ${why}`], [D - 10, `The ones make a new ten. ${why}`], [D + 10, `Check the tens: 10 too many. ${why}`]], `${D}. ${why}`);
   });
 }
@@ -392,31 +396,31 @@ function dad14(rnd: Rnd, level: Level): Question {
 const GROW14: Record<"in" | "cm" | "ft", string> = { in: "sunflower", cm: "bean plant", ft: "young tree" };
 /** "A bean plant was 34 centimeters tall. Now it is 57 centimeters tall. How many centimeters did it grow?" */
 function grewBy14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["in", "cm", "ft"] as const), [b, a] = pr14(rnd, 21, 98, false), d = b - a, why = `Growing added to the height: ${a} + ? = ${b}, so ${b} − ${a} = ${d}.`;
+  const u = pick(rnd, sys(["cm"], ["in", "ft"]) as ("in" | "cm" | "ft")[]), [b, a] = pr14(rnd, 21, 98, false), d = b - a, why = `Growing added to the height: ${a} + ? = ${b}, so ${b} − ${a} = ${d}.`;
   return nq14(level, `A ${GROW14[u]} was ${L12(a, u)} tall. Now it is ${L12(b, u)} tall. How many ${pl12(u)} did it grow?`, d,
     [[a + b, `The plant grew from ${a} to ${b}: subtract, do not add. ${why}`], [b, `${b} is the height now. ${why}`], [d + 10, `Subtract the tens too. ${why}`]], `${d}. ${why}`, { pic: { kind: "bar", parts: [a, d], ask: 1 } });
 }
 /** "A string was 86 inches long. Mei cut some off. Now it is 52 inches long. How many inches did Mei cut off?" */
 function cutSome14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES), [a, b] = pr14(rnd, 31, 98, false), d = a - b, why = `What was cut off and what is left make the first length: ${a} − ${b} = ${d}.`;
+  const u = pick(rnd, UNITS14()), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES), [a, b] = pr14(rnd, 31, 98, false), d = a - b, why = `What was cut off and what is left make the first length: ${a} − ${b} = ${d}.`;
   return nq14(level, `A ${x} was ${L12(a, u)} long. ${N} cut some off. Now it is ${L12(b, u)} long. How many ${pl12(u)} did ${N} cut off?`, d,
     [[a + b, `Cutting makes it shorter: subtract. ${why}`], [b, `${b} is what is left. ${why}`], [d + 10, `Subtract the tens too. ${why}`]], `${d}. ${why}`);
 }
 /** "Ana cut 26 centimeters off a ribbon. Now the ribbon is 39 centimeters long. How many centimeters long was the ribbon at first?" */
 function startTake14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES), [r, d] = ad14(rnd, [21, 69], [12, 39], true), f = r + d, why = `Put the piece back: ${r} + ${d} = ${f}. Check: ${f} − ${d} = ${r}.`;
+  const u = pick(rnd, UNITS14()), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES), [r, d] = ad14(rnd, [21, 69], [12, 39], true), f = r + d, why = `Put the piece back: ${r} + ${d} = ${f}. Check: ${f} − ${d} = ${r}.`;
   return nq14(level, `${N} cut ${L12(d, u)} off a ${x}. Now the ${x} is ${L12(r, u)} long. How many ${pl12(u)} long was the ${x} at first?`, f,
     [[r - d, `The ${x} was longer at first: add the piece back. ${why}`], [d, `${d} is the piece cut off. ${why}`], [f - 10, `The ones make a new ten. ${why}`], [f + 10, `Check the tens: 10 too many. ${why}`]], `${f}. ${why}`);
 }
 /** "Workers made a fence 27 feet longer. Now it is 83 feet long. How many feet long was the fence before?" */
 function startAdd14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["ft", "yd", "m"] as U14[]), x = pick(rnd, ["fence", "path"]), [R, k] = pr14(rnd, 51, 98, true, 11, 12, 39), f = R - k, why = `Take away the part that was added: ${R} − ${k} = ${f}. Check: ${f} + ${k} = ${R}.`;
+  const u = pick(rnd, sys(["m"], ["ft", "yd"]) as U14[]), x = pick(rnd, ["fence", "path"]), [R, k] = pr14(rnd, 51, 98, true, 11, 12, 39), f = R - k, why = `Take away the part that was added: ${R} − ${k} = ${f}. Check: ${f} + ${k} = ${R}.`;
   return nq14(level, `Workers made a ${x} ${L12(k, u)} longer. Now it is ${L12(R, u)} long. How many ${pl12(u)} long was the ${x} before?`, f,
     [[R + k, `The ${x} was shorter before: subtract what was added. ${why}`], [k, `${k} is the part added. ${why}`], [absDig10(R, k), `Each smaller digit was taken from the bigger one. Break a ten first. ${why}`], [f + 10, `Check the tens: 10 too many. ${why}`]], `${f}. ${why}`);
 }
 /** "A rope was 90 centimeters long. Kai cut off 25 centimeters, then cut off some more. Now it is 38 centimeters long. How many centimeters did Kai cut off the second time?" */
 function twoCut14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, UNITS14), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, ST14[u]), N = pick(rnd, NAMES);
   return re9(() => {
     const a = int(rnd, 71, 98), p = int(rnd, 12, 29), r = int(rnd, 15, 45), s = a - p - r;
     if (s < 11 || [a, p, r].some((v) => v % 10 === 0)) return undefined;
@@ -427,7 +431,7 @@ function twoCut14(rnd: Rnd, level: Level): Question {
 }
 /** "Sam cut 15 inches off a ribbon, then tied on 28 inches. Now the ribbon is 70 inches long. How many inches long was the ribbon at first?" */
 function startTwo14(rnd: Rnd, level: Level): Question {
-  const u = pick(rnd, ["in", "cm", "ft", "m"] as U14[]), x = pick(rnd, u === "in" || u === "cm" ? ["ribbon", "string"] : ["rope"]), N = pick(rnd, NAMES);
+  const u = pick(rnd, UNITS14()), x = pick(rnd, u === "in" || u === "cm" ? ["ribbon", "string"] : ["rope"]), N = pick(rnd, NAMES);
   return re9(() => {
     const r = int(rnd, 51, 98), q = int(rnd, 12, 29), p = int(rnd, 12, 29), m = r - q, f = m + p;
     if (m < 21 || f > 99 || [r, q, p].some((v) => v % 10 === 0) || p === q) return undefined;
@@ -500,6 +504,8 @@ function tapeR14(rnd: Rnd, level: Level, u: "in" | "cm", brk: boolean): Question
     return nq14(level, `How many ${pl12(u)} long is the ribbon? Use the measuring tape.`, n, [[b, `${b} is the end mark; the ribbon does not start at 0. ${why}`], [a, `${a} is the start mark. ${why}`], [n + 1, `Count the spaces, not the marks. ${why}`], ...(brk ? [[absDig10(b, a), `Each smaller digit was taken from the bigger one. ${why}`] as [number, string]] : [])], `${n}. ${why}`, { pic: tape14(u, [{ t: "ribbon", from: a, len: n }]) });
   });
 }
+/** The tape's unit in the version being made. */
+const TU = (): "in" | "cm" => (isUS() ? "in" : "cm");
 const LEN14: Record<Exclude<LT14, "ribbon">, [number, number]> = { chopstick: [21, 24], paintbrush: [17, 22], pencil: [14, 18] };
 /** "How many centimeters longer is the ribbon than the chopstick?" (both on the tape). */
 function tapeTwo14(rnd: Rnd, level: Level): Question {
@@ -509,7 +515,7 @@ function tapeTwo14(rnd: Rnd, level: Level): Question {
     if (Math.max(a + la, c + lb) - tn14(Math.min(a, c)) > 40 || a % 10 === 0 || c % 10 === 0 || a + la === c + lb) return undefined;
     const why = `The ribbon: ${a + la} − ${a} = ${la}. The ${t}: ${c + lb} − ${c} = ${lb}. Then ${la} − ${lb} = ${d}.`;
     const ends = Math.abs(a + la - (c + lb));
-    return nq14(level, `How many centimeters longer is the ribbon than the ${t}?`, d, [[ends, `That compares where they end; they start at different marks. ${why}`], [la, `${la} is the ribbon's length. ${why}`], [la + lb, `Compare: subtract the lengths. ${why}`], [d + 1, `Count the spaces, not the marks. ${why}`]], `${d}. ${why}`, { pic: tape14("cm", [{ t: "ribbon", from: a, len: la }, { t, from: c, len: lb }]) });
+    return nq14(level, `How many ${pl12(TU())} longer is the ribbon than the ${t}?`, d, [[ends, `That compares where they end; they start at different marks. ${why}`], [la, `${la} is the ribbon's length. ${why}`], [la + lb, `Compare: subtract the lengths. ${why}`], [d + 1, `Count the spaces, not the marks. ${why}`]], `${d}. ${why}`, { pic: tape14(TU(), [{ t: "ribbon", from: a, len: la }, { t, from: c, len: lb }]) });
   });
 }
 /** "The two ribbons lie end to end on the tape. How many centimeters long are they together?" */
@@ -518,23 +524,24 @@ function endToEnd14(rnd: Rnd, level: Level): Question {
     const a = int(rnd, 12, 39), p = int(rnd, 11, 25), q = int(rnd, 11, 25), b = a + p, c = b + q, s = p + q;
     if (c - tn14(a) > 40 || a % 10 === 0 || b % 10 === 0 || c % 10 === 0 || c % 10 >= a % 10) return undefined;
     const why = `From the start of the first ribbon to the end of the second: ${c} − ${a} = ${s}. Check: ${p} + ${q} = ${s}.`;
-    return nq14(level, "The two ribbons lie end to end on the measuring tape. How many centimeters long are they together?", s, [[c, `${c} is the end mark; they start at ${a}. ${why}`], [p, `That is one ribbon only. ${why}`], [q, `That is one ribbon only. ${why}`], [absDig10(c, a), `Each smaller digit was taken from the bigger one. ${why}`], [s + 10, `Check the tens: 10 too many. ${why}`]], `${s}. ${why}`,
-      { pic: tape14("cm", [{ t: "ribbon", from: a, len: p }, { t: "ribbon", from: b, len: q }]) });
+    return nq14(level, `The two ribbons lie end to end on the measuring tape. How many ${pl12(TU())} long are they together?`, s, [[c, `${c} is the end mark; they start at ${a}. ${why}`], [p, `That is one ribbon only. ${why}`], [q, `That is one ribbon only. ${why}`], [absDig10(c, a), `Each smaller digit was taken from the bigger one. ${why}`], [s + 10, `Check the tens: 10 too many. ${why}`]], `${s}. ${why}`,
+      { pic: tape14(TU(), [{ t: "ribbon", from: a, len: p }, { t: "ribbon", from: b, len: q }]) });
   });
 }
 /** "How many more centimeters of ribbon would make 1 meter?" (the ribbon on the tape; 100 centimeters in a meter). */
 function toMeter14(rnd: Rnd, level: Level): Question {
   return re9(() => {
-    const a = int(rnd, 12, 39), n = int(rnd, 21, 39), b = a + n, r = 100 - n;
-    if (a % 10 === 0 || b % 10 === 0 || b - tn14(a) > 40) return undefined;
-    const why = `The ribbon: ${b} − ${a} = ${n}. A meter is 100 centimeters: ${n} + ${r} = 100.`;
-    return nq14(level, "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?", r, [[100 - b, `The ribbon starts at ${a}, not 0: find its length first. ${why}`], [n, `${n} is the ribbon's length. ${why}`], [r + 10, `Check the tens: 10 too many. ${why}`], [r - 10, `Check the tens: 10 too few. ${why}`]], `${r}. ${why}`, { pic: tape14("cm", [{ t: "ribbon", from: a, len: n }]) });
+    // US: 1 yard is 36 inches (a shorter ribbon); Metric: 1 meter is 100 centimeters
+    const us = isUS(), T = us ? 36 : 100, a = us ? int(rnd, 12, 29) : int(rnd, 12, 39), n = us ? int(rnd, 12, 24) : int(rnd, 21, 39), b = a + n, r = T - n;
+    if (a % 10 === 0 || b % 10 === 0 || b - tn14(a) > 40 || a === n) return undefined;
+    const why = us ? `The ribbon: ${b} − ${a} = ${n}. A yard is 36 inches: ${n} + ${r} = 36.` : `The ribbon: ${b} − ${a} = ${n}. A meter is 100 centimeters: ${n} + ${r} = 100.`;
+    return nq14(level, us ? "1 yard is 36 inches. How many more inches of ribbon would make 1 yard?" : "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?", r, [[us ? T - a : 100 - b, `The ribbon starts at ${a}, not 0: find its length first. ${why}`], [n, `${n} is the ribbon's length. ${why}`], [r + 10, `Check the tens: 10 too many. ${why}`], [r - 10, `Check the tens: 10 too few. ${why}`]], `${r}. ${why}`, { pic: tape14(TU(), [{ t: "ribbon", from: a, len: n }]) });
   });
 }
 
 const T14 = {
   // 14-1
-  longerShorter: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => shorter14(r, l, pick(r, UNITS14), 31, 69, false, true), taller14, whichTwo14, (r: Rnd, l: Level) => shorter14(r, l, pick(r, UNITS14), 51, 98, true, false), bothDiff14, chain14][i](rnd, level)),
+  longerShorter: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => shorter14(r, l, pick(r, UNITS14()), 31, 69, false, true), taller14, whichTwo14, (r: Rnd, l: Level) => shorter14(r, l, pick(r, UNITS14()), 51, 98, true, false), bothDiff14, chain14][i](rnd, level)),
   customary: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => join14(r, l, ["in", "ft", "yd"]), (r: Rnd, l: Level) => apart14(r, l, ["in", "ft", "yd"]), (r: Rnd, l: Level) => three14(r, l, ["in", "ft", "yd"]), (r: Rnd, l: Level) => eqStory14(r, l, ["in", "ft", "yd"]),
     (r: Rnd, l: Level) => buyUse14(r, l, ["in", "ft", "yd"]), (r: Rnd, l: Level) => third14(r, l, ["in", "ft", "yd"])][i](rnd, level)),
   metric: (rnd: Rnd): Question[] => (rnd(), six((i, level) => [(r: Rnd, l: Level) => join14(r, l, ["cm", "m"]), (r: Rnd, l: Level) => apart14(r, l, ["cm", "m"]), (r: Rnd, l: Level) => three14(r, l, ["cm", "m"]), (r: Rnd, l: Level) => eqStory14(r, l, ["cm", "m"]),
@@ -549,7 +556,7 @@ const T14 = {
   // 14-4
   lines: (rnd: Rnd): Question[] => six((i, level) => [addL14, subL14, missJ14, eqL14, diffL14, subBrk14][i](rnd, level)),
   // 14-5 (created)
-  tools: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => tapeR14(r, l, "cm", false), (r: Rnd, l: Level) => tapeR14(r, l, "in", false), (r: Rnd, l: Level) => tapeR14(r, l, "cm", true), tapeTwo14, endToEnd14, toMeter14][i](rnd, level)),
+  tools: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => tapeR14(r, l, TU(), false), (r: Rnd, l: Level) => tapeR14(r, l, TU(), false), (r: Rnd, l: Level) => tapeR14(r, l, TU(), true), tapeTwo14, endToEnd14, toMeter14][i](rnd, level)),
 };
 
 const CMP14I: IntroPart = { heading: "How much longer or shorter", text: "Compare lengths in the same unit. How much longer or shorter: take the shorter length from the longer one, or count on from the shorter to the longer. Taller and shorter heights work the same way. The answer is the difference, not one of the lengths. With four things, compare two at a time. Two steps: first find the length you need (two pieces together, or a length that is some units shorter), then compare." };
@@ -569,22 +576,27 @@ const T14I = {
   periRect: [PERI14I, ex("A rectangle 31 meters long and 27 meters wide: 31 and 27 make 58, twice is 116, so **its perimeter is 116 meters**.")],
   perimeter: [PSHAPE14I, ex("A pentagon with sides of 25, 25, 32, 40 and 32 centimeters: 50, then 82, 122, 154, so **its perimeter is 154 centimeters**.")],
   periStories: [PSTORY14I, ex("A pool 40 meters long and 25 meters wide: 65 for two sides, 130 all around, so **130 meters of rope go around it**.")],
-  compare: [UNK14I, ex("A rope is 35 feet shorter than a wire. The rope is 108 feet, so the wire is longer: **108 and 35 make 143 feet**.")],
+  compare: [UNK14I, ex("A rope is 35 meters shorter than a wire. The rope is 108 meters, so the wire is longer: **108 and 35 make 143 meters**.")],
   addSub: [CHG14I, ex("Kai cut 45 centimeters off a scarf, and 120 centimeters are left. Put the piece back: **the scarf was 165 centimeters at first**.")],
   lines: [NL14I, ex("To add 125 and 26: from 125 jump 20 to 145, then 6 to **151**. To take 26 from 151, jump back 20 to 131, 1 to 130, 5 to **125**.")],
   tools: [TAPE14I, ex("A scarf lies from the 112 mark to the 147 mark: count on 8 to 120, then 27 to 147, so **the scarf is 35 centimeters long**.")],
 };
 
 /** The chapters of Topic 14, in course order. */
+/** 14.1.2 (inches, feet, yards) and 14.1.3 (centimeters, meters): each one's other version is the other chapter. */
+const twin14 = (id: string, own: "customary" | "metric", other: "customary" | "metric", metric: boolean): GkChapter => {
+  const [m, u] = metric ? [own, other] : [other, own];
+  return { ...C(id, T14I[m], T14[m]), us: { intro: T14I[u], quiz: C(id, T14I[u], T14[u]).quiz } };
+};
 export const CHAPTERS: GkChapter[] = [
-  C("14.1.1", T14I.longerShorter, T14.longerShorter),
-  C("14.1.2", T14I.customary, T14.customary),
-  C("14.1.3", T14I.metric, T14.metric),
-  C("14.1.4", T14I.periRect, T14.periRect),
-  C("14.1.5", T14I.perimeter, T14.perimeter),
-  C("14.1.6", T14I.periStories, T14.periStories),
-  C("14.2.1", T14I.compare, T14.compare),
-  C("14.3.1", T14I.addSub, T14.addSub),
-  C("14.4.1", T14I.lines, T14.lines),
-  C("14.5.1", T14I.tools, T14.tools),
+  both(C("14.1.1", T14I.longerShorter, T14.longerShorter)),
+  twin14("14.1.2", "customary", "metric", false),
+  twin14("14.1.3", "metric", "customary", true),
+  both(C("14.1.4", T14I.periRect, T14.periRect)),
+  both(C("14.1.5", T14I.perimeter, T14.perimeter)),
+  both(C("14.1.6", T14I.periStories, T14.periStories)),
+  both(C("14.2.1", T14I.compare, T14.compare)),
+  both(C("14.3.1", T14I.addSub, T14.addSub)),
+  both(C("14.4.1", T14I.lines, T14.lines)),
+  both(C("14.5.1", T14I.tools, T14.tools)),
 ];
