@@ -11,6 +11,7 @@ import type { CountPic, Share, Thing } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, many, NAMES, NOUN, type Opt, pick, pickOne, type Rnd, shuffled, six, W } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
+import { both } from "../both";
 import { C, cut13, M, nq9, num9, type P13, pickShare13, re9, sect13, sh13, shareP13, strips13, way13 } from "./shared";
 
 /** Things on trays: one picture each, and the stories' groups. */
@@ -721,7 +722,7 @@ export const CHAPTERS: GkChapter[] = [
   C("16.4.3", T16I.sep, T16.sep),
   C("16.5.1", T16I.addNo, T16.addNo),
   C("16.6.1", T16I.addR, T16.addR),
-  C("16.7.1", T16I.subNo, T16.subNo),
+  both(C("16.7.1", T16I.subNo, T16.subNo)),
   C("16.8.1", T16I.subR, T16.subR),
   C("16.9.1", T16I.parts, T16.parts),
   C("16.9.2", T16I.unit, T16.unit),

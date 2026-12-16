@@ -1464,7 +1464,7 @@ function checkT16(q: Question, id: string): boolean | null {
   }
   if ((m = /^A shop has (\d+) red (\w+) and (\d+) blue \2\. Then it gets (\d+) more \2\. How many \2 does the shop have now\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a + b + c); }
   if ((m = /^A school has (\d+) (\w+)\. It gives away (\d+) \2, then (\d+) more \2\. How many \2 are left\?$/.exec(Q))) { const [a, b, c] = [1, 3, 4].map((i) => N(m![i])); return is(a - b - c); }
-  if ((m = /^One hill is (\d+) meters high and another hill is (\d+) meters high\. How many meters higher is the first hill\?$/.exec(Q))) return is(N(m[1]) - N(m[2]));
+  if ((m = /^One hill is (\d+) (meters|feet) high and another hill is (\d+) \2 high\. How many \2 higher is the first hill\?$/.exec(Q))) return is(N(m[1]) - N(m[3]));
   // ---- 16-9 and 16-10: equal parts and fractions ----
   if (Q === "Into how many equal parts is this shape cut?") { const s = shOf(); expect(eq13(s)).toBe(true); return is(s.parts.length); }
   if (Q === "This shape is cut into equal parts. What are the parts called?") { const s = shOf(); expect(eq13(s)).toBe(true); return exactlyOne((o) => o === NAME16[s.parts.length]); }
