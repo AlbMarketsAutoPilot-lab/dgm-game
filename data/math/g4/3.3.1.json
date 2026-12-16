@@ -1,0 +1,154 @@
+{
+  "id": "g4-3.3.1",
+  "number": "3.3.1",
+  "name": "Multiply 1-digit numbers by 2-digit or 3-digit numbers using partial products",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial products",
+      "text": "Split the greater factor by place value, multiply each part by the one-digit factor, then add these partial products. A part keeps its zeros: 4 tens times 6 is 24 tens, 240. To find a missing factor, divide each partial product by the one-digit factor and put the parts back together."
+    },
+    {
+      "heading": "Example",
+      "text": "8 × 5,926 = (8 × 5,000) + (8 × 900) + (8 × 20) + (8 × 6) = 40,000 + 7,200 + 160 + 48 = 47,408. If 3 × ___ = 15,000 + 2,100 + 270, the parts are 5,000, 700 and 90: 5,790."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use partial products to find 7 × 57.",
+          "answer": "399",
+          "wrong": [
+            {
+              "option": "350",
+              "text": "The 7 part was left out. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "359",
+              "text": "The regrouped digits were not added to the next place. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "357",
+              "text": "Every place must be multiplied by 7, not only the 50. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            }
+          ],
+          "right": "399. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "9 × 97 = (9 × 90) + (9 × 7) = ___ + 63. What number goes in the blank?",
+          "answer": "810",
+          "wrong": [
+            {
+              "option": "8,100",
+              "text": "That has one zero too many. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "873",
+              "text": "That is the whole product; the blank is one part. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "820",
+              "text": "That is 10 too much. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            }
+          ],
+          "right": "810. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 × 748 = (7 × 700) + (7 × 40) + (7 × 8) = 4,900 + ___ + 56. What number goes in the blank?",
+          "answer": "280",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 must be multiplied by 7. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            },
+            {
+              "option": "2,800",
+              "text": "That has one zero too many. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            },
+            {
+              "option": "5,236",
+              "text": "That is the whole product; the blank is one part. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            }
+          ],
+          "right": "280. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which partial products give 9 × 539?",
+          "answer": "4,500 + 270 + 81",
+          "wrong": [
+            {
+              "option": "4,500 + 27 + 81",
+              "text": "The 30 part was multiplied as 3: its zero is missing. 9 × 500 = 4,500, 9 × 30 = 270, 9 × 9 = 81; 4,500 + 270 + 81 = 4,851."
+            },
+            {
+              "option": "4,500 + 270 + 9",
+              "text": "The 9 must be multiplied by 9 too. 9 × 500 = 4,500, 9 × 30 = 270, 9 × 9 = 81; 4,500 + 270 + 81 = 4,851."
+            },
+            {
+              "option": "45 + 27 + 81",
+              "text": "Every part keeps its zeros: 500, not 5. 9 × 500 = 4,500, 9 × 30 = 270, 9 × 9 = 81; 4,500 + 270 + 81 = 4,851."
+            }
+          ],
+          "right": "4,500 + 270 + 81. 9 × 500 = 4,500, 9 × 30 = 270, 9 × 9 = 81; 4,500 + 270 + 81 = 4,851."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use partial products to find 4 × 239.",
+          "answer": "956",
+          "wrong": [
+            {
+              "option": "920",
+              "text": "The 9 part was left out. 4 × 200 = 800, 4 × 30 = 120, 4 × 9 = 36; 800 + 120 + 36 = 956."
+            },
+            {
+              "option": "1,646",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 4 × 200 = 800, 4 × 30 = 120, 4 × 9 = 36; 800 + 120 + 36 = 956."
+            },
+            {
+              "option": "957",
+              "text": "That is 1 too much. 4 × 200 = 800, 4 × 30 = 120, 4 × 9 = 36; 800 + 120 + 36 = 956."
+            }
+          ],
+          "right": "956. 4 × 200 = 800, 4 × 30 = 120, 4 × 9 = 36; 800 + 120 + 36 = 956.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 × ___ = 2,400 + 300 + 30. What number goes in the blank?",
+          "answer": "455",
+          "wrong": [
+            {
+              "option": "233",
+              "text": "Divide each part by 6, do not just take its first digit. Each part is 6 times a place: 2,400 = 6 × 400, 300 = 6 × 50, 30 = 6 × 5. The blank is 400 + 50 + 5 = 455."
+            },
+            {
+              "option": "445",
+              "text": "That is 10 too little. Each part is 6 times a place: 2,400 = 6 × 400, 300 = 6 × 50, 30 = 6 × 5. The blank is 400 + 50 + 5 = 455."
+            },
+            {
+              "option": "435",
+              "text": "That is 20 too little. Each part is 6 times a place: 2,400 = 6 × 400, 300 = 6 × 50, 30 = 6 × 5. The blank is 400 + 50 + 5 = 455."
+            }
+          ],
+          "right": "455. Each part is 6 times a place: 2,400 = 6 × 400, 300 = 6 × 50, 30 = 6 × 5. The blank is 400 + 50 + 5 = 455.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

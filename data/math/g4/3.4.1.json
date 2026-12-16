@@ -1,0 +1,210 @@
+{
+  "id": "g4-3.4.1",
+  "number": "3.4.1",
+  "name": "Multiply 1-digit numbers by 2-digit or 3-digit numbers: pick the model that matches",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models",
+      "text": "An area model is a rectangle for a product. The one-digit factor goes on the side. The other factor is split by place value along the top, each part with its zeros: 572 is 500, 70 and 2. Each part holds its top times the side, and the parts together make the whole product. The side is the number that times a top gives the part inside it."
+    },
+    {
+      "heading": "Example",
+      "text": "An area model with 8 on the side and 3,000, 600 and 50 on top shows 8 × 3,650. Its parts are 24,000, 4,800 and 400."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An area model for 7 × 57 splits 57 by place value. Which numbers go on top?",
+          "answer": "50 and 7",
+          "wrong": [
+            {
+              "option": "5 and 7",
+              "text": "Those are the digits; each part keeps its zeros. 57 = 50 + 7: each part is a digit with its place's zeros."
+            },
+            {
+              "option": "500 and 7",
+              "text": "The first part is 50, not 500. 57 = 50 + 7: each part is a digit with its place's zeros."
+            },
+            {
+              "option": "50 and 70",
+              "text": "The last part is 7 ones. 57 = 50 + 7: each part is a digit with its place's zeros."
+            }
+          ],
+          "right": "50 and 7. 57 = 50 + 7: each part is a digit with its place's zeros."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication does this area model show?",
+          "answer": "9 × 97",
+          "wrong": [
+            {
+              "option": "9 + 97",
+              "text": "An area model shows a product; multiply. The side is 9 and the parts on top are 90 and 7, together 97: 9 × 97."
+            },
+            {
+              "option": "9 × 79",
+              "text": "The digits are in the wrong order. The side is 9 and the parts on top are 90 and 7, together 97: 9 × 97."
+            },
+            {
+              "option": "9 × 16",
+              "text": "The first part is 90, not 9. The side is 9 and the parts on top are 90 and 7, together 97: 9 × 97."
+            }
+          ],
+          "right": "9 × 97. The side is 9 and the parts on top are 90 and 7, together 97: 9 × 97.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              90,
+              7
+            ],
+            "side": 9,
+            "show": [
+              810,
+              63
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An area model for 4 × 651 splits 651 by place value. Which numbers go on top?",
+          "answer": "600, 50 and 1",
+          "wrong": [
+            {
+              "option": "6, 5 and 1",
+              "text": "Those are the digits; each part keeps its zeros. 651 = 600 + 50 + 1: each part is a digit with its place's zeros."
+            },
+            {
+              "option": "6,000, 50 and 1",
+              "text": "The first part is 600, not 6,000. 651 = 600 + 50 + 1: each part is a digit with its place's zeros."
+            },
+            {
+              "option": "600, 50 and 10",
+              "text": "The last part is 1 ones. 651 = 600 + 50 + 1: each part is a digit with its place's zeros."
+            }
+          ],
+          "right": "600, 50 and 1. 651 = 600 + 50 + 1: each part is a digit with its place's zeros."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum matches this area model?",
+          "answer": "3,200 + 640 + 24",
+          "wrong": [
+            {
+              "option": "320 + 640 + 24",
+              "text": "8 × 400 is 3,200: its zeros were lost. Each part is 8 times its top: 8 × 400 = 3,200, 8 × 80 = 640, 8 × 3 = 24."
+            },
+            {
+              "option": "32 + 64 + 24",
+              "text": "Each part keeps the zeros of its top. Each part is 8 times its top: 8 × 400 = 3,200, 8 × 80 = 640, 8 × 3 = 24."
+            },
+            {
+              "option": "400 + 80 + 3 + 8",
+              "text": "Multiply each part by 8; do not add 8. Each part is 8 times its top: 8 × 400 = 3,200, 8 × 80 = 640, 8 × 3 = 24."
+            }
+          ],
+          "right": "3,200 + 640 + 24. Each part is 8 times its top: 8 × 400 = 3,200, 8 × 80 = 640, 8 × 3 = 24.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              400,
+              80,
+              3
+            ],
+            "side": 8,
+            "show": [
+              3200,
+              640,
+              24
+            ],
+            "wide": true,
+            "blank": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which multiplication does this area model show?",
+          "answer": "9 × 539",
+          "wrong": [
+            {
+              "option": "9 + 539",
+              "text": "An area model shows a product; multiply. The side is 9 and the parts on top are 500, 30 and 9, together 539: 9 × 539."
+            },
+            {
+              "option": "9 × 935",
+              "text": "The digits are in the wrong order. The side is 9 and the parts on top are 500, 30 and 9, together 539: 9 × 539."
+            },
+            {
+              "option": "9 × 89",
+              "text": "The first part is 500, not 50. The side is 9 and the parts on top are 500, 30 and 9, together 539: 9 × 539."
+            }
+          ],
+          "right": "9 × 539. The side is 9 and the parts on top are 500, 30 and 9, together 539: 9 × 539.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              500,
+              30,
+              9
+            ],
+            "side": 9,
+            "show": [
+              4500,
+              270,
+              81
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This area model shows a number times 463. What number goes where the question mark is?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. 3 × 400 = 1,200: each part is 3 times its top, so the side is 3."
+            },
+            {
+              "option": "9",
+              "text": "9 is a part's product. 3 × 400 = 1,200: each part is 3 times its top, so the side is 3."
+            },
+            {
+              "option": "30",
+              "text": "30 × 400 would be 12,000. 3 × 400 = 1,200: each part is 3 times its top, so the side is 3."
+            }
+          ],
+          "right": "3. 3 × 400 = 1,200: each part is 3 times its top, so the side is 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              400,
+              60,
+              3
+            ],
+            "side": 3,
+            "show": [
+              1200,
+              180,
+              9
+            ],
+            "wide": true,
+            "askSide": true
+          }
+        }
+      ]
+    }
+  ]
+}

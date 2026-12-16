@@ -135,7 +135,7 @@ export type CountPic =
   | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
-  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[] }
+  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
@@ -861,7 +861,7 @@ export function countPic(p: CountPic): string {
     case "dial": return dial(p.max, p.step, p.lab, p.v, p.unit);
     case "lines": return lines(p.figs, p.rt);
     case "turn": return turn(p.n, p.k);
-    case "amodel": return amodel(p.top, p.side, p.show);
+    case "amodel": return amodel(p.top, p.side, p.show, p);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);

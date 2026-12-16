@@ -1,0 +1,154 @@
+{
+  "id": "g4-3.7.1",
+  "number": "3.7.1",
+  "name": "Multiply 1-digit numbers by numbers with 2, 3, or 4 digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose a strategy",
+      "text": "Pick the way that fits the numbers. Near a whole ten, hundred or thousand, use compensation: multiply the round number, then take away the extra groups. Otherwise split by place value with partial products or expanded form, or use the standard way with regrouping. Every way gives the same product."
+    },
+    {
+      "heading": "Example",
+      "text": "Nine times two thousand nine hundred ninety-nine: nine times three thousand, twenty-seven thousand, minus nine: 26,991. 3 × 7,126 with partial products: 21,000 + 300 + 60 + 18 = 21,378."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 7 × 57?",
+          "answer": "399",
+          "wrong": [
+            {
+              "option": "359",
+              "text": "The regrouped digits were not added to the next place. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "639",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "400",
+              "text": "That is 1 too much. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            }
+          ],
+          "right": "399. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is equal to 9 × 97?",
+          "answer": "(9 × 100) − (9 × 3)",
+          "wrong": [
+            {
+              "option": "(9 × 100) − 3",
+              "text": "9 groups of 3 must be taken away. (9 × 100) − (9 × 3) = 873, the same as 9 × 97. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "(9 × 100) + (9 × 3)",
+              "text": "97 is less than 100: take away. (9 × 100) − (9 × 3) = 873, the same as 9 × 97. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "(9 × 90) + 7",
+              "text": "The 7 must be multiplied by 9 too. (9 × 100) − (9 × 3) = 873, the same as 9 × 97. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            }
+          ],
+          "right": "(9 × 100) − (9 × 3). (9 × 100) − (9 × 3) = 873, the same as 9 × 97. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 7 × 748?",
+          "answer": "5,236",
+          "wrong": [
+            {
+              "option": "4,986",
+              "text": "The regrouped digits were not added to the next place. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            },
+            {
+              "option": "4,948",
+              "text": "Every place must be multiplied by 7, not only the 700. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            },
+            {
+              "option": "755",
+              "text": "That adds 7; multiply instead. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236."
+            }
+          ],
+          "right": "5,236. 7 × 700 = 4,900, 7 × 40 = 280, 7 × 8 = 56; 4,900 + 280 + 56 = 5,236.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana finds 5 × 497 as 5 × 500 − 5 × 3. What is 5 × 497?",
+          "answer": "2,485",
+          "wrong": [
+            {
+              "option": "2,497",
+              "text": "Take away 5 × 3 = 15, not 3. 5 × 500 = 2,500, but each of the 5 groups is 3 too big (497 is 3 less than 500): take away 5 × 3 = 15. 2,500 − 15 = 2,485."
+            },
+            {
+              "option": "2,515",
+              "text": "497 is less than 500: take away. 5 × 500 = 2,500, but each of the 5 groups is 3 too big (497 is 3 less than 500): take away 5 × 3 = 15. 2,500 − 15 = 2,485."
+            },
+            {
+              "option": "2,500",
+              "text": "Now take away 15. 5 × 500 = 2,500, but each of the 5 groups is 3 too big (497 is 3 less than 500): take away 5 × 3 = 15. 2,500 − 15 = 2,485."
+            }
+          ],
+          "right": "2,485. 5 × 500 = 2,500, but each of the 5 groups is 3 too big (497 is 3 less than 500): take away 5 × 3 = 15. 2,500 − 15 = 2,485.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 4 × 4,551?",
+          "answer": "18,204",
+          "wrong": [
+            {
+              "option": "16,004",
+              "text": "The regrouped digits were not added to the next place. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            },
+            {
+              "option": "16,551",
+              "text": "Every place must be multiplied by 4, not only the 4,000. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            },
+            {
+              "option": "4,555",
+              "text": "That adds 4; multiply instead. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            }
+          ],
+          "right": "18,204. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei finds 8 × 2,999 as 8 × 3,000 − 8 × 1. What is 8 × 2,999?",
+          "answer": "23,992",
+          "wrong": [
+            {
+              "option": "23,984",
+              "text": "That is 8 too little. 8 × 3,000 = 24,000, but each of the 8 groups is 1 too big (2,999 is 1 less than 3,000): take away 8 × 1 = 8. 24,000 − 8 = 23,992."
+            },
+            {
+              "option": "23,976",
+              "text": "That is 16 too little. 8 × 3,000 = 24,000, but each of the 8 groups is 1 too big (2,999 is 1 less than 3,000): take away 8 × 1 = 8. 24,000 − 8 = 23,992."
+            },
+            {
+              "option": "23,999",
+              "text": "Take away 8 × 1 = 8, not 1. 8 × 3,000 = 24,000, but each of the 8 groups is 1 too big (2,999 is 1 less than 3,000): take away 8 × 1 = 8. 24,000 − 8 = 23,992."
+            }
+          ],
+          "right": "23,992. 8 × 3,000 = 24,000, but each of the 8 groups is 1 too big (2,999 is 1 less than 3,000): take away 8 × 1 = 8. 24,000 − 8 = 23,992.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

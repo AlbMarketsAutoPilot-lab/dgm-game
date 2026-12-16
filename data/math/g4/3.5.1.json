@@ -1,0 +1,258 @@
+{
+  "id": "g4-3.5.1",
+  "number": "3.5.1",
+  "name": "Multiply 1-digit by 4-digit numbers using area models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models with four-digit numbers",
+      "text": "Split the four-digit factor into thousands, hundreds, tens and ones: four parts on top. Each part holds its top times the side. Add the four parts for the product. A missing part is its top times the side, or the whole minus the other parts; a missing top is the number that times the side gives the part."
+    },
+    {
+      "heading": "Example",
+      "text": "Side 7 and tops 6,000, 500, 80 and 9: the parts are 42,000, 3,500, 560 and 63; the whole is 46,123."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 7 × 5,747. What product goes in the part with the question mark?",
+          "answer": "280",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "A zero is missing: 40 has 1 zero. The part is 40 wide and 7 tall: 7 × 40 = 280."
+            },
+            {
+              "option": "47",
+              "text": "That adds 7; multiply. The part is 40 wide and 7 tall: 7 × 40 = 280."
+            },
+            {
+              "option": "2,800",
+              "text": "That is one zero too many. The part is 40 wide and 7 tall: 7 × 40 = 280."
+            }
+          ],
+          "right": "280. The part is 40 wide and 7 tall: 7 × 40 = 280.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              5000,
+              700,
+              40,
+              7
+            ],
+            "side": 7,
+            "show": [
+              35000,
+              4900,
+              null,
+              49
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 9 × 3,529? Add the parts of the area model.",
+          "answer": "31,761",
+          "wrong": [
+            {
+              "option": "41,761",
+              "text": "That is 10,000 too much. 27,000 + 4,500 + 180 + 81 = 31,761."
+            },
+            {
+              "option": "31,861",
+              "text": "That is 100 too much. 27,000 + 4,500 + 180 + 81 = 31,761."
+            },
+            {
+              "option": "31,961",
+              "text": "That is 200 too much. 27,000 + 4,500 + 180 + 81 = 31,761."
+            }
+          ],
+          "right": "31,761. 27,000 + 4,500 + 180 + 81 = 31,761.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              3000,
+              500,
+              20,
+              9
+            ],
+            "side": 9,
+            "show": [
+              27000,
+              4500,
+              180,
+              81
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum matches this area model?",
+          "answer": "49,000 + 2,800 + 560 + 42",
+          "wrong": [
+            {
+              "option": "4,900 + 2,800 + 560 + 42",
+              "text": "7 × 7,000 is 49,000: its zeros were lost. Each part is 7 times its top: 7 × 7,000 = 49,000, 7 × 400 = 2,800, 7 × 80 = 560, 7 × 6 = 42."
+            },
+            {
+              "option": "49 + 28 + 56 + 42",
+              "text": "Each part keeps the zeros of its top. Each part is 7 times its top: 7 × 7,000 = 49,000, 7 × 400 = 2,800, 7 × 80 = 560, 7 × 6 = 42."
+            },
+            {
+              "option": "7,000 + 400 + 80 + 6 + 7",
+              "text": "Multiply each part by 7; do not add 7. Each part is 7 times its top: 7 × 7,000 = 49,000, 7 × 400 = 2,800, 7 × 80 = 560, 7 × 6 = 42."
+            }
+          ],
+          "right": "49,000 + 2,800 + 560 + 42. Each part is 7 times its top: 7 × 7,000 = 49,000, 7 × 400 = 2,800, 7 × 80 = 560, 7 × 6 = 42.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              7000,
+              400,
+              80,
+              6
+            ],
+            "side": 7,
+            "show": [
+              49000,
+              2800,
+              560,
+              42
+            ],
+            "wide": true,
+            "blank": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 5 × 9,953? Add the parts of the area model.",
+          "answer": "49,765",
+          "wrong": [
+            {
+              "option": "59,765",
+              "text": "That is 10,000 too much. 45,000 + 4,500 + 250 + 15 = 49,765."
+            },
+            {
+              "option": "49,865",
+              "text": "That is 100 too much. 45,000 + 4,500 + 250 + 15 = 49,765."
+            },
+            {
+              "option": "49,965",
+              "text": "That is 200 too much. 45,000 + 4,500 + 250 + 15 = 49,765."
+            }
+          ],
+          "right": "49,765. 45,000 + 4,500 + 250 + 15 = 49,765.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              9000,
+              900,
+              50,
+              3
+            ],
+            "side": 5,
+            "show": [
+              45000,
+              4500,
+              250,
+              15
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes where the question mark is on top of the area model?",
+          "answer": "5,000",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "6 × 500 is only 3,000. The part holds 30,000 and is 6 tall: 6 × 5,000 = 30,000, so its top is 5,000."
+            },
+            {
+              "option": "4,000",
+              "text": "That is 1,000 too little. The part holds 30,000 and is 6 tall: 6 × 5,000 = 30,000, so its top is 5,000."
+            },
+            {
+              "option": "3,000",
+              "text": "That is 2,000 too little. The part holds 30,000 and is 6 tall: 6 × 5,000 = 30,000, so its top is 5,000."
+            }
+          ],
+          "right": "5,000. The part holds 30,000 and is 6 tall: 6 × 5,000 = 30,000, so its top is 5,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              5000,
+              300,
+              90,
+              9
+            ],
+            "side": 6,
+            "show": [
+              30000,
+              1800,
+              540,
+              54
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The whole area model is 16,135. What product goes in the part with the question mark?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is the top; the part is 5 times it. The other parts make 16,100, and 16,135 − 16,100 = 35. Check: 5 × 7 = 35."
+            },
+            {
+              "option": "34",
+              "text": "That is 1 too little. The other parts make 16,100, and 16,135 − 16,100 = 35. Check: 5 × 7 = 35."
+            },
+            {
+              "option": "33",
+              "text": "That is 2 too little. The other parts make 16,100, and 16,135 − 16,100 = 35. Check: 5 × 7 = 35."
+            }
+          ],
+          "right": "35. The other parts make 16,100, and 16,135 − 16,100 = 35. Check: 5 × 7 = 35.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              3000,
+              200,
+              20,
+              7
+            ],
+            "side": 5,
+            "show": [
+              15000,
+              1000,
+              100,
+              null
+            ],
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g4-3.4.3",
+  "number": "3.4.3",
+  "name": "Multiply 1-digit numbers by 2-digit or 3-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply two- and three-digit numbers",
+      "text": "Multiply the ones first. Write the ones digit of that product and regroup the tens above the next place. Multiply the tens, then add what was regrouped; do the same for the hundreds. Never add a regrouped digit before you multiply. A 0 in a factor still holds its place. To find a missing digit, try digits until the product is right."
+    },
+    {
+      "heading": "Example",
+      "text": "9 × 873: nine threes are twenty-seven, write 7, regroup 2. Nine sevens are sixty-three, plus 2 is sixty-five, write 5, regroup 6. Nine eights are seventy-two, plus 6 is seventy-eight: 7,857."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 7 × 57?",
+          "answer": "399",
+          "wrong": [
+            {
+              "option": "359",
+              "text": "The regrouped digits were not added to the next place. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "639",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "400",
+              "text": "That is 1 too much. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            }
+          ],
+          "right": "399. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 9 × 97?",
+          "answer": "873",
+          "wrong": [
+            {
+              "option": "1,353",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "874",
+              "text": "That is 1 too much. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            },
+            {
+              "option": "875",
+              "text": "That is 2 too much. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873."
+            }
+          ],
+          "right": "873. 9 × 90 = 810, 9 × 7 = 63; 810 + 63 = 873.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 4 × 651?",
+          "answer": "2,604",
+          "wrong": [
+            {
+              "option": "2,404",
+              "text": "The regrouped digits were not added to the next place. 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            },
+            {
+              "option": "3,204",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            },
+            {
+              "option": "2,614",
+              "text": "That is 10 too much. 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            }
+          ],
+          "right": "2,604. 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 8 × 509?",
+          "answer": "4,072",
+          "wrong": [
+            {
+              "option": "472",
+              "text": "The 0 holds a place: 509 is not 59. 8 × 500 = 4,000, 8 × 9 = 72; 4,000 + 72 = 4,072."
+            },
+            {
+              "option": "8,062",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 8 × 500 = 4,000, 8 × 9 = 72; 4,000 + 72 = 4,072."
+            },
+            {
+              "option": "4,082",
+              "text": "That is 10 too much. 8 × 500 = 4,000, 8 × 9 = 72; 4,000 + 72 = 4,072."
+            }
+          ],
+          "right": "4,072. 8 × 500 = 4,000, 8 × 9 = 72; 4,000 + 72 = 4,072.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana found 6 × 225 = 1,220. What is the right product?",
+          "answer": "1,350",
+          "wrong": [
+            {
+              "option": "1,220",
+              "text": "That is Ana's answer, and it has a mistake. 6 × 200 = 1,200, 6 × 20 = 120, 6 × 5 = 30; 1,200 + 120 + 30 = 1,350."
+            },
+            {
+              "option": "1,225",
+              "text": "Every place must be multiplied by 6, not only the 200. 6 × 200 = 1,200, 6 × 20 = 120, 6 × 5 = 30; 1,200 + 120 + 30 = 1,350."
+            },
+            {
+              "option": "3,000",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 6 × 200 = 1,200, 6 × 20 = 120, 6 × 5 = 30; 1,200 + 120 + 30 = 1,350."
+            }
+          ],
+          "right": "1,350. 6 × 200 = 1,200, 6 × 20 = 120, 6 × 5 = 30; 1,200 + 120 + 30 = 1,350.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digit goes in the box? 4 × □55 = 1,820",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "With 3 the product is 1,420. Try the digit: 4 × 455 = 1,820. Each 1 more in the box adds 4 × 100 = 400, so only 4 works."
+            },
+            {
+              "option": "8",
+              "text": "That is the product's digit in that place. Try the digit: 4 × 455 = 1,820. Each 1 more in the box adds 4 × 100 = 400, so only 4 works."
+            },
+            {
+              "option": "5",
+              "text": "With 5 the product is 2,220. Try the digit: 4 × 455 = 1,820. Each 1 more in the box adds 4 × 100 = 400, so only 4 works."
+            }
+          ],
+          "right": "4. Try the digit: 4 × 455 = 1,820. Each 1 more in the box adds 4 × 100 = 400, so only 4 works.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

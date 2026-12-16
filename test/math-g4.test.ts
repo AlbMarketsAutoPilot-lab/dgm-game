@@ -260,10 +260,130 @@ function checkT2(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 3: an independent reader of products ----
+/** The value of "7 × (3,000 + 600) − 4 × 2": numbers with commas, +, −, × and ( ); × before + and −. */
+const ev3 = (e: string): number => {
+  const t = e.match(/\d[\d,]*|[+−×()]/g) ?? [];
+  expect(t.join(""), e).toBe(e.replace(/ /g, ""));
+  let i = 0;
+  const atom = (): number => { const x = t[i++]; if (x === "(") { const v = sum(); expect(t[i++]).toBe(")"); return v; } return N(x); };
+  const prod = (): number => { let v = atom(); while (t[i] === "×") { i++; v *= atom(); } return v; };
+  const sum = (): number => { let v = prod(); while (t[i] === "+" || t[i] === "−") { const op = t[i++]; v = op === "+" ? v + prod() : v - prod(); } return v; };
+  const v = sum(); expect(i, e).toBe(t.length); return v;
+};
+/** "A = B = C" with one ___ somewhere: the number for the blank that makes every side equal (the others must be equal already). */
+const solveChain = (eq: string) => {
+  const sides = eq.split(" = "), b = sides.findIndex((x) => x.includes("___")), vals = sides.filter((_, i) => i !== b).map(ev3);
+  expect(new Set(vals).size, eq).toBe(1); expect(eq.match(/___/g)?.length, eq).toBe(1);
+  const f = (x: number) => ev3(sides[b].replace("___", fmt(x))) - vals[0];
+  return f(0) / (f(0) - f(1));
+};
+/** the place-value parts of n, greatest first, without zeros */
+const pvParts = (n: number) => dig(n).map((d, i) => d * 10 ** i).filter((x) => x > 0).reverse();
+const isPart = (x: number) => /^[1-9]0*$/.test(String(x));
+/** which property an equation shows: 1 × n (identity), a sum split (distributive), ( ) (associative), else the order (commutative) */
+const propName = (eq: string) => { expect(ev3(eq.split(" = ")[0]), eq).toBe(ev3(eq.split(" = ")[1])); return /^1 × /.test(eq) ? "Identity property" : eq.includes("+") ? "Distributive property" : eq.includes("(") ? "Associative property" : "Commutative property"; };
+const MORE3 = ["More: the number was rounded down", "Less: the number was rounded up"];
+const UNITS: Record<string, number> = { ten: 10, hundred: 100, thousand: 1000 };
+
+/** Topic 3: Use Strategies and Properties to Multiply by 1-Digit Numbers. */
+function checkT3(q: Question): boolean | null {
+  const opts = [q.answer, ...q.wrong.map((w) => w.option)], Q = q.question, p = q.pic as CountPic | undefined;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0 && n <= 1000000, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const grid = () => { if (p?.kind !== "area") throw new Error(`no grid: ${Q}`); expect(p.parts[0]).toBe(10); expect(p.side).toBe(p.rows); return p; };
+  const model = () => { if (p?.kind !== "amodel") throw new Error(`no area model: ${Q}`); expect(p.wide).toBe(true); p.top.forEach((t) => expect(isPart(t), Q).toBe(true)); p.show.forEach((v, i) => { if (v !== null) expect(v, Q).toBe(p.top[i] * p.side); }); return p; };
+  const teenGrid = (k: string, n: string) => { const g = grid(); expect([g.rows, 10 + g.parts[1]]).toEqual([N(k), N(n)]); g.inner.forEach((v, i) => { if (typeof v === "number") expect(v).toBe(g.rows * g.parts[i]); }); return g; };
+  const facts = (pre: string) => pre.split(/[;,] /).forEach((f) => { const [l, r] = f.split(" = "); expect(ev3(l), pre).toBe(ev3(r)); });
+  const st = (a: string, b: string) => is(N(a) * N(b));
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- multiples of 10, 100, 1,000 ----
+    [/^(\d+) × (\d+) = ([\d,]+)\. How much is (.+)\?$/, ([a, b, c, e]) => { expect(N(a) * N(b)).toBe(N(c)); return is(ev3(e)); }],
+    [/^How many zeros are at the end of the product (.+)\?$/, ([e]) => is(String(ev3(e)).length - String(ev3(e)).replace(/0+$/, "").length)],
+    [/^Which product is ([\d,]+)\?$/, ([n]) => exactlyOne((o) => ev3(o) === N(n))],
+    [/^Find the product: (.+)\.$/, ([e]) => is(ev3(e))],
+    [/^(.+) is how many thousands\?$/, ([e]) => { expect(ev3(e) % 1000).toBe(0); return is(ev3(e) / 1000); }],
+    [/^A factory fills (\d+) trucks with ([\d,]+) bottles in each truck\. How many bottles does it fill\?$/, ([a, b]) => st(a, b)],
+    [/^(\w+) has (\d+) boxes with ([\d,]+) beads in each box\. How many beads does \1 have\?$/, ([, a, b]) => st(a, b)],
+    [/^A stadium sells ([\d,]+) tickets for each of (\d+) games\. How many tickets does it sell\?$/, ([a, b]) => st(a, b)],
+    [/^How much greater is (.+) than (.+)\?$/, ([a, b]) => is(ev3(a) - ev3(b))],
+    // ---- estimates ----
+    [/^Round ([\d,]+) to the nearest (\w+) to estimate (\d+) × \1\. What is the estimate\?$/, ([n, u, k]) => is(N(k) * round(N(n), UNITS[u]))],
+    [/^(\d+) × ([\d,]+) is between which two numbers\?$/, ([k, n]) => exactlyOne((o) => { const [x, y] = o.split(" and ").map(N); return x < N(k) * N(n) && N(k) * N(n) < y; })],
+    [/^\w+ estimates (\d+) × ([\d,]+) by rounding \2 to ([\d,]+)\. Is the exact product more or less than ([\d,]+)\?$/, ([k, n, r, e]) => {
+      expect(round(N(n), 10 ** (String(N(n)).length - 1))).toBe(N(r)); expect(N(k) * N(r)).toBe(N(e));
+      return exactlyOne((o) => o === MORE3[N(r) < N(n) ? 0 : 1]);
+    }],
+    [/^\w+ says (\d+) × ([\d,]+) = ([\d,]+)\. Use an estimate: is that reasonable\?$/, ([k, n, c]) => {
+      const x = N(k) * N(n), E = N(k) * round(N(n), 10 ** (String(N(n)).length - 1)); expect(N(c) === x || Math.abs(N(c) - x) > x / 2, Q).toBe(true);
+      return exactlyOne((o) => o === `${N(c) === x ? "Yes" : "No"}: the estimate is ${fmt(E)}`);
+    }],
+    [/^A printer makes (\d+) copies of a book with ([\d,]+) pages\. Round \2 to the nearest (\w+)\. About how many pages does it print\?$/, ([k, n, u]) => is(N(k) * round(N(n), UNITS[u]))],
+    [/^A zoo sells ([\d,]+) tickets each day for (\d+) days\. Round \1 to the nearest (\w+)\. About how many tickets does it sell\?$/, ([n, k, u]) => is(N(k) * round(N(n), UNITS[u]))],
+    // ---- partial products, expanded form ----
+    [/^Use (?:partial products|expanded form) to find (.+)\.$/, ([e]) => is(ev3(e))],
+    [/^Which partial products give (\d+) × ([\d,]+)\?$/, ([k, n]) => exactlyOne((o) => o === pvParts(N(n)).map((x) => fmt(N(k) * x)).join(" + "))],
+    [/^Which shows (\d+) × ([\d,]+) using expanded form\?$/, ([k, n]) => exactlyOne((o) => o === pvParts(N(n)).map((x) => `(${k} × ${fmt(x)})`).join(" + "))],
+    // ---- grids ----
+    [/^The grid shows (\d+) × (\d+) split into two parts\. What is \1 × \2\?$/, ([k, n]) => { teenGrid(k, n); return is(N(k) * N(n)); }],
+    [/^The grid shows (\d+) × (\d+)\. What number goes in the part with the question mark\?$/, ([k, n]) => { const g = teenGrid(k, n); expect(g.inner[1]).toBe("?"); return is(N(k) * (N(n) - 10)); }],
+    [/^Which shows how the grid splits (\d+) × (\d+)\?$/, ([k, n]) => { teenGrid(k, n); return exactlyOne((o) => ev3(o) === N(k) * N(n)); }],
+    [/^The grid has (\d+) rows\. What number goes where the question mark is on top\?$/, ([k]) => { const g = grid(); expect(g.rows).toBe(N(k)); expect(g.top[1]).toBe("?"); expect(g.inner[0]).toBe(10 * g.rows); return is((g.inner[1] as number) / g.rows); }],
+    [/^(\d+) × (\d+) is \1 × 10 plus how much more\?$/, ([k, n]) => { teenGrid(k, n); return is(N(k) * (N(n) - 10)); }],
+    [/^The grid shows (\d+) × (\d+)\. How much more is \1 × (\d+) than \1 × \2\?$/, ([k, a, b]) => { teenGrid(k, a); return is(N(k) * (N(b) - N(a))); }],
+    // ---- area models ----
+    [/^Which multiplication does this area model show\?$/, () => { const m = model(); return exactlyOne((o) => o === `${m.side} × ${fmt(m.top.reduce((a, b) => a + b, 0))}`); }],
+    [/^An area model for (\d+) × ([\d,]+) splits \2 by place value\. Which numbers go on top\?$/, ([, n]) => exactlyOne((o) => { const l = o.split(/, | and /).map(N); return l.reduce((a, b) => a + b, 0) === N(n) && l.every(isPart) && l.every((x, i) => i === 0 || String(x).length < String(l[i - 1]).length); })],
+    [/^Which sum matches this area model\?$/, () => { const m = model(); expect(m.blank).toBe(true); return exactlyOne((o) => o === m.top.map((t) => fmt(t * m.side)).join(" + ")); }],
+    [/^This area model shows a number times ([\d,]+)\. What number goes where the question mark is\?$/, ([n]) => { const m = model(); expect(m.askSide).toBe(true); expect(m.top.reduce((a, b) => a + b, 0)).toBe(N(n)); return is(m.side); }],
+    [/^What is (\d+) × ([\d,]+)\? Add the parts of the area model\.$/, ([k, n]) => { const m = model(); expect([m.side, m.top.reduce((a, b) => a + b, 0)]).toEqual([N(k), N(n)]); expect(m.show.every((v) => v !== null)).toBe(true); return is(m.show.reduce((a, b) => a! + b!, 0)!); }],
+    [/^The area model shows (\d+) × ([\d,]+)\. What product goes in the part with the question mark\?$/, ([k, n]) => { const m = model(); expect([m.side, m.top.reduce((a, b) => a + b, 0)]).toEqual([N(k), N(n)]); const j = m.show.indexOf(null); expect(m.show.filter((v) => v === null).length).toBe(1); return is(m.top[j] * m.side); }],
+    [/^What number goes where the question mark is on top of the area model\?$/, () => { const m = model(); const j = m.askTop!; expect(j).toBeGreaterThanOrEqual(0); return is(m.show[j]! / m.side); }],
+    [/^The whole area model is ([\d,]+)\. What product goes in the part with the question mark\?$/, ([w]) => { const m = model(); expect(m.side * m.top.reduce((a, b) => a + b, 0)).toBe(N(w)); expect(m.show.filter((v) => v === null).length).toBe(1); return is(N(w) - m.show.reduce((a, b) => a! + (b ?? 0), 0)!); }],
+    // ---- the standard way ----
+    [/^\w+ found (\d+) × ([\d,]+) = ([\d,]+)\. What is the right product\?$/, ([k, n, b]) => { expect(N(b)).not.toBe(N(k) * N(n)); return is(N(k) * N(n)); }],
+    [/^What digit goes in the box\? (\d+) × (\S+) = ([\d,]+)$/, ([k, b, P]) => exactlyOne((o) => /^\d$/.test(o) && !(b.startsWith("□") && o === "0") && N(k) * fillBox(b, Number(o)) === N(P))],
+    // ---- stories ----
+    [/^A bakery bakes (\d+) trays of ([\d,]+) rolls\. How many rolls does it bake\?$/, ([a, b]) => st(a, b)],
+    [/^A stadium has (\d+) sections with ([\d,]+) seats in each section\. How many seats does it have\?$/, ([a, b]) => st(a, b)],
+    [/^(\w+) fills (\d+) albums with ([\d,]+) stamps in each\. How many stamps does \1 put in the albums\?$/, ([, a, b]) => st(a, b)],
+    [/^A factory packs ([\d,]+) bottles in each of (\d+) trucks\. How many bottles does it pack\?$/, ([a, b]) => st(a, b)],
+    [/^A library has ([\d,]+) comic books\. It has (\d+) times as many storybooks\. How many storybooks does it have\?$/, ([a, b]) => st(a, b)],
+    [/^A zoo had ([\d,]+) visitors on Monday and (\d+) times as many on Saturday\. How many visitors came on Saturday\?$/, ([a, b]) => st(a, b)],
+    [/^A card shop has (\d+) boxes of ([\d,]+) cards\. It sells ([\d,]+) cards\. How many cards are left\?$/, ([a, b, c]) => is(N(a) * N(b) - N(c))],
+    [/^A farm packs (\d+) crates of ([\d,]+) apples and (\d+) crates of ([\d,]+) pears\. How many pieces of fruit does it pack\?$/, ([a, b, c, d]) => is(N(a) * N(b) + N(c) * N(d))],
+    [/^Store A sold (\d+) packs of ([\d,]+) cards\. Store B sold (\d+) packs of ([\d,]+) cards\. How many more cards did Store A sell\?$/, ([a, b, c, d]) => is(N(a) * N(b) - N(c) * N(d))],
+    [/^A farm plants (\d+) rows of (\d+) trees\. Later (\d+) trees are moved to a park\. How many trees are still on the farm\?$/, ([a, b, c]) => is(N(a) * N(b) - N(c))],
+    [/^A school has (\d+) tablets\. The library has (\d+) times as many tablets\. How many tablets do the school and the library have in all\?$/, ([a, b]) => is(N(a) + N(a) * N(b))],
+    [/^A class buys (\d+) packs of (\d+) pencils and (\d+) packs of (\d+) markers\. How many pencils and markers does it buy\?$/, ([a, b, c, d]) => is(N(a) * N(b) + N(c) * N(d))],
+    [/^(\w+) has (\d+) bags of (\d+) marbles\. (\w+) has (\d+) bags of (\d+) marbles\. How many more marbles does \1 have than \4\?$/, ([, a, b, , c, d]) => is(N(a) * N(b) - N(c) * N(d))],
+    [/^A coach orders (\d+) shirts for each player\. There are (\d+) teams of (\d+) players\. How many shirts does the coach order\?$/, ([a, b, c]) => is(N(a) * N(b) * N(c))],
+    [/^A shop has (\d+) boxes of (\d+) cards\. It sells (\d+) cards and then gets (\d+) more boxes of \2 cards\. How many cards does it have now\?$/, ([a, b, c, d]) => is(N(a) * N(b) - N(c) + N(d) * N(b))],
+    // ---- mental math and properties ----
+    [/^Use properties to multiply mentally: (.+)\. What is the product\?$/, ([e]) => is(ev3(e))],
+    [/^Use (\d+) = (\d+) × (\d+) to find (\d+) × \1 mentally\. What is the product\?$/, ([m, f, h, k]) => { expect(N(f) * N(h)).toBe(N(m)); return is(N(k) * N(m)); }],
+    [/^Use compensation: think of (\d+) as (\d+) ([+−]) (\d+)\. What is (\d+) × \1\?$/, ([n, t, s, d, k]) => { expect(ev3(`${t} ${s} ${d}`)).toBe(N(n)); return is(N(k) * N(n)); }],
+    [/^Which is a way to find (\d+) × (\d+) with compensation\?$/, ([k, n]) => exactlyOne((o) => ev3(o) === N(k) * N(n))],
+    [/^\w+ finds (\d+) × (\d+) as \1 × (\d+) = ([\d,]+), then takes away (\d+): ([\d,]+)\. What is the right product\?$/, ([k, n, t, kt, d, b]) => { expect(N(k) * N(t)).toBe(N(kt)); expect(N(kt) - N(d)).toBe(N(b)); return is(N(k) * N(n)); }],
+    [/^\w+ finds (\d+) × ([\d,]+) as (.+)\. What is \1 × \2\?$/, ([k, n, e]) => { expect(ev3(e)).toBe(N(k) * N(n)); return is(N(k) * N(n)); }],
+    [/^Which property does (.+) show\?$/, ([eq]) => exactlyOne((o) => o === propName(eq))],
+    [/^Which equation shows the (\w+) property\?$/, ([w]) => exactlyOne((o) => propName(o) === `${w[0].toUpperCase()}${w.slice(1)} property`)],
+    [/^Which is NOT equal to (.+)\?$/, ([e]) => exactlyOne((o) => ev3(o) !== ev3(e))],
+    [/^Which is equal to (.+)\?$/, ([e]) => exactlyOne((o) => ev3(o) === ev3(e))],
+    // ---- generic: true facts, then a product or a blank ----
+    [/^What is (.+)\?$/, ([e]) => is(ev3(e))],
+    [/^(.+)\. What is (.+)\?$/, ([pre, e]) => { facts(pre); return is(ev3(e)); }],
+    [/^(.+)\. What number goes in the blank\?$/, ([pre]) => { const l = pre.split("; "); l.filter((x) => !x.includes("___")).forEach(facts); return is(solveChain(l.find((x) => x.includes("___"))!)); }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
+  if (id.startsWith("g4-3.")) { const t3 = checkT3(q); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
   return false;
 }
 
@@ -303,7 +423,8 @@ describe("Grade 4 chapters", () => {
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer,
       // and no worked result in bold is an answer (numbers compared without commas)
       const text = dc(c.intro.map((p) => p.text).join(" "));
-      const exprs = [...text.matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
+      // from Topic 3 on, products (×) too
+      const exprs = [...text.matchAll(c.id.startsWith("g4-1.") || c.id.startsWith("g4-2.") ? /(\d+) ([+−]) (\d+)/g : /(\d+) ([+−×]) (\d+)/g)].map((x) => x[0]);
       const bolds = [...text.matchAll(/\*\*(.+?)\*\*/g)].map((x) => x[1]);
       for (let k = 0; k < RUNS; k++) {
         const qs = c.quiz(rnd), pq = qs.map(plain);

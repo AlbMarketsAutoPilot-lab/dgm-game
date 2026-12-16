@@ -1,0 +1,155 @@
+{
+  "id": "g4-3.5.3",
+  "number": "3.5.3",
+  "name": "Multiply 1-digit by 4-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply four-digit numbers",
+      "text": "Multiply place by place from the ones: ones, tens, hundreds, thousands. Write each product's ones digit and regroup the rest to the next place; add it after multiplying that place. A 0 place still gets the regrouped digit. Check with an estimate: round the four-digit factor to the thousands."
+    },
+    {
+      "heading": "Example",
+      "text": "8 × 9,476: forty-eight, write 8, regroup 4; fifty-six and 4 is sixty, write 0, regroup 6; thirty-two and 6 is thirty-eight, write 8, regroup 3; seventy-two and 3 is seventy-five: 75,808."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 7 × 5,747?",
+          "answer": "40,229",
+          "wrong": [
+            {
+              "option": "35,989",
+              "text": "The regrouped digits were not added to the next place. 7 × 5,000 = 35,000, 7 × 700 = 4,900, 7 × 40 = 280, 7 × 7 = 49; 35,000 + 4,900 + 280 + 49 = 40,229."
+            },
+            {
+              "option": "35,747",
+              "text": "Every place must be multiplied by 7, not only the 5,000. 7 × 5,000 = 35,000, 7 × 700 = 4,900, 7 × 40 = 280, 7 × 7 = 49; 35,000 + 4,900 + 280 + 49 = 40,229."
+            },
+            {
+              "option": "5,754",
+              "text": "That adds 7; multiply instead. 7 × 5,000 = 35,000, 7 × 700 = 4,900, 7 × 40 = 280, 7 × 7 = 49; 35,000 + 4,900 + 280 + 49 = 40,229."
+            }
+          ],
+          "right": "40,229. 7 × 5,000 = 35,000, 7 × 700 = 4,900, 7 × 40 = 280, 7 × 7 = 49; 35,000 + 4,900 + 280 + 49 = 40,229.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 9 × 5,097?",
+          "answer": "45,873",
+          "wrong": [
+            {
+              "option": "5,373",
+              "text": "The 0 holds a place: 5,097 is not 597. 9 × 5,000 = 45,000, 9 × 90 = 810, 9 × 7 = 63; 45,000 + 810 + 63 = 45,873."
+            },
+            {
+              "option": "45,013",
+              "text": "The regrouped digits were not added to the next place. 9 × 5,000 = 45,000, 9 × 90 = 810, 9 × 7 = 63; 45,000 + 810 + 63 = 45,873."
+            },
+            {
+              "option": "144,753",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 9 × 5,000 = 45,000, 9 × 90 = 810, 9 × 7 = 63; 45,000 + 810 + 63 = 45,873."
+            }
+          ],
+          "right": "45,873. 9 × 5,000 = 45,000, 9 × 90 = 810, 9 × 7 = 63; 45,000 + 810 + 63 = 45,873.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 6 × 4,633?",
+          "answer": "27,798",
+          "wrong": [
+            {
+              "option": "48,848",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 6 × 4,000 = 24,000, 6 × 600 = 3,600, 6 × 30 = 180, 6 × 3 = 18; 24,000 + 3,600 + 180 + 18 = 27,798."
+            },
+            {
+              "option": "27,898",
+              "text": "That is 100 too much. 6 × 4,000 = 24,000, 6 × 600 = 3,600, 6 × 30 = 180, 6 × 3 = 18; 24,000 + 3,600 + 180 + 18 = 27,798."
+            },
+            {
+              "option": "27,998",
+              "text": "That is 200 too much. 6 × 4,000 = 24,000, 6 × 600 = 3,600, 6 × 30 = 180, 6 × 3 = 18; 24,000 + 3,600 + 180 + 18 = 27,798."
+            }
+          ],
+          "right": "27,798. 6 × 4,000 = 24,000, 6 × 600 = 3,600, 6 × 30 = 180, 6 × 3 = 18; 24,000 + 3,600 + 180 + 18 = 27,798.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea found 4 × 4,551 = 16,004. What is the right product?",
+          "answer": "18,204",
+          "wrong": [
+            {
+              "option": "16,004",
+              "text": "That is Lea's answer, and it has a mistake. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            },
+            {
+              "option": "16,551",
+              "text": "Every place must be multiplied by 4, not only the 4,000. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            },
+            {
+              "option": "4,555",
+              "text": "That adds 4; multiply instead. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204."
+            }
+          ],
+          "right": "18,204. 4 × 4,000 = 16,000, 4 × 500 = 2,000, 4 × 50 = 200, 4 × 1 = 4; 16,000 + 2,000 + 200 + 4 = 18,204.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 6 × 1,384?",
+          "answer": "8,304",
+          "wrong": [
+            {
+              "option": "6,884",
+              "text": "The regrouped digits were not added to the next place. 6 × 1,000 = 6,000, 6 × 300 = 1,800, 6 × 80 = 480, 6 × 4 = 24; 6,000 + 1,800 + 480 + 24 = 8,304."
+            },
+            {
+              "option": "6,384",
+              "text": "Every place must be multiplied by 6, not only the 1,000. 6 × 1,000 = 6,000, 6 × 300 = 1,800, 6 × 80 = 480, 6 × 4 = 24; 6,000 + 1,800 + 480 + 24 = 8,304."
+            },
+            {
+              "option": "36,404",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 6 × 1,000 = 6,000, 6 × 300 = 1,800, 6 × 80 = 480, 6 × 4 = 24; 6,000 + 1,800 + 480 + 24 = 8,304."
+            }
+          ],
+          "right": "8,304. 6 × 1,000 = 6,000, 6 × 300 = 1,800, 6 × 80 = 480, 6 × 4 = 24; 6,000 + 1,800 + 480 + 24 = 8,304.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digit goes in the box? 5 × □,313 = 31,565",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is the product's digit in that place. Try the digit: 5 × 6,313 = 31,565. Each 1 more in the box adds 5 × 1,000 = 5,000, so only 6 works."
+            },
+            {
+              "option": "5",
+              "text": "With 5 the product is 26,565. Try the digit: 5 × 6,313 = 31,565. Each 1 more in the box adds 5 × 1,000 = 5,000, so only 6 works."
+            },
+            {
+              "option": "7",
+              "text": "With 7 the product is 36,565. Try the digit: 5 × 6,313 = 31,565. Each 1 more in the box adds 5 × 1,000 = 5,000, so only 6 works."
+            }
+          ],
+          "right": "6. Try the digit: 5 × 6,313 = 31,565. Each 1 more in the box adds 5 × 1,000 = 5,000, so only 6 works.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

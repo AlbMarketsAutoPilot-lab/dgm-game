@@ -1,0 +1,155 @@
+{
+  "id": "g4-3.7.2",
+  "number": "3.7.2",
+  "name": "Multiply 1-digit numbers by numbers with 2, 3, or 4 digits: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose a strategy in stories",
+      "text": "First decide what the story asks: equal groups or times as many means multiply; how many left means subtract after multiplying; how many more means find both products, then subtract; two kinds of groups in all means find both products, then add. Then choose a way to multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "A store sold 8 boxes of 1,150 nails and a market 7 boxes of 1,090: 9,200 and 7,630, so the store sold 1,570 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A factory packs 57 bottles in each of 7 trucks. How many bottles does it pack?",
+          "answer": "399",
+          "wrong": [
+            {
+              "option": "639",
+              "text": "Add a regrouped digit after you multiply the next digit, not before. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "400",
+              "text": "That is 1 too much. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            },
+            {
+              "option": "401",
+              "text": "That is 2 too much. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399."
+            }
+          ],
+          "right": "399. 7 × 50 = 350, 7 × 7 = 49; 350 + 49 = 399.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A library has 651 comic books. It has 4 times as many storybooks. How many storybooks does it have?",
+          "answer": "2,604",
+          "wrong": [
+            {
+              "option": "655",
+              "text": "\"4 times as many\" means multiply, not add 4. 4 times as many means 4 groups of 651: 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            },
+            {
+              "option": "1,953",
+              "text": "That is how many more, not how many. 4 times as many means 4 groups of 651: 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            },
+            {
+              "option": "2,404",
+              "text": "The regrouped digits were not added to the next place. 4 times as many means 4 groups of 651: 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604."
+            }
+          ],
+          "right": "2,604. 4 times as many means 4 groups of 651: 4 × 600 = 2,400, 4 × 50 = 200, 4 × 1 = 4; 2,400 + 200 + 4 = 2,604.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A stadium has 5 sections with 9,953 seats in each section. How many seats does it have?",
+          "answer": "49,765",
+          "wrong": [
+            {
+              "option": "45,555",
+              "text": "The regrouped digits were not added to the next place. 5 × 9,000 = 45,000, 5 × 900 = 4,500, 5 × 50 = 250, 5 × 3 = 15; 45,000 + 4,500 + 250 + 15 = 49,765."
+            },
+            {
+              "option": "45,953",
+              "text": "Every place must be multiplied by 5, not only the 9,000. 5 × 9,000 = 45,000, 5 × 900 = 4,500, 5 × 50 = 250, 5 × 3 = 15; 45,000 + 4,500 + 250 + 15 = 49,765."
+            },
+            {
+              "option": "9,958",
+              "text": "That adds 5; multiply instead. 5 × 9,000 = 45,000, 5 × 900 = 4,500, 5 × 50 = 250, 5 × 3 = 15; 45,000 + 4,500 + 250 + 15 = 49,765."
+            }
+          ],
+          "right": "49,765. 5 × 9,000 = 45,000, 5 × 900 = 4,500, 5 × 50 = 250, 5 × 3 = 15; 45,000 + 4,500 + 250 + 15 = 49,765.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A card shop has 3 boxes of 463 cards. It sells 484 cards. How many cards are left?",
+          "answer": "905",
+          "wrong": [
+            {
+              "option": "442",
+              "text": "There are 3 boxes, not 2. First 3 × 463 = 1,389. Then 1,389 − 484 = 905."
+            },
+            {
+              "option": "904",
+              "text": "That is 1 too little. First 3 × 463 = 1,389. Then 1,389 − 484 = 905."
+            },
+            {
+              "option": "1,389",
+              "text": "That is how many it had; take away the cards sold. First 3 × 463 = 1,389. Then 1,389 − 484 = 905."
+            }
+          ],
+          "right": "905. First 3 × 463 = 1,389. Then 1,389 − 484 = 905.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Store A sold 8 packs of 365 cards. Store B sold 4 packs of 692 cards. How many more cards did Store A sell?",
+          "answer": "152",
+          "wrong": [
+            {
+              "option": "151",
+              "text": "That is 1 too little. Store A: 8 × 365 = 2,920. Store B: 4 × 692 = 2,768. 2,920 − 2,768 = 152."
+            },
+            {
+              "option": "150",
+              "text": "That is 2 too little. Store A: 8 × 365 = 2,920. Store B: 4 × 692 = 2,768. 2,920 − 2,768 = 152."
+            },
+            {
+              "option": "5,688",
+              "text": "\"How many more\" means subtract. Store A: 8 × 365 = 2,920. Store B: 4 × 692 = 2,768. 2,920 − 2,768 = 152."
+            }
+          ],
+          "right": "152. Store A: 8 × 365 = 2,920. Store B: 4 × 692 = 2,768. 2,920 − 2,768 = 152.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm packs 6 crates of 7,825 apples and 4 crates of 74 pears. How many pieces of fruit does it pack?",
+          "answer": "47,246",
+          "wrong": [
+            {
+              "option": "46,950",
+              "text": "That is only the apples. 6 × 7,825 = 46,950 apples and 4 × 74 = 296 pears: 46,950 + 296 = 47,246."
+            },
+            {
+              "option": "296",
+              "text": "That is only the pears. 6 × 7,825 = 46,950 apples and 4 × 74 = 296 pears: 46,950 + 296 = 47,246."
+            },
+            {
+              "option": "47,146",
+              "text": "That is 100 too little. 6 × 7,825 = 46,950 apples and 4 × 74 = 296 pears: 46,950 + 296 = 47,246."
+            }
+          ],
+          "right": "47,246. 6 × 7,825 = 46,950 apples and 4 × 74 = 296 pears: 46,950 + 296 = 47,246.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

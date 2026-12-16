@@ -92,17 +92,22 @@ export function turn(n: number, k: number): string {
   return svg(W, H, `A circle cut into ${n} equal parts; ${k} of them are shaded, an angle that turns through ${k} of the ${n} parts.`, s);
 }
 
-/** An area model: parts as wide as the numbers on top, as tall as `side`; inside each, its product or a question mark. */
-export function amodel(top: number[], side: number, show: (number | null)[]): string {
-  const total = top.reduce((a, b) => a + b, 0), L = 260, lx = 52, ty = 40, h = 90, W = lx + L + 16, H = ty + h + 14;
-  const ws = top.map((t) => Math.max(56, (t / total) * L)), k = L / ws.reduce((a, b) => a + b, 0);
+/** An area model: parts as wide as the numbers on top, as tall as `side`; inside each, its product or a question mark.
+ * Grade 4 (`o.wide`): equal parts on a wider card, numbers past 999 with commas, a question mark on top of part
+ * `o.askTop` or at the side (`o.askSide`), and nothing inside the parts with `o.blank`. */
+export function amodel(top: number[], side: number, show: (number | null)[], o: { wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean } = {}): string {
+  const total = top.reduce((a, b) => a + b, 0), L = o.wide ? 360 : 260, lx = 52, ty = o.wide ? 44 : 40, h = o.wide ? 74 : 90, W = lx + L + 16, H = ty + h + 14;
+  const ws = top.map((t) => (o.wide ? 1 : Math.max(56, (t / total) * L))), k = L / ws.reduce((a, b) => a + b, 0), fs = o.wide ? 23 : 20;
+  const say = (n: number) => (o.wide ? n.toLocaleString("en-US") : String(n));
   let s = card(W, H), x = lx;
   top.forEach((t, i) => {
     const w = ws[i] * k;
-    s += `<rect x="${f2(x)}" y="${ty}" width="${f2(w)}" height="${h}" fill="${i % 2 ? "#b4dea0" : "#a9c6f0"}" ${S2}/>` + txt(x + w / 2, ty - 12, t, 20);
-    s += show[i] === null ? ask(x + w / 2, ty + h / 2) : txt(x + w / 2, ty + h / 2 + 7, show[i]!, 20);
+    s += `<rect x="${f2(x)}" y="${ty}" width="${f2(w)}" height="${h}" fill="${i % 2 ? "#b4dea0" : "#a9c6f0"}" ${S2}/>` + (o.askTop === i ? ask(x + w / 2, ty - 19, 14) : txt(x + w / 2, ty - 13, say(t), fs));
+    if (!o.blank) s += show[i] === null ? ask(x + w / 2, ty + h / 2) : txt(x + w / 2, ty + h / 2 + 8, say(show[i]!), fs);
     x += w;
   });
-  s += `<rect x="${lx}" y="${ty}" width="${L}" height="${h}" fill="none" ${S}/>` + txt(lx - 12, ty + h / 2 + 7, side, 20, INK, "end");
-  return svg(W, H, `An area model ${top.join(" + ")} wide and ${side} tall; inside: ${show.map((v) => (v === null ? "a question mark" : v)).join(", ")}.`, s);
+  s += `<rect x="${lx}" y="${ty}" width="${L}" height="${h}" fill="none" ${S}/>` + (o.askSide ? ask(lx - 20, ty + h / 2) : txt(lx - 12, ty + h / 2 + 8, side, o.wide ? 26 : 20, INK, "end"));
+  const tops = top.map((t, i) => (o.askTop === i ? "a question mark" : say(t))), inside = o.blank ? "nothing written inside" : `inside: ${show.map((v) => (v === null ? "a question mark" : say(v))).join(", ")}`;
+  return svg(W, H, `An area model ${tops.join(" + ")} wide and ${o.askSide ? "a question mark" : side} tall; ${inside}.`, s);
 }
+

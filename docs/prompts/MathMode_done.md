@@ -1074,7 +1074,30 @@
   (a stadium, a museum, a website, a bridge, a zoo, a park, schools collecting cans, a factory, a store, a book fair).
   The introductions' sums and differences are kept out of the questions by the generators themselves (`BAN`, read from
   the introductions). No measurement units, so no Metric and US versions; no new picture kind.
-- **The next session** (Grade 4 Topic 3, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 3 "Use Strategies and Properties to Multiply by 1-Digit Numbers" (M9, 16 Dec 2026), 19 chapters,
+  3.1.1 to 3.8.1, none created (the "Also consider" items are 3.3.2, 3.4.3, 3.4.4, 3.5.2, 3.5.3, 3.5.4 and 3.6.3):** one
+  file, `src/math/g4/t03.ts`; `checkT3` in `test/math-g4.test.ts` works every answer out again from the question's
+  numbers and words (its own reader of +, −, × and ( ), and of a blank anywhere in a chain of equals) and from the
+  picture (the grid's rows and parts, the area model's tops, side and parts). Grade 3 knows the facts, one-digit × a
+  multiple of 10 and, in Topic 17, basic facts × 10, 100, 1,000 and two-digit × tens with a two-part model; Topic 3
+  goes further (Common Core 4.NBT.B.5, 4.NBT.A.1, 4.OA.A.2, 4.OA.A.3): patterns to thousands with the blank anywhere,
+  facts that end in 0 (how many zeros), missing factors, how many thousands, which product; estimates by rounding a
+  three- or four-digit factor (between which two products, more or less and why, reasonable or not, stories); partial
+  products with a blank, which sum, the missing factor; teen numbers on grids (`area`: a part, the split, a hidden top,
+  one more column); area models with two to four parts (which multiplication, which tops, which sum, the side, a top, a
+  part from the whole); the standard way (regrouping, a 0 inside, a child's slip, a missing digit); expanded form;
+  friendly pairs (2 × 5, 4 × 25, 2 × 50, 5 × 20), a factor split into two factors, the distributive property,
+  compensation (also a child's slip: only the difference taken away); the properties named and with blanks, the
+  expression NOT equal; equal-group, times-as-many, comparison and multi-step stories with Grade 4's own sentences (a
+  bakery, a stadium, stamp albums, a bottle factory, a library, a zoo, a card shop, a farm, a class, marbles, a coach).
+  The wrong answers are the slips: a zero lost or added, the 0 of a fact like 5 × 8 = 40 lost, regrouped digits not
+  added or added before multiplying, one place multiplied only, rounding the wrong way, a step left out. The
+  introductions' sums, differences and products are kept out of the questions (`BAN`; the test now checks × too from
+  Topic 3 on). No measurement units, so no Metric and US versions. The area model (`amodel`) gained a Grade 4 form
+  (`wide`): equal parts on a wider card, numbers with commas, larger digits, a question mark on a top (`askTop`) or at
+  the side (`askSide`), or nothing inside (`blank`); Grade 3's models are drawn as before. Screenshots at 390 × 844,
+  360 × 640 and 844 × 390 looked at.
+- **The next session** (Grade 4 Topic 4, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

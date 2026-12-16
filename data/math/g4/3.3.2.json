@@ -1,0 +1,256 @@
+{
+  "id": "g4-3.3.2",
+  "number": "3.3.2",
+  "name": "Multiply 1-digit numbers by teen numbers using grids",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Teen numbers on a grid",
+      "text": "A teen number is 10 and some ones. A grid with that many columns splits into a part 10 columns wide and a part with the ones. Each part has the same number of rows. Multiply each part, then add. If a part's squares and its rows are known, its width is the number that times the rows gives the squares. One more column adds one more row's worth."
+    },
+    {
+      "heading": "Example",
+      "text": "Eleven rows of nineteen: eleven times ten is one hundred ten, eleven times nine is ninety-nine, together two hundred nine. Twelve rows of nineteen is twelve more: two hundred twenty-one."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The grid shows 7 × 12 split into two parts. What is 7 × 12?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "91",
+              "text": "That is 7 too much. 7 × 12 = (7 × 10) + (7 × 2) = 70 + 14 = 84."
+            },
+            {
+              "option": "98",
+              "text": "That is 14 too much. 7 × 12 = (7 × 10) + (7 × 2) = 70 + 14 = 84."
+            },
+            {
+              "option": "105",
+              "text": "That is 21 too much. 7 × 12 = (7 × 10) + (7 × 2) = 70 + 14 = 84."
+            }
+          ],
+          "right": "84. 7 × 12 = (7 × 10) + (7 × 2) = 70 + 14 = 84.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 7,
+            "parts": [
+              10,
+              2
+            ],
+            "top": [
+              10,
+              2
+            ],
+            "side": 7,
+            "inner": [
+              70,
+              14
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The grid shows 6 × 19. What number goes in the part with the question mark?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That adds 6 and 9. The part is 6 rows of 9: 6 × 9 = 54. 6 × 19 = (6 × 10) + (6 × 9) = 60 + 54 = 114."
+            },
+            {
+              "option": "48",
+              "text": "That is 6 too little. The part is 6 rows of 9: 6 × 9 = 54. 6 × 19 = (6 × 10) + (6 × 9) = 60 + 54 = 114."
+            },
+            {
+              "option": "60",
+              "text": "That is the other part. The part is 6 rows of 9: 6 × 9 = 54. 6 × 19 = (6 × 10) + (6 × 9) = 60 + 54 = 114."
+            }
+          ],
+          "right": "54. The part is 6 rows of 9: 6 × 9 = 54. 6 × 19 = (6 × 10) + (6 × 9) = 60 + 54 = 114.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 6,
+            "parts": [
+              10,
+              9
+            ],
+            "top": [
+              10,
+              9
+            ],
+            "side": 6,
+            "inner": [
+              60,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shows how the grid splits 9 × 14?",
+          "answer": "(9 × 10) + (9 × 4)",
+          "wrong": [
+            {
+              "option": "(9 × 10) + 4",
+              "text": "The 4 columns have 9 rows too. 9 × 14 = (9 × 10) + (9 × 4) = 90 + 36 = 126."
+            },
+            {
+              "option": "(9 × 1) + (9 × 4)",
+              "text": "The left part is 10 columns wide, not 1. 9 × 14 = (9 × 10) + (9 × 4) = 90 + 36 = 126."
+            },
+            {
+              "option": "(9 × 10) × (9 × 4)",
+              "text": "Add the two parts; do not multiply them. 9 × 14 = (9 × 10) + (9 × 4) = 90 + 36 = 126."
+            }
+          ],
+          "right": "(9 × 10) + (9 × 4). 9 × 14 = (9 × 10) + (9 × 4) = 90 + 36 = 126.",
+          "pic": {
+            "kind": "area",
+            "rows": 9,
+            "parts": [
+              10,
+              4
+            ],
+            "top": [
+              10,
+              4
+            ],
+            "side": 9,
+            "inner": [
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The grid has 7 rows. What number goes where the question mark is on top?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "63 is the number of squares in the part, not its width. 63 squares in 7 rows: 7 × 9 = 63, so the part is 9 columns wide and the teen number is 19."
+            },
+            {
+              "option": "19",
+              "text": "19 is the whole width. 63 squares in 7 rows: 7 × 9 = 63, so the part is 9 columns wide and the teen number is 19."
+            },
+            {
+              "option": "56",
+              "text": "Taking 7 away does not find the width: think 7 × ___ = 63. 63 squares in 7 rows: 7 × 9 = 63, so the part is 9 columns wide and the teen number is 19."
+            }
+          ],
+          "right": "9. 63 squares in 7 rows: 7 × 9 = 63, so the part is 9 columns wide and the teen number is 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 7,
+            "parts": [
+              10,
+              9
+            ],
+            "top": [
+              10,
+              "?"
+            ],
+            "side": 7,
+            "inner": [
+              70,
+              63
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 × 17 is 6 × 10 plus how much more?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "102",
+              "text": "That is the whole product. The right part of the grid is 6 rows of 7: 6 × 7 = 42. 6 × 17 = (6 × 10) + (6 × 7) = 60 + 42 = 102."
+            },
+            {
+              "option": "92",
+              "text": "Take away 6 × 10 = 60, not 10. The right part of the grid is 6 rows of 7: 6 × 7 = 42. 6 × 17 = (6 × 10) + (6 × 7) = 60 + 42 = 102."
+            },
+            {
+              "option": "48",
+              "text": "That is 6 too much. The right part of the grid is 6 rows of 7: 6 × 7 = 42. 6 × 17 = (6 × 10) + (6 × 7) = 60 + 42 = 102."
+            }
+          ],
+          "right": "42. The right part of the grid is 6 rows of 7: 6 × 7 = 42. 6 × 17 = (6 × 10) + (6 × 7) = 60 + 42 = 102.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 6,
+            "parts": [
+              10,
+              7
+            ],
+            "top": [
+              10,
+              7
+            ],
+            "side": 6,
+            "inner": [
+              60,
+              null
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The grid shows 6 × 14. How much more is 6 × 15 than 6 × 14?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One more column has 6 squares, not 1. One more column of 6 squares: 6 × 15 = 90 and 6 × 14 = 84, 6 more."
+            },
+            {
+              "option": "90",
+              "text": "That is the product, not how much more. One more column of 6 squares: 6 × 15 = 90 and 6 × 14 = 84, 6 more."
+            },
+            {
+              "option": "15",
+              "text": "That is the teen number. One more column of 6 squares: 6 × 15 = 90 and 6 × 14 = 84, 6 more."
+            }
+          ],
+          "right": "6. One more column of 6 squares: 6 × 15 = 90 and 6 × 14 = 84, 6 more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "area",
+            "rows": 6,
+            "parts": [
+              10,
+              4
+            ],
+            "top": [
+              10,
+              4
+            ],
+            "side": 6,
+            "inner": [
+              60,
+              24
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

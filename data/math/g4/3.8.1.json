@@ -1,0 +1,155 @@
+{
+  "id": "g4-3.8.1",
+  "number": "3.8.1",
+  "name": "Multiply 1-digit numbers by 2-digit numbers: multi-step word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step problems",
+      "text": "Some stories need two or three steps. Find what the question asks, then plan the steps: multiply the equal groups first, then add or subtract. For two kinds of groups, multiply each. For \"times as many\" in all, add the first amount too. Write each step and check that the answer makes sense."
+    },
+    {
+      "heading": "Example",
+      "text": "A club buys 7 boxes of 32 balloons and 3 boxes of 45 streamers: 224 and 135, so 359 things. A team has 15 players and a club 9 times as many: 135, and 150 together."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farm plants 7 rows of 57 trees. Later 197 trees are moved to a park. How many trees are still on the farm?",
+          "answer": "202",
+          "wrong": [
+            {
+              "option": "192",
+              "text": "That is 10 too few. First 7 × 57 = 399. Then 399 − 197 = 202."
+            },
+            {
+              "option": "201",
+              "text": "That is 1 too little. First 7 × 57 = 399. Then 399 − 197 = 202."
+            },
+            {
+              "option": "399",
+              "text": "That is all the trees planted; take away the 197 moved. First 7 × 57 = 399. Then 399 − 197 = 202."
+            }
+          ],
+          "right": "202. First 7 × 57 = 399. Then 399 − 197 = 202.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school has 35 tablets. The library has 9 times as many tablets. How many tablets do the school and the library have in all?",
+          "answer": "350",
+          "wrong": [
+            {
+              "option": "315",
+              "text": "That is only the library. The library has 9 × 35 = 315. In all: 315 + 35 = 350."
+            },
+            {
+              "option": "44",
+              "text": "\"9 times as many\" means multiply. The library has 9 × 35 = 315. In all: 315 + 35 = 350."
+            },
+            {
+              "option": "280",
+              "text": "Add the school's 35; do not take them away. The library has 9 × 35 = 315. In all: 315 + 35 = 350."
+            }
+          ],
+          "right": "350. The library has 9 × 35 = 315. In all: 315 + 35 = 350.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A class buys 7 packs of 74 pencils and 5 packs of 99 markers. How many pencils and markers does it buy?",
+          "answer": "1,013",
+          "wrong": [
+            {
+              "option": "518",
+              "text": "That is only the pencils. 7 × 74 = 518 pencils and 5 × 99 = 495 markers: 518 + 495 = 1,013."
+            },
+            {
+              "option": "495",
+              "text": "That is only the markers. 7 × 74 = 518 pencils and 5 × 99 = 495 markers: 518 + 495 = 1,013."
+            },
+            {
+              "option": "2,076",
+              "text": "Each pack size goes with its own number of packs. 7 × 74 = 518 pencils and 5 × 99 = 495 markers: 518 + 495 = 1,013."
+            }
+          ],
+          "right": "1,013. 7 × 74 = 518 pencils and 5 × 99 = 495 markers: 518 + 495 = 1,013.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 6 bags of 78 marbles. Mei has 4 bags of 74 marbles. How many more marbles does Ana have than Mei?",
+          "answer": "172",
+          "wrong": [
+            {
+              "option": "171",
+              "text": "That is 1 too little. Ana: 6 × 78 = 468. Mei: 4 × 74 = 296. 468 − 296 = 172."
+            },
+            {
+              "option": "170",
+              "text": "That is 2 too little. Ana: 6 × 78 = 468. Mei: 4 × 74 = 296. 468 − 296 = 172."
+            },
+            {
+              "option": "169",
+              "text": "That is 3 too little. Ana: 6 × 78 = 468. Mei: 4 × 74 = 296. 468 − 296 = 172."
+            }
+          ],
+          "right": "172. Ana: 6 × 78 = 468. Mei: 4 × 74 = 296. 468 − 296 = 172.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A coach orders 2 shirts for each player. There are 6 teams of 29 players. How many shirts does the coach order?",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "174",
+              "text": "That is the players; each gets 2 shirts. Players: 6 × 29 = 174. Shirts: 2 × 174 = 348."
+            },
+            {
+              "option": "176",
+              "text": "Each player gets 2 shirts: multiply. Players: 6 × 29 = 174. Shirts: 2 × 174 = 348."
+            },
+            {
+              "option": "58",
+              "text": "There are 6 teams. Players: 6 × 29 = 174. Shirts: 2 × 174 = 348."
+            }
+          ],
+          "right": "348. Players: 6 × 29 = 174. Shirts: 2 × 174 = 348.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop has 4 boxes of 78 cards. It sells 102 cards and then gets 2 more boxes of 78 cards. How many cards does it have now?",
+          "answer": "366",
+          "wrong": [
+            {
+              "option": "210",
+              "text": "That leaves out the 2 boxes it got. 4 × 78 = 312; 312 − 102 = 210; 2 more boxes: 2 × 78 = 156; 210 + 156 = 366."
+            },
+            {
+              "option": "212",
+              "text": "It got 2 boxes of 78, not 2 cards. 4 × 78 = 312; 312 − 102 = 210; 2 more boxes: 2 × 78 = 156; 210 + 156 = 366."
+            },
+            {
+              "option": "570",
+              "text": "The cards sold are taken away. 4 × 78 = 312; 312 − 102 = 210; 2 more boxes: 2 × 78 = 156; 210 + 156 = 366."
+            }
+          ],
+          "right": "366. 4 × 78 = 312; 312 − 102 = 210; 2 more boxes: 2 × 78 = 156; 210 + 156 = 366.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

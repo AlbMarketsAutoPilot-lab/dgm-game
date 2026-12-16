@@ -1,0 +1,152 @@
+{
+  "id": "g4-3.2.1",
+  "number": "3.2.1",
+  "name": "Estimate products: multiply by 1-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate products",
+      "text": "To estimate a product, round the greater factor to its greatest place, then multiply the basic fact and add the zeros. If the factor was rounded down, the exact product is more than the estimate; if it was rounded up, the exact product is less. The exact product is between the products of the two round numbers on each side. An answer far from the estimate is not reasonable."
+    },
+    {
+      "heading": "Example",
+      "text": "Estimate 7 × 61,850: 61,850 rounds to 60,000, and 7 × 60,000 = 420,000. It was rounded down, so the exact product is more. 61,850 is between 60,000 and 70,000, so the product is between 420,000 and 490,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round 664 to the nearest hundred to estimate 3 × 664. What is the estimate?",
+          "answer": "2,100",
+          "wrong": [
+            {
+              "option": "2,200",
+              "text": "That is 100 too much. 664 rounds to 700; 3 × 700 = 2,100."
+            },
+            {
+              "option": "2,300",
+              "text": "That is 200 too much. 664 rounds to 700; 3 × 700 = 2,100."
+            },
+            {
+              "option": "2,400",
+              "text": "That is 300 too much. 664 rounds to 700; 3 × 700 = 2,100."
+            }
+          ],
+          "right": "2,100. 664 rounds to 700; 3 × 700 = 2,100.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "9 × 574 is between which two numbers?",
+          "answer": "4,500 and 5,400",
+          "wrong": [
+            {
+              "option": "5,400 and 6,300",
+              "text": "9 × 574 is less than 5,400. 574 is between 500 and 600, so 9 × 574 is between 9 × 500 = 4,500 and 9 × 600 = 5,400."
+            },
+            {
+              "option": "450 and 540",
+              "text": "A zero was left out of each. 574 is between 500 and 600, so 9 × 574 is between 9 × 500 = 4,500 and 9 × 600 = 5,400."
+            },
+            {
+              "option": "3,600 and 4,500",
+              "text": "9 × 574 is more than 4,500. 574 is between 500 and 600, so 9 × 574 is between 9 × 500 = 4,500 and 9 × 600 = 5,400."
+            }
+          ],
+          "right": "4,500 and 5,400. 574 is between 500 and 600, so 9 × 574 is between 9 × 500 = 4,500 and 9 × 600 = 5,400."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round 9,715 to the nearest thousand to estimate 4 × 9,715. What is the estimate?",
+          "answer": "40,000",
+          "wrong": [
+            {
+              "option": "41,000",
+              "text": "That is 1,000 too much. 9,715 rounds to 10,000; 4 × 10,000 = 40,000."
+            },
+            {
+              "option": "42,000",
+              "text": "That is 2,000 too much. 9,715 rounds to 10,000; 4 × 10,000 = 40,000."
+            },
+            {
+              "option": "43,000",
+              "text": "That is 3,000 too much. 9,715 rounds to 10,000; 4 × 10,000 = 40,000."
+            }
+          ],
+          "right": "40,000. 9,715 rounds to 10,000; 4 × 10,000 = 40,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana estimates 8 × 6,515 by rounding 6,515 to 7,000. Is the exact product more or less than 56,000?",
+          "answer": "Less: the number was rounded up",
+          "wrong": [
+            {
+              "option": "More: the number was rounded down",
+              "text": "Look again at which way the number was rounded. 6,515 was rounded up to 7,000, so 8 groups of 6,515 are less than 8 groups of 7,000: 8 × 6,515 is less than 56,000."
+            },
+            {
+              "option": "More: the number was rounded up",
+              "text": "Rounded up, the estimate is too big. 6,515 was rounded up to 7,000, so 8 groups of 6,515 are less than 8 groups of 7,000: 8 × 6,515 is less than 56,000."
+            },
+            {
+              "option": "Less: the number was rounded down",
+              "text": "Look again at which way the number was rounded. 6,515 was rounded up to 7,000, so 8 groups of 6,515 are less than 8 groups of 7,000: 8 × 6,515 is less than 56,000."
+            }
+          ],
+          "right": "Less: the number was rounded up. 6,515 was rounded up to 7,000, so 8 groups of 6,515 are less than 8 groups of 7,000: 8 × 6,515 is less than 56,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana says 6 × 9,953 = 59,718. Use an estimate: is that reasonable?",
+          "answer": "Yes: the estimate is 60,000",
+          "wrong": [
+            {
+              "option": "No: the estimate is 60,000",
+              "text": "Compare 59,718 with the estimate. 9,953 rounds to 10,000 and 6 × 10,000 = 60,000. 59,718 is close to 60,000, so it is reasonable."
+            },
+            {
+              "option": "Yes: the estimate is 600,000",
+              "text": "The estimate has one zero too many. 9,953 rounds to 10,000 and 6 × 10,000 = 60,000. 59,718 is close to 60,000, so it is reasonable."
+            },
+            {
+              "option": "No: the estimate is 6,000",
+              "text": "The estimate is missing a zero. 9,953 rounds to 10,000 and 6 × 10,000 = 60,000. 59,718 is close to 60,000, so it is reasonable."
+            }
+          ],
+          "right": "Yes: the estimate is 60,000. 9,953 rounds to 10,000 and 6 × 10,000 = 60,000. 59,718 is close to 60,000, so it is reasonable."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A printer makes 4 copies of a book with 4,633 pages. Round 4,633 to the nearest thousand. About how many pages does it print?",
+          "answer": "20,000",
+          "wrong": [
+            {
+              "option": "16,000",
+              "text": "4,633 rounds to 5,000, not 4,000. 4,633 rounds to 5,000; 4 × 5,000 = 20,000."
+            },
+            {
+              "option": "18,532",
+              "text": "That is the exact number; the question asks about how many, with 4,633 rounded. 4,633 rounds to 5,000; 4 × 5,000 = 20,000."
+            },
+            {
+              "option": "5,004",
+              "text": "That adds 4; 4 times as many means multiply. 4,633 rounds to 5,000; 4 × 5,000 = 20,000."
+            }
+          ],
+          "right": "20,000. 4,633 rounds to 5,000; 4 × 5,000 = 20,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

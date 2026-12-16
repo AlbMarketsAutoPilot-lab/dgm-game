@@ -1,0 +1,242 @@
+{
+  "id": "g4-3.4.2",
+  "number": "3.4.2",
+  "name": "Multiply 1-digit numbers by 2-digit or 3-digit numbers using area models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply with area models",
+      "text": "Write each part's product inside it: the top times the side. Add the parts to find the whole product. To find a missing part, multiply its top by the side, or take the other parts away from the whole. To find a missing top, think: the side times what number gives the part?"
+    },
+    {
+      "heading": "Example",
+      "text": "Side 9, tops 7,000, 300 and 50: the parts are 63,000, 2,700 and 450, and the whole is 66,150. If a part is 5,400 and the side is 9, its top is 600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 7 × 57? Add the parts of the area model.",
+          "answer": "399",
+          "wrong": [
+            {
+              "option": "350",
+              "text": "The last part, 49, was left out. 350 + 49 = 399."
+            },
+            {
+              "option": "499",
+              "text": "That is 100 too much. 350 + 49 = 399."
+            },
+            {
+              "option": "400",
+              "text": "That is 1 too much. 350 + 49 = 399."
+            }
+          ],
+          "right": "399. 350 + 49 = 399.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              7
+            ],
+            "side": 7,
+            "show": [
+              350,
+              49
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area model shows 9 × 97. What product goes in the part with the question mark?",
+          "answer": "810",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "A zero is missing: 90 has 1 zero. The part is 90 wide and 9 tall: 9 × 90 = 810."
+            },
+            {
+              "option": "99",
+              "text": "That adds 9; multiply. The part is 90 wide and 9 tall: 9 × 90 = 810."
+            },
+            {
+              "option": "8,100",
+              "text": "That is one zero too many. The part is 90 wide and 9 tall: 9 × 90 = 810."
+            }
+          ],
+          "right": "810. The part is 90 wide and 9 tall: 9 × 90 = 810.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              90,
+              7
+            ],
+            "side": 9,
+            "show": [
+              null,
+              63
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area model shows 7 × 748. What product goes in the part with the question mark?",
+          "answer": "4,900",
+          "wrong": [
+            {
+              "option": "49,000",
+              "text": "That is one zero too many. The part is 700 wide and 7 tall: 7 × 700 = 4,900."
+            },
+            {
+              "option": "5,000",
+              "text": "That is 100 too much. The part is 700 wide and 7 tall: 7 × 700 = 4,900."
+            },
+            {
+              "option": "5,100",
+              "text": "That is 200 too much. The part is 700 wide and 7 tall: 7 × 700 = 4,900."
+            }
+          ],
+          "right": "4,900. The part is 700 wide and 7 tall: 7 × 700 = 4,900.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              700,
+              40,
+              8
+            ],
+            "side": 7,
+            "show": [
+              null,
+              280,
+              56
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 9 × 539? Add the parts of the area model.",
+          "answer": "4,851",
+          "wrong": [
+            {
+              "option": "5,851",
+              "text": "That is 1,000 too much. 4,500 + 270 + 81 = 4,851."
+            },
+            {
+              "option": "4,861",
+              "text": "That is 10 too much. 4,500 + 270 + 81 = 4,851."
+            },
+            {
+              "option": "4,871",
+              "text": "That is 20 too much. 4,500 + 270 + 81 = 4,851."
+            }
+          ],
+          "right": "4,851. 4,500 + 270 + 81 = 4,851.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              500,
+              30,
+              9
+            ],
+            "side": 9,
+            "show": [
+              4500,
+              270,
+              81
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number goes where the question mark is on top of the area model?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "1,200",
+              "text": "1,200 is inside the part; the top is its width. The part holds 1,200 and is 3 tall: 3 × 400 = 1,200, so its top is 400."
+            },
+            {
+              "option": "1,197",
+              "text": "Taking 3 away does not find the top: think 3 × ___ = 1,200. The part holds 1,200 and is 3 tall: 3 × 400 = 1,200, so its top is 400."
+            },
+            {
+              "option": "500",
+              "text": "That is 100 too much. The part holds 1,200 and is 3 tall: 3 × 400 = 1,200, so its top is 400."
+            }
+          ],
+          "right": "400. The part holds 1,200 and is 3 tall: 3 × 400 = 1,200, so its top is 400.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              400,
+              60,
+              3
+            ],
+            "side": 3,
+            "show": [
+              1200,
+              180,
+              9
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The whole area model is 1,820. What product goes in the part with the question mark?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the top; the part is 4 times it. The other parts make 1,800, and 1,820 − 1,800 = 20. Check: 4 × 5 = 20."
+            },
+            {
+              "option": "220",
+              "text": "That takes away only the first part. The other parts make 1,800, and 1,820 − 1,800 = 20. Check: 4 × 5 = 20."
+            },
+            {
+              "option": "1,800",
+              "text": "That is the other parts together. The other parts make 1,800, and 1,820 − 1,800 = 20. Check: 4 × 5 = 20."
+            }
+          ],
+          "right": "20. The other parts make 1,800, and 1,820 − 1,800 = 20. Check: 4 × 5 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              400,
+              50,
+              5
+            ],
+            "side": 4,
+            "show": [
+              1600,
+              200,
+              null
+            ],
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}
