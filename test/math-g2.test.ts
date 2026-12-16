@@ -1080,7 +1080,7 @@ function checkT14(q: Question): boolean | null {
     }
     return is(P - L.reduce((a, x) => a + (x ? x[0] : 0), 0));
   }
-  if (Q === "The dots are 1 centimeter apart. Find the perimeter in centimeters.") {
+  if (/^The dots are 1 (centimeter|inch) apart\. Find the perimeter in (centimeters|inches)\.$/.test(Q)) {
     if (p?.kind !== "geo") throw new Error("no geo picture"); const pts = p.shape.pts;
     expect(p.shape.over, Q).toBe(true);
     return is(pts.reduce((a, pt, i) => { const n = pts[(i + 1) % pts.length]; expect(pt[0] === n[0] || pt[1] === n[1]).toBe(true); return a + Math.abs(n[0] - pt[0]) + Math.abs(n[1] - pt[1]); }, 0));
@@ -1112,7 +1112,7 @@ function checkT14(q: Question): boolean | null {
   }
   if ((m = /^The red (\w+) is (\d+) (\w+) shorter than the blue \1\. The red \1 is (\d+) \3 long\. Which equation can you use to find the blue \1's length\?$/.exec(Q))) { unit(m[3]); return eqFor(N(m[2]) + N(m[4]), N(m[2]), N(m[4])); }
   if ((m = /^The green (\w+) is (\d+) (\w+) long\. The blue \1 is (\d+) \3 longer than the green \1\. The red \1 is (\d+) \3 shorter than the blue \1\. How many \3 long is the red \1\?$/.exec(Q))) { unit(m[3]); return is(N(m[2]) + N(m[4]) - N(m[5])); }
-  if ((m = /^(\w+) is (\d+) inches shorter than \1's dad\. \1 is (\d+) inches tall\. How many inches tall is \1's dad\?$/.exec(Q))) return is(N(m[2]) + N(m[3]));
+  if ((m = /^(\w+) is (\d+) (inches|centimeters) shorter than \1's dad\. \1 is (\d+) \3 tall\. How many \3 tall is \1's dad\?$/.exec(Q))) return is(N(m[2]) + N(m[4]));
   // ---- 14-3: the change or the start unknown ----
   if ((m = /^A ([\w ]+) was (\d+) (\w+) tall\. Now it is (\d+) \3 tall\. How many \3 did it grow\?$/.exec(Q))) {
     unit(m[3]); const [a, b] = [N(m[2]), N(m[4])];
@@ -1149,14 +1149,15 @@ function checkT14(q: Question): boolean | null {
   // ---- 14-5: a measuring tape ----
   const tape = () => { if (p?.kind !== "tape") throw new Error(`no tape: ${Q}`); for (const it of p.items) expect(it.from >= p.from && it.from + it.len <= p.to && Number.isInteger(it.len), Q).toBe(true); return p; };
   if ((m = /^How many (centimeters|inches) long is the ribbon\? Use the measuring tape\.$/.exec(Q))) { const T = tape(); expect(T.items.length === 1 && T.items[0].t === "ribbon" && AB14[m[1]] === T.unit, Q).toBe(true); return is(T.items[0].len); }
-  if ((m = /^How many centimeters longer is the ribbon than the (\w+)\?$/.exec(Q))) {
-    const T = tape(), r = T.items.find((x) => x.t === "ribbon"), o = T.items.find((x) => x.t === m![1]); expect(T.unit === "cm" && T.items.length === 2 && !!r && !!o, Q).toBe(true);
+  if ((m = /^How many (centimeters|inches) longer is the ribbon than the (\w+)\?$/.exec(Q))) {
+    const T = tape(), r = T.items.find((x) => x.t === "ribbon"), o = T.items.find((x) => x.t === m![2]); expect(T.unit === AB14[m[1]] && T.items.length === 2 && !!r && !!o, Q).toBe(true);
     return is(r!.len - o!.len);
   }
-  if (Q === "The two ribbons lie end to end on the measuring tape. How many centimeters long are they together?") {
-    const T = tape(), [a, b] = T.items; expect(T.items.length === 2 && b.from === a.from + a.len && T.unit === "cm", Q).toBe(true); return is(a.len + b.len);
+  if ((m = /^The two ribbons lie end to end on the measuring tape\. How many (centimeters|inches) long are they together\?$/.exec(Q))) {
+    const T = tape(), [a, b] = T.items; expect(T.items.length === 2 && b.from === a.from + a.len && T.unit === AB14[m[1]], Q).toBe(true); return is(a.len + b.len);
   }
   if (Q === "1 meter is 100 centimeters. How many more centimeters of ribbon would make 1 meter?") { const T = tape(); expect(T.items.length === 1 && T.unit === "cm", Q).toBe(true); return is(100 - T.items[0].len); }
+  if (Q === "1 yard is 36 inches. How many more inches of ribbon would make 1 yard?") { const T = tape(); expect(T.items.length === 1 && T.unit === "in", Q).toBe(true); return is(36 - T.items[0].len); }
   return null;
 }
 
