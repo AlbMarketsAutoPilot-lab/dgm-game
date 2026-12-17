@@ -1,0 +1,396 @@
+{
+  "id": "g4-8.4.2",
+  "number": "8.4.2",
+  "name": "Sort multiples into a Venn diagram",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiples in a Venn diagram",
+      "text": "A Venn diagram has two rings. In the left ring go the multiples of one number, in the right ring the multiples of another. Numbers that are multiples of both go where the rings cross; numbers that are multiples of neither go outside. Test a number by dividing. With rings for 10 and 15: 20 goes in the ring of 10 only, 45 in the ring of 15 only, 30 where the rings cross, and 37 outside. The numbers where the rings cross are the multiples of the least number in both lists: for 10 and 15 it is 30 (not 10 × 15 = 150), so from 1 to 100 there are 3: 30, 60 and 90."
+    },
+    {
+      "heading": "Example",
+      "text": "Count by 15s until a number divides by 10: 15, 30. So 30 is the least."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does 27 go in the Venn diagram?",
+          "answer": "Ring of 9 only",
+          "wrong": [
+            {
+              "option": "Ring of 6 only",
+              "text": "That place is for a multiple of 6 but not of 9. 27 ÷ 6 has a remainder, and 27 ÷ 9 = 3: 27 is a multiple of 9 but not of 6."
+            },
+            {
+              "option": "Both rings",
+              "text": "That place is for a multiple of both 6 and 9. 27 ÷ 6 has a remainder, and 27 ÷ 9 = 3: 27 is a multiple of 9 but not of 6."
+            },
+            {
+              "option": "Outside",
+              "text": "That place is for a multiple of neither 6 nor 9. 27 ÷ 6 has a remainder, and 27 ÷ 9 = 3: 27 is a multiple of 9 but not of 6."
+            }
+          ],
+          "right": "Ring of 9 only. 27 ÷ 6 has a remainder, and 27 ÷ 9 = 3: 27 is a multiple of 9 but not of 6.",
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 6",
+            "right": "Multiples of 9",
+            "items": [
+              {
+                "n": 60,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 48,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 54,
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "n": 45,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 9,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 59,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 56,
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number goes where the two rings cross?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "40 ÷ 4 = 10, and 40 ÷ 9 has a remainder: 40 is a multiple of 4 but not of 9. 36 ÷ 4 = 9, and 36 ÷ 9 = 4: 36 is a multiple of both, so it goes where the rings cross."
+            },
+            {
+              "option": "27",
+              "text": "27 ÷ 4 has a remainder, and 27 ÷ 9 = 3: 27 is a multiple of 9 but not of 4. 36 ÷ 4 = 9, and 36 ÷ 9 = 4: 36 is a multiple of both, so it goes where the rings cross."
+            },
+            {
+              "option": "49",
+              "text": "49 ÷ 4 has a remainder, and 49 ÷ 9 has a remainder: 49 is a multiple of neither 4 nor 9. 36 ÷ 4 = 9, and 36 ÷ 9 = 4: 36 is a multiple of both, so it goes where the rings cross."
+            }
+          ],
+          "right": "36. 36 ÷ 4 = 9, and 36 ÷ 9 = 4: 36 is a multiple of both, so it goes where the rings cross.",
+          "shuffle": true,
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 4",
+            "right": "Multiples of 9",
+            "items": [
+              {
+                "n": 44,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 56,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 54,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 45,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 33,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 3,
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One number is in the wrong place. Which one?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "51 is in the right place: it is a multiple of 3 but not of 2. 29 ÷ 2 has a remainder, and 29 ÷ 3 has a remainder: 29 is a multiple of neither 2 nor 3, so it belongs outside both rings."
+            },
+            {
+              "option": "55",
+              "text": "55 is in the right place: it is a multiple of neither 2 nor 3. 29 ÷ 2 has a remainder, and 29 ÷ 3 has a remainder: 29 is a multiple of neither 2 nor 3, so it belongs outside both rings."
+            },
+            {
+              "option": "12",
+              "text": "12 is in the right place: it is a multiple of both 2 and 3. 29 ÷ 2 has a remainder, and 29 ÷ 3 has a remainder: 29 is a multiple of neither 2 nor 3, so it belongs outside both rings."
+            }
+          ],
+          "right": "29. 29 ÷ 2 has a remainder, and 29 ÷ 3 has a remainder: 29 is a multiple of neither 2 nor 3, so it belongs outside both rings.",
+          "shuffle": true,
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 2",
+            "right": "Multiples of 3",
+            "items": [
+              {
+                "n": 16,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 50,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 12,
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "n": 51,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 21,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 55,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 29,
+                "c": 0,
+                "where": "R"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many numbers from 1 to 91 go where the two rings cross?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That counts all the multiples of 4. The numbers in both rings are the multiples of 36, the least number that 4 and 9 both divide: 36 × 2 = 72 is the last one up to 91."
+            },
+            {
+              "option": "10",
+              "text": "That counts all the multiples of 9. The numbers in both rings are the multiples of 36, the least number that 4 and 9 both divide: 36 × 2 = 72 is the last one up to 91."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. The numbers in both rings are the multiples of 36, the least number that 4 and 9 both divide: 36 × 2 = 72 is the last one up to 91."
+            }
+          ],
+          "right": "2. The numbers in both rings are the multiples of 36, the least number that 4 and 9 both divide: 36 × 2 = 72 is the last one up to 91.",
+          "shuffle": true,
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 4",
+            "right": "Multiples of 9",
+            "items": [
+              {
+                "n": 60,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 16,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 36,
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "n": 45,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 27,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 14,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 42,
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number goes in the ring for multiples of 5 only?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "92",
+              "text": "92 ÷ 2 = 46, and 92 ÷ 5 has a remainder: 92 is a multiple of 2 but not of 5. 85 ÷ 2 has a remainder, and 85 ÷ 5 = 17: 85 is a multiple of 5 but not of 2."
+            },
+            {
+              "option": "100",
+              "text": "100 ÷ 2 = 50, and 100 ÷ 5 = 20: 100 is a multiple of both 2 and 5. 85 ÷ 2 has a remainder, and 85 ÷ 5 = 17: 85 is a multiple of 5 but not of 2."
+            },
+            {
+              "option": "81",
+              "text": "81 ÷ 2 has a remainder, and 81 ÷ 5 has a remainder: 81 is a multiple of neither 2 nor 5. 85 ÷ 2 has a remainder, and 85 ÷ 5 = 17: 85 is a multiple of 5 but not of 2."
+            }
+          ],
+          "right": "85. 85 ÷ 2 has a remainder, and 85 ÷ 5 = 17: 85 is a multiple of 5 but not of 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 2",
+            "right": "Multiples of 5",
+            "items": [
+              {
+                "n": 18,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 58,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 50,
+                "c": 0,
+                "where": "B"
+              },
+              {
+                "n": 15,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 45,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 21,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 9,
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the least number that goes where the two rings cross?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 is not a multiple of 5. Count by 7s until a number divides by 5: 7, 14, 21, 28, 35. 35 ÷ 5 = 7."
+            },
+            {
+              "option": "70",
+              "text": "70 is in both rings, but 35 is less. Count by 7s until a number divides by 5: 7, 14, 21, 28, 35. 35 ÷ 5 = 7."
+            },
+            {
+              "option": "36",
+              "text": "That is 1 too much. Count by 7s until a number divides by 5: 7, 14, 21, 28, 35. 35 ÷ 5 = 7."
+            }
+          ],
+          "right": "35. Count by 7s until a number divides by 5: 7, 14, 21, 28, 35. 35 ÷ 5 = 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "venn2",
+            "left": "Multiples of 5",
+            "right": "Multiples of 7",
+            "items": [
+              {
+                "n": 45,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 40,
+                "c": 0,
+                "where": "L"
+              },
+              {
+                "n": 42,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 49,
+                "c": 0,
+                "where": "R"
+              },
+              {
+                "n": 51,
+                "c": 0,
+                "where": "O"
+              },
+              {
+                "n": 39,
+                "c": 0,
+                "where": "O"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

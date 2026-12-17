@@ -1187,7 +1187,35 @@
   multiple, one multiple too many. No measurement units, so no Metric and US versions; no new picture (the dot array
   `darray` of Topic 5 shows a factor pair). The factor-pair lists are at most 5 pairs, so an option stays on one line;
   screenshots at 360 × 640 of a list question and the array question looked at.
-- **The next session** (Grade 4 Topic 8, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 8 "Extend Understanding of Fraction Equivalence and Ordering" (M9, 16 Dec 2026), 15 chapters, 8.1.1
+  to 8.7.1, none created (the "Also consider" items are 8.4.2, 8.5.3, 8.6.3 and 8.6.4):** one file, `src/math/g4/t08.ts`;
+  `checkT8` in `test/math-g4.test.ts` works every answer out again from the question's fractions and words and from the
+  picture (the model's parts, shaded parts and small squares; the dots, points and letters of the number lines; the
+  bars and circles; the numbers of the Venn diagram and their places). Grade 3 Topics 12, 13 and 17 know fractions with
+  bottom numbers 2, 3, 4, 6 and 8 (equal fractions with strips and number lines, same top or same bottom compared,
+  benchmarks 0, 1/2 and 1); Topic 8 goes further (Common Core 4.NF.A.1-2, 4.OA.B.4 for the Venn diagram, 4.NF.C.5 for
+  hundredths): area models cut again by thin lines (two fractions for one model, the blank, a second model of the same
+  size, tenths as hundredths in a 10 × 10 square, which is NOT equal); equal fractions on number lines from 0 to 1 and
+  to 2 (the point, parts counted from 0, the dot named with a given bottom number, two and three lines, the odd one);
+  missing numerators and denominators by multiplying (to 100, two blanks) and by dividing (a common factor, the smallest
+  top and bottom numbers, which is NOT equal); patterns of equal fractions (next, blank, nth, a given top or bottom
+  number, not in the pattern); multiples sorted into a Venn diagram (where a number goes, the middle, the number in the
+  wrong place, how many to a limit, the least common multiple, numbers 50 to 100); benchmarks with fifths, tenths and
+  twelfths (greater or less than 1/2 by doubling the top, closest to 1 and to 1/2, the closest of 0, 1/2, 1 and 1 1/2,
+  two between 1/2 and 1); comparing with 1/2 and 1 (who ate more, missing pieces, past 1, orders, a fraction between);
+  missing numerators against 1/2 and 1 (which, the greatest, the least, how many); comparing and ordering with
+  different bottom numbers on number lines, with a common bottom number, with bars, circles and two area models (how
+  many twelfths more, a child's "greater bottom number" claim); recipes. The recipes have units: Metric (liter,
+  kilogram) and US (cup), each with its own numbers (the US quiz starts one step later in the seed), fractions in
+  simplest form. The wrong answers are the slips: adding the same number to the top and the bottom, parts counted for
+  pieces, the white part, a greater bottom number taken for a greater fraction, one part or one place off. "Which
+  fraction is greater (less) than 1/2?" uses fifths, tenths and twelfths only, and "Which fraction is greater than
+  ...?" always has one of them (Grade 3 asks both with 2 to 8, found by the test). The picture `venn2` takes numbers
+  (`n`, their own places in the rings, smaller ring names); seen at 390x844, 360x640 and 844x390: long place names
+  ("Multiples of 9 only") shrank the diagram, so the answers are "Ring of 9 only", "Both rings", "Outside"; letters
+  on a number line stand at least 2 parts apart; lists of three fractions shown with a picture are at most 14
+  letters, so the answers stand in two columns.
+- **The next session** (Grade 4 Topic 9, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -11,7 +11,7 @@ import { G2 } from "../src/math/g2";
 import { G3 } from "../src/math/g3";
 import { G4 } from "../src/math/g4";
 import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
-import type { CountPic } from "../src/render/art-count";
+import type { CountPic, Share } from "../src/render/art-count";
 
 /** "345,678" → 345678; a number past 999 must have its commas in the right places. */
 const N = (x: string) => { expect(/^\d{1,3}(,\d{3})*$/.test(x), `number ${x}`).toBe(true); return Number(x.replace(/,/g, "")); };
@@ -823,6 +823,161 @@ function checkT7(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 8: fractions ----
+type Fr8 = [number, number];
+/** "3/4" → [3, 4]; "1 1/2", "0" and "1" for the benchmarks. */
+const F8 = (t: string): Fr8 => {
+  const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t);
+  if (m) return [(m[1] ? +m[1] * +m[3] : 0) + +m[2], +m[3]];
+  expect(/^\d+$/.test(t), `a fraction: ${t}`).toBe(true); return [+t, 1];
+};
+const cv8 = (x: Fr8, y: Fr8) => x[0] * y[1] - y[0] * x[1];
+const eq8 = (x: Fr8, y: Fr8) => cv8(x, y) === 0;
+const gcd8 = (a: number, b: number): number => (b ? gcd8(b, a % b) : a);
+const dist8 = (x: Fr8, y: Fr8): Fr8 => [Math.abs(cv8(x, y)), x[1] * y[1]];
+const rel8 = (o: string) => { const m = /^(\d+\/\d+) ([<>=]) (\d+\/\d+)$/.exec(o); expect(m, o).not.toBeNull(); const c = cv8(F8(m![1]), F8(m![3])); return m![2] === "<" ? c < 0 : m![2] === ">" ? c > 0 : c === 0; };
+const lcm8 = (a: number, b: number) => (a * b) / gcd8(a, b);
+const WORD8: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, fifths: 5, sixths: 6, eighths: 8, ninths: 9, tenths: 10, twelfths: 12 };
+const FRX = String.raw`(\d+\/\d+)`;
+const rx = (s: string) => new RegExp(`^${s.replace(/F/g, FRX)}$`);
+function checkT8(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const nums = (ok: (n: number) => boolean) => { opts.forEach((o) => expect(isNum(o), Q).toBe(true)); return exactlyOne((o) => ok(N(o))); };
+  const pair = (o: string) => { const m = /^(\d+\/\d+) and (\d+\/\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return [F8(m![1]), F8(m![2])]; };
+  /** One option only is the list of these fractions in order. */
+  const order = (fs: string[], up: boolean) => {
+    const s = [...fs].sort((x, y) => (up ? cv8(F8(x), F8(y)) : cv8(F8(y), F8(x))));
+    for (let i = 1; i < s.length; i++) expect(cv8(F8(s[i - 1]), F8(s[i])), Q).not.toBe(0);
+    opts.forEach((o) => expect([...o.split(", ")].sort(), `${Q}: ${o}`).toEqual([...fs].sort()));
+    return exactlyOne((o) => o === s.join(", "));
+  };
+  const dir = () => { const m = /from (least to greatest|greatest to least)\?$/.exec(Q); expect(m, Q).not.toBeNull(); return m![1] === "least to greatest"; };
+  const cmp = () => exactlyOne(rel8);
+  /** The share model: its fraction of shaded parts, its parts and its small squares. */
+  const share = (s: Share) => { const parts = s.parts.length, a = s.shade?.length ?? 0; return { parts, a, sq: s.shape === "rect" ? s.w * s.h : 0 }; };
+  const pic = <K extends CountPic["kind"]>(k: K) => { if (p?.kind !== k) throw new Error(`no ${k}: ${Q}`); return p as Extract<CountPic, { kind: K }>; };
+  const venn = () => { const v = pic("venn2"), a = +/^Multiples of (\d+)$/.exec(v.left)![1], b = +/^Multiples of (\d+)$/.exec(v.right)![1]; const at = (x: number) => (x % a === 0 && x % b === 0 ? "B" : x % a === 0 ? "L" : x % b === 0 ? "R" : "O"); return { v, a, b, at }; };
+  const vennOK = () => { const { v, at } = venn(); v.items.forEach((it) => expect(at(it.n!), `${Q}: ${it.n}`).toBe(it.where)); return venn(); };
+  const pts = (l: { n: number; pts?: [number, string][] }) => (l.pts ?? []).map(([t, s]) => [[t, l.n] as Fr8, s] as const);
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- 8.1.1 ----
+    [rx(String.raw`The model shows (\d+)/(\d+)\. Thin lines cut each part into (\d+) equal pieces\. What fraction of the whole is shaded\?`), ([a, b, r]) => {
+      const { parts, a: k, sq } = share(pic("share").s); expect([parts, k, sq], Q).toEqual([+b, +a, +b * +r]);
+      return exactlyOne((o) => F8(o)[1] === sq && eq8(F8(o), [k, parts]));
+    }],
+    [/^The thick lines cut the model into equal parts, and the thin lines cut it into small pieces\. Which two fractions name the shaded part\?$/, () => {
+      const { parts, a, sq } = share(pic("share").s); return exactlyOne((o) => { const [x, y] = pair(o); return x[1] === parts && y[1] === sq && eq8(x, [a, parts]) && eq8(y, [a, parts]); });
+    }],
+    [rx(String.raw`The model shows (\d+)/(\d+), cut into (\d+) small pieces\. \1/\2 = ___/\3\. What number goes in the blank\?`), ([a, b, n]) => {
+      const { parts, a: k, sq } = share(pic("share").s); expect([parts, k, sq], Q).toEqual([+b, +a, +n]); return is((+a * +n) / +b);
+    }],
+    [rx(String.raw`Model A shows (\d+)/(\d+)\. Model B is the same size, cut into (\d+) equal parts\. How many parts of model B must be shaded to show a fraction equal to \1/\2\?`), ([a, b, n]) => {
+      const s = pic("shares"); expect([s.items[0].parts.length, s.items[0].shade?.length, s.items[1].parts.length, s.items[0].shape === "rect" && s.items[1].shape === "rect" && s.items[0].w === s.items[1].w && s.items[0].h === s.items[1].h], Q).toEqual([+b, +a, +n, true]);
+      return is((+a * +n) / +b);
+    }],
+    [/^The square has 10 equal columns, and (\d+) are shaded\. Thin lines cut it into 100 small squares\. \1\/10 = ___\/100\. What number goes in the blank\?$/, ([a]) => {
+      const { parts, a: k, sq } = share(pic("share").s); expect([parts, k, sq], Q).toEqual([10, +a, 100]); return is(10 * +a);
+    }],
+    [/^The model shows (\d+)\/(\d+)\. Which fraction is NOT equal to \1\/\2\?$/, ([a, b]) => { const { parts, a: k } = share(pic("share").s); expect([parts, k], Q).toEqual([+b, +a]); return exactlyOne((o) => !eq8(F8(o), [+a, +b])); }],
+    // ---- 8.2.1 ----
+    [/^Which point on the number line shows a fraction equal to (\d+)\/(\d+)\?$/, ([a, b]) => { const l = pic("fline"); return exactlyOne((o) => pts(l).some(([x, s]) => s === o && eq8(x, [+a, +b]))); }],
+    [/^On a number line with each whole cut into (\d+) equal parts, how many parts from 0 is (\d+)\/(\d+)\?$/, ([n, a, b]) => { expect(pic("fline").n, Q).toBe(+n); return is((+a * +n) / +b); }],
+    [/^The dot on the number line is at a fraction with (\d+) as its bottom number\. Which fraction is it\?$/, ([b]) => { const l = pic("fline"); return exactlyOne((o) => F8(o)[1] === +b && eq8(F8(o), [l.dot!, l.n])); }],
+    [/^The dot on the top line is at (\d+)\/(\d+)\. Which point on the bottom line is at an equal fraction\?$/, ([a, b]) => {
+      const [t, u] = pic("flines").ls; expect([t.n, t.dot], Q).toEqual([+b, +a]); return exactlyOne((o) => pts(u).some(([x, s]) => s === o && eq8(x, [+a, +b])));
+    }],
+    // ---- 8.2.2 ----
+    [/^The dot on the top line is at (\d+)\/(\d+)\. Which fraction on the bottom line is equal to \1\/\2\?$/, ([a, b]) => {
+      const [t, u] = pic("flines").ls; expect([t.n, t.dot], Q).toEqual([+b, +a]); return exactlyOne((o) => F8(o)[1] === u.n && eq8(F8(o), [+a, +b]));
+    }],
+    [/^The two dots are at the same place\. Which equation is true\?$/, () => {
+      const [t, u] = pic("flines").ls; expect(eq8([t.dot!, t.n], [u.dot!, u.n]), Q).toBe(true);
+      return exactlyOne((o) => { const [x, y] = o.split(" = ").map(F8); return eq8(x, y) && eq8(x, [t.dot!, t.n]) && y[1] === u.n; });
+    }],
+    [/^The dot on the top line is at (\d+)\/(\d+)\. Which two fractions on the other lines are equal to \1\/\2\?$/, ([a, b]) => {
+      const [t, u, w] = pic("flines").ls; expect([t.n, t.dot], Q).toEqual([+b, +a]);
+      return exactlyOne((o) => { const [x, y] = pair(o); return x[1] === u.n && y[1] === w.n && eq8(x, [+a, +b]) && eq8(y, [+a, +b]); });
+    }],
+    [/^Use the number lines\. Which fraction is NOT equal to the other three\?$/, () => {
+      const ls = pic("flines").ls, d: Fr8 = [ls[0].dot!, ls[0].n]; opts.forEach((o) => expect(ls.map((l) => l.n), `${Q}: ${o}`).toContain(F8(o)[1]));
+      return exactlyOne((o) => !eq8(F8(o), d));
+    }],
+    // ---- 8.3.1, 8.4.1 ----
+    [/^(\d+)\/(\d+) = ___\/(\d+)\. What is the missing numerator\?$/, ([a, b, d]) => is((+a * +d) / +b)],
+    [/^(\d+)\/(\d+) = (\d+)\/___\. What is the missing denominator\?$/, ([a, b, k]) => is((+b * +k) / +a)],
+    [/^(\d+)\/(\d+) = ___\/(\d+) = (\d+)\/___\. What numbers go in the blanks, in order\?$/, ([a, b, d, k]) => exactlyOne((o) => o === `${(+a * +d) / +b} and ${(+b * +k) / +a}`)],
+    // ---- 8.3.2 ----
+    [rx(String.raw`The fractions (F(?:, F)*) are equal\. What fraction comes next in the pattern\?`), ([l]) => { const xs = l.split(", ").map(F8), x = xs[0]; xs.forEach((y, i) => expect(y, Q).toEqual([(i + 1) * x[0], (i + 1) * x[1]])); return exactlyOne((o) => o === `${(xs.length + 1) * x[0]}/${(xs.length + 1) * x[1]}`); }],
+    [rx(String.raw`What fraction goes in the blank\? F, F, ___, F, F`), ([t1, t2, t4, t5]) => { const x = F8(t1); [t2, t4, t5].map(F8).forEach((y, i) => expect(y, Q).toEqual([[2, 4, 5][i] * x[0], [2, 4, 5][i] * x[1]])); return exactlyOne((o) => o === `${3 * x[0]}/${3 * x[1]}`); }],
+    [rx(String.raw`The pattern F, F, F, \.\.\. goes on\. What is the (\d+)(?:st|nd|rd|th) fraction\?`), ([t1, , , k]) => { const x = F8(t1); return exactlyOne((o) => o === `${+k * x[0]}/${+k * x[1]}`); }],
+    [rx(String.raw`In the pattern F, F, F, \.\.\., which fraction has (\d+) as its (top|bottom) number\?`), ([t1, , , n, w]) => { const x = F8(t1); return exactlyOne((o) => F8(o)[w === "top" ? 0 : 1] === +n && eq8(F8(o), x) && F8(o)[0] % x[0] === 0); }],
+    [rx(String.raw`Which fraction is NOT in the pattern F, F, F, \.\.\.\?`), ([t1]) => { const x = F8(t1); return exactlyOne((o) => { const y = F8(o); return !(y[0] % x[0] === 0 && (y[0] / x[0]) * x[1] === y[1]); }); }],
+    // ---- 8.4.1 ----
+    [/^Divide the top and the bottom of (\d+)\/(\d+) by (\d+)\. Which fraction do you get\?$/, ([a, b, g]) => exactlyOne((o) => o === `${+a / +g}/${+b / +g}`)],
+    [/^Which fraction is equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]))],
+    [/^By which number can you divide both the top and the bottom of (\d+)\/(\d+)\?$/, ([a, b]) => nums((x) => x > 1 && +a % x === 0 && +b % x === 0)],
+    [/^Which fraction equal to (\d+)\/(\d+) has the smallest top and bottom numbers\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]) && gcd8(...F8(o)) === 1)],
+    [/^Which fraction is NOT equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => !eq8(F8(o), [+a, +b]))],
+    // ---- 8.4.2 ----
+    [/^Where does (\d+) go in the Venn diagram\?$/, ([x]) => { const { a, b, at } = vennOK(); return exactlyOne((o) => o === { L: `Ring of ${a} only`, R: `Ring of ${b} only`, B: "Both rings", O: "Outside" }[at(+x)]); }],
+    [/^Which number goes where the two rings cross\?$/, () => { const { at } = vennOK(); return nums((x) => at(x) === "B"); }],
+    [/^One number is in the wrong place\. Which one\?$/, () => { const { v, at } = venn(), bad = v.items.filter((it) => at(it.n!) !== it.where); expect(bad.length, Q).toBe(1); return is(bad[0].n!); }],
+    [/^How many numbers from 1 to (\d+) go where the two rings cross\?$/, ([m]) => { const { a, b } = vennOK(); return is(Math.floor(+m / lcm8(a, b))); }],
+    [/^Which number goes in the ring for multiples of (\d+) only\?$/, ([d]) => { const { a, b, at } = vennOK(); expect([a, b], Q).toContain(+d); return nums((x) => at(x) === (+d === a ? "L" : "R")); }],
+    [/^What is the least number that goes where the two rings cross\?$/, () => { const { a, b } = vennOK(); return is(lcm8(a, b)); }],
+    // ---- 8.5.1 ----
+    [/^Which fraction is (greater|less) than 1\/2\?$/, ([w]) => exactlyOne((o) => (w === "greater" ? cv8(F8(o), [1, 2]) > 0 : cv8(F8(o), [1, 2]) < 0))],
+    [/^Which fraction is closest to (1|1\/2)\?$/, ([m]) => { const d = (o: string) => dist8(F8(o), F8(m)); return exactlyOne((o) => opts.every((z) => z === o || cv8(d(o), d(z)) < 0)); }],
+    [rx(String.raw`Which benchmark is F closest to: 0, 1/2, 1 or 1 1/2\?`), ([x]) => { expect([...opts].sort(), Q).toEqual(["0", "1", "1 1/2", "1/2"]); const d = (o: string) => dist8(F8(x), F8(o)); return exactlyOne((o) => opts.every((z) => z === o || cv8(d(o), d(z)) < 0)); }],
+    [/^Which two fractions are both between 1\/2 and 1\?$/, () => exactlyOne((o) => pair(o).every((x) => cv8(x, [1, 2]) > 0 && cv8(x, [1, 1]) < 0))],
+    // ---- comparisons (8.5.2, 8.6.1, 8.6.2, 8.6.3) ----
+    [rx(String.raw`Use (?:1/2|1) to compare F and F\. Which comparison is true\?`), () => cmp()],
+    [rx(String.raw`Compare F and F\. Which comparison is true\?`), () => cmp()],
+    [rx(String.raw`Point P is at F and point Q is at F\. Which comparison is true\?`), ([x, y]) => { const [a, b] = pic("flines").ls.map((l) => pts(l)[0]); expect([a[1], b[1], eq8(a[0], F8(x)), eq8(b[0], F8(y))], Q).toEqual(["P", "Q", true, true]); return cmp(); }],
+    [rx(String.raw`The bars show F and F\. Which comparison is true\?`), ([x, y]) => { expect(pic("fbar").bars.map((b) => `${b.k}/${b.n}`), Q).toEqual([x, y]); return cmp(); }],
+    [rx(String.raw`The circles are the same size and show F and F\. Which comparison is true\?`), ([x, y]) => { expect(pic("shares").items.map((s) => `${s.shade!.length}/${s.parts.length}`), Q).toEqual([x, y]); return cmp(); }],
+    [rx(String.raw`Models A and B are the same size\. A shows F and B shows F\. Which comparison is true\?`), ([x, y]) => { expect(pic("shares").items.map((s) => `${s.shade!.length}/${s.parts.length}`), Q).toEqual([x, y]); return cmp(); }],
+    [rx(String.raw`(\w+) ate F of a pizza\. (\w+) ate F of a pizza of the same size\. Who ate more\?`), ([n1, x, n2, y]) => { const w = cv8(F8(x), F8(y)) > 0 ? n1 : n2; expect(cv8(F8(x), F8(y)), Q).not.toBe(0); return exactlyOne((o) => o.startsWith(`${w}:`)); }],
+    // ---- orders ----
+    [rx(String.raw`(?:Use 1/2 and 1 to order|Order|Graph) F, F and F(?: on the number line)?\. Which list goes from (?:least to greatest|greatest to least)\?`), ([x, y, z]) => order([x, y, z], dir())],
+    [rx(String.raw`Points P, Q and R are at F, F and F\. Which list goes from (?:least to greatest|greatest to least)\?`), ([x, y, z]) => { expect(pic("flines").ls.map((l) => pts(l)[0][1]), Q).toEqual(["P", "Q", "R"]); pic("flines").ls.forEach((l, i) => expect(eq8(pts(l)[0][0], F8([x, y, z][i])), Q).toBe(true)); return order([x, y, z], dir()); }],
+    [rx(String.raw`The bars show F, F and F\. Which list goes from least to greatest\?`), ([x, y, z]) => { expect(pic("fbar").bars.map((b) => `${b.k}/${b.n}`), Q).toEqual([x, y, z]); return order([x, y, z], true); }],
+    [rx(String.raw`F, F and F are graphed on the number line\. Which list goes from least to greatest\?`), ([x, y, z]) => { const l = pic("fline"); [x, y, z].forEach((f) => expect(pts(l).some(([t, s]) => s === f && eq8(t, F8(f))), Q).toBe(true)); return order([x, y, z], true); }],
+    [/^Which fraction graphed on the number line is the greatest\?$/, () => { const l = pic("fline"), ps = pts(l); ps.forEach(([t, s]) => expect(eq8(t, F8(s)), Q).toBe(true)); opts.forEach((o) => expect(ps.map((x) => x[1]), Q).toContain(o)); return exactlyOne((o) => opts.every((z) => z === o || cv8(F8(o), F8(z)) > 0)); }],
+    // ---- between ----
+    [rx(String.raw`Which fraction is between F and F\?`), ([x, y]) => exactlyOne((o) => cv8(F8(o), F8(x)) * cv8(F8(o), F8(y)) < 0)],
+    [rx(String.raw`Point P is at F and point Q is at F\. Which fraction is between them\?`), ([x, y]) => { const [a, b] = pic("flines").ls.map((l) => pts(l)[0][0]); expect([eq8(a, F8(x)), eq8(b, F8(y))], Q).toEqual([true, true]); return exactlyOne((o) => cv8(F8(o), F8(x)) * cv8(F8(o), F8(y)) < 0); }],
+    // ---- 8.5.3 ----
+    [/^Which top number makes ___\/(\d+) ([<>]) 1\/2 true\?$/, ([b, s]) => nums((t) => (s === ">" ? 2 * t > +b : 2 * t < +b))],
+    [/^What is the greatest top number that makes ___\/(\d+) < 1\/2 true\?$/, ([b]) => is(Math.ceil(+b / 2) - 1)],
+    [/^What is the least top number that makes ___\/(\d+) > 1\/2 true\?$/, ([b]) => is(Math.floor(+b / 2) + 1)],
+    [/^Which top number makes 1\/2 < ___\/(\d+) < 1 true\?$/, ([b]) => nums((t) => 2 * t > +b && t < +b)],
+    [/^How many whole numbers can go in the blank to make 1\/2 < ___\/(\d+) < 1 true\?$/, ([b]) => is(+b - 1 - Math.floor(+b / 2))],
+    // ---- 8.6.2, 8.6.3 ----
+    [rx(String.raw`Which fraction is (greater|less) than F\?`), ([w, x]) => exactlyOne((o) => (w === "greater" ? cv8(F8(o), F8(x)) > 0 : cv8(F8(o), F8(x)) < 0))],
+    [rx(String.raw`The bars show F and F\. How many (\w+) more is the greater fraction\?`), ([x, y, w]) => { expect(pic("fbar").bars.map((b) => `${b.k}/${b.n}`), Q).toEqual([x, y]); const d = WORD8[w], [a, b] = [F8(x), F8(y)]; return is((Math.abs(cv8(a, b)) * d) / (a[1] * b[1])); }],
+    [rx(String.raw`\w+ says F > F because (\d+) > (\d+)\. Use the bars: is \w+ right\?`), ([x, y]) => { expect(pic("fbar").bars.map((b) => `${b.k}/${b.n}`), Q).toEqual([x, y]); const t = cv8(F8(x), F8(y)) > 0; return exactlyOne((o) => o === (t ? `Yes: ${x} > ${y}` : `No: ${x} < ${y}`)); }],
+    // ---- 8.7.1 (liter, kilogram or cup) ----
+    [rx(String.raw`A recipe uses F (?:liter|kilogram|cup) of (\w+) and F (?:liter|kilogram|cup) of (\w+)\. Which does it use more of\?`), ([x, i1, y, i2]) => { const c = cv8(F8(x), F8(y)); expect(c, Q).not.toBe(0); const w = c > 0 ? i1 : i2; return exactlyOne((o) => o.startsWith(`${w[0].toUpperCase()}${w.slice(1)}:`)); }],
+    [rx(String.raw`\w+ needs F (?:liter|kilogram|cup) of \w+ for a recipe and has F (?:liter|kilogram|cup)\. Does \w+ have enough\?`), ([x, y]) => { const c = cv8(F8(y), F8(x)); expect(c, Q).not.toBe(0); return exactlyOne((o) => o === (c > 0 ? `Yes: ${y} > ${x}` : `No: ${y} < ${x}`)); }],
+    [/^Four recipes need (\w+): (.+)\. Which recipe uses the most \1\?$/, ([, l]) => {
+      const xs = l.split(/, | and /).map((t) => { const m = /^(\w+) (\d+\/\d+) (?:liter|kilogram|cup)$/.exec(t); expect(m, `${Q}: ${t}`).not.toBeNull(); return [m![1], F8(m![2])] as const; });
+      expect(xs.length, Q).toBe(4); const top = xs.filter(([, x]) => xs.every(([, y]) => cv8(x, y) >= 0)); expect(top.length, Q).toBe(1);
+      return exactlyOne((o) => o === top[0][0][0].toUpperCase() + top[0][0].slice(1));
+    }],
+    [rx(String.raw`\w+ says F (?:liter|kilogram|cup) of \w+ is more than F (?:liter|kilogram|cup) because (\d+) is greater than (\d+)\. Is \w+ right\?`), ([x, y]) => { const t = cv8(F8(x), F8(y)) > 0; return exactlyOne((o) => o === (t ? `Yes: ${x} > ${y}` : `No: ${x} < ${y}`)); }],
+    [rx(String.raw`A recipe needs more than F (liter|kilogram|cup) of \w+ but less than F \2\. Which amount works\?`), ([x, u, y]) => exactlyOne((o) => { const m = new RegExp(`^(\\d+/\\d+) ${u}$`).exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return cv8(F8(m![1]), F8(x)) > 0 && cv8(F8(m![1]), F8(y)) < 0; })],
+    [rx(String.raw`A cake uses F (?:liter|kilogram|cup) of (\w+), F (?:liter|kilogram|cup) of (\w+) and F (?:liter|kilogram|cup) of (\w+)\. Which list goes from least to most\?`), ([x, i, y, j, z, k]) => {
+      const l: [Fr8, string][] = [[F8(x), i], [F8(y), j], [F8(z), k]]; l.sort((a, b) => cv8(a[0], b[0])); expect(cv8(l[0][0], l[1][0]) < 0 && cv8(l[1][0], l[2][0]) < 0, Q).toBe(true);
+      return exactlyOne((o) => o === l.map((e) => e[1]).join(", "));
+    }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -832,6 +987,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-5.")) { const t5 = checkT5(q); expect(t5, `a Topic 5 question this test does not know: ${q.question}`).not.toBeNull(); return t5!; }
   if (id.startsWith("g4-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   if (id.startsWith("g4-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
+  if (id.startsWith("g4-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   return false;
 }
 
