@@ -1085,6 +1085,115 @@ function checkT9(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 10: k × a/n, unit fractions, models, sorting, time, recipes, equations for stories ----
+const term10 = (s: string): Fr9 => { const m = /^(\d+) × (.+)$/.exec(s); if (m) { const v = F9(m[2]); return [+m[1] * v[0], v[1]]; } return F9(s); };
+const E10 = (s: string): Fr9 => { const t = s.split(/ ([+−]) /); let v = term10(t[0]); for (let i = 1; i < t.length; i += 2) { const y = term10(t[i + 1]); v = [t[i] === "+" ? v[0] * y[1] + y[0] * v[1] : v[0] * y[1] - y[0] * v[1], v[1] * y[1]]; } return v; };
+/** every number written as a mixed number is a proper one (2 5/3 is not) */
+const proper10 = (s: string) => [...s.matchAll(/(?:^|[^\d/])(\d+) (\d+)\/(\d+)/g)].every((m) => +m[2] < +m[3] && +m[2] > 0);
+const eqT10 = (s: string) => { const sides = s.split(" = ").map(E10); return proper10(s) && sides.length > 1 && sides.every((x) => eq9(x, sides[0]) && x[0] >= 0); };
+/** what a model shows: k groups of a/n (hops of a parts on a line, k strips, k circles) */
+function model10(p: CountPic | undefined, Q: string): [number, number, number] {
+  if (p?.kind === "fline") { expect([p.from, p.back, p.seg], Q).toEqual([0, undefined, undefined]); expect(p.hops! * (p.step ?? 1) <= p.n * p.to, Q).toBe(true); return [p.hops!, p.step ?? 1, p.n]; }
+  if (p?.kind === "fbar" && p.bars.length === 1 && p.bars[0].k2) { const b = p.bars[0]; expect([b.k2, b.k3 ?? b.k, b.x], Q).toEqual([b.k, b.k, undefined]); return [b.k3 ? 3 : 2, b.k, b.n]; }
+  if (p?.kind === "fbar") { const b = p.bars; b.forEach((x) => expect([x.n, x.k, x.k2, x.x], Q).toEqual([b[0].n, b[0].k, undefined, undefined])); return [b.length, b[0].k, b[0].n]; }
+  if (p?.kind === "shares") { const it = p.items; it.forEach((x) => { expect([x.parts.length, x.shade!.length], Q).toEqual([it[0].parts.length, it[0].shade!.length]); expect(x.shade2 ?? x.cross, Q).toBeUndefined(); }); return [it.length, it[0].shade!.length, it[0].parts.length]; }
+  throw new Error(`no model: ${Q}`);
+}
+const prodIs = (e: string, m: [number, number, number]) => e === `${m[0]} × ${m[1]}/${m[2]}`;
+const FAC10: Record<string, number> = { "hour>minute": 60, "minute>second": 60, "day>hour": 24, "week>day": 7, "year>month": 12, "year>week": 52 };
+const fac10 = (b: string, s: string) => { const x = FAC10[`${b}>${s}`]; expect(x, `${b} > ${s}`).toBeDefined(); return x; };
+/** "2 hours 15 minutes" (or "3 hours") in the smaller unit; the smaller amount less than one larger unit; plurals right */
+const TIME10 = String.raw`(\d+ (?:hour|minute|second|day|week|month|year)s?(?: \d+ (?:hour|minute|second|day|week|month|year)s?)?)`;
+function tval10(s: string): { v: number; big: string; small?: string } {
+  const m = /^(\d+) (\w+?)(s?)(?: (\d+) (\w+?)(s?))?$/.exec(s);
+  expect(m, `a time: ${s}`).not.toBeNull();
+  const [, a, b, s1, c, d, s2] = m!;
+  expect(s1 === "", `${s}: plural`).toBe(+a === 1);
+  if (!c) return { v: +a, big: b };
+  expect(s2 === "", `${s}: plural`).toBe(+c === 1);
+  const f = fac10(b, d); expect(+c < f && +c > 0, `${s}: proper`).toBe(true);
+  return { v: +a * f + +c, big: b, small: d };
+}
+const ORD10 = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+const F10 = String.raw`(\d+\/\d+)`, M10 = String.raw`(\d+ \d+\/\d+|\d+\/\d+|\d+)`;
+const rx10 = (s: string) => new RegExp(`^${s.replace(/\bF\b/g, F10).replace(/\bM\b/g, M10)}$`);
+const STORY10 = String.raw` Let n be the answer\. Which equation fits the story\?`;
+function checkT10(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const val = (v: Fr9, form?: string) => {
+    if (form === "mixed number") { expect(MIX9.test(q.answer) && isMixed9(q.answer), Q).toBe(true); opts.forEach((o) => expect(/^(\d+)\/(\d+)$/.test(o) && F9(o)[0] >= F9(o)[1], `${Q}: ${o}`).toBe(false)); }
+    if (form === "whole number") expect(/^\d+$/.test(q.answer), Q).toBe(true);
+    opts.forEach((o) => expect(proper10(o), `${Q}: ${o}`).toBe(true));
+    return exactlyOne((o) => eq9(F9(o), v));
+  };
+  const amt = (a: string, u: string) => { expect(eq9(F9(a), [1, 1]) || cv9(F9(a), [1, 1]) < 0 ? !u.endsWith("s") : u.endsWith("s"), `${Q}: ${a} ${u}`).toBe(true); const v = F9(a); expect(v[0] % v[1] === 0 || gcdT(v[0] % v[1], v[1]) === 1, `${Q}: ${a} in simplest form`).toBe(true); return v; };
+  const mul = (k: number | string, x: string): Fr9 => term10(`${k} × ${x}`);
+  const sub = (x: Fr9, y: Fr9): Fr9 => [x[0] * y[1] - y[0] * x[1], x[1] * y[1]];
+  const story = (want: string) => exactlyOne((o) => o === want);
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- products, with a model or none ----
+    [/^Use the (number line|strips|circle models)\. What is (\d+ × \d+\/\d+)\?(?: Write it as a (mixed number|whole number)\.)?$/, ([, e, form]) => { expect(prodIs(e, model10(p, Q)), Q).toBe(true); return val(E10(e), form); }],
+    [/^What is (\d+ × \d+\/\d+)\?(?: Write it as a (mixed number|whole number)\.)?$/, ([e, form]) => val(E10(e), form)],
+    [/^Which equation (?:does the number line|do the strips|do the circle models) show\?$/, () => { const m = model10(p, Q); return exactlyOne((o) => eqT10(o) && prodIs(o.split(" = ")[0], m)); }],
+    [/^Which multiplication (?:does the number line|do the strips|do the circle models) show\?$/, () => { const m = model10(p, Q); return exactlyOne((o) => prodIs(o, m)); }],
+    [/^Which point on the number line shows (\d+ × \d+\/\d+)\?$/, ([e]) => { if (p?.kind !== "fline") throw new Error(Q); const l = p, v = E10(e); return exactlyOne((o) => (l.pts ?? []).some(([t, s]) => s === o && eq9([t, l.n], v))); }],
+    [/^Which model shows (\d+ × \d+\/\d+)\?$/, ([e]) => exactlyOne((o) => prodIs(e, model10(q.optionPics![o] as CountPic, Q)))],
+    [/^Use the (number line|strips|circle models)\. (.*___.*)\. What number goes in the blank\?$/, ([, e]) => {
+      if (p?.kind === "fline" && p.dot !== undefined) { expect(eq9([p.dot, p.n], E10(e.split(" = ")[1])), Q).toBe(true); expect(e.split(" = ")[0].endsWith(`/${p.n}`), Q).toBe(true); }
+      else { const m = model10(p, Q), full = e.replace("___", q.answer), pr = /(\d+ × \d+\/\d+)/.exec(full); expect(pr && prodIs(pr[1], m), `${Q}: the picture`).toBe(true); }
+      return exactlyOne((o) => eqT10(e.replace("___", o)));
+    }],
+    [/^What is the (\w+) multiple of 1\/(\d+)\?$/, ([o, n]) => { const k = ORD10.indexOf(o); expect(k, Q).toBeGreaterThan(0); return val([k, +n]); }],
+    [/^Which is equal to (.+)\?$/, ([x]) => exactlyOne((o) => /^\d+ × \d+\/\d+$/.test(o) && eq9(E10(o), E10(x)))],
+    [/^Which equation is true\?$/, () => exactlyOne(eqT10)],
+    // ---- sorting ----
+    [/^Which fraction product is the (greatest|least)\?$/, ([w]) => exactlyOne((o) => opts.every((z) => z === o || (w === "greatest" ? cv9(E10(o), E10(z)) > 0 : cv9(E10(o), E10(z)) < 0)))],
+    [/^Which product is less than 1\?$/, () => exactlyOne((o) => cv9(E10(o), [1, 1]) < 0)],
+    [/^Which product is between 1 and 2\?$/, () => exactlyOne((o) => cv9(E10(o), [1, 1]) > 0 && cv9(E10(o), [2, 1]) < 0)],
+    [/^Which product is equal to (\d+)\?$/, ([w]) => exactlyOne((o) => eq9(E10(o), [+w, 1]))],
+    [/^Which list orders the products from least to greatest\?$/, () => { const set = q.answer.split(", ").sort().join(); opts.forEach((o) => expect(o.split(", ").sort().join(), Q).toBe(set)); return exactlyOne((o) => { const v = o.split(", ").map(E10); return v.every((x, i) => i === 0 || cv9(v[i - 1], x) < 0); }); }],
+    // ---- unit fraction stories ----
+    [/^(\w+) eats 1\/(\d+) of a pan of lasagna each day\. How much of the pan does \1 eat in (\d+) days\?$/, ([, n, k]) => val(mul(k, `1/${n}`))],
+    [/^Each of (\d+) friends gets 1\/(\d+) of a cake\. How much of the cake do they get in all\?$/, ([k, n]) => val(mul(k, `1/${n}`))],
+    [/^\w+'s class uses 1\/(\d+) of a box of chalk each day\. How many boxes of chalk does the class use in (\d+) days\?$/, ([n, k]) => val(mul(k, `1/${n}`), "mixed number")],
+    [/^(\w+) walks 1\/(\d+) of a trail each morning for (\d+) mornings\. Which expression shows how much of the trail \1 walks\?$/, ([, n, k]) => { opts.forEach((o) => expect(o, Q).not.toBe(`1/${n} × ${k}`)); return exactlyOne((o) => o === `${k} × 1/${n}`); }],
+    [rx10(String.raw`(\w+) fills glasses with juice\. Each glass takes 1/(\d+) of a jug\. \1 uses M jugs in all\. How many glasses does \1 fill\?`), ([, n, x]) => { const v = F9(x); expect(v[0] * +n % v[1], Q).toBe(0); return is((v[0] * +n) / v[1]); }],
+    [/^(\w+) eats 1\/(\d+) of a cake each day for (\d+) days\. How much of the cake is left\?$/, ([, n, k]) => val(sub([1, 1], mul(k, `1/${n}`)))],
+    // ---- fraction stories ----
+    [rx10(String.raw`(\w+) uses F of a roll of tape for each box\. \1 wraps (\d+) boxes\. How much of the roll does \1 use\?`), ([, x, k]) => val(mul(k, x))],
+    [rx10(String.raw`(\w+) paints F of a fence each day\. How much of the fence does \1 paint in (\d+) days\?`), ([, x, k]) => val(mul(k, x))],
+    [rx10(String.raw`Each of the (\d+) players on \w+'s team eats F of a pizza\. How many pizzas do they eat in all\?`), ([k, x]) => val(mul(k, x), "mixed number")],
+    [rx10(String.raw`A puppy eats F of a can of food each day\. How many cans of food does it eat in (\d+) days\?`), ([x, k]) => val(mul(k, x), "mixed number")],
+    [rx10(String.raw`(\w+) has (\d+) bags of soil\. \1 uses F of a bag for each pot and fills (\d+) pots\. How many bags of soil are left\?`), ([, w, x, k]) => val(sub([+w, 1], mul(k, x)))],
+    [rx10(String.raw`(\w+) uses F of a roll of ribbon for each gift and wraps (\d+) gifts\. (\w+) uses F of a roll for each gift and wraps (\d+) gifts\. How much more ribbon does \1 use\?`), ([, x, k, , y, j]) => val(sub(mul(k, x), mul(j, y)))],
+    // ---- time ----
+    [new RegExp(`^${TIME10} = ___ (\\w+?)s\\. What number goes in the blank\\?$`), ([t, small]) => { const v = tval10(t); const up = FAC10[`${small}>${v.big}`]; if (!v.small && up) { expect(v.v % up, Q).toBe(0); return is(v.v / up); } return is(v.small ? (expect(v.small, Q).toBe(small), v.v) : v.v * fac10(v.big, small)); }],
+    [/^([\d,]+) (\w+?)s = ___ (\w+?)s\. What number goes in the blank\?$/, ([a, small, big]) => { const f = fac10(big, small); expect(N(a) % f, Q).toBe(0); return is(N(a) / f); }],
+    [/^Write ([\d,]+) (\w+?)s in (\w+?)s and \2s\.$/, ([a, small, big]) => { fac10(big, small); return exactlyOne((o) => { const v = tval10(o); return v.big === big && v.small === small && v.v === N(a); }); }],
+    [/^Which time is the longest\?$/, () => { const units = opts.map((o) => tval10(o).big); const big = units.find((u) => Object.keys(FAC10).some((k) => k.startsWith(`${u}>`) && units.includes(k.split(">")[1])))!, small = units.find((u) => u !== big)!, f = fac10(big, small); const sv = (o: string) => { const x = tval10(o); return x.big === big ? x.v * f : x.v; }; return exactlyOne((o) => opts.every((z) => z === o || sv(o) > sv(z))); }],
+    [new RegExp(`^What is ${TIME10} ([+−]) ${TIME10}\\?$`), ([x, op, y]) => { const a = tval10(x), b = tval10(y); expect(a.small && b.small, Q).toBeTruthy(); const r = op === "+" ? a.v + b.v : a.v - b.v; return exactlyOne((o) => { const v = tval10(o); return v.small === a.small && v.v === r; }); }],
+    [new RegExp(`^\\w+ hikes for ${TIME10} in the morning and ${TIME10} in the afternoon\\. How long does \\w+ hike in all\\?$`), ([x, y]) => { const r = tval10(x).v + tval10(y).v; return exactlyOne((o) => tval10(o).v === r && !!tval10(o).small); }],
+    [new RegExp(`^(\\w+)'s family drives for ${TIME10} on Saturday and \\w+'s family drives for ${TIME10}\\. How much longer does \\1's family drive\\?$`), ([, x, y]) => { const r = tval10(x).v - tval10(y).v; return exactlyOne((o) => tval10(o).v === r && !!tval10(o).small); }],
+    // ---- recipes (liter, kilogram or cup) ----
+    [rx10(String.raw`A recipe uses M ${UN9}(s?) of (\w+)\. \w+ makes the recipe (\d+) times\. How many \2s of \4 does \w+ use\?`), ([x, u, s1, , k]) => { const a = amt(x, u + s1), v: Fr9 = [a[0] * +k, a[1]]; return val(v, cv9(v, [1, 1]) > 0 ? "mixed number" : undefined); }],
+    [rx10(String.raw`A recipe uses M ${UN9}(s?) of (\w+)\. (\w+) uses M ${UN9}(s?) of \4 in all\. How many times does \5 make the recipe\?`), ([x, u, s1, , , y, u2, s2]) => { expect(u2, Q).toBe(u); const a = amt(x, u + s1), t = amt(y, u + s2), k = (t[0] * a[1]) / (a[0] * t[1]); return is(k); }],
+    [rx10(String.raw`(\w+) has (\d+) ${UN9}s of (\w+)\. \1 makes a recipe that uses M ${UN9}(s?) of \4, (\d+) times\. How many \3s of \4 are left\?`), ([, w, u, , x, u2, s1, k]) => { expect(u2, Q).toBe(u); const a = amt(x, u + s1); return val(sub([+w, 1], [a[0] * +k, a[1]])); }],
+    // ---- equations for stories ----
+    [new RegExp(String.raw`^(\w+) eats 1/(\d+) of a pie each day for (\d+) days\. How much of the pie does \1 eat\?${STORY10}$`), ([, d, k]) => story(`${k} × 1/${d} = n`)],
+    [new RegExp(String.raw`^\w+ eats (\d+/\d+) of a pizza\. \w+ eats (\d+/\d+) of the same pizza\. How much of the pizza do they eat in all\?${STORY10}$`), ([a, b]) => { opts.forEach((o) => expect(o, Q).not.toBe(`${b} + ${a} = n`)); return story(`${a} + ${b} = n`); }],
+    [new RegExp(String.raw`^Each of (\d+) friends drinks (\d+/\d+) of a jug of juice\. How much juice do they drink in all\?${STORY10}$`), ([k, x]) => story(`${k} × ${x} = n`)],
+    [new RegExp(String.raw`^A kitten eats (\d+/\d+) of a can of food\. A cat eats (\d+) times as much as the kitten\. How much does the cat eat\?${STORY10}$`), ([x, k]) => story(`${k} × ${x} = n`)],
+    [new RegExp(String.raw`^(\w+) pours (\d+/\d+) of a jug of water into each glass\. \1 uses (\d+/\d+) of the jug\. How many glasses does \1 fill\?${STORY10}$`), ([, x, t]) => { expect(F9(t)[0] % F9(x)[0], Q).toBe(0); opts.forEach((o) => expect(o, Q).not.toBe(`${x} × n = ${t}`)); return story(`n × ${x} = ${t}`); }],
+    [new RegExp(String.raw`^(\w+) has (\d+) bags of beads\. \1 uses (\d+/\d+) of a bag for each of (\d+) bracelets\. How many bags are left\?${STORY10}$`), ([, w, x, k]) => { expect(cv9([+w, 1], mul(k, x)) > 0, Q).toBe(true); return story(`${w} − ${k} × ${x} = n`); }],
+    [/^(.*___.*)\. What (?:number goes in the blank|is the missing fraction)\?$/, ([e]) => exactlyOne((o) => eqT10(e.replace("___", o)))],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+const gcdT = (a: number, b: number): number => (b ? gcdT(b, a % b) : a);
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -1096,6 +1205,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   if (id.startsWith("g4-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   if (id.startsWith("g4-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
+  if (id.startsWith("g4-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   return false;
 }
 

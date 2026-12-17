@@ -106,7 +106,7 @@ export type CountPic =
   | { kind: "stack"; items: SolidKind[]; side?: boolean }
   | { kind: "turned"; t: Turned; c: number }
   | { kind: "share"; s: Share }
-  | { kind: "shares"; items: Share[] }
+  | { kind: "shares"; items: Share[]; plain?: boolean }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
   | { kind: "place2"; a: [number, number, number]; b: [number, number, number] }
   | { kind: "placeSub"; a: [number, number, number]; away: [number, number, number]; brk?: [boolean, boolean] }
@@ -834,7 +834,7 @@ export function countPic(p: CountPic): string {
     case "stack": return stack(p.items, p.side);
     case "turned": return turned(p.t, p.c);
     case "share": return share(p.s);
-    case "shares": return shares(p.items);
+    case "shares": return shares(p.items, !p.plain); // plain (Grade 4 Topic 10): equal groups, no letters
     case "place": return place(p.h, p.t, p.o, p.tall);
     case "place2": return place2(p.a, p.b);
     case "placeSub": return placeSub(p.a, p.away, p.brk);

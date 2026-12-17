@@ -1,0 +1,153 @@
+{
+  "id": "g4-10.4.2",
+  "number": "10.4.2",
+  "name": "Convert mixed time units",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Convert mixed units of time",
+      "text": "A time can use two units, like 10 hours 25 minutes. To write it in the smaller unit, change the larger unit and then add: 10 hours are 600 minutes, and 25 minutes more make 625 minutes. To go back, take out as many groups of the larger unit as you can: 745 seconds hold 12 groups of 60 seconds (720 seconds), with 25 seconds left, so 745 seconds are 12 minutes 25 seconds. A day is 24 hours, so 11 days 6 hours are 270 hours. A week is 7 days, and a year is 12 months."
+    },
+    {
+      "heading": "Example",
+      "text": "10 weeks 4 days: 70 days and 4 more, 74 days."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 hours 44 minutes = ___ minutes. What number goes in the blank?",
+          "answer": "464",
+          "wrong": [
+            {
+              "option": "212",
+              "text": "24 is the hours in a day; an hour has 60 minutes. 7 hours are 7 groups of 60: 420 minutes. Add 44 minutes: 464 minutes."
+            },
+            {
+              "option": "51",
+              "text": "That adds 7 and 44; first change the hours to minutes. 7 hours are 7 groups of 60: 420 minutes. Add 44 minutes: 464 minutes."
+            },
+            {
+              "option": "744",
+              "text": "There are 60 minutes in an hour, not 100. 7 hours are 7 groups of 60: 420 minutes. Add 44 minutes: 464 minutes."
+            }
+          ],
+          "right": "464. 7 hours are 7 groups of 60: 420 minutes. Add 44 minutes: 464 minutes.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 minutes 59 seconds = ___ seconds. What number goes in the blank?",
+          "answer": "479",
+          "wrong": [
+            {
+              "option": "129",
+              "text": "There are 60 seconds in a minute, not 10. 7 minutes are 7 groups of 60: 420 seconds. Add 59 seconds: 479 seconds."
+            },
+            {
+              "option": "759",
+              "text": "There are 60 seconds in a minute, not 100. 7 minutes are 7 groups of 60: 420 seconds. Add 59 seconds: 479 seconds."
+            },
+            {
+              "option": "539",
+              "text": "That is one minute too many. 7 minutes are 7 groups of 60: 420 seconds. Add 59 seconds: 479 seconds."
+            }
+          ],
+          "right": "479. 7 minutes are 7 groups of 60: 420 seconds. Add 59 seconds: 479 seconds.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 weeks 4 days = ___ days. What number goes in the blank?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "A week has 7 days, not 5. 2 weeks are 2 groups of 7: 14 days. Add 4 days: 18 days."
+            },
+            {
+              "option": "6",
+              "text": "That adds 2 and 4; first change the weeks to days. 2 weeks are 2 groups of 7: 14 days. Add 4 days: 18 days."
+            },
+            {
+              "option": "10",
+              "text": "That takes the days away; add them. 2 weeks are 2 groups of 7: 14 days. Add 4 days: 18 days."
+            }
+          ],
+          "right": "18. 2 weeks are 2 groups of 7: 14 days. Add 4 days: 18 days.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 years 5 months = ___ months. What number goes in the blank?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "265",
+              "text": "52 is the weeks in a year; a year has 12 months. 5 years are 5 groups of 12: 60 months. Add 5 months: 65 months."
+            },
+            {
+              "option": "77",
+              "text": "That is one year too many. 5 years are 5 groups of 12: 60 months. Add 5 months: 65 months."
+            },
+            {
+              "option": "66",
+              "text": "That is 1 too much. 5 years are 5 groups of 12: 60 months. Add 5 months: 65 months."
+            }
+          ],
+          "right": "65. 5 years are 5 groups of 12: 60 months. Add 5 months: 65 months.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 385 seconds in minutes and seconds.",
+          "answer": "6 minutes 25 seconds",
+          "wrong": [
+            {
+              "option": "7 minutes 25 seconds",
+              "text": "That is one minute too many. 60 seconds make 1 minute. 385 is 6 groups of 60 (360) and 25 more: 6 minutes 25 seconds."
+            },
+            {
+              "option": "5 minutes 25 seconds",
+              "text": "That is one minute too few. 60 seconds make 1 minute. 385 is 6 groups of 60 (360) and 25 more: 6 minutes 25 seconds."
+            },
+            {
+              "option": "6 minutes 35 seconds",
+              "text": "That is the seconds left to the next minute. 60 seconds make 1 minute. 385 is 6 groups of 60 (360) and 25 more: 6 minutes 25 seconds."
+            }
+          ],
+          "right": "6 minutes 25 seconds. 60 seconds make 1 minute. 385 is 6 groups of 60 (360) and 25 more: 6 minutes 25 seconds."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 29 months in years and months.",
+          "answer": "2 years 5 months",
+          "wrong": [
+            {
+              "option": "3 years 5 months",
+              "text": "That is one year too many. 12 months make 1 year. 29 is 2 groups of 12 (24) and 5 more: 2 years 5 months."
+            },
+            {
+              "option": "1 year 5 months",
+              "text": "That is one year too few. 12 months make 1 year. 29 is 2 groups of 12 (24) and 5 more: 2 years 5 months."
+            },
+            {
+              "option": "2 years 7 months",
+              "text": "That is the months left to the next year. 12 months make 1 year. 29 is 2 groups of 12 (24) and 5 more: 2 years 5 months."
+            }
+          ],
+          "right": "2 years 5 months. 12 months make 1 year. 29 is 2 groups of 12 (24) and 5 more: 2 years 5 months."
+        }
+      ]
+    }
+  ]
+}

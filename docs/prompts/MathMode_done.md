@@ -1233,7 +1233,24 @@
   takes `from` and `back` (hops back); the quiz screen shows answers that are all strips or number lines in one wide
   column (two in landscape). Seen at 360x640 and 844x390: small strips and fifths area models were too thin (now wide
   answers, area models in fourths, sixths and eighths); number lines in landscape are small but countable.
-- **The next session** (Grade 4 Topic 10, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 10 "Extend Multiplication Concepts to Fractions" (M9, 17 Dec 2026), 16 chapters, 10.1.1 to
+  10.5.3, none created (the "Also consider" items are 10.1.4, 10.1.5, 10.3.2 and 10.5.3):** one file,
+  `src/math/g4/t10.ts`; `checkT10` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the picture (hops and hop length of number lines; groups, parts and shaded parts of strips and
+  circle models; times turned into the smaller unit). Grade 3 writes a fraction as unit fractions added; Topic 10 is
+  Common Core 4.NF.B.4a-c and 4.MD.A.1-2: the sign × with a whole number and a fraction, a fraction as a multiple of its
+  unit fraction (missing factor, missing unit fraction, the nth multiple), products on number lines, strips and circle
+  models (model to equation, equation to model, which point), k × a/n = (k × a) × 1/n, products below 1, past 1 (mixed
+  numbers) and whole, blanks in every place, true equations, sorting products (greatest, least, less than 1, between 1
+  and 2, equal to a whole, in order); converting units of time, mixed units both ways, adding and subtracting them with
+  renaming; word problems, recipes (Metric liter and kilogram, US cup, each with its own numbers, amounts in simplest
+  form) and equations for stories (n the unknown). Time has no Metric/US versions (the same in both). Intros use
+  sevenths and ninths and write "times" in words; their times use amounts the questions never reach. Each chapter's set
+  1 starts at another place of the seed. "Which product is the greatest?" was a Grade 3 kind for the repeat test: it is
+  "Which fraction product is ...". Pictures: `fline` takes `step` (each hop that many parts); `shares` takes `plain`
+  (no letters under equal groups); picture answers of "Which model shows k × a/n?" are one wide strip with each group
+  in its own color (k ≤ 3): stacked strips were too small at 844x390. Seen at 390x844, 360x640 and 844x390.
+- **The next session** (Grade 4 Topic 11, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

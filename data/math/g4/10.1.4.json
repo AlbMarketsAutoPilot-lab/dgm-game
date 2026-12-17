@@ -1,0 +1,664 @@
+{
+  "id": "g4-10.1.4",
+  "number": "10.1.4",
+  "name": "Multiply unit fractions by whole numbers using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply unit fractions with models",
+      "text": "A model shows groups of the same fraction. Three strips, each cut into 7 equal parts with 1 part shaded, show three times 1/7: count the shaded parts, 3, and keep the bottom number, so the product is 3/7. Circle models work the same way: each circle cut into 7 parts with 1 shaded is 1/7. The number of strips or circles is the whole number, and the shaded part of each is the unit fraction. One strip can show the groups too, each in its own color. When there are more shaded parts than make a whole, write the product as a mixed number: nine circles of 1/7 show 9/7, one whole and 2/7 more, 1 2/7. To find how many circles make a mixed number, change it to parts first."
+    },
+    {
+      "heading": "Example",
+      "text": "Five strips of 1/9 show 5/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the strips. What is 4 × 1/12?",
+          "answer": "4/12",
+          "wrong": [
+            {
+              "option": "4/48",
+              "text": "That multiplies the bottom number too; the parts keep their size, so the bottom number stays 12. 4 × 1/12 is 4 parts of 1/12: 4/12."
+            },
+            {
+              "option": "5/12",
+              "text": "That is one part too many. 4 × 1/12 is 4 parts of 1/12: 4/12."
+            },
+            {
+              "option": "3/12",
+              "text": "That is one part too few. 4 × 1/12 is 4 parts of 1/12: 4/12."
+            }
+          ],
+          "right": "4/12. 4 × 1/12 is 4 parts of 1/12: 4/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication do the circle models show?",
+          "answer": "2 × 1/5",
+          "wrong": [
+            {
+              "option": "3 × 1/5",
+              "text": "There are 2 groups, not 3. There are 2 groups of 1/5: 2 × 1/5."
+            },
+            {
+              "option": "1 × 1/5",
+              "text": "There are 2 groups, not 1. There are 2 groups of 1/5: 2 × 1/5."
+            },
+            {
+              "option": "2 × 2/5",
+              "text": "Each group has 1 part, not 2 parts. There are 2 groups of 1/5: 2 × 1/5."
+            }
+          ],
+          "right": "2 × 1/5. There are 2 groups of 1/5: 2 × 1/5.",
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which model shows 3 × 1/5?",
+          "answer": "3 groups of 1 parts of 5",
+          "wrong": [
+            {
+              "option": "3 groups of 1 parts of 6",
+              "text": "The strip is cut into 6 parts, not 5."
+            },
+            {
+              "option": "2 groups of 1 parts of 5",
+              "text": "It shows 2 groups, not 3."
+            },
+            {
+              "option": "3 groups of 1 parts of 4",
+              "text": "The strip is cut into 4 parts, not 5."
+            }
+          ],
+          "right": "3 groups of 1 parts of 5. It shows 3 groups of 1 part of 5, each group in its own color. 3 × 1/5 is 3 parts of 1/5: 3/5.",
+          "optionPics": {
+            "3 groups of 1 parts of 5": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 1,
+                  "k2": 1,
+                  "k3": 1
+                }
+              ]
+            },
+            "3 groups of 1 parts of 6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 1,
+                  "k2": 1,
+                  "k3": 1
+                }
+              ]
+            },
+            "2 groups of 1 parts of 5": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 1,
+                  "k2": 1
+                }
+              ]
+            },
+            "3 groups of 1 parts of 4": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 1,
+                  "k2": 1,
+                  "k3": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the circle models. What is 5 × 1/3? Write it as a mixed number.",
+          "answer": "1 2/3",
+          "wrong": [
+            {
+              "option": "5/15",
+              "text": "That multiplies the bottom number too; the parts keep their size, so the bottom number stays 3. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            },
+            {
+              "option": "2/3",
+              "text": "That leaves out the wholes. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            },
+            {
+              "option": "2",
+              "text": "That is one part too many. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            }
+          ],
+          "right": "1 2/3. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3.",
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation do the circle models show?",
+          "answer": "5 × 1/3 = 1 2/3",
+          "wrong": [
+            {
+              "option": "6 × 1/3 = 2",
+              "text": "That is true, but the circle models show 5 groups, not 6. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            },
+            {
+              "option": "5 × 1/3 = 2",
+              "text": "That product is one part too many. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            },
+            {
+              "option": "1 × 5/3 = 1 2/3",
+              "text": "That is true, but it is one group of 5 parts; the circle models show 5 groups of 1 part. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3."
+            }
+          ],
+          "right": "5 × 1/3 = 1 2/3. 5 × 1/3 is 5 parts of 1/3: 5/3, which is 1 2/3.",
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    30
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    150,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the circle models. ___ × 1/5 = 1 1/5. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is the whole number only. Each model shows 1/5, and 1 1/5 is 6 parts: 6 parts are 6 models. 6 × 1/5 = 1 1/5."
+            },
+            {
+              "option": "7",
+              "text": "That is one too many. Each model shows 1/5, and 1 1/5 is 6 parts: 6 parts are 6 models. 6 × 1/5 = 1 1/5."
+            },
+            {
+              "option": "8",
+              "text": "That is two too many. Each model shows 1/5, and 1 1/5 is 6 parts: 6 parts are 6 models. 6 × 1/5 = 1 1/5."
+            }
+          ],
+          "right": "6. Each model shows 1/5, and 1 1/5 is 6 parts: 6 parts are 6 models. 6 × 1/5 = 1 1/5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

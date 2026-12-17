@@ -58,7 +58,7 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
   return svg(W, H, label, s);
 }
 
-export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number; from?: number; back?: boolean };
+export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number; from?: number; back?: boolean; step?: number };
 /** One number line drawn on a card W wide, its axis at height y, tick t at X(t). */
 function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): string {
   const T = p.n * p.to;
@@ -73,8 +73,9 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
     else if (p.labs?.includes(t)) s += frac(X(t), y + 28, t, p.n, 13);
   }
   // hops of one part each from tick `from` (Grade 4 Topic 9; 0 before), to the right, or to the left (`back`)
+  // `step` (Grade 4 Topic 10): each hop is that many parts long (k × a/n)
   if (p.hops) for (let j = 0; j < p.hops; j++) {
-    const a = (p.from ?? 0) + (p.back ? -j : j), b = p.back ? a - 1 : a + 1, d = p.back ? 1 : -1, hc = p.back ? C.red : "#5b8fd9";
+    const h = p.step ?? 1, a = (p.from ?? 0) + (p.back ? -j * h : j * h), b = p.back ? a - h : a + h, d = p.back ? 1 : -1, hc = p.back ? C.red : "#5b8fd9";
     s += `<path d="M${f2(X(a) - 2 * d)} ${y - 4}Q${f2(X((a + b) / 2))} ${y - 30} ${f2(X(b) + 2 * d)} ${y - 4}" fill="none" stroke="${hc}" stroke-width="2.2"/><path d="M${f2(X(b) + 2 * d)} ${y - 4}l${7 * d} -4M${f2(X(b) + 2 * d)} ${y - 4}l${2 * d} -8" stroke="${hc}" stroke-width="2.2" stroke-linecap="round"/>`;
   }
   for (const [t, l] of p.pts ?? []) s += `<circle cx="${f2(X(t))}" cy="${y}" r="5.5" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(t), y - 14, l, 17, "#3d6db3");
@@ -84,7 +85,7 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
 const lineTop = (p: FLine) => (p.hops ? 40 : p.pts?.length ? 30 : 16);
 const lineLabel = (p: FLine) => {
   const at = (t: number) => mixedText(t, p.n);
-  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} ${p.back ? "hops back" : "hops"} from ${at(p.from ?? 0)}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
+  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} ${p.back ? "hops back" : "hops"}${(p.step ?? 1) > 1 ? ` of ${p.step} parts each` : ""} from ${at(p.from ?? 0)}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
 };
 /** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
 export function fline(p: FLine): string {

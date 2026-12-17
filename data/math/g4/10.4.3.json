@@ -1,0 +1,149 @@
+{
+  "id": "g4-10.4.3",
+  "number": "10.4.3",
+  "name": "Add and subtract mixed time units",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract mixed units of time",
+      "text": "Add the larger units and the smaller units on their own. 7 hours 40 minutes plus 6 hours 15 minutes is 13 hours 55 minutes. When the minutes make 60 or more, change 60 of them into 1 more hour: 7 hours 40 minutes plus 6 hours 35 minutes is 13 hours 75 minutes, which is 14 hours 15 minutes. To subtract, take away the smaller units first. When there are too few, rename 1 hour as 60 minutes: for 11 hours 10 minutes minus 2 hours 45 minutes, rename 11 hours 10 minutes as 10 hours 70 minutes; 70 minus 45 is 25 and 10 minus 2 is 8, so the difference is 8 hours 25 minutes. Seconds work the same way, with 60 seconds in a minute."
+    },
+    {
+      "heading": "Example",
+      "text": "12 hours 20 minutes minus 3 hours 50 minutes: 11 hours 80 minutes minus 3 hours 50 minutes is 8 hours 30 minutes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 4 hours 2 minutes + 4 hours 54 minutes?",
+          "answer": "8 hours 56 minutes",
+          "wrong": [
+            {
+              "option": "9 hours 56 minutes",
+              "text": "That is one hour too many. Add the hours: 8 hours. Add the minutes: 56 minutes. The sum is 8 hours 56 minutes."
+            },
+            {
+              "option": "8 hours 51 minutes",
+              "text": "That is 5 minutes too few. Add the hours: 8 hours. Add the minutes: 56 minutes. The sum is 8 hours 56 minutes."
+            },
+            {
+              "option": "9 hours 1 minute",
+              "text": "That is 5 minutes too many. Add the hours: 8 hours. Add the minutes: 56 minutes. The sum is 8 hours 56 minutes."
+            }
+          ],
+          "right": "8 hours 56 minutes. Add the hours: 8 hours. Add the minutes: 56 minutes. The sum is 8 hours 56 minutes."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 4 hours 12 minutes − 2 hours 10 minutes?",
+          "answer": "2 hours 2 minutes",
+          "wrong": [
+            {
+              "option": "2 hours 7 minutes",
+              "text": "That is 5 minutes too many. Subtract the minutes, then the hours: 2 hours 2 minutes."
+            },
+            {
+              "option": "1 hour 57 minutes",
+              "text": "That is 5 minutes too few. Subtract the minutes, then the hours: 2 hours 2 minutes."
+            },
+            {
+              "option": "6 hours 22 minutes",
+              "text": "That adds; subtract. Subtract the minutes, then the hours: 2 hours 2 minutes."
+            }
+          ],
+          "right": "2 hours 2 minutes. Subtract the minutes, then the hours: 2 hours 2 minutes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 3 hours 53 minutes + 4 hours 19 minutes?",
+          "answer": "8 hours 12 minutes",
+          "wrong": [
+            {
+              "option": "7 hours 12 minutes",
+              "text": "The minutes make one more hour: add it. Add the hours: 7 hours. Add the minutes: 72 minutes, which is 1 hour 12 minutes, so one more hour. The sum is 8 hours 12 minutes."
+            },
+            {
+              "option": "9 hours 12 minutes",
+              "text": "That is one hour too many. Add the hours: 7 hours. Add the minutes: 72 minutes, which is 1 hour 12 minutes, so one more hour. The sum is 8 hours 12 minutes."
+            },
+            {
+              "option": "8 hours 7 minutes",
+              "text": "That is 5 minutes too few. Add the hours: 7 hours. Add the minutes: 72 minutes, which is 1 hour 12 minutes, so one more hour. The sum is 8 hours 12 minutes."
+            }
+          ],
+          "right": "8 hours 12 minutes. Add the hours: 7 hours. Add the minutes: 72 minutes, which is 1 hour 12 minutes, so one more hour. The sum is 8 hours 12 minutes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 5 minutes 19 seconds − 2 minutes 31 seconds?",
+          "answer": "2 minutes 48 seconds",
+          "wrong": [
+            {
+              "option": "3 minutes 12 seconds",
+              "text": "That takes the smaller number of seconds from the larger; rename 1 minute instead. 19 seconds is less than 31 seconds, so rename 1 minute as 60 seconds: 4 minutes 79 seconds. Subtract the seconds, then the minutes: 2 minutes 48 seconds."
+            },
+            {
+              "option": "3 minutes 48 seconds",
+              "text": "After renaming, there is one minute less. 19 seconds is less than 31 seconds, so rename 1 minute as 60 seconds: 4 minutes 79 seconds. Subtract the seconds, then the minutes: 2 minutes 48 seconds."
+            },
+            {
+              "option": "2 minutes 53 seconds",
+              "text": "That is 5 seconds too many. 19 seconds is less than 31 seconds, so rename 1 minute as 60 seconds: 4 minutes 79 seconds. Subtract the seconds, then the minutes: 2 minutes 48 seconds."
+            }
+          ],
+          "right": "2 minutes 48 seconds. 19 seconds is less than 31 seconds, so rename 1 minute as 60 seconds: 4 minutes 79 seconds. Subtract the seconds, then the minutes: 2 minutes 48 seconds."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai hikes for 5 hours 9 minutes in the morning and 1 hour 52 minutes in the afternoon. How long does Kai hike in all?",
+          "answer": "7 hours 1 minute",
+          "wrong": [
+            {
+              "option": "6 hours 1 minute",
+              "text": "The minutes make one more hour: add it. Add the hours: 6 hours. Add the minutes: 61 minutes, which is 1 hour 1 minute, so one more hour. The sum is 7 hours 1 minute."
+            },
+            {
+              "option": "8 hours 1 minute",
+              "text": "That is one hour too many. Add the hours: 6 hours. Add the minutes: 61 minutes, which is 1 hour 1 minute, so one more hour. The sum is 7 hours 1 minute."
+            },
+            {
+              "option": "6 hours 56 minutes",
+              "text": "That is 5 minutes too few. Add the hours: 6 hours. Add the minutes: 61 minutes, which is 1 hour 1 minute, so one more hour. The sum is 7 hours 1 minute."
+            }
+          ],
+          "right": "7 hours 1 minute. Add the hours: 6 hours. Add the minutes: 61 minutes, which is 1 hour 1 minute, so one more hour. The sum is 7 hours 1 minute."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao's family drives for 8 hours 10 minutes on Saturday and Sam's family drives for 1 hour 30 minutes. How much longer does Tao's family drive?",
+          "answer": "6 hours 40 minutes",
+          "wrong": [
+            {
+              "option": "7 hours 20 minutes",
+              "text": "That takes the smaller number of minutes from the larger; rename 1 hour instead. Compare by subtracting. 10 minutes is less than 30 minutes, so rename 1 hour as 60 minutes: 7 hours 70 minutes. Subtract the minutes, then the hours: 6 hours 40 minutes."
+            },
+            {
+              "option": "7 hours 40 minutes",
+              "text": "After renaming, there is one hour less. Compare by subtracting. 10 minutes is less than 30 minutes, so rename 1 hour as 60 minutes: 7 hours 70 minutes. Subtract the minutes, then the hours: 6 hours 40 minutes."
+            },
+            {
+              "option": "6 hours 45 minutes",
+              "text": "That is 5 minutes too many. Compare by subtracting. 10 minutes is less than 30 minutes, so rename 1 hour as 60 minutes: 7 hours 70 minutes. Subtract the minutes, then the hours: 6 hours 40 minutes."
+            }
+          ],
+          "right": "6 hours 40 minutes. Compare by subtracting. 10 minutes is less than 30 minutes, so rename 1 hour as 60 minutes: 7 hours 70 minutes. Subtract the minutes, then the hours: 6 hours 40 minutes."
+        }
+      ]
+    }
+  ]
+}
