@@ -721,9 +721,11 @@ rules for M9:
     generator file gives its US version as `us: { intro, quiz }` (`GkChapter`), make-gk writes it into the chapter
     file, `inUnits(ch, u)` in course.ts picks it, and the "Units: Metric | US" switch shows on the introduction only
     when the chapter has a US version; switching rebuilds the quiz, and it is locked once a question is opened.
-  - Every new Topic with units is built with both systems from the start (Grade 4 on). The older Topics are converted
-    one at a time, each checked and committed on its own, newest grade first (Grade 3 from Topic 16 down, then Grades
-    2, 1 and Kindergarten); still to do. Grade 3 Topic 15 and Topic 17 have no units.
+  - Every new Topic with units is built with both systems from the start (Grade 4 on, and every grade after it).
+  - The older Topics' conversion is done (owner, 17 Dec 2026): every Grade 2 and Grade 3 chapter with a measurement
+    unit has its US version, each Topic checked and committed on its own; Grade 4 was built with both. Kindergarten and
+    Grade 1 have no standard units (they compare with things such as cups of water or steps), so nothing there needed
+    converting. Only future Topics need Metric and US.
 - **US English in all written text** (owner, 16 Dec 2026: "as us language is more popular than uk language then i want
   all written language in us. correct all parts that are in british language such as "Practise" to "Practice" and so
   on ... (ignore changes in voice commands in kindergarten)"). Done on 16 Dec 2026 in the game, the chapters, the public

@@ -37,8 +37,8 @@ Read only when a step needs it:
 - **Metric and US units** (MathMode.md, "Owner's changes of 16 Dec 2026"): every Grade 4 question with a measurement
   unit is built with both systems from the start: the chapter gives `us: { intro, quiz }` beside its Metric `intro`
   and `quiz`, each with its own whole numbers; `checkTN` works out the answers of both (run the long check on
-  `c.us.quiz` too). The older Topics' conversion (Grade 3 from Topic 16 down, then Grades 2, 1, K) is separate work the
-  owner schedules.
+  `c.us.quiz` too). The older Topics' conversion is done (Grades 2 and 3; Kindergarten and
+  Grade 1 have no standard units); only future Topics need Metric and US.
 - **US English** in every text (color, center, practice, soccer, ...).
 - Work on branch `claude/math-M9` (fetch it; if it is behind main, `git merge --ff-only origin/main`). Push only with
   `git push -u origin claude/math-M9`. No pull request, no merge unless the owner asks.
