@@ -1215,7 +1215,25 @@
   ("Multiples of 9 only") shrank the diagram, so the answers are "Ring of 9 only", "Both rings", "Outside"; letters
   on a number line stand at least 2 parts apart; lists of three fractions shown with a picture are at most 14
   letters, so the answers stand in two columns.
-- **The next session** (Grade 4 Topic 9, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 9 "Understand Addition and Subtraction of Fractions" (M9, 17 Dec 2026), 23 chapters, 9.1.1 to
+  9.10.3, none created (the "Also consider" items are 9.1.4, 9.2.3, 9.4.4, 9.9.2 and 9.9.3):** one file,
+  `src/math/g4/t09.ts`; `checkT9` in `test/math-g4.test.ts` works every answer out again from the question's fractions,
+  mixed numbers and words and from the picture (parts, shaded, second-shaded and crossed parts of strips and models; the
+  start and the hops of number lines). Grade 3 adds no fractions; Topic 9 is Common Core 4.NF.B.3a-d: picking the model
+  (strips, number lines, area models) for a sum or a difference; decomposing a fraction or a mixed number into a sum (in
+  many ways, with three parts, which is NOT one); mixed numbers and fractions greater than 1 (both ways, on a number
+  line, between which wholes); adding and subtracting with like bottom numbers, from 1 and from wholes, missing parts,
+  true equations, two steps; mixed numbers added and subtracted with models and on number lines, with renaming a whole,
+  three addends; breaking apart to make a whole; word problems with fractions and with mixed numbers; recipes, with
+  units Metric (liter, kilogram) and US (cup), each with its own numbers, amounts in simplest form. Sums and differences
+  are not simplified (same bottom number, as the lessons do), and a "mixed number" answer has no fraction greater than 1
+  among its options. Intros use sevenths and ninths only, so no intro sum stands in a question. The slips: adding the
+  bottom numbers, subtracting the wrong way, forgetting the whole made by the parts, renaming slips, one part off.
+  Pictures: `fbar` takes `k3` (a third color) and `x` (crossed parts), `share` takes `shade2` and `cross`, `fline`
+  takes `from` and `back` (hops back); the quiz screen shows answers that are all strips or number lines in one wide
+  column (two in landscape). Seen at 360x640 and 844x390: small strips and fifths area models were too thin (now wide
+  answers, area models in fourths, sixths and eighths); number lines in landscape are small but countable.
+- **The next session** (Grade 4 Topic 10, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

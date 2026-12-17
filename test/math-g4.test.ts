@@ -978,6 +978,113 @@ function checkT8(q: Question): boolean | null {
   return null;
 }
 
+// ---- Topic 9: fractions and mixed numbers ("2 3/8", "11/8", "3"), expressions with + and − worked left to right ----
+type Fr9 = [number, number];
+const F9 = (s: string): Fr9 => {
+  let m = /^(\d+) (\d+)\/(\d+)$/.exec(s);
+  if (m) return [+m[1] * +m[3] + +m[2], +m[3]];
+  m = /^(\d+)\/(\d+)$/.exec(s);
+  if (m) { expect(+m[2], s).toBeGreaterThan(0); return [+m[1], +m[2]]; }
+  m = /^(\d+)$/.exec(s); expect(m, `a number: ${s}`).not.toBeNull(); return [+m![1], 1];
+};
+const cv9 = (x: Fr9, y: Fr9) => x[0] * y[1] - y[0] * x[1];
+const eq9 = (x: Fr9, y: Fr9) => cv9(x, y) === 0;
+const E9 = (s: string): Fr9 => { const t = s.split(/ ([+−]) /); let v = F9(t[0]); for (let i = 1; i < t.length; i += 2) { const y = F9(t[i + 1]); v = [t[i] === "+" ? v[0] * y[1] + y[0] * v[1] : v[0] * y[1] - y[0] * v[1], v[1] * y[1]]; } return v; };
+const terms9 = (s: string) => { const t = s.split(/ ([+−]) /); return { terms: t.filter((_, i) => i % 2 === 0).map(F9), ops: t.filter((_, i) => i % 2 === 1) }; };
+/** an equation (or a chain of them) whose sides are all equal */
+const eqT9 = (s: string) => { const sides = s.split(" = ").map(E9); return sides.length > 1 && sides.every((x) => eq9(x, sides[0]) && x[0] >= 0); };
+const MIX9 = /^(\d+ \d+\/\d+|\d+)$/;
+const isMixed9 = (o: string) => { const m = /^(\d+) (\d+)\/(\d+)$/.exec(o); return m ? +m[2] < +m[3] && +m[2] > 0 : /^\d+$/.test(o); };
+/** What a model shows: the first fraction, then what is added (one or two more colors) or taken away (crossed out, hops back). */
+function model9(p: CountPic | undefined, Q: string): { op: string; terms: Fr9[] } {
+  if (p?.kind === "fbar") {
+    const n = p.bars[0].n, sum = (k: "k" | "k2" | "k3" | "x") => p.bars.reduce((a, b) => a + (b[k] ?? 0), 0);
+    p.bars.forEach((b, i) => { expect(b.n, Q).toBe(n); if (i < p.bars.length - 1) expect(b.k + (b.k2 ?? 0), `${Q}: a bar before the last is full`).toBe(n); });
+    if (sum("x")) return { op: "−", terms: [[sum("k"), n], [sum("x"), n]] };
+    return { op: "+", terms: [[sum("k"), n], [sum("k2"), n], ...(sum("k3") ? [[sum("k3"), n] as Fr9] : [])] };
+  }
+  if (p?.kind === "share" || p?.kind === "shares") {
+    const items = p.kind === "share" ? [p.s] : p.items, n = items[0].parts.length, sum = (k: "shade" | "shade2" | "cross") => items.reduce((a, s) => a + (s[k]?.length ?? 0), 0);
+    items.forEach((s) => expect(s.parts.length, Q).toBe(n));
+    if (sum("cross")) return { op: "−", terms: [[sum("shade"), n], [sum("cross"), n]] };
+    return { op: "+", terms: [[sum("shade"), n], [sum("shade2"), n]] };
+  }
+  if (p?.kind === "fline") {
+    expect([p.seg?.[0], p.seg?.[1], p.from], Q).toEqual([0, p.from, p.seg?.[1]]);
+    return { op: p.back ? "−" : "+", terms: [[p.seg![1], p.n], [p.hops!, p.n]] };
+  }
+  throw new Error(`no model: ${Q}`);
+}
+/** the model shows exactly this expression (the same fractions in order, the same sign) */
+const shows9 = (e: string, p: CountPic | undefined, Q: string) => { const m = model9(p, Q), t = terms9(e); return t.ops.every((o) => o === m.op) && t.terms.length === m.terms.length && t.terms.every((x, i) => eq9(x, m.terms[i])); };
+const M9 = String.raw`(\d+ \d+\/\d+|\d+\/\d+|\d+)`;
+const rx9 = (s: string) => new RegExp(`^${s.replace(/\bF\b/g, String.raw`(\d+\/\d+)`).replace(/\bM\b/g, M9)}$`);
+const UN9 = "(liter|kilogram|cup)";
+function checkT9(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  // a mixed number asked: the answer is one, and no option is a fraction past 1 (the same number in another form)
+  const val = (v: Fr9, form?: string) => { if (form === "mixed number") { expect(MIX9.test(q.answer) && isMixed9(q.answer), Q).toBe(true); opts.forEach((o) => expect(/^(\d+)\/(\d+)$/.test(o) && F9(o)[0] >= F9(o)[1], `${Q}: ${o}`).toBe(false)); } if (form === "fraction") opts.forEach((o) => expect(/^\d+\/\d+$/.test(o), `${Q}: ${o}`).toBe(true)); return exactlyOne((o) => eq9(F9(o), v)); };
+  const pic = <K extends CountPic["kind"]>(k: K) => { if (p?.kind !== k) throw new Error(`no ${k}: ${Q}`); return p as Extract<CountPic, { kind: K }>; };
+  const amt = (a: string, u: string) => { expect(eq9(F9(a), [1, 1]) || cv9(F9(a), [1, 1]) < 0 ? !u.endsWith("s") : u.endsWith("s"), `${Q}: ${a} ${u}`).toBe(true); return F9(a); };
+  const R: [RegExp, (m: string[]) => boolean][] = [
+    // ---- models ----
+    [/^Which model shows (.+)\?$/, ([e]) => exactlyOne((o) => shows9(e, q.optionPics![o] as CountPic, Q))],
+    [/^Which equation (?:does the (?:strip model|area model|circle model|number line) show|do the bars show)\?$/, () => exactlyOne((o) => eqT9(o) && shows9(o.split(" = ")[0], p, Q))],
+    [/^Use the (?:strip model|area model|circle model|number line|bars)\. What is (.+?)\?(?: Write it as a (mixed number|fraction)\.)?$/, ([e, form]) => { expect(shows9(e, p, Q), Q).toBe(true); return val(E9(e), form); }],
+    [rx9(String.raw`Use the two area models\. What is F \+ F\?(?: Write it as a (mixed number|fraction)\.)?`), ([x, y, form]) => { expect(pic("shares").items.map((s) => `${s.shade!.length}/${s.parts.length}`), Q).toEqual([x, y]); return val(E9(`${x} + ${y}`), form); }],
+    [/^Use the number line\. (.+___.+)\. What is the missing fraction\?$/, ([e]) => { const l = pic("fline"), [lhs, rhs] = e.split(" = "); expect([eq9([l.seg![1], l.n], F9(lhs.split(" ")[0])), eq9([l.dot!, l.n], F9(rhs))], Q).toEqual([true, true]); return exactlyOne((o) => eqT9(e.replace("___", o))); }],
+    [/^Which point on the number line shows (.+)\?$/, ([e]) => { const l = pic("fline"), v = E9(e); return exactlyOne((o) => (l.pts ?? []).some(([t, s]) => s === o && eq9([t, l.n], v))); }],
+    [rx9(String.raw`Point P is at F and point Q is at F\. How far apart are they\?`), ([x, y]) => { const l = pic("fline"); expect((l.pts ?? []).map(([t, s]) => `${s}:${t}/${l.n}`).sort(), Q).toEqual([`P:${x}`, `Q:${y}`]); return val(E9(`${x} − ${y}`)); }],
+    [rx9(String.raw`The strip model shows (F \+ F)\. Which other sum has the same total\?`), ([e]) => { expect(shows9(e, p, Q), Q).toBe(true); return exactlyOne((o) => o !== e && eq9(E9(o), E9(e))); }],
+    [/^Use the area model\. How much more must be shaded to make one whole\?$/, () => { const m = model9(p, Q); expect(m.op, Q).toBe("+"); return val(E9(`1 − ${m.terms.map((t) => `${t[0]}/${t[1]}`).join(" − ")}`)); }],
+    [rx9(String.raw`The strips show F and F\. How much greater is \1 than \2\?`), ([x, y]) => { expect(pic("fbar").bars.map((b) => `${b.k}/${b.n}`), Q).toEqual([x, y]); return val(E9(`${x} − ${y}`)); }],
+    [/^Models A and B are the same size\. How much more is shaded in A than in B\?$/, () => { const [a, b] = pic("shares").items; expect(a.parts.length, Q).toBe(b.parts.length); return val([a.shade!.length - b.shade!.length, a.parts.length]); }],
+    // ---- equations, blanks, true or false ----
+    [/^(.*___.*)\. What (?:is the missing (?:fraction|mixed number)|number goes in the blank)\?$/, ([e]) => exactlyOne((o) => eqT9(e.replace("___", o)))],
+    [/^Which equation is true\?$/, () => exactlyOne(eqT9)],
+    [rx9(String.raw`What is a good first step to find M − M\?`), ([x, y]) => { const [a, n] = F9(x), w = Math.floor(a / n), r = a % n; expect(r < F9(y)[0] % n, Q).toBe(true); return exactlyOne((o) => o === `Rename ${x} as ${w - 1} ${r + n}/${n}`); }],
+    [/^What is (.+?)\?(?: Write it as a (mixed number|fraction)\.)?$/, ([e, form]) => val(E9(e), form)],
+    [/^Which has the greatest value\?$/, () => exactlyOne((o) => opts.every((z) => z === o || cv9(E9(o), E9(z)) > 0))],
+    // ---- decompose ----
+    [/^Which sum is equal to the shaded parts\?$/, () => { const b = pic("fbar").bars; return exactlyOne((o) => eq9(E9(o), [b.reduce((a, x) => a + x.k, 0), b[0].n])); }],
+    [/^Which sum is equal to (.+)\?$/, ([x]) => exactlyOne((o) => eq9(E9(o), F9(x)))],
+    [/^Which (?:sum )?is NOT equal to (.+)\?$/, ([x]) => exactlyOne((o) => !eq9(E9(o), F9(x)))],
+    [/^Which two sums are both equal to (.+)\?$/, ([x]) => exactlyOne((o) => o.split(" and ").length === 2 && o.split(" and ").every((e) => eq9(E9(e), F9(x))))],
+    // ---- mixed numbers ----
+    [/^What mixed number do the bars show\?$/, () => { const b = pic("fbar").bars; b.slice(0, -1).forEach((x) => expect(x.k, Q).toBe(x.n)); return val([b.reduce((a, x) => a + x.k, 0), b[0].n], "mixed number"); }],
+    [/^Which is a mixed number\?$/, () => exactlyOne((o) => /^\d+ \d+\/\d+$/.test(o) && isMixed9(o))],
+    [rx9(String.raw`Write F as a mixed number\.`), ([x]) => val(F9(x), "mixed number")],
+    [rx9(String.raw`Write M as a fraction\.`), ([x]) => val(F9(x), "fraction")],
+    [/^What mixed number is at the dot\?$/, () => { const l = pic("fline"); return val([l.dot!, l.n], "mixed number"); }],
+    [rx9(String.raw`F is between which two whole numbers\?`), ([x]) => exactlyOne((o) => { const m = /^(\d+) and (\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return +m![2] === +m![1] + 1 && cv9(F9(x), [+m![1], 1]) > 0 && cv9(F9(x), [+m![2], 1]) < 0; })],
+    [rx9(String.raw`Which shows M broken apart into a whole number and a fraction\?`), ([x]) => exactlyOne((o) => /^\d+ \+ \d+\/\d+$/.test(o) && eq9(E9(o), F9(x)) && isMixed9(o.replace(" + ", " ")))],
+    [rx9(String.raw`Which way of breaking apart M makes a whole with M\?`), ([b, a]) => { const A = F9(a); return exactlyOne((o) => { const t = o.split(" + "); return eq9(E9(o), F9(b)) && eq9(E9(`${A[0] % A[1]}/${A[1]} + ${t[0]}`), [1, 1]); }); }],
+    // ---- 9.10.1 ----
+    [rx9(String.raw`\w+ paints F of a mural\. \w+ paints F of the same mural\. How much of the mural do they paint in all\?`), ([x, y]) => val(E9(`${x} + ${y}`))],
+    [rx9(String.raw`(\w+) has F of a pan of cornbread\. \1 gives F of the pan to \w+\. How much of the pan does \1 have now\?`), ([, x, y]) => val(E9(`${x} − ${y}`))],
+    [rx9(String.raw`(\w+) has read F of a book\. (\w+) has read F of the same book\. How much more of the book has \1 read\?`), ([, x, , y]) => val(E9(`${x} − ${y}`))],
+    [rx9(String.raw`\w+'s team eats F of a pizza at lunch and F of another pizza of the same size after the game\. How many pizzas does the team eat in all\?`), ([x, y]) => val(E9(`${x} + ${y}`), "mixed number")],
+    [rx9(String.raw`(\w+) has F of a bag of beads\. \1 uses F of the bag on Monday and F of the bag on Tuesday\. How much of the bag is left\?`), ([, x, y, z]) => val(E9(`${x} − ${y} − ${z}`))],
+    [rx9(String.raw`(\w+) eats F of a cake\. Now F of the cake is left\. How much of the cake was there before \1 ate\?`), ([, x, y]) => val(E9(`${x} + ${y}`))],
+    // ---- 9.10.2 ----
+    [rx9(String.raw`\w+'s class eats M pizzas on Monday and M pizzas on Friday\. How many pizzas does the class eat in all\?`), ([x, y]) => val(E9(`${x} + ${y}`), "mixed number")],
+    [rx9(String.raw`A bakery sells M pies in the morning and M pies in the afternoon\. How many pies does it sell in all\?`), ([x, y]) => val(E9(`${x} + ${y}`), "mixed number")],
+    [rx9(String.raw`There are M cakes at a party\. The guests eat M cakes\. How many cakes are left\?`), ([x, y]) => val(E9(`${x} − ${y}`))],
+    [rx9(String.raw`(\w+) has M loaves of bread and gives M loaves to a neighbor\. How many loaves does \1 have left\?`), ([, x, y]) => val(E9(`${x} − ${y}`))],
+    [rx9(String.raw`(\w+) bakes M trays of muffins\. \w+ bakes M trays\. How many more trays does \1 bake\?`), ([, x, y]) => val(E9(`${x} − ${y}`))],
+    [rx9(String.raw`A café has M pies\. It sells M pies at lunch and M pies at dinner\. How many pies are left\?`), ([x, y, z]) => val(E9(`${x} − ${y} − ${z}`))],
+    // ---- 9.10.3 (liter, kilogram or cup; "3/4 cup", "1 1/4 cups") ----
+    [rx9(String.raw`A recipe uses M ${UN9}(s?) of (\w+)\. \w+ adds M ${UN9}(s?) more \4\. How many \2s of \4 is that in all\?`), ([x, u, s1, , y, u2, s2]) => { expect(u2, Q).toBe(u); const a = amt(x, u + s1), b = amt(y, u + s2); return val([a[0] * b[1] + b[0] * a[1], a[1] * b[1]], "mixed number"); }],
+    [rx9(String.raw`\w+ has M ${UN9}(s?) of (\w+) and uses M ${UN9}(s?) in a recipe\. How many \2s of \4 are left\?`), ([x, u, s1, , y, u2, s2]) => { expect(u2, Q).toBe(u); amt(x, u + s1); amt(y, u + s2); return val(E9(`${x} − ${y}`)); }],
+    [rx9(String.raw`A recipe needs M ${UN9}(s?) of (\w+)\. (\w+) has M ${UN9}(s?)\. How many more \2s of \4 does \5 need\?`), ([x, u, s1, , , y, u2, s2]) => { expect(u2, Q).toBe(u); amt(x, u + s1); amt(y, u + s2); return val(E9(`${x} − ${y}`)); }],
+    [rx9(String.raw`A recipe uses M ${UN9}(s?) of (\w+)\. (\w+) makes the recipe two times\. How many \2s of \4 does \5 use\?`), ([x, u, s1]) => { amt(x, u + s1); return val(E9(`${x} + ${x}`), "mixed number"); }],
+    [rx9(String.raw`(\w+) has (\d+) ${UN9}s of (\w+)\. One recipe uses M ${UN9}(s?) and another uses M ${UN9}(s?)\. How many \3s of \4 are left\?`), ([, w, u, , x, u2, s1, y, u3, s2]) => { expect([u2, u3], Q).toEqual([u, u]); amt(x, u + s1); amt(y, u + s2); return val(E9(`${w} − ${x} − ${y}`)); }],
+  ];
+  for (const [re, f] of R) { const m = re.exec(Q); if (m) return f(m.slice(1)); }
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -988,6 +1095,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-6.")) { const t6 = checkT6(q); expect(t6, `a Topic 6 question this test does not know: ${q.question}`).not.toBeNull(); return t6!; }
   if (id.startsWith("g4-7.")) { const t7 = checkT7(q); expect(t7, `a Topic 7 question this test does not know: ${q.question}`).not.toBeNull(); return t7!; }
   if (id.startsWith("g4-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
+  if (id.startsWith("g4-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   return false;
 }
 

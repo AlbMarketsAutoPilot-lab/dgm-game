@@ -1,0 +1,232 @@
+{
+  "id": "g4-9.6.1",
+  "number": "9.6.1",
+  "name": "Add and subtract fractions with like denominators using number lines",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract on number lines",
+      "text": "On a number line, adding hops forward and subtracting hops back, one part at a time. For 3/9 + 5/9, start at 3/9 and hop 5 parts forward to 8/9. For 8/9 − 6/9, start at 8/9 and hop 6 parts back to 2/9. The bottom number tells how many parts make one whole on the line. To find a missing part, count the parts between the start and the end. The distance between two points is their difference. A point that shows the answer is where the last hop lands."
+    },
+    {
+      "heading": "Example",
+      "text": "4/9 + 3/9 lands on 7/9; 7/9 − 5/9 lands on 2/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the number line. What is 1/10 + 5/10?",
+          "answer": "6/10",
+          "wrong": [
+            {
+              "option": "6/20",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That subtracts; add the parts. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "7/10",
+              "text": "That is one part too many. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            }
+          ],
+          "right": "6/10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10.",
+          "pic": {
+            "kind": "fline",
+            "n": 10,
+            "to": 1,
+            "seg": [
+              0,
+              1
+            ],
+            "from": 1,
+            "hops": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the number line. What is 11/12 − 3/12?",
+          "answer": "8/12",
+          "wrong": [
+            {
+              "option": "14/12",
+              "text": "That adds; take the parts away. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            },
+            {
+              "option": "3/12",
+              "text": "That is the part taken away, not the part left. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            },
+            {
+              "option": "9/12",
+              "text": "That is one part too many. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            }
+          ],
+          "right": "8/12. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12.",
+          "pic": {
+            "kind": "fline",
+            "n": 12,
+            "to": 1,
+            "seg": [
+              0,
+              11
+            ],
+            "from": 11,
+            "hops": 3,
+            "back": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the number line show?",
+          "answer": "7/5 − 4/5 = 3/5",
+          "wrong": [
+            {
+              "option": "7/5 − 5/5 = 2/5",
+              "text": "That is true, but the number line shows 4/5 taken away, not 5/5. 7 parts take away 4 parts leave 3 parts: 7/5 − 4/5 = 3/5."
+            },
+            {
+              "option": "7/5 − 4/5 = 4/5",
+              "text": "That result is one part too many. 7 parts take away 4 parts leave 3 parts: 7/5 − 4/5 = 3/5."
+            },
+            {
+              "option": "7/5 + 4/5 = 11/5",
+              "text": "That is true, but the number line takes away; it does not add. 7 parts take away 4 parts leave 3 parts: 7/5 − 4/5 = 3/5."
+            }
+          ],
+          "right": "7/5 − 4/5 = 3/5. 7 parts take away 4 parts leave 3 parts: 7/5 − 4/5 = 3/5.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 2,
+            "seg": [
+              0,
+              7
+            ],
+            "from": 7,
+            "hops": 4,
+            "back": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the number line. 1/8 + ___ = 4/8. What is the missing fraction?",
+          "answer": "3/8",
+          "wrong": [
+            {
+              "option": "4/8",
+              "text": "4/8 is where the line ends, not the part added. From 1/8 to 4/8 is 3 parts: 1/8 + 3/8 = 4/8."
+            },
+            {
+              "option": "5/8",
+              "text": "That adds the two fractions. From 1/8 to 4/8 is 3 parts: 1/8 + 3/8 = 4/8."
+            },
+            {
+              "option": "2/8",
+              "text": "That is one part too few. From 1/8 to 4/8 is 3 parts: 1/8 + 3/8 = 4/8."
+            }
+          ],
+          "right": "3/8. From 1/8 to 4/8 is 3 parts: 1/8 + 3/8 = 4/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "seg": [
+              0,
+              1
+            ],
+            "dot": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which point on the number line shows 2/10 + 6/10?",
+          "answer": "D",
+          "wrong": [
+            {
+              "option": "A",
+              "text": "Point A is at 2/10, where you start. Point D is at 8/10. 2 parts and 6 parts more of the same size are 8 parts: 2/10 + 6/10 = 8/10."
+            },
+            {
+              "option": "B",
+              "text": "Point B is at 4/10: that subtracts. Point D is at 8/10. 2 parts and 6 parts more of the same size are 8 parts: 2/10 + 6/10 = 8/10."
+            },
+            {
+              "option": "C",
+              "text": "Point C is at 6/10, the part added. Point D is at 8/10. 2 parts and 6 parts more of the same size are 8 parts: 2/10 + 6/10 = 8/10."
+            }
+          ],
+          "right": "D. Point D is at 8/10. 2 parts and 6 parts more of the same size are 8 parts: 2/10 + 6/10 = 8/10.",
+          "pic": {
+            "kind": "fline",
+            "n": 10,
+            "to": 1,
+            "pts": [
+              [
+                2,
+                "A"
+              ],
+              [
+                4,
+                "B"
+              ],
+              [
+                6,
+                "C"
+              ],
+              [
+                8,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point P is at 4/10 and point Q is at 1/10. How far apart are they?",
+          "answer": "3/10",
+          "wrong": [
+            {
+              "option": "5/10",
+              "text": "That adds; find the difference. From 1/10 to 4/10 is 3 parts: 4/10 − 1/10 = 3/10."
+            },
+            {
+              "option": "1/10",
+              "text": "That is where Q is. From 1/10 to 4/10 is 3 parts: 4/10 − 1/10 = 3/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That counts the ticks, not the spaces: one too many. From 1/10 to 4/10 is 3 parts: 4/10 − 1/10 = 3/10."
+            }
+          ],
+          "right": "3/10. From 1/10 to 4/10 is 3 parts: 4/10 − 1/10 = 3/10.",
+          "pic": {
+            "kind": "fline",
+            "n": 10,
+            "to": 1,
+            "pts": [
+              [
+                1,
+                "Q"
+              ],
+              [
+                4,
+                "P"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

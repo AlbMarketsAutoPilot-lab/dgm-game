@@ -1,0 +1,883 @@
+{
+  "id": "g4-9.4.1",
+  "number": "9.4.1",
+  "name": "Subtract fractions with like denominators: pick the model",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pick the model of a difference",
+      "text": "A model of 6/7 − 2/7 shows one whole cut into 7 equal parts. On a strip or an area model, 6 parts are shaded and 2 of them are crossed out: 4 shaded parts are left. On a number line cut into sevenths, a stretch goes from 0 to 6/7 and then 2 hops go back, landing on 4/7. Check three things: the whole is cut into the right number of parts, the start is the first fraction, and the parts crossed out (or the hops back) are the second fraction. A model that adds instead of crossing out shows a sum. A start past 1 needs a second strip or a line past 1."
+    },
+    {
+      "heading": "Example",
+      "text": "10/7 − 4/7: start 3 parts past 1, hop back 4 parts, land on 6/7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which model shows 3/6 − 2/6?",
+          "answer": "the strip model of 3/6 − 2/6",
+          "wrong": [
+            {
+              "option": "the strip model of 4/6 − 2/6",
+              "text": "It starts at 4/6, not 3/6."
+            },
+            {
+              "option": "the strip model of 3/6 + 2/6",
+              "text": "It adds 2/6; this takes it away."
+            },
+            {
+              "option": "the strip model of 3/6 − 1/6",
+              "text": "It shows 1/6 taken away, one part too few."
+            }
+          ],
+          "right": "the strip model of 3/6 − 2/6. It shows 3/6, then 2/6 taken away. 3 parts take away 2 parts leave 1 part: 3/6 − 2/6 = 1/6.",
+          "optionPics": {
+            "the strip model of 3/6 − 2/6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 3,
+                  "x": 2
+                }
+              ]
+            },
+            "the strip model of 4/6 − 2/6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 4,
+                  "x": 2
+                }
+              ]
+            },
+            "the strip model of 3/6 + 2/6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 3,
+                  "k2": 2
+                }
+              ]
+            },
+            "the strip model of 3/6 − 1/6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 3,
+                  "x": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which model shows 5/6 − 2/6?",
+          "answer": "the area model of 5/6 − 2/6",
+          "wrong": [
+            {
+              "option": "the area model of 4/6 − 2/6",
+              "text": "It starts at 4/6, not 5/6."
+            },
+            {
+              "option": "the area model of 5/6 − 1/6",
+              "text": "It shows 1/6 taken away, one part too few."
+            },
+            {
+              "option": "the area model of 5/5 − 2/5",
+              "text": "Each whole is cut into 5 parts, not 6."
+            }
+          ],
+          "right": "the area model of 5/6 − 2/6. It shows 5/6, then 2/6 taken away. 5 parts take away 2 parts leave 3 parts: 5/6 − 2/6 = 3/6.",
+          "optionPics": {
+            "the area model of 5/6 − 2/6": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 3,
+                "h": 2,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "cross": [
+                  3,
+                  4
+                ]
+              }
+            },
+            "the area model of 4/6 − 2/6": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 3,
+                "h": 2,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "cross": [
+                  2,
+                  3
+                ]
+              }
+            },
+            "the area model of 5/6 − 1/6": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 3,
+                "h": 2,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "cross": [
+                  4
+                ]
+              }
+            },
+            "the area model of 5/5 − 2/5": {
+              "kind": "share",
+              "s": {
+                "shape": "rect",
+                "w": 5,
+                "h": 1,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      3,
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      5,
+                      1
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "cross": [
+                  3,
+                  4
+                ]
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which model shows 3/5 − 2/5?",
+          "answer": "the number line of 3/5 − 2/5",
+          "wrong": [
+            {
+              "option": "the number line of 3/6 − 2/6",
+              "text": "Each whole is cut into 6 parts, not 5."
+            },
+            {
+              "option": "the number line of 3/4 − 2/4",
+              "text": "Each whole is cut into 4 parts, not 5."
+            },
+            {
+              "option": "the number line of 3/5 + 2/5",
+              "text": "It adds 2/5; this takes it away."
+            }
+          ],
+          "right": "the number line of 3/5 − 2/5. It shows 3/5, then 2/5 taken away. 3 parts take away 2 parts leave 1 part: 3/5 − 2/5 = 1/5.",
+          "optionPics": {
+            "the number line of 3/5 − 2/5": {
+              "kind": "fline",
+              "n": 5,
+              "to": 1,
+              "seg": [
+                0,
+                3
+              ],
+              "from": 3,
+              "hops": 2,
+              "back": true
+            },
+            "the number line of 3/6 − 2/6": {
+              "kind": "fline",
+              "n": 6,
+              "to": 1,
+              "seg": [
+                0,
+                3
+              ],
+              "from": 3,
+              "hops": 2,
+              "back": true
+            },
+            "the number line of 3/4 − 2/4": {
+              "kind": "fline",
+              "n": 4,
+              "to": 1,
+              "seg": [
+                0,
+                3
+              ],
+              "from": 3,
+              "hops": 2,
+              "back": true
+            },
+            "the number line of 3/5 + 2/5": {
+              "kind": "fline",
+              "n": 5,
+              "to": 1,
+              "seg": [
+                0,
+                3
+              ],
+              "from": 3,
+              "hops": 2
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation does the circle model show?",
+          "answer": "3/5 − 2/5 = 1/5",
+          "wrong": [
+            {
+              "option": "3/5 − 2/5 = 2/5",
+              "text": "That result is one part too many. 3 parts take away 2 parts leave 1 part: 3/5 − 2/5 = 1/5."
+            },
+            {
+              "option": "3/5 + 2/5 = 5/5",
+              "text": "That is true, but the circle model takes away; it does not add. 3 parts take away 2 parts leave 1 part: 3/5 − 2/5 = 1/5."
+            },
+            {
+              "option": "3/5 − 2/5 = 3/5",
+              "text": "Nothing is taken away there. 3 parts take away 2 parts leave 1 part: 3/5 − 2/5 = 1/5."
+            }
+          ],
+          "right": "3/5 − 2/5 = 1/5. 3 parts take away 2 parts leave 1 part: 3/5 − 2/5 = 1/5.",
+          "pic": {
+            "kind": "share",
+            "s": {
+              "shape": "circle",
+              "parts": [
+                [
+                  -90,
+                  -18
+                ],
+                [
+                  -18,
+                  54
+                ],
+                [
+                  54,
+                  126
+                ],
+                [
+                  126,
+                  198
+                ],
+                [
+                  198,
+                  270
+                ]
+              ],
+              "shade": [
+                0,
+                1,
+                2
+              ],
+              "cross": [
+                1,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 9/5 − 1/5?",
+          "answer": "the strip model of 9/5 − 1/5",
+          "wrong": [
+            {
+              "option": "the strip model of 8/5 − 1/5",
+              "text": "It starts at 8/5, not 9/5."
+            },
+            {
+              "option": "the strip model of 9/5 − 2/5",
+              "text": "It shows 2/5 taken away, one part too many."
+            },
+            {
+              "option": "the strip model of 9/6 − 1/6",
+              "text": "Each whole is cut into 6 parts, not 5."
+            }
+          ],
+          "right": "the strip model of 9/5 − 1/5. It shows 9/5, then 1/5 taken away. 9 parts take away 1 part leave 8 parts: 9/5 − 1/5 = 8/5, which is 1 3/5.",
+          "optionPics": {
+            "the strip model of 9/5 − 1/5": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 5
+                },
+                {
+                  "n": 5,
+                  "k": 4,
+                  "x": 1
+                }
+              ]
+            },
+            "the strip model of 8/5 − 1/5": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 5
+                },
+                {
+                  "n": 5,
+                  "k": 3,
+                  "x": 1
+                }
+              ]
+            },
+            "the strip model of 9/5 − 2/5": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 5
+                },
+                {
+                  "n": 5,
+                  "k": 4,
+                  "x": 2
+                }
+              ]
+            },
+            "the strip model of 9/6 − 1/6": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 6
+                },
+                {
+                  "n": 6,
+                  "k": 3,
+                  "x": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 5/3 − 1/3?",
+          "answer": "the number line of 5/3 − 1/3",
+          "wrong": [
+            {
+              "option": "the number line of 5/4 − 1/4",
+              "text": "Each whole is cut into 4 parts, not 3."
+            },
+            {
+              "option": "the number line of 5/3 − 2/3",
+              "text": "It shows 2/3 taken away, one part too many."
+            },
+            {
+              "option": "the number line of 5/5 − 1/5",
+              "text": "Each whole is cut into 5 parts, not 3."
+            }
+          ],
+          "right": "the number line of 5/3 − 1/3. It shows 5/3, then 1/3 taken away. 5 parts take away 1 part leave 4 parts: 5/3 − 1/3 = 4/3, which is 1 1/3.",
+          "optionPics": {
+            "the number line of 5/3 − 1/3": {
+              "kind": "fline",
+              "n": 3,
+              "to": 2,
+              "seg": [
+                0,
+                5
+              ],
+              "from": 5,
+              "hops": 1,
+              "back": true
+            },
+            "the number line of 5/4 − 1/4": {
+              "kind": "fline",
+              "n": 4,
+              "to": 2,
+              "seg": [
+                0,
+                5
+              ],
+              "from": 5,
+              "hops": 1,
+              "back": true
+            },
+            "the number line of 5/3 − 2/3": {
+              "kind": "fline",
+              "n": 3,
+              "to": 2,
+              "seg": [
+                0,
+                5
+              ],
+              "from": 5,
+              "hops": 2,
+              "back": true
+            },
+            "the number line of 5/5 − 1/5": {
+              "kind": "fline",
+              "n": 5,
+              "to": 1,
+              "seg": [
+                0,
+                5
+              ],
+              "from": 5,
+              "hops": 1,
+              "back": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

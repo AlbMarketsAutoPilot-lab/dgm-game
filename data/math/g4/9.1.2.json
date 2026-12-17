@@ -1,0 +1,220 @@
+{
+  "id": "g4-9.1.2",
+  "number": "9.1.2",
+  "name": "Add fractions with like denominators using strip models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add with strip models",
+      "text": "A strip cut into 9 equal parts shows ninths. To add 2/9 + 5/9, shade 2 parts, then 5 more parts in another color: 7 parts are shaded, so 2/9 + 5/9 = 7/9. The parts keep their size, so the bottom number stays 9; only the top numbers are added. Three fractions add the same way, with three colors. When the parts fill one strip and spill into a second, the sum is past 1: 6/9 + 5/9 = 11/9, one whole strip and 2 parts more, so 11/9 = 1 2/9. Another pair of fractions with the same total parts gives the same sum: 3/9 + 4/9 is also 7/9."
+    },
+    {
+      "heading": "Example",
+      "text": "4/9 + 3/9 + 1/9: shade 4, 3 and 1 parts; 8 parts in all."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the strip model. What is 1/10 + 5/10?",
+          "answer": "6/10",
+          "wrong": [
+            {
+              "option": "6/20",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That subtracts; add the parts. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "7/10",
+              "text": "That is one part too many. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            }
+          ],
+          "right": "6/10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 1,
+                "k2": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does the strip model show?",
+          "answer": "6/8 + 1/8 = 7/8",
+          "wrong": [
+            {
+              "option": "6/8 + 2/8 = 8/8",
+              "text": "That is true, but the strip model shows 1/8 added, not 2/8. 6 parts and 1 part more of the same size are 7 parts: 6/8 + 1/8 = 7/8."
+            },
+            {
+              "option": "6/8 + 1/8 = 8/8",
+              "text": "That result is one part too many. 6 parts and 1 part more of the same size are 7 parts: 6/8 + 1/8 = 7/8."
+            },
+            {
+              "option": "6/8 + 1/8 = 7/16",
+              "text": "Only the top numbers are added; the bottom number stays 8. 6 parts and 1 part more of the same size are 7 parts: 6/8 + 1/8 = 7/8."
+            }
+          ],
+          "right": "6/8 + 1/8 = 7/8. 6 parts and 1 part more of the same size are 7 parts: 6/8 + 1/8 = 7/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 6,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the strip model. What is 4/5 + 2/5? Write it as a fraction.",
+          "answer": "6/5",
+          "wrong": [
+            {
+              "option": "6/10",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 5. 4 parts and 2 parts more of the same size are 6 parts: 4/5 + 2/5 = 6/5, which is 1 1/5."
+            },
+            {
+              "option": "2/5",
+              "text": "That subtracts; add the parts. 4 parts and 2 parts more of the same size are 6 parts: 4/5 + 2/5 = 6/5, which is 1 1/5."
+            },
+            {
+              "option": "7/5",
+              "text": "That is one part too many. 4 parts and 2 parts more of the same size are 6 parts: 4/5 + 2/5 = 6/5, which is 1 1/5."
+            }
+          ],
+          "right": "6/5. 4 parts and 2 parts more of the same size are 6 parts: 4/5 + 2/5 = 6/5, which is 1 1/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 5,
+                "k": 4,
+                "k2": 1
+              },
+              {
+                "n": 5,
+                "k": 0,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the strip model. What is 4/6 + 3/6? Write it as a mixed number.",
+          "answer": "1 1/6",
+          "wrong": [
+            {
+              "option": "7/12",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 6. 4 parts and 3 parts more of the same size are 7 parts: 4/6 + 3/6 = 7/6, which is 1 1/6."
+            },
+            {
+              "option": "1/6",
+              "text": "That leaves out the whole. 4 parts and 3 parts more of the same size are 7 parts: 4/6 + 3/6 = 7/6, which is 1 1/6."
+            },
+            {
+              "option": "2 1/6",
+              "text": "That is one whole too many. 4 parts and 3 parts more of the same size are 7 parts: 4/6 + 3/6 = 7/6, which is 1 1/6."
+            }
+          ],
+          "right": "1 1/6. 4 parts and 3 parts more of the same size are 7 parts: 4/6 + 3/6 = 7/6, which is 1 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 4,
+                "k2": 2
+              },
+              {
+                "n": 6,
+                "k": 0,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the strip model. What is 1/8 + 4/8 + 2/8?",
+          "answer": "7/8",
+          "wrong": [
+            {
+              "option": "7/24",
+              "text": "Only the top numbers are added: the bottom number stays 8. 1 part, 4 parts and 2 parts more are 7 parts: 7/8."
+            },
+            {
+              "option": "5/8",
+              "text": "That leaves out 2/8. 1 part, 4 parts and 2 parts more are 7 parts: 7/8."
+            },
+            {
+              "option": "8/8",
+              "text": "That is one part too many. 1 part, 4 parts and 2 parts more are 7 parts: 7/8."
+            }
+          ],
+          "right": "7/8. 1 part, 4 parts and 2 parts more are 7 parts: 7/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 1,
+                "k2": 4,
+                "k3": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The strip model shows 6/12 + 5/12. Which other sum has the same total?",
+          "answer": "8/12 + 3/12",
+          "wrong": [
+            {
+              "option": "8/12 + 4/12",
+              "text": "That is 12/12, one part too many. The model shows 6/12 + 5/12 = 11/12. 8 parts and 3 parts are also 11 parts: 8/12 + 3/12 = 11/12."
+            },
+            {
+              "option": "8/12 + 2/12",
+              "text": "That is 10/12, one part too few. The model shows 6/12 + 5/12 = 11/12. 8 parts and 3 parts are also 11 parts: 8/12 + 3/12 = 11/12."
+            },
+            {
+              "option": "7/12 + 6/12",
+              "text": "That is 13/12, two parts too many. The model shows 6/12 + 5/12 = 11/12. 8 parts and 3 parts are also 11 parts: 8/12 + 3/12 = 11/12."
+            }
+          ],
+          "right": "8/12 + 3/12. The model shows 6/12 + 5/12 = 11/12. 8 parts and 3 parts are also 11 parts: 8/12 + 3/12 = 11/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 6,
+                "k2": 5
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

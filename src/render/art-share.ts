@@ -7,7 +7,7 @@ import type { Pt } from "./art-geo";
 
 /** What a share picture looks like: plain colored parts, or food. */
 export type ShareLook = "plain" | "pizza" | "pie" | "toast" | "cake";
-type Common = { shade?: number[]; gone?: number[]; look?: ShareLook; c?: number; grid?: boolean };
+type Common = { shade?: number[]; gone?: number[]; look?: ShareLook; c?: number; grid?: boolean; shade2?: number[]; cross?: number[] };
 /** A rectangle w × h units cut into parts (each part its corners, x to the right, y down), or a circle cut from its
  * center into parts [from°, to°] (0° to the right, turning down). `shade`: the parts colored in (the others white);
  * with no `shade` every part is lightly colored. `gone`: parts eaten, drawn as a dashed outline. `grid` (Grade 3, a
@@ -49,7 +49,8 @@ function shareAt(s: Share, ox: number, oy: number, size: number): string {
   const { d, outline, mid } = paths(s, ox, oy, size), gone = new Set(s.gone ?? []), look = s.look ?? "plain", [base, light] = pal(s.c ?? 0);
   let out = "";
   if (look === "plain") {
-    d.forEach((p, i) => { if (!gone.has(i)) out += `<path d="${p}" fill="${s.shade ? (s.shade.includes(i) ? base : "#ffffff") : light}" ${S2}/>`; });
+    // shade2 (Grade 4 Topic 9): an added fraction in a second color
+    d.forEach((p, i) => { if (!gone.has(i)) out += `<path d="${p}" fill="${s.shade2?.includes(i) ? pal((s.c ?? 0) + 2)[0] : s.shade ? (s.shade.includes(i) ? base : "#ffffff") : light}" ${S2}/>`; });
     if (s.grid && s.shape === "rect") {
       let g = "";
       for (let x = 1; x < s.w; x++) g += `M${f2(ox + x * size)} ${f2(oy)}v${f2(s.h * size)}`;
@@ -74,12 +75,18 @@ function shareAt(s: Share, ox: number, oy: number, size: number): string {
     d.forEach((p, i) => { if (!gone.has(i)) out += `<path d="${p}" fill="none" ${S2}/>`; });
   }
   d.forEach((p, i) => { if (gone.has(i)) out += `<path d="${p}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" opacity=".7"/>`; });
+  // cross (Grade 4 Topic 9): parts taken away, crossed out
+  for (const i of s.cross ?? []) {
+    const [x, y] = mid[i], pts = s.shape === "rect" ? s.parts[i] : [], r = s.shape === "circle" ? size * Math.min(0.17, 1 / s.parts.length) : Math.min(Math.max(...pts.map((q) => q[0])) - Math.min(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1])) - Math.min(...pts.map((q) => q[1]))) * size * 0.3;
+    const xp = `M${f2(x - r)} ${f2(y - r)}L${f2(x + r)} ${f2(y + r)}M${f2(x + r)} ${f2(y - r)}L${f2(x - r)} ${f2(y + r)}`;
+    out += `<path d="${xp}" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="${xp}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+  }
   // the outer edge, thicker, around what is left
   if (!gone.size) out += outline;
   return out;
 }
 
-const what = (s: Share) => `${s.look && s.look !== "plain" ? `A ${s.look === "toast" ? "slice of toast" : s.look}` : s.shape === "circle" ? "A circle" : "A rectangle"} cut into ${s.parts.length} ${s.parts.length === 1 ? "part" : "parts"}${s.shade?.length ? `, ${s.shade.length} shaded` : ""}${s.gone?.length ? `, ${s.gone.length} eaten` : ""}`;
+const what = (s: Share) => `${s.look && s.look !== "plain" ? `A ${s.look === "toast" ? "slice of toast" : s.look}` : s.shape === "circle" ? "A circle" : "A rectangle"} cut into ${s.parts.length} ${s.parts.length === 1 ? "part" : "parts"}${s.shade?.length ? `, ${s.shade.length} shaded` : ""}${s.cross?.length ? ` (${s.cross.length} crossed out)` : ""}${s.shade2?.length ? `, ${s.shade2.length} more in another color` : ""}${s.gone?.length ? `, ${s.gone.length} eaten` : ""}`;
 
 /** One share on a card, as large as the card allows. */
 export function share(s: Share): string {

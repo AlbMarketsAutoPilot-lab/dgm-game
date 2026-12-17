@@ -34,7 +34,7 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const mixedText = (t: number, q: number) => { const w = Math.floor(t / q), r = t % q, g = gcd(r, q); return r ? `${w ? `${w} ` : ""}${r / g}/${q / g}` : String(w); };
 const SHADE = [["#5b8fd9", "#3d6db3"], ["#6fb352", "#4e8c38"], ["#e8862f", "#b8641c"], ["#e8607f", "#b03d5a"]];
 
-export type FBar = { n: number; k: number; lab?: boolean; k2?: number };
+export type FBar = { n: number; k: number; lab?: boolean; k2?: number; k3?: number; x?: number };
 /** Fraction bars of the same length, one under the other; `one`: a whole bar marked 1 on top. */
 export function fbar(bars: FBar[], one = false, c = 0): string {
   const single = bars.length === 1 && !one, L = single && !bars[0].lab ? 200 : 300, bh = single ? 58 : 40, gap = 10, x0 = 14, y0 = 14, rows = bars.length + (one ? 1 : 0), W = L + 2 * x0, H = y0 * 2 + rows * bh + (rows - 1) * gap;
@@ -45,17 +45,20 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
     const u = L / b.n;
     for (let i = 0; i < b.n; i++) {
       const on = i < b.k, on2 = !on && i < b.k + (b.k2 ?? 0); // k2 (Topic 17): the next parts in a second color, an added fraction
-      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+      const on3 = !on && !on2 && i < b.k + (b.k2 ?? 0) + (b.k3 ?? 0); // k3 (Grade 4 Topic 9): a third added fraction
+      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : on3 ? SHADE[((c + 1) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
       if (b.lab) s += frac(x0 + (i + 0.5) * u, y + bh / 2, 1, b.n, single ? 17 : 13, on ? "#ffffff" : INK);
+      // x (Grade 4 Topic 9): the last x shaded parts are taken away, crossed out
+      if (b.x && i >= b.k - b.x && i < b.k) { const cx = x0 + (i + 0.5) * u, cy = y + bh / 2, r = Math.min(u, bh) * 0.3; s += `<path d="M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`; }
     }
     s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="none" ${S}/>`;
     y += bh + gap;
   }
-  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.k2 ? ` and ${b.k2} more in another color` : ""}`).join("; ")}.`;
+  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.x ? ` (${b.x} of them crossed out)` : ""}${b.k2 ? ` and ${b.k2} more in another color` : ""}${b.k3 ? ` and ${b.k3} more in a third color` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
 
-export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number };
+export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number; from?: number; back?: boolean };
 /** One number line drawn on a card W wide, its axis at height y, tick t at X(t). */
 function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): string {
   const T = p.n * p.to;
@@ -69,7 +72,11 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
     else if (whole) s += txt(X(t), y + 36, t / p.n, 20);
     else if (p.labs?.includes(t)) s += frac(X(t), y + 28, t, p.n, 13);
   }
-  if (p.hops) for (let i = 0; i < p.hops; i++) s += `<path d="M${f2(X(i) + 2)} ${y - 4}Q${f2(X(i + 0.5))} ${y - 30} ${f2(X(i + 1) - 2)} ${y - 4}" fill="none" stroke="#5b8fd9" stroke-width="2.2"/><path d="M${f2(X(i + 1) - 2)} ${y - 4}l-7 -4M${f2(X(i + 1) - 2)} ${y - 4}l-2 -8" stroke="#5b8fd9" stroke-width="2.2" stroke-linecap="round"/>`;
+  // hops of one part each from tick `from` (Grade 4 Topic 9; 0 before), to the right, or to the left (`back`)
+  if (p.hops) for (let j = 0; j < p.hops; j++) {
+    const a = (p.from ?? 0) + (p.back ? -j : j), b = p.back ? a - 1 : a + 1, d = p.back ? 1 : -1, hc = p.back ? C.red : "#5b8fd9";
+    s += `<path d="M${f2(X(a) - 2 * d)} ${y - 4}Q${f2(X((a + b) / 2))} ${y - 30} ${f2(X(b) + 2 * d)} ${y - 4}" fill="none" stroke="${hc}" stroke-width="2.2"/><path d="M${f2(X(b) + 2 * d)} ${y - 4}l${7 * d} -4M${f2(X(b) + 2 * d)} ${y - 4}l${2 * d} -8" stroke="${hc}" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
   for (const [t, l] of p.pts ?? []) s += `<circle cx="${f2(X(t))}" cy="${y}" r="5.5" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(t), y - 14, l, 17, "#3d6db3");
   if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="7.5" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
   return s;
@@ -77,7 +84,7 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
 const lineTop = (p: FLine) => (p.hops ? 40 : p.pts?.length ? 30 : 16);
 const lineLabel = (p: FLine) => {
   const at = (t: number) => mixedText(t, p.n);
-  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} hops from 0` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
+  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} ${p.back ? "hops back" : "hops"} from ${at(p.from ?? 0)}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
 };
 /** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
 export function fline(p: FLine): string {
