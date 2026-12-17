@@ -1,0 +1,382 @@
+{
+  "id": "g4-16.2.3",
+  "number": "16.2.3",
+  "name": "Classify triangles",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Name a triangle both ways",
+      "text": "A triangle has two kinds of names. By its angles it is acute, right or obtuse. By its sides it is equilateral, isosceles or scalene. Use one word of each kind: a right isosceles triangle has a right angle and 2 equal sides. An equilateral triangle always has 3 angles of 60°, so it is always acute: a right or obtuse equilateral triangle cannot be drawn. Both words must fit."
+    },
+    {
+      "heading": "Example",
+      "text": "Angles of 20°, 20° and 140° with 2 equal sides: an obtuse isosceles triangle."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two words name this triangle?",
+          "answer": "obtuse, scalene",
+          "wrong": [
+            {
+              "option": "acute, scalene",
+              "text": "Look at the angles again. By its angles: 1 angle is obtuse, so it is obtuse. By its sides: no two sides are the same length, so it is scalene."
+            },
+            {
+              "option": "obtuse, equilateral",
+              "text": "Not all 3 sides are the same length. By its angles: 1 angle is obtuse, so it is obtuse. By its sides: no two sides are the same length, so it is scalene."
+            },
+            {
+              "option": "right, scalene",
+              "text": "Look at the angles again. By its angles: 1 angle is obtuse, so it is obtuse. By its sides: no two sides are the same length, so it is scalene."
+            }
+          ],
+          "right": "obtuse, scalene. By its angles: 1 angle is obtuse, so it is obtuse. By its sides: no two sides are the same length, so it is scalene.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "c": 1,
+              "ticks": true,
+              "rt": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two words name this triangle?",
+          "answer": "right, scalene",
+          "wrong": [
+            {
+              "option": "acute, scalene",
+              "text": "Look at the angles again. By its angles: 1 angle is a right angle, so it is right. By its sides: no two sides are the same length, so it is scalene."
+            },
+            {
+              "option": "obtuse, scalene",
+              "text": "Look at the angles again. By its angles: 1 angle is a right angle, so it is right. By its sides: no two sides are the same length, so it is scalene."
+            },
+            {
+              "option": "right, isosceles",
+              "text": "Look at the sides again. By its angles: 1 angle is a right angle, so it is right. By its sides: no two sides are the same length, so it is scalene."
+            }
+          ],
+          "right": "right, scalene. By its angles: 1 angle is a right angle, so it is right. By its sides: no two sides are the same length, so it is scalene.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "c": 1,
+              "ticks": true,
+              "rt": false
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which triangle is obtuse and scalene?",
+          "answer": "the green triangle",
+          "wrong": [
+            {
+              "option": "the purple triangle",
+              "text": "That one is obtuse and isosceles; both words must fit."
+            },
+            {
+              "option": "the orange triangle",
+              "text": "That one is right and isosceles; both words must fit."
+            },
+            {
+              "option": "the yellow triangle",
+              "text": "That one is acute and scalene; both words must fit."
+            }
+          ],
+          "right": "the green triangle. It is obtuse: 1 angle is obtuse. It is scalene: no two sides are the same length.",
+          "optionPics": {
+            "the green triangle": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "ticks": true
+              }
+            },
+            "the purple triangle": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 5,
+                "ticks": true
+              }
+            },
+            "the orange triangle": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "c": 2,
+                "ticks": true
+              }
+            },
+            "the yellow triangle": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 3,
+                "ticks": true
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A triangle has angles of 100°, 40°, 40°, and 2 sides of the same length. Which two words name it?",
+          "answer": "obtuse, isosceles",
+          "wrong": [
+            {
+              "option": "obtuse, equilateral",
+              "text": "Not all 3 sides are the same length. It has an obtuse angle, so it is obtuse; 2 sides of the same length make it isosceles."
+            },
+            {
+              "option": "right, isosceles",
+              "text": "Look at the biggest angle again. It has an obtuse angle, so it is obtuse; 2 sides of the same length make it isosceles."
+            },
+            {
+              "option": "acute, isosceles",
+              "text": "Look at the biggest angle again. It has an obtuse angle, so it is obtuse; 2 sides of the same length make it isosceles."
+            }
+          ],
+          "right": "obtuse, isosceles. It has an obtuse angle, so it is obtuse; 2 sides of the same length make it isosceles."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which triangle can NOT be drawn?",
+          "answer": "an obtuse equilateral triangle",
+          "wrong": [
+            {
+              "option": "an acute equilateral triangle",
+              "text": "An acute equilateral triangle can be drawn. All 3 angles of an equilateral triangle are the same size, 60° each, so it is always acute."
+            },
+            {
+              "option": "a right scalene triangle",
+              "text": "A right scalene triangle can be drawn. All 3 angles of an equilateral triangle are the same size, 60° each, so it is always acute."
+            },
+            {
+              "option": "an acute scalene triangle",
+              "text": "An acute scalene triangle can be drawn. All 3 angles of an equilateral triangle are the same size, 60° each, so it is always acute."
+            }
+          ],
+          "right": "an obtuse equilateral triangle. All 3 angles of an equilateral triangle are the same size, 60° each, so it is always acute."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these triangles are both obtuse and isosceles?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. Both words must fit: C, D."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too little. Both words must fit: C, D."
+            },
+            {
+              "option": "3",
+              "text": "That counts every obtuse triangle. Both words must fit: C, D."
+            }
+          ],
+          "right": "2. Both words must fit: C, D.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 1,
+                "ticks": true,
+                "rt": true
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        }
+      ]
+    }
+  ]
+}

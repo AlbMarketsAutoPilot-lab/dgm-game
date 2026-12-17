@@ -1,0 +1,305 @@
+{
+  "id": "g4-16.6.2",
+  "number": "16.6.2",
+  "name": "Relationship between area and perimeter",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area and perimeter together",
+      "text": "Perimeter is the distance around: add all 4 sides, or 2 × (length + width). Area is the space inside: length × width, in square units. Rectangles with the same perimeter can have different areas, and rectangles with the same area can have different perimeters. With whole sides, the closer the length and width, the bigger the area and the smaller the perimeter. When both sides are made 2 times as long, the perimeter is 2 times as great but the area is 2 × 2 = 4 times as great."
+    },
+    {
+      "heading": "Example",
+      "text": "A 35 m by 35 m square and a 40 m by 30 m rectangle both have a perimeter of 140 m; the areas are 1,225 and 1,200 square meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two pens each have a perimeter of 26 meters. One is 2 meters by 11 meters. The other is 4 meters by 9 meters. How many more square meters is the bigger area?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "The same perimeter does not mean the same area. 2 × 11 = 22 and 4 × 9 = 36: 36 − 22 = 14 square meters."
+            },
+            {
+              "option": "36",
+              "text": "36 is the bigger area; subtract the smaller one. 2 × 11 = 22 and 4 × 9 = 36: 36 − 22 = 14 square meters."
+            },
+            {
+              "option": "27",
+              "text": "Multiply each length by its width. 2 × 11 = 22 and 4 × 9 = 36: 36 − 22 = 14 square meters."
+            }
+          ],
+          "right": "14. 2 × 11 = 22 and 4 × 9 = 36: 36 − 22 = 14 square meters.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rectangle has a perimeter of 74 meters. Its length is 20 meters. What is its area, in square meters?",
+          "answer": "340",
+          "wrong": [
+            {
+              "option": "680",
+              "text": "34 is both widths; halve it first. Two lengths make 40; 74 − 40 = 34, so the width is 17. Area: 20 × 17 = 340 square meters."
+            },
+            {
+              "option": "1,080",
+              "text": "Take away both lengths, then halve what is left. Two lengths make 40; 74 − 40 = 34, so the width is 17. Area: 20 × 17 = 340 square meters."
+            },
+            {
+              "option": "1,480",
+              "text": "Find the width first. Two lengths make 40; 74 − 40 = 34, so the width is 17. Area: 20 × 17 = 340 square meters."
+            }
+          ],
+          "right": "340. Two lengths make 40; 74 − 40 = 34, so the width is 17. Area: 20 × 17 = 340 square meters.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao says rectangles with the same area have the same perimeter. One rectangle is 2 meters by 30 meters, another is 6 meters by 10 meters. How many meters longer is the first one's perimeter?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "That is the first perimeter; subtract the second. Both areas are 60 square meters. Perimeters: 2 × (2 + 30) = 64 and 2 × (6 + 10) = 32. 64 − 32 = 32."
+            },
+            {
+              "option": "34",
+              "text": "Add all 4 sides of each. Both areas are 60 square meters. Perimeters: 2 × (2 + 30) = 64 and 2 × (6 + 10) = 32. 64 − 32 = 32."
+            },
+            {
+              "option": "33",
+              "text": "That is 1 too much. Both areas are 60 square meters. Perimeters: 2 × (2 + 30) = 64 and 2 × (6 + 10) = 32. 64 − 32 = 32."
+            }
+          ],
+          "right": "32. Both areas are 60 square meters. Perimeters: 2 × (2 + 30) = 64 and 2 × (6 + 10) = 32. 64 − 32 = 32.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle has a perimeter of 76 meters, and its sides are whole meters. What is the greatest area it can have, in square meters?",
+          "answer": "361",
+          "wrong": [
+            {
+              "option": "360",
+              "text": "18 by 20 is close, but 19 by 19 is bigger. Length + width = 38. The closer the sides, the bigger the area: 19 × 19 = 361 square meters."
+            },
+            {
+              "option": "37",
+              "text": "A long thin rectangle has the smallest area. Length + width = 38. The closer the sides, the bigger the area: 19 × 19 = 361 square meters."
+            },
+            {
+              "option": "359",
+              "text": "That is 2 too little. Length + width = 38. The closer the sides, the bigger the area: 19 × 19 = 361 square meters."
+            }
+          ],
+          "right": "361. Length + width = 38. The closer the sides, the bigger the area: 19 × 19 = 361 square meters.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle has an area of 84 square meters, and its sides are whole meters. What is the smallest perimeter it can have, in meters?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Add all 4 sides: twice the length and twice the width. Try the pairs that multiply to 84. The closest pair, 7 and 12, gives the smallest perimeter: 2 × (7 + 12) = 38 meters."
+            },
+            {
+              "option": "37",
+              "text": "That is 1 too little. Try the pairs that multiply to 84. The closest pair, 7 and 12, gives the smallest perimeter: 2 × (7 + 12) = 38 meters."
+            },
+            {
+              "option": "36",
+              "text": "That is 2 too little. Try the pairs that multiply to 84. The closest pair, 7 and 12, gives the smallest perimeter: 2 × (7 + 12) = 38 meters."
+            }
+          ],
+          "right": "38. Try the pairs that multiply to 84. The closest pair, 7 and 12, gives the smallest perimeter: 2 × (7 + 12) = 38 meters.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle is 8 meters by 7 meters. Both sides are made twice as long. How many times as great is the new area?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Both sides grow, so the area grows 2 times and 2 times again. The new rectangle is 16 by 14: 16 × 14 = 224, and 8 × 7 = 56. 224 ÷ 56 = 4: 2 × 2 times as great."
+            },
+            {
+              "option": "3",
+              "text": "The new rectangle is 16 by 14: 16 × 14 = 224, and 8 × 7 = 56. 224 ÷ 56 = 4: 2 × 2 times as great."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too little. The new rectangle is 16 by 14: 16 × 14 = 224, and 8 × 7 = 56. 224 ÷ 56 = 4: 2 × 2 times as great."
+            }
+          ],
+          "right": "4. The new rectangle is 16 by 14: 16 × 14 = 224, and 8 × 7 = 56. 224 ÷ 56 = 4: 2 × 2 times as great.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Area and perimeter together",
+        "text": "Perimeter is the distance around: add all 4 sides, or 2 × (length + width). Area is the space inside: length × width, in square units. Rectangles with the same perimeter can have different areas, and rectangles with the same area can have different perimeters. With whole sides, the closer the length and width, the bigger the area and the smaller the perimeter. When both sides are made 2 times as long, the perimeter is 2 times as great but the area is 2 × 2 = 4 times as great."
+      },
+      {
+        "heading": "Example",
+        "text": "A 25 ft by 25 ft square and a 30 ft by 20 ft rectangle both have a perimeter of 100 ft; the areas are 625 and 600 square feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Two gardens each have a perimeter of 44 feet. One is 3 feet by 19 feet. The other is 11 feet by 11 feet. How many more square feet is the bigger area?",
+            "answer": "64",
+            "wrong": [
+              {
+                "option": "0",
+                "text": "The same perimeter does not mean the same area. 3 × 19 = 57 and 11 × 11 = 121: 121 − 57 = 64 square feet."
+              },
+              {
+                "option": "16",
+                "text": "That compares the sides, not the areas. 3 × 19 = 57 and 11 × 11 = 121: 121 − 57 = 64 square feet."
+              },
+              {
+                "option": "63",
+                "text": "That is 1 too little. 3 × 19 = 57 and 11 × 11 = 121: 121 − 57 = 64 square feet."
+              }
+            ],
+            "right": "64. 3 × 19 = 57 and 11 × 11 = 121: 121 − 57 = 64 square feet.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A rectangle has a perimeter of 78 feet. Its length is 23 feet. What is its area, in square feet?",
+            "answer": "368",
+            "wrong": [
+              {
+                "option": "367",
+                "text": "That is 1 too little. Two lengths make 46; 78 − 46 = 32, so the width is 16. Area: 23 × 16 = 368 square feet."
+              },
+              {
+                "option": "366",
+                "text": "That is 2 too little. Two lengths make 46; 78 − 46 = 32, so the width is 16. Area: 23 × 16 = 368 square feet."
+              },
+              {
+                "option": "736",
+                "text": "32 is both widths; halve it first. Two lengths make 46; 78 − 46 = 32, so the width is 16. Area: 23 × 16 = 368 square feet."
+              }
+            ],
+            "right": "368. Two lengths make 46; 78 − 46 = 32, so the width is 16. Area: 23 × 16 = 368 square feet.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Kai says rectangles with the same area have the same perimeter. One rectangle is 2 feet by 40 feet, another is 4 feet by 20 feet. How many feet longer is the first one's perimeter?",
+            "answer": "36",
+            "wrong": [
+              {
+                "option": "84",
+                "text": "That is the first perimeter; subtract the second. Both areas are 80 square feet. Perimeters: 2 × (2 + 40) = 84 and 2 × (4 + 20) = 48. 84 − 48 = 36."
+              },
+              {
+                "option": "38",
+                "text": "Add all 4 sides of each. Both areas are 80 square feet. Perimeters: 2 × (2 + 40) = 84 and 2 × (4 + 20) = 48. 84 − 48 = 36."
+              },
+              {
+                "option": "37",
+                "text": "That is 1 too much. Both areas are 80 square feet. Perimeters: 2 × (2 + 40) = 84 and 2 × (4 + 20) = 48. 84 − 48 = 36."
+              }
+            ],
+            "right": "36. Both areas are 80 square feet. Perimeters: 2 × (2 + 40) = 84 and 2 × (4 + 20) = 48. 84 − 48 = 36.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rectangle has a perimeter of 64 feet, and its sides are whole feet. What is the greatest area it can have, in square feet?",
+            "answer": "256",
+            "wrong": [
+              {
+                "option": "255",
+                "text": "15 by 17 is close, but 16 by 16 is bigger. Length + width = 32. The closer the sides, the bigger the area: 16 × 16 = 256 square feet."
+              },
+              {
+                "option": "1,024",
+                "text": "Half the perimeter is length + width, not one side. Length + width = 32. The closer the sides, the bigger the area: 16 × 16 = 256 square feet."
+              },
+              {
+                "option": "257",
+                "text": "That is 1 too much. Length + width = 32. The closer the sides, the bigger the area: 16 × 16 = 256 square feet."
+              }
+            ],
+            "right": "256. Length + width = 32. The closer the sides, the bigger the area: 16 × 16 = 256 square feet.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A rectangle has an area of 150 square feet, and its sides are whole feet. What is the smallest perimeter it can have, in feet?",
+            "answer": "50",
+            "wrong": [
+              {
+                "option": "302",
+                "text": "1 by 150 gives the greatest perimeter, not the smallest. Try the pairs that multiply to 150. The closest pair, 10 and 15, gives the smallest perimeter: 2 × (10 + 15) = 50 feet."
+              },
+              {
+                "option": "62",
+                "text": "6 by 25 is not the closest pair. Try the pairs that multiply to 150. The closest pair, 10 and 15, gives the smallest perimeter: 2 × (10 + 15) = 50 feet."
+              },
+              {
+                "option": "51",
+                "text": "That is 1 too much. Try the pairs that multiply to 150. The closest pair, 10 and 15, gives the smallest perimeter: 2 × (10 + 15) = 50 feet."
+              }
+            ],
+            "right": "50. Try the pairs that multiply to 150. The closest pair, 10 and 15, gives the smallest perimeter: 2 × (10 + 15) = 50 feet.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A rectangle is 13 feet by 4 feet. Both sides are made 3 times as long. How many times as great is the new perimeter?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "9",
+                "text": "The perimeter adds the sides; it does not multiply them. Each side is 3 times as long, so all 4 sides together are 3 times as long: 102 ÷ 34 = 3."
+              },
+              {
+                "option": "6",
+                "text": "Each side is 3 times as long, so all 4 sides together are 3 times as long: 102 ÷ 34 = 3."
+              },
+              {
+                "option": "4",
+                "text": "Each side is 3 times as long, so all 4 sides together are 3 times as long: 102 ÷ 34 = 3."
+              }
+            ],
+            "right": "3. Each side is 3 times as long, so all 4 sides together are 3 times as long: 102 ÷ 34 = 3.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "id": "g4-16.4.2",
+  "number": "16.4.2",
+  "name": "Count lines of symmetry",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count lines of symmetry",
+      "text": "Try every fold: up and down, across and both slants. Count each line once, not each half. A rectangle that is not a square has 2 lines, a square has 4, an isosceles triangle has 1, an equilateral triangle has 3, and a scalene triangle has none. A parallelogram with no right angles and sides that are not all equal has none, even though it looks balanced. To compare two shapes, count the lines of each, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "A regular octagon has 8 lines of symmetry."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many lines of symmetry does this shape have?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Not every line through the middle is a line of symmetry. No fold makes the halves match: 0 lines. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "1",
+              "text": "Check each fold. No fold makes the halves match: 0 lines. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too much. No fold makes the halves match: 0 lines. A line of symmetry folds the shape into two halves that match exactly."
+            }
+          ],
+          "right": "0. No fold makes the halves match: 0 lines. A line of symmetry folds the shape into two halves that match exactly.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape has exactly 1 line of symmetry?",
+          "answer": "the yellow shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "That shape has 4 lines of symmetry. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "the green shape",
+              "text": "That shape has 2 lines of symmetry. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "the pink shape",
+              "text": "That shape has no lines of symmetry. A line of symmetry folds the shape into two halves that match exactly."
+            }
+          ],
+          "right": "the yellow shape. It has 1 line of symmetry. A line of symmetry folds the shape into two halves that match exactly.",
+          "optionPics": {
+            "the yellow shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                "c": 3
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 1
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "c": 4
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many lines of symmetry does this shape have?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The slanted lines count too. The folds that match: 1 up and down, 1 across and 2 slanted, 4 lines in all. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "3",
+              "text": "Check each fold. The folds that match: 1 up and down, 1 across and 2 slanted, 4 lines in all. A line of symmetry folds the shape into two halves that match exactly."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too little. The folds that match: 1 up and down, 1 across and 2 slanted, 4 lines in all. A line of symmetry folds the shape into two halves that match exactly."
+            }
+          ],
+          "right": "4. The folds that match: 1 up and down, 1 across and 2 slanted, 4 lines in all. A line of symmetry folds the shape into two halves that match exactly.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "c": 4
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many lines of symmetry does a square have?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Up and down, across, and both corner-to-corner lines."
+            },
+            {
+              "option": "1",
+              "text": "Up and down, across, and both corner-to-corner lines."
+            },
+            {
+              "option": "8",
+              "text": "Up and down, across, and both corner-to-corner lines."
+            }
+          ],
+          "right": "4. Up and down, across, and both corner-to-corner lines.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more lines of symmetry does shape A have than shape B?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is shape B alone. Shape A has 2 lines of symmetry; shape B has no lines of symmetry: 2 − 0 = 2."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 too little. Shape A has 2 lines of symmetry; shape B has no lines of symmetry: 2 − 0 = 2."
+            },
+            {
+              "option": "3",
+              "text": "Check each fold. Shape A has 2 lines of symmetry; shape B has no lines of symmetry: 2 − 0 = 2."
+            }
+          ],
+          "right": "2. Shape A has 2 lines of symmetry; shape B has no lines of symmetry: 2 − 0 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 3
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these shapes have more than one line of symmetry?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "Check each shape. Lines of symmetry: A: 0, B: 1, C: 1, D: 1, E: 4."
+            },
+            {
+              "option": "4",
+              "text": "That counts every shape with a line of symmetry, even 1. Lines of symmetry: A: 0, B: 1, C: 1, D: 1, E: 4."
+            },
+            {
+              "option": "2",
+              "text": "Check each shape. Lines of symmetry: A: 0, B: 1, C: 1, D: 1, E: 4."
+            }
+          ],
+          "right": "1. Lines of symmetry: A: 0, B: 1, C: 1, D: 1, E: 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "c": 4
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "c": 1
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "c": 3
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        }
+      ]
+    }
+  ]
+}

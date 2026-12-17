@@ -1353,7 +1353,25 @@
   each angle's measure, x or a red question mark; `full` for a full turn). Seen at 390x844, 360x640 and 844x390:
   labels every 10° ran together, a 36-part circle was too dense to count and 4-line questions shrank the pictures, so
   the questions were shortened ("How many degrees is the ? angle?") and improper fraction distractors removed.
-- **The next session** (Grade 4 Topic 16, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 16 "Lines, Angles, and Shapes" (M9, 17 Dec 2026), 14 chapters, 16.1.1 to 16.6.2** (owner's list,
+  6 lessons, none created). `checkT16` in `test/math-g4.test.ts` works every answer out again from the question and the
+  picture (grid points: parallel by cross product 0, perpendicular by dot product 0, angle kinds and side lengths from the
+  corners, lines of symmetry by reflecting the shape's edges over every line through its center). Grade 3 Topic 15
+  already sorts quadrilaterals (parallelogram, rectangle, rhombus, square, trapezoid) on the grid; Topic 16 goes further
+  (Common Core 4.G.A.1-3): parallel, perpendicular and intersecting lines and segments on a dot grid (pairs counted,
+  deduced from sentences about which lines are parallel or perpendicular), triangles by angles and by sides (lengths written; the third side from the
+  perimeter), both words at once, every name that fits a quadrilateral, sides, angles and parallel pairs, lines of symmetry
+  (which dashed line is one, how many, which half finishes a shape), and critique reasoning (what is wrong with a claim,
+  what a shape must be, same perimeter with different areas and the reverse, doubled sides). An equilateral triangle is
+  never offered as the wrong answer for "isosceles". **Metric and US:** only 16.2.2 (cm / in.) and 16.6.2 (meters /
+  feet). New picture marks: `lines` gains `grid` (a 180-high dot grid, lines run to the card's edges) and `rts` (more
+  right-angle marks); a geo shape gains `names` (letters outside its corners) and `axes` (red dashed lines with a white
+  halo); Grade 3's `PG15` and `KITE15` are exported for the quadrilaterals (Grade 3 output unchanged). Seen at 390x844,
+  360x640 and 844x390: lines, letters and dashed axes are clear; the side lengths in 16.2.2's option triangles are small
+  but readable. The rules check found two Grade 3 question texts again, reworded ("Which name is wrong for this
+  quadrilateral?", "Of the 4 angles of this quadrilateral, how many are right angles?"); numbers of 4 or more digits in
+  16.6.2 now get commas.
+- **The next session** (Grade 4 Topic 17, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

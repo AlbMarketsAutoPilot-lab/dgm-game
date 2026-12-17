@@ -1,0 +1,683 @@
+{
+  "id": "g4-16.2.2",
+  "number": "16.2.2",
+  "name": "Scalene, isosceles, and equilateral triangles",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Triangles by their sides",
+      "text": "An equilateral triangle has 3 sides of the same length. An isosceles triangle has at least 2 sides of the same length. A scalene triangle has no two sides the same length. Equal sides can be marked with the same small ticks. The perimeter is all 3 sides added. For an equilateral triangle, divide the perimeter by 3 to find a side; for an isosceles triangle, take the two equal sides away from the perimeter to find the third."
+    },
+    {
+      "heading": "Example",
+      "text": "An isosceles triangle with two 52 cm sides and a perimeter of 130 cm: 130 − 104 = 26 cm."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which triangle is equilateral?",
+          "answer": "the green triangle",
+          "wrong": [
+            {
+              "option": "the purple triangle",
+              "text": "Its sides are 29, 18, 22 cm: it is scalene, because no two sides are the same length."
+            },
+            {
+              "option": "the yellow triangle",
+              "text": "Its sides are 7, 13, 13 cm: it is isosceles, because at least 2 sides are the same length."
+            },
+            {
+              "option": "the blue triangle",
+              "text": "Its sides are 8, 26, 26 cm: it is isosceles, because at least 2 sides are the same length."
+            }
+          ],
+          "right": "the green triangle. It is equilateral: all 3 sides are the same length.",
+          "optionPics": {
+            "the green triangle": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  8.66
+                ],
+                [
+                  10,
+                  8.66
+                ],
+                [
+                  5,
+                  0
+                ]
+              ],
+              "labels": [
+                "10 cm",
+                "10 cm",
+                "10 cm"
+              ],
+              "c": 1
+            },
+            "the purple triangle": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0.75,
+                  17.98
+                ],
+                [
+                  22.75,
+                  17.98
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "labels": [
+                "22 cm",
+                "29 cm",
+                "18 cm"
+              ],
+              "c": 5
+            },
+            "the yellow triangle": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  6.74
+                ],
+                [
+                  13,
+                  6.74
+                ],
+                [
+                  11.12,
+                  0
+                ]
+              ],
+              "labels": [
+                "13 cm",
+                "7 cm",
+                "13 cm"
+              ],
+              "c": 3
+            },
+            "the blue triangle": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  7.9
+                ],
+                [
+                  26,
+                  7.9
+                ],
+                [
+                  24.77,
+                  0
+                ]
+              ],
+              "labels": [
+                "26 cm",
+                "8 cm",
+                "26 cm"
+              ],
+              "c": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which side lengths make an isosceles triangle?",
+          "answer": "19 cm, 20 cm, 19 cm",
+          "wrong": [
+            {
+              "option": "28 cm, 22 cm, 19 cm",
+              "text": "These make a scalene triangle: no two sides are the same length. An isosceles triangle has at least 2 sides are the same length."
+            },
+            {
+              "option": "15 cm, 20 cm, 27 cm",
+              "text": "These make a scalene triangle: no two sides are the same length. An isosceles triangle has at least 2 sides are the same length."
+            },
+            {
+              "option": "25 cm, 29 cm, 15 cm",
+              "text": "These make a scalene triangle: no two sides are the same length. An isosceles triangle has at least 2 sides are the same length."
+            }
+          ],
+          "right": "19 cm, 20 cm, 19 cm. At least 2 sides are the same length."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An equilateral triangle has a perimeter of 72 centimeters. How long is each side, in centimeters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "A triangle has 3 sides, not 4. All 3 sides are the same length: 72 ÷ 3 = 24."
+            },
+            {
+              "option": "216",
+              "text": "Divide the perimeter by 3; do not multiply. All 3 sides are the same length: 72 ÷ 3 = 24."
+            },
+            {
+              "option": "69",
+              "text": "Divide by 3; do not subtract 3. All 3 sides are the same length: 72 ÷ 3 = 24."
+            }
+          ],
+          "right": "24. All 3 sides are the same length: 72 ÷ 3 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of these triangles are isosceles?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts the scalene ones. C, D have 2 sides of the same length (the same marks)."
+            },
+            {
+              "option": "5",
+              "text": "Not every triangle has 2 equal sides. C, D have 2 sides of the same length (the same marks)."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too much. C, D have 2 sides of the same length (the same marks)."
+            }
+          ],
+          "right": "2. C, D have 2 sides of the same length (the same marks).",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 5,
+                "ticks": true
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 2,
+                "ticks": true
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "ticks": true
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 3,
+                "ticks": true
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An isosceles triangle has two sides of 13 centimeters each. Its perimeter is 49 centimeters. How long is the third side, in centimeters?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The third side is not one of the two equal sides here. The two equal sides make 13 + 13 = 26; the third side is 49 − 26 = 23."
+            },
+            {
+              "option": "22",
+              "text": "That is 1 too little. The two equal sides make 13 + 13 = 26; the third side is 49 − 26 = 23."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too little. The two equal sides make 13 + 13 = 26; the third side is 49 − 26 = 23."
+            }
+          ],
+          "right": "23. The two equal sides make 13 + 13 = 26; the third side is 49 − 26 = 23.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each side of an equilateral triangle is 40 centimeters. A square has the same perimeter. How long is each side of the square, in centimeters?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The square's sides are not as long as the triangle's: it has 4 sides to share the same perimeter. The triangle's perimeter is 3 × 40 = 120; a square has 4 equal sides: 120 ÷ 4 = 30."
+            },
+            {
+              "option": "120",
+              "text": "120 is the perimeter; divide it by 4. The triangle's perimeter is 3 × 40 = 120; a square has 4 equal sides: 120 ÷ 4 = 30."
+            },
+            {
+              "option": "31",
+              "text": "That is 1 too much. The triangle's perimeter is 3 × 40 = 120; a square has 4 equal sides: 120 ÷ 4 = 30."
+            }
+          ],
+          "right": "30. The triangle's perimeter is 3 × 40 = 120; a square has 4 equal sides: 120 ÷ 4 = 30.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Triangles by their sides",
+        "text": "An equilateral triangle has 3 sides of the same length. An isosceles triangle has at least 2 sides of the same length. A scalene triangle has no two sides the same length. Equal sides can be marked with the same small ticks. The perimeter is all 3 sides added. For an equilateral triangle, divide the perimeter by 3 to find a side; for an isosceles triangle, take the two equal sides away from the perimeter to find the third."
+      },
+      {
+        "heading": "Example",
+        "text": "An isosceles triangle with two 43 in. sides and a perimeter of 100 in.: 100 − 86 = 14 in."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which triangle is scalene?",
+            "answer": "the pink triangle",
+            "wrong": [
+              {
+                "option": "the purple triangle",
+                "text": "Its sides are 10, 10, 10 in.: it is equilateral, because all 3 sides are the same length."
+              },
+              {
+                "option": "the yellow triangle",
+                "text": "Its sides are 10, 8, 10 in.: it is isosceles, because at least 2 sides are the same length."
+              },
+              {
+                "option": "the blue triangle",
+                "text": "Its sides are 15, 12, 12 in.: it is isosceles, because at least 2 sides are the same length."
+              }
+            ],
+            "right": "the pink triangle. It is scalene: no two sides are the same length.",
+            "optionPics": {
+              "the pink triangle": {
+                "kind": "peri",
+                "pts": [
+                  [
+                    0.2,
+                    13
+                  ],
+                  [
+                    5.2,
+                    13
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "labels": [
+                  "5 in.",
+                  "14 in.",
+                  "13 in."
+                ],
+                "c": 4
+              },
+              "the purple triangle": {
+                "kind": "peri",
+                "pts": [
+                  [
+                    0,
+                    8.66
+                  ],
+                  [
+                    10,
+                    8.66
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ],
+                "labels": [
+                  "10 in.",
+                  "10 in.",
+                  "10 in."
+                ],
+                "c": 5
+              },
+              "the yellow triangle": {
+                "kind": "peri",
+                "pts": [
+                  [
+                    0,
+                    7.33
+                  ],
+                  [
+                    10,
+                    7.33
+                  ],
+                  [
+                    3.2,
+                    0
+                  ]
+                ],
+                "labels": [
+                  "10 in.",
+                  "10 in.",
+                  "8 in."
+                ],
+                "c": 3
+              },
+              "the blue triangle": {
+                "kind": "peri",
+                "pts": [
+                  [
+                    0,
+                    11.71
+                  ],
+                  [
+                    12,
+                    11.71
+                  ],
+                  [
+                    2.63,
+                    0
+                  ]
+                ],
+                "labels": [
+                  "12 in.",
+                  "15 in.",
+                  "12 in."
+                ],
+                "c": 0
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which side lengths make a scalene triangle?",
+            "answer": "10 in., 14 in., 11 in.",
+            "wrong": [
+              {
+                "option": "12 in., 12 in., 8 in.",
+                "text": "These make an isosceles triangle: at least 2 sides are the same length. A scalene triangle has no two sides are the same length."
+              },
+              {
+                "option": "5 in., 5 in., 5 in.",
+                "text": "These make an equilateral triangle: all 3 sides are the same length. A scalene triangle has no two sides are the same length."
+              },
+              {
+                "option": "14 in., 14 in., 17 in.",
+                "text": "These make an isosceles triangle: at least 2 sides are the same length. A scalene triangle has no two sides are the same length."
+              }
+            ],
+            "right": "10 in., 14 in., 11 in. No two sides are the same length."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "An equilateral triangle has a perimeter of 45 inches. How long is each side, in inches?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "A triangle has 3 sides, not 4. All 3 sides are the same length: 45 ÷ 3 = 15."
+              },
+              {
+                "option": "14",
+                "text": "That is 1 too little. All 3 sides are the same length: 45 ÷ 3 = 15."
+              },
+              {
+                "option": "135",
+                "text": "Divide the perimeter by 3; do not multiply. All 3 sides are the same length: 45 ÷ 3 = 15."
+              }
+            ],
+            "right": "15. All 3 sides are the same length: 45 ÷ 3 = 15.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many of these triangles are isosceles?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That counts the scalene ones. A, B, C have 2 sides of the same length (the same marks)."
+              },
+              {
+                "option": "5",
+                "text": "Not every triangle has 2 equal sides. A, B, C have 2 sides of the same length (the same marks)."
+              },
+              {
+                "option": "4",
+                "text": "Check the sides again. A, B, C have 2 sides of the same length (the same marks)."
+              }
+            ],
+            "right": "3. A, B, C have 2 sides of the same length (the same marks).",
+            "shuffle": true,
+            "pic": {
+              "kind": "geoMany",
+              "items": [
+                {
+                  "pts": [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  "c": 0,
+                  "ticks": true
+                },
+                {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "c": 3,
+                  "ticks": true
+                },
+                {
+                  "pts": [
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "c": 4,
+                  "ticks": true
+                },
+                {
+                  "pts": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "c": 1,
+                  "ticks": true
+                },
+                {
+                  "pts": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      4,
+                      4
+                    ]
+                  ],
+                  "c": 2,
+                  "ticks": true
+                }
+              ],
+              "letters": true,
+              "grid": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "An isosceles triangle has two sides of 12 inches each. Its perimeter is 45 inches. How long is the third side, in inches?",
+            "answer": "21",
+            "wrong": [
+              {
+                "option": "33",
+                "text": "Take away both equal sides, not just one. The two equal sides make 12 + 12 = 24; the third side is 45 − 24 = 21."
+              },
+              {
+                "option": "69",
+                "text": "Subtract the equal sides; do not add them. The two equal sides make 12 + 12 = 24; the third side is 45 − 24 = 21."
+              },
+              {
+                "option": "22",
+                "text": "That is 1 too much. The two equal sides make 12 + 12 = 24; the third side is 45 − 24 = 21."
+              }
+            ],
+            "right": "21. The two equal sides make 12 + 12 = 24; the third side is 45 − 24 = 21.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Each side of an equilateral triangle is 28 inches. A square has the same perimeter. How long is each side of the square, in inches?",
+            "answer": "21",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "That is 1 too little. The triangle's perimeter is 3 × 28 = 84; a square has 4 equal sides: 84 ÷ 4 = 21."
+              },
+              {
+                "option": "19",
+                "text": "That is 2 too little. The triangle's perimeter is 3 × 28 = 84; a square has 4 equal sides: 84 ÷ 4 = 21."
+              },
+              {
+                "option": "28",
+                "text": "The square's sides are not as long as the triangle's: it has 4 sides to share the same perimeter. The triangle's perimeter is 3 × 28 = 84; a square has 4 equal sides: 84 ÷ 4 = 21."
+              }
+            ],
+            "right": "21. The triangle's perimeter is 3 × 28 = 84; a square has 4 equal sides: 84 ÷ 4 = 21.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1856,6 +1856,308 @@ function checkT15(q: Question, us: boolean): boolean | null {
   return null;
 }
 
+/** Topic 16: Lines, Angles, and Shapes. Every answer worked out again from the corners on the grid, the lines' points,
+ * the side labels, or the words (sentences about lines and quadrilaterals checked by their rules, not by a list). */
+type V16 = [number, number];
+const sb16 = (a: V16, b: V16): V16 => [b[0] - a[0], b[1] - a[1]];
+const cr16 = (u: V16, v: V16) => u[0] * v[1] - u[1] * v[0];
+const dt16 = (u: V16, v: V16) => u[0] * v[0] + u[1] * v[1];
+const ln16 = (u: V16) => u[0] ** 2 + u[1] ** 2;
+const sd16 = (p: V16[], i: number) => sb16(p[i], p[(i + 1) % p.length]);
+/** the angle at corner i of a convex polygon, from the two sides there */
+const ak16 = (p: V16[], i: number) => { const n = p.length, d = dt16(sb16(p[i], p[(i + n - 1) % n]), sb16(p[i], p[(i + 1) % n])); return d > 0 ? "acute" : d === 0 ? "right" : "obtuse"; };
+const nk16 = (p: V16[], k: string) => p.filter((_, i) => ak16(p, i) === k).length;
+const convex16 = (p: V16[]) => new Set(p.map((_, i) => Math.sign(cr16(sd16(p, (i + p.length - 1) % p.length), sd16(p, i))))).size === 1;
+const pairs16 = (p: V16[], ok: (u: V16, v: V16) => boolean) => { let k = 0; for (let i = 0; i < p.length; i++) for (let j = i + 1; j < p.length; j++) if (ok(sd16(p, i), sd16(p, j))) k++; return k; };
+const parP16 = (p: V16[]) => pairs16(p, (u, v) => cr16(u, v) === 0);
+const perpP16 = (p: V16[]) => pairs16(p, (u, v) => dt16(u, v) === 0);
+const eq16 = (p: V16[]) => new Set(p.map((_, i) => ln16(sd16(p, i)))).size === 1;
+/** a triangle's names: by its biggest angle, by its sides */
+const triA16 = (p: V16[]) => { expect(p.length).toBe(3); const k = p.map((_, i) => ak16(p, i)); return k.includes("right") ? "right" : k.includes("obtuse") ? "obtuse" : "acute"; };
+const triS16 = (p: V16[]) => { const s = new Set(p.map((_, i) => ln16(sd16(p, i)))).size; return s === 1 ? "equilateral" : s === 2 ? "isosceles" : "scalene"; };
+/** a quadrilateral's best name, from its corners */
+const cat16 = (p: V16[]) => { expect(p.length).toBe(4); expect(convex16(p), JSON.stringify(p)).toBe(true); const r = nk16(p, "right"), e = eq16(p), k = parP16(p); return r === 4 ? (e ? "square" : "rectangle") : e ? "rhombus" : k === 2 ? "parallelogram" : k === 1 ? "trapezoid" : "quadrilateral"; };
+const FIT16: Record<string, string[]> = { square: ["quadrilateral", "parallelogram", "rectangle", "rhombus", "square"], rectangle: ["quadrilateral", "parallelogram", "rectangle"], rhombus: ["quadrilateral", "parallelogram", "rhombus"], parallelogram: ["quadrilateral", "parallelogram"], trapezoid: ["quadrilateral", "trapezoid"], quadrilateral: ["quadrilateral"] };
+const SG16: Record<string, string> = { squares: "square", rectangles: "rectangle", rhombuses: "rhombus", parallelograms: "parallelogram", trapezoids: "trapezoid", quadrilaterals: "quadrilateral" };
+/** what each best name has: pairs of parallel sides, right angles (null: it can be either), 4 equal sides */
+const ATT16: Record<string, { par: number; rt: number | null; eq: boolean }> = { square: { par: 2, rt: 4, eq: true }, rectangle: { par: 2, rt: 4, eq: false }, rhombus: { par: 2, rt: 0, eq: true }, parallelogram: { par: 2, rt: 0, eq: false }, trapezoid: { par: 1, rt: null, eq: false }, quadrilateral: { par: 0, rt: null, eq: false } };
+/** a sentence about one quadrilateral of best name c: true or false */
+function holds16(c: string, s: string): boolean {
+  const a = ATT16[c]; let m: RegExpExecArray | null;
+  if ((m = /^It is an? (\w+)\.$/.exec(s))) return FIT16[c].includes(m[1]);
+  const T: Record<string, boolean> = { "It has 4 equal sides.": a.eq, "Its opposite sides are parallel.": a.par === 2, "It has 2 pairs of parallel sides.": a.par === 2, "It has 4 sides.": true, "It has no parallel sides.": a.par === 0, "It has 4 right angles.": a.rt === 4, "It has 2 obtuse angles.": a.rt === 0 && a.par === 2 };
+  expect(T[s], s).toBeDefined(); return T[s];
+}
+/** "Every square is a rhombus.", "Some rhombuses are rectangles.", "No trapezoid is a parallelogram.": true or false */
+function sentence16(s: string): boolean {
+  const C = Object.keys(FIT16); let m: RegExpExecArray | null;
+  if ((m = /^Every (\w+) is an? (\w+)\.$/.exec(s))) return C.filter((c) => FIT16[c].includes(m![1])).every((c) => FIT16[c].includes(m![2]));
+  if ((m = /^Some (\w+) are (not )?(\w+)\.$/.exec(s))) { const x = SG16[m[1]], y = SG16[m[3]]; expect([x, y], s).not.toContain(undefined); return C.some((c) => FIT16[c].includes(x) && FIT16[c].includes(y) === !m![2]); }
+  if ((m = /^No (\w+) is an? (\w+)\.$/.exec(s))) return !C.some((c) => FIT16[c].includes(m![1]) && FIT16[c].includes(m![2]));
+  throw new Error(`a sentence the test cannot read: ${s}`);
+}
+/** sentences about lines and triangles, judged by the rules (a triangle's angles: at most 1 right or obtuse angle) */
+function lineTri16(s: string): boolean {
+  const T: Record<string, boolean> = {
+    "Perpendicular lines are intersecting lines too.": true, "Parallel lines never meet.": true, "Perpendicular lines make 4 right angles.": true, "Intersecting lines cross at exactly 1 point.": true,
+    "Parallel lines meet at a right angle.": false, "Intersecting lines always make right angles.": false, "Perpendicular lines never meet.": false, "Two lines can be parallel and intersecting.": false, "Parallel lines must be the same length.": false, "Perpendicular lines make 2 right angles.": false,
+    "Every triangle has at least 2 acute angles.": true, "A right triangle has exactly 1 right angle.": true, "An obtuse triangle has exactly 1 obtuse angle.": true, "An acute triangle has 3 acute angles.": true,
+    "A right triangle can have an obtuse angle too.": false, "An obtuse triangle has 2 obtuse angles.": false, "An acute triangle has 1 acute angle.": false, "A triangle can have 2 right angles.": false, "A right triangle has 3 right angles.": false,
+  };
+  expect(T[s], `a sentence the test cannot read: ${s}`).toBeDefined(); return T[s];
+}
+/** the reflection across the line through e[0] and e[1] */
+const refl16 = (e: V16[]) => (v: V16): V16 => { const d = sb16(e[0], e[1]), t = dt16(sb16(e[0], v), d) / ln16(d), f = [e[0][0] + t * d[0], e[0][1] + t * d[1]]; return [Math.round((2 * f[0] - v[0]) * 1e6) / 1e6, Math.round((2 * f[1] - v[1]) * 1e6) / 1e6]; };
+const edges16 = (p: V16[], open = false) => new Set(p.slice(0, open ? -1 : undefined).map((a, i) => [a.join(), p[(i + 1) % p.length].join()].sort().join(" ")));
+const same16 = (p: V16[], q: V16[]) => { const a = edges16(p), b = edges16(q); return a.size === b.size && [...a].every((x) => b.has(x)); };
+const isAx16 = (p: V16[], e: V16[]) => same16(p, p.map(refl16(e)));
+/** every line of symmetry: every line through two points of the half grid around the shape, kept once */
+function nAx16(p: V16[]): number {
+  const xs = p.map((v) => v[0]), ys = p.map((v) => v[1]), P: V16[] = [], seen: string[] = [];
+  for (let x = Math.min(...xs) * 2 - 2; x <= Math.max(...xs) * 2 + 2; x++) for (let y = Math.min(...ys) * 2 - 2; y <= Math.max(...ys) * 2 + 2; y++) P.push([x / 2, y / 2]);
+  let k = 0;
+  const cx = xs.reduce((a, b) => a + b, 0) / xs.length, cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+  // a line of symmetry goes through the middle of the corners: try it with every direction to a half-grid point
+  for (const q of P) {
+    const d = sb16([cx, cy], q); if (ln16(d) < 1e-9) continue;
+    const g = Math.atan2(d[1], d[0]), a = Math.round((((g % Math.PI) + Math.PI) % Math.PI) * 1e6) / 1e6;
+    if (seen.includes(String(a))) continue;
+    seen.push(String(a));
+    if (isAx16(p, [[cx, cy], q])) k++;
+  }
+  return k;
+}
+const geo16 = (p: CountPic | undefined, Q: string) => { expect(p?.kind, Q).toBe("geo"); return (p as Extract<CountPic, { kind: "geo" }>).shape; };
+const many16 = (p: CountPic | undefined, Q: string) => { expect(p?.kind, Q).toBe("geoMany"); return (p as Extract<CountPic, { kind: "geoMany" }>).items.map((s) => s.pts as V16[]); };
+const lines16 = (p: CountPic | undefined, Q: string) => { expect(p?.kind, Q).toBe("lines"); const L = p as Extract<CountPic, { kind: "lines" }>; expect(L.grid, Q).toBe(true); return L; };
+
+function checkT16(q: Question, us: boolean): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)], ops = (q.optionPics ?? {}) as Record<string, CountPic>;
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n >= 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const shapeOf = (o: string) => geo16(ops[o], `${Q}: ${o}`);
+  let m: RegExpExecArray | null;
+  // units: a Metric question has only Metric units, a US one only US units (the chapter test checks the words too)
+  if (/\b(centimeters|meters|cm)\b/.test(Q)) expect(us, Q).toBe(false);
+  if (/\b(inches|feet|in\.)\b/.test(Q)) expect(us, Q).toBe(true);
+  // ---- 16.1: lines on dot paper ----
+  if (p?.kind === "lines") {
+    const L = lines16(p, Q), F = L.figs.map((f) => ({ n: f.names.join(""), d: sb16(f.p[0] as V16, f.p[1] as V16), a: f.p[0] as V16 }));
+    for (const f of L.figs) for (const v of f.p) expect([(v[0] - 10) % 30, (v[1] - 15) % 30], Q).toEqual([0, 0]);
+    const rel = (i: number, j: number) => (cr16(F[i].d, F[j].d) === 0 ? "parallel" : dt16(F[i].d, F[j].d) === 0 ? "perpendicular" : "cross");
+    // every right-angle mark is where two perpendicular lines cross
+    for (const [x, y] of L.rts ?? []) expect(F.some((_, i) => F.some((G, j) => { if (j <= i || rel(i, j) !== "perpendicular") return false; const t = cr16(sb16(F[i].a, G.a), G.d) / cr16(F[i].d, G.d); return Math.abs(F[i].a[0] + t * F[i].d[0] - x) < 0.02 && Math.abs(F[i].a[1] + t * F[i].d[1] - y) < 0.02; })), Q).toBe(true);
+    // parallel lines are apart, and two lines that are not parallel cross on the card
+    for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) {
+      if (rel(i, j) === "parallel") { expect(Math.abs(cr16(F[i].d, sb16(F[i].a, F[j].a))) / Math.sqrt(ln16(F[i].d)), Q).toBeGreaterThan(20); continue; }
+      const t = cr16(sb16(F[i].a, F[j].a), F[j].d) / cr16(F[i].d, F[j].d), x = F[i].a[0] + t * F[i].d[0], y = F[i].a[1] + t * F[i].d[1];
+      expect(x > 10 && x < 310 && y > 15 && y < 165, `${Q}: lines cross off the card`).toBe(true);
+    }
+    if ((m = /^Which line (is parallel to|is perpendicular to|crosses) line (\w\w)(, but not at a right angle)?\?$/.exec(Q))) {
+      const want = m[1] === "crosses" ? "cross" : m[1].split(" ")[1], i = F.findIndex((f) => f.n === m![2]); expect(i, Q).toBe(0);
+      const hit = F.filter((_, j) => j !== i && rel(i, j) === want).map((f) => `line ${f.n}`);
+      const R = hit.length === 1 ? hit[0] : hit.length === 0 ? (F.length === 3 ? "neither line" : "none of them") : F.length === 3 ? "both lines" : "?";
+      return exactlyOne((o) => o === R);
+    }
+    if (Q === "Which two lines are perpendicular?") {
+      expect(F.length, Q).toBe(3);
+      const hit: string[][] = []; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (rel(i, j) === "perpendicular") hit.push([F[i].n, F[j].n]);
+      expect(hit.length, Q).toBeLessThan(2);
+      return exactlyOne((o) => (hit.length ? (o === `lines ${hit[0][0]} and ${hit[0][1]}` || o === `lines ${hit[0][1]} and ${hit[0][0]}`) : o === "no two lines"));
+    }
+    if ((m = /^How many pairs of (perpendicular|parallel) lines are in the picture\?$/.exec(Q)) || (m = /^How many pairs of lines in the picture (intersect)\?$/.exec(Q))) {
+      let k = 0; for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) { const r = rel(i, j); if (m[1] === "intersect" ? r !== "parallel" : r === m[1]) k++; }
+      expect(k, Q).toBeGreaterThan(0); return isN(k);
+    }
+    return null;
+  }
+  if (Q === "Which sentence about lines is true?" || Q === "Which sentence about triangles is true?") return exactlyOne(lineTri16);
+  // the relation of two lines or streets from sentences: an angle for each (0 or 90 degrees, or "c" for crossing)
+  if ((m = /^(.+) How are (.+) related\?$/.exec(Q))) {
+    const nameOf = (s: string) => s.replace(/^[Ll]ines? /, "");
+    const facts = m[1].split(/(?<=\.) /).map((s) => { const r = /^(.+?) (?:is (parallel|perpendicular) to|crosses) (.+?)(, but not at a right angle)?\.$/.exec(s); expect(r, `${Q}: ${s}`).not.toBeNull(); return { a: nameOf(r![1]), k: r![2] ?? "cross", b: nameOf(r![3]) }; });
+    const ang: Record<string, number | "c"> = {};
+    for (let round = 0; round < 6; round++) for (const f of facts) {
+      if (Object.keys(ang).length === 0) ang[f.b] = 0;
+      const [known, other] = ang[f.b] !== undefined ? [f.b, f.a] : ang[f.a] !== undefined ? [f.a, f.b] : [null, null];
+      if (!known || ang[other!] !== undefined) continue;
+      const v = ang[known]; expect(v, Q).not.toBe("c");
+      ang[other!] = f.k === "parallel" ? v : f.k === "perpendicular" ? ((v as number) + 90) % 180 : "c";
+    }
+    const [x, y] = m[2].split(" and ").map(nameOf), ax = ang[x], ay = ang[y];
+    expect([ax, ay], Q).not.toContain(undefined);
+    // a crossing line is drawn from a line at 0: it crosses a line at 0 (not at a right angle); against one at 90 it could be anything
+    for (const f of facts) if (f.k === "cross") expect(ang[f.b], Q).toBe(0);
+    const R = ax === "c" || ay === "c" ? ((ax === "c" ? ay : ax) === 0 ? "intersecting, but not perpendicular" : "no way to tell") : ax === ay ? "parallel" : "perpendicular";
+    return exactlyOne((o) => o === R);
+  }
+  // ---- 16.1.2, 16.3.3, 16.3.4: sides named by letters ----
+  if ((m = /^Which (segment|side) is (parallel|perpendicular) to (?:segment|side) (\w)(\w)\?$/.exec(Q))) {
+    const s = geo16(p, Q), ns = s.names!, P = s.pts as V16[], n = P.length, i = ns.indexOf(m[3]); expect(ns[(i + 1) % n], Q).toBe(m[4]);
+    const hit = P.map((_, j) => j).filter((j) => j !== i && (m![2] === "parallel" ? cr16(sd16(P, i), sd16(P, j)) === 0 : dt16(sd16(P, i), sd16(P, j)) === 0));
+    expect(hit.length, Q).toBeLessThan(2);
+    const nm = (j: number) => [`${ns[j]}${ns[(j + 1) % n]}`, `${ns[(j + 1) % n]}${ns[j]}`];
+    return exactlyOne((o) => (hit.length ? nm(hit[0]).map((x) => `${m![1]} ${x}`).includes(o) : o === "no side" || o === "no segment"));
+  }
+  if ((m = /^How many pairs of (parallel|perpendicular) (segments|sides) does this (shape|quadrilateral) have\?$/.exec(Q))) {
+    const P = geo16(p, Q).pts as V16[], k = m[1] === "parallel" ? parP16(P) : perpP16(P);
+    if (m[1] === "perpendicular") expect(k, `${Q}: perpendicular sides that do not meet`).toBe(nk16(P, "right"));
+    return isN(k);
+  }
+  if ((m = /^Which angle of quadrilateral (\w{4}) is (acute|obtuse)\?$/.exec(Q))) { const s = geo16(p, Q), P = s.pts as V16[]; expect(s.names!.join(""), Q).toBe(m[1]); return exactlyOne((o) => ak16(P, s.names!.indexOf(o.replace("angle ", ""))) === m![2]); }
+  if ((m = /^Which side is the same length as side (\w)(\w)\?$/.exec(Q))) {
+    const s = geo16(p, Q), P = s.pts as V16[], ns = s.names!, i = ns.indexOf(m[1]); expect(ns[(i + 1) % 4], Q).toBe(m[2]);
+    const hit = [0, 1, 2, 3].filter((j) => j !== i && ln16(sd16(P, j)) === ln16(sd16(P, i))); expect(hit.length, Q).toBe(1);
+    return exactlyOne((o) => o === `side ${ns[hit[0]]}${ns[(hit[0] + 1) % 4]}` || o === `side ${ns[(hit[0] + 1) % 4]}${ns[hit[0]]}`);
+  }
+  if ((m = /^Of the 4 angles of this quadrilateral, how many are (acute|right|obtuse) angles\?$/.exec(Q))) { const P = geo16(p, Q).pts as V16[]; expect(P.length, Q).toBe(4); return isN(nk16(P, m[1] as "acute")); }
+  if ((m = /^How many (acute|right|obtuse) angles does this (quadrilateral|triangle) have\?$/.exec(Q))) { const P = geo16(p, Q).pts as V16[]; expect(P.length, Q).toBe(m[2] === "triangle" ? 3 : 4); return isN(nk16(P, m[1])); }
+  // ---- 16.2: triangles ----
+  if ((m = /^Which triangle is an? (acute|right|obtuse) triangle\?$/.exec(Q))) return exactlyOne((o) => { const s = shapeOf(o); expect([s.ticks, s.rt], Q).toEqual([undefined, undefined]); return triA16(s.pts as V16[]) === m![1]; });
+  if ((m = /^Which could be the angles of an? (acute|right|obtuse) triangle\?$/.exec(Q))) return exactlyOne((o) => { const a = o.split(", ").map((x) => Number(x.replace("°", ""))); expect(a.reduce((s, x) => s + x, 0), o).toBe(180); const b = Math.max(...a); return (b > 90 ? "obtuse" : b === 90 ? "right" : "acute") === m![1]; });
+  if ((m = /^How many of these triangles are (acute|right|obtuse|isosceles)\?$/.exec(Q))) { const k = many16(p, Q).filter((t) => (m![1] === "isosceles" ? triS16(t) === "isosceles" : triA16(t) === m![1])).length; expect(k, Q).toBeGreaterThan(0); return isN(k); }
+  if ((m = /^How many of these triangles are both (acute|right|obtuse) and (isosceles|scalene)\?$/.exec(Q))) { const k = many16(p, Q).filter((t) => triA16(t) === m![1] && triS16(t) === m![2]).length; expect(k, Q).toBeGreaterThan(0); return isN(k); }
+  if ((m = /^Which triangle is (isosceles|scalene|equilateral)\?$/.exec(Q))) {
+    const kinds = opts.map((o) => {
+      const r = ops[o] as Extract<CountPic, { kind: "peri" }>; expect(r.kind, Q).toBe("peri");
+      const L = r.labels.map((l) => { const x = /^(\d+) (cm|in\.)$/.exec(l); expect(x, l).not.toBeNull(); expect(x![2] === "in.", l).toBe(us); return Number(x![1]); });
+      // the drawing has the sides in the same ratio as their labels
+      const d = r.pts.map((_, i) => Math.sqrt(ln16(sd16(r.pts as V16[], i))));
+      d.forEach((x, i) => expect(Math.abs(x / d[0] - L[i] / L[0]), `${Q}: ${o}`).toBeLessThan(0.03));
+      return new Set(L).size === 1 ? "equilateral" : new Set(L).size === 2 ? "isosceles" : "scalene";
+    });
+    if (m[1] === "isosceles") expect(kinds.includes("equilateral"), `${Q}: an equilateral triangle is isosceles too`).toBe(false);
+    return exactlyOne((o) => kinds[opts.indexOf(o)] === m![1]);
+  }
+  if ((m = /^Which side lengths make an? (isosceles|scalene) triangle\?$/.exec(Q))) {
+    return exactlyOne((o) => { const L = o.split(", ").map((x) => { const y = /^(\d+) (cm|in\.)$/.exec(x); expect(y, o).not.toBeNull(); expect(y![2] === "in.", o).toBe(us); return Number(y![1]); }); expect(2 * Math.max(...L) < L[0] + L[1] + L[2], o).toBe(true); const k = new Set(L).size; if (m![1] === "isosceles") expect(k, `${Q}: ${o}`).toBeGreaterThan(1); return (k === 2 ? "isosceles" : k === 3 ? "scalene" : "equilateral") === m![1]; });
+  }
+  if ((m = /^An equilateral triangle has a perimeter of (\d+) (centimeters|inches)\. How long is each side, in \2\?$/.exec(Q))) { expect(Number(m[1]) % 3, Q).toBe(0); return isN(Number(m[1]) / 3); }
+  if ((m = /^An isosceles triangle has two sides of (\d+) (centimeters|inches) each\. Its perimeter is (\d+) \2\. How long is the third side, in \2\?$/.exec(Q))) { const e = Number(m[1]), t = Number(m[3]) - 2 * e; expect(t > 0 && t < 2 * e && t !== e, Q).toBe(true); return isN(t); }
+  if ((m = /^Each side of an equilateral triangle is (\d+) (centimeters|inches)\. A square has the same perimeter\. How long is each side of the square, in \2\?$/.exec(Q))) { expect((3 * Number(m[1])) % 4, Q).toBe(0); return isN((3 * Number(m[1])) / 4); }
+  if (Q === "Which two words name this triangle?") { const P = geo16(p, Q).pts as V16[]; return exactlyOne((o) => o === `${triA16(P)}, ${triS16(P)}`); }
+  if ((m = /^Which triangle is (acute|right|obtuse) and (isosceles|scalene)\?$/.exec(Q))) return exactlyOne((o) => { const t = shapeOf(o).pts as V16[]; return triA16(t) === m![1] && triS16(t) === m![2]; });
+  if ((m = /^A triangle has angles of (\d+)°, (\d+)°, (\d+)°, and (2 sides of the same length|3 sides of different lengths)\. Which two words name it\?$/.exec(Q))) {
+    const a = [m[1], m[2], m[3]].map(Number), b = Math.max(...a), iso = new Set(a).size < 3;
+    expect([a[0] + a[1] + a[2], iso, new Set(a).size > 1], Q).toEqual([180, m[4].startsWith("2"), true]);
+    return exactlyOne((o) => o === `${b > 90 ? "obtuse" : b === 90 ? "right" : "acute"}, ${iso ? "isosceles" : "scalene"}`);
+  }
+  if (Q === "Which triangle can NOT be drawn?") return exactlyOne((o) => /\b(right|obtuse) equilateral\b/.test(o));
+  // ---- 16.3: quadrilaterals ----
+  const NAMES = ["square", "rectangle", "rhombus", "parallelogram", "trapezoid", "quadrilateral"];
+  if (Q === "Which name fits this quadrilateral best?") { const c = cat16(geo16(p, Q).pts as V16[]); return exactlyOne((o) => o === c); }
+  if (Q === "Which name is wrong for this quadrilateral?") { const c = cat16(geo16(p, Q).pts as V16[]); return exactlyOne((o) => NAMES.includes(o) && !FIT16[c].includes(o)); }
+  if ((m = /^A quadrilateral has (.+)\. What is its best name\?$/.exec(Q))) {
+    const d = m[1], par = /2 pairs of parallel sides/.test(d) ? 2 : /exactly 1 pair of parallel sides/.test(d) ? 1 : /no parallel sides/.test(d) ? 0 : null;
+    const rt = /4 right angles|perpendicular sides at every corner/.test(d) ? 4 : /2 right angles|2 pairs of perpendicular sides/.test(d) ? 2 : /no perpendicular sides|acute angles/.test(d) ? 0 : null;
+    const eq = /4 equal sides/.test(d) ? true : /not all equal|different lengths/.test(d) ? false : null;
+    // fewer than 2 parallel pairs already rules out a rhombus or square: no side-length clue needed
+    expect(rt, Q).not.toBe(null); if (eq === null) expect(par !== null && par < 2, Q).toBe(true);
+    const c = rt === 4 ? (eq ? "square" : "rectangle") : eq ? "rhombus" : par === 2 ? "parallelogram" : par === 1 ? "trapezoid" : "quadrilateral";
+    if (par !== null) expect(ATT16[c].par, Q).toBe(par);
+    return exactlyOne((o) => o === c);
+  }
+  if ((m = /^In quadrilateral (\w)(\w)(\w)(\w), (.+) What must \1\2\3\4 be\?$/.exec(Q))) {
+    const [, A, B, Cc, D, t0] = m, t = t0.replace(/\bSide /g, "side "), p1 = t.includes(`side ${A}${B} is parallel to side ${D}${Cc}`), p2 = t.includes(`side ${A}${D} is parallel to side ${B}${Cc}`), no2 = t.includes(`side ${A}${D} is not parallel to side ${B}${Cc}`);
+    const rt = t.includes(`side ${A}${B} is perpendicular to side ${B}${Cc}`), eq = t.includes("All 4 sides are the same length");
+    expect(p1, Q).toBe(true);
+    const R = !p2 ? (no2 ? "a trapezoid" : "?") : rt && eq ? "a square" : rt ? "a rectangle" : eq ? "a rhombus" : t.includes("No two sides are perpendicular") && t.includes("not all equal") ? "a parallelogram" : "?";
+    return exactlyOne((o) => o === R);
+  }
+  if ((m = /^How many of these quadrilaterals have (.+)\?$/.exec(Q))) {
+    const ps = many16(p, Q), ok: Record<string, (P: V16[]) => boolean> = {
+      "2 pairs of parallel sides but no right angles": (P) => parP16(P) === 2 && nk16(P, "right") === 0, "no parallel sides": (P) => parP16(P) === 0, "exactly 1 pair of parallel sides": (P) => parP16(P) === 1, "2 pairs of parallel sides": (P) => parP16(P) === 2,
+      "at least one obtuse angle": (P) => nk16(P, "obtuse") > 0, "at least one right angle": (P) => nk16(P, "right") > 0,
+    };
+    expect(ok[m[1]], Q).toBeDefined(); ps.forEach((P) => cat16(P));
+    const k = ps.filter(ok[m[1]]).length; expect(k, Q).toBeGreaterThan(0); return isN(k);
+  }
+  if (Q === "How many of these names fit this shape: quadrilateral, parallelogram, rectangle, rhombus, square, trapezoid?") return isN(FIT16[cat16(geo16(p, Q).pts as V16[])].length);
+  if ((m = /^A shape has (.+)\. Which list gives all of its names\?$/.exec(Q))) {
+    const D: Record<string, string> = { "4 right angles and 4 equal sides": "square", "4 right angles, but its sides are not all equal": "rectangle", "4 equal sides, but no right angles": "rhombus", "2 pairs of parallel sides, no right angles, and sides that are not all equal": "parallelogram", "exactly 1 pair of parallel sides": "trapezoid", "4 sides and no parallel sides": "quadrilateral" };
+    const c = D[m[1]]; expect(c, Q).toBeDefined();
+    return exactlyOne((o) => { const l = o.split(", "); l.forEach((x) => expect(NAMES, o).toContain(x)); return l.length === FIT16[c].length && l.every((x) => FIT16[c].includes(x)); });
+  }
+  if ((m = /^\w+ calls this shape an? (\w+)\. Which other name fits it too\?$/.exec(Q))) { const c = cat16(geo16(p, Q).pts as V16[]); expect(c, Q).toBe(m[1]); return exactlyOne((o) => o !== c && FIT16[c].includes(o)); }
+  if (Q === "Which name fits both shape A and shape B?") { const [a, b] = many16(p, Q).map(cat16); return exactlyOne((o) => FIT16[a].includes(o) && FIT16[b].includes(o)); }
+  if ((m = /^Which shape is (an? .+)\?$/.exec(Q))) {
+    const [yes, no = ""] = m[1].split(", but not "), Y = [...yes.matchAll(/an? (\w+)/g)].map((x) => x[1]), Nn = [...no.matchAll(/an? (\w+)/g)].map((x) => x[1]);
+    return exactlyOne((o) => { const c = cat16(shapeOf(o).pts as V16[]); return Y.every((x) => FIT16[c].includes(x)) && Nn.every((x) => !FIT16[c].includes(x)); });
+  }
+  if ((m = /^Which quadrilateral has (2 pairs of parallel sides but no right angles|exactly 1 pair of parallel sides|no parallel sides)\?$/.exec(Q))) {
+    const ok = (P: V16[]) => (m![1].startsWith("2") ? parP16(P) === 2 && nk16(P, "right") === 0 : parP16(P) === (m![1].startsWith("exactly") ? 1 : 0));
+    return exactlyOne((o) => ok(shapeOf(o).pts as V16[]));
+  }
+  // ---- 16.4, 16.5: symmetry ----
+  if (Q === "Which dashed line is a line of symmetry?" || Q === "In which picture is the dashed line a line of symmetry?") {
+    const sh = opts.map((o) => shapeOf(o)); sh.forEach((s) => expect(s.axes?.length, Q).toBe(1));
+    if (Q.startsWith("Which")) sh.forEach((s) => expect(same16(s.pts as V16[], sh[0].pts as V16[]), Q).toBe(true));
+    return exactlyOne((o) => { const s = shapeOf(o); return isAx16(s.pts as V16[], s.axes![0] as V16[]); });
+  }
+  if ((m = /^Which shape has (no line|a line) of symmetry\?$/.exec(Q))) return exactlyOne((o) => (nAx16(shapeOf(o).pts as V16[]) === 0) === (m![1] === "no line"));
+  if ((m = /^Which shape has exactly (\d+) lines? of symmetry\?$/.exec(Q))) return exactlyOne((o) => nAx16(shapeOf(o).pts as V16[]) === Number(m![1]));
+  if (Q === "How many lines of symmetry does this shape have?") { const s = geo16(p, Q); expect(s.axes, Q).toBeUndefined(); return isN(nAx16(s.pts as V16[])); }
+  if ((m = /^How many lines of symmetry does (.+) have\?$/.exec(Q))) {
+    const F: Record<string, number> = { "a rectangle that is not a square": 2, "a square": 4, "a rhombus that is not a square": 2, "an equilateral triangle": 3, "an isosceles triangle that is not equilateral": 1, "a scalene triangle": 0, "a parallelogram with no right angles and sides that are not all equal": 0, "a regular hexagon": 6 };
+    expect(F[m[1]], Q).toBeDefined(); return isN(F[m[1]]);
+  }
+  if (Q === "How many more lines of symmetry does shape A have than shape B?") { const [a, b] = many16(p, Q).map(nAx16); expect(a, Q).toBeGreaterThan(b); return isN(a - b); }
+  if (Q === "How many of these shapes have more than one line of symmetry?") { const k = many16(p, Q).filter((s) => nAx16(s) > 1).length; expect(k, Q).toBeGreaterThan(0); return isN(k); }
+  if (Q === "Which picture finishes the shape so that the dashed line is a line of symmetry?") {
+    const h = geo16(p, Q); expect(h.open, Q).toBe(true); const half = h.pts as V16[], ax = h.axes![0] as V16[], he = edges16(half, true);
+    // the half starts and ends on the dashed line
+    for (const v of [half[0], half[half.length - 1]]) expect(refl16(ax)(v), Q).toEqual(v);
+    return exactlyOne((o) => { const s = shapeOf(o); expect(s.axes, Q).toEqual(h.axes); const e = edges16(s.pts as V16[]); return [...he].every((x) => e.has(x)) && isAx16(s.pts as V16[], ax); });
+  }
+  if (Q === "Which picture shows all the lines of symmetry of this shape?") {
+    const sh = opts.map((o) => shapeOf(o)); sh.forEach((s) => expect(same16(s.pts as V16[], sh[0].pts as V16[]), Q).toBe(true));
+    const n = nAx16(sh[0].pts as V16[]);
+    return exactlyOne((o) => { const s = shapeOf(o); return s.axes!.length === n && s.axes!.every((e) => isAx16(s.pts as V16[], e as V16[])) && new Set(s.axes!.map((e) => JSON.stringify(e))).size === n; });
+  }
+  if ((m = /^(?:1 line of symmetry is|(\d+) lines of symmetry are) drawn\. How many more lines of symmetry does this shape have\?$/.exec(Q))) {
+    const s = geo16(p, Q), k = Number(m[1] ?? 1); expect(s.axes!.length, Q).toBe(k); s.axes!.forEach((e) => expect(isAx16(s.pts as V16[], e as V16[]), Q).toBe(true));
+    return isN(nAx16(s.pts as V16[]) - k);
+  }
+  // ---- 16.6.1: how quadrilaterals are related ----
+  if (/^Which sentence about quadrilaterals is true(: some, every or no)?\?$/.test(Q)) return exactlyOne(sentence16);
+  if ((m = /^Why is every (\w+) also an? (\w+)\?$/.exec(Q))) {
+    expect(sentence16(`Every ${m[1]} is a ${m[2]}.`), Q).toBe(true);
+    const what: Record<string, string> = { rectangle: "It has 4 right angles.", rhombus: "It has 4 equal sides.", parallelogram: "It has 2 pairs of parallel sides.", quadrilateral: "It has 4 sides." };
+    return exactlyOne((o) => o === what[m![2]]);
+  }
+  if ((m = /^(\w+) says this shape is an? (\w+) because (.+)\. What is wrong\?$/.exec(Q))) {
+    const P = geo16(p, Q).pts as V16[], c = cat16(P), want = m[2]; expect(FIT16[c].includes(want), Q).toBe(false);
+    const k = parP16(P), r = nk16(P, "right"), miss = ATT16[want].par > k ? (k === 0 ? "no parallel sides" : "only 1 parallel pair") : ATT16[want].rt === 4 && r < 4 ? "no right angles" : ATT16[want].eq && !eq16(P) ? "sides not all equal" : "?";
+    return exactlyOne((o) => o === miss);
+  }
+  if ((m = /^A shape is (.+)\. What must it be\?$/.exec(Q))) {
+    const d = m[1], got = new Set<string>();
+    for (const x of d.matchAll(/an? (\w+)/g)) for (const y of FIT16[x[1]] ?? []) got.add(y);
+    for (const x of d.matchAll(/an? (\w+)/g)) got.add(x[1]);
+    if (/4 equal sides/.test(d)) got.add("rhombus");
+    if (/4 right angles/.test(d)) got.add("rectangle");
+    // the best name whose names include every name the shape must have
+    const fits = NAMES.filter((x) => [...got].every((y) => FIT16[x].includes(y))), c = fits.sort((x, y) => FIT16[x].length - FIT16[y].length)[0];
+    expect(fits.filter((x) => FIT16[x].length === FIT16[c].length), Q).toHaveLength(1);
+    return exactlyOne((o) => o === c);
+  }
+  if ((m = /^Which is NOT true about every (\w+)\?$/.exec(Q))) { const under = NAMES.filter((c) => FIT16[c].includes(m![1])); return exactlyOne((o) => !under.every((c) => holds16(c, o))); }
+  // ---- 16.6.2: area and perimeter ----
+  if ((m = /^Two \w+ each have a perimeter of (\d+) (meters|feet)\. One is (\d+) \2 by (\d+) \2\. The other is (\d+) \2 by (\d+) \2\. How many more (square meters|square feet) is the bigger area\?$/.exec(Q))) {
+    const [P, a, b, c, d] = [m[1], m[3], m[4], m[5], m[6]].map(Number); expect([2 * (a + b), 2 * (c + d), m[7].endsWith(m[2])], Q).toEqual([P, P, true]); return isN(Math.abs(a * b - c * d));
+  }
+  if ((m = /^A rectangle has a perimeter of (\d+) (meters|feet)\. Its length is (\d+) \2\. What is its area, in square \2\?$/.exec(Q))) { const P = Number(m[1]), L = Number(m[3]), w = P / 2 - L; expect(w > 0 && w < L, Q).toBe(true); return isN(L * w); }
+  if ((m = /^\w+ says rectangles with the same area have the same perimeter\. One rectangle is (\d+) (meters|feet) by (\d+) \2, another is (\d+) \2 by (\d+) \2\. How many \2 longer is the first one's perimeter\?$/.exec(Q))) {
+    const [a, b, c, d] = [m[1], m[3], m[4], m[5]].map(Number); expect(a * b, Q).toBe(c * d); return isN(2 * (a + b) - 2 * (c + d));
+  }
+  if ((m = /^A rectangle has a perimeter of (\d+) (meters|feet), and its sides are whole \2\. What is the greatest area it can have, in square \2\?$/.exec(Q))) { const h = Number(m[1]) / 2; let best = 0; for (let x = 1; x < h; x++) best = Math.max(best, x * (h - x)); return isN(best); }
+  if ((m = /^A rectangle has an area of (\d+) square (meters|feet), and its sides are whole \2\. What is the smallest perimeter it can have, in \2\?$/.exec(Q))) { const A = Number(m[1]); let best = Infinity; for (let x = 1; x <= A; x++) if (A % x === 0) best = Math.min(best, 2 * (x + A / x)); return isN(best); }
+  if ((m = /^A rectangle is (\d+) (meters|feet) by (\d+) \2\. Both sides are made (twice|3 times) as long\. How many times as great is the new (area|perimeter)\?$/.exec(Q))) {
+    const a = Number(m[1]), b = Number(m[3]), k = m[4] === "twice" ? 2 : 3; return isN(m[5] === "area" ? (k * a * k * b) / (a * b) : (2 * (k * a + k * b)) / (2 * (a + b)));
+  }
+  return null;
+}
+
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1872,6 +2174,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   if (id.startsWith("g4-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   if (id.startsWith("g4-15.")) { const t15 = checkT15(q, id.endsWith("/us")); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
+  if (id.startsWith("g4-16.")) { const t16 = checkT16(q, id.endsWith("/us")); expect(t16, `a Topic 16 question this test does not know: ${q.question}`).not.toBeNull(); return t16!; }
   return false;
 }
 

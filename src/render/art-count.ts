@@ -135,7 +135,7 @@ export type CountPic =
   | { kind: "tally3"; rows: [string, number][] }
   | { kind: "beaker"; cups: Beaker[] }
   | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
-  | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
+  | { kind: "lines"; figs: LFig[]; rt?: [number, number, number]; grid?: boolean; rts?: [number, number, number][] }
   | { kind: "turn"; n: number; k: number }
   | ({ kind: "prot" } & Prot)
   | ({ kind: "afan" } & Fan)
@@ -868,7 +868,7 @@ export function countPic(p: CountPic): string {
     case "tally3": return tally3(p.rows);
     case "beaker": return beaker(p.cups);
     case "dial": return dial(p.max, p.step, p.lab, p.v, p.unit);
-    case "lines": return lines(p.figs, p.rt);
+    case "lines": return lines(p.figs, p.rt, p.grid, p.rts);
     case "turn": return turn(p.n, p.k);
     case "prot": return prot(p);
     case "afan": return afan(p);

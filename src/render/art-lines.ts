@@ -34,9 +34,9 @@ function head(a: LPt, b: LPt, col: string): string {
   return `<path d="M${f2(p1[0])} ${f2(p1[1])}L${f2(b[0])} ${f2(b[1])}L${f2(p2[0])} ${f2(p2[1])}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
 }
 /** Goes on from b, away from a, by `k` of the length a→b at most, staying on the card. */
-function past(a: LPt, b: LPt, k: number): LPt {
+function past(a: LPt, b: LPt, k: number, H = H0): LPt {
   const dx = b[0] - a[0], dy = b[1] - a[1], m = 10;
-  for (const [d, v, hi] of [[dx, b[0], W0 - m], [dy, b[1], H0 - m]] as [number, number, number][]) {
+  for (const [d, v, hi] of [[dx, b[0], W0 - m], [dy, b[1], H - m]] as [number, number, number][]) {
     if (d > 0) k = Math.min(k, (hi - v) / d);
     if (d < 0) k = Math.min(k, (v - m) / -d);
   }
@@ -60,12 +60,15 @@ function beside(p: LPt, q: LPt, away?: LPt): LPt {
   return [n[0] * 17, n[1] * 17 - (n[1] > 0.5 ? 0 : 3)];
 }
 
-/** Points, lines, rays, line segments and angles; `rt`: a right-angle square at [x, y] turned to the angle `deg`. */
-export function lines(figs: LFig[], rt?: [number, number, number]): string {
-  let s = card(W0, H0), label: string[] = [];
+/** Points, lines, rays, line segments and angles; `rt`: a right-angle square at [x, y] turned to the angle `deg`. Grade 4
+ * Topic 16: `grid`, dot paper behind (a dot every 30 from [10, 15], 11 by 6 dots, the card 180 high), lines drawn to its edges; `rts`, more right-angle squares. */
+export function lines(figs: LFig[], rt?: [number, number, number], grid = false, rts: [number, number, number][] = []): string {
+  const H = grid ? 180 : H0;
+  let s = card(W0, H), label: string[] = [];
+  if (grid) for (let i = 0; i <= 10; i++) for (let j = 0; j <= 5; j++) s += `<circle cx="${10 + 30 * i}" cy="${15 + 30 * j}" r="1.9" fill="#b9a8cf"/>`;
   figs.forEach((f, i) => {
     const col = HUES[(f.c ?? i) % HUES.length], [a, b, c] = f.p;
-    if (f.t === "line") { const k = Math.max(0.35, 45 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)), e1 = past(b, a, k), e2 = past(a, b, k); s += seg(e1, e2, col) + head(a, e1, col) + head(b, e2, col); label.push(`line ${f.names.join("")}`); }
+    if (f.t === "line") { const k = grid ? 99 : Math.max(0.35, 45 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)), e1 = past(b, a, k, H), e2 = past(a, b, k, H); s += seg(e1, e2, col) + head(a, e1, col) + head(b, e2, col); label.push(`line ${f.names.join("")}`); }
     if (f.t === "ray") { const e = past(a, b, 0.4); s += seg(a, e, col) + head(b, e, col); label.push(`ray ${f.names.join("")}`); }
     if (f.t === "segment") { s += seg(a, b, col); label.push(`line segment ${f.names.join("")}`); }
     if (f.t === "angle") { const e1 = past(b, a, 0.25), e2 = past(b, c, 0.25); s += seg(b, e1, col) + seg(b, e2, col) + head(b, e1, col) + head(b, e2, col); label.push(`angle ${f.names.join("")}`); }
@@ -77,8 +80,8 @@ export function lines(figs: LFig[], rt?: [number, number, number]): string {
       s += dot(p, f.names[k], o);
     });
   });
-  if (rt) s += `<path d="M0 -12H12V0" transform="translate(${rt[0]} ${rt[1]}) rotate(${rt[2]})" fill="none" ${S2}/>`;
-  return svg(W0, H0, `${label.join(", ")}.`, s);
+  for (const r of rt ? [rt, ...rts] : rts) s += `<path d="M0 -12H12V0" transform="translate(${r[0]} ${r[1]}) rotate(${r[2]})" fill="none" ${S2}/>`;
+  return svg(W0, H, `${label.join(", ")}.`, s);
 }
 
 /** A circle cut into n equal parts, k of them shaded from the right, turning up: an angle that is k/n of a turn. */
