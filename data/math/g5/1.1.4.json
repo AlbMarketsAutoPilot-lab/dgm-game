@@ -1,0 +1,150 @@
+{
+  "id": "g5-1.1.4",
+  "number": "1.1.4",
+  "name": "Understanding powers of ten",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Understanding powers of ten",
+      "text": "Each power of ten is 10 times the one before it: 10¹² is 10 times 10¹¹. Multiplying by 10 adds one ten, so the exponent grows by 1; dividing by 10 takes one ten away. The base always stays 10. To compare two powers of ten, subtract the exponents: 10¹⁴ has 3 more tens than 10¹¹, so it is 10³, which is 1,000, times as great. The difference of the exponents is the number of zeros of the factor, not the factor. To find how many groups of one power fit in another, divide the same way. To find a missing factor in 10ᵃ times ___ = 10ᶜ, subtract a from c."
+    },
+    {
+      "heading": "Example",
+      "text": "10¹⁵ is 10,000 times as great as 10¹¹, because 15 minus 11 is 4."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10 × 10⁵, as a power of ten?",
+          "answer": "10⁶",
+          "wrong": [
+            {
+              "option": "10⁵",
+              "text": "That leaves the power as it was; one more ten is multiplied. 10⁵ has 5 tens; one more ten makes 6: 10⁶."
+            },
+            {
+              "option": "100⁵",
+              "text": "That multiplies the base by 10; the base stays 10. 10⁵ has 5 tens; one more ten makes 6: 10⁶."
+            },
+            {
+              "option": "10¹⁵",
+              "text": "That adds 10 to the exponent; one more ten adds 1. 10⁵ has 5 tens; one more ten makes 6: 10⁶."
+            }
+          ],
+          "right": "10⁶. 10⁵ has 5 tens; one more ten makes 6: 10⁶."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10⁵ ÷ 10, as a power of ten?",
+          "answer": "10⁴",
+          "wrong": [
+            {
+              "option": "10⁶",
+              "text": "That multiplies by 10; dividing by 10 takes one ten away. 10⁵ has 5 tens; dividing by 10 leaves 4: 10⁴."
+            },
+            {
+              "option": "1⁵",
+              "text": "That divides the base; the base stays 10. 10⁵ has 5 tens; dividing by 10 leaves 4: 10⁴."
+            },
+            {
+              "option": "10⁵",
+              "text": "That leaves the power as it was. 10⁵ has 5 tens; dividing by 10 leaves 4: 10⁴."
+            }
+          ],
+          "right": "10⁴. 10⁵ has 5 tens; dividing by 10 leaves 4: 10⁴."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10³ is how many times as great as 10¹?",
+          "answer": "100 times",
+          "wrong": [
+            {
+              "option": "2 times",
+              "text": "2 is the difference of the exponents: it is the number of zeros of the factor, 10². 3 − 1 = 2 more tens, and 10² = 100."
+            },
+            {
+              "option": "1,000 times",
+              "text": "That has one zero too many. 3 − 1 = 2 more tens, and 10² = 100."
+            },
+            {
+              "option": "10 times",
+              "text": "That has one zero too few. 3 − 1 = 2 more tens, and 10² = 100."
+            }
+          ],
+          "right": "100 times. 3 − 1 = 2 more tens, and 10² = 100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence is true?",
+          "answer": "10⁵ is 100 times as great as 10³",
+          "wrong": [
+            {
+              "option": "10⁵ is 2 times as great as 10³",
+              "text": "2 is the difference of the exponents, not the factor. 10⁵ has 2 more tens than 10³, so it is 10² = 100 times as great."
+            },
+            {
+              "option": "10⁵ is 100 more than 10³",
+              "text": "10⁵ − 10³ = 99,000, so \"more than\" is not right. 10⁵ has 2 more tens than 10³, so it is 10² = 100 times as great."
+            },
+            {
+              "option": "10³ is 100 times as great as 10⁵",
+              "text": "10³ is the smaller number. 10⁵ has 2 more tens than 10³, so it is 10² = 100 times as great."
+            }
+          ],
+          "right": "10⁵ is 100 times as great as 10³. 10⁵ has 2 more tens than 10³, so it is 10² = 100 times as great."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 10⁴ pencils. A truck carries 10⁸ pencils. How many boxes does the truck carry?",
+          "answer": "10,000",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the difference of the exponents, 8 − 4; it is the number of zeros. 10⁸ ÷ 10⁴ = 10⁴ = 10,000."
+            },
+            {
+              "option": "1,000",
+              "text": "That has one zero too few. 10⁸ ÷ 10⁴ = 10⁴ = 10,000."
+            },
+            {
+              "option": "100,000",
+              "text": "That has one zero too many. 10⁸ ÷ 10⁴ = 10⁴ = 10,000."
+            }
+          ],
+          "right": "10,000. 10⁸ ÷ 10⁴ = 10⁴ = 10,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which power of ten goes in the blank? 10² × ___ = 10⁷",
+          "answer": "10⁵",
+          "wrong": [
+            {
+              "option": "10⁹",
+              "text": "That adds the exponents; take them away. 10² has 2 tens and 10⁷ has 7; 7 − 2 = 5 more tens: 10⁵."
+            },
+            {
+              "option": "10⁶",
+              "text": "That has one ten too many. 10² has 2 tens and 10⁷ has 7; 7 − 2 = 5 more tens: 10⁵."
+            },
+            {
+              "option": "10⁴",
+              "text": "That has one ten too few. 10² has 2 tens and 10⁷ has 7; 7 − 2 = 5 more tens: 10⁵."
+            }
+          ],
+          "right": "10⁵. 10² has 2 tens and 10⁷ has 7; 7 − 2 = 5 more tens: 10⁵."
+        }
+      ]
+    }
+  ]
+}

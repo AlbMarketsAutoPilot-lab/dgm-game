@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.6.2",
+  "number": "1.6.2",
+  "name": "Compare, order, and round decimals: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems",
+      "text": "In a race the least time is the fastest; in scores or batting averages the greatest wins. Write the numbers with the same places, then compare them place by place. To estimate a total, round each price to the nearest dollar first, then add. When a time is rounded, the exact time is within half a step of it: a time of 69.8 seconds to the nearest tenth was from 69.75 up to, but not including, 69.85 seconds."
+    },
+    {
+      "heading": "Example",
+      "text": "Scores of 9.9, 9.89 and 9.899: 9.9 is the highest."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Four runners' times were: Ana 19.63 seconds, Kai 19.603 seconds, Mei 19.3 seconds and Sam 19.306 seconds. Who was the fastest?",
+          "answer": "Mei",
+          "wrong": [
+            {
+              "option": "Ana",
+              "text": "Ana's 19.63 is more than 19.3. The least time wins: Mei, 19.3."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai's 19.603 is more than 19.3. The least time wins: Mei, 19.3."
+            },
+            {
+              "option": "Sam",
+              "text": "Sam's 19.306 is more than 19.3. The least time wins: Mei, 19.3."
+            }
+          ],
+          "right": "Mei. The least time wins: Mei, 19.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A gymnast scored 12.397. The board shows scores rounded to the nearest tenth. What does the board show?",
+          "answer": "12.4",
+          "wrong": [
+            {
+              "option": "12.3",
+              "text": "That rounds down; the next digit is 5 or more, so round up. Look at the digit to the right of the tenths place: 12.397 rounds to 12.4."
+            },
+            {
+              "option": "12",
+              "text": "That rounds to the nearest whole number. Look at the digit to the right of the tenths place: 12.397 rounds to 12.4."
+            },
+            {
+              "option": "13.3",
+              "text": "That changes the wrong place. Look at the digit to the right of the tenths place: 12.397 rounds to 12.4."
+            }
+          ],
+          "right": "12.4. Look at the digit to the right of the tenths place: 12.397 rounds to 12.4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Batting averages: Ana 0.265, Mei 0.25, Lea 0.26 and Kai 0.241. Who has the second-highest average?",
+          "answer": "Lea",
+          "wrong": [
+            {
+              "option": "Ana",
+              "text": "Ana's 0.265 is the highest. In order: Ana 0.265, Lea 0.260, Mei 0.250, Kai 0.241."
+            },
+            {
+              "option": "Mei",
+              "text": "Mei's 0.25 is the third from the top. In order: Ana 0.265, Lea 0.260, Mei 0.250, Kai 0.241."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai's 0.241 is the fourth from the top. In order: Ana 0.265, Lea 0.260, Mei 0.250, Kai 0.241."
+            }
+          ],
+          "right": "Lea. In order: Ana 0.265, Lea 0.260, Mei 0.250, Kai 0.241."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ball costs $7.28 and a cap costs $7.65. Round each price to the nearest dollar. About how much do they cost together?",
+          "answer": "$15",
+          "wrong": [
+            {
+              "option": "$16",
+              "text": "That rounds $7.28 up; its tenths digit is less than 5. $7.28 rounds to $7 and $7.65 to $8: $7 + $8 = $15."
+            },
+            {
+              "option": "$14",
+              "text": "That rounds $7.65 down; its tenths digit is 5 or more. $7.28 rounds to $7 and $7.65 to $8: $7 + $8 = $15."
+            },
+            {
+              "option": "$14.93",
+              "text": "That is the exact cost, not the estimate. $7.28 rounds to $7 and $7.65 to $8: $7 + $8 = $15."
+            }
+          ],
+          "right": "$15. $7.28 rounds to $7 and $7.65 to $8: $7 + $8 = $15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai's time, rounded to the nearest tenth of a second, is 57.2 seconds. Which could be the exact time?",
+          "answer": "57.19",
+          "wrong": [
+            {
+              "option": "57.25",
+              "text": "That rounds up to 57.3. Times from 57.15 up to, not including, 57.25 round to 57.2: 57.19 does."
+            },
+            {
+              "option": "57.14",
+              "text": "That rounds down to 57.1. Times from 57.15 up to, not including, 57.25 round to 57.2: 57.19 does."
+            },
+            {
+              "option": "57.27",
+              "text": "That rounds to 57.3. Times from 57.15 up to, not including, 57.25 round to 57.2: 57.19 does."
+            }
+          ],
+          "right": "57.19. Times from 57.15 up to, not including, 57.25 round to 57.2: 57.19 does."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The two fastest swimmers go to the final. Times: Mei 37.7 seconds, Lea 37.607 seconds, Kai 37.706 seconds and Tao 37.67 seconds. Which two go to the final?",
+          "answer": "Lea and Tao",
+          "wrong": [
+            {
+              "option": "Kai and Mei",
+              "text": "Those are the two slowest times. Fastest first: Lea 37.607, Tao 37.67, Mei 37.7, Kai 37.706."
+            },
+            {
+              "option": "Lea and Mei",
+              "text": "Tao's 37.67 beats Mei's 37.7. Fastest first: Lea 37.607, Tao 37.67, Mei 37.7, Kai 37.706."
+            },
+            {
+              "option": "Mei and Tao",
+              "text": "That picks the numbers with more digits. Fastest first: Lea 37.607, Tao 37.67, Mei 37.7, Kai 37.706."
+            }
+          ],
+          "right": "Lea and Tao. Fastest first: Lea 37.607, Tao 37.67, Mei 37.7, Kai 37.706."
+        }
+      ]
+    }
+  ]
+}

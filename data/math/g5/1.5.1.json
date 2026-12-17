@@ -1,0 +1,199 @@
+{
+  "id": "g5-1.5.1",
+  "number": "1.5.1",
+  "name": "Compare decimals on number lines",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare on a number line",
+      "text": "On a number line, numbers grow to the right: the point farther right is the greater number. Between two hundredths there are 10 steps of one thousandth. Read each point from the label before it. The number closest to another is the one with the smallest distance between them. The number halfway between two numbers is at the middle: find their distance, take half of it, and add it to the smaller one. For times on a number line, the least time is farthest to the left."
+    },
+    {
+      "heading": "Example",
+      "text": "Halfway between 3.6 and 3.61 is 3.605."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison do points A and B show?",
+          "answer": "2.543 < 2.545",
+          "wrong": [
+            {
+              "option": "2.543 > 2.545",
+              "text": "The point farther right is greater: that is B. A is 2.543 and B is 2.545; the point farther right is greater: 2.543 < 2.545."
+            },
+            {
+              "option": "2.57 < 2.59",
+              "text": "That reads each small step as one hundredth. A is 2.543 and B is 2.545; the point farther right is greater: 2.543 < 2.545."
+            },
+            {
+              "option": "2.57 > 2.59",
+              "text": "That reads each small step as one hundredth, and the sign is turned around. A is 2.543 and B is 2.545; the point farther right is greater: 2.543 < 2.545."
+            }
+          ],
+          "right": "2.543 < 2.545. A is 2.543 and B is 2.545; the point farther right is greater: 2.543 < 2.545.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 2540,
+            "b": 2550,
+            "by": 1,
+            "pts": [
+              [
+                2543,
+                "A"
+              ],
+              [
+                2545,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is less than the number at the red dot?",
+          "answer": "8.77",
+          "wrong": [
+            {
+              "option": "8.778",
+              "text": "That is the number at the dot, not less. The dot is at 8.778; 8.77 is to its left, so it is less."
+            },
+            {
+              "option": "8.779",
+              "text": "That is greater: it is one step to the right. The dot is at 8.778; 8.77 is to its left, so it is less."
+            },
+            {
+              "option": "8.78",
+              "text": "That is the label at the right, which is greater. The dot is at 8.778; 8.77 is to its left, so it is less."
+            }
+          ],
+          "right": "8.77. The dot is at 8.778; 8.77 is to its left, so it is less.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 8770,
+            "b": 8780,
+            "by": 1,
+            "dot": 8778
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point shows 9.004?",
+          "answer": "C",
+          "wrong": [
+            {
+              "option": "A",
+              "text": "Point A is at 9.006. 9.004 is 4 thousandths after 9: point C."
+            },
+            {
+              "option": "D",
+              "text": "Point D is at 9.005. 9.004 is 4 thousandths after 9: point C."
+            },
+            {
+              "option": "B",
+              "text": "Point B is at 9.002. 9.004 is 4 thousandths after 9: point C."
+            }
+          ],
+          "right": "C. 9.004 is 4 thousandths after 9: point C.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 9000,
+            "b": 9010,
+            "by": 1,
+            "pts": [
+              [
+                9002,
+                "B"
+              ],
+              [
+                9004,
+                "C"
+              ],
+              [
+                9005,
+                "D"
+              ],
+              [
+                9006,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On a number line, which number is closest to 4?",
+          "answer": "3.997",
+          "wrong": [
+            {
+              "option": "4.01",
+              "text": "That is 0.01 away from 4. 3.997 is only 0.003 away from 4."
+            },
+            {
+              "option": "4.007",
+              "text": "That is 0.007 away from 4. 3.997 is only 0.003 away from 4."
+            },
+            {
+              "option": "3.992",
+              "text": "That is 0.008 away from 4. 3.997 is only 0.003 away from 4."
+            }
+          ],
+          "right": "3.997. 3.997 is only 0.003 away from 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is halfway between 1.85 and 1.86?",
+          "answer": "1.855",
+          "wrong": [
+            {
+              "option": "1.9",
+              "text": "That reads each thousandth as a hundredth. From 1.85 to 1.86 is 0.01; half of it is 0.005, so the middle is 1.855."
+            },
+            {
+              "option": "1.856",
+              "text": "That is one thousandth past the middle. From 1.85 to 1.86 is 0.01; half of it is 0.005, so the middle is 1.855."
+            },
+            {
+              "option": "1.854",
+              "text": "That is one thousandth before the middle. From 1.85 to 1.86 is 0.01; half of it is 0.005, so the middle is 1.855."
+            }
+          ],
+          "right": "1.855. From 1.85 to 1.86 is 0.01; half of it is 0.005, so the middle is 1.855."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam's time was 33.8 seconds, Mei's 33.908 seconds, Kai's 33.98 seconds and Tao's 33.809 seconds. On a number line, whose time is farthest to the left?",
+          "answer": "Sam",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "Mei's 33.908 is greater than 33.8. Farthest left is the least: 33.8, Sam's time."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai's 33.98 is greater than 33.8. Farthest left is the least: 33.8, Sam's time."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao's 33.809 is greater than 33.8. Farthest left is the least: 33.8, Sam's time."
+            }
+          ],
+          "right": "Sam. Farthest left is the least: 33.8, Sam's time."
+        }
+      ]
+    }
+  ]
+}

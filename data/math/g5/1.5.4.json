@@ -1,0 +1,246 @@
+{
+  "id": "g5-1.5.4",
+  "number": "1.5.4",
+  "name": "Compare decimals using grids",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare with models",
+      "text": "Each square is one whole cut into 100 small squares: each small square is one hundredth, or 10 thousandths. Count the shaded squares of each model and write the decimals. The model with more shaded squares shows the greater number. A number with thousandths, such as 0.105, is between the models for 0.1 and 0.11. The difference of two models in thousandths is 10 times the difference of their small squares. To find the model closest to a number, find each distance."
+    },
+    {
+      "heading": "Example",
+      "text": "A model with 10 squares shaded is 0.1 = 100 thousandths."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The models show two decimals, A and B. Which comparison is true?",
+          "answer": "0.27 < 0.5",
+          "wrong": [
+            {
+              "option": "0.27 > 0.5",
+              "text": "The sign is turned around. A shows 27 hundredths and B 50: 0.27 < 0.5."
+            },
+            {
+              "option": "0.73 > 0.5",
+              "text": "That compares the parts not shaded. A shows 27 hundredths and B 50: 0.27 < 0.5."
+            },
+            {
+              "option": "0.27 = 0.5",
+              "text": "The models are not the same. A shows 27 hundredths and B 50: 0.27 < 0.5."
+            }
+          ],
+          "right": "0.27 < 0.5. A shows 27 hundredths and B 50: 0.27 < 0.5.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              27,
+              50
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is between the decimals that models A and B show?",
+          "answer": "0.332",
+          "wrong": [
+            {
+              "option": "0.342",
+              "text": "That is greater than both: 0.34 is the greater model. The models show 0.33 and 0.34; 0.332 is between them."
+            },
+            {
+              "option": "0.302",
+              "text": "That is less than both: the digit is in the wrong place. The models show 0.33 and 0.34; 0.332 is between them."
+            },
+            {
+              "option": "0.340",
+              "text": "That is equal to the greater model. The models show 0.33 and 0.34; 0.332 is between them."
+            }
+          ],
+          "right": "0.332. The models show 0.33 and 0.34; 0.332 is between them.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              33,
+              34
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which model shows a number greater than 0.568 and less than 0.63?",
+          "answer": "61 of 100 small squares shaded",
+          "wrong": [
+            {
+              "option": "65 of 100 small squares shaded",
+              "text": "That shows 0.65, greater than 0.63."
+            },
+            {
+              "option": "63 of 100 small squares shaded",
+              "text": "That shows 0.63, equal to 0.63."
+            },
+            {
+              "option": "56 of 100 small squares shaded",
+              "text": "That shows 0.56, less than 0.568."
+            }
+          ],
+          "right": "61 of 100 small squares shaded. 0.61 is between 0.568 and 0.63.",
+          "optionPics": {
+            "61 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                61
+              ]
+            },
+            "65 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                65
+              ]
+            },
+            "63 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                63
+              ]
+            },
+            "56 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                56
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Model A shows how much of a garden Ana planted, and model B how much Mei planted. How many thousandths more did Ana plant?",
+          "answer": "730",
+          "wrong": [
+            {
+              "option": "73",
+              "text": "That counts hundredths, the small squares. A has 95 hundredths and B 22: 73 hundredths more, which is 730 thousandths."
+            },
+            {
+              "option": "720",
+              "text": "That is 10 too little. A has 95 hundredths and B 22: 73 hundredths more, which is 730 thousandths."
+            },
+            {
+              "option": "1,170",
+              "text": "That adds the two parts. A has 95 hundredths and B 22: 73 hundredths more, which is 730 thousandths."
+            }
+          ],
+          "right": "730. A has 95 hundredths and B 22: 73 hundredths more, which is 730 thousandths.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              95,
+              22
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows the number closest to 859/1,000?",
+          "answer": "Model A",
+          "wrong": [
+            {
+              "option": "Model C",
+              "text": "Model C shows 0.83, 0.029 away. Model A shows 0.86, only 0.001 away from 0.859."
+            },
+            {
+              "option": "Model D",
+              "text": "Model D shows 0.84, 0.019 away. Model A shows 0.86, only 0.001 away from 0.859."
+            },
+            {
+              "option": "Model B",
+              "text": "Model B shows 0.82, 0.039 away. Model A shows 0.86, only 0.001 away from 0.859."
+            }
+          ],
+          "right": "Model A. Model A shows 0.86, only 0.001 away from 0.859.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              86,
+              82,
+              83,
+              84
+            ],
+            "labs": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list puts models A, B and C and 0.227 in order from least to greatest?",
+          "answer": "A, 0.227, B, C",
+          "wrong": [
+            {
+              "option": "0.227, A, B, C",
+              "text": "Two of them are swapped. A, B and C show 0.21, 0.36, 0.54: A (0.21), 0.227, B (0.36), C (0.54)."
+            },
+            {
+              "option": "A, 0.227, C, B",
+              "text": "Two of them are swapped. A, B and C show 0.21, 0.36, 0.54: A (0.21), 0.227, B (0.36), C (0.54)."
+            },
+            {
+              "option": "C, B, 0.227, A",
+              "text": "That goes from greatest to least. A, B and C show 0.21, 0.36, 0.54: A (0.21), 0.227, B (0.36), C (0.54)."
+            }
+          ],
+          "right": "A, 0.227, B, C. A, B and C show 0.21, 0.36, 0.54: A (0.21), 0.227, B (0.36), C (0.54).",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              21,
+              36,
+              54
+            ],
+            "labs": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

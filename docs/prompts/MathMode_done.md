@@ -1399,6 +1399,30 @@
   to `tools/browser/screens.mjs`: the "quizzes-low" screen (the grade below a 10-year-old's Grade 5) waited for "Coming
   soon", which no grade shows now that Grade 4 has chapters; it now waits for the Grade 4 page and its Topics. Merged to
   main on 17 Dec 2026 (owner: "Merge Grade 4 to main so every visitor can play it"), pull request #79.
+- **Grade 5 set up, and Grade 5 Topic 1 "Understanding Place Value" (M9, 17 Dec 2026), 22 chapters, 1.1.1 to
+  1.7.1, 21 of them new** (owner's list, 7 lessons; the sample chapter 1.1.3 kept as it is, not in `G5` and never
+  written by `tools/math/make-gk.mjs`). Set-up: `src/math/g5.ts` (`G5`), `src/math/g5/shared.ts`, `g5` in `CODE` of
+  `src/math/course.ts`, the Grade 5 chapters in `data/math/course.json` with their files (topic and Lesson 1-1 names now
+  as in the owner's list), make-gk, `tools/math/dev/all.ts`, the probe's big-number limit (1e11), `test/math-place.test.ts`
+  (Grade 5 asks mostly decimals, so its seeds go on until it has 3,000 whole-number questions), the Grade 5 count line in
+  `test/math-quiz.test.ts`, and `test/math-g5.test.ts` with `checkT1` in `test/g5/check01.ts` (it reads numbers, words,
+  powers of ten and pictures on its own and works every answer out again; `G5_TOPIC`, `G5_RUNS`, `MATH_ALL`). One file,
+  `src/math/g5/t01.ts`, 126 generators. It goes past Grade 4 Topic 17 (Common Core 5.NBT.A.1-4): powers of ten up to
+  10¹² (standard form, words, exponents, × and ÷ by 10, "how many times as great"), whole numbers to billions (expanded
+  form with digit × place and exponents, values and places, 10,000 times, regrouped places such as 19 hundred thousands,
+  words and dollar amounts), fractions with bottoms 25, 50, 250, 500 as decimals (batting averages), the 10-times and
+  1/10 relationship between decimal places, decimals read from grids, number lines in thousandths and a place-value
+  chart, models of decimals and fractions (simplest form, who is right), decimals in words with three-digit wholes,
+  expanded form with fractions and regrouped parts (14 hundredths), equivalent decimals (three names for a number,
+  boards that show three places), comparing and ordering with fractions mixed in, the least or greatest number with
+  three places, rounding to whole numbers, tenths and hundredths (regrouping past 9, the least and greatest number that
+  rounds to a value, which could be the exact time), word problems (races, scores, batting averages, prices), and
+  decimal patterns (next, missing, rule, the nth number, prices that go up). No measurement unit except seconds and
+  dollars, so no US version. New picture mark: `dline` takes `th` (numbers in thousandths, the tenths the tallest
+  ticks, the hundredths the middle ones). Seen at 390x844, 360x640 and 844x390: the place-value chart was too small in
+  its row layout, so it uses the two-column layout; the question mark stays 2 or more steps away from a label.
+  `test/math-play.test.ts`: a 10-year-old who finished the sample chapter is now offered 1.1.1, 1.1.2, 1.1.4 and 1.2.1
+  (Grade 5 has its questions), no longer the sample's lesson again.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1407,7 +1431,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 1, from `docs/prompts/MathMode_M9_G5.md`.
+- **The next session:** Grade 5 Topic 2, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

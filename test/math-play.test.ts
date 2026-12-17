@@ -21,7 +21,8 @@ describe("the chapters a quiz offers", () => {
     expect(ids(offerFor(person(10)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
   });
   it("until M9: when none of the next 4 has its questions, the sample chapter's lesson again (test only)", () => {
-    expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
+    // Grade 5 Topic 1 has its questions (M9): after the sample chapter, the next 4 not yet done
+    expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.4", "g5-1.2.1"]);
     expect(ids(offerFor(person(14)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]); // Grade 6 and up: none yet
   });
 });

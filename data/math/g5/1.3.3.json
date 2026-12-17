@@ -1,0 +1,233 @@
+{
+  "id": "g5-1.3.3",
+  "number": "1.3.3",
+  "name": "What decimal number is illustrated?",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reading decimals",
+      "text": "A number line can show thousandths: between two hundredths, such as 4.51 and 4.52, there are 10 equal steps of 0.001. Tenths have the tallest ticks, hundredths the middle ones. To read a point, start at the label before it and count the small steps: 3 steps after 4.51 is 4.513. Count the other way for a point before a label. A square cut into 100 small squares is one whole; each small square is a hundredth, which is 10 thousandths. A place-value chart gives each digit its place: write the digits in order, put the point after the ones and keep every 0."
+    },
+    {
+      "heading": "Example",
+      "text": "Halfway between 4.51 and 4.52 is 4.515, five steps from each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The square is one whole. How many thousandths does the shaded part show?",
+          "answer": "480",
+          "wrong": [
+            {
+              "option": "4,800",
+              "text": "That is ten times too many. 48 small squares are 48 hundredths, and each hundredth is 10 thousandths: 480 thousandths."
+            },
+            {
+              "option": "520",
+              "text": "That counts the part not shaded. 48 small squares are 48 hundredths, and each hundredth is 10 thousandths: 480 thousandths."
+            },
+            {
+              "option": "490",
+              "text": "That is 10 too much. 48 small squares are 48 hundredths, and each hundredth is 10 thousandths: 480 thousandths."
+            }
+          ],
+          "right": "480. 48 small squares are 48 hundredths, and each hundredth is 10 thousandths: 480 thousandths.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              48
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What decimal does the red dot show?",
+          "answer": "2.996",
+          "wrong": [
+            {
+              "option": "3.05",
+              "text": "That reads each small step as one hundredth; from 2.99 to 3 there are 10 thousandths. The dot is 6 thousandths after 2.99: 2.996."
+            },
+            {
+              "option": "2.997",
+              "text": "That is one step too far. The dot is 6 thousandths after 2.99: 2.996."
+            },
+            {
+              "option": "2.995",
+              "text": "That is one step too few. The dot is 6 thousandths after 2.99: 2.996."
+            }
+          ],
+          "right": "2.996. The dot is 6 thousandths after 2.99: 2.996.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 2990,
+            "b": 3000,
+            "by": 1,
+            "dot": 2996
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is in the place-value chart?",
+          "answer": "30.281",
+          "wrong": [
+            {
+              "option": "3.281",
+              "text": "That leaves out a 0 that holds a place. Tens, ones, then after the point tenths, hundredths and thousandths: 30.281."
+            },
+            {
+              "option": "30.821",
+              "text": "That swaps the tenths and the hundredths. Tens, ones, then after the point tenths, hundredths and thousandths: 30.281."
+            },
+            {
+              "option": "302.81",
+              "text": "That puts the point one place too far right. Tens, ones, then after the point tenths, hundredths and thousandths: 30.281."
+            }
+          ],
+          "right": "30.281. Tens, ones, then after the point tenths, hundredths and thousandths: 30.281.",
+          "pic": {
+            "kind": "table",
+            "comma": true,
+            "head": [
+              "Place",
+              "Digit"
+            ],
+            "rows": [
+              [
+                "tens",
+                3
+              ],
+              [
+                "ones",
+                0
+              ],
+              [
+                "tenths",
+                2
+              ],
+              [
+                "hundredths",
+                8
+              ],
+              [
+                "thousandths",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number goes in place of the question mark?",
+          "answer": "2.656",
+          "wrong": [
+            {
+              "option": "2.71",
+              "text": "That reads each small step as one hundredth. The question mark is 6 thousandths after 2.65: 2.656."
+            },
+            {
+              "option": "2.657",
+              "text": "That is one step too far. The question mark is 6 thousandths after 2.65: 2.656."
+            },
+            {
+              "option": "2.655",
+              "text": "That is one step too few. The question mark is 6 thousandths after 2.65: 2.656."
+            }
+          ],
+          "right": "2.656. The question mark is 6 thousandths after 2.65: 2.656.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 2640,
+            "b": 2660,
+            "by": 1,
+            "ask": 2656,
+            "labs": [
+              2640,
+              2650,
+              2660
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The tall tick in the middle is a tenth. What number goes in place of the question mark?",
+          "answer": "5.007",
+          "wrong": [
+            {
+              "option": "5.07",
+              "text": "That reads each small step as one hundredth. The middle tick is 5; the question mark is 7 thousandths after it: 5.007."
+            },
+            {
+              "option": "4.993",
+              "text": "That counts from 5 the wrong way. The middle tick is 5; the question mark is 7 thousandths after it: 5.007."
+            },
+            {
+              "option": "5.008",
+              "text": "That is one step too far. The middle tick is 5; the question mark is 7 thousandths after it: 5.007."
+            }
+          ],
+          "right": "5.007. The middle tick is 5; the question mark is 7 thousandths after it: 5.007.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 4990,
+            "b": 5010,
+            "by": 1,
+            "ask": 5007
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How far apart are points A and B?",
+          "answer": "0.004",
+          "wrong": [
+            {
+              "option": "0.04",
+              "text": "That reads each small step as one hundredth. A is at 7.566 and B at 7.562: 4 steps of one thousandth, 0.004."
+            },
+            {
+              "option": "0.005",
+              "text": "That is one step too many. A is at 7.566 and B at 7.562: 4 steps of one thousandth, 0.004."
+            },
+            {
+              "option": "0.003",
+              "text": "That is one step too few. A is at 7.566 and B at 7.562: 4 steps of one thousandth, 0.004."
+            }
+          ],
+          "right": "0.004. A is at 7.566 and B at 7.562: 4 steps of one thousandth, 0.004.",
+          "pic": {
+            "kind": "dline",
+            "th": true,
+            "a": 7560,
+            "b": 7570,
+            "by": 1,
+            "pts": [
+              [
+                7566,
+                "A"
+              ],
+              [
+                7562,
+                "B"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

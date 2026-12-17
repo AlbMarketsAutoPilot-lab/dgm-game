@@ -1,0 +1,152 @@
+{
+  "id": "g5-1.2.1",
+  "number": "1.2.1",
+  "name": "Convert between standard and expanded form",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Standard and expanded form",
+      "text": "Standard form is the number written with digits, such as 40,500,600,000. Expanded form adds the value of each digit that is not 0: 40,000,000,000 plus 500,000,000 plus 600,000. It can also be written as digits times place values: 4 times 10,000,000,000, plus 5 times 100,000,000, plus 6 times 100,000. With exponents it is 4 times 10¹⁰, plus 5 times 10⁸, plus 6 times 10⁵: the exponent is the number of zeros of the place value. To go back to standard form, put each digit in its place and write 0 in every empty place; terms can be read in any order."
+    },
+    {
+      "heading": "Example",
+      "text": "70,030,000,800 is 7 times 10¹⁰, plus 3 times 10⁷, plus 8 times 10²."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is 900,000,000 + 1,000,000 + 400,000 + 800 + 9?",
+          "answer": "901,400,809",
+          "wrong": [
+            {
+              "option": "901,408,009",
+              "text": "That puts the 8 one place too far left: 800 is 8 hundreds. Each digit goes in its place, with 0 in the empty places: 901,400,809."
+            },
+            {
+              "option": "901,400,810",
+              "text": "That is 1 too much. Each digit goes in its place, with 0 in the empty places: 901,400,809."
+            },
+            {
+              "option": "901,400,811",
+              "text": "That is 2 too much. Each digit goes in its place, with 0 in the empty places: 901,400,809."
+            }
+          ],
+          "right": "901,400,809. Each digit goes in its place, with 0 in the empty places: 901,400,809.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the expanded form of 703,200,018?",
+          "answer": "700,000,000 + 3,000,000 + 200,000 + 10 + 8",
+          "wrong": [
+            {
+              "option": "70,000,000 + 3,000,000 + 200,000 + 10 + 8",
+              "text": "That writes the 7 as 70,000,000, one place too low. Each digit that is not 0 gives its value: 700,000,000 + 3,000,000 + 200,000 + 10 + 8."
+            },
+            {
+              "option": "700,000,000 + 30,000,000 + 200,000 + 10 + 8",
+              "text": "That writes the 3 as 30,000,000, one place too high. Each digit that is not 0 gives its value: 700,000,000 + 3,000,000 + 200,000 + 10 + 8."
+            },
+            {
+              "option": "700,000,000 + 3,000,000 + 200,000 + 10",
+              "text": "That leaves out the 8. Each digit that is not 0 gives its value: 700,000,000 + 3,000,000 + 200,000 + 10 + 8."
+            }
+          ],
+          "right": "700,000,000 + 3,000,000 + 200,000 + 10 + 8. Each digit that is not 0 gives its value: 700,000,000 + 3,000,000 + 200,000 + 10 + 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is 685,000,602 written as digits times place values?",
+          "answer": "6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1",
+          "wrong": [
+            {
+              "option": "6 × 100,000,000 + 8 × 10,000,000 + 5 × 100,000 + 6 × 100 + 2 × 1",
+              "text": "That gives the 5 the place 100,000; it is in the millions place. Each digit times the value of its place: 6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1."
+            },
+            {
+              "option": "6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 1,000 + 2 × 1",
+              "text": "That gives the 6 the place 1,000; it is in the hundreds place. Each digit times the value of its place: 6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1."
+            },
+            {
+              "option": "6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100",
+              "text": "That leaves out 2 × 1. Each digit times the value of its place: 6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1."
+            }
+          ],
+          "right": "6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1. Each digit times the value of its place: 6 × 100,000,000 + 8 × 10,000,000 + 5 × 1,000,000 + 6 × 100 + 2 × 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing number: 900,164,000 = 900,000,000 + ___ + 60,000 + 4,000",
+          "answer": "100,000",
+          "wrong": [
+            {
+              "option": "1,000,000",
+              "text": "That is one place too high. The 1 of 900,164,000 is in the hundred thousands place: 1 × 100,000 = 100,000."
+            },
+            {
+              "option": "10,000,000",
+              "text": "That is two places too high. The 1 of 900,164,000 is in the hundred thousands place: 1 × 100,000 = 100,000."
+            },
+            {
+              "option": "100,001",
+              "text": "That is 1 too much. The 1 of 900,164,000 is in the hundred thousands place: 1 × 100,000 = 100,000."
+            }
+          ],
+          "right": "100,000. The 1 of 900,164,000 is in the hundred thousands place: 1 × 100,000 = 100,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 1 × 10⁷ + 5 × 10⁶ + 1 × 10⁴ in standard form.",
+          "answer": "15,010,000",
+          "wrong": [
+            {
+              "option": "1,501,000",
+              "text": "That gives each power one zero too few. Each exponent is the number of zeros of the place: 1 × 10,000,000 + 5 × 1,000,000 + 1 × 10,000 = 15,010,000."
+            },
+            {
+              "option": "410",
+              "text": "That reads each power of ten as 10 times its exponent. Each exponent is the number of zeros of the place: 1 × 10,000,000 + 5 × 1,000,000 + 1 × 10,000 = 15,010,000."
+            },
+            {
+              "option": "150,100,000",
+              "text": "That gives each power one zero too many. Each exponent is the number of zeros of the place: 1 × 10,000,000 + 5 × 1,000,000 + 1 × 10,000 = 15,010,000."
+            }
+          ],
+          "right": "15,010,000. Each exponent is the number of zeros of the place: 1 × 10,000,000 + 5 × 1,000,000 + 1 × 10,000 = 15,010,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is 10,200,600 written with exponents?",
+          "answer": "1 × 10⁷ + 2 × 10⁵ + 6 × 10²",
+          "wrong": [
+            {
+              "option": "1 × 10⁸ + 2 × 10⁶ + 6 × 10³",
+              "text": "That counts the digits of each place value; the exponent is the number of zeros. Each exponent counts the zeros of its place value: 1 × 10⁷ + 2 × 10⁵ + 6 × 10²."
+            },
+            {
+              "option": "1 × 10⁶ + 2 × 10⁵ + 6 × 10²",
+              "text": "That gives the 1 the wrong exponent: it is in the ten millions place, 10⁷. Each exponent counts the zeros of its place value: 1 × 10⁷ + 2 × 10⁵ + 6 × 10²."
+            },
+            {
+              "option": "1 × 10⁷ + 2 × 10⁶ + 6 × 10²",
+              "text": "That gives the 2 one ten too many: it is in the hundred thousands place. Each exponent counts the zeros of its place value: 1 × 10⁷ + 2 × 10⁵ + 6 × 10²."
+            }
+          ],
+          "right": "1 × 10⁷ + 2 × 10⁵ + 6 × 10². Each exponent counts the zeros of its place value: 1 × 10⁷ + 2 × 10⁵ + 6 × 10²."
+        }
+      ]
+    }
+  ]
+}

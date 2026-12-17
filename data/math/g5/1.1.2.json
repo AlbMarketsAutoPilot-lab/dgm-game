@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.1.2",
+  "number": "1.1.2",
+  "name": "Write powers of ten with exponents",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Exponents",
+      "text": "To write a number like 100,000,000,000 as a power of ten, count its zeros: the count is the exponent, so it is 10¹¹. Count only the zeros, not the 1. A product of tens works the same way: count the tens, not the times signs. Name the number first when it is given in words, then count its zeros. When powers of ten are multiplied, their zeros join: 1,000,000 times 100,000 has 6 plus 5 zeros, so it is 10¹¹. Add the exponents; never multiply them. Different products can name the same power: 10 times 10,000,000,000 is 10¹¹ too, but 10 plus 10,000,000,000 is not."
+    },
+    {
+      "heading": "Example",
+      "text": "One hundred billion has 11 zeros: 10¹¹."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which power of ten is 100?",
+          "answer": "10²",
+          "wrong": [
+            {
+              "option": "10³",
+              "text": "That counts every digit, the 1 too. Count only the zeros. 100 has 2 zeros, so it is 10²."
+            },
+            {
+              "option": "10¹",
+              "text": "That is one zero too few. 100 has 2 zeros, so it is 10²."
+            },
+            {
+              "option": "2¹⁰",
+              "text": "That swaps the base and the exponent: the base is 10. 100 has 2 zeros, so it is 10²."
+            }
+          ],
+          "right": "10². 100 has 2 zeros, so it is 10²."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10 × 10 × 10 × 10 written as a power of ten?",
+          "answer": "10⁴",
+          "wrong": [
+            {
+              "option": "10³",
+              "text": "That counts the × signs. There are 3 of them, but 4 tens. 4 tens are multiplied, so the exponent is 4: 10⁴."
+            },
+            {
+              "option": "10⁵",
+              "text": "That is one ten too many. 4 tens are multiplied, so the exponent is 4: 10⁴."
+            },
+            {
+              "option": "4¹⁰",
+              "text": "That swaps the base and the exponent: the base is 10. 4 tens are multiplied, so the exponent is 4: 10⁴."
+            }
+          ],
+          "right": "10⁴. 4 tens are multiplied, so the exponent is 4: 10⁴."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write one billion as a power of ten.",
+          "answer": "10⁹",
+          "wrong": [
+            {
+              "option": "10¹⁰",
+              "text": "That is ten billion. One billion is 1,000,000,000, which has 9 zeros: 10⁹."
+            },
+            {
+              "option": "10⁸",
+              "text": "That is one hundred million. One billion is 1,000,000,000, which has 9 zeros: 10⁹."
+            },
+            {
+              "option": "10¹¹",
+              "text": "That is one hundred billion. One billion is 1,000,000,000, which has 9 zeros: 10⁹."
+            }
+          ],
+          "right": "10⁹. One billion is 1,000,000,000, which has 9 zeros: 10⁹."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 1,000 × 100 as a power of ten?",
+          "answer": "10⁵",
+          "wrong": [
+            {
+              "option": "10⁶",
+              "text": "That multiplies the exponents 3 and 2. The zeros join, so add them. 1,000 has 3 zeros and 100 has 2; the product 100,000 has 3 + 2 = 5 zeros: 10⁵."
+            },
+            {
+              "option": "10⁴",
+              "text": "That has one zero too few. 1,000 has 3 zeros and 100 has 2; the product 100,000 has 3 + 2 = 5 zeros: 10⁵."
+            },
+            {
+              "option": "10³",
+              "text": "That is only the larger factor. 1,000 has 3 zeros and 100 has 2; the product 100,000 has 3 + 2 = 5 zeros: 10⁵."
+            }
+          ],
+          "right": "10⁵. 1,000 has 3 zeros and 100 has 2; the product 100,000 has 3 + 2 = 5 zeros: 10⁵."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT equal to 10⁸?",
+          "answer": "10 × 8",
+          "wrong": [
+            {
+              "option": "100,000 × 1,000",
+              "text": "100,000 × 1,000 is equal to 10⁸: its zeros add up to 8. 10⁸ = 100,000,000, and 10 × 8 is not 100,000,000."
+            },
+            {
+              "option": "10,000 × 10,000",
+              "text": "10,000 × 10,000 is equal to 10⁸: its zeros add up to 8. 10⁸ = 100,000,000, and 10 × 8 is not 100,000,000."
+            },
+            {
+              "option": "10 × 10⁷",
+              "text": "10 × 10⁷ is equal to 10⁸: its zeros add up to 8. 10⁸ = 100,000,000, and 10 × 8 is not 100,000,000."
+            }
+          ],
+          "right": "10 × 8. 10⁸ = 100,000,000, and 10 × 8 is not 100,000,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm has 100 rows with 1,000 seeds in each row. How many seeds is that, as a power of ten?",
+          "answer": "10⁵",
+          "wrong": [
+            {
+              "option": "10⁶",
+              "text": "That multiplies the exponents 3 and 2; add them. 1,000 × 100 = 100,000, which has 5 zeros: 10⁵."
+            },
+            {
+              "option": "10⁴",
+              "text": "That has one zero too few. 1,000 × 100 = 100,000, which has 5 zeros: 10⁵."
+            },
+            {
+              "option": "10⁷",
+              "text": "That has two zeros too many. 1,000 × 100 = 100,000, which has 5 zeros: 10⁵."
+            }
+          ],
+          "right": "10⁵. 1,000 × 100 = 100,000, which has 5 zeros: 10⁵."
+        }
+      ]
+    }
+  ]
+}
