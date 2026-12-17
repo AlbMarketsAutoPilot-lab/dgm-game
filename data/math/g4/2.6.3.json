@@ -1,0 +1,153 @@
+{
+  "id": "g4-2.6.3",
+  "number": "2.6.3",
+  "name": "Subtraction: find the missing digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing digits in a difference",
+      "text": "Work in the place of the box, from the ones. Remember which places lent 1 to their right: such a place is 1 less on top. For a box on top, add the digits below in that place. For a box in the number taken away or in the difference, find the digit that makes the place work, with any regrouping. Then check the whole subtraction by adding."
+    },
+    {
+      "heading": "Example",
+      "text": "8□,215 − 31,708 = 51,507: in the thousands, the top digit minus 1 and 1 must be 1, so the box is 3. Check: 51,507 and 31,708 make 83,215."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What digit goes in the box? 99,□34 − 50,974 = 48,560",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count the 1 regrouped from the hundreds place. With 4, 99,434 − 50,974 = 48,460, not 48,560."
+            },
+            {
+              "option": "6",
+              "text": "With 6, 99,634 − 50,974 = 48,660, not 48,560."
+            },
+            {
+              "option": "7",
+              "text": "With 7, 99,734 − 50,974 = 48,760, not 48,560."
+            }
+          ],
+          "right": "5. 99,534 − 50,974 = 48,560.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What digit goes in the box? 32,277 − 23,904 = 8,3□3",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "With 8, 32,277 − 23,904 = 8,373, not 8,383."
+            },
+            {
+              "option": "6",
+              "text": "With 6, 32,277 − 23,904 = 8,373, not 8,363."
+            },
+            {
+              "option": "9",
+              "text": "With 9, 32,277 − 23,904 = 8,373, not 8,393."
+            }
+          ],
+          "right": "7. 32,277 − 23,904 = 8,373.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digit goes in the box? 99,508 − 31,□39 = 67,969",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count the 1 regrouped from the hundreds place. With 6, 99,508 − 31,639 = 67,869, not 67,969."
+            },
+            {
+              "option": "4",
+              "text": "With 4, 99,508 − 31,439 = 68,069, not 67,969."
+            },
+            {
+              "option": "7",
+              "text": "With 7, 99,508 − 31,739 = 67,769, not 67,969."
+            }
+          ],
+          "right": "5. 99,508 − 31,539 = 67,969.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digit goes in the box? 4□1,877 − 324,291 = 147,586",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count the 1 regrouped from the ten thousands place. With 6, 461,877 − 324,291 = 137,586, not 147,586."
+            },
+            {
+              "option": "8",
+              "text": "With 8, 481,877 − 324,291 = 157,586, not 147,586."
+            },
+            {
+              "option": "9",
+              "text": "With 9, 491,877 − 324,291 = 167,586, not 147,586."
+            }
+          ],
+          "right": "7. 471,877 − 324,291 = 147,586.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digits go in the boxes, from left to right? 61□,707 − 214,4□9 = 404,218",
+          "answer": "8 and 8",
+          "wrong": [
+            {
+              "option": "8 and 9",
+              "text": "With 8 and 9, 618,707 − 214,499 = 404,208, not 404,218."
+            },
+            {
+              "option": "9 and 8",
+              "text": "With 9 and 8, 619,707 − 214,489 = 405,218, not 404,218."
+            },
+            {
+              "option": "8 and 7",
+              "text": "With 8 and 7, 618,707 − 214,479 = 404,228, not 404,218."
+            }
+          ],
+          "right": "8 and 8. 618,707 − 214,489 = 404,218."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What digits go in the boxes, from left to right? 338,191 − 14,□85 = 32□,806",
+          "answer": "3 and 3",
+          "wrong": [
+            {
+              "option": "3 and 4",
+              "text": "With 3 and 4, 338,191 − 14,385 = 323,806, not 324,806."
+            },
+            {
+              "option": "4 and 3",
+              "text": "With 4 and 3, 338,191 − 14,485 = 323,706, not 323,806."
+            },
+            {
+              "option": "3 and 2",
+              "text": "With 3 and 2, 338,191 − 14,385 = 323,806, not 322,806."
+            }
+          ],
+          "right": "3 and 3. 338,191 − 14,385 = 323,806."
+        }
+      ]
+    }
+  ]
+}

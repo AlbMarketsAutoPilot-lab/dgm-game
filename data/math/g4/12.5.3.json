@@ -1,0 +1,305 @@
+{
+  "id": "g4-12.5.3",
+  "number": "12.5.3",
+  "name": "Price lists with addition and subtraction",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Price lists",
+      "text": "A price list shows what each item costs. Find the prices of the items the question names, then add or subtract. Two items together: add the two prices. How much more: subtract the smaller price from the larger. Change: the bill minus the price. Which two items make a total: add pairs of prices until one matches. For three items, add two prices, then the third. To find how much more money is needed, find what is left, then subtract it from the next price."
+    },
+    {
+      "heading": "Example",
+      "text": "$9.95 and $9.05 together cost $19.00."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the price list. How much do a toy car and a flashlight cost together?",
+          "answer": "$3.15",
+          "wrong": [
+            {
+              "option": "$4.15",
+              "text": "That is one dollar too much. $1.10 + $2.05 = $3.15."
+            },
+            {
+              "option": "$0.95",
+              "text": "That subtracts; this needs adding. $1.10 + $2.05 = $3.15."
+            },
+            {
+              "option": "$3.25",
+              "text": "That is 10 cents too much. $1.10 + $2.05 = $3.15."
+            }
+          ],
+          "right": "$3.15. $1.10 + $2.05 = $3.15.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "cap",
+                579
+              ],
+              [
+                "toy car",
+                110
+              ],
+              [
+                "flashlight",
+                205
+              ],
+              [
+                "card set",
+                235
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the price list. How much more does a card set cost than a ball?",
+          "answer": "$2.26",
+          "wrong": [
+            {
+              "option": "$2.34",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. $7.45 − $5.19 = $2.26."
+            },
+            {
+              "option": "$12.64",
+              "text": "That adds; this needs subtracting. $7.45 − $5.19 = $2.26."
+            },
+            {
+              "option": "$3.26",
+              "text": "That is one dollar too much. $7.45 − $5.19 = $2.26."
+            }
+          ],
+          "right": "$2.26. $7.45 − $5.19 = $2.26.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "lantern",
+                681
+              ],
+              [
+                "notebook",
+                280
+              ],
+              [
+                "card set",
+                745
+              ],
+              [
+                "ball",
+                519
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the price list. Mei buys a jump rope and pays with a $10 bill. How much change does Mei get?",
+          "answer": "$4.10",
+          "wrong": [
+            {
+              "option": "$15.90",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. $10.00 − $5.90 = $4.10."
+            },
+            {
+              "option": "$5.10",
+              "text": "That is one dollar too much. $10.00 − $5.90 = $4.10."
+            },
+            {
+              "option": "$4.00",
+              "text": "That is 10 cents too little. $10.00 − $5.90 = $4.10."
+            }
+          ],
+          "right": "$4.10. $10.00 − $5.90 = $4.10.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "jump rope",
+                590
+              ],
+              [
+                "mug",
+                525
+              ],
+              [
+                "kite",
+                335
+              ],
+              [
+                "flashlight",
+                114
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the price list. Which two items cost $13.72 together?",
+          "answer": "the card set and the toy car",
+          "wrong": [
+            {
+              "option": "the card set and the ball",
+              "text": "Together they cost $14.22. $6.67 + $7.05 = $13.72."
+            },
+            {
+              "option": "the ball and the toy car",
+              "text": "Together they cost $14.60. $6.67 + $7.05 = $13.72."
+            },
+            {
+              "option": "the lantern and the card set",
+              "text": "Together they cost $14.18. $6.67 + $7.05 = $13.72."
+            }
+          ],
+          "right": "the card set and the toy car. $6.67 + $7.05 = $13.72.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "lantern",
+                751
+              ],
+              [
+                "card set",
+                667
+              ],
+              [
+                "ball",
+                755
+              ],
+              [
+                "toy car",
+                705
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the price list. Tao buys a paint set, a jump rope and a mug. How much does Tao spend?",
+          "answer": "$9.91",
+          "wrong": [
+            {
+              "option": "$6.16",
+              "text": "That leaves out the mug. $2.50 + $3.66 + $3.75 = $9.91."
+            },
+            {
+              "option": "$8.91",
+              "text": "That forgets a dollar made from the cents. $2.50 + $3.66 + $3.75 = $9.91."
+            },
+            {
+              "option": "$10.91",
+              "text": "That is one dollar too much. $2.50 + $3.66 + $3.75 = $9.91."
+            }
+          ],
+          "right": "$9.91. $2.50 + $3.66 + $3.75 = $9.91.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "jump rope",
+                366
+              ],
+              [
+                "mug",
+                375
+              ],
+              [
+                "paint set",
+                250
+              ],
+              [
+                "toy car",
+                700
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the price list. Kai has $3.00 and buys a flashlight. How much more money does Kai need to buy a game too?",
+          "answer": "$6.11",
+          "wrong": [
+            {
+              "option": "$0.50",
+              "text": "That is what is left after the flashlight; the game costs more. Kai has $3.00 − $2.50 = $0.50 left, and $6.61 − $0.50 = $6.11."
+            },
+            {
+              "option": "$6.61",
+              "text": "That is the price of the game; Kai still has some money. Kai has $3.00 − $2.50 = $0.50 left, and $6.61 − $0.50 = $6.11."
+            },
+            {
+              "option": "$7.11",
+              "text": "That is one dollar too much. Kai has $3.00 − $2.50 = $0.50 left, and $6.61 − $0.50 = $6.11."
+            }
+          ],
+          "right": "$6.11. Kai has $3.00 − $2.50 = $0.50 left, and $6.61 − $0.50 = $6.11.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "lantern",
+                760
+              ],
+              [
+                "game",
+                661
+              ],
+              [
+                "puzzle",
+                223
+              ],
+              [
+                "flashlight",
+                250
+              ]
+            ],
+            "money": true
+          }
+        }
+      ]
+    }
+  ]
+}

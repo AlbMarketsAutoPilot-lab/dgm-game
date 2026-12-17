@@ -1,0 +1,505 @@
+{
+  "id": "g4-14.3.2",
+  "number": "14.3.2",
+  "name": "Make a repeating pattern",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make a repeating pattern",
+      "text": "To make a repeating pattern, choose a core and write it again and again, always in the same order. The core of a pattern is the shortest part that repeats from the 1st shape; a shape can be in the core more than once. A pattern that ends with a whole core has a number of shapes that is a multiple of the core's length. To find how many of one shape you need, divide the number of shapes by the core's length."
+    },
+    {
+      "heading": "Example",
+      "text": "Core: star, star, moon. For 300 shapes: 300 divided by 3 is 100 cores, so 200 stars and 100 moons."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei starts with the core pink hexagon, pink hexagon, orange pentagon and repeats it. Which row shows the pattern?",
+          "answer": "hexagon, hexagon, pentagon, hexagon, hexagon, pentagon",
+          "wrong": [
+            {
+              "option": "hexagon, hexagon, hexagon, hexagon, hexagon, hexagon",
+              "text": "That row repeats only 2 shapes: the core has 3."
+            },
+            {
+              "option": "hexagon, hexagon, pentagon, pentagon, hexagon, hexagon",
+              "text": "That row has an extra pentagon in each core."
+            },
+            {
+              "option": "hexagon, rhombus, hexagon, pentagon, hexagon, rhombus",
+              "text": "That row has a rhombus, which is not in the core."
+            }
+          ],
+          "right": "hexagon, hexagon, pentagon, hexagon, hexagon, pentagon: the core, then the core again.",
+          "optionPics": {
+            "hexagon, hexagon, pentagon, hexagon, hexagon, pentagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "pentagon",
+                  "c": 2
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "pentagon",
+                  "c": 2
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "hexagon, hexagon, hexagon, hexagon, hexagon, hexagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "hexagon, hexagon, pentagon, pentagon, hexagon, hexagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "pentagon",
+                  "c": 2
+                },
+                {
+                  "s": "pentagon",
+                  "c": 2
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "hexagon, rhombus, hexagon, pentagon, hexagon, rhombus": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 4
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "pentagon",
+                  "c": 2
+                },
+                {
+                  "s": "hexagon",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the core of this pattern?",
+          "answer": "triangle, hexagon",
+          "wrong": [
+            {
+              "option": "triangle",
+              "text": "After triangle the pattern does not start again. triangle, hexagon is the shortest part that repeats again and again from the 1st shape."
+            },
+            {
+              "option": "triangle, hexagon, triangle",
+              "text": "That is longer than the core: the core starts again at the 3rd shape. triangle, hexagon is the shortest part that repeats again and again from the 1st shape."
+            },
+            {
+              "option": "hexagon, triangle",
+              "text": "A core is read from the 1st shape. triangle, hexagon is the shortest part that repeats again and again from the 1st shape."
+            }
+          ],
+          "right": "triangle, hexagon is the shortest part that repeats again and again from the 1st shape.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              }
+            ],
+            "nums": false,
+            "more": true
+          },
+          "optionPics": {
+            "triangle, hexagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "triangle",
+                  "c": 0
+                },
+                {
+                  "s": "hexagon",
+                  "c": 2
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "triangle",
+                  "c": 0
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "triangle, hexagon, triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "triangle",
+                  "c": 0
+                },
+                {
+                  "s": "hexagon",
+                  "c": 2
+                },
+                {
+                  "s": "triangle",
+                  "c": 0
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "hexagon, triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 2
+                },
+                {
+                  "s": "triangle",
+                  "c": 0
+                }
+              ],
+              "nums": false,
+              "more": false
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam starts with the core blue rhombus, pink triangle, pink triangle and repeats it. Which row shows the pattern?",
+          "answer": "rhombus, triangle, triangle, rhombus, triangle, triangle",
+          "wrong": [
+            {
+              "option": "rhombus, triangle, rhombus, triangle, rhombus, triangle",
+              "text": "That row repeats only 2 shapes: the core has 3."
+            },
+            {
+              "option": "rhombus, triangle, triangle, triangle, rhombus, triangle",
+              "text": "That row has an extra triangle in each core."
+            },
+            {
+              "option": "rhombus, trapezoid, triangle, triangle, rhombus, trapezoid",
+              "text": "That row has a trapezoid, which is not in the core."
+            }
+          ],
+          "right": "rhombus, triangle, triangle, rhombus, triangle, triangle: the core, then the core again.",
+          "optionPics": {
+            "rhombus, triangle, triangle, rhombus, triangle, triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "rhombus, triangle, rhombus, triangle, rhombus, triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "rhombus, triangle, triangle, triangle, rhombus, triangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            },
+            "rhombus, trapezoid, triangle, triangle, rhombus, trapezoid": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "trapezoid",
+                  "c": 0
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "triangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 0
+                },
+                {
+                  "s": "trapezoid",
+                  "c": 0
+                }
+              ],
+              "nums": false,
+              "more": false,
+              "per": 3
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana makes a pattern with the core green rectangle, orange circle, purple trapezoid, pink rhombus, then the core again and again. Ana makes 24 shapes in all. How many green rectangles does Ana use?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. 24 ÷ 4 = 6: 6 cores with 1 rectangle each make 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. 24 ÷ 4 = 6: 6 cores with 1 rectangle each make 6."
+            },
+            {
+              "option": "7",
+              "text": "There are only 6 whole cores. 24 ÷ 4 = 6: 6 cores with 1 rectangle each make 6."
+            }
+          ],
+          "right": "6. 24 ÷ 4 = 6: 6 cores with 1 rectangle each make 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai makes a pattern with the core green square, green square, orange circle, orange circle and stops at the end of a whole core. How many shapes could the pattern have?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "83 ÷ 4 = 20 R3: the last core is not whole. A pattern that ends with a whole core has a number of shapes that is a multiple of 4: 21 × 4 = 84."
+            },
+            {
+              "option": "85",
+              "text": "85 ÷ 4 = 21 R1: the last core is not whole. A pattern that ends with a whole core has a number of shapes that is a multiple of 4: 21 × 4 = 84."
+            },
+            {
+              "option": "86",
+              "text": "86 ÷ 4 = 21 R2: the last core is not whole. A pattern that ends with a whole core has a number of shapes that is a multiple of 4: 21 × 4 = 84."
+            }
+          ],
+          "right": "84. A pattern that ends with a whole core has a number of shapes that is a multiple of 4: 21 × 4 = 84.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana makes a pattern with the core purple hexagon, yellow trapezoid, orange triangle, blue circle, then the core again and again. Ana makes 150 shapes in all. How many yellow trapezoids does Ana use?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "Count the trapezoids in the shapes left over too. 150 ÷ 4 = 37 R2: 37 cores with 1 trapezoid each make 37, and the 2 shapes left over have 1 more."
+            },
+            {
+              "option": "36",
+              "text": "That is 2 too little. 150 ÷ 4 = 37 R2: 37 cores with 1 trapezoid each make 37, and the 2 shapes left over have 1 more."
+            },
+            {
+              "option": "112",
+              "text": "That is how many other shapes there are. 150 ÷ 4 = 37 R2: 37 cores with 1 trapezoid each make 37, and the 2 shapes left over have 1 more."
+            }
+          ],
+          "right": "38. 150 ÷ 4 = 37 R2: 37 cores with 1 trapezoid each make 37, and the 2 shapes left over have 1 more.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

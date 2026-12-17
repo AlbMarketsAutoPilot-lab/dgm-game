@@ -1,0 +1,153 @@
+{
+  "id": "g4-6.5.1",
+  "number": "6.5.1",
+  "name": "Multi-step word problems I",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step word problems",
+      "text": "Find the hidden question first: what must you know before you can answer? Then solve one step at a time. An equation with a letter shows all the steps: n stands for the answer. Brackets show what to do first. Find the value inside the brackets, then finish the equation."
+    },
+    {
+      "heading": "Example",
+      "text": "11 rows of 101 seats and 9 more: n = (11 × 101) + 9, so n = 1,111 + 9 = 1,120."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A theater has 23 rows of 12 seats and 62 more seats on the balcony. How many seats does it have in all?",
+          "answer": "338",
+          "wrong": [
+            {
+              "option": "276",
+              "text": "The balcony seats were left out. Rows: 23 × 12 = 276. In all: 276 + 62 = 338."
+            },
+            {
+              "option": "97",
+              "text": "23 rows of 12 means multiply, not add. Rows: 23 × 12 = 276. In all: 276 + 62 = 338."
+            },
+            {
+              "option": "328",
+              "text": "That is 10 too little. Rows: 23 × 12 = 276. In all: 276 + 62 = 338."
+            }
+          ],
+          "right": "338. Rows: 23 × 12 = 276. In all: 276 + 62 = 338.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school orders 9 boxes of 59 pencils. It gives 24 pencils to the art room. Which equation finds n, the number of pencils left?",
+          "answer": "n = (9 × 59) − 24",
+          "wrong": [
+            {
+              "option": "n = 9 × (59 − 24)",
+              "text": "That takes 24 pencils from every box. First all the pencils, 9 × 59; then take away 24: n = (9 × 59) − 24."
+            },
+            {
+              "option": "n = (9 × 59) + 24",
+              "text": "The 24 pencils are given away: subtract. First all the pencils, 9 × 59; then take away 24: n = (9 × 59) − 24."
+            },
+            {
+              "option": "n = 9 + 59 − 24",
+              "text": "9 boxes of 59 means multiply. First all the pencils, 9 × 59; then take away 24: n = (9 × 59) − 24."
+            }
+          ],
+          "right": "n = (9 × 59) − 24. First all the pencils, 9 × 59; then take away 24: n = (9 × 59) − 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A library has 2,695 books. It gives away 56 books and puts the rest equally on 7 shelves. How many books go on each shelf?",
+          "answer": "377",
+          "wrong": [
+            {
+              "option": "321",
+              "text": "First take away 56, then divide. The rest: 2,695 − 56 = 2,639. Each shelf: 2,639 ÷ 7 = 377."
+            },
+            {
+              "option": "376",
+              "text": "That is 1 too little. The rest: 2,695 − 56 = 2,639. Each shelf: 2,639 ÷ 7 = 377."
+            },
+            {
+              "option": "375",
+              "text": "That is 2 too little. The rest: 2,695 − 56 = 2,639. Each shelf: 2,639 ÷ 7 = 377."
+            }
+          ],
+          "right": "377. The rest: 2,695 − 56 = 2,639. Each shelf: 2,639 ÷ 7 = 377.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the value of n? n = (2,565 − 54) ÷ 9",
+          "answer": "279",
+          "wrong": [
+            {
+              "option": "231",
+              "text": "That divides first; the brackets come first. Do the brackets first: 2,565 − 54 = 2,511. Then 2,511 ÷ 9 = 279."
+            },
+            {
+              "option": "278",
+              "text": "That is 1 too little. Do the brackets first: 2,565 − 54 = 2,511. Then 2,511 ÷ 9 = 279."
+            },
+            {
+              "option": "2,559",
+              "text": "That divides 54 first; the brackets come first. Do the brackets first: 2,565 − 54 = 2,511. Then 2,511 ÷ 9 = 279."
+            }
+          ],
+          "right": "279. Do the brackets first: 2,565 − 54 = 2,511. Then 2,511 ÷ 9 = 279.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bakery bakes 22 trays of 13 rolls. It sells 146 rolls and packs the rest in bags of 4. How many bags does it fill?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "That is 1 too little. Rolls: 22 × 13 = 286. Left: 286 − 146 = 140. Bags: 140 ÷ 4 = 35."
+            },
+            {
+              "option": "140",
+              "text": "140 is the rolls left; put them in bags of 4. Rolls: 22 × 13 = 286. Left: 286 − 146 = 140. Bags: 140 ÷ 4 = 35."
+            },
+            {
+              "option": "36",
+              "text": "That is 1 too much. Rolls: 22 × 13 = 286. Left: 286 − 146 = 140. Bags: 140 ÷ 4 = 35."
+            }
+          ],
+          "right": "35. Rolls: 22 × 13 = 286. Left: 286 − 146 = 140. Bags: 140 ÷ 4 = 35.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam buys 9 packs of 20 cards and 7 packs of 26 cards. Which equation finds n, the number of cards Sam buys?",
+          "answer": "n = (9 × 20) + (7 × 26)",
+          "wrong": [
+            {
+              "option": "n = (9 + 7) × (20 + 26)",
+              "text": "That puts every size of card in every pack. 9 packs of 20 is 9 × 20, 7 packs of 26 is 7 × 26; add them: n = (9 × 20) + (7 × 26)."
+            },
+            {
+              "option": "n = (9 × 20) + 26",
+              "text": "That counts only 1 pack of 26. 9 packs of 20 is 9 × 20, 7 packs of 26 is 7 × 26; add them: n = (9 × 20) + (7 × 26)."
+            },
+            {
+              "option": "n = (9 + 7) × 20",
+              "text": "That gives every pack 20 cards. 9 packs of 20 is 9 × 20, 7 packs of 26 is 7 × 26; add them: n = (9 × 20) + (7 × 26)."
+            }
+          ],
+          "right": "n = (9 × 20) + (7 × 26). 9 packs of 20 is 9 × 20, 7 packs of 26 is 7 × 26; add them: n = (9 × 20) + (7 × 26)."
+        }
+      ]
+    }
+  ]
+}

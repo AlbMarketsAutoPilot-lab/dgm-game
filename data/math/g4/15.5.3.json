@@ -1,0 +1,199 @@
+{
+  "id": "g4-15.5.3",
+  "number": "15.5.3",
+  "name": "Solve problems involving angle measures",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equations with angles",
+      "text": "Use x for the angle you do not know. Parts that make a whole: part + x = whole, so x = whole − part. A straight line is 180° and a full turn is 360°. Equal angles: take the angle you know away first, then divide by how many x's there are. Check: put your x back in and see that the parts make the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "x + x + 16° = 180°: the two x's make 164°, so x = 82°."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Angle DXU is 115°. Ray XK splits it into two angles, and angle DXK is 34°. Which equation finds x, the measure of angle KXU?",
+          "answer": "34 + x = 115",
+          "wrong": [
+            {
+              "option": "x − 34 = 115",
+              "text": "That makes x bigger than the whole angle. The two angles together make angle DXU: 34 + x = 115, so x = 115 − 34 = 81."
+            },
+            {
+              "option": "x = 115 + 34",
+              "text": "That adds the part to the whole. The two angles together make angle DXU: 34 + x = 115, so x = 115 − 34 = 81."
+            },
+            {
+              "option": "x + 115 = 34",
+              "text": "The whole angle 115° is the total, not a part. The two angles together make angle DXU: 34 + x = 115, so x = 115 − 34 = 81."
+            }
+          ],
+          "right": "34 + x = 115. The two angles together make angle DXU: 34 + x = 115, so x = 115 − 34 = 81."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Angles of 69° and 57° are side by side. How many more degrees are needed to make a straight angle?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "That is 10 too little. 69° + 57° = 126°, and a straight angle is 180°: 180° − 126° = 54°."
+            },
+            {
+              "option": "126",
+              "text": "That is the two angles together. 69° + 57° = 126°, and a straight angle is 180°: 180° − 126° = 54°."
+            },
+            {
+              "option": "234",
+              "text": "A straight angle is 180°, not 360°. 69° + 57° = 126°, and a straight angle is 180°: 180° − 126° = 54°."
+            }
+          ],
+          "right": "54. 69° + 57° = 126°, and a straight angle is 180°: 180° − 126° = 54°.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rays make a straight line. What is the value of x?",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "That is 5 too little. x + x + 74° = 180°, so the two x's make 180° − 74° = 106°, and x = 106° ÷ 2 = 53°."
+            },
+            {
+              "option": "43",
+              "text": "That is 10 too little. x + x + 74° = 180°, so the two x's make 180° − 74° = 106°, and x = 106° ÷ 2 = 53°."
+            },
+            {
+              "option": "38",
+              "text": "That is 15 too little. x + x + 74° = 180°, so the two x's make 180° − 74° = 106°, and x = 106° ÷ 2 = 53°."
+            }
+          ],
+          "right": "53. x + x + 74° = 180°, so the two x's make 180° − 74° = 106°, and x = 106° ÷ 2 = 53°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "afan",
+            "dirs": [
+              0,
+              74,
+              127,
+              180
+            ],
+            "labs": [
+              "74°",
+              "x",
+              "x"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Angle LYA is 128°. Angle LYU is 57° and angle UYT is 25°. How many degrees is angle TYA?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "That is 5 too little. Angle LYA is made of angles LYU, UYT and TYA: 128° − 57° − 25° = 46°."
+            },
+            {
+              "option": "36",
+              "text": "That is 10 too little. Angle LYA is made of angles LYU, UYT and TYA: 128° − 57° − 25° = 46°."
+            },
+            {
+              "option": "71",
+              "text": "Angle UYT must be taken away too. Angle LYA is made of angles LYU, UYT and TYA: 128° − 57° − 25° = 46°."
+            }
+          ],
+          "right": "46. Angle LYA is made of angles LYU, UYT and TYA: 128° − 57° − 25° = 46°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "afan",
+            "dirs": [
+              19,
+              76,
+              101,
+              147
+            ],
+            "names": [
+              "Y",
+              "L",
+              "U",
+              "T",
+              "A"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The angles fill a full turn. What is the value of x?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "All the way around is 360°, not 180°. x + x + x + 132° = 360°, so the three x's make 360° − 132° = 228°, and x = 228° ÷ 3 = 76°."
+            },
+            {
+              "option": "228",
+              "text": "That is all three x's; one x is a third. x + x + x + 132° = 360°, so the three x's make 360° − 132° = 228°, and x = 228° ÷ 3 = 76°."
+            },
+            {
+              "option": "114",
+              "text": "There are three x's, not two. x + x + x + 132° = 360°, so the three x's make 360° − 132° = 228°, and x = 228° ÷ 3 = 76°."
+            }
+          ],
+          "right": "76. x + x + x + 132° = 360°, so the three x's make 360° − 132° = 228°, and x = 228° ÷ 3 = 76°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "afan",
+            "dirs": [
+              45,
+              177,
+              253,
+              329
+            ],
+            "full": true,
+            "labs": [
+              "132°",
+              "x",
+              "x",
+              "x"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three angles make a straight angle: 54°, 56° and x. Which equation finds x?",
+          "answer": "54 + 56 + x = 180",
+          "wrong": [
+            {
+              "option": "x = 54 + 56 + 180",
+              "text": "The three angles make 180° together; x is not more than 180°. The three angles make 180°: 54 + 56 + x = 180, so x = 180 − 54 − 56 = 70."
+            },
+            {
+              "option": "54 + x = 56 + 180",
+              "text": "All three angles are on the same side: together they make 180. The three angles make 180°: 54 + 56 + x = 180, so x = 180 − 54 − 56 = 70."
+            },
+            {
+              "option": "x − 54 − 56 = 180",
+              "text": "That makes x bigger than 180°. The three angles make 180°: 54 + 56 + x = 180, so x = 180 − 54 − 56 = 70."
+            }
+          ],
+          "right": "54 + 56 + x = 180. The three angles make 180°: 54 + 56 + x = 180, so x = 180 − 54 − 56 = 70."
+        }
+      ]
+    }
+  ]
+}

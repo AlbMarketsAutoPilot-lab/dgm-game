@@ -1,0 +1,154 @@
+{
+  "id": "g4-1.1.3",
+  "number": "1.1.3",
+  "name": "Writing numbers up to one million: convert between words and digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Words and digits",
+      "text": "To write a number name in digits, first write the part before the word thousand: that many thousands, before the comma. Then write the rest. After the comma there are always exactly 3 digits: write 0 for an empty place. To check, read your digits back in words. To write digits in words, read the thousands, say thousand and a comma, then read the last three digits; a 0 gets no word."
+    },
+    {
+      "heading": "Example",
+      "text": "Two hundred thirty-eight thousand, six hundred fifty-one is 238,651. Seven hundred two thousand, sixty is 702,060: after the comma come 0, 6 and 0."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write sixty-one thousand, five hundred ninety-nine in digits.",
+          "answer": "61,599",
+          "wrong": [
+            {
+              "option": "610,599",
+              "text": "610,599 is six hundred ten thousand, five hundred ninety-nine. Sixty-one thousand is 61,000, and five hundred ninety-nine more makes 61,599: after the comma there are always 3 digits."
+            },
+            {
+              "option": "62,599",
+              "text": "That is 1,000 too much. Sixty-one thousand is 61,000, and five hundred ninety-nine more makes 61,599: after the comma there are always 3 digits."
+            },
+            {
+              "option": "63,599",
+              "text": "That is 2,000 too much. Sixty-one thousand is 61,000, and five hundred ninety-nine more makes 61,599: after the comma there are always 3 digits."
+            }
+          ],
+          "right": "61,599. Sixty-one thousand is 61,000, and five hundred ninety-nine more makes 61,599: after the comma there are always 3 digits.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write forty-nine thousand, five hundred fifty in digits.",
+          "answer": "49,550",
+          "wrong": [
+            {
+              "option": "4,955",
+              "text": "After the comma there are always 3 digits: write 0 in an empty place. Forty-nine thousand is 49,000, and five hundred fifty more makes 49,550: after the comma there are always 3 digits."
+            },
+            {
+              "option": "94,550",
+              "text": "94,550 is ninety-four thousand, five hundred fifty. Forty-nine thousand is 49,000, and five hundred fifty more makes 49,550: after the comma there are always 3 digits."
+            },
+            {
+              "option": "490,550",
+              "text": "490,550 is four hundred ninety thousand, five hundred fifty. Forty-nine thousand is 49,000, and five hundred fifty more makes 49,550: after the comma there are always 3 digits."
+            }
+          ],
+          "right": "49,550. Forty-nine thousand is 49,000, and five hundred fifty more makes 49,550: after the comma there are always 3 digits.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write five hundred fourteen thousand, seven hundred thirty in digits.",
+          "answer": "514,730",
+          "wrong": [
+            {
+              "option": "51,473",
+              "text": "After the comma there are always 3 digits: write 0 in an empty place. Five hundred fourteen thousand is 514,000, and seven hundred thirty more makes 514,730: after the comma there are always 3 digits."
+            },
+            {
+              "option": "541,730",
+              "text": "541,730 is five hundred forty-one thousand, seven hundred thirty. Five hundred fourteen thousand is 514,000, and seven hundred thirty more makes 514,730: after the comma there are always 3 digits."
+            },
+            {
+              "option": "540,730",
+              "text": "540,730 is five hundred forty thousand, seven hundred thirty. Five hundred fourteen thousand is 514,000, and seven hundred thirty more makes 514,730: after the comma there are always 3 digits."
+            }
+          ],
+          "right": "514,730. Five hundred fourteen thousand is 514,000, and seven hundred thirty more makes 514,730: after the comma there are always 3 digits.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai writes \"twenty thousand, five hundred seventy-two\" as 20,527. What is the right number?",
+          "answer": "20,572",
+          "wrong": [
+            {
+              "option": "20,527",
+              "text": "That is Kai's number, twenty thousand, five hundred twenty-seven. Twenty thousand is 20,000, and five hundred seventy-two more makes 20,572."
+            },
+            {
+              "option": "200,572",
+              "text": "200,572 is two hundred thousand, five hundred seventy-two. Twenty thousand is 20,000, and five hundred seventy-two more makes 20,572."
+            },
+            {
+              "option": "21,572",
+              "text": "That is 1,000 too much. Twenty thousand is 20,000, and five hundred seventy-two more makes 20,572."
+            }
+          ],
+          "right": "20,572. Twenty thousand is 20,000, and five hundred seventy-two more makes 20,572.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write three hundred seventy thousand, three hundred in digits.",
+          "answer": "370,300",
+          "wrong": [
+            {
+              "option": "373",
+              "text": "After the comma there are always 3 digits: write 0 in an empty place. Three hundred seventy thousand is 370,000, and three hundred more makes 370,300: after the comma there are always 3 digits."
+            },
+            {
+              "option": "371,300",
+              "text": "That is 1,000 too much. Three hundred seventy thousand is 370,000, and three hundred more makes 370,300: after the comma there are always 3 digits."
+            },
+            {
+              "option": "372,300",
+              "text": "That is 2,000 too much. Three hundred seventy thousand is 370,000, and three hundred more makes 370,300: after the comma there are always 3 digits."
+            }
+          ],
+          "right": "370,300. Three hundred seventy thousand is 370,000, and three hundred more makes 370,300: after the comma there are always 3 digits.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words name 316,030?",
+          "answer": "three hundred sixteen thousand, thirty",
+          "wrong": [
+            {
+              "option": "three hundred sixteen thousand, three",
+              "text": "Those words name 316,003. Read the thousands first, the number before the comma: three hundred sixteen thousand; then the rest: thirty."
+            },
+            {
+              "option": "three hundred sixteen thousand, thirteen",
+              "text": "Those words name 316,013. Read the thousands first, the number before the comma: three hundred sixteen thousand; then the rest: thirty."
+            },
+            {
+              "option": "three hundred sixteen thousand, three hundred",
+              "text": "Those words name 316,300. Read the thousands first, the number before the comma: three hundred sixteen thousand; then the rest: thirty."
+            }
+          ],
+          "right": "three hundred sixteen thousand, thirty. Read the thousands first, the number before the comma: three hundred sixteen thousand; then the rest: thirty."
+        }
+      ]
+    }
+  ]
+}

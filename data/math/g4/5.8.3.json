@@ -1,0 +1,276 @@
+{
+  "id": "g4-5.8.3",
+  "number": "5.8.3",
+  "name": "Divide 2-digit numbers by 1-digit numbers: complete the table",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Division tables",
+      "text": "In this table, each In number divided by the rule gives the Out number below it. To find an Out number, divide. To find an In number, undo the division: multiply the Out number by the rule. To find the rule, take any column: what number divides In to give Out? Check it in every column."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule: divide by 2. In 98, Out 49. If Out is 46, In is 46 × 2 = 92."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is divide by 3. What number goes where the question mark is in the Out row?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. 39 ÷ 3 = 13, because 3 × 13 = 39."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. 39 ÷ 3 = 13, because 3 × 13 = 39."
+            },
+            {
+              "option": "36",
+              "text": "The rule divides; it does not subtract. 39 ÷ 3 = 13, because 3 × 13 = 39."
+            }
+          ],
+          "right": "13. 39 ÷ 3 = 13, because 3 × 13 = 39.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 3,
+            "ins": [
+              39,
+              45,
+              57,
+              63
+            ],
+            "outs": [
+              13,
+              15,
+              19,
+              21
+            ],
+            "ask": [
+              "out",
+              0
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is divide by 4. What number goes where the question mark is in the Out row?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Regroup what is left over in each place. 72 ÷ 4 = 18, because 4 × 18 = 72."
+            },
+            {
+              "option": "17",
+              "text": "That is 1 too little. 72 ÷ 4 = 18, because 4 × 18 = 72."
+            },
+            {
+              "option": "68",
+              "text": "The rule divides; it does not subtract. 72 ÷ 4 = 18, because 4 × 18 = 72."
+            }
+          ],
+          "right": "18. 72 ÷ 4 = 18, because 4 × 18 = 72.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 4,
+            "ins": [
+              52,
+              56,
+              72,
+              84
+            ],
+            "outs": [
+              13,
+              14,
+              18,
+              21
+            ],
+            "ask": [
+              "out",
+              2
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is divide by 5. What number goes where the question mark is in the In row?",
+          "answer": "55",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Undo the division by multiplying, not adding. In ÷ 5 = Out, so In = Out × 5: 11 × 5 = 55."
+            },
+            {
+              "option": "11",
+              "text": "11 is the Out number. In ÷ 5 = Out, so In = Out × 5: 11 × 5 = 55."
+            },
+            {
+              "option": "66",
+              "text": "That is 11 × 6. In ÷ 5 = Out, so In = Out × 5: 11 × 5 = 55."
+            }
+          ],
+          "right": "55. In ÷ 5 = Out, so In = Out × 5: 11 × 5 = 55.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 5,
+            "ins": [
+              55,
+              70,
+              85,
+              95
+            ],
+            "outs": [
+              11,
+              14,
+              17,
+              19
+            ],
+            "ask": [
+              "in",
+              0
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This table has the rule divide by ___. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. 66 ÷ 6 = 11, and every column works the same way: the rule is divide by 6."
+            },
+            {
+              "option": "55",
+              "text": "66 − 11 = 55: the rule divides, it does not subtract. 66 ÷ 6 = 11, and every column works the same way: the rule is divide by 6."
+            },
+            {
+              "option": "11",
+              "text": "11 is an Out number. 66 ÷ 6 = 11, and every column works the same way: the rule is divide by 6."
+            }
+          ],
+          "right": "6. 66 ÷ 6 = 11, and every column works the same way: the rule is divide by 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "ins": [
+              66,
+              72,
+              84,
+              90
+            ],
+            "outs": [
+              11,
+              12,
+              14,
+              15
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule is divide by 5. What number goes where the question mark is in the Out row?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Regroup what is left over in each place. 85 ÷ 5 = 17, because 5 × 17 = 85."
+            },
+            {
+              "option": "80",
+              "text": "The rule divides; it does not subtract. 85 ÷ 5 = 17, because 5 × 17 = 85."
+            },
+            {
+              "option": "425",
+              "text": "The rule divides; it does not multiply. 85 ÷ 5 = 17, because 5 × 17 = 85."
+            }
+          ],
+          "right": "17. 85 ÷ 5 = 17, because 5 × 17 = 85.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 5,
+            "ins": [
+              65,
+              70,
+              85,
+              95
+            ],
+            "outs": [
+              13,
+              14,
+              17,
+              19
+            ],
+            "ask": [
+              "out",
+              2
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule is divide by 5. What number goes where the question mark is in the In row?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Undo the division by multiplying, not adding. In ÷ 5 = Out, so In = Out × 5: 18 × 5 = 90."
+            },
+            {
+              "option": "18",
+              "text": "18 is the Out number. In ÷ 5 = Out, so In = Out × 5: 18 × 5 = 90."
+            },
+            {
+              "option": "89",
+              "text": "That is 1 too little. In ÷ 5 = Out, so In = Out × 5: 18 × 5 = 90."
+            }
+          ],
+          "right": "90. In ÷ 5 = Out, so In = Out × 5: 18 × 5 = 90.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 5,
+            "ins": [
+              60,
+              75,
+              90,
+              95
+            ],
+            "outs": [
+              12,
+              15,
+              18,
+              19
+            ],
+            "ask": [
+              "in",
+              2
+            ],
+            "op": "÷"
+          }
+        }
+      ]
+    }
+  ]
+}

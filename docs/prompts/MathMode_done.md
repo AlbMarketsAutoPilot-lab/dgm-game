@@ -1040,8 +1040,368 @@
     inches (US) with own objects and US introductions (`T15U`).
   - Tests: Grade 3 checks a US question through `metricQ` (Topic 14 raw); Grade 2 checks US questions raw with widened
     patterns.
-- **The next session** (Grade 4 Topic 1, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
-  every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
+- **Grade 4 set up, Topic 1 "Generalize Place Value Understanding" (M9, 16 Dec 2026), 17 chapters, 1.1.1 to 1.5.2,
+  none created:** set up like Grade 3: `src/math/g4.ts`, `src/math/g4/shared.ts` and `src/math/g4/t01.ts`,
+  `course.ts`, `course.json` (grade g4), `make-gk.mjs`, `tools/math/dev/all.ts`, `test/math-quiz.test.ts`,
+  `test/math-place.test.ts` and the new `test/math-g4.test.ts` (`checkT1` works every answer out again with its own
+  number names, rounding and comparing, and from the table picture). Grade 4 writes numbers of 1,000 and more with
+  commas (`cm`, `nqC` in `g4/shared.ts`; the test forbids four digits in a row in every text); number names in US
+  style ("forty-five thousand, three hundred six"). Content to 1,000,000 (4.NBT.A.1-3): standard, expanded and word
+  form, spelling, value of a digit, 10 times / one tenth, converting between places (e.g. 34 thousands = 340 hundreds),
+  comparing (also missing digits), ordering, rounding to any place up to hundred thousands, In/Out rounding tables,
+  tables of data, and "is the argument right?" questions. Intro numbers are kept out of the questions (`RES` and
+  `fresh`; `PAIRS` keeps intro sums like "600,000 + 5,000" out of shuffled expanded forms). Tables with `comma: true`
+  (`src/render/art-data.ts`) are drawn upright (names down the side), so big numbers stay readable on a phone. The
+  probe allows answers to 1,000,000 for Grade 4 and reads numbers with commas; its intro check (and the test's) matches
+  whole numbers only. No measurement units, so no Metric and US versions. Open point: at 360 × 640, a long question
+  with four one-line answers leaves a table small (1.4.2 "Which In number has the wrong Out?", 1.5.1 "Is … right?").
+- **Grade 4 Topic 2 "Fluently Add and Subtract Multi-Digit Whole Numbers" (M9, 16 Dec 2026), 22 chapters, 2.1.1 to
+  2.8.3, none created (the "Also consider" items are 2.1.2, 2.1.3, 2.2.3, 2.2.4, 2.4.4, 2.6.3 and 2.8.3):** one file,
+  `src/math/g4/t02.ts`; `checkT2` in `test/math-g4.test.ts` works every answer out again with its own reader of sums and
+  differences (with ( ), n and blanks), rounding, the box digits tried one by one, and one pattern per story sentence.
+  Grade 3 Topics 8, 9 and 11 already name the properties, use compensation, add and subtract within 1,000, find missing
+  digits and estimate to the nearest ten or hundred. Topic 2 goes further (4.NBT.B.4, 4.NBT.A.3, 4.OA.A.3): numbers to
+  one million with commas; friendly pairs of whole thousands, compensation and "give and take" on five-digit numbers;
+  the properties in equations with a blank, which equation shows a property, why they fail for subtraction, and taking
+  away two numbers as taking away their sum; the three-digit chapters in Grade 4 forms only (sums past 1,000, n first
+  or in the middle, the same change to both numbers, b − c first, the smaller or greater number from a difference, which
+  addition checks a subtraction), since the test found "What is # − #?" and "Which subtraction has a difference of #?"
+  with three-digit numbers in Grade 3; estimates to the nearest thousand or ten thousand (which sum or difference has an
+  estimate, whether the exact answer is more or less and why, whether an answer is reasonable, how many more a goal
+  needs); the column method with every carry and regrouping, a child's sum or difference with its slip named, three
+  addends; one and two missing digits; subtraction across zeros (also by taking 1 from both numbers); multi-step,
+  comparison ("more" when the unknown is the smaller number) and equation stories with n. Grade 4's own story sentences
+  (a stadium, a museum, a website, a bridge, a zoo, a park, schools collecting cans, a factory, a store, a book fair).
+  The introductions' sums and differences are kept out of the questions by the generators themselves (`BAN`, read from
+  the introductions). No measurement units, so no Metric and US versions; no new picture kind.
+- **Grade 4 Topic 3 "Use Strategies and Properties to Multiply by 1-Digit Numbers" (M9, 16 Dec 2026), 19 chapters,
+  3.1.1 to 3.8.1, none created (the "Also consider" items are 3.3.2, 3.4.3, 3.4.4, 3.5.2, 3.5.3, 3.5.4 and 3.6.3):** one
+  file, `src/math/g4/t03.ts`; `checkT3` in `test/math-g4.test.ts` works every answer out again from the question's
+  numbers and words (its own reader of +, −, × and ( ), and of a blank anywhere in a chain of equals) and from the
+  picture (the grid's rows and parts, the area model's tops, side and parts). Grade 3 knows the facts, one-digit × a
+  multiple of 10 and, in Topic 17, basic facts × 10, 100, 1,000 and two-digit × tens with a two-part model; Topic 3
+  goes further (Common Core 4.NBT.B.5, 4.NBT.A.1, 4.OA.A.2, 4.OA.A.3): patterns to thousands with the blank anywhere,
+  facts that end in 0 (how many zeros), missing factors, how many thousands, which product; estimates by rounding a
+  three- or four-digit factor (between which two products, more or less and why, reasonable or not, stories); partial
+  products with a blank, which sum, the missing factor; teen numbers on grids (`area`: a part, the split, a hidden top,
+  one more column); area models with two to four parts (which multiplication, which tops, which sum, the side, a top, a
+  part from the whole); the standard way (regrouping, a 0 inside, a child's slip, a missing digit); expanded form;
+  friendly pairs (2 × 5, 4 × 25, 2 × 50, 5 × 20), a factor split into two factors, the distributive property,
+  compensation (also a child's slip: only the difference taken away); the properties named and with blanks, the
+  expression NOT equal; equal-group, times-as-many, comparison and multi-step stories with Grade 4's own sentences (a
+  bakery, a stadium, stamp albums, a bottle factory, a library, a zoo, a card shop, a farm, a class, marbles, a coach).
+  The wrong answers are the slips: a zero lost or added, the 0 of a fact like 5 × 8 = 40 lost, regrouped digits not
+  added or added before multiplying, one place multiplied only, rounding the wrong way, a step left out. The
+  introductions' sums, differences and products are kept out of the questions (`BAN`; the test now checks × too from
+  Topic 3 on). No measurement units, so no Metric and US versions. The area model (`amodel`) gained a Grade 4 form
+  (`wide`): equal parts on a wider card, numbers with commas, larger digits, a question mark on a top (`askTop`) or at
+  the side (`askSide`), or nothing inside (`blank`); Grade 3's models are drawn as before. Screenshots at 390 × 844,
+  360 × 640 and 844 × 390 looked at.
+- **Grade 4 Topic 4 "Use Strategies and Properties to Multiply by 2-Digit Numbers" (M9, 16 Dec 2026), 12 chapters,
+  4.1.1 to 4.7.1, none created (the "Also consider" items are 4.3.2, 4.3.3, 4.5.2, 4.6.2 and 4.6.3):** one file,
+  `src/math/g4/t04.ts`; `checkT4` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the area model (its tops, its split side and every part). Grade 3 Topic 17 multiplies two tens
+  with facts to 9 × 9 and a two-digit number by tens with a two-part model; Topic 4 goes further (Common Core
+  4.NBT.B.5, 4.OA.A.3, 4.NBT.A.3): tens times hundreds (the fact, how many zeros, a fact that ends in 0, the missing
+  factor, how many thousands, which product); a two-digit number times tens through a one-digit product (47 × 6, then
+  ten times as much), how many tens, the missing factor, a child's lost zero, how much greater; estimates of
+  two-digit × two-digit by rounding both factors to tens (between which two products, more or less, the best
+  estimate) or with compatible numbers (25, 50, 75); stories that ask about how many, how many more, whether there are
+  enough, which answer is reasonable and whose; area models split on both sides (which multiplication, which tops and
+  sides, which sum, a top or a side, the four parts as an expression); the parts, a hidden part, a part from the
+  whole; box multiplication (a box, a row, a column, two boxes hidden, the wrong box); partial products (which four,
+  a blank, the missing one, the tens row's lost zeros); the product, a digit in a box, how much greater with one
+  factor changed; one-step, times-as-many and multi-step stories with Grade 4's own sentences (a theater, a school
+  order, an orchard, a printer, buses, a bakery, a team, a beekeeper, a garden, a library, a club, a farm stand, two
+  stores). The wrong answers are the slips: a zero lost or one too many, two of the four partial products only, one
+  partial product left out, the zero of the tens row forgotten, the factors added, rounding the wrong way, a step left
+  out. Estimate factors never end in 5, so each rounds one clear way. No measurement units, so no Metric and US
+  versions. The area model (`amodel`) gained split sides (`left`, a question mark at a side with `askLeft`): two rows,
+  the parts row by row; the one-row models are drawn as before. Screenshots at 390 × 844, 360 × 640 and 844 × 390
+  looked at.
+- **Grade 4 Topic 5 "Use Strategies and Properties to Divide by 1-Digit Numbers" (M9, 16 Dec 2026), 22 chapters,
+  5.1.1 to 5.10.1, none created (the "Also consider" items are 5.4.3, 5.5.2, 5.6.2, 5.8.3 and 5.9.3):** one file,
+  `src/math/g4/t05.ts`; `checkT5` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the picture (the area model's tops, side and parts, the array's rows and columns and its tens and
+  ones parts, the table's In and Out numbers and rule). Grade 3 Topic 17 divides to 99 with quotients to 12 (the
+  quotient and remainder, the check, the missing dividend, remainder stories); Topic 5 goes further (Common Core
+  4.NBT.B.6, 4.OA.A.3, 4.OA.A.2): division patterns to thousands and facts whose dividend ends in 0 (4,000 ÷ 5 = 800);
+  numbers ending in zeros (how many tens, a missing dividend or divisor, a child's extra zero, how much greater,
+  stories: equal shares, equal groups, times as many, two steps); compatible-number estimates for 3-digit (tens) and
+  4-digit (hundreds) dividends (the estimate, the best compatible numbers, between which two numbers, more or less,
+  how many digits, stories, is an answer reasonable); in 5.4.1 ("quotients up to 10") Grade 4 forms only: between which
+  two multiples, the greatest remainder possible, a missing divisor, which division has a given quotient and
+  remainder, a child's remainder that is too big, the greatest remainder of four; remainder stories with quotients 11
+  to 30 (one more, full groups, the remainder, how many more fill a group) and what the remainder means (four choices:
+  add 1, the quotient, the remainder, quotient + remainder); partial quotients (what is left, how many more groups,
+  which partial quotients, a child who stopped, the quotient with its remainder, the check); division area models with
+  2 or 3 parts (a top, a part, the side, the dividend, which division, the quotient); dot arrays split into tens and
+  ones; sharing by place value (how many tens each group gets, a child who did not regroup); in-and-out tables that
+  divide (a missing Out or In, the rule); 4-digit dividends (the place of the first digit, a 0 in the quotient, a digit
+  in a box); multi-step remainder stories. Basic facts use divisors and quotients 3 to 9. No measurement units, so no
+  Metric and US versions. New picture `darray` (`src/render/art-lines.ts`: dots in rows, a gap after each ten, the tens
+  and ones parts in two colors with a dashed line; 3 to 6 rows, at most 19 columns so the dots stay readable at
+  360 × 640); the in-and-out table (`io`) gained `op: "÷"` ("Rule: divide by 4", commas, wider cells for 4-digit
+  numbers; older tables unchanged). Screenshots at 390 × 844, 360 × 640 and 844 × 390 looked at.
+- **Grade 4 Topic 6 "Use Operations with Whole Numbers to Solve Problems" (M9, 16 Dec 2026), 10 chapters, 6.1.1 to
+  6.6.1, none created (the "Also consider" items are 6.5.2 and 6.5.3):** one file, `src/math/g4/t06.ts`; `checkT6` in
+  `test/math-g4.test.ts` works every answer out again from the question's numbers and words (one pattern per story
+  sentence) and from the strip diagram (its rows, boxes, totals and difference). Grade 3 Topic 11 solves two-step
+  stories within 1,000, and Grade 4 Topics 3 to 5 have one-step "times as many" stories; Topic 6 goes further (Common
+  Core 4.OA.A.1, 4.OA.A.2, 4.OA.A.3): a multiplication equation read as a comparison and the other way, the larger
+  number, the times or the smaller number missing; additive or multiplicative comparison (which operation, which
+  equation for n, the answer, how many more, two comparisons in a row); comparison stories with larger numbers (a
+  2-digit multiplier, how many times as many, how many fewer) and divided by 1-digit numbers (a 0 in the quotient, both
+  amounts together); strip diagrams for multi-step comparisons (in all, how many more, which equation, one box from the
+  whole or from the difference) and for multi-step stories (what is left, a whole and its parts, shares after adding,
+  three steps); multi-step stories with equations for n (brackets that must be there, the value of n); reasonable
+  answers with every 3- and 4-digit number rounded to the nearest hundred (the estimate, which answer is reasonable,
+  yes or no with the estimate; numbers never end in 50); extra or missing information (which fact is not needed, what
+  fact is missing, solving with an extra fact); longer stories (three steps, working back to the start, remainders:
+  one more boat trip, the tables still needed). Grade 4's own story sentences (an aquarium, a train station, a ferry, a
+  bike shop, a recycling center, a pumpkin patch, a science fair, toy factories, a bookstore, a bakery, a farm, a
+  library, a theater, a stadium, a bus company, a garden, a camp, a store). The wrong answers are the slips: adding
+  instead of multiplying and the other way round, multiplying when the other has fewer, one box too many or too few, a
+  step left out, the extra fact used, the remainder ignored. No measurement units, so no Metric and US versions. New
+  picture `cstrip` (`src/render/art-lines.ts`): one row of equal boxes per name (to scale, so "5 times as many" is 5
+  boxes against 1), a row may be drawn full width as a whole cut into parts (`fit`), dashed boxes for what is left, a
+  total at a row's end, a bracket around all rows (`whole`) or a red dashed difference (`diff`); blank boxes are `""`,
+  not null (the probe reads null as a fault). Long story questions shrink the picture on a 360 × 640 phone: the
+  picture is at most about 360 wide and the questions with a picture are kept to four lines. Screenshots at 390 × 844,
+  360 × 640 and 844 × 390 looked at.
+- **Grade 4 Topic 7 "Factors and Multiples" (M9, 16 Dec 2026), 6 chapters, 7.1.1 to 7.5.1, none created (the "Also
+  consider" item is 7.2.2):** one file, `src/math/g4/t07.ts`; `checkT7` in `test/math-g4.test.ts` works every answer
+  out again from the question's numbers (its own divisor, factor-pair and prime lists) and from the dot array. Grade 3
+  knows the facts to 10 × 10, the words factor and product, missing factors and arrays; Topic 7 goes further (Common
+  Core 4.OA.B.4, numbers from 1 to 100): factor pairs from a dot array, tiles in rows and equations (a factor of the
+  number, not of a near product; an addend is not a factor; which pair is not a factor pair); factors chosen by
+  dividing (yes with the quotient, no with the remainder, a remainder never as large as the divisor, a factor never
+  greater than the number, factors greater than 10, lists of factors only, equal rows with none left over); numbers
+  with a given product (the other factor, two or three numbers, a product with a sum or a difference given too, rows
+  with limits); all the factor pairs (how many pairs, how many factors, a square number's factor counted once, the
+  missing pair, the full list, which number has the most pairs); prime and composite to 100 (which is prime, which is
+  composite, 1 is neither, why with an equation, how many primes in a ten, "it is odd so it is prime"); multiples of
+  numbers to 10 (which is a multiple, the nth multiple, which is not, a multiple of both, how many up to a limit, factor
+  or multiple). The wrong answers are the slips: the product for a factor, a sum for a product, one row too many, the
+  number of factors for the number of pairs, 1 and the number forgotten, odd taken for prime, a factor taken for a
+  multiple, one multiple too many. No measurement units, so no Metric and US versions; no new picture (the dot array
+  `darray` of Topic 5 shows a factor pair). The factor-pair lists are at most 5 pairs, so an option stays on one line;
+  screenshots at 360 × 640 of a list question and the array question looked at.
+- **Grade 4 Topic 8 "Extend Understanding of Fraction Equivalence and Ordering" (M9, 16 Dec 2026), 15 chapters, 8.1.1
+  to 8.7.1, none created (the "Also consider" items are 8.4.2, 8.5.3, 8.6.3 and 8.6.4):** one file, `src/math/g4/t08.ts`;
+  `checkT8` in `test/math-g4.test.ts` works every answer out again from the question's fractions and words and from the
+  picture (the model's parts, shaded parts and small squares; the dots, points and letters of the number lines; the
+  bars and circles; the numbers of the Venn diagram and their places). Grade 3 Topics 12, 13 and 17 know fractions with
+  bottom numbers 2, 3, 4, 6 and 8 (equal fractions with strips and number lines, same top or same bottom compared,
+  benchmarks 0, 1/2 and 1); Topic 8 goes further (Common Core 4.NF.A.1-2, 4.OA.B.4 for the Venn diagram, 4.NF.C.5 for
+  hundredths): area models cut again by thin lines (two fractions for one model, the blank, a second model of the same
+  size, tenths as hundredths in a 10 × 10 square, which is NOT equal); equal fractions on number lines from 0 to 1 and
+  to 2 (the point, parts counted from 0, the dot named with a given bottom number, two and three lines, the odd one);
+  missing numerators and denominators by multiplying (to 100, two blanks) and by dividing (a common factor, the smallest
+  top and bottom numbers, which is NOT equal); patterns of equal fractions (next, blank, nth, a given top or bottom
+  number, not in the pattern); multiples sorted into a Venn diagram (where a number goes, the middle, the number in the
+  wrong place, how many to a limit, the least common multiple, numbers 50 to 100); benchmarks with fifths, tenths and
+  twelfths (greater or less than 1/2 by doubling the top, closest to 1 and to 1/2, the closest of 0, 1/2, 1 and 1 1/2,
+  two between 1/2 and 1); comparing with 1/2 and 1 (who ate more, missing pieces, past 1, orders, a fraction between);
+  missing numerators against 1/2 and 1 (which, the greatest, the least, how many); comparing and ordering with
+  different bottom numbers on number lines, with a common bottom number, with bars, circles and two area models (how
+  many twelfths more, a child's "greater bottom number" claim); recipes. The recipes have units: Metric (liter,
+  kilogram) and US (cup), each with its own numbers (the US quiz starts one step later in the seed), fractions in
+  simplest form. The wrong answers are the slips: adding the same number to the top and the bottom, parts counted for
+  pieces, the white part, a greater bottom number taken for a greater fraction, one part or one place off. "Which
+  fraction is greater (less) than 1/2?" uses fifths, tenths and twelfths only, and "Which fraction is greater than
+  ...?" always has one of them (Grade 3 asks both with 2 to 8, found by the test). The picture `venn2` takes numbers
+  (`n`, their own places in the rings, smaller ring names); seen at 390x844, 360x640 and 844x390: long place names
+  ("Multiples of 9 only") shrank the diagram, so the answers are "Ring of 9 only", "Both rings", "Outside"; letters
+  on a number line stand at least 2 parts apart; lists of three fractions shown with a picture are at most 14
+  letters, so the answers stand in two columns.
+- **Grade 4 Topic 9 "Understand Addition and Subtraction of Fractions" (M9, 17 Dec 2026), 23 chapters, 9.1.1 to
+  9.10.3, none created (the "Also consider" items are 9.1.4, 9.2.3, 9.4.4, 9.9.2 and 9.9.3):** one file,
+  `src/math/g4/t09.ts`; `checkT9` in `test/math-g4.test.ts` works every answer out again from the question's fractions,
+  mixed numbers and words and from the picture (parts, shaded, second-shaded and crossed parts of strips and models; the
+  start and the hops of number lines). Grade 3 adds no fractions; Topic 9 is Common Core 4.NF.B.3a-d: picking the model
+  (strips, number lines, area models) for a sum or a difference; decomposing a fraction or a mixed number into a sum (in
+  many ways, with three parts, which is NOT one); mixed numbers and fractions greater than 1 (both ways, on a number
+  line, between which wholes); adding and subtracting with like bottom numbers, from 1 and from wholes, missing parts,
+  true equations, two steps; mixed numbers added and subtracted with models and on number lines, with renaming a whole,
+  three addends; breaking apart to make a whole; word problems with fractions and with mixed numbers; recipes, with
+  units Metric (liter, kilogram) and US (cup), each with its own numbers, amounts in simplest form. Sums and differences
+  are not simplified (same bottom number, as the lessons do), and a "mixed number" answer has no fraction greater than 1
+  among its options. Intros use sevenths and ninths only, so no intro sum stands in a question. The slips: adding the
+  bottom numbers, subtracting the wrong way, forgetting the whole made by the parts, renaming slips, one part off.
+  Pictures: `fbar` takes `k3` (a third color) and `x` (crossed parts), `share` takes `shade2` and `cross`, `fline`
+  takes `from` and `back` (hops back); the quiz screen shows answers that are all strips or number lines in one wide
+  column (two in landscape). Seen at 360x640 and 844x390: small strips and fifths area models were too thin (now wide
+  answers, area models in fourths, sixths and eighths); number lines in landscape are small but countable.
+- **Grade 4 Topic 10 "Extend Multiplication Concepts to Fractions" (M9, 17 Dec 2026), 16 chapters, 10.1.1 to
+  10.5.3, none created (the "Also consider" items are 10.1.4, 10.1.5, 10.3.2 and 10.5.3):** one file,
+  `src/math/g4/t10.ts`; `checkT10` in `test/math-g4.test.ts` works every answer out again from the question's numbers
+  and words and from the picture (hops and hop length of number lines; groups, parts and shaded parts of strips and
+  circle models; times turned into the smaller unit). Grade 3 writes a fraction as unit fractions added; Topic 10 is
+  Common Core 4.NF.B.4a-c and 4.MD.A.1-2: the sign × with a whole number and a fraction, a fraction as a multiple of its
+  unit fraction (missing factor, missing unit fraction, the nth multiple), products on number lines, strips and circle
+  models (model to equation, equation to model, which point), k × a/n = (k × a) × 1/n, products below 1, past 1 (mixed
+  numbers) and whole, blanks in every place, true equations, sorting products (greatest, least, less than 1, between 1
+  and 2, equal to a whole, in order); converting units of time, mixed units both ways, adding and subtracting them with
+  renaming; word problems, recipes (Metric liter and kilogram, US cup, each with its own numbers, amounts in simplest
+  form) and equations for stories (n the unknown). Time has no Metric/US versions (the same in both). Intros use
+  sevenths and ninths and write "times" in words; their times use amounts the questions never reach. Each chapter's set
+  1 starts at another place of the seed. "Which product is the greatest?" was a Grade 3 kind for the repeat test: it is
+  "Which fraction product is ...". Pictures: `fline` takes `step` (each hop that many parts); `shares` takes `plain`
+  (no letters under equal groups); picture answers of "Which model shows k × a/n?" are one wide strip with each group
+  in its own color (k ≤ 3): stacked strips were too small at 844x390. Seen at 390x844, 360x640 and 844x390.
+- **Grade 4 Topic 11 "Represent and Interpret Data on Line Plots" (M9, 17 Dec 2026), 6 chapters, 11.1.1 to 11.4.2,
+  none created (11.4.2 has the same title as 11.1.2, the owner's hidden word being "multi-step"):** one file,
+  `src/math/g4/t11.ts`; `checkT11` in `test/math-g4.test.ts` works every answer out again in eighths from the line plot's
+  columns or the data list (and checks a picture made from a list against the list). Grade 2 reads whole-number line
+  plots and Grade 3 Topic 12 reads line plots in halves and fourths; Topic 11 is Common Core 4.MD.B.4: line plots in
+  eighths (marks named in simplest form), lengths and weights; reading them (how many at, more than, between, the most
+  common, the difference of the extremes); multi-step problems (a column's total, two columns, column totals compared,
+  each one cut or grown, how much less than a whole number, the 2 longest, all the X's, a column against the longest,
+  two groups compared); making line plots from lists (X's over a mark, a rubbed-out column, how far apart the marks can
+  be, how many marks, the tallest column, a missing X); a plot made from a list, new data added; critiquing claims
+  ("Yes" or "No, it is ...": "more than" counted with the mark, marks counted for spaces, one of a column, the longest
+  taken for the most common, an X on the wrong mark). Every chapter has units: Metric (meters, kilograms) and US
+  (inches, pounds), each with its own numbers; each chapter and each US version reads the seed with its own stride
+  (skipping a few numbers was not enough: plot retries brought the same numbers back). Amount answers are numbers only;
+  the question names the unit or ends "..., in kilograms?". Introductions use whole numbers from 6 on and no
+  introduction's mixed number may be an answer. Pictures: `flplot` takes eighths (q = 8), `w` (the unit's word, written
+  under the right end of the line so the plot stays narrow) and `of` (weights or lengths). The quiz screen keeps a
+  mixed number on one line (`qz-nb`, every grade): "3 1/4" was split across lines at 360x640. Picture questions with a
+  list have 6 to 8 values. Seen at 390x844, 360x640 and 844x390.
+- **Grade 4 Topic 12 "Understand and Compare Decimals" (M9, 17 Dec 2026), 17 chapters, 12.1.1 to 12.6.2, none
+  created:** one file, `src/math/g4/t12.ts`; `checkT12` in `test/math-g4.test.ts` works every answer out again from the
+  question's numbers and its picture (decimals in hundredths, money in cents, fractions and sums as values; money stories
+  by their sentences). Grade 3 writes fractions as "k/n" and Grade 4 Topic 8 shows tenths as hundredths; money stopped at
+  whole dollars. Topic 12 is Common Core 4.NF.C.5-7 and 4.MD.A.2: decimals for tenths and hundredths from models (one
+  square a whole, cut into 10 strips or 100 small squares; whole squares, a zero in the tenths place, the part not
+  shaded, which model shows a decimal), fractions and mixed numbers with 10 and 100 written as decimals and back;
+  decimal number lines (tenths, hundredths, lines that do not start at a whole, 20 hundredths across a whole, steps of
+  0.02, 0.05, 0.2 and 0.25, the step itself, halfway, how many hundredths apart); fractions placed on decimal lines
+  (60/100 on a line of tenths); comparing with models, place by place, on lines and with money, written with >, < or =
+  (only one true comparison among four, the greatest digit for a box, order of three, between); adding tenths and
+  hundredths (renamed, past 1 as a mixed number, mixed numbers, a painted-part story as a decimal) and which expression
+  has a sum (tenths added as hundredths, one tenth off, the blank in either place); money stories that add and subtract,
+  change, price or amount paid (bills of $5, $10, $20, $100, two bills), price lists (`table` with `money`: prices in
+  cents written $4.05), multi-step money problems. Money is the only unit (dollars and cents), so no chapter has a
+  Metric and US version. Wrong answers are the slips: tenths read as hundredths, the zero left out, the part not shaded,
+  a tick off, counted from the other end, 0.7 taken as less than 0.62, the bottom numbers added, the regrouped dollar
+  forgotten, the smaller digit taken from the larger, a step left out. Introductions write "plus" and "minus" in words
+  and no decimal, fraction or price of a chapter's introduction may be one of its answers. New pictures in
+  `src/render/art-frac.ts`: `dgrid` (decimal models, `labs` A and B for two models compared) and `dline` (a decimal
+  number line in hundredths: `a`, `b`, `by`, `labs`, `pts`, `dot`, `ask`; ticks of wholes and tenths taller, at most
+  20 spaces, kept narrow so its numbers stay readable on a phone). Answers to "who has more" read "Lea, $0.23" so they
+  stay on one line at 360x640. Seen at 390x844, 360x640 and 844x390.
+- **Grade 4 Topic 13 "Measurement: Find Equivalence in Units of Measure" (M9, 17 Dec 2026), 19 chapters, 13.1.1 to
+  13.7.3, none created:** one file, `src/math/g4/t13.ts`; the "Also consider" items are 13.1.2, 13.2.2, 13.3.2, 13.3.3,
+  13.4.3 and 13.5.4. `checkT13` in `test/math-g4.test.ts` works every answer out again in both systems from its own
+  table of unit sizes (amounts such as "4 feet 7 inches" read back into inches), the conversion table, the rectangle's
+  label or its own list of things and their estimates. Grade 2 chooses inches, feet, yards, centimeters or meters;
+  Grade 3 Topic 14 converts 2 to 9 whole liters or kilograms and estimates with its own things; Topic 13 goes further
+  (Common Core 4.MD.A.1-3): every unit of each system (km, m, cm, mm; L, mL; kg, g; mi, yd, ft, in.; gal, qt, pt, c,
+  fl oz; T, lb, oz), bigger units into smaller ones (liters and kilograms from 10), mixed amounts both ways, back into
+  the bigger unit, how many more to make a bigger unit, two steps (km to cm, mi to in.), the greatest or least of four
+  amounts written in different units, which comparison is true, differences; conversion tables (a missing number on
+  either side, past the table, the rule as "× 12" against "+ 11", "× 10" and "÷ 12", a mixed amount, rows that skip, a
+  wrong number); the right unit (of the right kind, the one an estimate's number fits, the best estimate, which thing
+  an amount fits; units too close to judge, such as pints and quarts, are never offered together); missing sides of
+  rectangles from an area (÷ a 1-digit side, areas to 2,250) or a perimeter, a square's side, area to perimeter and
+  perimeter to area, stories with borders and a rectangle of the same area; multi-step stories in one unit; fractions
+  of a unit (3/4 of a meter in centimeters, equal pieces, mixed numbers added and subtracted with renaming, compared
+  with a smaller unit, recipes); conversions in stories (adding and subtracting mixed amounts with regrouping, glasses
+  filled, what is left, who ran farther, equal pieces). **Metric and US:** every chapter has both versions; a chapter
+  whose title names one system ("customary" or "metric") keeps its title, and its other version practices the same
+  skill in the other system, as Grade 2's twin chapters do (13.1.1 Metric converts km, m, cm and mm; 13.4.1 US
+  converts mi, yd, ft and in.). No new picture kind: `table` (comma form, upright) and `peri`; no screenshots needed.
+  Fractions in the questions are in simplest form; sums and differences of mixed numbers keep their bottom number.
+- **Grade 4 Topic 14 "Algebra: Generate and Analyze Patterns" (M9, 17 Dec 2026), 10 chapters, 14.1.1 to 14.4.1**
+  (owner's list, 4 lessons; "also consider" items made chapters 14.1.2, 14.1.3, 14.2.2, 14.3.2-14.3.4). Grades 2 and 3
+  continue counting patterns within 1,000 and fill add and subtract In/Out tables; Grade 4 Topic 5 fills "divide by 1
+  digit" tables; no grade below makes shape patterns. Topic 14 goes further (Common Core 4.OA.C.5, with 4.NBT.B.4-6):
+  number patterns to ten thousands from a rule (the blank next, in the middle or first, the 8th to 12th number);
+  features the rule does not say, as one-line statements ("It goes up 15 each time.", "They go odd, even, odd, even.",
+  "Ones digits: 5, 0, 5, 0, …", "All are multiples of 5.", the nth number, a number in the pattern), "which is true" and
+  "which is NOT true", for a pattern shown and for a rule only, and which number will be in the pattern; × and ÷ tables
+  (× 1 and 2 digits, ÷ 10, 100, tens, 25 and 50; an Out, an In, the rule); tables with all four operations (an Out, an
+  In, the one rule that fits every column when the first column also fits a trap rule, the wrong Out); repeating shape
+  patterns with cores of 2 to 4 shapes (the next, the 13th to 120th by dividing by the core's length, how many of one
+  shape in the first N), making a pattern (the right row, the core, how many of a shape, a whole number of cores),
+  shapes that turn by quarter turns and shape and color on cores of their own, gaps to complete (one, first, two in
+  order); growing tile patterns (Step 4, Step 8-15, Step 20-60, how many more from one step to another, which step has
+  N squares). No units. New picture kind `prow` (`src/render/art-pat.ts`): a row of shapes, numbers or red question
+  boxes with places under them and "…", wrapping (`per`); answers are its shape pictures (`flat`) or short rows; `io`
+  gained op "×" (commas, "multiply by ___"). Seen at 390x844, 360x640 and 844x390: statement answers kept to one line
+  and the 14.1.2 pattern written in the question (two-line answers were cut sideways), core answers drawn, not listed.
+- **Grade 4 Topic 15 "Geometric Measurement: Understand Concepts of Angles and Angle Measurement" (M9, 17 Dec 2026),
+  12 chapters, 15.1.1 to 15.6.1** (owner's list, 6 lessons, none created). `checkT15` in `test/math-g4.test.ts` works
+  every answer out again from the question and the picture (points on the figure, the fan's ray directions and labels,
+  the protractor's rays, marks and points, the circle's parts). Grade 3 Topic 17 already names points, lines, rays,
+  segments and angles, sorts acute, right, obtuse and straight angles (degrees in fives, clock hands on the hour) and
+  finds 1/n or k/n of a turn with n to 12. Topic 15 goes further (Common Core 4.G.A.1, 4.MD.C.5-7): other names for one
+  line or ray, how many segments, rays and angles points or rays make, the largest angle by its letters; kinds from three
+  letters, from a straight angle or a full turn split into parts, clock hands at :20, :30 and :40, true sentences about
+  angles; k/360, simplest form, minutes as 60ths; measures from fractions (n to 90), the minute hand, compared or left
+  over; unit angles (counted on circles of 12 to 24 parts, the hard ones by the parts not shaded), how many in an angle,
+  a circle dial read from 0 or between two rays; estimates against 45°, 90°, 135° and 180°; both protractor scales (a
+  ray on 0 at the right or the left, neither on 0, three named rays), drawing (the point from the red ray, the next step,
+  the wrong scale, a first ray not on 0); adjacent angles (a whole, a straight line, a right angle, a full turn), word
+  problems and equations with x. **Metric and US:** only 15.6.1 "Choose the appropriate measuring tool" has units
+  (centimeter ruler, meter stick, kilograms, milliliters, Celsius; inch ruler, yardstick, pounds, cups, Fahrenheit); the
+  angle chapters use degrees only. New picture kinds in `src/render/art-lines.ts`: `prot` (a half protractor with two
+  scales, written every 20° so the numbers stay large on a 360x640 phone, long marks every 10° and short ones every 5°;
+  `full`: a circle dial written every 30°; numbers with a light halo over the rays) and `afan` (rays from one vertex,
+  each angle's measure, x or a red question mark; `full` for a full turn). Seen at 390x844, 360x640 and 844x390:
+  labels every 10° ran together, a 36-part circle was too dense to count and 4-line questions shrank the pictures, so
+  the questions were shortened ("How many degrees is the ? angle?") and improper fraction distractors removed.
+- **Grade 4 Topic 16 "Lines, Angles, and Shapes" (M9, 17 Dec 2026), 14 chapters, 16.1.1 to 16.6.2** (owner's list,
+  6 lessons, none created). `checkT16` in `test/math-g4.test.ts` works every answer out again from the question and the
+  picture (grid points: parallel by cross product 0, perpendicular by dot product 0, angle kinds and side lengths from the
+  corners, lines of symmetry by reflecting the shape's edges over every line through its center). Grade 3 Topic 15
+  already sorts quadrilaterals (parallelogram, rectangle, rhombus, square, trapezoid) on the grid; Topic 16 goes further
+  (Common Core 4.G.A.1-3): parallel, perpendicular and intersecting lines and segments on a dot grid (pairs counted,
+  deduced from sentences about which lines are parallel or perpendicular), triangles by angles and by sides (lengths written; the third side from the
+  perimeter), both words at once, every name that fits a quadrilateral, sides, angles and parallel pairs, lines of symmetry
+  (which dashed line is one, how many, which half finishes a shape), and critique reasoning (what is wrong with a claim,
+  what a shape must be, same perimeter with different areas and the reverse, doubled sides). An equilateral triangle is
+  never offered as the wrong answer for "isosceles". **Metric and US:** only 16.2.2 (cm / in.) and 16.6.2 (meters /
+  feet). New picture marks: `lines` gains `grid` (a 180-high dot grid, lines run to the card's edges) and `rts` (more
+  right-angle marks); a geo shape gains `names` (letters outside its corners) and `axes` (red dashed lines with a white
+  halo); Grade 3's `PG15` and `KITE15` are exported for the quadrilaterals (Grade 3 output unchanged). Seen at 390x844,
+  360x640 and 844x390: lines, letters and dashed axes are clear; the side lengths in 16.2.2's option triangles are small
+  but readable. The rules check found two Grade 3 question texts again, reworded ("Which name is wrong for this
+  quadrilateral?", "Of the 4 angles of this quadrilateral, how many are right angles?"); numbers of 4 or more digits in
+  16.6.2 now get commas.
+- **Grade 4 Topic 17 "Step-Up to Grade 5" (M9, 17 Dec 2026), 16 chapters, 17.1.1 to 17.10.1** (owner's list, 10
+  lessons, none created). One file, `src/math/g4/t17.ts`; `checkT17` in `test/math-g4.test.ts` works every answer out
+  again from the question's decimals, fractions and words and from the picture (decimal squares: blue, orange and
+  crossed-out parts; strips: the two fractions and both renamed in the least common parts; wholes cut into unit
+  fractions; the cubes of a box). Grade 4 Topic 12 stops at hundredths and Topics 8-10 add only like fractions and
+  multiply k × a/n; Topic 17 starts Grade 5 (Common Core 5.NBT.A.3, 5.NBT.B.7, 5.NF.A.1-2, 5.NF.B.4a, 5.NF.B.7b-c,
+  5.MD.C.3-5): decimals to thousandths in standard, expanded (also digit × place) and word form, the value of a digit;
+  equivalent decimals (zeros at the end, "NOT equal", thousandths in a blank, a claim that 0.50 > 0.5); comparing and
+  ordering to thousandths (the longer decimal is not always greater, the greatest digit for a box, between); adding and
+  subtracting with decimal squares (orange added parts, crossed-out parts, past a whole, from whole numbers, model A −
+  B) and with the points lined up (missing addend, two steps left to right); estimating a whole number times a decimal
+  (nearest whole and nearest ten, prices, greater or less than the estimate and why, two items); the least common
+  denominator of two or three fractions, renaming with it, which pair has a given one; adding and subtracting unlike
+  fractions with strips (the last strip in the least common parts; sums past 1; 1 r/m minus a fraction; how many parts
+  to cross out), then without models in simplest form (mixed numbers, renaming a whole, stories); a fraction of a whole
+  number (a/b × q, mixed-number products, stories, a missing factor); a whole number divided by a unit fraction (area
+  models of wholes cut into parts, one whole, stories, a missing dividend, checking by multiplying); volume of boxes.
+  **Metric and US:** only 17.10.1 (centimeters and cubic centimeters / inches and cubic inches, each with its own
+  numbers). Strip-model sums are written in the common parts (not simplified), the other fraction answers in simplest
+  form. Introductions write the operations in words. New picture marks: `dgrid` takes `k2` (the next parts in orange)
+  and `x` (the last shaded parts crossed out); cubes use Grade 1's `build`. Seen at 390x844, 360x640 and 844x390:
+  picture answers made of strips or of several wholes were too small in landscape, so 17.7.1 asks how many parts to
+  cross out and 17.9.1 shows one whole instead. `tools/math/dev/probe.ts` no longer reads "+ 0.1" as a zero term.
+- **Grade 4 end-of-grade checks (owner, 17 Dec 2026: "Run grade checks"):** Grade 4 is complete (Topics 1-17).
+  `MATH_ALL=1` unit tests: 33 files, 244 tests passed, rules log empty. Browser checks: 35 of 35 passed after one change
+  to `tools/browser/screens.mjs`: the "quizzes-low" screen (the grade below a 10-year-old's Grade 5) waited for "Coming
+  soon", which no grade shows now that Grade 4 has chapters; it now waits for the Grade 4 page and its Topics. Grade 4
+  stays on `claude/math-M9` until the owner asks for the merge.
+- **The next session:** the owner says what comes next (the Grade 4 merge, Grade 5, or the Metric and US conversion of
+  the older Topics); `docs/prompts/MathMode_M9_G4.md` holds every working rule and technical note, and a Grade 5 card is
+  written from it when Grade 5 starts.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

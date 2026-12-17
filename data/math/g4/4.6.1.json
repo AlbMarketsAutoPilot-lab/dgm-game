@@ -1,0 +1,154 @@
+{
+  "id": "g4-4.6.1",
+  "number": "4.6.1",
+  "name": "Multiply 2-digit numbers by 2-digit numbers using partial products",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial products",
+      "text": "Write one factor below the other. Multiply each place of the bottom factor by each place of the top factor: ones by ones, ones by tens, tens by ones and tens by tens. These four partial products add up to the product. The tens of the bottom factor make tens, so their partial products end in 0. Write every zero."
+    },
+    {
+      "heading": "Example",
+      "text": "98 × 97: 7 × 8 = 56, 7 × 90 = 630, 90 × 8 = 720, 90 × 90 = 8,100; the sum is 9,506."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use partial products to find 29 × 12.",
+          "answer": "348",
+          "wrong": [
+            {
+              "option": "218",
+              "text": "Only two parts were added: 40 and 90 are missing. 2 × 9 = 18, 2 × 20 = 40, 10 × 9 = 90, 10 × 20 = 200; 18 + 40 + 90 + 200 = 348."
+            },
+            {
+              "option": "358",
+              "text": "That is 10 too much. 2 × 9 = 18, 2 × 20 = 40, 10 × 9 = 90, 10 × 20 = 200; 18 + 40 + 90 + 200 = 348."
+            },
+            {
+              "option": "368",
+              "text": "That is 20 too much. 2 × 9 = 18, 2 × 20 = 40, 10 × 9 = 90, 10 × 20 = 200; 18 + 40 + 90 + 200 = 348."
+            }
+          ],
+          "right": "348. 2 × 9 = 18, 2 × 20 = 40, 10 × 9 = 90, 10 × 20 = 200; 18 + 40 + 90 + 200 = 348.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which partial products give 53 × 88?",
+          "answer": "24 + 400 + 240 + 4,000",
+          "wrong": [
+            {
+              "option": "24 + 4,000",
+              "text": "Only two partial products: all four are needed. 8 × 3 = 24, 8 × 50 = 400, 80 × 3 = 240, 80 × 50 = 4,000; 24 + 400 + 240 + 4,000 = 4,664."
+            },
+            {
+              "option": "24 + 40 + 24 + 400",
+              "text": "The zeros were lost: 8 × 50 = 400. 8 × 3 = 24, 8 × 50 = 400, 80 × 3 = 240, 80 × 50 = 4,000; 24 + 400 + 240 + 4,000 = 4,664."
+            },
+            {
+              "option": "24 + 400 + 24 + 400",
+              "text": "The tens row lost its zeros: 80 × 3 = 240. 8 × 3 = 24, 8 × 50 = 400, 80 × 3 = 240, 80 × 50 = 4,000; 24 + 400 + 240 + 4,000 = 4,664."
+            }
+          ],
+          "right": "24 + 400 + 240 + 4,000. 8 × 3 = 24, 8 × 50 = 400, 80 × 3 = 240, 80 × 50 = 4,000; 24 + 400 + 240 + 4,000 = 4,664."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "87 × 33 = 21 + 240 + ___ + 2,400. What number goes in the blank?",
+          "answer": "210",
+          "wrong": [
+            {
+              "option": "2,100",
+              "text": "That is one zero too many. 3 × 7 = 21, 3 × 80 = 240, 30 × 7 = 210, 30 × 80 = 2,400; 21 + 240 + 210 + 2,400 = 2,871."
+            },
+            {
+              "option": "220",
+              "text": "That is 10 too much. 3 × 7 = 21, 3 × 80 = 240, 30 × 7 = 210, 30 × 80 = 2,400; 21 + 240 + 210 + 2,400 = 2,871."
+            },
+            {
+              "option": "230",
+              "text": "That is 20 too much. 3 × 7 = 21, 3 × 80 = 240, 30 × 7 = 210, 30 × 80 = 2,400; 21 + 240 + 210 + 2,400 = 2,871."
+            }
+          ],
+          "right": "210. 3 × 7 = 21, 3 × 80 = 240, 30 × 7 = 210, 30 × 80 = 2,400; 21 + 240 + 210 + 2,400 = 2,871.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use partial products to find 82 × 65.",
+          "answer": "5,330",
+          "wrong": [
+            {
+              "option": "5,340",
+              "text": "That is 10 too much. 5 × 2 = 10, 5 × 80 = 400, 60 × 2 = 120, 60 × 80 = 4,800; 10 + 400 + 120 + 4,800 = 5,330."
+            },
+            {
+              "option": "5,350",
+              "text": "That is 20 too much. 5 × 2 = 10, 5 × 80 = 400, 60 × 2 = 120, 60 × 80 = 4,800; 10 + 400 + 120 + 4,800 = 5,330."
+            },
+            {
+              "option": "5,360",
+              "text": "That is 30 too much. 5 × 2 = 10, 5 × 80 = 400, 60 × 2 = 120, 60 × 80 = 4,800; 10 + 400 + 120 + 4,800 = 5,330."
+            }
+          ],
+          "right": "5,330. 5 × 2 = 10, 5 × 80 = 400, 60 × 2 = 120, 60 × 80 = 4,800; 10 + 400 + 120 + 4,800 = 5,330.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three partial products of 98 × 61 are 8, 90 and 480. What is the missing partial product?",
+          "answer": "5,400",
+          "wrong": [
+            {
+              "option": "540",
+              "text": "Tens times tens are hundreds: 60 × 90 = 5,400. 1 × 8 = 8, 1 × 90 = 90, 60 × 8 = 480, 60 × 90 = 5,400; 8 + 90 + 480 + 5,400 = 5,978."
+            },
+            {
+              "option": "5,300",
+              "text": "That is 100 too little. 1 × 8 = 8, 1 × 90 = 90, 60 × 8 = 480, 60 × 90 = 5,400; 8 + 90 + 480 + 5,400 = 5,978."
+            },
+            {
+              "option": "5,978",
+              "text": "That is the whole product. 1 × 8 = 8, 1 × 90 = 90, 60 × 8 = 480, 60 × 90 = 5,400; 8 + 90 + 480 + 5,400 = 5,978."
+            }
+          ],
+          "right": "5,400. 1 × 8 = 8, 1 × 90 = 90, 60 × 8 = 480, 60 × 90 = 5,400; 8 + 90 + 480 + 5,400 = 5,978.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao found 64 × 58 with the partial products 32 + 480 + 20 + 300 = 832. What is the right product?",
+          "answer": "3,712",
+          "wrong": [
+            {
+              "option": "832",
+              "text": "That is Tao's answer: the tens row lost its zeros. 8 × 4 = 32, 8 × 60 = 480, 50 × 4 = 200, 50 × 60 = 3,000; 32 + 480 + 200 + 3,000 = 3,712."
+            },
+            {
+              "option": "3,032",
+              "text": "Only two parts were added: 480 and 200 are missing. 8 × 4 = 32, 8 × 60 = 480, 50 × 4 = 200, 50 × 60 = 3,000; 32 + 480 + 200 + 3,000 = 3,712."
+            },
+            {
+              "option": "3,512",
+              "text": "The part 4 × 50 = 200 was left out. 8 × 4 = 32, 8 × 60 = 480, 50 × 4 = 200, 50 × 60 = 3,000; 32 + 480 + 200 + 3,000 = 3,712."
+            }
+          ],
+          "right": "3,712. 8 × 4 = 32, 8 × 60 = 480, 50 × 4 = 200, 50 × 60 = 3,000; 32 + 480 + 200 + 3,000 = 3,712.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

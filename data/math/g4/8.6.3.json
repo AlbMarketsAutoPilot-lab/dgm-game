@@ -1,0 +1,443 @@
+{
+  "id": "g4-8.6.3",
+  "number": "8.6.3",
+  "name": "Compare fractions using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare with models",
+      "text": "Models that are the same size compare fractions: bars of the same length, circles of the same size, or squares of the same size. Shade each fraction; the greater shaded part shows the greater fraction. A bar cut into 14 parts with 5 shaded is shorter than a bar cut into 7 parts with 3 shaded: 5/14 < 3/7. To say how much more, make the parts the same: 3/7 = 6/14, and 6 − 5 = 1, so 1 fourteenth more. More parts in the same whole make each part smaller, so a greater bottom number does not mean a greater fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "Bars of 7 and 11 parts: 4/7 is longer than 5/11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bars show 1/8 and 5/6. Which comparison is true?",
+          "answer": "1/8 < 5/6",
+          "wrong": [
+            {
+              "option": "1/8 > 5/6",
+              "text": "1/8 is less than 5/6, not greater. The bars are the same size; the longer shaded part shows the greater fraction: 1/8 < 5/6."
+            },
+            {
+              "option": "1/8 = 5/6",
+              "text": "1/8 and 5/6 are not the same size. The bars are the same size; the longer shaded part shows the greater fraction: 1/8 < 5/6."
+            },
+            {
+              "option": "5/6 < 1/8",
+              "text": "That says 5/6 is less, but 5/6 is greater. The bars are the same size; the longer shaded part shows the greater fraction: 1/8 < 5/6."
+            }
+          ],
+          "right": "1/8 < 5/6. The bars are the same size; the longer shaded part shows the greater fraction: 1/8 < 5/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 1
+              },
+              {
+                "n": 6,
+                "k": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The circles are the same size and show 2/8 and 4/6. Which comparison is true?",
+          "answer": "2/8 < 4/6",
+          "wrong": [
+            {
+              "option": "2/8 > 4/6",
+              "text": "2/8 is less than 4/6, not greater. The greater shaded part shows the greater fraction: 2/8 < 4/6."
+            },
+            {
+              "option": "2/8 = 4/6",
+              "text": "2/8 and 4/6 are not the same size. The greater shaded part shows the greater fraction: 2/8 < 4/6."
+            },
+            {
+              "option": "4/6 < 2/8",
+              "text": "That says 4/6 is less, but 4/6 is greater. The greater shaded part shows the greater fraction: 2/8 < 4/6."
+            }
+          ],
+          "right": "2/8 < 4/6. The greater shaded part shows the greater fraction: 2/8 < 4/6.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -45
+                  ],
+                  [
+                    -45,
+                    0
+                  ],
+                  [
+                    0,
+                    45
+                  ],
+                  [
+                    45,
+                    90
+                  ],
+                  [
+                    90,
+                    135
+                  ],
+                  [
+                    135,
+                    180
+                  ],
+                  [
+                    180,
+                    225
+                  ],
+                  [
+                    225,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1
+                ],
+                "c": 0
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -30
+                  ],
+                  [
+                    -30,
+                    30
+                  ],
+                  [
+                    30,
+                    90
+                  ],
+                  [
+                    90,
+                    150
+                  ],
+                  [
+                    150,
+                    210
+                  ],
+                  [
+                    210,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Models A and B are the same size. A shows 3/4 and B shows 1/3. Which comparison is true?",
+          "answer": "3/4 > 1/3",
+          "wrong": [
+            {
+              "option": "3/4 < 1/3",
+              "text": "3/4 is greater than 1/3, not less. With 12 as the bottom number: 3/4 = 9/12 and 1/3 = 4/12. 3/4 > 1/3."
+            },
+            {
+              "option": "3/4 = 1/3",
+              "text": "3/4 and 1/3 are not the same size. With 12 as the bottom number: 3/4 = 9/12 and 1/3 = 4/12. 3/4 > 1/3."
+            },
+            {
+              "option": "1/3 > 3/4",
+              "text": "That says 1/3 is greater, but 1/3 is less. With 12 as the bottom number: 3/4 = 9/12 and 1/3 = 4/12. 3/4 > 1/3."
+            }
+          ],
+          "right": "3/4 > 1/3. With 12 as the bottom number: 3/4 = 9/12 and 1/3 = 4/12. 3/4 > 1/3.",
+          "pic": {
+            "kind": "shares",
+            "items": [
+              {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1.5,
+                      0
+                    ],
+                    [
+                      1.5,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      1.5,
+                      0
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      4
+                    ],
+                    [
+                      1.5,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4.5,
+                      0
+                    ],
+                    [
+                      4.5,
+                      4
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ],
+                  [
+                    [
+                      4.5,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      4.5,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "shape": "rect",
+                "w": 6,
+                "h": 4,
+                "parts": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      1.3333333333333333
+                    ],
+                    [
+                      0,
+                      1.3333333333333333
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1.3333333333333333
+                    ],
+                    [
+                      6,
+                      1.3333333333333333
+                    ],
+                    [
+                      6,
+                      2.6666666666666665
+                    ],
+                    [
+                      0,
+                      2.6666666666666665
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2.6666666666666665
+                    ],
+                    [
+                      6,
+                      2.6666666666666665
+                    ],
+                    [
+                      6,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ]
+                ],
+                "shade": [
+                  0
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bars show 4/6 and 1/3. How many sixths more is the greater fraction?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. 1/3 = 2/6, and 4 − 2 = 2."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too little. 1/3 = 2/6, and 4 − 2 = 2."
+            },
+            {
+              "option": "3",
+              "text": "Make the parts the same size before you subtract the top numbers. 1/3 = 2/6, and 4 − 2 = 2."
+            }
+          ],
+          "right": "2. 1/3 = 2/6, and 4 − 2 = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 4
+              },
+              {
+                "n": 3,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The bars show 1/4, 3/5 and 3/10. Which list goes from least to greatest?",
+          "answer": "1/4, 3/10, 3/5",
+          "wrong": [
+            {
+              "option": "3/5, 3/10, 1/4",
+              "text": "That goes from greatest to least. 1/4 = 5/20; 3/10 = 6/20; 3/5 = 12/20. So: 1/4 < 3/10 < 3/5."
+            },
+            {
+              "option": "1/4, 3/5, 3/10",
+              "text": "That orders the bottom numbers, not the sizes. 1/4 = 5/20; 3/10 = 6/20; 3/5 = 12/20. So: 1/4 < 3/10 < 3/5."
+            },
+            {
+              "option": "3/10, 1/4, 3/5",
+              "text": "1/4 is less than 3/10, so it comes first. 1/4 = 5/20; 3/10 = 6/20; 3/5 = 12/20. So: 1/4 < 3/10 < 3/5."
+            }
+          ],
+          "right": "1/4, 3/10, 3/5. 1/4 = 5/20; 3/10 = 6/20; 3/5 = 12/20. So: 1/4 < 3/10 < 3/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 1
+              },
+              {
+                "n": 5,
+                "k": 3
+              },
+              {
+                "n": 10,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says 2/8 > 2/3 because 8 > 3. Use the bars: is Mei right?",
+          "answer": "No: 2/8 < 2/3",
+          "wrong": [
+            {
+              "option": "Yes: 2/8 > 2/3",
+              "text": "The bar for 2/8 has the shorter shaded part. With 24 as the bottom number: 2/8 = 6/24 and 2/3 = 16/24. A greater bottom number means smaller parts, so it does not make a greater fraction."
+            },
+            {
+              "option": "Yes: more parts make a greater fraction",
+              "text": "More parts in the same whole make each part smaller. With 24 as the bottom number: 2/8 = 6/24 and 2/3 = 16/24. A greater bottom number means smaller parts, so it does not make a greater fraction."
+            },
+            {
+              "option": "No: 2/8 = 2/3",
+              "text": "The shaded parts are not the same length. With 24 as the bottom number: 2/8 = 6/24 and 2/3 = 16/24. A greater bottom number means smaller parts, so it does not make a greater fraction."
+            }
+          ],
+          "right": "No: 2/8 < 2/3. With 24 as the bottom number: 2/8 = 6/24 and 2/3 = 16/24. A greater bottom number means smaller parts, so it does not make a greater fraction.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 2
+              },
+              {
+                "n": 3,
+                "k": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

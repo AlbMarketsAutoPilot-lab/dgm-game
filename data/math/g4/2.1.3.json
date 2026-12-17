@@ -1,0 +1,154 @@
+{
+  "id": "g4-2.1.3",
+  "number": "2.1.3",
+  "name": "Add and subtract whole numbers up to three digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Mental math to three digits",
+      "text": "To add a number close to a hundred, add the hundred, then take the extra away. To subtract it, subtract the hundred, then add the extra back, because you took away too much. Adding the same amount to both numbers of a subtraction keeps the difference. When n is the start, add back what was taken away; when n is the part taken away, subtract. In a sum with a number taken away, look for two numbers that are close and find their difference first."
+    },
+    {
+      "heading": "Example",
+      "text": "Seven hundred fifty-six plus four hundred ninety-seven: add 500 to get 1,256, then take 3 away: 1,253. Eight hundred twenty-one minus three hundred ninety-six: take 400 to get 421, then add 4 back: 425."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 574 + 699 mentally.",
+          "answer": "1,273",
+          "wrong": [
+            {
+              "option": "1,173",
+              "text": "That is 100 too little. 699 is 1 less than 700: 574 + 700 = 1,274, then take 1 away: 1,273."
+            },
+            {
+              "option": "1,272",
+              "text": "That is 1 too little. 699 is 1 less than 700: 574 + 700 = 1,274, then take 1 away: 1,273."
+            },
+            {
+              "option": "1,271",
+              "text": "That is 2 too little. 699 is 1 less than 700: 574 + 700 = 1,274, then take 1 away: 1,273."
+            }
+          ],
+          "right": "1,273. 699 is 1 less than 700: 574 + 700 = 1,274, then take 1 away: 1,273.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 798 − 696 mentally.",
+          "answer": "102",
+          "wrong": [
+            {
+              "option": "112",
+              "text": "That is 10 too much. 696 is 4 less than 700: 798 − 700 = 98; that took away 4 too many, so add 4 back: 102."
+            },
+            {
+              "option": "103",
+              "text": "That is 1 too much. 696 is 4 less than 700: 798 − 700 = 98; that took away 4 too many, so add 4 back: 102."
+            },
+            {
+              "option": "104",
+              "text": "That is 2 too much. 696 is 4 less than 700: 798 − 700 = 98; that took away 4 too many, so add 4 back: 102."
+            }
+          ],
+          "right": "102. 696 is 4 less than 700: 798 − 700 = 98; that took away 4 too many, so add 4 back: 102.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "n − 322 = 239. What is n?",
+          "answer": "561",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "That subtracts; n is the whole, so add. n is the number you start with: add back what was taken away, 239 + 322 = 561. Check: 561 − 322 = 239."
+            },
+            {
+              "option": "661",
+              "text": "The tens make less than 10, so no 1 is carried into the hundreds. n is the number you start with: add back what was taken away, 239 + 322 = 561. Check: 561 − 322 = 239."
+            },
+            {
+              "option": "562",
+              "text": "That is 1 too much. n is the number you start with: add back what was taken away, 239 + 322 = 561. Check: 561 − 322 = 239."
+            }
+          ],
+          "right": "561. n is the number you start with: add back what was taken away, 239 + 322 = 561. Check: 561 − 322 = 239.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "540 − n = 160. What is n?",
+          "answer": "380",
+          "wrong": [
+            {
+              "option": "370",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. n is the part taken away: 540 − 160 = 380. Check: 540 − 380 = 160."
+            },
+            {
+              "option": "700",
+              "text": "That adds; n is a part of 540, so subtract. n is the part taken away: 540 − 160 = 380. Check: 540 − 380 = 160."
+            },
+            {
+              "option": "420",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. n is the part taken away: 540 − 160 = 380. Check: 540 − 380 = 160."
+            }
+          ],
+          "right": "380. n is the part taken away: 540 − 160 = 380. Check: 540 − 380 = 160.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the same value as 457 − 296?",
+          "answer": "461 − 300",
+          "wrong": [
+            {
+              "option": "453 − 300",
+              "text": "453 − 300 = 153: add 4 to both numbers, not 4 to one and 4 less to the other. Adding 4 to both numbers keeps the difference: 461 − 300 = 161, the same as 457 − 296."
+            },
+            {
+              "option": "457 − 300 − 4",
+              "text": "That takes away 4 more, so it is 153. Adding 4 to both numbers keeps the difference: 461 − 300 = 161, the same as 457 − 296."
+            },
+            {
+              "option": "457 − 300",
+              "text": "457 − 300 = 157: that takes away 4 too many. Adding 4 to both numbers keeps the difference: 461 − 300 = 161, the same as 457 − 296."
+            }
+          ],
+          "right": "461 − 300. Adding 4 to both numbers keeps the difference: 461 − 300 = 161, the same as 457 − 296."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find 138 + 645 − 640 mentally.",
+          "answer": "143",
+          "wrong": [
+            {
+              "option": "133",
+              "text": "645 is more than 640, so the answer is 5 more than 138, not less. 645 − 640 is only 5, so add 5: 138 + 5 = 143."
+            },
+            {
+              "option": "783",
+              "text": "That leaves out the 640 taken away. 645 − 640 is only 5, so add 5: 138 + 5 = 143."
+            },
+            {
+              "option": "148",
+              "text": "645 and 640 are 5 apart, not 10. 645 − 640 is only 5, so add 5: 138 + 5 = 143."
+            }
+          ],
+          "right": "143. 645 − 640 is only 5, so add 5: 138 + 5 = 143.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

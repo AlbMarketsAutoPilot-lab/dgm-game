@@ -1,0 +1,292 @@
+{
+  "id": "g4-6.3.1",
+  "number": "6.3.1",
+  "name": "Use strip diagrams to represent and solve multi-step word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Strip diagrams: multi-step",
+      "text": "Draw one box for the smaller amount and the same size of box, that many times, for the amount that is times as many. All the boxes together are the total; the boxes that one row has more are the difference. If you know the total, divide it by the number of boxes in all to find one box. If you know the difference, divide it by the number of boxes in the difference."
+    },
+    {
+      "heading": "Example",
+      "text": "Mia has 1 box and Leo has 9 boxes; together 10 boxes are 1,110, so one box is 111."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam collected 96 beads. Mei collected 5 times as many beads. How many beads did they collect in all?",
+          "answer": "576",
+          "wrong": [
+            {
+              "option": "480",
+              "text": "480 is Mei only; add Sam's box. Sam is 1 box and Mei is 5 boxes: 6 boxes of 96. 6 × 96 = 576."
+            },
+            {
+              "option": "101",
+              "text": "\"5 times as many\" means 5 boxes of 96, not 96 + 5. Sam is 1 box and Mei is 5 boxes: 6 boxes of 96. 6 × 96 = 576."
+            },
+            {
+              "option": "672",
+              "text": "That is 96 too much. Sam is 1 box and Mei is 5 boxes: 6 boxes of 96. 6 × 96 = 576."
+            }
+          ],
+          "right": "576. Sam is 1 box and Mei is 5 boxes: 6 boxes of 96. 6 × 96 = 576.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Sam",
+                "segs": [
+                  {
+                    "v": 96
+                  }
+                ]
+              },
+              {
+                "name": "Mei",
+                "segs": [
+                  {
+                    "v": 96,
+                    "n": 5
+                  }
+                ]
+              }
+            ],
+            "whole": "?"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao collected 98 postcards. Sam collected 4 times as many postcards. How many more postcards did Sam collect than Tao?",
+          "answer": "294",
+          "wrong": [
+            {
+              "option": "196",
+              "text": "That is 98 too little. Sam has 3 more boxes than Tao: 3 × 98 = 294."
+            },
+            {
+              "option": "98",
+              "text": "That is 196 too little. Sam has 3 more boxes than Tao: 3 × 98 = 294."
+            },
+            {
+              "option": "0",
+              "text": "That is 294 too little. Sam has 3 more boxes than Tao: 3 × 98 = 294."
+            }
+          ],
+          "right": "294. Sam has 3 more boxes than Tao: 3 × 98 = 294.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Tao",
+                "segs": [
+                  {
+                    "v": 98
+                  }
+                ]
+              },
+              {
+                "name": "Sam",
+                "segs": [
+                  {
+                    "v": 98,
+                    "n": 4
+                  }
+                ]
+              }
+            ],
+            "diff": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The strip diagram shows how many shells Ana and Mei collected. Which equation finds n, the number of shells in all?",
+          "answer": "n = 37 + (3 × 37)",
+          "wrong": [
+            {
+              "option": "n = 3 × 37",
+              "text": "That is Mei's row only. Ana has 37 and Mei has 3 × 37; add them: n = 37 + (3 × 37)."
+            },
+            {
+              "option": "n = 37 + 3",
+              "text": "Mei's row is 3 boxes of 37, not 3. Ana has 37 and Mei has 3 × 37; add them: n = 37 + (3 × 37)."
+            },
+            {
+              "option": "n = (3 × 37) − 37",
+              "text": "That is the difference, not the total. Ana has 37 and Mei has 3 × 37; add them: n = 37 + (3 × 37)."
+            }
+          ],
+          "right": "n = 37 + (3 × 37). Ana has 37 and Mei has 3 × 37; add them: n = 37 + (3 × 37).",
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Ana",
+                "segs": [
+                  {
+                    "v": 37
+                  }
+                ]
+              },
+              {
+                "name": "Mei",
+                "segs": [
+                  {
+                    "v": 37,
+                    "n": 3
+                  }
+                ]
+              }
+            ],
+            "whole": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana collected 146 shells. Mei collected 4 times as many shells. How many shells did they collect in all?",
+          "answer": "730",
+          "wrong": [
+            {
+              "option": "584",
+              "text": "584 is Mei only; add Ana's box. Ana is 1 box and Mei is 4 boxes: 5 boxes of 146. 5 × 146 = 730."
+            },
+            {
+              "option": "150",
+              "text": "\"4 times as many\" means 4 boxes of 146, not 146 + 4. Ana is 1 box and Mei is 4 boxes: 5 boxes of 146. 5 × 146 = 730."
+            },
+            {
+              "option": "876",
+              "text": "That is 146 too much. Ana is 1 box and Mei is 4 boxes: 5 boxes of 146. 5 × 146 = 730."
+            }
+          ],
+          "right": "730. Ana is 1 box and Mei is 4 boxes: 5 boxes of 146. 5 × 146 = 730.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Ana",
+                "segs": [
+                  {
+                    "v": 146
+                  }
+                ]
+              },
+              {
+                "name": "Mei",
+                "segs": [
+                  {
+                    "v": 146,
+                    "n": 4
+                  }
+                ]
+              }
+            ],
+            "whole": "?"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao and Mei collected 2,030 shells in all. Mei collected 4 times as many shells as Tao. How many shells did Tao collect?",
+          "answer": "406",
+          "wrong": [
+            {
+              "option": "1,624",
+              "text": "1,624 is Mei's shells. All the boxes together: 1 + 4 = 5 equal boxes. 2,030 ÷ 5 = 406."
+            },
+            {
+              "option": "2,026",
+              "text": "That takes away 4; divide by the 5 boxes. All the boxes together: 1 + 4 = 5 equal boxes. 2,030 ÷ 5 = 406."
+            },
+            {
+              "option": "416",
+              "text": "That is 10 too much. All the boxes together: 1 + 4 = 5 equal boxes. 2,030 ÷ 5 = 406."
+            }
+          ],
+          "right": "406. All the boxes together: 1 + 4 = 5 equal boxes. 2,030 ÷ 5 = 406.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Tao",
+                "segs": [
+                  {
+                    "v": "?"
+                  }
+                ]
+              },
+              {
+                "name": "Mei",
+                "segs": [
+                  {
+                    "v": "",
+                    "n": 4
+                  }
+                ]
+              }
+            ],
+            "whole": 2030
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam collected 6 times as many beads as Tao. Sam collected 915 more beads than Tao. How many beads did Tao collect?",
+          "answer": "183",
+          "wrong": [
+            {
+              "option": "173",
+              "text": "That is 10 too little. Sam has 6 boxes and Tao has 1, so the difference is 5 boxes: 915 ÷ 5 = 183."
+            },
+            {
+              "option": "1,098",
+              "text": "1,098 is Sam's beads. Sam has 6 boxes and Tao has 1, so the difference is 5 boxes: 915 ÷ 5 = 183."
+            },
+            {
+              "option": "909",
+              "text": "That takes away 6; divide by the 5 boxes. Sam has 6 boxes and Tao has 1, so the difference is 5 boxes: 915 ÷ 5 = 183."
+            }
+          ],
+          "right": "183. Sam has 6 boxes and Tao has 1, so the difference is 5 boxes: 915 ÷ 5 = 183.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Tao",
+                "segs": [
+                  {
+                    "v": "?"
+                  }
+                ]
+              },
+              {
+                "name": "Sam",
+                "segs": [
+                  {
+                    "v": "",
+                    "n": 6
+                  }
+                ]
+              }
+            ],
+            "diff": 915
+          }
+        }
+      ]
+    }
+  ]
+}

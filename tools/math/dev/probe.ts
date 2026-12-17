@@ -11,7 +11,8 @@ for (const ch of G2) {
   if (only && !ch.id.includes(only)) continue;
   const introText = ch.intro.map((p: any) => `${p.heading ?? ""} ${p.text ?? ""}`).join(" ");
   if (introText.length >= 880) note(ch.id, `intro ${introText.length} letters`);
-  const introEx = [...introText.replace(/\*\*/g, "").matchAll(/(\d+) ([+−]) (\d+)/g)].map((m) => m[0]);
+  const dc = (t: string) => t.replace(/(\d),(?=\d{3})/g, "$1"); // Grade 4 writes 345,678: compare without commas
+  const introEx = [...dc(introText).replace(/\*\*/g, "").matchAll(/(\d+) ([+−]) (\d+)/g)].map((m) => m[0]);
   for (let s = 1; s <= RUNS; s++) {
     let qs;
     try { qs = ch.quiz(seeded(s)); } catch (e) { note(ch.id, `throws: ${(e as Error).message.slice(0, 120)}`); continue; }
@@ -24,15 +25,17 @@ for (const ch of G2) {
       for (const w of q.wrong) if (w.text.length <= 15 || w.text[0] !== w.text[0].toUpperCase()) note(ch.id, `${tag} short/lowercase correction: ${w.text}`);
       const all = JSON.stringify(q);
       if (/undefined|NaN|null,|Infinity/.test(all.replace(/"pic":\{[^}]*\}/g, ""))) note(ch.id, `${tag} undefined/NaN: ${q.question}`);
-      for (const o of opts) if (/(^|[^\d])-\d/.test(o) || /\b0 [+−]|[+−] 0\b/.test(o)) note(ch.id, `${tag} negative or zero term: ${o} :: ${q.question}`);
+      for (const o of opts) if (/(^|[^\d])-\d/.test(o) || /(^|[^\d.])0 [+−]|[+−] 0(?![.\d])/.test(o)) note(ch.id, `${tag} negative or zero term: ${o} :: ${q.question}`);
       if (q.say || q.speak) note(ch.id, `${tag} has audio`);
-      for (const e of introEx) { if (q.question.includes(e) || opts.some((o: string) => o.startsWith(e))) note(ch.id, `${tag} intro expression ${e} in question/answer`); }
+      const has = (e: string, t: string, start = false) => new RegExp(`${start ? "^" : "(?:^|[^\\d])"}${e.replace(/[+]/g, "\\+")}(?!\\d)`).test(t); // whole numbers only
+      for (const e of introEx) { if (has(e, dc(q.question)) || opts.some((o: string) => has(e, dc(o), true))) note(ch.id, `${tag} intro expression ${e} in question/answer`); }
       // equation options: when all options are full equations (no blank), "Which ... true" must have exactly one true
       const eqs = opts.every((o: string) => /^[\d +−]+ = [\d +−]+$/.test(o));
       if (eqs && /true\?$/.test(q.question) && !/NOT/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) === ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} true count ${t.length}: ${q.question}`); }
       if (eqs && /NOT true\?$/.test(q.question)) { const t = opts.filter((o: string) => { const [l, r] = o.split(" = "); return ev(l) !== ev(r); }); if (t.length !== 1 || t[0] !== q.answer) note(ch.id, `${tag} false count ${t.length}`); }
-      // Grade 3 Topic 17 "Step Up to Grade 4" works with numbers past 1000 (place value to 10 000s, 2-digit × tens)
-      const nums = (q.answer.match(/\d+/g) ?? []).map(Number), top = ch.id.startsWith("g3-17.") ? 100000 : 1000; if (nums.some((n: number) => n > top)) note(ch.id, `${tag} big number ${q.answer}`);
+      // Grade 3 Topic 17 "Step Up to Grade 4" works with numbers past 1000 (place value to 10 000s, 2-digit × tens);
+      // Grade 4 works to one million (4.NBT.A.2)
+      const nums = (dc(q.answer).match(/\d+/g) ?? []).map(Number), top = ch.id.startsWith("g4-") ? 1000000 : ch.id.startsWith("g3-17.") ? 100000 : 1000; if (nums.some((n: number) => n > top)) note(ch.id, `${tag} big number ${q.answer}`);
     });
   }
 }

@@ -1,0 +1,154 @@
+{
+  "id": "g4-5.1.1",
+  "number": "5.1.1",
+  "name": "Division patterns over increasing place values: up to thousands",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Division patterns",
+      "text": "A basic fact helps you divide tens, hundreds and thousands. When 7 groups share 63 ones, each gets 9. Share 63 tens and each gets 9 tens, which is 90; share 63 hundreds and each gets 900; share 63 thousands and each gets 9,000. Each time the dividend gets one more zero, so does the quotient. When the fact's own dividend ends in 0, like fifty shared by five, that 0 belongs to the fact: fifty thousand shared by five is ten thousand. To find a missing dividend, multiply the quotient by the divisor."
+    },
+    {
+      "heading": "Example",
+      "text": "63 ÷ 7 = 9, 630 ÷ 7 = 90, 6,300 ÷ 7 = 900, 63,000 ÷ 7 = 9,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "18 ÷ 3 = 6, 180 ÷ 3 = 60. What is 1,800 ÷ 3?",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is the quotient before it: a zero was lost. 1,800 is 18 hundreds, and 18 ÷ 3 = 6, so 1,800 ÷ 3 = 6 hundreds = 600."
+            },
+            {
+              "option": "180",
+              "text": "That is a dividend of the pattern, not a quotient. 1,800 is 18 hundreds, and 18 ÷ 3 = 6, so 1,800 ÷ 3 = 6 hundreds = 600."
+            },
+            {
+              "option": "500",
+              "text": "That is 100 too little. 1,800 is 18 hundreds, and 18 ÷ 3 = 6, so 1,800 ÷ 3 = 6 hundreds = 600."
+            }
+          ],
+          "right": "600. 1,800 is 18 hundreds, and 18 ÷ 3 = 6, so 1,800 ÷ 3 = 6 hundreds = 600.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "40 ÷ 5 = 8, 400 ÷ 5 = ___, 4,000 ÷ 5 = 800. What number goes in the blank?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "800",
+              "text": "That is the next quotient. 400 is 40 tens, and 40 ÷ 5 = 8, so 400 ÷ 5 = 8 tens = 80."
+            },
+            {
+              "option": "90",
+              "text": "That is 10 too much. 400 is 40 tens, and 40 ÷ 5 = 8, so 400 ÷ 5 = 8 tens = 80."
+            },
+            {
+              "option": "100",
+              "text": "That is 20 too much. 400 is 40 tens, and 40 ÷ 5 = 8, so 400 ÷ 5 = 8 tens = 80."
+            }
+          ],
+          "right": "80. 400 is 40 tens, and 40 ÷ 5 = 8, so 400 ÷ 5 = 8 tens = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "12 ÷ 4 = 3, 120 ÷ 4 = 30, 1,200 ÷ 4 = 300. What is 12,000 ÷ 4?",
+          "answer": "3,000",
+          "wrong": [
+            {
+              "option": "300",
+              "text": "That is the quotient before it: a zero was lost. 12,000 is 12 thousands, and 12 ÷ 4 = 3, so 12,000 ÷ 4 = 3 thousands = 3,000."
+            },
+            {
+              "option": "30,000",
+              "text": "That is one zero too many. 12,000 is 12 thousands, and 12 ÷ 4 = 3, so 12,000 ÷ 4 = 3 thousands = 3,000."
+            },
+            {
+              "option": "4,000",
+              "text": "That is 1,000 too much. 12,000 is 12 thousands, and 12 ÷ 4 = 3, so 12,000 ÷ 4 = 3 thousands = 3,000."
+            }
+          ],
+          "right": "3,000. 12,000 is 12 thousands, and 12 ÷ 4 = 3, so 12,000 ÷ 4 = 3 thousands = 3,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "35 ÷ 5 = 7. ___ ÷ 5 = 7,000. What number goes in the blank?",
+          "answer": "35,000",
+          "wrong": [
+            {
+              "option": "3,500",
+              "text": "A zero was lost: 3,500 ÷ 5 = 700. 7,000 is 7 thousands; 7 thousands × 5 = 35 thousands, so the dividend is 35,000."
+            },
+            {
+              "option": "7,005",
+              "text": "Multiply the quotient by the divisor; do not add. 7,000 is 7 thousands; 7 thousands × 5 = 35 thousands, so the dividend is 35,000."
+            },
+            {
+              "option": "350,000",
+              "text": "That is one zero too many. 7,000 is 7 thousands; 7 thousands × 5 = 35 thousands, so the dividend is 35,000."
+            }
+          ],
+          "right": "35,000. 7,000 is 7 thousands; 7 thousands × 5 = 35 thousands, so the dividend is 35,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the fact 20 ÷ 5 = 4. What is 20,000 ÷ 5?",
+          "answer": "4,000",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "A zero was lost. The 0 of 20 belongs to the fact. 20,000 is 20 thousands, and 20 ÷ 5 = 4, so 20,000 ÷ 5 = 4 thousands = 4,000."
+            },
+            {
+              "option": "40,000",
+              "text": "The 0 of 20 was counted twice. The 0 of 20 belongs to the fact. 20,000 is 20 thousands, and 20 ÷ 5 = 4, so 20,000 ÷ 5 = 4 thousands = 4,000."
+            },
+            {
+              "option": "400,000",
+              "text": "That is two zeros too many. The 0 of 20 belongs to the fact. 20,000 is 20 thousands, and 20 ÷ 5 = 4, so 20,000 ÷ 5 = 4 thousands = 4,000."
+            }
+          ],
+          "right": "4,000. The 0 of 20 belongs to the fact. 20,000 is 20 thousands, and 20 ÷ 5 = 4, so 20,000 ÷ 5 = 4 thousands = 4,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which division has the quotient 500?",
+          "answer": "2,000 ÷ 4",
+          "wrong": [
+            {
+              "option": "200 ÷ 4",
+              "text": "200 ÷ 4 = 50. 2,000 is 20 hundreds, and 20 ÷ 4 = 5, so 2,000 ÷ 4 = 5 hundreds = 500."
+            },
+            {
+              "option": "20,000 ÷ 4",
+              "text": "20,000 ÷ 4 = 5,000. 2,000 is 20 hundreds, and 20 ÷ 4 = 5, so 2,000 ÷ 4 = 5 hundreds = 500."
+            },
+            {
+              "option": "2,000 ÷ 5",
+              "text": "2,000 ÷ 5 = 400: that divides by 5. 2,000 is 20 hundreds, and 20 ÷ 4 = 5, so 2,000 ÷ 4 = 5 hundreds = 500."
+            }
+          ],
+          "right": "2,000 ÷ 4. 2,000 is 20 hundreds, and 20 ÷ 4 = 5, so 2,000 ÷ 4 = 5 hundreds = 500."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g4-9.3.1",
+  "number": "9.3.1",
+  "name": "Add fractions with like denominators",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add fractions",
+      "text": "To add fractions with the same bottom number, add the top numbers and keep the bottom number: 2/9 + 5/9 = 7/9, because 2 parts and 5 parts of ninths are 7 parts of ninths. Do not add the bottom numbers: the parts keep their size. Three fractions add the same way: 2/9 + 3/9 + 1/9 = 6/9. When the sum is past 1, write it as a mixed number: 7/9 + 6/9 = 13/9, which is 9/9 and 4/9 more, 1 4/9. To find a missing first part, take the second part from the sum: ___ + 3/9 = 8/9, so the missing part is 5/9."
+    },
+    {
+      "heading": "Example",
+      "text": "5/9 + 2/9 + 4/9 = 11/9 = 1 2/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/10 + 5/10?",
+          "answer": "6/10",
+          "wrong": [
+            {
+              "option": "6/20",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That subtracts; add the parts. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "7/10",
+              "text": "That is one part too many. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            }
+          ],
+          "right": "6/10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 2/10 + 4/10 + 3/10?",
+          "answer": "9/10",
+          "wrong": [
+            {
+              "option": "9/30",
+              "text": "Only the top numbers are added: the bottom number stays 10. 2 parts, 4 parts and 3 parts are 9 parts: 9/10."
+            },
+            {
+              "option": "6/10",
+              "text": "That leaves out 3/10. 2 parts, 4 parts and 3 parts are 9 parts: 9/10."
+            },
+            {
+              "option": "10/10",
+              "text": "That is one part too many. 2 parts, 4 parts and 3 parts are 9 parts: 9/10."
+            }
+          ],
+          "right": "9/10. 2 parts, 4 parts and 3 parts are 9 parts: 9/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 8/10 + 3/10? Write it as a mixed number.",
+          "answer": "1 1/10",
+          "wrong": [
+            {
+              "option": "11/20",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 10. 8 parts and 3 parts more of the same size are 11 parts: 8/10 + 3/10 = 11/10, which is 1 1/10."
+            },
+            {
+              "option": "1/10",
+              "text": "That leaves out the whole. 8 parts and 3 parts more of the same size are 11 parts: 8/10 + 3/10 = 11/10, which is 1 1/10."
+            },
+            {
+              "option": "2 1/10",
+              "text": "That is one whole too many. 8 parts and 3 parts more of the same size are 11 parts: 8/10 + 3/10 = 11/10, which is 1 1/10."
+            }
+          ],
+          "right": "1 1/10. 8 parts and 3 parts more of the same size are 11 parts: 8/10 + 3/10 = 11/10, which is 1 1/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ + 2/8 = 6/8. What is the missing fraction?",
+          "answer": "4/8",
+          "wrong": [
+            {
+              "option": "8/8",
+              "text": "That adds; find the part that is missing. 6/8 − 2/8 = 4/8, so 4/8 + 2/8 = 6/8."
+            },
+            {
+              "option": "6/8",
+              "text": "6/8 is the sum. 6/8 − 2/8 = 4/8, so 4/8 + 2/8 = 6/8."
+            },
+            {
+              "option": "5/8",
+              "text": "That is one part too many. 6/8 − 2/8 = 4/8, so 4/8 + 2/8 = 6/8."
+            }
+          ],
+          "right": "4/8. 6/8 − 2/8 = 4/8, so 4/8 + 2/8 = 6/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 2/8 + 6/8 + 4/8? Write it as a mixed number.",
+          "answer": "1 4/8",
+          "wrong": [
+            {
+              "option": "12/24",
+              "text": "Only the top numbers are added: the bottom number stays 8. 2 parts, 6 parts and 4 parts are 12 parts: 12/8 = 1 4/8."
+            },
+            {
+              "option": "1",
+              "text": "That leaves out 4/8. 2 parts, 6 parts and 4 parts are 12 parts: 12/8 = 1 4/8."
+            },
+            {
+              "option": "1 5/8",
+              "text": "That is one part too many. 2 parts, 6 parts and 4 parts are 12 parts: 12/8 = 1 4/8."
+            }
+          ],
+          "right": "1 4/8. 2 parts, 6 parts and 4 parts are 12 parts: 12/8 = 1 4/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is true?",
+          "answer": "3/12 + 7/12 = 10/12",
+          "wrong": [
+            {
+              "option": "6/8 + 5/8 = 11/16",
+              "text": "6/8 + 5/8 = 11/8: the bottom number stays 8. 3 parts and 7 parts more of the same size are 10 parts: 3/12 + 7/12 = 10/12."
+            },
+            {
+              "option": "3/12 + 11/12 = 15/12",
+              "text": "3/12 + 11/12 = 14/12: one part too many. 3 parts and 7 parts more of the same size are 10 parts: 3/12 + 7/12 = 10/12."
+            },
+            {
+              "option": "3/10 + 5/10 = 7/10",
+              "text": "3/10 + 5/10 = 8/10: one part too few. 3 parts and 7 parts more of the same size are 10 parts: 3/12 + 7/12 = 10/12."
+            }
+          ],
+          "right": "3/12 + 7/12 = 10/12. 3 parts and 7 parts more of the same size are 10 parts: 3/12 + 7/12 = 10/12."
+        }
+      ]
+    }
+  ]
+}

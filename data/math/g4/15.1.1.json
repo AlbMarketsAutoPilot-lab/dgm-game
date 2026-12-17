@@ -1,0 +1,300 @@
+{
+  "id": "g4-15.1.1",
+  "number": "15.1.1",
+  "name": "Points, lines, line segments, rays, and angles",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Name and count lines, rays and segments",
+      "text": "A line can be named by any two of its points, in either order. A ray is named by its endpoint first, then any other point on it, so one ray can have several names. A line segment is named by its two endpoints. To count segments, pair each point with every point after it. To count rays named by two points, the points between start a ray each way and the end points start one. To count angles, pair every two rays from the vertex. The largest angle is between the two outside rays."
+    },
+    {
+      "heading": "Example",
+      "text": "Six points on a line: 5 + 4 + 3 + 2 + 1 = 15 segments."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is another name for line WD?",
+          "answer": "line WP",
+          "wrong": [
+            {
+              "option": "ray WP",
+              "text": "A ray has one endpoint and one arrow; this figure has arrows at both ends. A line goes on forever both ways, and any two of its points name it, in either order."
+            },
+            {
+              "option": "segment WP",
+              "text": "A line segment stops at two endpoints; this figure has arrows at both ends. A line goes on forever both ways, and any two of its points name it, in either order."
+            },
+            {
+              "option": "line WS",
+              "text": "There is no point S on this line. A line goes on forever both ways, and any two of its points name it, in either order."
+            }
+          ],
+          "right": "line WP. A line goes on forever both ways, and any two of its points name it, in either order. W and P are both on line WD.",
+          "pic": {
+            "kind": "lines",
+            "figs": [
+              {
+                "t": "line",
+                "p": [
+                  [
+                    46,
+                    52
+                  ],
+                  [
+                    276,
+                    112
+                  ],
+                  [
+                    143,
+                    77
+                  ]
+                ],
+                "names": [
+                  "W",
+                  "D",
+                  "P"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is another name for ray LX?",
+          "answer": "ray LJ",
+          "wrong": [
+            {
+              "option": "ray JL",
+              "text": "Ray JL would start at J and go the other way. A ray is named by its endpoint first, then any other point on it: L is the endpoint, and J and X are both on the ray."
+            },
+            {
+              "option": "ray JX",
+              "text": "Ray JX starts at J, so it leaves out L. A ray is named by its endpoint first, then any other point on it: L is the endpoint, and J and X are both on the ray."
+            },
+            {
+              "option": "ray XL",
+              "text": "Ray XL would start at X. A ray is named by its endpoint first, then any other point on it: L is the endpoint, and J and X are both on the ray."
+            }
+          ],
+          "right": "ray LJ. A ray is named by its endpoint first, then any other point on it: L is the endpoint, and J and X are both on the ray.",
+          "pic": {
+            "kind": "lines",
+            "figs": [
+              {
+                "t": "ray",
+                "p": [
+                  [
+                    276,
+                    112
+                  ],
+                  [
+                    46,
+                    52
+                  ],
+                  [
+                    170,
+                    84
+                  ]
+                ],
+                "names": [
+                  "L",
+                  "X",
+                  "J"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many different line segments can be named with these points?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Those are only the short segments between points next to each other. Each point makes a segment with every point after it: 4 + 3 + 2 + 1 = 10."
+            },
+            {
+              "option": "5",
+              "text": "That is the number of points. Each point makes a segment with every point after it: 4 + 3 + 2 + 1 = 10."
+            },
+            {
+              "option": "20",
+              "text": "Segment WD and segment DW are the same segment; count it once. Each point makes a segment with every point after it: 4 + 3 + 2 + 1 = 10."
+            }
+          ],
+          "right": "10. Each point makes a segment with every point after it: 4 + 3 + 2 + 1 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lines",
+            "figs": [
+              {
+                "t": "segment",
+                "p": [
+                  [
+                    46,
+                    52
+                  ],
+                  [
+                    276,
+                    112
+                  ],
+                  [
+                    104,
+                    67
+                  ],
+                  [
+                    168,
+                    84
+                  ],
+                  [
+                    219,
+                    97
+                  ]
+                ],
+                "names": [
+                  "W",
+                  "T",
+                  "D",
+                  "Z",
+                  "F"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many different angles do these rays make? Count every angle made by two of the rays.",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Each angle was counted twice. Any two rays make an angle. Ray SR makes one with each of the other 3; the next ray with the 2 after it, and so on: 3 + 2 + 1 = 6."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too much. Any two rays make an angle. Ray SR makes one with each of the other 3; the next ray with the 2 after it, and so on: 3 + 2 + 1 = 6."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too much. Any two rays make an angle. Ray SR makes one with each of the other 3; the next ray with the 2 after it, and so on: 3 + 2 + 1 = 6."
+            }
+          ],
+          "right": "6. Any two rays make an angle. Ray SR makes one with each of the other 3; the next ray with the 2 after it, and so on: 3 + 2 + 1 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "afan",
+            "dirs": [
+              12,
+              66,
+              111,
+              162
+            ],
+            "names": [
+              "S",
+              "R",
+              "G",
+              "P",
+              "W"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many different rays can be named with two of these points?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts line segments; ray XD and ray DX are different rays. X and M each start 1 ray toward the other points (ray XD is the same ray as ray XM); each point between starts 2, one each way: 1 + 2 + 1 = 4."
+            },
+            {
+              "option": "6",
+              "text": "Ray XD and ray XM are the same ray. X and M each start 1 ray toward the other points (ray XD is the same ray as ray XM); each point between starts 2, one each way: 1 + 2 + 1 = 4."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. X and M each start 1 ray toward the other points (ray XD is the same ray as ray XM); each point between starts 2, one each way: 1 + 2 + 1 = 4."
+            }
+          ],
+          "right": "4. X and M each start 1 ray toward the other points (ray XD is the same ray as ray XM); each point between starts 2, one each way: 1 + 2 + 1 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "lines",
+            "figs": [
+              {
+                "t": "line",
+                "p": [
+                  [
+                    46,
+                    112
+                  ],
+                  [
+                    276,
+                    52
+                  ],
+                  [
+                    159,
+                    83
+                  ]
+                ],
+                "names": [
+                  "X",
+                  "M",
+                  "D"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which angle in the picture is the largest?",
+          "answer": "angle HCV",
+          "wrong": [
+            {
+              "option": "angle HCE",
+              "text": "Angle HCE is only part of angle HCV. The largest angle is between the two outside rays, CH and CV; the vertex C is the middle letter: angle HCV."
+            },
+            {
+              "option": "angle ECV",
+              "text": "Angle ECV is only part of angle HCV. The largest angle is between the two outside rays, CH and CV; the vertex C is the middle letter: angle HCV."
+            },
+            {
+              "option": "angle CHV",
+              "text": "H is not the vertex; the vertex is the middle letter. The largest angle is between the two outside rays, CH and CV; the vertex C is the middle letter: angle HCV."
+            }
+          ],
+          "right": "angle HCV. The largest angle is between the two outside rays, CH and CV; the vertex C is the middle letter: angle HCV.",
+          "pic": {
+            "kind": "afan",
+            "dirs": [
+              21,
+              95,
+              165
+            ],
+            "names": [
+              "C",
+              "H",
+              "E",
+              "V"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

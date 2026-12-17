@@ -1,0 +1,152 @@
+{
+  "id": "g4-5.9.1",
+  "number": "5.9.1",
+  "name": "Divide larger numbers by 1-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide larger numbers",
+      "text": "Start where the first digits can be shared. If the thousands digit is less than the divisor, regroup the thousands as hundreds; the quotient starts in the hundreds place. Share each place, regroup what is left, and go on to the next place. If a place cannot be shared, write 0 in the quotient to hold the place. Check with multiplication."
+    },
+    {
+      "heading": "Example",
+      "text": "9,996 ÷ 2 = 4,998. 1,214 ÷ 2: 12 hundreds, then 1 ten cannot be shared: 0 tens, then 14 ones: 607."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 1,024 ÷ 7, which place does the first digit of the quotient go in?",
+          "answer": "The hundreds place",
+          "wrong": [
+            {
+              "option": "The thousands place",
+              "text": "Look at the first digits of 1,024. 1 thousand cannot be shared by 7: regroup to 10 hundreds, so the quotient starts in the hundreds place."
+            },
+            {
+              "option": "The tens place",
+              "text": "Look at the first digits of 1,024. 1 thousand cannot be shared by 7: regroup to 10 hundreds, so the quotient starts in the hundreds place."
+            },
+            {
+              "option": "The ones place",
+              "text": "Look at the first digits of 1,024. 1 thousand cannot be shared by 7: regroup to 10 hundreds, so the quotient starts in the hundreds place."
+            }
+          ],
+          "right": "The hundreds place. 1 thousand cannot be shared by 7: regroup to 10 hundreds, so the quotient starts in the hundreds place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 9,945 ÷ 5.",
+          "answer": "1,989",
+          "wrong": [
+            {
+              "option": "1,101",
+              "text": "What is left over in a place must be regrouped and shared with the next place. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            },
+            {
+              "option": "198",
+              "text": "A digit is missing. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            },
+            {
+              "option": "19,890",
+              "text": "That is one digit too many. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945."
+            }
+          ],
+          "right": "1,989. 9,945 ÷ 5 = 1,989: 5 × 1,989 = 9,945.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find 4,218 ÷ 3.",
+          "answer": "1,406",
+          "wrong": [
+            {
+              "option": "146",
+              "text": "The 0 in the quotient was left out. 4,218 ÷ 3 = 1,406: 3 × 1,406 = 4,218. The 0 holds a place where nothing could be shared."
+            },
+            {
+              "option": "1,002",
+              "text": "Regroup what is left in each place. 4,218 ÷ 3 = 1,406: 3 × 1,406 = 4,218. The 0 holds a place where nothing could be shared."
+            },
+            {
+              "option": "14,060",
+              "text": "That is one digit too many. 4,218 ÷ 3 = 1,406: 3 × 1,406 = 4,218. The 0 holds a place where nothing could be shared."
+            }
+          ],
+          "right": "1,406. 4,218 ÷ 3 = 1,406: 3 × 1,406 = 4,218. The 0 holds a place where nothing could be shared.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digit goes in the box? 1,884 ÷ 4 = 4□1",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "4 × 481 = 1,924, not 1,884. 1,884 ÷ 4 = 471: 4 × 471 = 1,884."
+            },
+            {
+              "option": "6",
+              "text": "4 × 461 = 1,844, not 1,884. 1,884 ÷ 4 = 471: 4 × 471 = 1,884."
+            },
+            {
+              "option": "9",
+              "text": "4 × 491 = 1,964, not 1,884. 1,884 ÷ 4 = 471: 4 × 471 = 1,884."
+            }
+          ],
+          "right": "7. 1,884 ÷ 4 = 471: 4 × 471 = 1,884."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find 1,205 ÷ 3.",
+          "answer": "401 R 2",
+          "wrong": [
+            {
+              "option": "400 R 5",
+              "text": "The remainder 5 is not less than 3. 1,205 ÷ 3 = 401 R 2: 3 × 401 = 1,203 and 1,203 + 2 = 1,205."
+            },
+            {
+              "option": "402 R 2",
+              "text": "402 groups of 3 make 1,206, more than 1,205. 1,205 ÷ 3 = 401 R 2: 3 × 401 = 1,203 and 1,203 + 2 = 1,205."
+            },
+            {
+              "option": "401 R 1",
+              "text": "The remainder is what is left: 2. 1,205 ÷ 3 = 401 R 2: 3 × 401 = 1,203 and 1,203 + 2 = 1,205."
+            }
+          ],
+          "right": "401 R 2. 1,205 ÷ 3 = 401 R 2: 3 × 401 = 1,203 and 1,203 + 2 = 1,205."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao found 4,072 ÷ 8 = 59. Check with multiplication. What is the right quotient?",
+          "answer": "509",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "That is Tao's answer: 8 × 59 = 472, not 4,072. 4,072 ÷ 8 = 509: 8 × 509 = 4,072."
+            },
+            {
+              "option": "0",
+              "text": "Check it: multiply by 8. 4,072 ÷ 8 = 509: 8 × 509 = 4,072."
+            },
+            {
+              "option": "508",
+              "text": "That is 1 too little. 4,072 ÷ 8 = 509: 8 × 509 = 4,072."
+            }
+          ],
+          "right": "509. 4,072 ÷ 8 = 509: 8 × 509 = 4,072.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

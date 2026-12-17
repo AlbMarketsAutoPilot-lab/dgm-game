@@ -1,0 +1,155 @@
+{
+  "id": "g4-5.1.2",
+  "number": "5.1.2",
+  "name": "Divide numbers ending in zeros by 1-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide numbers ending in zeros",
+      "text": "Read the dividend in tens, hundreds or thousands, then use a basic fact. 5,600 is 56 hundreds, and 56 shared by 8 is 7, so the quotient is 7 hundreds. When the first digit is less than the divisor, read more digits: 490 is 49 tens. If the fact's dividend ends in 0 itself, that 0 is already used by the fact. A missing dividend is the quotient times the divisor; a missing divisor comes from the fact. To compare two quotients, find both and subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "5,600 ÷ 8: 56 hundreds ÷ 8 = 7 hundreds = 700. 490 ÷ 7: 49 tens ÷ 7 = 7 tens = 70."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 180 ÷ 3.",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "A zero was lost. 18 tens ÷ 3 = 6 tens: 180 ÷ 3 = 60."
+            },
+            {
+              "option": "50",
+              "text": "That is 10 too little. 18 tens ÷ 3 = 6 tens: 180 ÷ 3 = 60."
+            },
+            {
+              "option": "600",
+              "text": "That is one zero too many. 18 tens ÷ 3 = 6 tens: 180 ÷ 3 = 60."
+            }
+          ],
+          "right": "60. 18 tens ÷ 3 = 6 tens: 180 ÷ 3 = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2,800 ÷ 4 is 28 hundreds ÷ 4. How many hundreds is the quotient?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 too little. 28 hundreds ÷ 4 = 7 hundreds, because 28 ÷ 4 = 7: 2,800 ÷ 4 = 700."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. 28 hundreds ÷ 4 = 7 hundreds, because 28 ÷ 4 = 7: 2,800 ÷ 4 = 700."
+            },
+            {
+              "option": "700",
+              "text": "700 is the quotient; count it in hundreds. 28 hundreds ÷ 4 = 7 hundreds, because 28 ÷ 4 = 7: 2,800 ÷ 4 = 700."
+            }
+          ],
+          "right": "7. 28 hundreds ÷ 4 = 7 hundreds, because 28 ÷ 4 = 7: 2,800 ÷ 4 = 700.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find 5,400 ÷ 9.",
+          "answer": "600",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "A zero was lost. 54 hundreds ÷ 9 = 6 hundreds: 5,400 ÷ 9 = 600."
+            },
+            {
+              "option": "500",
+              "text": "That is 100 too little. 54 hundreds ÷ 9 = 6 hundreds: 5,400 ÷ 9 = 600."
+            },
+            {
+              "option": "6,000",
+              "text": "That is one zero too many. 54 hundreds ÷ 9 = 6 hundreds: 5,400 ÷ 9 = 600."
+            }
+          ],
+          "right": "600. 54 hundreds ÷ 9 = 6 hundreds: 5,400 ÷ 9 = 600.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ ÷ 3 = 50. What number goes in the blank?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "A zero was lost. The dividend is the quotient times the divisor: 50 × 3 = 150."
+            },
+            {
+              "option": "53",
+              "text": "Multiply; do not add. The dividend is the quotient times the divisor: 50 × 3 = 150."
+            },
+            {
+              "option": "140",
+              "text": "That is 10 too little. The dividend is the quotient times the divisor: 50 × 3 = 150."
+            }
+          ],
+          "right": "150. The dividend is the quotient times the divisor: 50 × 3 = 150.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says 4,000 ÷ 5 = 8,000. What is the right quotient?",
+          "answer": "800",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "A zero was lost. The 0 of 40 belongs to the fact 40 ÷ 5 = 8. 4,000 is 40 hundreds, and 40 ÷ 5 = 8, so 4,000 ÷ 5 = 8 hundreds = 800."
+            },
+            {
+              "option": "700",
+              "text": "That is 100 too little. The 0 of 40 belongs to the fact 40 ÷ 5 = 8. 4,000 is 40 hundreds, and 40 ÷ 5 = 8, so 4,000 ÷ 5 = 8 hundreds = 800."
+            },
+            {
+              "option": "600",
+              "text": "That is 200 too little. The 0 of 40 belongs to the fact 40 ÷ 5 = 8. 4,000 is 40 hundreds, and 40 ÷ 5 = 8, so 4,000 ÷ 5 = 8 hundreds = 800."
+            }
+          ],
+          "right": "800. The 0 of 40 belongs to the fact 40 ÷ 5 = 8. 4,000 is 40 hundreds, and 40 ÷ 5 = 8, so 4,000 ÷ 5 = 8 hundreds = 800.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is 240 ÷ 3 than 120 ÷ 3?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is 10 too little. 240 ÷ 3 = 80 and 120 ÷ 3 = 40; 80 − 40 = 40."
+            },
+            {
+              "option": "20",
+              "text": "That is 20 too little. 240 ÷ 3 = 80 and 120 ÷ 3 = 40; 80 − 40 = 40."
+            },
+            {
+              "option": "120",
+              "text": "That adds the quotients; subtract. 240 ÷ 3 = 80 and 120 ÷ 3 = 40; 80 − 40 = 40."
+            }
+          ],
+          "right": "40. 240 ÷ 3 = 80 and 120 ÷ 3 = 40; 80 − 40 = 40.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

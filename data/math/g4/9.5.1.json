@@ -1,0 +1,149 @@
+{
+  "id": "g4-9.5.1",
+  "number": "9.5.1",
+  "name": "Subtract fractions with like denominators",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract fractions",
+      "text": "To subtract fractions with the same bottom number, subtract the top numbers and keep the bottom number: 8/9 − 3/9 = 5/9. Do not subtract the bottom numbers: the parts keep their size. One whole is all the parts: one whole minus 2/9 is 9/9 − 2/9 = 7/9. A start past 1 works the same way: 13/9 − 6/9 = 7/9. To find the part taken away, subtract what is left from the start: 8/9 − ___ = 2/9, so 6/9 was taken. To find the start, add back: ___ − 4/9 = 3/9, so the start is 7/9."
+    },
+    {
+      "heading": "Example",
+      "text": "11/9 − 4/9 = 7/9; check: 7/9 + 4/9 = 11/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 3/10 − 2/10?",
+          "answer": "1/10",
+          "wrong": [
+            {
+              "option": "5/10",
+              "text": "That adds; take the parts away. 3 parts take away 2 parts leave 1 part: 3/10 − 2/10 = 1/10."
+            },
+            {
+              "option": "2/10",
+              "text": "That is the part taken away, not the part left. 3 parts take away 2 parts leave 1 part: 3/10 − 2/10 = 1/10."
+            },
+            {
+              "option": "3/10",
+              "text": "Nothing is taken away there. 3 parts take away 2 parts leave 1 part: 3/10 − 2/10 = 1/10."
+            }
+          ],
+          "right": "1/10. 3 parts take away 2 parts leave 1 part: 3/10 − 2/10 = 1/10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1 − 10/12?",
+          "answer": "2/12",
+          "wrong": [
+            {
+              "option": "10/12",
+              "text": "That is the part taken away, not the part left. One whole is 12/12: 12/12 − 10/12 = 2/12."
+            },
+            {
+              "option": "11/12",
+              "text": "One whole is not 1 part: it is all the parts. One whole is 12/12: 12/12 − 10/12 = 2/12."
+            },
+            {
+              "option": "3/12",
+              "text": "That is one part too many. One whole is 12/12: 12/12 − 10/12 = 2/12."
+            }
+          ],
+          "right": "2/12. One whole is 12/12: 12/12 − 10/12 = 2/12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 13/8 − 6/8? Write it as a fraction.",
+          "answer": "7/8",
+          "wrong": [
+            {
+              "option": "19/8",
+              "text": "That adds; take the parts away. 13 parts take away 6 parts leave 7 parts: 13/8 − 6/8 = 7/8."
+            },
+            {
+              "option": "6/8",
+              "text": "That is the part taken away, not the part left. 13 parts take away 6 parts leave 7 parts: 13/8 − 6/8 = 7/8."
+            },
+            {
+              "option": "8/8",
+              "text": "That is one part too many. 13 parts take away 6 parts leave 7 parts: 13/8 − 6/8 = 7/8."
+            }
+          ],
+          "right": "7/8. 13 parts take away 6 parts leave 7 parts: 13/8 − 6/8 = 7/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9/10 − ___ = 4/10. What is the missing fraction?",
+          "answer": "5/10",
+          "wrong": [
+            {
+              "option": "13/10",
+              "text": "That adds; find the part taken away. 9/10 − 5/10 = 4/10: 5 parts are taken away."
+            },
+            {
+              "option": "4/10",
+              "text": "4/10 is what is left. 9/10 − 5/10 = 4/10: 5 parts are taken away."
+            },
+            {
+              "option": "6/10",
+              "text": "That is one part too many. 9/10 − 5/10 = 4/10: 5 parts are taken away."
+            }
+          ],
+          "right": "5/10. 9/10 − 5/10 = 4/10: 5 parts are taken away."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 1/10 = 2/10. What is the missing fraction?",
+          "answer": "3/10",
+          "wrong": [
+            {
+              "option": "1/10",
+              "text": "That subtracts; add back the part taken away. Add back what was taken away: 2/10 + 1/10 = 3/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That is one part too many. Add back what was taken away: 2/10 + 1/10 = 3/10."
+            },
+            {
+              "option": "2/10",
+              "text": "That is one part too few. Add back what was taken away: 2/10 + 1/10 = 3/10."
+            }
+          ],
+          "right": "3/10. Add back what was taken away: 2/10 + 1/10 = 3/10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is true?",
+          "answer": "12/8 − 1/8 = 11/8",
+          "wrong": [
+            {
+              "option": "16/12 − 3/12 = 19/12",
+              "text": "16/12 − 3/12 = 13/12: that equation adds. 12 parts take away 1 part leave 11 parts: 12/8 − 1/8 = 11/8, which is 1 3/8."
+            },
+            {
+              "option": "17/10 − 2/10 = 16/10",
+              "text": "17/10 − 2/10 = 15/10: one part too many. 12 parts take away 1 part leave 11 parts: 12/8 − 1/8 = 11/8, which is 1 3/8."
+            },
+            {
+              "option": "8/10 − 7/10 = 2/10",
+              "text": "8/10 − 7/10 = 1/10: one part too many. 12 parts take away 1 part leave 11 parts: 12/8 − 1/8 = 11/8, which is 1 3/8."
+            }
+          ],
+          "right": "12/8 − 1/8 = 11/8. 12 parts take away 1 part leave 11 parts: 12/8 − 1/8 = 11/8, which is 1 3/8."
+        }
+      ]
+    }
+  ]
+}

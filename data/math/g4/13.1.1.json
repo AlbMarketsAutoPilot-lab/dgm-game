@@ -1,0 +1,297 @@
+{
+  "id": "g4-13.1.1",
+  "number": "13.1.1",
+  "name": "Compare and convert customary units of length",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Convert and compare units of length",
+      "text": "1 kilometer = 1,000 meters, 1 meter = 100 centimeters, 1 centimeter = 10 millimeters. A bigger unit holds many smaller ones. To change meters into centimeters, multiply by 100: 150 meters = 15,000 centimeters. For a mixed amount, change the meters and add the centimeters: 150 meters 25 centimeters = 15,025 centimeters. To go back, take out as many groups of 100 as you can: 15,025 centimeters = 150 meters 25 centimeters. To compare, write both amounts in the smaller unit, then compare the numbers: a big number of a small unit can still be less."
+    },
+    {
+      "heading": "Example",
+      "text": "14,999 centimeters < 150 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many millimeters are in 12 centimeters?",
+          "answer": "120",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Multiply; do not add. 1 centimeter is 10 millimeters, so multiply: 12 × 10 = 120."
+            },
+            {
+              "option": "110",
+              "text": "That is 11 centimeters. 1 centimeter is 10 millimeters, so multiply: 12 × 10 = 120."
+            },
+            {
+              "option": "100",
+              "text": "That is 20 too little. 1 centimeter is 10 millimeters, so multiply: 12 × 10 = 120."
+            }
+          ],
+          "right": "120. 1 centimeter is 10 millimeters, so multiply: 12 × 10 = 120.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the same as 55 centimeters?",
+          "answer": "550 millimeters",
+          "wrong": [
+            {
+              "option": "560 millimeters",
+              "text": "That is 56 centimeters. 1 centimeter is 10 millimeters: 55 × 10 = 550."
+            },
+            {
+              "option": "65 millimeters",
+              "text": "Multiply; do not add. 1 centimeter is 10 millimeters: 55 × 10 = 550."
+            },
+            {
+              "option": "5,500 millimeters",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. 1 centimeter is 10 millimeters: 55 × 10 = 550."
+            }
+          ],
+          "right": "550 millimeters. 1 centimeter is 10 millimeters: 55 × 10 = 550."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many millimeters are in 49 centimeters 9 millimeters?",
+          "answer": "499",
+          "wrong": [
+            {
+              "option": "4,909",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. 49 centimeters is 490 millimeters; add 9 more: 499."
+            },
+            {
+              "option": "500",
+              "text": "That is 1 too much. 49 centimeters is 490 millimeters; add 9 more: 499."
+            },
+            {
+              "option": "501",
+              "text": "That is 2 too much. 49 centimeters is 490 millimeters; add 9 more: 499."
+            }
+          ],
+          "right": "499. 49 centimeters is 490 millimeters; add 9 more: 499.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which length is the greatest?",
+          "answer": "16 kilometers 455 meters",
+          "wrong": [
+            {
+              "option": "14 kilometers 455 meters",
+              "text": "14,455 meters is less than 16,455 meters. Write each in meters: 16 kilometers 455 meters is 16,455 meters, the most."
+            },
+            {
+              "option": "15,455 meters",
+              "text": "15,455 meters is less than 16,455 meters. Write each in meters: 16 kilometers 455 meters is 16,455 meters, the most."
+            },
+            {
+              "option": "15,454 meters",
+              "text": "15,454 meters is less than 16,455 meters. Write each in meters: 16 kilometers 455 meters is 16,455 meters, the most."
+            }
+          ],
+          "right": "16 kilometers 455 meters. Write each in meters: 16 kilometers 455 meters is 16,455 meters, the most."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is true?",
+          "answer": "5 meters 316 millimeters > 5,315 millimeters",
+          "wrong": [
+            {
+              "option": "9 meters = 8,999 millimeters",
+              "text": "9 meters is 9,000 millimeters, so the true sign is >. 5 meters 316 millimeters is 5,316 millimeters."
+            },
+            {
+              "option": "4 meters = 3,000 millimeters",
+              "text": "4 meters is 4,000 millimeters, so the true sign is >. 5 meters 316 millimeters is 5,316 millimeters."
+            },
+            {
+              "option": "6 meters 709 millimeters = 7,418 millimeters",
+              "text": "6 meters 709 millimeters is 6,709 millimeters, so the true sign is <. 5 meters 316 millimeters is 5,316 millimeters."
+            }
+          ],
+          "right": "5 meters 316 millimeters > 5,315 millimeters. 5 meters 316 millimeters is 5,316 millimeters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 20,365 millimeters in meters and millimeters.",
+          "answer": "20 meters 365 millimeters",
+          "wrong": [
+            {
+              "option": "203 meters 65 millimeters",
+              "text": "There are 1,000 millimeters in 1 meter, not 100. 20 meters is 20,000 millimeters, and 20,365 − 20,000 = 365 millimeters left."
+            },
+            {
+              "option": "19 meters 365 millimeters",
+              "text": "That is only 19,365 millimeters. 20 meters is 20,000 millimeters, and 20,365 − 20,000 = 365 millimeters left."
+            },
+            {
+              "option": "365 meters 20 millimeters",
+              "text": "The meters come first: 20,365 millimeters make 20 meters. 20 meters is 20,000 millimeters, and 20,365 − 20,000 = 365 millimeters left."
+            }
+          ],
+          "right": "20 meters 365 millimeters. 20 meters is 20,000 millimeters, and 20,365 − 20,000 = 365 millimeters left."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Convert and compare units of length",
+        "text": "1 foot = 12 inches, 1 yard = 3 feet = 36 inches, 1 mile = 1,760 yards = 5,280 feet. A bigger unit holds many smaller ones. To change feet into inches, multiply by 12: 50 feet = 600 inches. For a mixed amount, change the feet and add the inches: 50 feet 7 inches = 607 inches. To go back, take out as many groups of 12 as you can: 607 inches = 50 feet 7 inches. To compare, write both amounts in the smaller unit, then compare the numbers: a big number of a small unit can still be less."
+      },
+      {
+        "heading": "Example",
+        "text": "599 inches < 50 feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many feet are in 4 miles?",
+            "answer": "21,120",
+            "wrong": [
+              {
+                "option": "7,040",
+                "text": "There are 5,280 feet in 1 mile, not 1,760. 1 mile is 5,280 feet, so multiply: 4 × 5,280 = 21,120."
+              },
+              {
+                "option": "5,284",
+                "text": "Multiply; do not add. 1 mile is 5,280 feet, so multiply: 4 × 5,280 = 21,120."
+              },
+              {
+                "option": "15,840",
+                "text": "That is 3 miles. 1 mile is 5,280 feet, so multiply: 4 × 5,280 = 21,120."
+              }
+            ],
+            "right": "21,120. 1 mile is 5,280 feet, so multiply: 4 × 5,280 = 21,120.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which is the same as 3 yards?",
+            "answer": "108 inches",
+            "wrong": [
+              {
+                "option": "144 inches",
+                "text": "That is 4 yards. 1 yard is 36 inches: 3 × 36 = 108."
+              },
+              {
+                "option": "36 inches",
+                "text": "There are 36 inches in 1 yard, not 12. 1 yard is 36 inches: 3 × 36 = 108."
+              },
+              {
+                "option": "39 inches",
+                "text": "Multiply; do not add. 1 yard is 36 inches: 3 × 36 = 108."
+              }
+            ],
+            "right": "108 inches. 1 yard is 36 inches: 3 × 36 = 108."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many inches are in 40 feet 4 inches?",
+            "answer": "484",
+            "wrong": [
+              {
+                "option": "44",
+                "text": "Change the feet into inches first. 40 feet is 480 inches; add 4 more: 484."
+              },
+              {
+                "option": "404",
+                "text": "There are 12 inches in 1 foot, not 10. 40 feet is 480 inches; add 4 more: 484."
+              },
+              {
+                "option": "485",
+                "text": "That is 1 too much. 40 feet is 480 inches; add 4 more: 484."
+              }
+            ],
+            "right": "484. 40 feet is 480 inches; add 4 more: 484.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which length is the greatest?",
+            "answer": "15,990 yards",
+            "wrong": [
+              {
+                "option": "8 miles 149 yards",
+                "text": "14,229 yards is less than 15,990 yards. Write each in yards: 9 miles 150 yards is 15,990 yards, the most."
+              },
+              {
+                "option": "15,840 yards",
+                "text": "15,840 yards is less than 15,990 yards. Write each in yards: 9 miles 150 yards is 15,990 yards, the most."
+              },
+              {
+                "option": "14,230 yards",
+                "text": "14,230 yards is less than 15,990 yards. Write each in yards: 9 miles 150 yards is 15,990 yards, the most."
+              }
+            ],
+            "right": "15,990 yards. Write each in yards: 9 miles 150 yards is 15,990 yards, the most."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which comparison is true?",
+            "answer": "13 feet 5 inches < 162 inches",
+            "wrong": [
+              {
+                "option": "12 feet 4 inches = 160 inches",
+                "text": "12 feet 4 inches is 148 inches, so the true sign is <. 13 feet 5 inches is 161 inches."
+              },
+              {
+                "option": "25 feet 9 inches < 309 inches",
+                "text": "25 feet 9 inches is 309 inches, so the true sign is =. 13 feet 5 inches is 161 inches."
+              },
+              {
+                "option": "12 feet > 144 inches",
+                "text": "12 feet is 144 inches, so the true sign is =. 13 feet 5 inches is 161 inches."
+              }
+            ],
+            "right": "13 feet 5 inches < 162 inches. 13 feet 5 inches is 161 inches."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Write 158 feet in yards and feet.",
+            "answer": "52 yards 2 feet",
+            "wrong": [
+              {
+                "option": "13 yards 2 feet",
+                "text": "There are 3 feet in 1 yard, not 12. 52 yards is 156 feet, and 158 − 156 = 2 feet left."
+              },
+              {
+                "option": "51 yards 2 feet",
+                "text": "That is only 155 feet. 52 yards is 156 feet, and 158 − 156 = 2 feet left."
+              },
+              {
+                "option": "53 yards 2 feet",
+                "text": "That is 161 feet, too much. 52 yards is 156 feet, and 158 − 156 = 2 feet left."
+              }
+            ],
+            "right": "52 yards 2 feet. 52 yards is 156 feet, and 158 − 156 = 2 feet left."
+          }
+        ]
+      }
+    ]
+  }
+}

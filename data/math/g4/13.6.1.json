@@ -1,0 +1,641 @@
+{
+  "id": "g4-13.6.1",
+  "number": "13.6.1",
+  "name": "Find the missing side length of a rectangle",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find a missing side",
+      "text": "Area = length × width, so a missing side is the area ÷ the side you know: an area of 3,600 square meters with a side of 9 meters has another side of 400 meters. Perimeter: two lengths and two widths. Take the two known sides away, then halve: a perimeter of 1,000 meters with a length of 300 leaves 400 for two widths, 200 each. A square has 4 equal sides: divide its perimeter by 4. Two steps: find the missing side first, then the area or the perimeter."
+    },
+    {
+      "heading": "Example",
+      "text": "3,600 square meters, side 9: perimeter 2 × 9 + 2 × 400 = 818 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The area of the rectangle is 168 square meters. What is the length of the missing side, in meters?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the side you already know. Area = length × width, so divide: 168 ÷ 6 = 28."
+            },
+            {
+              "option": "162",
+              "text": "That takes the side away from the area; divide instead. Area = length × width, so divide: 168 ÷ 6 = 28."
+            },
+            {
+              "option": "78",
+              "text": "That uses the area as a perimeter. Area = length × width, so divide: 168 ÷ 6 = 28."
+            }
+          ],
+          "right": "28. Area = length × width, so divide: 168 ÷ 6 = 28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.45
+              ],
+              [
+                0,
+                0.45
+              ]
+            ],
+            "labels": [
+              "?",
+              "6 m",
+              "",
+              ""
+            ],
+            "c": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The perimeter of the rectangle is 152 centimeters. What is the length of the missing side, in centimeters?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is 1 too little. Two sides are 56: 152 − 112 = 40, and the other 2 sides share it: 40 ÷ 2 = 20."
+            },
+            {
+              "option": "18",
+              "text": "That is 2 too little. Two sides are 56: 152 − 112 = 40, and the other 2 sides share it: 40 ÷ 2 = 20."
+            },
+            {
+              "option": "17",
+              "text": "That is 3 too little. Two sides are 56: 152 − 112 = 40, and the other 2 sides share it: 40 ÷ 2 = 20."
+            }
+          ],
+          "right": "20. Two sides are 56: 152 − 112 = 40, and the other 2 sides share it: 40 ÷ 2 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.45
+              ],
+              [
+                0,
+                0.45
+              ]
+            ],
+            "labels": [
+              "56 cm",
+              "?",
+              "",
+              ""
+            ],
+            "c": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A square has a perimeter of 344 meters. How long is each side, in meters?",
+          "answer": "86",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "That is 1 too little. A square has 4 equal sides: 344 ÷ 4 = 86."
+            },
+            {
+              "option": "84",
+              "text": "That is 2 too little. A square has 4 equal sides: 344 ÷ 4 = 86."
+            },
+            {
+              "option": "83",
+              "text": "That is 3 too little. A square has 4 equal sides: 344 ÷ 4 = 86."
+            }
+          ],
+          "right": "86. A square has 4 equal sides: 344 ÷ 4 = 86.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "labels": [
+              "?",
+              "",
+              "",
+              ""
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area of the rectangle is 1,944 square centimeters. What is the length of the missing side, in centimeters?",
+          "answer": "243",
+          "wrong": [
+            {
+              "option": "1,936",
+              "text": "That takes the side away from the area; divide instead. Area = length × width, so divide: 1,944 ÷ 8 = 243."
+            },
+            {
+              "option": "964",
+              "text": "That uses the area as a perimeter. Area = length × width, so divide: 1,944 ÷ 8 = 243."
+            },
+            {
+              "option": "244",
+              "text": "That is 1 too much. Area = length × width, so divide: 1,944 ÷ 8 = 243."
+            }
+          ],
+          "right": "243. Area = length × width, so divide: 1,944 ÷ 8 = 243.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.45
+              ],
+              [
+                0,
+                0.45
+              ]
+            ],
+            "labels": [
+              "?",
+              "8 cm",
+              "",
+              ""
+            ],
+            "c": 3
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area of the rectangle is 282 square centimeters. What is its perimeter, in centimeters?",
+          "answer": "194",
+          "wrong": [
+            {
+              "option": "282",
+              "text": "That is the area, not the perimeter. The other side is 282 ÷ 3 = 94. Perimeter: 3 + 94 + 3 + 94 = 194."
+            },
+            {
+              "option": "196",
+              "text": "That is 2 too much. The other side is 282 ÷ 3 = 94. Perimeter: 3 + 94 + 3 + 94 = 194."
+            },
+            {
+              "option": "198",
+              "text": "That is 4 too much. The other side is 282 ÷ 3 = 94. Perimeter: 3 + 94 + 3 + 94 = 194."
+            }
+          ],
+          "right": "194. The other side is 282 ÷ 3 = 94. Perimeter: 3 + 94 + 3 + 94 = 194.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.45
+              ],
+              [
+                0,
+                0.45
+              ]
+            ],
+            "labels": [
+              "",
+              "3 cm",
+              "",
+              ""
+            ],
+            "c": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The perimeter of the rectangle is 60 meters. What is its area, in square meters?",
+          "answer": "216",
+          "wrong": [
+            {
+              "option": "432",
+              "text": "Halve what is left before you multiply. The other side is (60 − 36) ÷ 2 = 12. Area: 18 × 12 = 216."
+            },
+            {
+              "option": "1,080",
+              "text": "Find the missing side first; do not multiply by the perimeter. The other side is (60 − 36) ÷ 2 = 12. Area: 18 × 12 = 216."
+            },
+            {
+              "option": "234",
+              "text": "That is 18 too much. The other side is (60 − 36) ÷ 2 = 12. Area: 18 × 12 = 216."
+            }
+          ],
+          "right": "216. The other side is (60 − 36) ÷ 2 = 12. Area: 18 × 12 = 216.",
+          "shuffle": true,
+          "pic": {
+            "kind": "peri",
+            "pts": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0.6666666666666666
+              ],
+              [
+                0,
+                0.6666666666666666
+              ]
+            ],
+            "labels": [
+              "18 m",
+              "",
+              "",
+              ""
+            ],
+            "c": 3
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Find a missing side",
+        "text": "Area = length × width, so a missing side is the area ÷ the side you know: an area of 3,600 square feet with a side of 9 feet has another side of 400 feet. Perimeter: two lengths and two widths. Take the two known sides away, then halve: a perimeter of 1,000 feet with a length of 300 leaves 400 for two widths, 200 each. A square has 4 equal sides: divide its perimeter by 4. Two steps: find the missing side first, then the area or the perimeter."
+      },
+      {
+        "heading": "Example",
+        "text": "3,600 square feet, side 9: perimeter 2 × 9 + 2 × 400 = 818 feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The area of the rectangle is 207 square feet. What is the length of the missing side, in feet?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "198",
+                "text": "That takes the side away from the area; divide instead. Area = length × width, so divide: 207 ÷ 9 = 23."
+              },
+              {
+                "option": "24",
+                "text": "That is 1 too much. Area = length × width, so divide: 207 ÷ 9 = 23."
+              },
+              {
+                "option": "25",
+                "text": "That is 2 too much. Area = length × width, so divide: 207 ÷ 9 = 23."
+              }
+            ],
+            "right": "23. Area = length × width, so divide: 207 ÷ 9 = 23.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.45
+                ],
+                [
+                  0,
+                  0.45
+                ]
+              ],
+              "labels": [
+                "?",
+                "9 ft",
+                "",
+                ""
+              ],
+              "c": 4
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The perimeter of the rectangle is 182 yards. What is the length of the missing side, in yards?",
+            "answer": "31",
+            "wrong": [
+              {
+                "option": "122",
+                "text": "Two sides are 60 yards long, not one. Two sides are 60: 182 − 120 = 62, and the other 2 sides share it: 62 ÷ 2 = 31."
+              },
+              {
+                "option": "62",
+                "text": "Two sides are left; halve what is left. Two sides are 60: 182 − 120 = 62, and the other 2 sides share it: 62 ÷ 2 = 31."
+              },
+              {
+                "option": "91",
+                "text": "Half the perimeter is one length and one width; take the length away. Two sides are 60: 182 − 120 = 62, and the other 2 sides share it: 62 ÷ 2 = 31."
+              }
+            ],
+            "right": "31. Two sides are 60: 182 − 120 = 62, and the other 2 sides share it: 62 ÷ 2 = 31.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.5166666666666667
+                ],
+                [
+                  0,
+                  0.5166666666666667
+                ]
+              ],
+              "labels": [
+                "60 yd",
+                "?",
+                "",
+                ""
+              ],
+              "c": 0
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A square has a perimeter of 344 feet. How long is each side, in feet?",
+            "answer": "86",
+            "wrong": [
+              {
+                "option": "85",
+                "text": "That is 1 too little. A square has 4 equal sides: 344 ÷ 4 = 86."
+              },
+              {
+                "option": "172",
+                "text": "A square has 4 sides; divide by 4, not 2. A square has 4 equal sides: 344 ÷ 4 = 86."
+              },
+              {
+                "option": "340",
+                "text": "Divide by 4; do not subtract. A square has 4 equal sides: 344 ÷ 4 = 86."
+              }
+            ],
+            "right": "86. A square has 4 equal sides: 344 ÷ 4 = 86.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "labels": [
+                "?",
+                "",
+                "",
+                ""
+              ],
+              "c": 5
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The area of the rectangle is 664 square feet. What is the length of the missing side, in feet?",
+            "answer": "83",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "That is the side you already know. Area = length × width, so divide: 664 ÷ 8 = 83."
+              },
+              {
+                "option": "82",
+                "text": "That is 1 too little. Area = length × width, so divide: 664 ÷ 8 = 83."
+              },
+              {
+                "option": "656",
+                "text": "That takes the side away from the area; divide instead. Area = length × width, so divide: 664 ÷ 8 = 83."
+              }
+            ],
+            "right": "83. Area = length × width, so divide: 664 ÷ 8 = 83.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.45
+                ],
+                [
+                  0,
+                  0.45
+                ]
+              ],
+              "labels": [
+                "?",
+                "8 ft",
+                "",
+                ""
+              ],
+              "c": 5
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The area of the rectangle is 80 square yards. What is its perimeter, in yards?",
+            "answer": "42",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "That is only 2 sides; add all 4. The other side is 80 ÷ 5 = 16. Perimeter: 5 + 16 + 5 + 16 = 42."
+              },
+              {
+                "option": "80",
+                "text": "That is the area, not the perimeter. The other side is 80 ÷ 5 = 16. Perimeter: 5 + 16 + 5 + 16 = 42."
+              },
+              {
+                "option": "44",
+                "text": "That is 2 too much. The other side is 80 ÷ 5 = 16. Perimeter: 5 + 16 + 5 + 16 = 42."
+              }
+            ],
+            "right": "42. The other side is 80 ÷ 5 = 16. Perimeter: 5 + 16 + 5 + 16 = 42.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.45
+                ],
+                [
+                  0,
+                  0.45
+                ]
+              ],
+              "labels": [
+                "",
+                "5 yd",
+                "",
+                ""
+              ],
+              "c": 1
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The perimeter of the rectangle is 78 feet. What is its area, in square feet?",
+            "answer": "374",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "That is the missing side; multiply it by 22. The other side is (78 − 44) ÷ 2 = 17. Area: 22 × 17 = 374."
+              },
+              {
+                "option": "748",
+                "text": "Halve what is left before you multiply. The other side is (78 − 44) ÷ 2 = 17. Area: 22 × 17 = 374."
+              },
+              {
+                "option": "1,716",
+                "text": "Find the missing side first; do not multiply by the perimeter. The other side is (78 − 44) ÷ 2 = 17. Area: 22 × 17 = 374."
+              }
+            ],
+            "right": "374. The other side is (78 − 44) ÷ 2 = 17. Area: 22 × 17 = 374.",
+            "shuffle": true,
+            "pic": {
+              "kind": "peri",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  0.7727272727272727
+                ],
+                [
+                  0,
+                  0.7727272727272727
+                ]
+              ],
+              "labels": [
+                "22 ft",
+                "",
+                "",
+                ""
+              ],
+              "c": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

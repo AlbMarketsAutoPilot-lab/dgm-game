@@ -1,0 +1,149 @@
+{
+  "id": "g4-1.3.3",
+  "number": "1.3.3",
+  "name": "Order numbers up to one million",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Order numbers",
+      "text": "To order numbers, compare them two at a time. More digits means greater. With the same number of digits, the first different digit from the left decides. From least to greatest, each number is less than the next: write < between them. From greatest to least, write >. A number between two others is greater than the first and less than the second."
+    },
+    {
+      "heading": "Example",
+      "text": "31,500 < 55,600 < 238,651 < 412,000, from least to greatest. From greatest to least: 412,000 > 238,651 > 55,600 > 31,500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "61,107 < 61,599 < 61,944",
+          "wrong": [
+            {
+              "option": "61,599 < 61,107 < 61,944",
+              "text": "61,599 is not less than 61,107. Compare from the left: the first different digits are in the hundreds place, 5 and 1, so 61,599 is greater."
+            },
+            {
+              "option": "61,107 < 61,944 < 61,599",
+              "text": "61,944 is not less than 61,599. Compare from the left: the first different digits are in the hundreds place, 9 and 5, so 61,944 is greater."
+            },
+            {
+              "option": "61,944 < 61,599 < 61,107",
+              "text": "61,944 is not less than 61,599. Compare from the left: the first different digits are in the hundreds place, 9 and 5, so 61,944 is greater."
+            }
+          ],
+          "right": "61,107 < 61,599 < 61,944. Compare the digits from the left, place by place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put these numbers in order from least to greatest: 32,657; 32,673; 32,710; 32,697. Which number is second?",
+          "answer": "32,673",
+          "wrong": [
+            {
+              "option": "32,657",
+              "text": "32,657 is first. In order: 32,657 < 32,673 < 32,697 < 32,710."
+            },
+            {
+              "option": "32,697",
+              "text": "32,697 is third. In order: 32,657 < 32,673 < 32,697 < 32,710."
+            },
+            {
+              "option": "32,710",
+              "text": "32,710 is fourth. In order: 32,657 < 32,673 < 32,697 < 32,710."
+            }
+          ],
+          "right": "32,673. In order: 32,657 < 32,673 < 32,697 < 32,710."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list is in order from greatest to least?",
+          "answer": "379,979 > 379,899 > 376,993",
+          "wrong": [
+            {
+              "option": "379,899 > 379,979 > 376,993",
+              "text": "379,899 is not greater than 379,979. Compare from the left: the first different digits are in the hundreds place, 9 and 8, so 379,979 is greater."
+            },
+            {
+              "option": "379,979 > 376,993 > 379,899",
+              "text": "376,993 is not greater than 379,899. Compare from the left: the first different digits are in the thousands place, 9 and 6, so 379,899 is greater."
+            },
+            {
+              "option": "376,993 > 379,899 > 379,979",
+              "text": "376,993 is not greater than 379,899. Compare from the left: the first different digits are in the thousands place, 9 and 6, so 379,899 is greater."
+            }
+          ],
+          "right": "379,979 > 379,899 > 376,993. Compare the digits from the left, place by place."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is between 832,393 and 832,610?",
+          "answer": "832,458",
+          "wrong": [
+            {
+              "option": "832,332",
+              "text": "832,332 is less than 832,393. Compare from the left: the first different digits are in the tens place, 9 and 3, so 832,393 is greater."
+            },
+            {
+              "option": "832,669",
+              "text": "832,669 is greater than 832,610. Compare from the left: the first different digits are in the tens place, 6 and 1, so 832,669 is greater."
+            },
+            {
+              "option": "842,393",
+              "text": "842,393 is greater than 832,610. Compare from the left: the first different digits are in the ten thousands place, 4 and 3, so 842,393 is greater."
+            }
+          ],
+          "right": "832,458. 832,393 < 832,458 < 832,610."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Put these numbers in order from greatest to least: 81,219; 138,802; 95,470; 182,465. Which number is third?",
+          "answer": "95,470",
+          "wrong": [
+            {
+              "option": "182,465",
+              "text": "182,465 is first. In order: 182,465 > 138,802 > 95,470 > 81,219."
+            },
+            {
+              "option": "138,802",
+              "text": "138,802 is second. In order: 182,465 > 138,802 > 95,470 > 81,219."
+            },
+            {
+              "option": "81,219",
+              "text": "81,219 is fourth. In order: 182,465 > 138,802 > 95,470 > 81,219."
+            }
+          ],
+          "right": "95,470. In order: 182,465 > 138,802 > 95,470 > 81,219."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "90,642 < 99,626 < 107,801 < 180,793",
+          "wrong": [
+            {
+              "option": "99,626 < 90,642 < 107,801 < 180,793",
+              "text": "99,626 is not less than 90,642. Compare from the left: the first different digits are in the thousands place, 9 and 0, so 99,626 is greater."
+            },
+            {
+              "option": "90,642 < 99,626 < 180,793 < 107,801",
+              "text": "180,793 is not less than 107,801. Compare from the left: the first different digits are in the ten thousands place, 8 and 0, so 180,793 is greater."
+            },
+            {
+              "option": "180,793 < 107,801 < 99,626 < 90,642",
+              "text": "180,793 is not less than 107,801. Compare from the left: the first different digits are in the ten thousands place, 8 and 0, so 180,793 is greater."
+            }
+          ],
+          "right": "90,642 < 99,626 < 107,801 < 180,793. Compare the digits from the left, place by place."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "id": "g4-1.5.1",
+  "number": "1.5.1",
+  "name": "Compare numbers in tables",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare numbers in a table",
+      "text": "Read a table across: each name has its number under it. To find the most or the fewest, compare all the numbers. To count how many are more than a number, compare each one with it. To put them in order, compare two at a time. To check an argument, compare the numbers the right way: more digits is greater; with as many digits, the first different digit from the left decides, not the first digit alone or the last digits."
+    },
+    {
+      "heading": "Example",
+      "text": "Ada says 98,000 > 102,000 because 9 > 1. She is wrong: 102,000 has 6 digits, so it is greater. Ben says 538,900 > 563,200 because 9 hundreds are more than 2 hundreds. He is wrong: the ten thousands decide, and 3 < 6."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which park had the most visits?",
+          "answer": "Rock",
+          "wrong": [
+            {
+              "option": "Glen",
+              "text": "Glen had 95,024. 165,727 has 6 digits and 95,024 only 5, so 95,024 is less."
+            },
+            {
+              "option": "Pine",
+              "text": "Pine had 140,321. Compare from the left: the first different digits are in the ten thousands place, 6 and 4, so 140,321 is less."
+            },
+            {
+              "option": "Elm",
+              "text": "Elm had 163,271. Compare from the left: the first different digits are in the thousands place, 5 and 3, so 163,271 is less."
+            }
+          ],
+          "right": "Rock, with 165,727. Compare from the left: the first different digits are in the thousands place, 5 and 3, so 165,727 is greater.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Park",
+              "Visits"
+            ],
+            "rows": [
+              [
+                "Glen",
+                95024
+              ],
+              [
+                "Pine",
+                140321
+              ],
+              [
+                "Rock",
+                165727
+              ],
+              [
+                "Elm",
+                163271
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which town has the fewest people?",
+          "answer": "Lake",
+          "wrong": [
+            {
+              "option": "Glen",
+              "text": "Glen has 118,918. 118,918 has 6 digits and 88,820 only 5, so 118,918 is greater."
+            },
+            {
+              "option": "Bay",
+              "text": "Bay has 112,710. 112,710 has 6 digits and 88,820 only 5, so 112,710 is greater."
+            },
+            {
+              "option": "Pine",
+              "text": "Pine has 160,518. 160,518 has 6 digits and 88,820 only 5, so 160,518 is greater."
+            }
+          ],
+          "right": "Lake, with 88,820. 112,710 has 6 digits and 88,820 only 5, so 88,820 is less.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Town",
+              "People"
+            ],
+            "rows": [
+              [
+                "Glen",
+                118918
+              ],
+              [
+                "Lake",
+                88820
+              ],
+              [
+                "Bay",
+                112710
+              ],
+              [
+                "Pine",
+                160518
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many parks had more than 250,000 visits?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts a park with fewer. Compare each number with 250,000: Glen (256,717) and Pine (267,365) are more."
+            },
+            {
+              "option": "4",
+              "text": "Not every park has more. Compare each number with 250,000: Glen (256,717) and Pine (267,365) are more."
+            },
+            {
+              "option": "5",
+              "text": "That is 3 too much. Compare each number with 250,000: Glen (256,717) and Pine (267,365) are more."
+            }
+          ],
+          "right": "2. Compare each number with 250,000: Glen (256,717) and Pine (267,365) are more.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Park",
+              "Visits"
+            ],
+            "rows": [
+              [
+                "Glen",
+                256717
+              ],
+              [
+                "Rock",
+                221396
+              ],
+              [
+                "Lake",
+                229315
+              ],
+              [
+                "Pine",
+                267365
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which town has more people than Glen but fewer than Rock?",
+          "answer": "Bay",
+          "wrong": [
+            {
+              "option": "Glen",
+              "text": "Glen has 124,690: that is Glen itself. In order: Pine 80,514, Glen 124,690, Bay 166,513, Rock 170,933. Only Bay is between Glen and Rock."
+            },
+            {
+              "option": "Pine",
+              "text": "Pine has 80,514: not between 124,690 and 170,933. In order: Pine 80,514, Glen 124,690, Bay 166,513, Rock 170,933. Only Bay is between Glen and Rock."
+            },
+            {
+              "option": "Rock",
+              "text": "Rock has 170,933: that is Rock itself. In order: Pine 80,514, Glen 124,690, Bay 166,513, Rock 170,933. Only Bay is between Glen and Rock."
+            }
+          ],
+          "right": "Bay. In order: Pine 80,514, Glen 124,690, Bay 166,513, Rock 170,933. Only Bay is between Glen and Rock.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Town",
+              "People"
+            ],
+            "rows": [
+              [
+                "Bay",
+                166513
+              ],
+              [
+                "Glen",
+                124690
+              ],
+              [
+                "Pine",
+                80514
+              ],
+              [
+                "Rock",
+                170933
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list shows the parks from the most visits to the fewest visits?",
+          "answer": "Lake, Hill, Glen, Oak",
+          "wrong": [
+            {
+              "option": "Hill, Lake, Glen, Oak",
+              "text": "Hill (144,882) is not more than Lake (165,904). Compare from the left: the first different digits are in the ten thousands place, 6 and 4, so 165,904 is greater."
+            },
+            {
+              "option": "Lake, Hill, Oak, Glen",
+              "text": "Oak (94,720) is not more than Glen (143,784). 143,784 has 6 digits and 94,720 only 5, so 143,784 is greater."
+            },
+            {
+              "option": "Oak, Glen, Hill, Lake",
+              "text": "Oak (94,720) is not more than Glen (143,784). 143,784 has 6 digits and 94,720 only 5, so 143,784 is greater."
+            }
+          ],
+          "right": "Lake, Hill, Glen, Oak. Compare the digits from the left, place by place.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Park",
+              "Visits"
+            ],
+            "rows": [
+              [
+                "Oak",
+                94720
+              ],
+              [
+                "Lake",
+                165904
+              ],
+              [
+                "Hill",
+                144882
+              ],
+              [
+                "Glen",
+                143784
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei says Pine picked more apples than Glen because its ones digit, 3, is greater than 1. Is Mei right?",
+          "answer": "No: the thousands digits decide",
+          "wrong": [
+            {
+              "option": "Yes: 3 is more than 1",
+              "text": "The ones digits decide only when all the other digits are the same. Compare from the left: the first different digits are in the thousands place, 8 and 1, so 498,271 is greater."
+            },
+            {
+              "option": "Yes: 491,543 has more digits",
+              "text": "Count the digits again: 491,543 has 6 and 498,271 has 6. Compare from the left: the first different digits are in the thousands place, 8 and 1, so 498,271 is greater."
+            },
+            {
+              "option": "No: they are the same",
+              "text": "The numbers are different. Compare from the left: the first different digits are in the thousands place, 8 and 1, so 498,271 is greater."
+            }
+          ],
+          "right": "No: the thousands digits decide. Compare from the left: the first different digits are in the thousands place, 8 and 1, so 498,271 is greater.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Farm",
+              "Apples"
+            ],
+            "rows": [
+              [
+                "Pine",
+                491543
+              ],
+              [
+                "Glen",
+                498271
+              ]
+            ],
+            "comma": true
+          }
+        }
+      ]
+    }
+  ]
+}

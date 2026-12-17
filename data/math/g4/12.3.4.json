@@ -1,0 +1,250 @@
+{
+  "id": "g4-12.3.4",
+  "number": "12.3.4",
+  "name": "Compare decimals on number lines",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare on number lines",
+      "text": "On a number line, decimals grow from left to right. A point farther right shows a greater decimal: if A is left of B, then A < B. A decimal between two points is right of the first and left of the second. To find how far apart two points are, count the spaces between them, not the ticks: from 0.91 to 0.99 is 8 hundredths. Between two ticks of tenths, such as 0.9 and 1, are the hundredths 0.91 to 0.99."
+    },
+    {
+      "heading": "Example",
+      "text": "0.95 is between 0.9 and 1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point A and point B show two decimals. Which comparison is true?",
+          "answer": "5.7 > 5.1",
+          "wrong": [
+            {
+              "option": "5.7 < 5.1",
+              "text": "The sign points the wrong way. The point farther right is greater: 5.7 > 5.1."
+            },
+            {
+              "option": "5.1 > 5.7",
+              "text": "That swaps the numbers but keeps the sign. The point farther right is greater: 5.7 > 5.1."
+            },
+            {
+              "option": "5.7 = 5.1",
+              "text": "The two decimals are not equal. The point farther right is greater: 5.7 > 5.1."
+            }
+          ],
+          "right": "5.7 > 5.1. The point farther right is greater: 5.7 > 5.1.",
+          "pic": {
+            "kind": "dline",
+            "a": 500,
+            "b": 600,
+            "by": 10,
+            "pts": [
+              [
+                570,
+                "A"
+              ],
+              [
+                510,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point shows the least decimal?",
+          "answer": "A",
+          "wrong": [
+            {
+              "option": "B",
+              "text": "Point B is at 9.3. On a number line, decimals grow to the right: point A, at 9.1, is the farthest left."
+            },
+            {
+              "option": "C",
+              "text": "Point C is at 9.4. On a number line, decimals grow to the right: point A, at 9.1, is the farthest left."
+            },
+            {
+              "option": "D",
+              "text": "Point D is at 9.6. On a number line, decimals grow to the right: point A, at 9.1, is the farthest left."
+            }
+          ],
+          "right": "A. On a number line, decimals grow to the right: point A, at 9.1, is the farthest left.",
+          "pic": {
+            "kind": "dline",
+            "a": 900,
+            "b": 1000,
+            "by": 10,
+            "pts": [
+              [
+                910,
+                "A"
+              ],
+              [
+                930,
+                "B"
+              ],
+              [
+                940,
+                "C"
+              ],
+              [
+                960,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is greater than point A and less than point B?",
+          "answer": "0.22",
+          "wrong": [
+            {
+              "option": "0.2",
+              "text": "It is less than 0.21. 0.21 < 0.22 < 0.29: 22 hundredths is between 21 and 29 hundredths."
+            },
+            {
+              "option": "0.21",
+              "text": "It is 0.21 itself, not between. 0.21 < 0.22 < 0.29: 22 hundredths is between 21 and 29 hundredths."
+            },
+            {
+              "option": "0.29",
+              "text": "It is 0.29 itself, not between. 0.21 < 0.22 < 0.29: 22 hundredths is between 21 and 29 hundredths."
+            }
+          ],
+          "right": "0.22. 0.21 < 0.22 < 0.29: 22 hundredths is between 21 and 29 hundredths.",
+          "pic": {
+            "kind": "dline",
+            "a": 20,
+            "b": 30,
+            "by": 1,
+            "pts": [
+              [
+                21,
+                "A"
+              ],
+              [
+                29,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is less than the decimal at point A?",
+          "answer": "1.26",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "It is farther right on the line. Point A is at 1.4; 1.26 is to its left, so 1.26 < 1.4."
+            },
+            {
+              "option": "1.43",
+              "text": "It is 1.4 and some hundredths more, so it is greater. Point A is at 1.4; 1.26 is to its left, so 1.26 < 1.4."
+            },
+            {
+              "option": "1.5",
+              "text": "It is one tick to the right of point A. Point A is at 1.4; 1.26 is to its left, so 1.26 < 1.4."
+            }
+          ],
+          "right": "1.26. Point A is at 1.4; 1.26 is to its left, so 1.26 < 1.4.",
+          "pic": {
+            "kind": "dline",
+            "a": 0,
+            "b": 200,
+            "by": 10,
+            "pts": [
+              [
+                140,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many hundredths apart are point A and point B?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That counts the ticks, not the spaces. Point A is at 2.31, which is 231 hundredths, and point B at 2.42, 242 hundredths: 242 minus 231 is 11."
+            },
+            {
+              "option": "21",
+              "text": "That is one tenth too many. Point A is at 2.31, which is 231 hundredths, and point B at 2.42, 242 hundredths: 242 minus 231 is 11."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too much. Point A is at 2.31, which is 231 hundredths, and point B at 2.42, 242 hundredths: 242 minus 231 is 11."
+            }
+          ],
+          "right": "11. Point A is at 2.31, which is 231 hundredths, and point B at 2.42, 242 hundredths: 242 minus 231 is 11.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dline",
+            "a": 230,
+            "b": 250,
+            "by": 1,
+            "pts": [
+              [
+                231,
+                "A"
+              ],
+              [
+                242,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point A and point B are next to each other. Which decimal is between them?",
+          "answer": "0.44",
+          "wrong": [
+            {
+              "option": "0.53",
+              "text": "It is greater than 0.5. 0.4 < 0.44 < 0.5: 44 hundredths is between 40 and 50 hundredths."
+            },
+            {
+              "option": "0.4",
+              "text": "It is 0.4 itself, not between. 0.4 < 0.44 < 0.5: 44 hundredths is between 40 and 50 hundredths."
+            },
+            {
+              "option": "0.5",
+              "text": "It is 0.5 itself, not between. 0.4 < 0.44 < 0.5: 44 hundredths is between 40 and 50 hundredths."
+            }
+          ],
+          "right": "0.44. 0.4 < 0.44 < 0.5: 44 hundredths is between 40 and 50 hundredths.",
+          "pic": {
+            "kind": "dline",
+            "a": 0,
+            "b": 100,
+            "by": 10,
+            "pts": [
+              [
+                40,
+                "A"
+              ],
+              [
+                50,
+                "B"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

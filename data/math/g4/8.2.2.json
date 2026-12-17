@@ -1,0 +1,242 @@
+{
+  "id": "g4-8.2.2",
+  "number": "8.2.2",
+  "name": "Identify equivalent fractions using number lines",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal fractions on number lines",
+      "text": "Number lines of the same length, one under the other, show equal fractions at the same place. If the top line is cut into 7 parts and the bottom line into 14, each part of the top line is 2 parts of the bottom line. So a dot at 4/7 on the top line is right over 8/14 on the bottom line: 4/7 = 8/14. Count the bottom line's own parts from 0 to the place under the dot; the bottom number is how many parts are in one whole of that line. With a third line cut into 21 parts, 4/7 = 8/14 = 12/21. A fraction one part away is not equal."
+    },
+    {
+      "heading": "Example",
+      "text": "11/7 = 22/14: past 1, both at the same place."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dot on the top line is at 3/5. Which fraction on the bottom line is equal to 3/5?",
+          "answer": "6/10",
+          "wrong": [
+            {
+              "option": "3/10",
+              "text": "On the bottom line, count its own parts from 0 to the place under the dot. The bottom line has 2 parts under each part of the top line: 3/5 = 6/10."
+            },
+            {
+              "option": "7/10",
+              "text": "That is one part past the dot. The bottom line has 2 parts under each part of the top line: 3/5 = 6/10."
+            },
+            {
+              "option": "5/10",
+              "text": "That is one part before the dot. The bottom line has 2 parts under each part of the top line: 3/5 = 6/10."
+            }
+          ],
+          "right": "6/10. The bottom line has 2 parts under each part of the top line: 3/5 = 6/10.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 5,
+                "to": 1,
+                "dot": 3
+              },
+              {
+                "n": 10,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The two dots are at the same place. Which equation is true?",
+          "answer": "3/6 = 6/12",
+          "wrong": [
+            {
+              "option": "3/6 = 3/12",
+              "text": "The bottom dot is 6 parts from 0, not 3. The top dot is 3 of 6 parts and the bottom dot is 6 of 12 parts, at the same place."
+            },
+            {
+              "option": "3/6 = 7/12",
+              "text": "Count the parts of the bottom line again. The top dot is 3 of 6 parts and the bottom dot is 6 of 12 parts, at the same place."
+            },
+            {
+              "option": "3/6 = 6/6",
+              "text": "The bottom line is cut into 12 parts in each whole. The top dot is 3 of 6 parts and the bottom dot is 6 of 12 parts, at the same place."
+            }
+          ],
+          "right": "3/6 = 6/12. The top dot is 3 of 6 parts and the bottom dot is 6 of 12 parts, at the same place.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 6,
+                "to": 1,
+                "dot": 3
+              },
+              {
+                "n": 12,
+                "to": 1,
+                "dot": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dot on the top line is at 1/2. Which two fractions on the other lines are equal to 1/2?",
+          "answer": "2/4 and 4/8",
+          "wrong": [
+            {
+              "option": "1/4 and 1/8",
+              "text": "The top numbers must count each line's parts up to the place under the dot. Under 1/2: 2 of 4 parts on the middle line and 4 of 8 parts on the bottom line, so 1/2 = 2/4 = 4/8."
+            },
+            {
+              "option": "2/4 and 2/8",
+              "text": "On the bottom line, count its own parts. Under 1/2: 2 of 4 parts on the middle line and 4 of 8 parts on the bottom line, so 1/2 = 2/4 = 4/8."
+            },
+            {
+              "option": "3/4 and 5/8",
+              "text": "Both are one part past the dot. Under 1/2: 2 of 4 parts on the middle line and 4 of 8 parts on the bottom line, so 1/2 = 2/4 = 4/8."
+            }
+          ],
+          "right": "2/4 and 4/8. Under 1/2: 2 of 4 parts on the middle line and 4 of 8 parts on the bottom line, so 1/2 = 2/4 = 4/8.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 1,
+                "dot": 1
+              },
+              {
+                "n": 4,
+                "to": 1
+              },
+              {
+                "n": 8,
+                "to": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dot on the top line is at 3/2. Which fraction on the bottom line is equal to 3/2?",
+          "answer": "6/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "On the bottom line, count its own parts from 0 to the place under the dot. The bottom line has 2 parts under each part of the top line: 3/2 = 6/4."
+            },
+            {
+              "option": "7/4",
+              "text": "That is one part past the dot. The bottom line has 2 parts under each part of the top line: 3/2 = 6/4."
+            },
+            {
+              "option": "5/4",
+              "text": "That is one part before the dot. The bottom line has 2 parts under each part of the top line: 3/2 = 6/4."
+            }
+          ],
+          "right": "6/4. The bottom line has 2 parts under each part of the top line: 3/2 = 6/4.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 2,
+                "dot": 3
+              },
+              {
+                "n": 4,
+                "to": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the number lines. Which fraction is NOT equal to the other three?",
+          "answer": "19/12",
+          "wrong": [
+            {
+              "option": "3/2",
+              "text": "It is at the dot. 19/12 is one part away from the dot's place; the others are all at 3/2."
+            },
+            {
+              "option": "6/4",
+              "text": "It is right under 3/2. 19/12 is one part away from the dot's place; the others are all at 3/2."
+            },
+            {
+              "option": "18/12",
+              "text": "It is right under 3/2. 19/12 is one part away from the dot's place; the others are all at 3/2."
+            }
+          ],
+          "right": "19/12. 19/12 is one part away from the dot's place; the others are all at 3/2.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 2,
+                "to": 2,
+                "dot": 3
+              },
+              {
+                "n": 4,
+                "to": 2
+              },
+              {
+                "n": 12,
+                "to": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The dot on the top line is at 5/3. Which fraction on the bottom line is equal to 5/3?",
+          "answer": "15/9",
+          "wrong": [
+            {
+              "option": "5/9",
+              "text": "On the bottom line, count its own parts from 0 to the place under the dot. The bottom line has 3 parts under each part of the top line: 5/3 = 15/9."
+            },
+            {
+              "option": "16/9",
+              "text": "That is one part past the dot. The bottom line has 3 parts under each part of the top line: 5/3 = 15/9."
+            },
+            {
+              "option": "14/9",
+              "text": "That is one part before the dot. The bottom line has 3 parts under each part of the top line: 5/3 = 15/9."
+            }
+          ],
+          "right": "15/9. The bottom line has 3 parts under each part of the top line: 5/3 = 15/9.",
+          "pic": {
+            "kind": "flines",
+            "ls": [
+              {
+                "n": 3,
+                "to": 2,
+                "dot": 5
+              },
+              {
+                "n": 9,
+                "to": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g4-8.6.2",
+  "number": "8.6.2",
+  "name": "Compare fractions",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare fractions",
+      "text": "To compare fractions with different bottom numbers, make the bottom numbers the same. 4/7 and 9/14: 4/7 = 8/14, and 8 fourteenths is less than 9 fourteenths, so 4/7 < 9/14. When no bottom number is a multiple of the other, use a multiple of both: 3/7 and 5/11 both become seventy-sevenths, 33/77 and 35/77. With the same top numbers, the smaller bottom number makes bigger parts: 5/7 > 5/11. A fraction equal to another is not greater or less. Read the symbols: > opens toward the greater number."
+    },
+    {
+      "heading": "Example",
+      "text": "6/11 and 4/7: 42/77 < 44/77, so 6/11 < 4/7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Compare 6/10 and 4/5. Which comparison is true?",
+          "answer": "6/10 < 4/5",
+          "wrong": [
+            {
+              "option": "6/10 > 4/5",
+              "text": "6/10 is less than 4/5, not greater. With 10 as the bottom number: 4/5 = 8/10. 6/10 < 4/5."
+            },
+            {
+              "option": "6/10 = 4/5",
+              "text": "6/10 and 4/5 are not the same size. With 10 as the bottom number: 4/5 = 8/10. 6/10 < 4/5."
+            },
+            {
+              "option": "4/5 < 6/10",
+              "text": "That says 4/5 is less, but 4/5 is greater. With 10 as the bottom number: 4/5 = 8/10. 6/10 < 4/5."
+            }
+          ],
+          "right": "6/10 < 4/5. With 10 as the bottom number: 4/5 = 8/10. 6/10 < 4/5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Compare 2/10 and 2/3. Which comparison is true?",
+          "answer": "2/10 < 2/3",
+          "wrong": [
+            {
+              "option": "2/10 > 2/3",
+              "text": "2/10 is less than 2/3, not greater. The same top number: 2 thirds are more than 2 tenths, because the parts are bigger, so 2/10 < 2/3."
+            },
+            {
+              "option": "2/10 = 2/3",
+              "text": "2/10 and 2/3 are not the same size. The same top number: 2 thirds are more than 2 tenths, because the parts are bigger, so 2/10 < 2/3."
+            },
+            {
+              "option": "2/3 < 2/10",
+              "text": "That says 2/3 is less, but 2/3 is greater. The same top number: 2 thirds are more than 2 tenths, because the parts are bigger, so 2/10 < 2/3."
+            }
+          ],
+          "right": "2/10 < 2/3. The same top number: 2 thirds are more than 2 tenths, because the parts are bigger, so 2/10 < 2/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction is greater than 1/5?",
+          "answer": "3/10",
+          "wrong": [
+            {
+              "option": "2/10",
+              "text": "2/10 is equal to 1/5: multiply its top and bottom by 2. With 10 as the bottom number: 1/5 = 2/10. So 3/10 > 1/5."
+            },
+            {
+              "option": "1/12",
+              "text": "With 60 as the bottom number: 1/12 = 5/60 and 1/5 = 12/60. So 1/12 is less than 1/5. With 10 as the bottom number: 1/5 = 2/10. So 3/10 > 1/5."
+            },
+            {
+              "option": "2/12",
+              "text": "With 60 as the bottom number: 2/12 = 10/60 and 1/5 = 12/60. So 2/12 is less than 1/5. With 10 as the bottom number: 1/5 = 2/10. So 3/10 > 1/5."
+            }
+          ],
+          "right": "3/10. With 10 as the bottom number: 1/5 = 2/10. So 3/10 > 1/5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction is less than 1/4?",
+          "answer": "2/10",
+          "wrong": [
+            {
+              "option": "2/8",
+              "text": "2/8 is equal to 1/4: multiply its top and bottom by 2. With 20 as the bottom number: 2/10 = 4/20 and 1/4 = 5/20. So 2/10 < 1/4."
+            },
+            {
+              "option": "9/10",
+              "text": "With 20 as the bottom number: 9/10 = 18/20 and 1/4 = 5/20. So 9/10 is greater than 1/4. With 20 as the bottom number: 2/10 = 4/20 and 1/4 = 5/20. So 2/10 < 1/4."
+            },
+            {
+              "option": "10/12",
+              "text": "With 12 as the bottom number: 1/4 = 3/12. So 10/12 is greater than 1/4. With 20 as the bottom number: 2/10 = 4/20 and 1/4 = 5/20. So 2/10 < 1/4."
+            }
+          ],
+          "right": "2/10. With 20 as the bottom number: 2/10 = 4/20 and 1/4 = 5/20. So 2/10 < 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compare 4/5 and 5/6. Which comparison is true?",
+          "answer": "4/5 < 5/6",
+          "wrong": [
+            {
+              "option": "4/5 > 5/6",
+              "text": "4/5 is less than 5/6, not greater. With 30 as the bottom number: 4/5 = 24/30 and 5/6 = 25/30. 4/5 < 5/6."
+            },
+            {
+              "option": "4/5 = 5/6",
+              "text": "4/5 and 5/6 are not the same size. With 30 as the bottom number: 4/5 = 24/30 and 5/6 = 25/30. 4/5 < 5/6."
+            },
+            {
+              "option": "5/6 < 4/5",
+              "text": "That says 5/6 is less, but 5/6 is greater. With 30 as the bottom number: 4/5 = 24/30 and 5/6 = 25/30. 4/5 < 5/6."
+            }
+          ],
+          "right": "4/5 < 5/6. With 30 as the bottom number: 4/5 = 24/30 and 5/6 = 25/30. 4/5 < 5/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Order 2/4, 1/3 and 3/5. Which list goes from least to greatest?",
+          "answer": "1/3, 2/4, 3/5",
+          "wrong": [
+            {
+              "option": "3/5, 2/4, 1/3",
+              "text": "That goes from greatest to least. 1/3 = 20/60; 2/4 = 30/60; 3/5 = 36/60. So: 1/3 < 2/4 < 3/5."
+            },
+            {
+              "option": "2/4, 1/3, 3/5",
+              "text": "1/3 is less than 2/4, so it comes first. 1/3 = 20/60; 2/4 = 30/60; 3/5 = 36/60. So: 1/3 < 2/4 < 3/5."
+            },
+            {
+              "option": "1/3, 3/5, 2/4",
+              "text": "2/4 is less than 3/5, so it comes before it. 1/3 = 20/60; 2/4 = 30/60; 3/5 = 36/60. So: 1/3 < 2/4 < 3/5."
+            }
+          ],
+          "right": "1/3, 2/4, 3/5. 1/3 = 20/60; 2/4 = 30/60; 3/5 = 36/60. So: 1/3 < 2/4 < 3/5."
+        }
+      ]
+    }
+  ]
+}

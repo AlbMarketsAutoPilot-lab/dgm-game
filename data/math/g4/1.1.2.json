@@ -1,0 +1,149 @@
+{
+  "id": "g4-1.1.2",
+  "number": "1.1.2",
+  "name": "Writing numbers up to one million in words: convert digits to words",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write numbers in words",
+      "text": "Read a number in two parts. The digits before the comma tell how many thousands: read them like a number up to 999, say thousand, and write a comma. Then read the last three digits. A 0 gets no word. Numbers from 21 to 99 that are not tens get a hyphen: forty-five. Do not write and. Watch the teens and the tens: 15 is fifteen, 50 is fifty; and do not swap the tens and the ones."
+    },
+    {
+      "heading": "Example",
+      "text": "412,000 is four hundred twelve thousand. 803,415 is eight hundred three thousand, four hundred fifteen. 300,090 is three hundred thousand, ninety."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write 49,552 in words?",
+          "answer": "forty-nine thousand, five hundred fifty-two",
+          "wrong": [
+            {
+              "option": "forty-nine thousand, five hundred twenty-five",
+              "text": "That names 49,525. Read the thousands first, the number before the comma: forty-nine thousand; then the rest: five hundred fifty-two."
+            },
+            {
+              "option": "ninety-four thousand, five hundred fifty-two",
+              "text": "That names 94,552. Read the thousands first, the number before the comma: forty-nine thousand; then the rest: five hundred fifty-two."
+            },
+            {
+              "option": "four hundred ninety thousand, five hundred fifty-two",
+              "text": "That names 490,552. Read the thousands first, the number before the comma: forty-nine thousand; then the rest: five hundred fifty-two."
+            }
+          ],
+          "right": "forty-nine thousand, five hundred fifty-two. Read the thousands first, the number before the comma: forty-nine thousand; then the rest: five hundred fifty-two."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In words, 83,850 is eighty-three thousand, ___. What words go in the blank?",
+          "answer": "eight hundred fifty",
+          "wrong": [
+            {
+              "option": "eight hundred five",
+              "text": "That is 805, but the last three digits are 850. Read the thousands first, the number before the comma: eighty-three thousand; then the rest: eight hundred fifty."
+            },
+            {
+              "option": "eighty-five",
+              "text": "That is 85, but the last three digits are 850. Read the thousands first, the number before the comma: eighty-three thousand; then the rest: eight hundred fifty."
+            },
+            {
+              "option": "eight hundred fifteen",
+              "text": "That is 815, but the last three digits are 850. Read the thousands first, the number before the comma: eighty-three thousand; then the rest: eight hundred fifty."
+            }
+          ],
+          "right": "eight hundred fifty. Read the thousands first, the number before the comma: eighty-three thousand; then the rest: eight hundred fifty."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you write 909,242 in words?",
+          "answer": "nine hundred nine thousand, two hundred forty-two",
+          "wrong": [
+            {
+              "option": "nine hundred nine thousand, two hundred twenty-four",
+              "text": "That names 909,224. Read the thousands first, the number before the comma: nine hundred nine thousand; then the rest: two hundred forty-two."
+            },
+            {
+              "option": "nine hundred ninety thousand, two hundred forty-two",
+              "text": "That names 990,242. Read the thousands first, the number before the comma: nine hundred nine thousand; then the rest: two hundred forty-two."
+            },
+            {
+              "option": "ninety-nine thousand, two hundred forty-two",
+              "text": "That names 99,242. Read the thousands first, the number before the comma: nine hundred nine thousand; then the rest: two hundred forty-two."
+            }
+          ],
+          "right": "nine hundred nine thousand, two hundred forty-two. Read the thousands first, the number before the comma: nine hundred nine thousand; then the rest: two hundred forty-two."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In words, 550,839 is ___ thousand, eight hundred thirty-nine. What words go in the blank?",
+          "answer": "five hundred fifty",
+          "wrong": [
+            {
+              "option": "five hundred five",
+              "text": "That is 505, but the number before the comma is 550. Read the thousands first, the number before the comma: five hundred fifty thousand; then the rest: eight hundred thirty-nine."
+            },
+            {
+              "option": "fifty-five",
+              "text": "That is 55, but the number before the comma is 550. Read the thousands first, the number before the comma: five hundred fifty thousand; then the rest: eight hundred thirty-nine."
+            },
+            {
+              "option": "five hundred fifteen",
+              "text": "That is 515, but the number before the comma is 550. Read the thousands first, the number before the comma: five hundred fifty thousand; then the rest: eight hundred thirty-nine."
+            }
+          ],
+          "right": "five hundred fifty. Read the thousands first, the number before the comma: five hundred fifty thousand; then the rest: eight hundred thirty-nine."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How do you write 103,780 in words?",
+          "answer": "one hundred three thousand, seven hundred eighty",
+          "wrong": [
+            {
+              "option": "one hundred three thousand, seven hundred eight",
+              "text": "That names 103,708. Read the thousands first, the number before the comma: one hundred three thousand; then the rest: seven hundred eighty."
+            },
+            {
+              "option": "one hundred three thousand, seventy-eight",
+              "text": "That names 103,078. Read the thousands first, the number before the comma: one hundred three thousand; then the rest: seven hundred eighty."
+            },
+            {
+              "option": "one hundred three thousand, seven hundred eighteen",
+              "text": "That names 103,718. Read the thousands first, the number before the comma: one hundred three thousand; then the rest: seven hundred eighty."
+            }
+          ],
+          "right": "one hundred three thousand, seven hundred eighty. Read the thousands first, the number before the comma: one hundred three thousand; then the rest: seven hundred eighty."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How do you write 202,003 in words?",
+          "answer": "two hundred two thousand, three",
+          "wrong": [
+            {
+              "option": "two hundred two thousand, thirty",
+              "text": "That names 202,030. Read the thousands first, the number before the comma: two hundred two thousand; then the rest: three."
+            },
+            {
+              "option": "two hundred twenty thousand, three",
+              "text": "That names 220,003. Read the thousands first, the number before the comma: two hundred two thousand; then the rest: three."
+            },
+            {
+              "option": "twenty-two thousand, three",
+              "text": "That names 22,003. Read the thousands first, the number before the comma: two hundred two thousand; then the rest: three."
+            }
+          ],
+          "right": "two hundred two thousand, three. Read the thousands first, the number before the comma: two hundred two thousand; then the rest: three."
+        }
+      ]
+    }
+  ]
+}

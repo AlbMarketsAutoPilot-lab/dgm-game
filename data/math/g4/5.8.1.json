@@ -1,0 +1,153 @@
+{
+  "id": "g4-5.8.1",
+  "number": "5.8.1",
+  "name": "Divide 2-digit and 3-digit numbers by 1-digit numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Share by place value",
+      "text": "Share the biggest place first. If a place cannot be shared, or something is left over, regroup it into the next place: 1 hundred is 10 tens, 1 ten is 10 ones. Then share that place. The quotient's first digit is in the first place that can be shared. Check with multiplication: the divisor times the quotient is the dividend."
+    },
+    {
+      "heading": "Example",
+      "text": "996 ÷ 2: 9 hundreds give 4 hundreds each, 1 hundred left = 10 tens; 19 tens give 9 tens each, 1 ten left = 10 ones; 16 ones give 8 each: 498."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 96 ÷ 6.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "What is left over in a place must be regrouped and shared with the next place. 96 ÷ 6 = 16: 6 × 16 = 96."
+            },
+            {
+              "option": "1",
+              "text": "A digit is missing. 96 ÷ 6 = 16: 6 × 16 = 96."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. 96 ÷ 6 = 16: 6 × 16 = 96."
+            }
+          ],
+          "right": "16. 96 ÷ 6 = 16: 6 × 16 = 96.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "135 is 13 tens and 5 ones. To find 135 ÷ 3, first share the 13 tens equally among 3 groups. How many tens does each group get?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Share all 13 tens, not only the hundreds. 13 ÷ 3 = 4 R 1: each group gets 4 tens, and 1 ten is regrouped as ones."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. 13 ÷ 3 = 4 R 1: each group gets 4 tens, and 1 ten is regrouped as ones."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. 13 ÷ 3 = 4 R 1: each group gets 4 tens, and 1 ten is regrouped as ones."
+            }
+          ],
+          "right": "4. 13 ÷ 3 = 4 R 1: each group gets 4 tens, and 1 ten is regrouped as ones.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find 558 ÷ 9.",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "What is left over in a place must be regrouped and shared with the next place. 558 ÷ 9 = 62: 9 × 62 = 558."
+            },
+            {
+              "option": "6",
+              "text": "A digit is missing. 558 ÷ 9 = 62: 9 × 62 = 558."
+            },
+            {
+              "option": "620",
+              "text": "That is one digit too many. 558 ÷ 9 = 62: 9 × 62 = 558."
+            }
+          ],
+          "right": "62. 558 ÷ 9 = 62: 9 × 62 = 558.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many digits does the quotient 733 ÷ 9 have?",
+          "answer": "2 digits",
+          "wrong": [
+            {
+              "option": "3 digits",
+              "text": "That is how many digits the dividend has. 7 hundreds cannot be shared by 9; regroup them, so the quotient starts in the tens place: 2 digits."
+            },
+            {
+              "option": "1 digits",
+              "text": "That is one digit too few. 7 hundreds cannot be shared by 9; regroup them, so the quotient starts in the tens place: 2 digits."
+            },
+            {
+              "option": "4 digits",
+              "text": "That is two digits too many. 7 hundreds cannot be shared by 9; regroup them, so the quotient starts in the tens place: 2 digits."
+            }
+          ],
+          "right": "2 digits. 7 hundreds cannot be shared by 9; regroup them, so the quotient starts in the tens place: 2 digits."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find 637 ÷ 5.",
+          "answer": "127 R 2",
+          "wrong": [
+            {
+              "option": "126 R 7",
+              "text": "The remainder 7 is not less than 5. 637 ÷ 5 = 127 R 2: 5 × 127 = 635 and 635 + 2 = 637."
+            },
+            {
+              "option": "128 R 2",
+              "text": "128 groups of 5 make 640, more than 637. 637 ÷ 5 = 127 R 2: 5 × 127 = 635 and 635 + 2 = 637."
+            },
+            {
+              "option": "127 R 3",
+              "text": "The remainder is what is left: 2. 637 ÷ 5 = 127 R 2: 5 × 127 = 635 and 635 + 2 = 637."
+            }
+          ],
+          "right": "127 R 2. 637 ÷ 5 = 127 R 2: 5 × 127 = 635 and 635 + 2 = 637."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam found 675 ÷ 5 = 111. Check with multiplication. What is the right quotient?",
+          "answer": "135",
+          "wrong": [
+            {
+              "option": "1,350",
+              "text": "That is one digit too many. 675 ÷ 5 = 135: 5 × 135 = 675."
+            },
+            {
+              "option": "136",
+              "text": "That is 1 too much. 675 ÷ 5 = 135: 5 × 135 = 675."
+            },
+            {
+              "option": "137",
+              "text": "That is 2 too much. 675 ÷ 5 = 135: 5 × 135 = 675."
+            }
+          ],
+          "right": "135. 675 ÷ 5 = 135: 5 × 135 = 675.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

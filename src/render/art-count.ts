@@ -11,9 +11,11 @@ import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
-import { type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
+import { dgrid, type DLine, dline, type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
-import { amodel, type LFig, lines, turn } from "./art-lines";
+import { afan, amodel, type CRow, cstrip, darray, type Fan, type LFig, lines, prot, type Prot, turn } from "./art-lines";
+import { type PCell, prow } from "./art-pat";
+export type { PCell } from "./art-pat";
 export type { Share, ShareLook } from "./art-share";
 import { buildCubes, compose, depth, oneFlat, oneObject, oneSolid, shapesGroup, shelf, sticks, type CompId, type FlatKind, type ObjectKind, type SceneItem, type SolidKind } from "./art-shapes";
 export type { CompId, FlatKind, ObjectKind, SceneItem, SolidKind } from "./art-shapes";
@@ -106,7 +108,7 @@ export type CountPic =
   | { kind: "stack"; items: SolidKind[]; side?: boolean }
   | { kind: "turned"; t: Turned; c: number }
   | { kind: "share"; s: Share }
-  | { kind: "shares"; items: Share[] }
+  | { kind: "shares"; items: Share[]; plain?: boolean }
   | { kind: "place"; h: number; t: number; o: number; tall?: boolean }
   | { kind: "place2"; a: [number, number, number]; b: [number, number, number] }
   | { kind: "placeSub"; a: [number, number, number]; away: [number, number, number]; brk?: [boolean, boolean] }
@@ -115,14 +117,14 @@ export type CountPic =
   | { kind: "open"; start: number; steps: number[]; end?: boolean; askStep?: number; hide?: number[] }
   | { kind: "bar"; parts: number[]; ask: number }
   | { kind: "barCmp"; big: number; small: number; ask: "big" | "small" | "diff"; names: [string, string] }
-  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" }
+  | { kind: "io"; rule?: number; ins: number[]; outs: number[]; ask?: ["in" | "out", number]; op?: "−" | "÷" | "×" }
   | { kind: "col"; nums: number[]; carry?: number | "?"; below: (number | "?")[]; op?: "−"; trade?: [number | "?", number | "?"]; carryH?: number | "?" }
   | { kind: "pairs"; t: Thing; n: number }
   | { kind: "array"; t: Thing; rows: number; cols: number; cover?: number }
   | { kind: "groups"; t: Thing; sizes: number[]; loose?: number; wrap?: number }
   | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
   | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
-  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number }
+  | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number; comma?: boolean; money?: boolean }
   | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
   | { kind: "strip"; k: number; size: number | "?"; total: number | "?" }
@@ -133,13 +135,20 @@ export type CountPic =
   | { kind: "tally3"; rows: [string, number][] }
   | { kind: "beaker"; cups: Beaker[] }
   | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
-  | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
+  | { kind: "lines"; figs: LFig[]; rt?: [number, number, number]; grid?: boolean; rts?: [number, number, number][] }
   | { kind: "turn"; n: number; k: number }
-  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[] }
+  | ({ kind: "prot" } & Prot)
+  | ({ kind: "afan" } & Fan)
+  | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number }
+  | { kind: "darray"; rows: number; cols: number; split?: boolean }
+  | { kind: "cstrip"; rows: CRow[]; whole?: number | "?"; diff?: number | "?" }
+  | { kind: "prow"; cells: PCell[]; nums?: boolean; more?: boolean; per?: number }
   | { kind: "fbar"; bars: FBar[]; one?: boolean; c?: number }
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
-  | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number; unit?: "in" | "cm" };
+  | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number; unit?: "in" | "cm"; w?: string; of?: string }
+  | { kind: "dgrid"; n: 10 | 100; ks: number[]; labs?: string[]; c?: number; k2?: number[]; x?: number[] }
+  | ({ kind: "dline" } & DLine);
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
 const WOOD = "#9a4a32", WOOD_HI = "#c46a4b", WOOD_LO = "#6e2f1f", CELL = "#fbf3e0";
@@ -832,7 +841,7 @@ export function countPic(p: CountPic): string {
     case "stack": return stack(p.items, p.side);
     case "turned": return turned(p.t, p.c);
     case "share": return share(p.s);
-    case "shares": return shares(p.items);
+    case "shares": return shares(p.items, !p.plain); // plain (Grade 4 Topic 10): equal groups, no letters
     case "place": return place(p.h, p.t, p.o, p.tall);
     case "place2": return place2(p.a, p.b);
     case "placeSub": return placeSub(p.a, p.away, p.brk);
@@ -848,7 +857,7 @@ export function countPic(p: CountPic): string {
     case "groups": return groups(p.t, p.sizes, p.loose, p.wrap);
     case "lplot": return lplot(p.from, p.to, p.xs, p.unit, p.miss);
     case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
-    case "table": return table(p.head, p.rows, !!p.marks, p.ask);
+    case "table": return table(p.head, p.rows, !!p.marks, p.ask, !!p.comma, !!p.money);
     case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
     case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
     case "strip": return strip(p.k, p.size, p.total);
@@ -859,12 +868,19 @@ export function countPic(p: CountPic): string {
     case "tally3": return tally3(p.rows);
     case "beaker": return beaker(p.cups);
     case "dial": return dial(p.max, p.step, p.lab, p.v, p.unit);
-    case "lines": return lines(p.figs, p.rt);
+    case "lines": return lines(p.figs, p.rt, p.grid, p.rts);
     case "turn": return turn(p.n, p.k);
-    case "amodel": return amodel(p.top, p.side, p.show);
+    case "prot": return prot(p);
+    case "afan": return afan(p);
+    case "amodel": return amodel(p.top, p.side, p.show, p);
+    case "darray": return darray(p.rows, p.cols, !!p.split);
+    case "cstrip": return cstrip(p.rows, p.whole, p.diff);
+    case "prow": return prow(p.cells, !!p.nums, !!p.more, p.per);
     case "fbar": return fbar(p.bars, !!p.one, p.c ?? 0);
     case "fline": return fline(p);
     case "flines": return flines(p.ls);
-    case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss, p.unit);
+    case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss, p.unit, p.w, p.of);
+    case "dgrid": return dgrid(p.n, p.ks, p.labs, p.c ?? 0, p.k2, p.x);
+    case "dline": return dline(p);
   }
 }

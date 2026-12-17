@@ -1,0 +1,291 @@
+{
+  "id": "g4-1.4.2",
+  "number": "1.4.2",
+  "name": "Rounding input/output tables",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rounding tables",
+      "text": "In a rounding table, each Out number is its In number rounded by the rule. To find a missing Out, round the In. To find the rule, round the In numbers to each place and see which place gives every Out. A missing In can be any number that rounds to the Out. To find a wrong Out, round each In and compare."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule: round to the nearest ten thousand. In 748,215, Out 750,000. Every number from 745,000 to 754,999 has Out 750,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is: round to the nearest thousand. What number goes in place of the question mark?",
+          "answer": "55,000",
+          "wrong": [
+            {
+              "option": "54,000",
+              "text": "That is 1,000 too little. For 55,243, look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            },
+            {
+              "option": "53,000",
+              "text": "That is 2,000 too little. For 55,243, look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            },
+            {
+              "option": "52,000",
+              "text": "That is 3,000 too little. For 55,243, look at the hundreds digit: 2, less than 5, so round down: 55,000."
+            }
+          ],
+          "right": "55,000. For 55,243, look at the hundreds digit: 2, less than 5, so round down: 55,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "55,243",
+                55000
+              ],
+              [
+                "73,214",
+                73000
+              ],
+              [
+                "65,727",
+                66000
+              ]
+            ],
+            "ask": 0,
+            "comma": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is: round to the nearest ten thousand. What number goes in place of the question mark?",
+          "answer": "30,000",
+          "wrong": [
+            {
+              "option": "40,000",
+              "text": "That rounds the wrong way. Look at the thousands digit: 4, less than 5, so round down: 30,000."
+            },
+            {
+              "option": "34,000",
+              "text": "That rounds to the nearest thousand. Look at the thousands digit: 4, less than 5, so round down: 30,000."
+            },
+            {
+              "option": "34,327",
+              "text": "Rounding writes zeros to the right of the ten thousands place. Look at the thousands digit: 4, less than 5, so round down: 30,000."
+            }
+          ],
+          "right": "30,000. For 34,327, look at the thousands digit: 4, less than 5, so round down: 30,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "34,327",
+                30000
+              ],
+              [
+                "68,397",
+                70000
+              ],
+              [
+                "38,590",
+                40000
+              ]
+            ],
+            "ask": 0,
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each Out number is the In number rounded. What is the rule?",
+          "answer": "Nearest thousand",
+          "wrong": [
+            {
+              "option": "Nearest hundred",
+              "text": "Rounded to the nearest hundred, 243,655 becomes 243,700, but the table shows 244,000."
+            },
+            {
+              "option": "Nearest ten thousand",
+              "text": "Rounded to the nearest ten thousand, 243,655 becomes 240,000, but the table shows 244,000."
+            },
+            {
+              "option": "Nearest ten",
+              "text": "Rounded to the nearest ten, 243,655 becomes 243,660, but the table shows 244,000."
+            }
+          ],
+          "right": "Nearest thousand. For 243,655, look at the hundreds digit: 6, 5 or more, so round up: 244,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "243,655",
+                244000
+              ],
+              [
+                "393,265",
+                393000
+              ],
+              [
+                "812,193",
+                812000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is: round to the nearest ten thousand. Which number could go in place of the question mark?",
+          "answer": "671,863",
+          "wrong": [
+            {
+              "option": "678,453",
+              "text": "678,453 rounds to 680,000, not 670,000. Look at the thousands digit: 8, 5 or more, so round up: 680,000."
+            },
+            {
+              "option": "659,633",
+              "text": "659,633 rounds to 660,000, not 670,000. Look at the thousands digit: 9, 5 or more, so round up: 660,000."
+            },
+            {
+              "option": "687,941",
+              "text": "687,941 rounds to 690,000, not 670,000. Look at the thousands digit: 7, 5 or more, so round up: 690,000."
+            }
+          ],
+          "right": "671,863. Look at the thousands digit: 1, less than 5, so round down: 670,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "821,045",
+                820000
+              ],
+              [
+                "?",
+                670000
+              ],
+              [
+                "118,432",
+                120000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule is: round to the nearest hundred. What number goes in place of the question mark?",
+          "answer": "112,700",
+          "wrong": [
+            {
+              "option": "112,600",
+              "text": "That is 100 too little. For 112,710, look at the tens digit: 1, less than 5, so round down: 112,700."
+            },
+            {
+              "option": "112,800",
+              "text": "That rounds the wrong way. Look at the tens digit: 1, less than 5, so round down: 112,700."
+            },
+            {
+              "option": "112,710",
+              "text": "That rounds to the nearest ten. Look at the tens digit: 1, less than 5, so round down: 112,700."
+            }
+          ],
+          "right": "112,700. For 112,710, look at the tens digit: 1, less than 5, so round down: 112,700.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "348,644",
+                348600
+              ],
+              [
+                "621,807",
+                621800
+              ],
+              [
+                "112,710",
+                112700
+              ]
+            ],
+            "ask": 2,
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule is: round to the nearest ten thousand. One Out number is wrong. Which In number has the wrong Out?",
+          "answer": "476,867",
+          "wrong": [
+            {
+              "option": "824,654",
+              "text": "824,654 does round to 820,000: that Out is right."
+            },
+            {
+              "option": "510,632",
+              "text": "510,632 does round to 510,000: that Out is right."
+            },
+            {
+              "option": "856,411",
+              "text": "856,411 does round to 860,000: that Out is right."
+            }
+          ],
+          "right": "476,867. Look at the thousands digit: 6, 5 or more, so round up: 480,000. The table shows 470,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "In",
+              "Out"
+            ],
+            "rows": [
+              [
+                "824,654",
+                820000
+              ],
+              [
+                "510,632",
+                510000
+              ],
+              [
+                "476,867",
+                470000
+              ],
+              [
+                "856,411",
+                860000
+              ]
+            ],
+            "comma": true
+          }
+        }
+      ]
+    }
+  ]
+}

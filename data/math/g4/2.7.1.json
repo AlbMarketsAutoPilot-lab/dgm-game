@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.7.1",
+  "number": "2.7.1",
+  "name": "Subtract across zeros",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract across zeros",
+      "text": "A 0 has nothing to lend. Go left to the first digit that is not 0: it becomes 1 less, and each 0 on the way becomes 9; the place you need gets 10 more. Then subtract place by place. Another way: take 1 from both numbers. The difference stays the same, and a number like 39,999 needs no regrouping."
+    },
+    {
+      "heading": "Example",
+      "text": "Eighty thousand minus twenty-seven thousand, five hundred sixty-three: the 8 becomes 7, each 0 becomes 9 and the ones get 10; the difference is 52,437. Or take 1 from both: 79,999 minus 27,562 is 52,437."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 70,000 − 1,024?",
+          "answer": "68,976",
+          "wrong": [
+            {
+              "option": "68,876",
+              "text": "That is 100 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,000 − 1,024 = 68,976. Check: 68,976 + 1,024 = 70,000."
+            },
+            {
+              "option": "68,776",
+              "text": "That is 200 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,000 − 1,024 = 68,976. Check: 68,976 + 1,024 = 70,000."
+            },
+            {
+              "option": "68,676",
+              "text": "That is 300 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,000 − 1,024 = 68,976. Check: 68,976 + 1,024 = 70,000."
+            }
+          ],
+          "right": "68,976. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,000 − 1,024 = 68,976. Check: 68,976 + 1,024 = 70,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 70,004 − 53,990?",
+          "answer": "16,014",
+          "wrong": [
+            {
+              "option": "16,004",
+              "text": "Nothing is regrouped from the tens: the ones digit on top is big enough. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,004 − 53,990 = 16,014. Check: 16,014 + 53,990 = 70,004."
+            },
+            {
+              "option": "15,914",
+              "text": "That is 100 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,004 − 53,990 = 16,014. Check: 16,014 + 53,990 = 70,004."
+            },
+            {
+              "option": "15,814",
+              "text": "That is 200 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,004 − 53,990 = 16,014. Check: 16,014 + 53,990 = 70,004."
+            }
+          ],
+          "right": "16,014. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 70,004 − 53,990 = 16,014. Check: 16,014 + 53,990 = 70,004.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 300,000 − 239,043?",
+          "answer": "60,957",
+          "wrong": [
+            {
+              "option": "60,857",
+              "text": "That is 100 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 300,000 − 239,043 = 60,957. Check: 60,957 + 239,043 = 300,000."
+            },
+            {
+              "option": "60,757",
+              "text": "That is 200 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 300,000 − 239,043 = 60,957. Check: 60,957 + 239,043 = 300,000."
+            },
+            {
+              "option": "139,043",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 300,000 − 239,043 = 60,957. Check: 60,957 + 239,043 = 300,000."
+            }
+          ],
+          "right": "60,957. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 300,000 − 239,043 = 60,957. Check: 60,957 + 239,043 = 300,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana finds 50,000 − 16,063 by taking 1 from both numbers: 49,999 − 16,062. What is the difference?",
+          "answer": "33,937",
+          "wrong": [
+            {
+              "option": "33,935",
+              "text": "Taking 1 from both does not change the difference. Taking 1 from both numbers keeps the difference, and 49,999 needs no regrouping: 49,999 − 16,062 = 33,937."
+            },
+            {
+              "option": "33,936",
+              "text": "That is 1 too little. Taking 1 from both numbers keeps the difference, and 49,999 needs no regrouping: 49,999 − 16,062 = 33,937."
+            },
+            {
+              "option": "33,934",
+              "text": "That is 3 too little. Taking 1 from both numbers keeps the difference, and 49,999 needs no regrouping: 49,999 − 16,062 = 33,937."
+            }
+          ],
+          "right": "33,937. Taking 1 from both numbers keeps the difference, and 49,999 needs no regrouping: 49,999 − 16,062 = 33,937.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 800,300 − 138,456?",
+          "answer": "661,844",
+          "wrong": [
+            {
+              "option": "660,844",
+              "text": "That is 1,000 too little. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 800,300 − 138,456 = 661,844. Check: 661,844 + 138,456 = 800,300."
+            },
+            {
+              "option": "738,156",
+              "text": "Where the top digit is smaller, regroup first; do not take the smaller digit from the bigger one. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 800,300 − 138,456 = 661,844. Check: 661,844 + 138,456 = 800,300."
+            },
+            {
+              "option": "661,854",
+              "text": "After regrouping, the tens digit on top must be 1 less. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 800,300 − 138,456 = 661,844. Check: 661,844 + 138,456 = 800,300."
+            }
+          ],
+          "right": "661,844. Regroup across the zeros: each 0 on top becomes 9 after it lends 1, and the first digit that is not 0 becomes 1 less. 800,300 − 138,456 = 661,844. Check: 661,844 + 138,456 = 800,300.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao subtracts 506,000 − 365,382 and gets 261,382. Tao took the smaller digit from the bigger one in each place. What is the right difference?",
+          "answer": "140,618",
+          "wrong": [
+            {
+              "option": "261,382",
+              "text": "That is Tao's answer. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 506,000 − 365,382 = 140,618. Check: 140,618 + 365,382 = 506,000."
+            },
+            {
+              "option": "140,628",
+              "text": "After regrouping, the tens digit on top must be 1 less. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 506,000 − 365,382 = 140,618. Check: 140,618 + 365,382 = 506,000."
+            },
+            {
+              "option": "140,718",
+              "text": "After regrouping, the hundreds digit on top must be 1 less. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 506,000 − 365,382 = 140,618. Check: 140,618 + 365,382 = 506,000."
+            }
+          ],
+          "right": "140,618. Line up the places and subtract from the ones; when a top digit is too small, regroup 1 from the next place: 506,000 − 365,382 = 140,618. Check: 140,618 + 365,382 = 506,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g4-6.1.2",
+  "number": "6.1.2",
+  "name": "Comparison word problems: addition or multiplication?",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add or multiply to compare?",
+      "text": "Read how the two amounts are compared. \"Times as many\" means equal groups: multiply to find the larger amount, divide to find the smaller one. \"More than\" means some extra: add to find the larger amount, subtract to find the smaller one. Some stories need both: first find one amount, then compare again, or take away to find how many more."
+    },
+    {
+      "heading": "Example",
+      "text": "Mia has 101 cards. Leo has 11 times as many: 1,111. Kim has 11 more than Mia: 112."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has 45 comic books. That is 9 times as many comic books as Sam has. Which operation finds how many comic books Sam has?",
+          "answer": "Division",
+          "wrong": [
+            {
+              "option": "Multiplication",
+              "text": "Multiplication does not fit here. In this story, the other has fewer, and \"times as many\" works backward, so divide: 45 ÷ 9 = 5."
+            },
+            {
+              "option": "Addition",
+              "text": "Addition does not fit here. In this story, the other has fewer, and \"times as many\" works backward, so divide: 45 ÷ 9 = 5."
+            },
+            {
+              "option": "Subtraction",
+              "text": "Subtraction does not fit here. In this story, the other has fewer, and \"times as many\" works backward, so divide: 45 ÷ 9 = 5."
+            }
+          ],
+          "right": "Division. In this story, the other has fewer, and \"times as many\" works backward, so divide: 45 ÷ 9 = 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 54 comic books. Ana has 6 more comic books than Lea. How many comic books does Ana have?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "324",
+              "text": "That multiplies, but Ana has only 6 more. In this story, \"more than\" adds to the smaller amount, so add: 54 + 6 = 60."
+            },
+            {
+              "option": "61",
+              "text": "That is 1 too much. In this story, \"more than\" adds to the smaller amount, so add: 54 + 6 = 60."
+            },
+            {
+              "option": "62",
+              "text": "That is 2 too much. In this story, \"more than\" adds to the smaller amount, so add: 54 + 6 = 60."
+            }
+          ],
+          "right": "60. In this story, \"more than\" adds to the smaller amount, so add: 54 + 6 = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 144 stamps. That is 6 times as many stamps as Tao has. How many stamps does Tao have?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "That is 1 too little. In this story, the other has fewer, and \"times as many\" works backward, so divide: 144 ÷ 6 = 24."
+            },
+            {
+              "option": "22",
+              "text": "That is 2 too little. In this story, the other has fewer, and \"times as many\" works backward, so divide: 144 ÷ 6 = 24."
+            },
+            {
+              "option": "864",
+              "text": "Tao has fewer stamps, so do not multiply. In this story, the other has fewer, and \"times as many\" works backward, so divide: 144 ÷ 6 = 24."
+            }
+          ],
+          "right": "24. In this story, the other has fewer, and \"times as many\" works backward, so divide: 144 ÷ 6 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 274 stamps. Tao has 3 more stamps than Lea. Which equation finds n, the number of stamps Tao has?",
+          "answer": "n = 274 + 3",
+          "wrong": [
+            {
+              "option": "n = 274 × 3",
+              "text": "That is multiplication. In this story, \"more than\" adds to the smaller amount, so add: 274 + 3 = 277."
+            },
+            {
+              "option": "n = 274 ÷ 3",
+              "text": "That is division. In this story, \"more than\" adds to the smaller amount, so add: 274 + 3 = 277."
+            },
+            {
+              "option": "n = 274 − 3",
+              "text": "That is subtraction. In this story, \"more than\" adds to the smaller amount, so add: 274 + 3 = 277."
+            }
+          ],
+          "right": "n = 274 + 3. In this story, \"more than\" adds to the smaller amount, so add: 274 + 3 = 277."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 113 marbles. Lea has 4 times as many marbles as Sam. How many more marbles does Lea have than Sam?",
+          "answer": "339",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is how many more groups, not how many more marbles. Lea has 113 × 4 = 452; 452 − 113 = 339 more."
+            },
+            {
+              "option": "226",
+              "text": "That is 113 too little. Lea has 113 × 4 = 452; 452 − 113 = 339 more."
+            },
+            {
+              "option": "452",
+              "text": "That is how many Lea has; take away Sam's 113. Lea has 113 × 4 = 452; 452 − 113 = 339 more."
+            }
+          ],
+          "right": "339. Lea has 113 × 4 = 452; 452 − 113 = 339 more.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam has 129 postcards. Lea has 6 times as many postcards as Sam. Tao has 49 fewer postcards than Lea. How many postcards does Tao have?",
+          "answer": "725",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "\"6 times as many\" means multiply, not add 6. First Lea: 129 × 6 = 774. Tao has 49 fewer: 774 − 49 = 725."
+            },
+            {
+              "option": "715",
+              "text": "That is 10 too little. First Lea: 129 × 6 = 774. Tao has 49 fewer: 774 − 49 = 725."
+            },
+            {
+              "option": "774",
+              "text": "That is Lea; Tao has 49 fewer. First Lea: 129 × 6 = 774. Tao has 49 fewer: 774 − 49 = 725."
+            }
+          ],
+          "right": "725. First Lea: 129 × 6 = 774. Tao has 49 fewer: 774 − 49 = 725.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

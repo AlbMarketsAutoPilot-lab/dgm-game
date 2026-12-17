@@ -1,0 +1,411 @@
+{
+  "id": "g4-10.2.2",
+  "number": "10.2.2",
+  "name": "Multiply fractions by whole numbers using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply fractions with models",
+      "text": "Strips or circles of the same size show groups of a fraction. Three strips cut into 9 parts with 2 shaded on each show three times 2/9: 3 groups of 2 parts are 6 parts, so the product is 6/9. The number of models is the whole number; the shaded part of each is the fraction. On one strip, each group can have its own color. The same parts can be counted one at a time: three times 2/9 is six times 1/9. When the shaded parts fill more than a whole, write a mixed number: four circles of 3/7 show 12 parts of sevenths, 12/7, which is 1 5/7."
+    },
+    {
+      "heading": "Example",
+      "text": "Two strips of 4/9 show 8/9, eight times 1/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the strips. What is 2 × 5/12?",
+          "answer": "10/12",
+          "wrong": [
+            {
+              "option": "10/24",
+              "text": "That multiplies the bottom number too; the parts keep their size, so the bottom number stays 12. 2 × 5/12 is 2 groups of 5/12: 2 groups of 5 parts are 10 parts, so 10/12."
+            },
+            {
+              "option": "7/12",
+              "text": "That adds 2 and 5; multiply them. 2 × 5/12 is 2 groups of 5/12: 2 groups of 5 parts are 10 parts, so 10/12."
+            },
+            {
+              "option": "15/12",
+              "text": "That is one group too many. 2 × 5/12 is 2 groups of 5/12: 2 groups of 5 parts are 10 parts, so 10/12."
+            }
+          ],
+          "right": "10/12. 2 × 5/12 is 2 groups of 5/12: 2 groups of 5 parts are 10 parts, so 10/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 5
+              },
+              {
+                "n": 12,
+                "k": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication do the strips show?",
+          "answer": "3 × 2/10",
+          "wrong": [
+            {
+              "option": "4 × 2/10",
+              "text": "There are 3 groups, not 4. There are 3 groups of 2/10: 3 × 2/10."
+            },
+            {
+              "option": "2 × 2/10",
+              "text": "There are 3 groups, not 2. There are 3 groups of 2/10: 3 × 2/10."
+            },
+            {
+              "option": "3 × 3/10",
+              "text": "Each group has 2 parts, not 3 parts. There are 3 groups of 2/10: 3 × 2/10."
+            }
+          ],
+          "right": "3 × 2/10. There are 3 groups of 2/10: 3 × 2/10.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 2
+              },
+              {
+                "n": 10,
+                "k": 2
+              },
+              {
+                "n": 10,
+                "k": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the circle models. What is 2 × 3/5? Write it as a mixed number.",
+          "answer": "1 1/5",
+          "wrong": [
+            {
+              "option": "6/10",
+              "text": "That multiplies the bottom number too; the parts keep their size, so the bottom number stays 5. 2 × 3/5 is 2 groups of 3/5: 2 groups of 3 parts are 6 parts, so 6/5, which is 1 1/5."
+            },
+            {
+              "option": "1/5",
+              "text": "That leaves out the wholes. 2 × 3/5 is 2 groups of 3/5: 2 groups of 3 parts are 6 parts, so 6/5, which is 1 1/5."
+            },
+            {
+              "option": "1",
+              "text": "That adds 2 and 3; multiply them. 2 × 3/5 is 2 groups of 3/5: 2 groups of 3 parts are 6 parts, so 6/5, which is 1 1/5."
+            }
+          ],
+          "right": "1 1/5. 2 × 3/5 is 2 groups of 3/5: 2 groups of 3 parts are 6 parts, so 6/5, which is 1 1/5.",
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the strips. 4 × 2/10 = ___ × 1/10. What number goes in the blank?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is one group too many. 4 groups of 2 parts are 8 parts: 4 × 2/10 = 8 × 1/10 = 8/10."
+            },
+            {
+              "option": "40",
+              "text": "That multiplies by the bottom number. 4 groups of 2 parts are 8 parts: 4 × 2/10 = 8 × 1/10 = 8/10."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too much. 4 groups of 2 parts are 8 parts: 4 × 2/10 = 8 × 1/10 = 8/10."
+            }
+          ],
+          "right": "8. 4 groups of 2 parts are 8 parts: 4 × 2/10 = 8 × 1/10 = 8/10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 2
+              },
+              {
+                "n": 10,
+                "k": 2
+              },
+              {
+                "n": 10,
+                "k": 2
+              },
+              {
+                "n": 10,
+                "k": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which model shows 3 × 2/12?",
+          "answer": "3 groups of 2 parts of 12",
+          "wrong": [
+            {
+              "option": "3 groups of 2 parts of 13",
+              "text": "The strip is cut into 13 parts, not 12."
+            },
+            {
+              "option": "3 groups of 3 parts of 12",
+              "text": "Each group is 3/12, not 2/12."
+            },
+            {
+              "option": "2 groups of 2 parts of 12",
+              "text": "It shows 2 groups, not 3."
+            }
+          ],
+          "right": "3 groups of 2 parts of 12. It shows 3 groups of 2 parts of 12, each group in its own color. 3 × 2/12 is 3 groups of 2/12: 3 groups of 2 parts are 6 parts, so 6/12.",
+          "optionPics": {
+            "3 groups of 2 parts of 12": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 2,
+                  "k2": 2,
+                  "k3": 2
+                }
+              ]
+            },
+            "3 groups of 2 parts of 13": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 13,
+                  "k": 2,
+                  "k2": 2,
+                  "k3": 2
+                }
+              ]
+            },
+            "3 groups of 3 parts of 12": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 3,
+                  "k2": 3,
+                  "k3": 3
+                }
+              ]
+            },
+            "2 groups of 2 parts of 12": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 2,
+                  "k2": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation do the circle models show?",
+          "answer": "3 × 4/5 = 2 2/5",
+          "wrong": [
+            {
+              "option": "3 × 4/5 = 12/15",
+              "text": "The bottom number stays 5: the parts keep their size. 3 × 4/5 is 3 groups of 4/5: 3 groups of 4 parts are 12 parts, so 12/5, which is 2 2/5."
+            },
+            {
+              "option": "4 × 4/5 = 3 1/5",
+              "text": "That is true, but the circle models show 3 groups, not 4. 3 × 4/5 is 3 groups of 4/5: 3 groups of 4 parts are 12 parts, so 12/5, which is 2 2/5."
+            },
+            {
+              "option": "12 × 1/5 = 2 2/5",
+              "text": "That is true, but the circle models show groups of 4 parts, not of 1 part. 3 × 4/5 is 3 groups of 4/5: 3 groups of 4 parts are 12 parts, so 12/5, which is 2 2/5."
+            }
+          ],
+          "right": "3 × 4/5 = 2 2/5. 3 × 4/5 is 3 groups of 4/5: 3 groups of 4 parts are 12 parts, so 12/5, which is 2 2/5.",
+          "pic": {
+            "kind": "shares",
+            "plain": true,
+            "items": [
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "shape": "circle",
+                "parts": [
+                  [
+                    -90,
+                    -18
+                  ],
+                  [
+                    -18,
+                    54
+                  ],
+                  [
+                    54,
+                    126
+                  ],
+                  [
+                    126,
+                    198
+                  ],
+                  [
+                    198,
+                    270
+                  ]
+                ],
+                "shade": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

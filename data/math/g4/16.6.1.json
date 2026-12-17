@@ -1,0 +1,173 @@
+{
+  "id": "g4-16.6.1",
+  "number": "16.6.1",
+  "name": "Describe relationships among quadrilaterals",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How quadrilaterals are related",
+      "text": "Each name has its rule. A parallelogram has 2 pairs of parallel sides. A rectangle is a parallelogram with 4 right angles. A rhombus is a parallelogram with 4 equal sides. A square has both, so every square is a rectangle and a rhombus. But not every rectangle is a square: some are, so \"some rectangles are squares\" is true. When someone names a shape, check the whole rule: a reason that is true is not always enough."
+    },
+    {
+      "heading": "Example",
+      "text": "A shape with 4 right angles is a rectangle, but it is a square only if all 4 sides are equal too."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sentence about quadrilaterals is true?",
+          "answer": "Every square is a rhombus.",
+          "wrong": [
+            {
+              "option": "Every trapezoid is a parallelogram.",
+              "text": "A trapezoid has only 1 pair of parallel sides. \"Every square is a rhombus.\" is true."
+            },
+            {
+              "option": "Every parallelogram is a rectangle.",
+              "text": "A parallelogram may have no right angles. \"Every square is a rhombus.\" is true."
+            },
+            {
+              "option": "Every rectangle is a square.",
+              "text": "A rectangle's sides may not all be equal. \"Every square is a rhombus.\" is true."
+            }
+          ],
+          "right": "Every square is a rhombus. It is true."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Why is every square also a rectangle?",
+          "answer": "It has 4 right angles.",
+          "wrong": [
+            {
+              "option": "It has 4 equal sides.",
+              "text": "True, but that is not what makes it a rectangle. A rectangle has 2 pairs of parallel sides and 4 right angles. That is what makes it a rectangle."
+            },
+            {
+              "option": "It has 4 sides.",
+              "text": "True, but that is not what makes it a rectangle. A rectangle has 2 pairs of parallel sides and 4 right angles. That is what makes it a rectangle."
+            },
+            {
+              "option": "It has 1 pair of parallel sides.",
+              "text": "True, but that is not what makes it a rectangle. A rectangle has 2 pairs of parallel sides and 4 right angles. That is what makes it a rectangle."
+            }
+          ],
+          "right": "It has 4 right angles. A rectangle has 2 pairs of parallel sides and 4 right angles. That is what makes it a rectangle."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao says this shape is a square because it has 4 equal sides. What is wrong?",
+          "answer": "no right angles",
+          "wrong": [
+            {
+              "option": "sides not all equal",
+              "text": "That is not what is missing. It is a rhombus. It has 2 pairs of parallel sides, no right angles and 4 equal sides. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides."
+            },
+            {
+              "option": "only 1 parallel pair",
+              "text": "That is not what is missing. It is a rhombus. It has 2 pairs of parallel sides, no right angles and 4 equal sides. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides."
+            },
+            {
+              "option": "no parallel sides",
+              "text": "That is not what is missing. It is a rhombus. It has 2 pairs of parallel sides, no right angles and 4 equal sides. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides."
+            }
+          ],
+          "right": "no right angles. It is a rhombus. It has 2 pairs of parallel sides, no right angles and 4 equal sides. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  4,
+                  1
+                ]
+              ],
+              "c": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shape is a parallelogram with 4 equal sides. What must it be?",
+          "answer": "rhombus",
+          "wrong": [
+            {
+              "option": "square",
+              "text": "A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides. A parallelogram with 4 equal sides is a rhombus."
+            },
+            {
+              "option": "parallelogram",
+              "text": "A parallelogram has 2 pairs of parallel sides. A parallelogram with 4 equal sides is a rhombus."
+            },
+            {
+              "option": "rectangle",
+              "text": "A rectangle has 2 pairs of parallel sides and 4 right angles. A parallelogram with 4 equal sides is a rhombus."
+            }
+          ],
+          "right": "rhombus. A parallelogram with 4 equal sides is a rhombus."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT true about every square?",
+          "answer": "It has 2 obtuse angles.",
+          "wrong": [
+            {
+              "option": "It is a rhombus.",
+              "text": "That is true of every square. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides. \"It has 2 obtuse angles.\" is not true of every square."
+            },
+            {
+              "option": "It has 4 right angles.",
+              "text": "That is true of every square. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides. \"It has 2 obtuse angles.\" is not true of every square."
+            },
+            {
+              "option": "It is a rectangle.",
+              "text": "That is true of every square. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides. \"It has 2 obtuse angles.\" is not true of every square."
+            }
+          ],
+          "right": "It has 2 obtuse angles. A square has 2 pairs of parallel sides, 4 right angles and 4 equal sides. \"It has 2 obtuse angles.\" is not true of every square."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence about quadrilaterals is true: some, every or no?",
+          "answer": "Some quadrilaterals are trapezoids.",
+          "wrong": [
+            {
+              "option": "No rectangle is a rhombus.",
+              "text": "A square is both. \"Some quadrilaterals are trapezoids.\" is true."
+            },
+            {
+              "option": "No rhombus is a square.",
+              "text": "A rhombus with right angles is a square. \"Some quadrilaterals are trapezoids.\" is true."
+            },
+            {
+              "option": "Some trapezoids are parallelograms.",
+              "text": "A trapezoid has only 1 pair of parallel sides, a parallelogram 2. \"Some quadrilaterals are trapezoids.\" is true."
+            }
+          ],
+          "right": "Some quadrilaterals are trapezoids. It is true."
+        }
+      ]
+    }
+  ]
+}

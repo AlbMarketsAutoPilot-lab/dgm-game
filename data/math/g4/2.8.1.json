@@ -1,0 +1,155 @@
+{
+  "id": "g4-2.8.1",
+  "number": "2.8.1",
+  "name": "Multi-step addition and subtraction word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step problems",
+      "text": "Some stories need two or three steps. Find what the question asks, then the steps that lead to it. First add what was collected, then take away what was given; or take away what was sold, then add what came in. For a goal, add what was collected and subtract it from the goal. When one amount is told from another, find each amount in turn. Write each step."
+    },
+    {
+      "heading": "Example",
+      "text": "A club collected 18,740 cans and then 23,165. It gave 30,000 away: 41,905 in all, and 11,905 are left. A school with 62,410 caps that sold 9,875 and got 4,630 has 57,165."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lake School collected 57,470 cans in March and 98,294 cans in April. It gave away 97,154 cans. How many cans does it have left?",
+          "answer": "58,610",
+          "wrong": [
+            {
+              "option": "39,684",
+              "text": "That leaves out the cans collected in April. First add: 57,470 + 98,294 = 155,764. Then take away: 155,764 − 97,154 = 58,610."
+            },
+            {
+              "option": "57,610",
+              "text": "That is 1,000 too little. First add: 57,470 + 98,294 = 155,764. Then take away: 155,764 − 97,154 = 58,610."
+            },
+            {
+              "option": "155,764",
+              "text": "That is the total; take away the cans given away. First add: 57,470 + 98,294 = 155,764. Then take away: 155,764 − 97,154 = 58,610."
+            }
+          ],
+          "right": "58,610. First add: 57,470 + 98,294 = 155,764. Then take away: 155,764 − 97,154 = 58,610.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A toy store had 65,155 board games. It sold 7,486 board games and then got 4,832 more. How many board games does it have now?",
+          "answer": "62,501",
+          "wrong": [
+            {
+              "option": "52,837",
+              "text": "The board games it got are added, not taken away. Take away, then add: 65,155 − 7,486 = 57,669, then 57,669 + 4,832 = 62,501."
+            },
+            {
+              "option": "57,669",
+              "text": "That leaves out the board games it got. Take away, then add: 65,155 − 7,486 = 57,669, then 57,669 + 4,832 = 62,501."
+            },
+            {
+              "option": "62,401",
+              "text": "That is 100 too little. Take away, then add: 65,155 − 7,486 = 57,669, then 57,669 + 4,832 = 62,501."
+            }
+          ],
+          "right": "62,501. Take away, then add: 65,155 − 7,486 = 57,669, then 57,669 + 4,832 = 62,501.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pine School collected 45,515 bottle caps. Oak School collected 7,903 more bottle caps than Pine School. How many bottle caps did they collect in all?",
+          "answer": "98,933",
+          "wrong": [
+            {
+              "option": "99,033",
+              "text": "The tens make less than 10, so no 1 is carried into the hundreds. Oak School collected 45,515 + 7,903 = 53,418; together 45,515 + 53,418 = 98,933."
+            },
+            {
+              "option": "99,933",
+              "text": "The hundreds make less than 10, so no 1 is carried into the thousands. Oak School collected 45,515 + 7,903 = 53,418; together 45,515 + 53,418 = 98,933."
+            },
+            {
+              "option": "108,933",
+              "text": "The thousands make less than 10, so no 1 is carried into the ten thousands. Oak School collected 45,515 + 7,903 = 53,418; together 45,515 + 53,418 = 98,933."
+            }
+          ],
+          "right": "98,933. Oak School collected 45,515 + 7,903 = 53,418; together 45,515 + 53,418 = 98,933.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Hill School collected 81,881 box tops. Pine School collected 3,653 fewer box tops than Hill School, and Lake School collected 2,849 more box tops than Pine School. How many box tops did Lake School collect?",
+          "answer": "81,077",
+          "wrong": [
+            {
+              "option": "78,228",
+              "text": "That is Pine School; Lake School collected 2,849 more. Pine School: 81,881 − 3,653 = 78,228. Lake School: 78,228 + 2,849 = 81,077."
+            },
+            {
+              "option": "88,383",
+              "text": "Pine School collected fewer, so subtract 3,653. Pine School: 81,881 − 3,653 = 78,228. Lake School: 78,228 + 2,849 = 81,077."
+            },
+            {
+              "option": "84,730",
+              "text": "That leaves out the 3,653 fewer. Pine School: 81,881 − 3,653 = 78,228. Lake School: 78,228 + 2,849 = 81,077."
+            }
+          ],
+          "right": "81,077. Pine School: 81,881 − 3,653 = 78,228. Lake School: 78,228 + 2,849 = 81,077.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A garden center had 591,474 seed packets. It sold 78,259 seed packets on Monday and 27,353 on Tuesday, then got 74,885 more. How many seed packets does it have now?",
+          "answer": "560,747",
+          "wrong": [
+            {
+              "option": "410,977",
+              "text": "The seed packets it got are added, not taken away. Take away both sales, then add: 591,474 − 78,259 = 513,215, 513,215 − 27,353 = 485,862, 485,862 + 74,885 = 560,747."
+            },
+            {
+              "option": "771,971",
+              "text": "The seed packets sold are taken away. Take away both sales, then add: 591,474 − 78,259 = 513,215, 513,215 − 27,353 = 485,862, 485,862 + 74,885 = 560,747."
+            },
+            {
+              "option": "588,100",
+              "text": "That leaves out the seed packets sold on Tuesday. Take away both sales, then add: 591,474 − 78,259 = 513,215, 513,215 − 27,353 = 485,862, 485,862 + 74,885 = 560,747."
+            }
+          ],
+          "right": "560,747. Take away both sales, then add: 591,474 − 78,259 = 513,215, 513,215 − 27,353 = 485,862, 485,862 + 74,885 = 560,747.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pine School wants to collect 80,000 plastic bottles. It collected 32,429 plastic bottles in March and 23,687 plastic bottles in April. How many more plastic bottles does it need?",
+          "answer": "23,884",
+          "wrong": [
+            {
+              "option": "22,884",
+              "text": "That is 1,000 too little. It has 32,429 + 23,687 = 56,116. It needs 80,000 − 56,116 = 23,884 more."
+            },
+            {
+              "option": "23,784",
+              "text": "That is 100 too little. It has 32,429 + 23,687 = 56,116. It needs 80,000 − 56,116 = 23,884 more."
+            },
+            {
+              "option": "56,116",
+              "text": "That is how many it has; it needs the rest of 80,000. It has 32,429 + 23,687 = 56,116. It needs 80,000 − 56,116 = 23,884 more."
+            }
+          ],
+          "right": "23,884. It has 32,429 + 23,687 = 56,116. It needs 80,000 − 56,116 = 23,884 more.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

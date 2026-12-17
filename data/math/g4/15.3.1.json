@@ -1,0 +1,194 @@
+{
+  "id": "g4-15.3.1",
+  "number": "15.3.1",
+  "name": "Measure angles on a circle",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measure with unit angles",
+      "text": "An angle that turns through n one-degree angles measures n degrees. When a circle is cut into equal unit angles, count the unit angles inside the angle and multiply by the size of one. To find how many unit angles make an angle, divide. A dial marked in degrees is like a ruler bent around a circle: from 0, read where the ray points; between two rays, subtract the smaller reading from the bigger."
+    },
+    {
+      "heading": "Example",
+      "text": "Unit angles of 40°: 7 of them make 280°. Rays at 25° and 115° on a dial make 90°."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each small angle in the circle is a unit angle of 18°. How many degrees is the shaded angle?",
+          "answer": "126",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the number of unit angles, not the degrees. Count the shaded unit angles: 7. Each is 18°: 7 × 18° = 126°."
+            },
+            {
+              "option": "234",
+              "text": "That is the part that is not shaded. Count the shaded unit angles: 7. Each is 18°: 7 × 18° = 126°."
+            },
+            {
+              "option": "144",
+              "text": "That is 18 too much. Count the shaded unit angles: 7. Each is 18°: 7 × 18° = 126°."
+            }
+          ],
+          "right": "126. Count the shaded unit angles: 7. Each is 18°: 7 × 18° = 126°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "turn",
+            "n": 20,
+            "k": 7
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many unit angles of 20° make an angle of 240°?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is 1 too little. 240° ÷ 20° = 12, because 12 × 20° = 240°."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too little. 240° ÷ 20° = 12, because 12 × 20° = 240°."
+            },
+            {
+              "option": "9",
+              "text": "That is 3 too little. 240° ÷ 20° = 12, because 12 × 20° = 240°."
+            }
+          ],
+          "right": "12. 240° ÷ 20° = 12, because 12 × 20° = 240°.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many degrees is the marked angle on this dial?",
+          "answer": "170",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Each small mark is 10°, not 1°. Start at 0 and count counterclockwise to the second ray: 170°."
+            },
+            {
+              "option": "160",
+              "text": "That is 10 too little. Start at 0 and count counterclockwise to the second ray: 170°."
+            },
+            {
+              "option": "150",
+              "text": "That is 20 too little. Start at 0 and count counterclockwise to the second ray: 170°."
+            }
+          ],
+          "right": "170. Start at 0 and count counterclockwise to the second ray: 170°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "full": true,
+            "rays": [
+              0,
+              170
+            ],
+            "mark": [
+              0,
+              170
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each small angle is 1/24 of the circle. How many degrees is the shaded angle?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the number of parts, not the degrees. 1/24 of 360° is 15°. The angle turns through 5 of them: 5 × 15° = 75°."
+            },
+            {
+              "option": "120",
+              "text": "Each part is 15°, not 24°. 1/24 of 360° is 15°. The angle turns through 5 of them: 5 × 15° = 75°."
+            },
+            {
+              "option": "285",
+              "text": "That is the part that is not shaded. 1/24 of 360° is 15°. The angle turns through 5 of them: 5 × 15° = 75°."
+            }
+          ],
+          "right": "75. 1/24 of 360° is 15°. The angle turns through 5 of them: 5 × 15° = 75°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "turn",
+            "n": 24,
+            "k": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many degrees is the marked angle on this dial?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "280",
+              "text": "That is the angle the other way around. The rays are on 180° and 260°: 260° − 180° = 80°."
+            },
+            {
+              "option": "260",
+              "text": "Start from the first ray, not from 0. The rays are on 180° and 260°: 260° − 180° = 80°."
+            },
+            {
+              "option": "90",
+              "text": "That is 10 too much. The rays are on 180° and 260°: 260° − 180° = 80°."
+            }
+          ],
+          "right": "80. The rays are on 180° and 260°: 260° − 180° = 80°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "full": true,
+            "rays": [
+              180,
+              260
+            ],
+            "mark": [
+              180,
+              260
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each small angle in the circle is a unit angle of 15°. How many degrees is the shaded angle?",
+          "answer": "285",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is the number of unit angles, not the degrees. Count the unit angles that are not shaded: 5. They make 5 × 15° = 75°, so the shaded angle is 360° − 75° = 285°."
+            },
+            {
+              "option": "300",
+              "text": "That is 15 too much. Count the unit angles that are not shaded: 5. They make 5 × 15° = 75°, so the shaded angle is 360° − 75° = 285°."
+            },
+            {
+              "option": "315",
+              "text": "That is 30 too much. Count the unit angles that are not shaded: 5. They make 5 × 15° = 75°, so the shaded angle is 360° − 75° = 285°."
+            }
+          ],
+          "right": "285. Count the unit angles that are not shaded: 5. They make 5 × 15° = 75°, so the shaded angle is 360° − 75° = 285°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "turn",
+            "n": 24,
+            "k": 19
+          }
+        }
+      ]
+    }
+  ]
+}

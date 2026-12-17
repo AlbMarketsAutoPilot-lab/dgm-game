@@ -1,0 +1,617 @@
+{
+  "id": "g4-13.4.3",
+  "number": "13.4.3",
+  "name": "Conversion tables: metric units of length",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Conversion tables of length",
+      "text": "1 kilometer = 1,000 meters, 1 meter = 100 centimeters, 1 centimeter = 10 millimeters. A conversion table lists meters beside the same amounts in centimeters: 100, 200 and 300 meters are 10,000, 20,000 and 30,000 centimeters. The rule is \"× 100\": each number of centimeters is its meters times 100, even when rows skip. A missing centimeter number: multiply. A missing meter number: find how many groups of 100 make it (÷ 100). Past the table, use the rule: 150 meters = 15,000 centimeters; add any leftover centimeters. A number that breaks the rule is wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "150 meters 25 centimeters = 15,025 centimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows meters and millimeters. What number goes in place of the question mark?",
+          "answer": "8,000",
+          "wrong": [
+            {
+              "option": "1,008",
+              "text": "Multiply by the rule; do not add. Each row is the meters times 1,000: 8 × 1,000 = 8,000."
+            },
+            {
+              "option": "9,000",
+              "text": "That is 1,000 too much. Each row is the meters times 1,000: 8 × 1,000 = 8,000."
+            },
+            {
+              "option": "10,000",
+              "text": "That is 2,000 too much. Each row is the meters times 1,000: 8 × 1,000 = 8,000."
+            }
+          ],
+          "right": "8,000. Each row is the meters times 1,000: 8 × 1,000 = 8,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Meters",
+              "Millimeters"
+            ],
+            "rows": [
+              [
+                "3",
+                3000
+              ],
+              [
+                "8",
+                8000
+              ],
+              [
+                "13",
+                13000
+              ],
+              [
+                "18",
+                18000
+              ]
+            ],
+            "ask": 1,
+            "comma": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the table. How many meters are in 15,000 millimeters?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "There are 1,000 millimeters in 1 meter, not 100. Each meter is 1,000 millimeters, and 15 × 1,000 = 15,000."
+            },
+            {
+              "option": "14,000",
+              "text": "Find how many groups of 1,000; do not take 1,000 away. Each meter is 1,000 millimeters, and 15 × 1,000 = 15,000."
+            },
+            {
+              "option": "11,004",
+              "text": "Count groups of 1,000 past the table, not single millimeters. Each meter is 1,000 millimeters, and 15 × 1,000 = 15,000."
+            }
+          ],
+          "right": "15. Each meter is 1,000 millimeters, and 15 × 1,000 = 15,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Meters",
+              "Millimeters"
+            ],
+            "rows": [
+              [
+                "1",
+                1000
+              ],
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows centimeters and millimeters. What number of centimeters goes in place of the question mark?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is 1 too much. 130 ÷ 10 = 13, because 13 × 10 = 130."
+            },
+            {
+              "option": "15",
+              "text": "That is 2 too much. 130 ÷ 10 = 13, because 13 × 10 = 130."
+            },
+            {
+              "option": "16",
+              "text": "That is 3 too much. 130 ÷ 10 = 13, because 13 × 10 = 130."
+            }
+          ],
+          "right": "13. 130 ÷ 10 = 13, because 13 × 10 = 130.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Centimeters",
+              "Millimeters"
+            ],
+            "rows": [
+              [
+                "4",
+                40
+              ],
+              [
+                "7",
+                70
+              ],
+              [
+                "10",
+                100
+              ],
+              [
+                "?",
+                130
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule changes the meters into the millimeters?",
+          "answer": "× 1,000",
+          "wrong": [
+            {
+              "option": "÷ 1,000",
+              "text": "That changes millimeters into meters. Each number of millimeters is the number of meters times 1,000."
+            },
+            {
+              "option": "× 100",
+              "text": "There are 1,000 millimeters in 1 meter, not 100. Each number of millimeters is the number of meters times 1,000."
+            },
+            {
+              "option": "+ 5,994",
+              "text": "That works for the first row only. Each number of millimeters is the number of meters times 1,000."
+            }
+          ],
+          "right": "× 1,000. Each number of millimeters is the number of meters times 1,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Meters",
+              "Millimeters"
+            ],
+            "rows": [
+              [
+                "6",
+                6000
+              ],
+              [
+                "7",
+                7000
+              ],
+              [
+                "8",
+                8000
+              ],
+              [
+                "9",
+                9000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows meters and millimeters. One number of millimeters in the table is wrong. Which number is it?",
+          "answer": "5,990",
+          "wrong": [
+            {
+              "option": "3,000",
+              "text": "3,000 is right: 3 × 1,000 = 3,000. 6 × 1,000 = 6,000, not 5,990."
+            },
+            {
+              "option": "4,000",
+              "text": "4,000 is right: 4 × 1,000 = 4,000. 6 × 1,000 = 6,000, not 5,990."
+            },
+            {
+              "option": "5,000",
+              "text": "5,000 is right: 5 × 1,000 = 5,000. 6 × 1,000 = 6,000, not 5,990."
+            }
+          ],
+          "right": "5,990. 6 × 1,000 = 6,000, not 5,990.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Meters",
+              "Millimeters"
+            ],
+            "rows": [
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ],
+              [
+                "5",
+                5000
+              ],
+              [
+                "6",
+                5990
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the table. How many centimeters are in 12 meters 2 centimeters?",
+          "answer": "1,202",
+          "wrong": [
+            {
+              "option": "1,200",
+              "text": "Add the 2 centimeters too. 12 × 100 = 1,200, and 1,200 + 2 = 1,202."
+            },
+            {
+              "option": "122",
+              "text": "There are 100 centimeters in 1 meter, not 10. 12 × 100 = 1,200, and 1,200 + 2 = 1,202."
+            },
+            {
+              "option": "1,203",
+              "text": "That is 1 too much. 12 × 100 = 1,200, and 1,200 + 2 = 1,202."
+            }
+          ],
+          "right": "1,202. 12 × 100 = 1,200, and 1,200 + 2 = 1,202.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Meters",
+              "Centimeters"
+            ],
+            "rows": [
+              [
+                "1",
+                100
+              ],
+              [
+                "2",
+                200
+              ],
+              [
+                "3",
+                300
+              ],
+              [
+                "4",
+                400
+              ]
+            ],
+            "comma": true
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Conversion tables of length",
+        "text": "1 foot = 12 inches, 1 yard = 3 feet = 36 inches, 1 mile = 1,760 yards = 5,280 feet. A conversion table lists feet beside the same amounts in inches: 100, 200 and 300 feet are 1,200, 2,400 and 3,600 inches. The rule is \"× 12\": each number of inches is its feet times 12, even when rows skip. A missing inch number: multiply. A missing foot number: find how many groups of 12 make it (÷ 12). Past the table, use the rule: 50 feet = 600 inches; add any leftover inches. A number that breaks the rule is wrong."
+      },
+      {
+        "heading": "Example",
+        "text": "50 feet 7 inches = 607 inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The table shows feet and inches. What number goes in place of the question mark?",
+            "answer": "192",
+            "wrong": [
+              {
+                "option": "204",
+                "text": "That is 12 too much. Each row is the feet times 12: 16 × 12 = 192."
+              },
+              {
+                "option": "216",
+                "text": "That is 24 too much. Each row is the feet times 12: 16 × 12 = 192."
+              },
+              {
+                "option": "228",
+                "text": "That is 36 too much. Each row is the feet times 12: 16 × 12 = 192."
+              }
+            ],
+            "right": "192. Each row is the feet times 12: 16 × 12 = 192.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Feet",
+                "Inches"
+              ],
+              "rows": [
+                [
+                  "1",
+                  12
+                ],
+                [
+                  "6",
+                  72
+                ],
+                [
+                  "11",
+                  132
+                ],
+                [
+                  "16",
+                  192
+                ]
+              ],
+              "ask": 3,
+              "comma": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Use the table. How many miles are in 31,680 feet?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too little. Each mile is 5,280 feet, and 6 × 5,280 = 31,680."
+              },
+              {
+                "option": "18",
+                "text": "There are 5,280 feet in 1 mile, not 1,760. Each mile is 5,280 feet, and 6 × 5,280 = 31,680."
+              },
+              {
+                "option": "26,400",
+                "text": "Find how many groups of 5,280; do not take 5,280 away. Each mile is 5,280 feet, and 6 × 5,280 = 31,680."
+              }
+            ],
+            "right": "6. Each mile is 5,280 feet, and 6 × 5,280 = 31,680.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Miles",
+                "Feet"
+              ],
+              "rows": [
+                [
+                  "1",
+                  5280
+                ],
+                [
+                  "2",
+                  10560
+                ],
+                [
+                  "3",
+                  15840
+                ],
+                [
+                  "4",
+                  21120
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table shows yards and feet. What number of yards goes in place of the question mark?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "There are 3 feet in 1 yard, not 12. 24 ÷ 3 = 8, because 8 × 3 = 24."
+              },
+              {
+                "option": "5",
+                "text": "The rows do not always go up by 1; use the rule. 24 ÷ 3 = 8, because 8 × 3 = 24."
+              },
+              {
+                "option": "7",
+                "text": "That is 1 too little. 24 ÷ 3 = 8, because 8 × 3 = 24."
+              }
+            ],
+            "right": "8. 24 ÷ 3 = 8, because 8 × 3 = 24.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Yards",
+                "Feet"
+              ],
+              "rows": [
+                [
+                  "4",
+                  12
+                ],
+                [
+                  "?",
+                  24
+                ],
+                [
+                  "12",
+                  36
+                ],
+                [
+                  "16",
+                  48
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which rule changes the yards into the feet?",
+            "answer": "× 3",
+            "wrong": [
+              {
+                "option": "+ 6",
+                "text": "That works for the first row only. Each number of feet is the number of yards times 3."
+              },
+              {
+                "option": "÷ 3",
+                "text": "That changes feet into yards. Each number of feet is the number of yards times 3."
+              },
+              {
+                "option": "× 12",
+                "text": "There are 3 feet in 1 yard, not 12. Each number of feet is the number of yards times 3."
+              }
+            ],
+            "right": "× 3. Each number of feet is the number of yards times 3.",
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Yards",
+                "Feet"
+              ],
+              "rows": [
+                [
+                  "3",
+                  9
+                ],
+                [
+                  "4",
+                  12
+                ],
+                [
+                  "5",
+                  15
+                ],
+                [
+                  "6",
+                  18
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The table shows miles and yards. One number of yards in the table is wrong. Which number is it?",
+            "answer": "10,460",
+            "wrong": [
+              {
+                "option": "7,040",
+                "text": "7,040 is right: 4 × 1,760 = 7,040. 6 × 1,760 = 10,560, not 10,460."
+              },
+              {
+                "option": "14,080",
+                "text": "14,080 is right: 8 × 1,760 = 14,080. 6 × 1,760 = 10,560, not 10,460."
+              },
+              {
+                "option": "17,600",
+                "text": "17,600 is right: 10 × 1,760 = 17,600. 6 × 1,760 = 10,560, not 10,460."
+              }
+            ],
+            "right": "10,460. 6 × 1,760 = 10,560, not 10,460.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Miles",
+                "Yards"
+              ],
+              "rows": [
+                [
+                  "4",
+                  7040
+                ],
+                [
+                  "6",
+                  10460
+                ],
+                [
+                  "8",
+                  14080
+                ],
+                [
+                  "10",
+                  17600
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Use the table. How many inches are in 10 yards 31 inches?",
+            "answer": "391",
+            "wrong": [
+              {
+                "option": "360",
+                "text": "Add the 31 inches too. 10 × 36 = 360, and 360 + 31 = 391."
+              },
+              {
+                "option": "151",
+                "text": "There are 36 inches in 1 yard, not 12. 10 × 36 = 360, and 360 + 31 = 391."
+              },
+              {
+                "option": "175",
+                "text": "That is 4 yards 31 inches. 10 × 36 = 360, and 360 + 31 = 391."
+              }
+            ],
+            "right": "391. 10 × 36 = 360, and 360 + 31 = 391.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Yards",
+                "Inches"
+              ],
+              "rows": [
+                [
+                  "1",
+                  36
+                ],
+                [
+                  "2",
+                  72
+                ],
+                [
+                  "3",
+                  108
+                ],
+                [
+                  "4",
+                  144
+                ]
+              ],
+              "comma": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

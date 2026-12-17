@@ -1,0 +1,224 @@
+{
+  "id": "g4-15.4.1",
+  "number": "15.4.1",
+  "name": "Measure angles with a protractor",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read a protractor",
+      "text": "Put the center on the vertex and 0 on one ray. A protractor has two scales: use the one that starts at 0 on that ray, the inner scale for a ray to the right and the outer scale for a ray to the left. Read where the other ray crosses: numbers are written every 20°, long marks are every 10° and short marks every 5°. Check: an acute angle reads less than 90 and an obtuse angle more. When neither ray is on 0, read both rays on the same scale and subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "Rays at 12 and 147 on the inner scale: 147° − 12° = 135°."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many degrees is the marked angle?",
+          "answer": "110",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That is 10 too much. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 110°."
+            },
+            {
+              "option": "130",
+              "text": "That is 20 too much. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 110°."
+            },
+            {
+              "option": "140",
+              "text": "That is 30 too much. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 110°."
+            }
+          ],
+          "right": "110. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 110°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              0,
+              110
+            ],
+            "mark": [
+              0,
+              110
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many degrees is the marked angle?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is the inner scale; it does not start at 0 on this angle's ray. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 100°."
+            },
+            {
+              "option": "90",
+              "text": "That is 10 too little. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 100°."
+            },
+            {
+              "option": "70",
+              "text": "That is 30 too little. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 100°."
+            }
+          ],
+          "right": "100. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 100°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              180,
+              80
+            ],
+            "mark": [
+              80,
+              180
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many degrees is the marked angle?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "That is 5 too little. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 60°."
+            },
+            {
+              "option": "120",
+              "text": "That is the outer scale; it does not start at 0 on this angle's ray. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 60°."
+            },
+            {
+              "option": "65",
+              "text": "That is 5 too much. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 60°."
+            }
+          ],
+          "right": "60. One ray is on 0 of the inner scale, so read the inner scale where the other ray crosses: 60°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              0,
+              60
+            ],
+            "mark": [
+              0,
+              60
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many degrees is the marked angle?",
+          "answer": "135",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "That is the inner scale; it does not start at 0 on this angle's ray. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 135°."
+            },
+            {
+              "option": "140",
+              "text": "That is 5 too much. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 135°."
+            },
+            {
+              "option": "145",
+              "text": "That is 10 too much. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 135°."
+            }
+          ],
+          "right": "135. One ray is on 0 of the outer scale, so read the outer scale where the other ray crosses: 135°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              180,
+              45
+            ],
+            "mark": [
+              45,
+              180
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many degrees is the marked angle?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "130",
+              "text": "That reads one ray only; the other ray is not on 0. Neither ray is on 0. On the inner scale the rays cross 80 and 130: 130° − 80° = 50°."
+            },
+            {
+              "option": "80",
+              "text": "That reads one ray only. Neither ray is on 0. On the inner scale the rays cross 80 and 130: 130° − 80° = 50°."
+            },
+            {
+              "option": "55",
+              "text": "That is 5 too much. Neither ray is on 0. On the inner scale the rays cross 80 and 130: 130° − 80° = 50°."
+            }
+          ],
+          "right": "50. Neither ray is on 0. On the inner scale the rays cross 80 and 130: 130° − 80° = 50°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              80,
+              130
+            ],
+            "mark": [
+              80,
+              130
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many degrees is angle HPU?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "That is 5 too little. Angle HPU is between rays PH and PU. On the inner scale they cross 65 and 125: 125° − 65° = 60°."
+            },
+            {
+              "option": "50",
+              "text": "That is 10 too little. Angle HPU is between rays PH and PU. On the inner scale they cross 65 and 125: 125° − 65° = 60°."
+            },
+            {
+              "option": "120",
+              "text": "That is the other scale. Angle HPU is between rays PH and PU. On the inner scale they cross 65 and 125: 125° − 65° = 60°."
+            }
+          ],
+          "right": "60. Angle HPU is between rays PH and PU. On the inner scale they cross 65 and 125: 125° − 65° = 60°.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prot",
+            "rays": [
+              0,
+              65,
+              125
+            ],
+            "names": [
+              "Y",
+              "H",
+              "U"
+            ],
+            "v": "P"
+          }
+        }
+      ]
+    }
+  ]
+}

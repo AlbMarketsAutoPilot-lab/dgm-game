@@ -1,0 +1,194 @@
+{
+  "id": "g4-12.1.3",
+  "number": "12.1.3",
+  "name": "What decimal number is illustrated?",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What decimal is shown?",
+      "text": "First see what one whole is: a square cut into 10 strips counts tenths, a square cut into 100 small squares counts hundredths. Write the whole squares before the point, then the shaded parts after it: 3 whole squares and 9 strips make 3.9; 3 whole squares and 9 small squares make 3.09, with a 0 in the tenths place. On a number line, find the size of a tick first, then count on. The part NOT shaded is what is left of 100: if 12 small squares are shaded, 88 are white."
+    },
+    {
+      "heading": "Example",
+      "text": "1 strip of 10 is 0.1; it is also 10/100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is one whole. What decimal is shown?",
+          "answer": "2.3",
+          "wrong": [
+            {
+              "option": "0.3",
+              "text": "That leaves out the whole squares. 2 whole squares and 3 tenths: 2.3."
+            },
+            {
+              "option": "3.3",
+              "text": "That counts the partly shaded square as a whole too. 2 whole squares and 3 tenths: 2.3."
+            },
+            {
+              "option": "2.03",
+              "text": "That reads the strips as hundredths; each strip is one tenth. 2 whole squares and 3 tenths: 2.3."
+            }
+          ],
+          "right": "2.3. 2 whole squares and 3 tenths: 2.3.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 10,
+            "ks": [
+              10,
+              10,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What decimal is shown?",
+          "answer": "0.04",
+          "wrong": [
+            {
+              "option": "0.4",
+              "text": "That leaves out the zero: 4 small squares are 4 hundredths, not 4 tenths. 4 of 100 small squares: 4/100, which is 0.04."
+            },
+            {
+              "option": "0.96",
+              "text": "That counts the small squares that are not shaded. 4 of 100 small squares: 4/100, which is 0.04."
+            },
+            {
+              "option": "4",
+              "text": "That is 4 wholes. 4 of 100 small squares: 4/100, which is 0.04."
+            }
+          ],
+          "right": "0.04. 4 of 100 small squares: 4/100, which is 0.04.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              4
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is one whole. What decimal is shown?",
+          "answer": "1.03",
+          "wrong": [
+            {
+              "option": "1.3",
+              "text": "That leaves out the zero in the tenths place. 1 whole square, 0 tenths and 3 hundredths: 1.03."
+            },
+            {
+              "option": "0.03",
+              "text": "That leaves out the whole squares. 1 whole square, 0 tenths and 3 hundredths: 1.03."
+            },
+            {
+              "option": "2.03",
+              "text": "That counts the partly shaded square as a whole too. 1 whole square, 0 tenths and 3 hundredths: 1.03."
+            }
+          ],
+          "right": "1.03. 1 whole square, 0 tenths and 3 hundredths: 1.03.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What decimal does the dot show?",
+          "answer": "1.3",
+          "wrong": [
+            {
+              "option": "1.7",
+              "text": "That counts the ticks from the other end. Each tick is 0.1: count on from 1. The dot is 3 ticks past 1: 1.3."
+            },
+            {
+              "option": "1.4",
+              "text": "That is one tick too far. Each tick is 0.1: count on from 1. The dot is 3 ticks past 1: 1.3."
+            },
+            {
+              "option": "1.2",
+              "text": "That is one tick too short. Each tick is 0.1: count on from 1. The dot is 3 ticks past 1: 1.3."
+            }
+          ],
+          "right": "1.3. Each tick is 0.1: count on from 1. The dot is 3 ticks past 1: 1.3.",
+          "pic": {
+            "kind": "dline",
+            "a": 100,
+            "b": 200,
+            "by": 10,
+            "dot": 130
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What decimal of the square is NOT shaded?",
+          "answer": "0.46",
+          "wrong": [
+            {
+              "option": "0.54",
+              "text": "That is the shaded part. 54 of the 100 small squares are shaded, so 46 are white: 0.46."
+            },
+            {
+              "option": "0.56",
+              "text": "That is one column too many. 54 of the 100 small squares are shaded, so 46 are white: 0.46."
+            },
+            {
+              "option": "0.36",
+              "text": "That is one column too few. 54 of the 100 small squares are shaded, so 46 are white: 0.46."
+            }
+          ],
+          "right": "0.46. 54 of the 100 small squares are shaded, so 46 are white: 0.46.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              54
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fraction with a bottom number of 100 does the model show?",
+          "answer": "30/100",
+          "wrong": [
+            {
+              "option": "3/100",
+              "text": "That reads each strip as one hundredth; each strip is 10 hundredths. 3 tenths are shaded, and each tenth is 10 hundredths: 3/10 = 30/100."
+            },
+            {
+              "option": "70/100",
+              "text": "That is the part not shaded. 3 tenths are shaded, and each tenth is 10 hundredths: 3/10 = 30/100."
+            },
+            {
+              "option": "40/100",
+              "text": "That is one strip too many. 3 tenths are shaded, and each tenth is 10 hundredths: 3/10 = 30/100."
+            }
+          ],
+          "right": "30/100. 3 tenths are shaded, and each tenth is 10 hundredths: 3/10 = 30/100.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 10,
+            "ks": [
+              3
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

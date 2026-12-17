@@ -1,0 +1,151 @@
+{
+  "id": "g4-8.4.1",
+  "number": "8.4.1",
+  "name": "Identify equivalent fractions",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal fractions by dividing",
+      "text": "You can also divide the top and the bottom by the same number. 14/35: both divide by 7, so 14/35 = 2/5. The number must be a factor of both: 35 divides by 5, but 14 does not, so 5 will not work. Taking the same number away from the top and the bottom does not keep a fraction equal. To find the fraction with the smallest top and bottom numbers, divide by the greatest number that divides both: 42/66, both divide by 6, so it is 7/11. A fraction is not equal if no number divides it back to the same fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "21/77 = 3/11: divide both by 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide the top and the bottom of 12/48 by 6. Which fraction do you get?",
+          "answer": "2/8",
+          "wrong": [
+            {
+              "option": "2/48",
+              "text": "Divide the bottom too. 12 ÷ 6 = 2 and 48 ÷ 6 = 8, so 12/48 = 2/8."
+            },
+            {
+              "option": "12/8",
+              "text": "Divide the top too. 12 ÷ 6 = 2 and 48 ÷ 6 = 8, so 12/48 = 2/8."
+            },
+            {
+              "option": "6/42",
+              "text": "That takes 6 away; divide by 6 instead. 12 ÷ 6 = 2 and 48 ÷ 6 = 8, so 12/48 = 2/8."
+            }
+          ],
+          "right": "2/8. 12 ÷ 6 = 2 and 48 ÷ 6 = 8, so 12/48 = 2/8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which fraction is equal to 3/12?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "2/11",
+              "text": "Taking 1 from the top and the bottom does not keep a fraction equal. 3 and 12 both divide by 3: 3 ÷ 3 = 1 and 12 ÷ 3 = 4."
+            },
+            {
+              "option": "1/12",
+              "text": "Divide the bottom too. 3 and 12 both divide by 3: 3 ÷ 3 = 1 and 12 ÷ 3 = 4."
+            },
+            {
+              "option": "2/5",
+              "text": "Adding 1 to the top and the bottom does not keep a fraction equal. 3 and 12 both divide by 3: 3 ÷ 3 = 1 and 12 ÷ 3 = 4."
+            }
+          ],
+          "right": "1/4. 3 and 12 both divide by 3: 3 ÷ 3 = 1 and 12 ÷ 3 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4/12 = 1/___. What is the missing denominator?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. 4 ÷ 4 = 1 and 12 ÷ 4 = 3: divide the top and the bottom by the same number."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. 4 ÷ 4 = 1 and 12 ÷ 4 = 3: divide the top and the bottom by the same number."
+            },
+            {
+              "option": "9",
+              "text": "Taking 3 from the bottom does not keep the fraction equal. 4 ÷ 4 = 1 and 12 ÷ 4 = 3: divide the top and the bottom by the same number."
+            }
+          ],
+          "right": "3. 4 ÷ 4 = 1 and 12 ÷ 4 = 3: divide the top and the bottom by the same number.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "By which number can you divide both the top and the bottom of 12/32?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "12 ÷ 3 = 4, but 32 ÷ 3 has a remainder. 12 ÷ 2 = 6 and 32 ÷ 2 = 16: 2 is a factor of both, so 12/32 = 6/16."
+            },
+            {
+              "option": "8",
+              "text": "32 ÷ 8 = 4, but 12 ÷ 8 has a remainder. 12 ÷ 2 = 6 and 32 ÷ 2 = 16: 2 is a factor of both, so 12/32 = 6/16."
+            },
+            {
+              "option": "9",
+              "text": "Neither 12 nor 32 divides by 9 with no remainder. 12 ÷ 2 = 6 and 32 ÷ 2 = 16: 2 is a factor of both, so 12/32 = 6/16."
+            }
+          ],
+          "right": "2. 12 ÷ 2 = 6 and 32 ÷ 2 = 16: 2 is a factor of both, so 12/32 = 6/16.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fraction equal to 18/48 has the smallest top and bottom numbers?",
+          "answer": "3/8",
+          "wrong": [
+            {
+              "option": "9/24",
+              "text": "It is equal, but 9 and 24 can both be divided again. 6 is the greatest number that divides both 18 and 48: 18 ÷ 6 = 3 and 48 ÷ 6 = 8, and only 1 divides both 3 and 8."
+            },
+            {
+              "option": "6/16",
+              "text": "It is equal, but 6 and 16 can both be divided again. 6 is the greatest number that divides both 18 and 48: 18 ÷ 6 = 3 and 48 ÷ 6 = 8, and only 1 divides both 3 and 8."
+            },
+            {
+              "option": "4/9",
+              "text": "Adding 1 to the top and the bottom does not keep a fraction equal. 6 is the greatest number that divides both 18 and 48: 18 ÷ 6 = 3 and 48 ÷ 6 = 8, and only 1 divides both 3 and 8."
+            }
+          ],
+          "right": "3/8. 6 is the greatest number that divides both 18 and 48: 18 ÷ 6 = 3 and 48 ÷ 6 = 8, and only 1 divides both 3 and 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fraction is NOT equal to 12/36?",
+          "answer": "7/18",
+          "wrong": [
+            {
+              "option": "4/12",
+              "text": "It is 12/36 with the top and the bottom divided by 3, so it is equal. Dividing by 2 gives 6/18; 7/18 has a top number one too many."
+            },
+            {
+              "option": "1/3",
+              "text": "It is 12/36 with the top and the bottom divided by 12, so it is equal. Dividing by 2 gives 6/18; 7/18 has a top number one too many."
+            },
+            {
+              "option": "2/6",
+              "text": "It is 12/36 with the top and the bottom divided by 6, so it is equal. Dividing by 2 gives 6/18; 7/18 has a top number one too many."
+            }
+          ],
+          "right": "7/18. Dividing by 2 gives 6/18; 7/18 has a top number one too many."
+        }
+      ]
+    }
+  ]
+}

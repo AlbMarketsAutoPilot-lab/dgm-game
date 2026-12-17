@@ -1,0 +1,154 @@
+{
+  "id": "g4-2.2.3",
+  "number": "2.2.3",
+  "name": "Estimate sums: word problems up to six digits",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate sums: stories",
+      "text": "A story asks about how many when an estimate is enough. Round each number to the place you are told, then add the rounded numbers: for three numbers, round all three. To find about how many more are needed for a goal, take the rounded numbers away from the goal. To tell if the exact total is more or less than the estimate, see which way each number was rounded."
+    },
+    {
+      "heading": "Example",
+      "text": "A fair counted 61,840 guests in June and 27,315 in July. To the nearest thousand: 62,000 and 27,000, about 89,000 guests. For a goal of 120,000, it needs about 31,000 more."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bridge counted 10,246 cars in June and 57,470 cars in July. Round each number to the nearest thousand. About how many cars did it count in all?",
+          "answer": "67,000",
+          "wrong": [
+            {
+              "option": "68,000",
+              "text": "10,246 rounds to 10,000, not 11,000. 10,246 rounds down to 10,000 and 57,470 rounds down to 57,000: 10,000 + 57,000 = 67,000."
+            },
+            {
+              "option": "70,000",
+              "text": "That rounds to the nearest ten thousand. 10,246 rounds down to 10,000 and 57,470 rounds down to 57,000: 10,000 + 57,000 = 67,000."
+            },
+            {
+              "option": "69,000",
+              "text": "That is 2,000 too much. 10,246 rounds down to 10,000 and 57,470 rounds down to 57,000: 10,000 + 57,000 = 67,000."
+            }
+          ],
+          "right": "67,000. 10,246 rounds down to 10,000 and 57,470 rounds down to 57,000: 10,000 + 57,000 = 67,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A zoo counted 97,154 visitors in spring and 74,866 visitors in summer. Round each number to the nearest ten thousand. About how many visitors did it count in all?",
+          "answer": "170,000",
+          "wrong": [
+            {
+              "option": "160,000",
+              "text": "97,154 rounds to 100,000, not 90,000. 97,154 rounds up to 100,000 and 74,866 rounds down to 70,000: 100,000 + 70,000 = 170,000."
+            },
+            {
+              "option": "150,000",
+              "text": "That is 20,000 too little. 97,154 rounds up to 100,000 and 74,866 rounds down to 70,000: 100,000 + 70,000 = 170,000."
+            },
+            {
+              "option": "180,000",
+              "text": "74,866 rounds to 70,000, not 80,000. 97,154 rounds up to 100,000 and 74,866 rounds down to 70,000: 100,000 + 70,000 = 170,000."
+            }
+          ],
+          "right": "170,000. 97,154 rounds up to 100,000 and 74,866 rounds down to 70,000: 100,000 + 70,000 = 170,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A website counted 463,370 visits in March and 322,771 visits in April. Round each number to the nearest ten thousand. About how many visits did it count in all?",
+          "answer": "780,000",
+          "wrong": [
+            {
+              "option": "790,000",
+              "text": "463,370 rounds to 460,000, not 470,000. 463,370 rounds down to 460,000 and 322,771 rounds down to 320,000: 460,000 + 320,000 = 780,000."
+            },
+            {
+              "option": "800,000",
+              "text": "That rounds to the nearest hundred thousand. 463,370 rounds down to 460,000 and 322,771 rounds down to 320,000: 460,000 + 320,000 = 780,000."
+            },
+            {
+              "option": "810,000",
+              "text": "That is 30,000 too much. 463,370 rounds down to 460,000 and 322,771 rounds down to 320,000: 460,000 + 320,000 = 780,000."
+            }
+          ],
+          "right": "780,000. 463,370 rounds down to 460,000 and 322,771 rounds down to 320,000: 460,000 + 320,000 = 780,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A stadium counted 54,022 fans on Friday, 16,063 fans on Saturday and 79,039 fans on Sunday. Round each number to the nearest thousand. About how many fans did it count in all?",
+          "answer": "149,000",
+          "wrong": [
+            {
+              "option": "150,000",
+              "text": "One number was rounded the wrong way. 54,022 rounds down to 54,000, 16,063 rounds down to 16,000, 79,039 rounds down to 79,000: together 149,000."
+            },
+            {
+              "option": "151,000",
+              "text": "That is 2,000 too much. 54,022 rounds down to 54,000, 16,063 rounds down to 16,000, 79,039 rounds down to 79,000: together 149,000."
+            },
+            {
+              "option": "152,000",
+              "text": "That is 3,000 too much. 54,022 rounds down to 54,000, 16,063 rounds down to 16,000, 79,039 rounds down to 79,000: together 149,000."
+            }
+          ],
+          "right": "149,000. 54,022 rounds down to 54,000, 16,063 rounds down to 16,000, 79,039 rounds down to 79,000: together 149,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Elm School wants to collect 80,000 cans. It collected 13,845 cans in March and 48,464 cans in April. Round each number to the nearest thousand. About how many more cans does it need?",
+          "answer": "18,000",
+          "wrong": [
+            {
+              "option": "62,000",
+              "text": "That is how many it has; it needs the rest of 80,000. 13,845 rounds up to 14,000 and 48,464 rounds down to 48,000; 80,000 − 14,000 − 48,000 = 18,000."
+            },
+            {
+              "option": "66,000",
+              "text": "That leaves out the cans collected in April. 13,845 rounds up to 14,000 and 48,464 rounds down to 48,000; 80,000 − 14,000 − 48,000 = 18,000."
+            },
+            {
+              "option": "19,000",
+              "text": "That is 1,000 too much. 13,845 rounds up to 14,000 and 48,464 rounds down to 48,000; 80,000 − 14,000 − 48,000 = 18,000."
+            }
+          ],
+          "right": "18,000. 13,845 rounds up to 14,000 and 48,464 rounds down to 48,000; 80,000 − 14,000 − 48,000 = 18,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bridge counted 28,492 cars in June and 69,231 cars in July. Sam rounds each number to the nearest thousand to estimate the total. Is the exact total more or less than the estimate?",
+          "answer": "More: both numbers were rounded down",
+          "wrong": [
+            {
+              "option": "Less: both numbers were rounded up",
+              "text": "Look at which way each number was rounded. 28,492 rounds down to 28,000 and 69,231 rounds down to 69,000, so the estimate 97,000 is less than the exact total, 97,723."
+            },
+            {
+              "option": "Less: both numbers were rounded down",
+              "text": "Look at which way each number was rounded. 28,492 rounds down to 28,000 and 69,231 rounds down to 69,000, so the estimate 97,000 is less than the exact total, 97,723."
+            },
+            {
+              "option": "More: both numbers were rounded up",
+              "text": "The reason is wrong. 28,492 rounds down to 28,000 and 69,231 rounds down to 69,000, so the estimate 97,000 is less than the exact total, 97,723."
+            }
+          ],
+          "right": "More: both numbers were rounded down. 28,492 rounds down to 28,000 and 69,231 rounds down to 69,000, so the estimate 97,000 is less than the exact total, 97,723."
+        }
+      ]
+    }
+  ]
+}

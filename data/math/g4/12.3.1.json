@@ -1,0 +1,222 @@
+{
+  "id": "g4-12.3.1",
+  "number": "12.3.1",
+  "name": "Compare decimals using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare with models",
+      "text": "Squares of the same size can be compared: the one with more shaded is greater. Write both as hundredths: 0.9 is 90 hundredths, so 0.9 is greater than 0.89, even though 89 is more than 9. Write the comparison with a sign: 0.9 > 0.89 and 0.89 < 0.9; the open side faces the greater number. To find how many more hundredths one model shows, subtract. A decimal between two others is greater than the first and less than the second."
+    },
+    {
+      "heading": "Example",
+      "text": "0.91 > 0.19: 91 hundredths is more than 19."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Model A and model B show two decimals. Which comparison is true?",
+          "answer": "0.2 < 0.6",
+          "wrong": [
+            {
+              "option": "0.2 > 0.6",
+              "text": "The sign points the wrong way. Model A shows 2 tenths and model B 6 tenths, so 0.2 < 0.6."
+            },
+            {
+              "option": "0.6 < 0.2",
+              "text": "That swaps the numbers but keeps the sign. Model A shows 2 tenths and model B 6 tenths, so 0.2 < 0.6."
+            },
+            {
+              "option": "0.2 = 0.6",
+              "text": "The two decimals are not equal. Model A shows 2 tenths and model B 6 tenths, so 0.2 < 0.6."
+            }
+          ],
+          "right": "0.2 < 0.6. Model A shows 2 tenths and model B 6 tenths, so 0.2 < 0.6.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 10,
+            "ks": [
+              2,
+              6
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Model A and model B show two decimals. Which comparison is true?",
+          "answer": "0.35 > 0.16",
+          "wrong": [
+            {
+              "option": "0.35 < 0.16",
+              "text": "The sign points the wrong way. 0.35 is 35 hundredths and 0.16 is 16 hundredths, so 0.35 > 0.16."
+            },
+            {
+              "option": "0.16 > 0.35",
+              "text": "That swaps the numbers but keeps the sign. 0.35 is 35 hundredths and 0.16 is 16 hundredths, so 0.35 > 0.16."
+            },
+            {
+              "option": "0.35 = 0.16",
+              "text": "The two decimals are not equal. 0.35 is 35 hundredths and 0.16 is 16 hundredths, so 0.35 > 0.16."
+            }
+          ],
+          "right": "0.35 > 0.16. 0.35 is 35 hundredths and 0.16 is 16 hundredths, so 0.35 > 0.16.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              35,
+              16
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more hundredths are shaded in model A than in model B?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That counts only the full columns. Model A has 61 hundredths and model B 18: 61 minus 18 is 43."
+            },
+            {
+              "option": "33",
+              "text": "That is one column too few. Model A has 61 hundredths and model B 18: 61 minus 18 is 43."
+            },
+            {
+              "option": "79",
+              "text": "That adds the two models. Model A has 61 hundredths and model B 18: 61 minus 18 is 43."
+            }
+          ],
+          "right": "43. Model A has 61 hundredths and model B 18: 61 minus 18 is 43.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              61,
+              18
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Model A and model B show two decimals. Is 0.2 greater or less than 0.38? Which comparison is true?",
+          "answer": "0.2 < 0.38",
+          "wrong": [
+            {
+              "option": "0.2 > 0.38",
+              "text": "The sign points the wrong way. 0.2 is 20 hundredths and 0.38 is 38 hundredths, so 0.2 < 0.38. Compare the tenths first."
+            },
+            {
+              "option": "0.38 < 0.2",
+              "text": "That swaps the numbers but keeps the sign. 0.2 is 20 hundredths and 0.38 is 38 hundredths, so 0.2 < 0.38. Compare the tenths first."
+            },
+            {
+              "option": "0.2 = 0.38",
+              "text": "The two decimals are not equal. 0.2 is 20 hundredths and 0.38 is 38 hundredths, so 0.2 < 0.38. Compare the tenths first."
+            }
+          ],
+          "right": "0.2 < 0.38. 0.2 is 20 hundredths and 0.38 is 38 hundredths, so 0.2 < 0.38. Compare the tenths first.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              20,
+              38
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which decimal is greater than model A and less than model B?",
+          "answer": "0.57",
+          "wrong": [
+            {
+              "option": "0.75",
+              "text": "Its digits are swapped, and it is not between. 0.43 < 0.57 < 0.64: 57 hundredths is between 43 and 64 hundredths."
+            },
+            {
+              "option": "0.64",
+              "text": "It is 0.64 itself, not between. 0.43 < 0.57 < 0.64: 57 hundredths is between 43 and 64 hundredths."
+            },
+            {
+              "option": "0.41",
+              "text": "It is less than 0.43. 0.43 < 0.57 < 0.64: 57 hundredths is between 43 and 64 hundredths."
+            }
+          ],
+          "right": "0.57. 0.43 < 0.57 < 0.64: 57 hundredths is between 43 and 64 hundredths.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              43,
+              64
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei shaded 0.5 of square A. Lea shaded 0.26 of square B, the same size. Who shaded more, and by how many hundredths?",
+          "answer": "Mei, by 24",
+          "wrong": [
+            {
+              "option": "Lea, by 24",
+              "text": "Lea shaded less. 0.5 is 50 hundredths and 0.26 is 26: Mei shaded 24 hundredths more."
+            },
+            {
+              "option": "Lea, by 21",
+              "text": "That reads 0.5 as 5 hundredths; it is 50 hundredths. 0.5 is 50 hundredths and 0.26 is 26: Mei shaded 24 hundredths more."
+            },
+            {
+              "option": "Mei, by 34",
+              "text": "That is one tenth too many. 0.5 is 50 hundredths and 0.26 is 26: Mei shaded 24 hundredths more."
+            }
+          ],
+          "right": "Mei, by 24. 0.5 is 50 hundredths and 0.26 is 26: Mei shaded 24 hundredths more.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              50,
+              26
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

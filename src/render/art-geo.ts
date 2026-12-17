@@ -11,8 +11,10 @@ export type Pt = [number, number];
  * join the first; `curve`: a smooth line through the points instead of straight sides; `hi`: the side from corner hi to
  * corner hi + 1 is drawn red; `over` (Grade 2 Topic 14): the dots on and inside the shape are drawn over it, so the
  * spaces along its sides can be counted. Grade 3 Topic 15: `ticks`, equal sides get the same number of small marks (a side
- * whose length no other side has gets none); `rt`, each right angle gets a small square in its corner. */
-export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number; over?: boolean; ticks?: boolean; rt?: boolean };
+ * whose length no other side has gets none); `rt`, each right angle gets a small square in its corner. Grade 4 Topic 16:
+ * `names`, a capital letter outside each corner, in order; `axes`, red dashed lines (lines of symmetry), each from one
+ * end to the other in grid steps. */
+export type GeoShape = { pts: Pt[]; c: number; open?: boolean; curve?: boolean; hi?: number; over?: boolean; ticks?: boolean; rt?: boolean; names?: string[]; axes?: [Pt, Pt][] };
 /** A piece of a shape put together: a polygon, or a part of a circle [cx, cy, r, from°, to°] (0° to the right, turning
  * down). */
 export type Piece = { name: string; pts?: Pt[]; arc?: [number, number, number, number, number] };
@@ -43,6 +45,11 @@ function shapeAt(s: GeoShape, ox: number, oy: number, u: number): string {
     + `<path d="${d}" fill="${light}" opacity=".35" transform="translate(${f2(-1.5)} ${f2(-1.5)})"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="${f2(w + 0.8)}" stroke-linejoin="round"/>`;
   if (s.hi !== undefined) { const [a, b] = [P[s.hi], P[(s.hi + 1) % P.length]]; out += `<path d="M${f2(a[0])} ${f2(a[1])}L${f2(b[0])} ${f2(b[1])}" stroke="#d93b3b" stroke-width="${f2(w + 3.4)}" stroke-linecap="round"/>`; }
   if (!s.open && !s.curve && (s.ticks || s.rt)) out += marks(s.pts, P, u);
+  for (const [a, b] of s.axes ?? []) out += `<path d="M${f2(ox + a[0] * u)} ${f2(oy + a[1] * u)}L${f2(ox + b[0] * u)} ${f2(oy + b[1] * u)}" stroke="#fffaf0" stroke-width="5.4" stroke-linecap="round"/><path d="M${f2(ox + a[0] * u)} ${f2(oy + a[1] * u)}L${f2(ox + b[0] * u)} ${f2(oy + b[1] * u)}" stroke="#d93b3b" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>`;
+  if (s.names) {
+    const cx = P.reduce((t, p) => t + p[0], 0) / P.length, cy = P.reduce((t, p) => t + p[1], 0) / P.length;
+    P.forEach(([x, y], i) => { const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1; out += `<text x="${f2(x + (dx / d) * 14)}" y="${f2(y + (dy / d) * 14 + 6)}" text-anchor="middle" font-size="17" font-weight="800" fill="${INK}" stroke="#fffaf0" stroke-width="4" paint-order="stroke">${s.names![i]}</text>`; });
+  }
   return out;
 }
 /** Grade 3 Topic 15: tick marks on equal sides and squares in right angles (from the corners on the grid). */
@@ -106,20 +113,24 @@ export function geoMany(items: GeoShape[], letters = false, grid = false, two = 
 
 /** A Venn diagram: two rings with their labels; each thing (a shape on the grid, or a solid) drawn where it belongs:
  * L (left ring only), B (both), R (right ring only), O (outside both). */
-export type VennItem = { shape?: GeoShape; s?: SolidKind; c: number; where: "L" | "B" | "R" | "O" };
+/** `n` (Grade 4 Topic 8): a number in its place, written in place of a shape. */
+export type VennItem = { shape?: GeoShape; s?: SolidKind; n?: number; c: number; where: "L" | "B" | "R" | "O" };
 const SLOTS: Record<VennItem["where"], Pt[]> = { L: [[62, 92], [66, 146], [40, 120]], B: [[150, 90], [150, 146]], R: [[238, 92], [234, 146], [260, 120]], O: [[26, 34], [274, 34], [26, 206], [274, 206]] };
+/** Numbers (Grade 4): inside each ring clear of its edge, and outside at the bottom corners, clear of the rings' names. */
+const NSLOTS: Record<VennItem["where"], Pt[]> = { L: [[58, 92], [72, 130], [62, 166]], B: [[150, 96], [150, 150]], R: [[242, 92], [228, 130], [238, 166]], O: [[26, 206], [274, 206]] };
 export function venn2(left: string, right: string, items: VennItem[]): string {
-  const W = 300, H = 236;
+  const W = 300, H = 236, fs = items.some((x) => x.n !== undefined) ? 13 : 15; // numbers: "Multiples of 4" fits beside "Multiples of 6"
   let s = [0, 1, 2, 3, 4, 5].map(solidDefs).join("") + card(W, H)
     + `<circle cx="108" cy="120" r="80" fill="#5b8fd914" stroke="#5b8fd9" stroke-width="2.6"/><circle cx="192" cy="120" r="80" fill="#e8862f14" stroke="#e8862f" stroke-width="2.6"/>`
-    + `<text x="94" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#345f9e">${left}</text><text x="206" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#a95a17">${right}</text>`;
+    + `<text x="94" y="30" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#345f9e">${left}</text><text x="206" y="30" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#a95a17">${right}</text>`;
   const used: Record<string, number> = { L: 0, B: 0, R: 0, O: 0 };
   for (const it of items) {
-    const [x, y] = SLOTS[it.where][used[it.where]++];
-    if (it.s) s += solid(it.s, x, y + 2, 0.42, it.c);
+    const [x, y] = it.n !== undefined ? NSLOTS[it.where][used[it.where]++] : SLOTS[it.where][used[it.where]++];
+    if (it.n !== undefined) s += `<text x="${x}" y="${y + 8}" text-anchor="middle" font-size="22" font-weight="800" fill="${INK}">${it.n}</text>`;
+    else if (it.s) s += solid(it.s, x, y + 2, 0.42, it.c);
     else if (it.shape) { const [x0, y0, x1, y1] = box(it.shape.pts), u = 34 / Math.max(x1 - x0, y1 - y0, 2); s += shapeAt(it.shape, x - ((x0 + x1) / 2) * u, y - ((y0 + y1) / 2) * u, u); }
   }
-  return svg(W, H, `Two rings: "${left}" and "${right}", with ${items.length} shapes.`, s);
+  return svg(W, H, `Two rings: "${left}" and "${right}", with ${items.length} ${items.some((x) => x.n !== undefined) ? `numbers: ${items.map((x) => `${x.n} (${{ L: "left only", B: "both", R: "right only", O: "outside" }[x.where]})`).join(", ")}` : "shapes"}.`, s);
 }
 
 /** The path of a piece, u pixels a unit, at (ox, oy). */

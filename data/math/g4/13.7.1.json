@@ -1,0 +1,305 @@
+{
+  "id": "g4-13.7.1",
+  "number": "13.7.1",
+  "name": "Multi-step measurement word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step measurement problems",
+      "text": "Plan the steps before you work. Find what you need first: the total of equal pieces (multiply), the total of two groups (multiply each, then add). Then use it: take away what was used, compare two totals, or share the rest equally (divide). Keep the same unit all the way, and check that every amount in the story was used."
+    },
+    {
+      "heading": "Example",
+      "text": "5 boxes of 1,000 grams and 1 of 999: 5,999 grams."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has 4 ribbons. Each ribbon is 41 centimeters long. Ana uses 104 centimeters of ribbon. How many centimeters of ribbon are left?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "268",
+              "text": "That adds what was used; take it away. 4 × 41 = 164 in all, and 164 − 104 = 60."
+            },
+            {
+              "option": "164",
+              "text": "Take away the 104 centimeters that Ana used. 4 × 41 = 164 in all, and 164 − 104 = 60."
+            },
+            {
+              "option": "61",
+              "text": "That is 1 too much. 4 × 41 = 164 in all, and 164 − 104 = 60."
+            }
+          ],
+          "right": "60. 4 × 41 = 164 in all, and 164 − 104 = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A jug holds 1,600 milliliters of water. Lea fills 3 glasses with 200 milliliters each. How many milliliters are left in the jug?",
+          "answer": "1,000",
+          "wrong": [
+            {
+              "option": "600",
+              "text": "That is what was poured; take it from the jug. 3 × 200 = 600 poured, and 1,600 − 600 = 1,000."
+            },
+            {
+              "option": "999",
+              "text": "That is 1 too little. 3 × 200 = 600 poured, and 1,600 − 600 = 1,000."
+            },
+            {
+              "option": "1,400",
+              "text": "Lea fills 3 glasses, not 1. 3 × 200 = 600 poured, and 1,600 − 600 = 1,000."
+            }
+          ],
+          "right": "1,000. 3 × 200 = 600 poured, and 1,600 − 600 = 1,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box holds 7 jars of jam. Each jar has a mass of 260 grams. The empty box has a mass of 570 grams. What is the mass of the box with the jars, in grams?",
+          "answer": "2,390",
+          "wrong": [
+            {
+              "option": "1,820",
+              "text": "Add the empty box too. 7 × 260 = 1,820, and 1,820 + 570 = 2,390."
+            },
+            {
+              "option": "5,810",
+              "text": "There is only 1 box. 7 × 260 = 1,820, and 1,820 + 570 = 2,390."
+            },
+            {
+              "option": "2,391",
+              "text": "That is 1 too much. 7 × 260 = 1,820, and 1,820 + 570 = 2,390."
+            }
+          ],
+          "right": "2,390. 7 × 260 = 1,820, and 1,820 + 570 = 2,390.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam runs 5 laps of 620 meters. Mei runs 3 laps of 590 meters. How many more meters does Sam run than Mei?",
+          "answer": "1,330",
+          "wrong": [
+            {
+              "option": "4,870",
+              "text": "That adds them; subtract. Sam: 5 × 620 = 3,100. Mei: 3 × 590 = 1,770. 3,100 − 1,770 = 1,330."
+            },
+            {
+              "option": "2,510",
+              "text": "Mei runs 3 laps. Sam: 5 × 620 = 3,100. Mei: 3 × 590 = 1,770. 3,100 − 1,770 = 1,330."
+            },
+            {
+              "option": "1,331",
+              "text": "That is 1 too much. Sam: 5 × 620 = 3,100. Mei: 3 × 590 = 1,770. 3,100 − 1,770 = 1,330."
+            }
+          ],
+          "right": "1,330. Sam: 5 × 620 = 3,100. Mei: 3 × 590 = 1,770. 3,100 − 1,770 = 1,330.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea buys 2 bags of flour of 880 grams each and 2 bags of 170 grams each. Lea uses 1,428 grams. How many grams of flour are left?",
+          "answer": "672",
+          "wrong": [
+            {
+              "option": "2,100",
+              "text": "Take away the 1,428 grams used. 2 × 880 = 1,760 and 2 × 170 = 340: 2,100 in all, and 2,100 − 1,428 = 672."
+            },
+            {
+              "option": "673",
+              "text": "That is 1 too much. 2 × 880 = 1,760 and 2 × 170 = 340: 2,100 in all, and 2,100 − 1,428 = 672."
+            },
+            {
+              "option": "674",
+              "text": "That is 2 too much. 2 × 880 = 1,760 and 2 × 170 = 340: 2,100 in all, and 2,100 − 1,428 = 672."
+            }
+          ],
+          "right": "672. 2 × 880 = 1,760 and 2 × 170 = 340: 2,100 in all, and 2,100 − 1,428 = 672.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 396 centimeters of rope. Mei cuts 4 pieces of 57 centimeters and shares the rest equally among 6 friends. How many centimeters does each friend get?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That is 1 too little. 4 × 57 = 228; 396 − 228 = 168; 168 ÷ 6 = 28."
+            },
+            {
+              "option": "26",
+              "text": "That is 2 too little. 4 × 57 = 228; 396 − 228 = 168; 168 ÷ 6 = 28."
+            },
+            {
+              "option": "168",
+              "text": "Share the rest among 6 friends. 4 × 57 = 228; 396 − 228 = 168; 168 ÷ 6 = 28."
+            }
+          ],
+          "right": "28. 4 × 57 = 228; 396 − 228 = 168; 168 ÷ 6 = 28.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Multi-step measurement problems",
+        "text": "Plan the steps before you work. Find what you need first: the total of equal pieces (multiply), the total of two groups (multiply each, then add). Then use it: take away what was used, compare two totals, or share the rest equally (divide). Keep the same unit all the way, and check that every amount in the story was used."
+      },
+      {
+        "heading": "Example",
+        "text": "5 boxes of 1,000 ounces and 1 of 999: 5,999 ounces."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Lea has 4 ribbons. Each ribbon is 38 inches long. Lea uses 75 inches of ribbon. How many inches of ribbon are left?",
+            "answer": "77",
+            "wrong": [
+              {
+                "option": "39",
+                "text": "There are 4 ribbons, not 3. 4 × 38 = 152 in all, and 152 − 75 = 77."
+              },
+              {
+                "option": "227",
+                "text": "That adds what was used; take it away. 4 × 38 = 152 in all, and 152 − 75 = 77."
+              },
+              {
+                "option": "152",
+                "text": "Take away the 75 inches that Lea used. 4 × 38 = 152 in all, and 152 − 75 = 77."
+              }
+            ],
+            "right": "77. 4 × 38 = 152 in all, and 152 − 75 = 77.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A jug holds 123 fluid ounces of water. Lea fills 8 glasses with 12 fluid ounces each. How many fluid ounces are left in the jug?",
+            "answer": "27",
+            "wrong": [
+              {
+                "option": "26",
+                "text": "That is 1 too little. 8 × 12 = 96 poured, and 123 − 96 = 27."
+              },
+              {
+                "option": "25",
+                "text": "That is 2 too little. 8 × 12 = 96 poured, and 123 − 96 = 27."
+              },
+              {
+                "option": "24",
+                "text": "That is 3 too little. 8 × 12 = 96 poured, and 123 − 96 = 27."
+              }
+            ],
+            "right": "27. 8 × 12 = 96 poured, and 123 − 96 = 27.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A box holds 8 jars of jam. Each jar weighs 8 ounces. The empty box weighs 10 ounces. What is the weight of the box with the jars, in ounces?",
+            "answer": "74",
+            "wrong": [
+              {
+                "option": "64",
+                "text": "Add the empty box too. 8 × 8 = 64, and 64 + 10 = 74."
+              },
+              {
+                "option": "18",
+                "text": "There are 8 jars, not 1. 8 × 8 = 64, and 64 + 10 = 74."
+              },
+              {
+                "option": "73",
+                "text": "That is 1 too little. 8 × 8 = 64, and 64 + 10 = 74."
+              }
+            ],
+            "right": "74. 8 × 8 = 64, and 64 + 10 = 74.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Lea runs 4 laps of 370 yards. Kai runs 2 laps of 440 yards. How many more yards does Lea run than Kai?",
+            "answer": "600",
+            "wrong": [
+              {
+                "option": "70",
+                "text": "Find each total first. Lea: 4 × 370 = 1,480. Kai: 2 × 440 = 880. 1,480 − 880 = 600."
+              },
+              {
+                "option": "599",
+                "text": "That is 1 too little. Lea: 4 × 370 = 1,480. Kai: 2 × 440 = 880. 1,480 − 880 = 600."
+              },
+              {
+                "option": "2,360",
+                "text": "That adds them; subtract. Lea: 4 × 370 = 1,480. Kai: 2 × 440 = 880. 1,480 − 880 = 600."
+              }
+            ],
+            "right": "600. Lea: 4 × 370 = 1,480. Kai: 2 × 440 = 880. 1,480 − 880 = 600.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam buys 5 bags of flour of 24 ounces each and 3 bags of 7 ounces each. Sam uses 94 ounces. How many ounces of flour are left?",
+            "answer": "47",
+            "wrong": [
+              {
+                "option": "33",
+                "text": "There are 3 small bags, not 1. 5 × 24 = 120 and 3 × 7 = 21: 141 in all, and 141 − 94 = 47."
+              },
+              {
+                "option": "46",
+                "text": "That is 1 too little. 5 × 24 = 120 and 3 × 7 = 21: 141 in all, and 141 − 94 = 47."
+              },
+              {
+                "option": "45",
+                "text": "That is 2 too little. 5 × 24 = 120 and 3 × 7 = 21: 141 in all, and 141 − 94 = 47."
+              }
+            ],
+            "right": "47. 5 × 24 = 120 and 3 × 7 = 21: 141 in all, and 141 − 94 = 47.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana has 141 inches of rope. Ana cuts 3 pieces of 19 inches and shares the rest equally among 3 friends. How many inches does each friend get?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "27",
+                "text": "That is 1 too little. 3 × 19 = 57; 141 − 57 = 84; 84 ÷ 3 = 28."
+              },
+              {
+                "option": "84",
+                "text": "Share the rest among 3 friends. 3 × 19 = 57; 141 − 57 = 84; 84 ÷ 3 = 28."
+              },
+              {
+                "option": "47",
+                "text": "Take the pieces away first. 3 × 19 = 57; 141 − 57 = 84; 84 ÷ 3 = 28."
+              }
+            ],
+            "right": "28. 3 × 19 = 57; 141 − 57 = 84; 84 ÷ 3 = 28.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

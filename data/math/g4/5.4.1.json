@@ -1,0 +1,151 @@
+{
+  "id": "g4-5.4.1",
+  "number": "5.4.1",
+  "name": "Divide 2-digit numbers by 1-digit numbers: quotients up to 10",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Remainders",
+      "text": "When the dividend is not a multiple of the divisor, it lies between two multiples. The smaller one gives the quotient, and what is left is the remainder. A remainder is always less than the divisor: with as many as the divisor left, one more group fits. So the greatest remainder is one less than the divisor. To find a missing divisor, take away the remainder and divide by the quotient. Check: quotient times divisor, plus the remainder, is the dividend."
+    },
+    {
+      "heading": "Example",
+      "text": "Divide 101 by 2: 50 twos make 100, and 1 is left: 50 R 1. 102 is the next multiple of 2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "18 is between which two multiples of 7?",
+          "answer": "14 and 21",
+          "wrong": [
+            {
+              "option": "21 and 28",
+              "text": "18 is less than 21. 7 × 2 = 14 and 7 × 3 = 21: 18 is between them, so 18 ÷ 7 = 2 R 4."
+            },
+            {
+              "option": "2 and 3",
+              "text": "2 and 3 are how many groups of 7, not multiples. 7 × 2 = 14 and 7 × 3 = 21: 18 is between them, so 18 ÷ 7 = 2 R 4."
+            },
+            {
+              "option": "7 and 14",
+              "text": "18 is more than 14. 7 × 2 = 14 and 7 × 3 = 21: 18 is between them, so 18 ÷ 7 = 2 R 4."
+            }
+          ],
+          "right": "14 and 21. 7 × 2 = 14 and 7 × 3 = 21: 18 is between them, so 18 ÷ 7 = 2 R 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "When a number is divided by 9, what is the greatest remainder it can have?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 left over makes one more group of 9. A remainder is always less than the divisor: with 9 or more left, one more group of 9 fits. The greatest is 8."
+            },
+            {
+              "option": "10",
+              "text": "That is more than one more group. A remainder is always less than the divisor: with 9 or more left, one more group of 9 fits. The greatest is 8."
+            },
+            {
+              "option": "11",
+              "text": "That is 3 too much. A remainder is always less than the divisor: with 9 or more left, one more group of 9 fits. The greatest is 8."
+            }
+          ],
+          "right": "8. A remainder is always less than the divisor: with 9 or more left, one more group of 9 fits. The greatest is 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "50 ÷ ___ = 5 R 5. What number goes in the blank?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "45 is 5 times the divisor. Take away the remainder: 50 − 5 = 45. 45 is 5 groups of 9, because 5 × 9 = 45. The divisor is 9."
+            },
+            {
+              "option": "10",
+              "text": "50 ÷ 10 = 5 R 0. Take away the remainder: 50 − 5 = 45. 45 is 5 groups of 9, because 5 × 9 = 45. The divisor is 9."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too much. Take away the remainder: 50 − 5 = 45. 45 is 5 groups of 9, because 5 × 9 = 45. The divisor is 9."
+            }
+          ],
+          "right": "9. Take away the remainder: 50 − 5 = 45. 45 is 5 groups of 9, because 5 × 9 = 45. The divisor is 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division has the quotient 5 and the remainder 7?",
+          "answer": "47 ÷ 8",
+          "wrong": [
+            {
+              "option": "55 ÷ 8",
+              "text": "55 ÷ 8 = 6 R 7. 47 ÷ 8 = 5 R 7: 8 × 5 = 40, and 40 + 7 = 47."
+            },
+            {
+              "option": "48 ÷ 8",
+              "text": "48 ÷ 8 = 6. 47 ÷ 8 = 5 R 7: 8 × 5 = 40, and 40 + 7 = 47."
+            },
+            {
+              "option": "46 ÷ 8",
+              "text": "46 ÷ 8 = 5 R 6. 47 ÷ 8 = 5 R 7: 8 × 5 = 40, and 40 + 7 = 47."
+            }
+          ],
+          "right": "47 ÷ 8. 47 ÷ 8 = 5 R 7: 8 × 5 = 40, and 40 + 7 = 47."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana found 37 ÷ 6 = 5 R 7. What is the right answer?",
+          "answer": "6 R 1",
+          "wrong": [
+            {
+              "option": "5 R 7",
+              "text": "That is Ana's answer: the remainder 7 is not less than 6, so one more group fits. 6 × 6 = 36 and 37 − 36 = 1, less than 6: 6 R 1."
+            },
+            {
+              "option": "6 R 5",
+              "text": "5 more would make another group; the remainder is what is left. 6 × 6 = 36 and 37 − 36 = 1, less than 6: 6 R 1."
+            },
+            {
+              "option": "7 R 1",
+              "text": "7 groups of 6 make 42, more than 37. 6 × 6 = 36 and 37 − 36 = 1, less than 6: 6 R 1."
+            }
+          ],
+          "right": "6 R 1. 6 × 6 = 36 and 37 − 36 = 1, less than 6: 6 R 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which division has the greatest remainder?",
+          "answer": "89 ÷ 9",
+          "wrong": [
+            {
+              "option": "96 ÷ 9",
+              "text": "96 ÷ 9 = 10 R 6: its remainder is 6, less than 8. 89 ÷ 9 = 9 R 8, so its remainder 8 is the greatest."
+            },
+            {
+              "option": "47 ÷ 5",
+              "text": "47 ÷ 5 = 9 R 2: its remainder is 2, less than 8. 89 ÷ 9 = 9 R 8, so its remainder 8 is the greatest."
+            },
+            {
+              "option": "73 ÷ 9",
+              "text": "73 ÷ 9 = 8 R 1: its remainder is 1, less than 8. 89 ÷ 9 = 9 R 8, so its remainder 8 is the greatest."
+            }
+          ],
+          "right": "89 ÷ 9. 89 ÷ 9 = 9 R 8, so its remainder 8 is the greatest."
+        }
+      ]
+    }
+  ]
+}

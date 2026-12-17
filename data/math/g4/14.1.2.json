@@ -1,0 +1,149 @@
+{
+  "id": "g4-14.1.2",
+  "number": "14.1.2",
+  "name": "What is true about the given pattern?",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look closely at a pattern",
+      "text": "Find the rule first: how much does each number change? Then look for things the rule does not say. Odd and even: adding an even number keeps odd numbers odd and even numbers even; adding an odd number switches every time. Ones digits: a step that ends in 0 keeps the ones digit, a step that ends in 5 switches between two digits. Multiples: when the start and the step are multiples of a number, all the numbers are. The 10th number is 9 steps after the 1st. Check each statement; NOT asks for the one that is false."
+    },
+    {
+      "heading": "Example",
+      "text": "70,005, 70,020, 70,035: the step is 15, odd and ending in 5, so the numbers go odd, even, odd and the ones digits go 5, 0, 5, 0."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is true about this pattern: 4,716 → 4,728 → 4,740 → 4,752 → 4,764 → …?",
+          "answer": "All the numbers are even.",
+          "wrong": [
+            {
+              "option": "The 10th number is 4,836.",
+              "text": "That is not true: that is 10 steps on; the 10th number is only 9 steps after the 1st."
+            },
+            {
+              "option": "All are multiples of 9.",
+              "text": "That is not true: 4,716 is a multiple of 9, but 4,728 is not."
+            },
+            {
+              "option": "They go even, odd, even, odd.",
+              "text": "That is not true: 12 is even, so every number is even like 4,716."
+            }
+          ],
+          "right": "All the numbers are even. 12 is even, so every number is even like 4,716."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is true about this pattern: 1,927 → 1,888 → 1,849 → 1,810 → 1,771 → …?",
+          "answer": "The 11th number is 1,537.",
+          "wrong": [
+            {
+              "option": "It goes down 78 each time.",
+              "text": "That is not true: 1,927 to 1,888 is only 39."
+            },
+            {
+              "option": "1,703 is in the pattern.",
+              "text": "That is not true: 1,693 is the 7th number and 1,654 is next to it, so 1,703 is skipped."
+            },
+            {
+              "option": "All the numbers are even.",
+              "text": "That is not true: 39 is odd, so the numbers change between odd and even: 1,927 is odd, 1,888 is even."
+            }
+          ],
+          "right": "The 11th number is 1,537. The 11th is 10 steps on: 1,927 − 10 × 39 = 1,537."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is true about this pattern: 2,553 → 2,629 → 2,705 → 2,781 → 2,857 → …?",
+          "answer": "3,085 is in the pattern.",
+          "wrong": [
+            {
+              "option": "All the numbers end in 3.",
+              "text": "That is not true: 2,629 ends in 9."
+            },
+            {
+              "option": "It goes up 152 each time.",
+              "text": "That is not true: 2,553 to 2,629 is only 76."
+            },
+            {
+              "option": "They go odd, even, odd, even.",
+              "text": "That is not true: 76 is even, so every number is odd like 2,553."
+            }
+          ],
+          "right": "3,085 is in the pattern. 3,085 is the 8th number."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is NOT true about this pattern: 6,318 → 6,018 → 5,718 → 5,418 → 5,118 → …?",
+          "answer": "They go even, odd, even, odd.",
+          "wrong": [
+            {
+              "option": "All are multiples of 3.",
+              "text": "That one is true: 6,318 and 300 are both multiples of 3, so every number is."
+            },
+            {
+              "option": "It goes down 300 each time.",
+              "text": "That one is true: 6,318 to 6,018 is down 300 each time."
+            },
+            {
+              "option": "3,318 is in the pattern.",
+              "text": "That one is true: 3,318 is the 11th number."
+            }
+          ],
+          "right": "They go even, odd, even, odd. That one is not true: 300 is even, so every number is even like 6,318."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is NOT true about this pattern: 35,100 → 37,050 → 39,000 → 40,950 → 42,900 → …?",
+          "answer": "It goes up 3,900 each time.",
+          "wrong": [
+            {
+              "option": "All are multiples of 5.",
+              "text": "That one is true: 35,100 and 1,950 are both multiples of 5, so every number is."
+            },
+            {
+              "option": "52,650 is in the pattern.",
+              "text": "That one is true: 52,650 is the 10th number."
+            },
+            {
+              "option": "All the numbers end in 0.",
+              "text": "That one is true: 1,950 ends in 0, so the ones digit never changes."
+            }
+          ],
+          "right": "It goes up 3,900 each time. That one is not true: 35,100 to 37,050 is only 1,950."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is true about this pattern: 41,011 → 40,311 → 39,611 → 38,911 → 38,211 → …?",
+          "answer": "33,311 is in the pattern.",
+          "wrong": [
+            {
+              "option": "They go odd, even, odd, even.",
+              "text": "That is not true: 700 is even, so every number is odd like 41,011."
+            },
+            {
+              "option": "The 9th number is 34,711.",
+              "text": "That is not true: that is 9 steps on; the 9th number is only 8 steps after the 1st."
+            },
+            {
+              "option": "All the numbers are even.",
+              "text": "That is not true: 700 is even, so every number is odd like 41,011."
+            }
+          ],
+          "right": "33,311 is in the pattern. 33,311 is the 12th number."
+        }
+      ]
+    }
+  ]
+}

@@ -454,3 +454,5 @@ export const CHAPTERS: GkChapter[] = [
   C("15.3.1", I15.names, Q6(otherName, otherName, notName, notName, everyQ, everyQ)),
   C("15.4.1", I15.draw, Q6(finish, finish, whatWrong, whatWrong, notSub, notSub)),
 ];
+/** Grade 4 Topic 16 uses the same quadrilaterals (nothing here changes). */
+export { PG as PG15, KITE as KITE15 };

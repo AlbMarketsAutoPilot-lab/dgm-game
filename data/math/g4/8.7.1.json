@@ -1,0 +1,293 @@
+{
+  "id": "g4-8.7.1",
+  "number": "8.7.1",
+  "name": "Compare proper fractions in recipes",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare amounts in recipes",
+      "text": "Recipes use fractions of a liter or a kilogram. To decide which amount is more, compare the fractions as numbers: 3/7 liter and 5/11 liter, 33/77 < 35/77, so 5/11 liter is more. To see if there is enough, the amount you have must be at least the amount you need. Give a reason for each answer: same bottom numbers, 1/2 or 1 as a benchmark, or a model. A greater bottom number alone is not a reason: 6/14 kilogram is less than 4/7 kilogram. To order three amounts, compare them two at a time."
+    },
+    {
+      "heading": "Example",
+      "text": "4/7 kilogram > 1/2 kilogram > 3/7 kilogram."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A recipe uses 4/5 kilogram of oats and 1/10 kilogram of rice. Which does it use more of?",
+          "answer": "Oats: 4/5 > 1/10",
+          "wrong": [
+            {
+              "option": "Rice: 1/10 > 4/5",
+              "text": "1/10 is the smaller amount. With 10 as the bottom number: 4/5 = 8/10. So 4/5 > 1/10."
+            },
+            {
+              "option": "Rice: 10 is more than 5",
+              "text": "A greater bottom number means smaller parts. With 10 as the bottom number: 4/5 = 8/10. So 4/5 > 1/10."
+            },
+            {
+              "option": "The same of each: 4/5 = 1/10",
+              "text": "The amounts are not equal. With 10 as the bottom number: 4/5 = 8/10. So 4/5 > 1/10."
+            }
+          ],
+          "right": "Oats: 4/5 > 1/10. With 10 as the bottom number: 4/5 = 8/10. So 4/5 > 1/10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao needs 1/3 liter of water for a recipe and has 1/2 liter. Does Tao have enough?",
+          "answer": "Yes: 1/2 > 1/3",
+          "wrong": [
+            {
+              "option": "No: 1/2 < 1/3",
+              "text": "The symbol is the wrong way. With 6 as the bottom number: 1/2 = 3/6 and 1/3 = 2/6. 1/2 is more than 1/3, so there is enough."
+            },
+            {
+              "option": "Yes: 1/2 = 1/3",
+              "text": "The amounts are not equal. With 6 as the bottom number: 1/2 = 3/6 and 1/3 = 2/6. 1/2 is more than 1/3, so there is enough."
+            },
+            {
+              "option": "No: 3 is more than 2",
+              "text": "A greater bottom number means smaller parts. With 6 as the bottom number: 1/2 = 3/6 and 1/3 = 2/6. 1/2 is more than 1/3, so there is enough."
+            }
+          ],
+          "right": "Yes: 1/2 > 1/3. With 6 as the bottom number: 1/2 = 3/6 and 1/3 = 2/6. 1/2 is more than 1/3, so there is enough."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four recipes need sugar: cookies 1/4 kilogram, pancakes 9/10 kilogram, waffles 2/3 kilogram and biscuits 1/3 kilogram. Which recipe uses the most sugar?",
+          "answer": "Pancakes",
+          "wrong": [
+            {
+              "option": "Cookies",
+              "text": "1/4 is less than 9/10. 9/10 is the greatest: 9/10 > 1/4, 9/10 > 2/3, 9/10 > 1/3."
+            },
+            {
+              "option": "Waffles",
+              "text": "2/3 is less than 9/10. 9/10 is the greatest: 9/10 > 1/4, 9/10 > 2/3, 9/10 > 1/3."
+            },
+            {
+              "option": "Biscuits",
+              "text": "1/3 is less than 9/10. 9/10 is the greatest: 9/10 > 1/4, 9/10 > 2/3, 9/10 > 1/3."
+            }
+          ],
+          "right": "Pancakes. 9/10 is the greatest: 9/10 > 1/4, 9/10 > 2/3, 9/10 > 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei says 1/3 liter of milk is more than 1/2 liter because 3 is greater than 2. Is Mei right?",
+          "answer": "No: 1/3 < 1/2",
+          "wrong": [
+            {
+              "option": "Yes: 1/3 > 1/2",
+              "text": "1/3 is the smaller amount. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+            },
+            {
+              "option": "Yes: more parts make more",
+              "text": "More parts in the same whole make each part smaller. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+            },
+            {
+              "option": "No: 1/3 = 1/2",
+              "text": "The amounts are not equal. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+            }
+          ],
+          "right": "No: 1/3 < 1/2. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A recipe needs more than 1/2 liter of water but less than 5/8 liter. Which amount works?",
+          "answer": "7/12 liter",
+          "wrong": [
+            {
+              "option": "1/6 liter",
+              "text": "1/6 is less than 1/2. 7/12 is more than 1/2 and less than 5/8."
+            },
+            {
+              "option": "1/12 liter",
+              "text": "1/12 is less than 1/2. 7/12 is more than 1/2 and less than 5/8."
+            },
+            {
+              "option": "5/6 liter",
+              "text": "5/6 is more than 5/8. 7/12 is more than 1/2 and less than 5/8."
+            }
+          ],
+          "right": "7/12 liter. 7/12 is more than 1/2 and less than 5/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cake uses 5/8 liter of water, 1/3 liter of juice and 1/4 liter of cream. Which list goes from least to most?",
+          "answer": "cream, juice, water",
+          "wrong": [
+            {
+              "option": "water, juice, cream",
+              "text": "That goes from most to least. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+            },
+            {
+              "option": "juice, cream, water",
+              "text": "1/4 is less than 1/3. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+            },
+            {
+              "option": "cream, water, juice",
+              "text": "1/3 is less than 5/8. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+            }
+          ],
+          "right": "cream, juice, water. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Compare amounts in recipes",
+        "text": "Recipes use fractions of a cup. To decide which amount is more, compare the fractions as numbers: 3/7 cup and 5/11 cup, 33/77 < 35/77, so 5/11 cup is more. To see if there is enough, the amount you have must be at least the amount you need. Give a reason for each answer: same bottom numbers, 1/2 or 1 as a benchmark, or a model. A greater bottom number alone is not a reason: 6/14 cup is less than 4/7 cup. To order three amounts, compare them two at a time."
+      },
+      {
+        "heading": "Example",
+        "text": "4/7 cup > 1/2 cup > 3/7 cup."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A recipe uses 3/8 cup of flour and 1/12 cup of water. Which does it use more of?",
+            "answer": "Flour: 3/8 > 1/12",
+            "wrong": [
+              {
+                "option": "Water: 1/12 > 3/8",
+                "text": "1/12 is the smaller amount. With 24 as the bottom number: 3/8 = 9/24 and 1/12 = 2/24. So 3/8 > 1/12."
+              },
+              {
+                "option": "Water: 12 is more than 8",
+                "text": "A greater bottom number means smaller parts. With 24 as the bottom number: 3/8 = 9/24 and 1/12 = 2/24. So 3/8 > 1/12."
+              },
+              {
+                "option": "The same of each: 3/8 = 1/12",
+                "text": "The amounts are not equal. With 24 as the bottom number: 3/8 = 9/24 and 1/12 = 2/24. So 3/8 > 1/12."
+              }
+            ],
+            "right": "Flour: 3/8 > 1/12. With 24 as the bottom number: 3/8 = 9/24 and 1/12 = 2/24. So 3/8 > 1/12."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Ana needs 1/3 cup of milk for a recipe and has 1/5 cup. Does Ana have enough?",
+            "answer": "No: 1/5 < 1/3",
+            "wrong": [
+              {
+                "option": "Yes: 1/5 > 1/3",
+                "text": "The symbol is the wrong way. With 15 as the bottom number: 1/5 = 3/15 and 1/3 = 5/15. 1/5 is less than 1/3, so there is not enough."
+              },
+              {
+                "option": "No: 1/5 = 1/3",
+                "text": "The amounts are not equal. With 15 as the bottom number: 1/5 = 3/15 and 1/3 = 5/15. 1/5 is less than 1/3, so there is not enough."
+              },
+              {
+                "option": "Yes: 5 is more than 3",
+                "text": "A greater bottom number means smaller parts. With 15 as the bottom number: 1/5 = 3/15 and 1/3 = 5/15. 1/5 is less than 1/3, so there is not enough."
+              }
+            ],
+            "right": "No: 1/5 < 1/3. With 15 as the bottom number: 1/5 = 3/15 and 1/3 = 5/15. 1/5 is less than 1/3, so there is not enough."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Four recipes need water: pancakes 2/3 cup, biscuits 1/6 cup, waffles 1/4 cup and muffins 5/6 cup. Which recipe uses the most water?",
+            "answer": "Muffins",
+            "wrong": [
+              {
+                "option": "Pancakes",
+                "text": "2/3 is less than 5/6. 5/6 is the greatest: 5/6 > 2/3, 5/6 > 1/6, 5/6 > 1/4."
+              },
+              {
+                "option": "Biscuits",
+                "text": "1/6 is less than 5/6. 5/6 is the greatest: 5/6 > 2/3, 5/6 > 1/6, 5/6 > 1/4."
+              },
+              {
+                "option": "Waffles",
+                "text": "1/4 is less than 5/6. 5/6 is the greatest: 5/6 > 2/3, 5/6 > 1/6, 5/6 > 1/4."
+              }
+            ],
+            "right": "Muffins. 5/6 is the greatest: 5/6 > 2/3, 5/6 > 1/6, 5/6 > 1/4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Lea says 1/3 cup of rice is more than 1/2 cup because 3 is greater than 2. Is Lea right?",
+            "answer": "No: 1/3 < 1/2",
+            "wrong": [
+              {
+                "option": "Yes: 1/3 > 1/2",
+                "text": "1/3 is the smaller amount. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+              },
+              {
+                "option": "Yes: more parts make more",
+                "text": "More parts in the same whole make each part smaller. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+              },
+              {
+                "option": "No: 1/3 = 1/2",
+                "text": "The amounts are not equal. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+              }
+            ],
+            "right": "No: 1/3 < 1/2. With 6 as the bottom number: 1/3 = 2/6 and 1/2 = 3/6. The bottom numbers alone do not tell which is more."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A recipe needs more than 1/2 cup of water but less than 5/8 cup. Which amount works?",
+            "answer": "7/12 cup",
+            "wrong": [
+              {
+                "option": "1/6 cup",
+                "text": "1/6 is less than 1/2. 7/12 is more than 1/2 and less than 5/8."
+              },
+              {
+                "option": "1/12 cup",
+                "text": "1/12 is less than 1/2. 7/12 is more than 1/2 and less than 5/8."
+              },
+              {
+                "option": "5/6 cup",
+                "text": "5/6 is more than 5/8. 7/12 is more than 1/2 and less than 5/8."
+              }
+            ],
+            "right": "7/12 cup. 7/12 is more than 1/2 and less than 5/8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cake uses 5/8 cup of flour, 1/3 cup of oats and 1/4 cup of sugar. Which list goes from least to most?",
+            "answer": "sugar, oats, flour",
+            "wrong": [
+              {
+                "option": "flour, oats, sugar",
+                "text": "That goes from most to least. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+              },
+              {
+                "option": "oats, sugar, flour",
+                "text": "1/4 is less than 1/3. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+              },
+              {
+                "option": "sugar, flour, oats",
+                "text": "1/3 is less than 5/8. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+              }
+            ],
+            "right": "sugar, oats, flour. 1/4 = 6/24; 1/3 = 8/24; 5/8 = 15/24. So: 1/4 < 1/3 < 5/8."
+          }
+        ]
+      }
+    ]
+  }
+}

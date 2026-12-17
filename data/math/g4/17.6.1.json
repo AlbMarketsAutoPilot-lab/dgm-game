@@ -1,0 +1,292 @@
+{
+  "id": "g4-17.6.1",
+  "number": "17.6.1",
+  "name": "Add fractions with unlike denominators using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add with strip models",
+      "text": "Fractions with different bottom numbers are added by renaming them. The first strip shows the first fraction, the second strip the other one, in orange. The last strip is cut into parts that fit both: the least common denominator. Rename each fraction in those parts, then count all the shaded parts: that is the sum, written in those parts. When the sum is more than one strip, write a mixed number."
+    },
+    {
+      "heading": "Example",
+      "text": "One seventh plus one fourteenth: in fourteenths, two plus one is 3/14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/3 + 1/9? The last strip shows both in ninths.",
+          "answer": "4/9",
+          "wrong": [
+            {
+              "option": "2/12",
+              "text": "That adds the top numbers and the bottom numbers. In ninths: 1/3 = 3/9 and 1/9 = 1/9, so the sum is 4/9."
+            },
+            {
+              "option": "2/9",
+              "text": "That adds the top numbers without renaming them. In ninths: 1/3 = 3/9 and 1/9 = 1/9, so the sum is 4/9."
+            },
+            {
+              "option": "5/9",
+              "text": "That is one part too many. In ninths: 1/3 = 3/9 and 1/9 = 1/9, so the sum is 4/9."
+            }
+          ],
+          "right": "4/9. In ninths: 1/3 = 3/9 and 1/9 = 1/9, so the sum is 4/9.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 1
+              },
+              {
+                "n": 9,
+                "k": 0,
+                "k2": 1
+              },
+              {
+                "n": 9,
+                "k": 3,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which strip shows 1/4 + 1/6 in twelfths?",
+          "answer": "3 blue + 2 orange",
+          "wrong": [
+            {
+              "option": "1 blue + 1 orange",
+              "text": "It shows 1/12 + 1/12: the top numbers were not renamed."
+            },
+            {
+              "option": "1 blue + 2 orange",
+              "text": "It shows 1/12 + 2/12: 1/4 was not renamed."
+            },
+            {
+              "option": "3 blue + 1 orange",
+              "text": "It shows 3/12 + 1/12: 1/6 was not renamed."
+            }
+          ],
+          "right": "3 blue + 2 orange. 1/4 = 3/12 and 1/6 = 2/12.",
+          "optionPics": {
+            "3 blue + 2 orange": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 3,
+                  "k2": 2
+                }
+              ]
+            },
+            "1 blue + 1 orange": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 1,
+                  "k2": 1
+                }
+              ]
+            },
+            "1 blue + 2 orange": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 1,
+                  "k2": 2
+                }
+              ]
+            },
+            "3 blue + 1 orange": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 3,
+                  "k2": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 2/3 + 1/4? The last strip shows both in twelfths.",
+          "answer": "11/12",
+          "wrong": [
+            {
+              "option": "3/7",
+              "text": "That adds the top numbers and the bottom numbers. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so the sum is 11/12."
+            },
+            {
+              "option": "3/12",
+              "text": "That adds the top numbers without renaming them. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so the sum is 11/12."
+            },
+            {
+              "option": "12/12",
+              "text": "That is one part too many. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so the sum is 11/12."
+            }
+          ],
+          "right": "11/12. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so the sum is 11/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 2
+              },
+              {
+                "n": 4,
+                "k": 0,
+                "k2": 1
+              },
+              {
+                "n": 12,
+                "k": 8,
+                "k2": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The last strip shows 1/3 + 1/4 in twelfths. How many twelfths are shaded in all?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That adds the top numbers without renaming them. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so the sum is 7/12."
+            },
+            {
+              "option": "6",
+              "text": "That is one part too few. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so the sum is 7/12."
+            },
+            {
+              "option": "8",
+              "text": "That is one part too many. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so the sum is 7/12."
+            }
+          ],
+          "right": "7. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so the sum is 7/12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 1
+              },
+              {
+                "n": 4,
+                "k": 0,
+                "k2": 1
+              },
+              {
+                "n": 12,
+                "k": 4,
+                "k2": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 1/4 + 5/6? Write it as a mixed number in twelfths.",
+          "answer": "1 1/12",
+          "wrong": [
+            {
+              "option": "6/10",
+              "text": "That adds the top numbers and the bottom numbers. In twelfths: 1/4 = 3/12 and 5/6 = 10/12, so the sum is 13/12. 13/12 is 1 whole and 1/12."
+            },
+            {
+              "option": "1 2/12",
+              "text": "That is one part too many. In twelfths: 1/4 = 3/12 and 5/6 = 10/12, so the sum is 13/12. 13/12 is 1 whole and 1/12."
+            },
+            {
+              "option": "1",
+              "text": "That is one part too few. In twelfths: 1/4 = 3/12 and 5/6 = 10/12, so the sum is 13/12. 13/12 is 1 whole and 1/12."
+            }
+          ],
+          "right": "1 1/12. In twelfths: 1/4 = 3/12 and 5/6 = 10/12, so the sum is 13/12. 13/12 is 1 whole and 1/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 1
+              },
+              {
+                "n": 6,
+                "k": 0,
+                "k2": 5
+              },
+              {
+                "n": 12,
+                "k": 3,
+                "k2": 9
+              },
+              {
+                "n": 12,
+                "k": 0,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition does the model show?",
+          "answer": "1/3 + 7/12 = 11/12",
+          "wrong": [
+            {
+              "option": "1/3 + 7/12 = 8/15",
+              "text": "Adding the bottom numbers is not how fractions add. In twelfths: 1/3 = 4/12 and 7/12 = 7/12, so the sum is 11/12."
+            },
+            {
+              "option": "1/3 + 7/12 = 8/12",
+              "text": "The top numbers must be renamed too. In twelfths: 1/3 = 4/12 and 7/12 = 7/12, so the sum is 11/12."
+            },
+            {
+              "option": "1/3 + 7/12 = 12/12",
+              "text": "That is one part too many. In twelfths: 1/3 = 4/12 and 7/12 = 7/12, so the sum is 11/12."
+            }
+          ],
+          "right": "1/3 + 7/12 = 11/12. In twelfths: 1/3 = 4/12 and 7/12 = 7/12, so the sum is 11/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 0,
+                "k2": 7
+              },
+              {
+                "n": 12,
+                "k": 4,
+                "k2": 7
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

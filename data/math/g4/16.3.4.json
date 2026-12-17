@@ -1,0 +1,481 @@
+{
+  "id": "g4-16.3.4",
+  "number": "16.3.4",
+  "name": "Parallel sides in quadrilaterals",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Parallel and perpendicular sides",
+      "text": "Two sides of a quadrilateral are parallel when they go the same way on the dots. They are perpendicular when they meet at a right angle. A rectangle has 2 pairs of parallel sides and 4 pairs of perpendicular sides. A trapezoid can have 2 pairs of perpendicular sides, or none. A kite has no parallel sides. Check each side with the side across from it for parallel, and each corner for perpendicular."
+    },
+    {
+      "heading": "Example",
+      "text": "In a trapezoid with 2 square corners, the slanted side is perpendicular to no side."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which side is parallel to side GH?",
+          "answer": "side EF",
+          "wrong": [
+            {
+              "option": "side FG",
+              "text": "Side FG meets it, but not at a right angle. Side EF goes the same way on the dots."
+            },
+            {
+              "option": "side HE",
+              "text": "Side HE meets it, but not at a right angle. Side EF goes the same way on the dots."
+            },
+            {
+              "option": "no side",
+              "text": "One side goes the same way on the dots. Side EF goes the same way on the dots."
+            }
+          ],
+          "right": "side EF. Side EF goes the same way on the dots.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "c": 2,
+              "names": [
+                "E",
+                "F",
+                "G",
+                "H"
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which quadrilateral has 2 pairs of parallel sides but no right angles?",
+          "answer": "the pink shape",
+          "wrong": [
+            {
+              "option": "the blue shape",
+              "text": "It has 1 pair of parallel sides, 2 right angles and sides that are not all equal."
+            },
+            {
+              "option": "the orange shape",
+              "text": "It has 2 pairs of parallel sides, 4 right angles and sides that are not all equal."
+            },
+            {
+              "option": "the green shape",
+              "text": "It has no parallel sides, 1 right angle and sides that are not all equal."
+            }
+          ],
+          "right": "the pink shape. It has 2 pairs of parallel sides but no right angles.",
+          "optionPics": {
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 4
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 0
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 2
+              }
+            },
+            "the green shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many pairs of perpendicular sides does this quadrilateral have?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That counts parallel sides. Perpendicular sides meet at a right angle: VS and ST; ST and TU; TU and UV; UV and VS."
+            },
+            {
+              "option": "8",
+              "text": "Each pair was counted twice. Perpendicular sides meet at a right angle: VS and ST; ST and TU; TU and UV; UV and VS."
+            },
+            {
+              "option": "5",
+              "text": "Check each corner. Perpendicular sides meet at a right angle: VS and ST; ST and TU; TU and UV; UV and VS."
+            }
+          ],
+          "right": "4. Perpendicular sides meet at a right angle: VS and ST; ST and TU; TU and UV; UV and VS.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "c": 3,
+              "names": [
+                "S",
+                "T",
+                "U",
+                "V"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which side is perpendicular to side ST?",
+          "answer": "side TU",
+          "wrong": [
+            {
+              "option": "side UV",
+              "text": "Side UV is parallel to it. Side TU meets it at a right angle."
+            },
+            {
+              "option": "side VS",
+              "text": "Side VS meets it, but not at a right angle. Side TU meets it at a right angle."
+            },
+            {
+              "option": "no side",
+              "text": "One side meets it at a right angle. Side TU meets it at a right angle."
+            }
+          ],
+          "right": "side TU. Side TU meets it at a right angle.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "c": 1,
+              "names": [
+                "S",
+                "T",
+                "U",
+                "V"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these quadrilaterals have no parallel sides?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Check each shape again. A, B have no parallel sides."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too little. A, B have no parallel sides."
+            },
+            {
+              "option": "3",
+              "text": "That counts the shapes with parallel sides. A, B have no parallel sides."
+            }
+          ],
+          "right": "2. A, B have no parallel sides.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 5
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 0
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ],
+                "c": 3
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 2
+              },
+              {
+                "pts": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 4
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which side is parallel to side CD?",
+          "answer": "side AB",
+          "wrong": [
+            {
+              "option": "side BC",
+              "text": "Side BC meets it, but not at a right angle. Side AB goes the same way on the dots."
+            },
+            {
+              "option": "side DA",
+              "text": "Side DA meets it, but not at a right angle. Side AB goes the same way on the dots."
+            },
+            {
+              "option": "no side",
+              "text": "One side goes the same way on the dots. Side AB goes the same way on the dots."
+            }
+          ],
+          "right": "side AB. Side AB goes the same way on the dots.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "c": 0,
+              "names": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

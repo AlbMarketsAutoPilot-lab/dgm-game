@@ -1,0 +1,271 @@
+{
+  "id": "g4-14.2.1",
+  "number": "14.2.1",
+  "name": "Use a rule to complete a multiplication or division input/output table",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiplication and division tables",
+      "text": "An input/output table follows one rule for every column. Multiply by 8: each Out is the In times 8. Divide by 40: each Out is the In divided by 40. To find a missing In, undo the rule: divide where the rule multiplies, multiply where it divides. To find the rule, look at one column and check it with the others. Dividing by 10 or 100 takes away one or two zeros."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule: multiply by 30. In 1,200, Out 36,000. Rule: divide by 80. Out 700, In 56,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is multiply by 9. What number goes where the question mark is in the Out row?",
+          "answer": "225",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "The rule multiplies; it does not add. 25 × 9 = 225."
+            },
+            {
+              "option": "22",
+              "text": "Count the zeros again. 25 × 9 = 225."
+            },
+            {
+              "option": "216",
+              "text": "That is 9 too little. 25 × 9 = 225."
+            }
+          ],
+          "right": "225. 25 × 9 = 225.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 9,
+            "ins": [
+              75,
+              55,
+              25,
+              79
+            ],
+            "outs": [
+              675,
+              495,
+              225,
+              711
+            ],
+            "ask": [
+              "out",
+              2
+            ],
+            "op": "×"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is divide by 10. What number goes where the question mark is in the Out row?",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Count the zeros again. 990 ÷ 10 = 99."
+            },
+            {
+              "option": "98",
+              "text": "That is 1 too little. 990 ÷ 10 = 99."
+            },
+            {
+              "option": "97",
+              "text": "That is 2 too little. 990 ÷ 10 = 99."
+            }
+          ],
+          "right": "99. 990 ÷ 10 = 99.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 10,
+            "ins": [
+              280,
+              990,
+              400,
+              750
+            ],
+            "outs": [
+              28,
+              99,
+              40,
+              75
+            ],
+            "ask": [
+              "out",
+              1
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is multiply by 9. What number goes where the question mark is in the In row?",
+          "answer": "136",
+          "wrong": [
+            {
+              "option": "135",
+              "text": "That is 1 too little. Undo the rule: 1,224 ÷ 9 = 136. Check: 136 × 9 = 1,224."
+            },
+            {
+              "option": "11,016",
+              "text": "Going from Out back to In, do the opposite: ÷, not ×. Undo the rule: 1,224 ÷ 9 = 136. Check: 136 × 9 = 1,224."
+            },
+            {
+              "option": "1,215",
+              "text": "Undo multiplying by dividing, not subtracting. Undo the rule: 1,224 ÷ 9 = 136. Check: 136 × 9 = 1,224."
+            }
+          ],
+          "right": "136. Undo the rule: 1,224 ÷ 9 = 136. Check: 136 × 9 = 1,224.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 9,
+            "ins": [
+              709,
+              927,
+              136,
+              559
+            ],
+            "outs": [
+              6381,
+              8343,
+              1224,
+              5031
+            ],
+            "ask": [
+              "in",
+              2
+            ],
+            "op": "×"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is divide by 30. What number goes where the question mark is in the In row?",
+          "answer": "1,590",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "Undo dividing by multiplying, not adding. Undo the rule: 53 × 30 = 1,590. Check: 1,590 ÷ 30 = 53."
+            },
+            {
+              "option": "53",
+              "text": "53 is the Out number. Undo the rule: 53 × 30 = 1,590. Check: 1,590 ÷ 30 = 53."
+            },
+            {
+              "option": "1,560",
+              "text": "That is 30 too little. Undo the rule: 53 × 30 = 1,590. Check: 1,590 ÷ 30 = 53."
+            }
+          ],
+          "right": "1,590. Undo the rule: 53 × 30 = 1,590. Check: 1,590 ÷ 30 = 53.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 30,
+            "ins": [
+              1590,
+              600,
+              960,
+              870
+            ],
+            "outs": [
+              53,
+              20,
+              32,
+              29
+            ],
+            "ask": [
+              "in",
+              0
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table's rule is multiply by ___. What number goes in the blank?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "58 × 20 is not 1,218. 58 × 21 = 1,218, and every other column works the same way."
+            },
+            {
+              "option": "19",
+              "text": "That is 2 too little. 58 × 21 = 1,218, and every other column works the same way."
+            },
+            {
+              "option": "18",
+              "text": "That is 3 too little. 58 × 21 = 1,218, and every other column works the same way."
+            }
+          ],
+          "right": "21. 58 × 21 = 1,218, and every other column works the same way.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "ins": [
+              58,
+              99,
+              28,
+              75
+            ],
+            "outs": [
+              1218,
+              2079,
+              588,
+              1575
+            ],
+            "op": "×"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table's rule is divide by ___. What number goes in the blank?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "1,127",
+              "text": "23 is 1,127 less than 1,150, but the rule divides. 1,150 ÷ 50 = 23, and every other column works the same way."
+            },
+            {
+              "option": "51",
+              "text": "1,150 ÷ 51 is not 23. 1,150 ÷ 50 = 23, and every other column works the same way."
+            },
+            {
+              "option": "52",
+              "text": "That is 2 too much. 1,150 ÷ 50 = 23, and every other column works the same way."
+            }
+          ],
+          "right": "50. 1,150 ÷ 50 = 23, and every other column works the same way.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "ins": [
+              1150,
+              2400,
+              6150,
+              3000
+            ],
+            "outs": [
+              23,
+              48,
+              123,
+              60
+            ],
+            "op": "÷"
+          }
+        }
+      ]
+    }
+  ]
+}

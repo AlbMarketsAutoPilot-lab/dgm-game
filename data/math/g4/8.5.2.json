@@ -1,0 +1,149 @@
+{
+  "id": "g4-8.5.2",
+  "number": "8.5.2",
+  "name": "Compare fractions using benchmarks",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare with benchmarks",
+      "text": "When one fraction is less than 1/2 and the other is greater, the one greater than 1/2 is the greater fraction: 3/7 < 1/2 < 6/11, so 3/7 < 6/11. You do not need the same bottom numbers. Near 1, compare the missing pieces: 6/7 misses 1/7 and 10/11 misses 1/11; 1/7 is the bigger piece, so 6/7 < 10/11. A fraction greater than 1 is greater than every fraction less than 1. A greater bottom number alone does not make a fraction greater. To order three fractions, sort them into less than 1/2, between 1/2 and 1, and more than 1."
+    },
+    {
+      "heading": "Example",
+      "text": "2/7 < 1/2, 9/11 is between 1/2 and 1, and 15/14 > 1: 2/7 < 9/11 < 15/14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use 1/2 to compare 1/8 and 5/6. Which comparison is true?",
+          "answer": "1/8 < 5/6",
+          "wrong": [
+            {
+              "option": "1/8 > 5/6",
+              "text": "1/8 is less than 5/6, not greater. 1/8 is less than 1/2: double 1 is 2, less than 8, and 5/6 is greater than 1/2: double 5 is 10, more than 6, so 1/8 < 5/6."
+            },
+            {
+              "option": "1/8 = 5/6",
+              "text": "1/8 and 5/6 are not the same size. 1/8 is less than 1/2: double 1 is 2, less than 8, and 5/6 is greater than 1/2: double 5 is 10, more than 6, so 1/8 < 5/6."
+            },
+            {
+              "option": "5/6 < 1/8",
+              "text": "That says 5/6 is less, but 5/6 is greater. 1/8 is less than 1/2: double 1 is 2, less than 8, and 5/6 is greater than 1/2: double 5 is 10, more than 6, so 1/8 < 5/6."
+            }
+          ],
+          "right": "1/8 < 5/6. 1/8 is less than 1/2: double 1 is 2, less than 8, and 5/6 is greater than 1/2: double 5 is 10, more than 6, so 1/8 < 5/6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Leo ate 2/3 of a pizza. Sam ate 4/10 of a pizza of the same size. Who ate more?",
+          "answer": "Leo: 2/3 is more than 1/2 and 4/10 is less",
+          "wrong": [
+            {
+              "option": "Sam: 4/10 is more than 1/2 and 2/3 is less",
+              "text": "4/10 is less than 1/2: double 4 is 8, less than 10. 2/3 is greater than 1/2: double 2 is 4, more than 3, and 4/10 is less than 1/2: double 4 is 8, less than 10."
+            },
+            {
+              "option": "Sam: 10 is more than 3",
+              "text": "A greater bottom number means smaller parts, not more pizza. 2/3 is greater than 1/2: double 2 is 4, more than 3, and 4/10 is less than 1/2: double 4 is 8, less than 10."
+            },
+            {
+              "option": "They ate the same: both are near 1/2",
+              "text": "One is more than 1/2 and the other is less, so they are not the same. 2/3 is greater than 1/2: double 2 is 4, more than 3, and 4/10 is less than 1/2: double 4 is 8, less than 10."
+            }
+          ],
+          "right": "Leo: 2/3 is more than 1/2 and 4/10 is less. 2/3 is greater than 1/2: double 2 is 4, more than 3, and 4/10 is less than 1/2: double 4 is 8, less than 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 1 to compare 5/6 and 7/8. Which comparison is true?",
+          "answer": "5/6 < 7/8",
+          "wrong": [
+            {
+              "option": "5/6 > 7/8",
+              "text": "5/6 is less than 7/8, not greater. 5/6 is 1/6 away from 1 and 7/8 is 1/8 away. 5/6 misses the bigger piece, so 5/6 < 7/8."
+            },
+            {
+              "option": "5/6 = 7/8",
+              "text": "5/6 and 7/8 are not the same size. 5/6 is 1/6 away from 1 and 7/8 is 1/8 away. 5/6 misses the bigger piece, so 5/6 < 7/8."
+            },
+            {
+              "option": "7/8 < 5/6",
+              "text": "That says 7/8 is less, but 7/8 is greater. 5/6 is 1/6 away from 1 and 7/8 is 1/8 away. 5/6 misses the bigger piece, so 5/6 < 7/8."
+            }
+          ],
+          "right": "5/6 < 7/8. 5/6 is 1/6 away from 1 and 7/8 is 1/8 away. 5/6 misses the bigger piece, so 5/6 < 7/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 1 to compare 5/4 and 3/6. Which comparison is true?",
+          "answer": "5/4 > 3/6",
+          "wrong": [
+            {
+              "option": "5/4 < 3/6",
+              "text": "5/4 is greater than 3/6, not less. 5/4 is greater than 1: its top number is more than its bottom number. 3/6 is less than 1. So 3/6 < 5/4."
+            },
+            {
+              "option": "5/4 = 3/6",
+              "text": "5/4 and 3/6 are not the same size. 5/4 is greater than 1: its top number is more than its bottom number. 3/6 is less than 1. So 3/6 < 5/4."
+            },
+            {
+              "option": "3/6 > 5/4",
+              "text": "That says 3/6 is greater, but 3/6 is less. 5/4 is greater than 1: its top number is more than its bottom number. 3/6 is less than 1. So 3/6 < 5/4."
+            }
+          ],
+          "right": "5/4 > 3/6. 5/4 is greater than 1: its top number is more than its bottom number. 3/6 is less than 1. So 3/6 < 5/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use 1/2 and 1 to order 9/10, 7/4 and 1/5. Which list goes from least to greatest?",
+          "answer": "1/5, 9/10, 7/4",
+          "wrong": [
+            {
+              "option": "7/4, 9/10, 1/5",
+              "text": "That goes from greatest to least. 1/5 is less than 1/2; 9/10 is between 1/2 and 1; 7/4 is greater than 1. So 1/5 < 9/10 < 7/4."
+            },
+            {
+              "option": "7/4, 1/5, 9/10",
+              "text": "That orders the bottom numbers, not the sizes. 1/5 is less than 1/2; 9/10 is between 1/2 and 1; 7/4 is greater than 1. So 1/5 < 9/10 < 7/4."
+            },
+            {
+              "option": "9/10, 1/5, 7/4",
+              "text": "1/5 is less than 9/10, so it comes first. 1/5 is less than 1/2; 9/10 is between 1/2 and 1; 7/4 is greater than 1. So 1/5 < 9/10 < 7/4."
+            }
+          ],
+          "right": "1/5, 9/10, 7/4. 1/5 is less than 1/2; 9/10 is between 1/2 and 1; 7/4 is greater than 1. So 1/5 < 9/10 < 7/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which fraction is between 1/5 and 3/4?",
+          "answer": "5/10",
+          "wrong": [
+            {
+              "option": "1/10",
+              "text": "1/10 is less than 1/5. 1/5 is less than 1/2: double 1 is 2, less than 5 and 3/4 is greater than 1/2: double 3 is 6, more than 4. 5/10 is greater than 1/5 and less than 3/4."
+            },
+            {
+              "option": "8/10",
+              "text": "8/10 is greater than 3/4. 1/5 is less than 1/2: double 1 is 2, less than 5 and 3/4 is greater than 1/2: double 3 is 6, more than 4. 5/10 is greater than 1/5 and less than 3/4."
+            },
+            {
+              "option": "1/12",
+              "text": "1/12 is less than 1/5. 1/5 is less than 1/2: double 1 is 2, less than 5 and 3/4 is greater than 1/2: double 3 is 6, more than 4. 5/10 is greater than 1/5 and less than 3/4."
+            }
+          ],
+          "right": "5/10. 1/5 is less than 1/2: double 1 is 2, less than 5 and 3/4 is greater than 1/2: double 3 is 6, more than 4. 5/10 is greater than 1/5 and less than 3/4."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g4-9.6.2",
+  "number": "9.6.2",
+  "name": "Add and subtract fractions with like denominators",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract fractions",
+      "text": "With the same bottom number, add or subtract the top numbers and keep the bottom number: 4/9 + 3/9 = 7/9 and 7/9 − 5/9 = 2/9. With three fractions and two signs, work from left to right: 4/9 + 3/9 − 5/9, first 4/9 + 3/9 = 7/9, then 7/9 − 5/9 = 2/9. Check each sign before you work. To find the greatest value, work out each sum or difference and compare the top numbers. An equation is true only when both sides have the same number of parts."
+    },
+    {
+      "heading": "Example",
+      "text": "8/9 − 6/9 + 4/9: 2/9, then 6/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/10 + 5/10?",
+          "answer": "6/10",
+          "wrong": [
+            {
+              "option": "6/20",
+              "text": "Only the top numbers are added: the parts keep their size, so the bottom number stays 10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "4/10",
+              "text": "That subtracts; add the parts. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            },
+            {
+              "option": "7/10",
+              "text": "That is one part too many. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+            }
+          ],
+          "right": "6/10. 1 part and 5 parts more of the same size are 6 parts: 1/10 + 5/10 = 6/10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 11/12 − 3/12?",
+          "answer": "8/12",
+          "wrong": [
+            {
+              "option": "14/12",
+              "text": "That adds; take the parts away. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            },
+            {
+              "option": "3/12",
+              "text": "That is the part taken away, not the part left. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            },
+            {
+              "option": "9/12",
+              "text": "That is one part too many. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+            }
+          ],
+          "right": "8/12. 11 parts take away 3 parts leave 8 parts: 11/12 − 3/12 = 8/12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 7/10 + 4/10 − 9/10?",
+          "answer": "2/10",
+          "wrong": [
+            {
+              "option": "20/10",
+              "text": "That adds all three. Work from left to right: 7/10 + 4/10 = 11/10, then 11/10 − 9/10 = 2/10."
+            },
+            {
+              "option": "12/10",
+              "text": "That changes one of the signs. Work from left to right: 7/10 + 4/10 = 11/10, then 11/10 − 9/10 = 2/10."
+            },
+            {
+              "option": "11/10",
+              "text": "That stops after the first step. Work from left to right: 7/10 + 4/10 = 11/10, then 11/10 − 9/10 = 2/10."
+            }
+          ],
+          "right": "2/10. Work from left to right: 7/10 + 4/10 = 11/10, then 11/10 − 9/10 = 2/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 5/10 − 2/10 + 4/10?",
+          "answer": "7/10",
+          "wrong": [
+            {
+              "option": "11/10",
+              "text": "That adds all three. Work from left to right: 5/10 − 2/10 = 3/10, then 3/10 + 4/10 = 7/10."
+            },
+            {
+              "option": "3/10",
+              "text": "That stops after the first step. Work from left to right: 5/10 − 2/10 = 3/10, then 3/10 + 4/10 = 7/10."
+            },
+            {
+              "option": "8/10",
+              "text": "That is one part too many. Work from left to right: 5/10 − 2/10 = 3/10, then 3/10 + 4/10 = 7/10."
+            }
+          ],
+          "right": "7/10. Work from left to right: 5/10 − 2/10 = 3/10, then 3/10 + 4/10 = 7/10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the greatest value?",
+          "answer": "5/8 + 2/8",
+          "wrong": [
+            {
+              "option": "4/8 + 2/8",
+              "text": "4/8 + 2/8 is only 6/8. 5/8 + 2/8 = 7/8; 4/8 + 2/8 = 6/8; 6/8 − 1/8 = 5/8; 3/8 − 2/8 = 1/8. The greatest is 7/8."
+            },
+            {
+              "option": "6/8 − 1/8",
+              "text": "6/8 − 1/8 is only 5/8. 5/8 + 2/8 = 7/8; 4/8 + 2/8 = 6/8; 6/8 − 1/8 = 5/8; 3/8 − 2/8 = 1/8. The greatest is 7/8."
+            },
+            {
+              "option": "3/8 − 2/8",
+              "text": "3/8 − 2/8 is only 1/8. 5/8 + 2/8 = 7/8; 4/8 + 2/8 = 6/8; 6/8 − 1/8 = 5/8; 3/8 − 2/8 = 1/8. The greatest is 7/8."
+            }
+          ],
+          "right": "5/8 + 2/8. 5/8 + 2/8 = 7/8; 4/8 + 2/8 = 6/8; 6/8 − 1/8 = 5/8; 3/8 − 2/8 = 1/8. The greatest is 7/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is true?",
+          "answer": "1/8 + 5/8 = 6/8",
+          "wrong": [
+            {
+              "option": "9/8 − 5/8 = 14/8",
+              "text": "9/8 − 5/8 = 4/8: that equation adds. 1 part and 5 parts more of the same size are 6 parts: 1/8 + 5/8 = 6/8."
+            },
+            {
+              "option": "20/12 − 5/12 = 16/12",
+              "text": "20/12 − 5/12 = 15/12: one part too many. 1 part and 5 parts more of the same size are 6 parts: 1/8 + 5/8 = 6/8."
+            },
+            {
+              "option": "10/12 + 1/12 = 10/12",
+              "text": "10/12 + 1/12 = 11/12: one part too few. 1 part and 5 parts more of the same size are 6 parts: 1/8 + 5/8 = 6/8."
+            }
+          ],
+          "right": "1/8 + 5/8 = 6/8. 1 part and 5 parts more of the same size are 6 parts: 1/8 + 5/8 = 6/8."
+        }
+      ]
+    }
+  ]
+}

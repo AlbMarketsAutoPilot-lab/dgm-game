@@ -1,0 +1,155 @@
+{
+  "id": "g4-5.10.1",
+  "number": "5.10.1",
+  "name": "Multi-step word problems involving remainders",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step remainder stories",
+      "text": "First find the total: multiply equal groups, add two amounts, or take away what is lost. Then divide and decide what the remainder means. If everyone needs a place, add 1 to the quotient. If only full groups count, use the quotient. If the question asks what is left, use the remainder; to fill the last group, take the remainder from the divisor."
+    },
+    {
+      "heading": "Example",
+      "text": "7 teams of 15 players is 105 players; 105 ÷ 2 = 52 R 1, so 53 rowboats are needed."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school has 6 classes of 39 students. Each van holds 4 students. How many vans are needed to take all the students?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is 1 too much. 6 × 39 = 234; 234 ÷ 4 = 58 R 2. The 2 left over need one more van: 59."
+            },
+            {
+              "option": "61",
+              "text": "That is 2 too much. 6 × 39 = 234; 234 ÷ 4 = 58 R 2. The 2 left over need one more van: 59."
+            },
+            {
+              "option": "62",
+              "text": "That is 3 too much. 6 × 39 = 234; 234 ÷ 4 = 58 R 2. The 2 left over need one more van: 59."
+            }
+          ],
+          "right": "59. 6 × 39 = 234; 234 ÷ 4 = 58 R 2. The 2 left over need one more van: 59.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A baker makes 2 trays of 23 cookies. Each box holds 4 cookies. How many boxes can be filled?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is how many are left over. 2 × 23 = 46; 46 ÷ 4 = 11 R 2. Only 11 boxes are full."
+            },
+            {
+              "option": "5",
+              "text": "That is one tray only; first find all the cookies. 2 × 23 = 46; 46 ÷ 4 = 11 R 2. Only 11 boxes are full."
+            },
+            {
+              "option": "12",
+              "text": "The last box would have only 2. 2 × 23 = 46; 46 ÷ 4 = 11 R 2. Only 11 boxes are full."
+            }
+          ],
+          "right": "11. 2 × 23 = 46; 46 ÷ 4 = 11 R 2. Only 11 boxes are full.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A club buys 2 boxes of 25 pencils. It gives 3 pencils to each member, as many members as possible. How many pencils are left over?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "1 more would give one more member pencils. 2 × 25 = 50; 50 ÷ 3 = 16 R 2. 2 are left over."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too little. 2 × 25 = 50; 50 ÷ 3 = 16 R 2. 2 are left over."
+            },
+            {
+              "option": "16",
+              "text": "16 is how many members get pencils. 2 × 25 = 50; 50 ÷ 3 = 16 R 2. 2 are left over."
+            }
+          ],
+          "right": "2. 2 × 25 = 50; 50 ÷ 3 = 16 R 2. 2 are left over.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "32 players and 13 parents go to a game. Each van holds 6 people. How many vans are needed?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 vans leave 3 people behind. 32 + 13 = 45; 45 ÷ 6 = 7 R 3. The 3 left over need one more van: 8."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too much. 32 + 13 = 45; 45 ÷ 6 = 7 R 3. The 3 left over need one more van: 8."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too much. 32 + 13 = 45; 45 ÷ 6 = 7 R 3. The 3 left over need one more van: 8."
+            }
+          ],
+          "right": "8. 32 + 13 = 45; 45 ÷ 6 = 7 R 3. The 3 left over need one more van: 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm collects 191 eggs, and 34 of them break. The rest are packed in boxes of 5. How many boxes are filled?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "2 is how many are left over. 191 − 34 = 157; 157 ÷ 5 = 31 R 2. Only 31 boxes are full."
+            },
+            {
+              "option": "30",
+              "text": "That is 1 too little. 191 − 34 = 157; 157 ÷ 5 = 31 R 2. Only 31 boxes are full."
+            },
+            {
+              "option": "38",
+              "text": "The broken eggs are not packed: take them away first. 191 − 34 = 157; 157 ÷ 5 = 31 R 2. Only 31 boxes are full."
+            }
+          ],
+          "right": "31. 191 − 34 = 157; 157 ÷ 5 = 31 R 2. Only 31 boxes are full.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school has 5 classes of 17 students. Each table seats 8 students. All tables are full except the last one. How many more students could sit at the last table?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 students sit at the last table. 5 × 17 = 85; 85 ÷ 8 = 10 R 5. The last table has 5, so 8 − 5 = 3 more could sit there."
+            },
+            {
+              "option": "11",
+              "text": "That is how many tables. 5 × 17 = 85; 85 ÷ 8 = 10 R 5. The last table has 5, so 8 − 5 = 3 more could sit there."
+            },
+            {
+              "option": "8",
+              "text": "The last table already has 5. 5 × 17 = 85; 85 ÷ 8 = 10 R 5. The last table has 5, so 8 − 5 = 3 more could sit there."
+            }
+          ],
+          "right": "3. 5 × 17 = 85; 85 ÷ 8 = 10 R 5. The last table has 5, so 8 − 5 = 3 more could sit there.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

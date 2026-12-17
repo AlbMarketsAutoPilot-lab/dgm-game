@@ -1,0 +1,233 @@
+{
+  "id": "g4-9.4.3",
+  "number": "9.4.3",
+  "name": "Subtract fractions with like denominators using number lines",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract on number lines",
+      "text": "On a number line cut into 9 equal parts, find 7/9 − 4/9: start at 7/9 and hop back 4 parts, one part at a time. You land on 3/9. A line from 0 to 2 shows a start past 1: 13/9 − 5/9, start 4 parts past 1 and hop back 5, landing on 8/9. To find what was taken away, count the parts from the start back to the end: 8/9 − ___ = 3/9, and from 8/9 back to 3/9 is 5 parts. The distance between two points is their difference: points at 8/9 and 2/9 are 6/9 apart."
+    },
+    {
+      "heading": "Example",
+      "text": "From 7/9 back 5 parts lands on 2/9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the number line. What is 3/8 − 2/8?",
+          "answer": "1/8",
+          "wrong": [
+            {
+              "option": "5/8",
+              "text": "That adds; take the parts away. 3 parts take away 2 parts leave 1 part: 3/8 − 2/8 = 1/8."
+            },
+            {
+              "option": "2/8",
+              "text": "That is the part taken away, not the part left. 3 parts take away 2 parts leave 1 part: 3/8 − 2/8 = 1/8."
+            },
+            {
+              "option": "3/8",
+              "text": "Nothing is taken away there. 3 parts take away 2 parts leave 1 part: 3/8 − 2/8 = 1/8."
+            }
+          ],
+          "right": "1/8. 3 parts take away 2 parts leave 1 part: 3/8 − 2/8 = 1/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "seg": [
+              0,
+              3
+            ],
+            "from": 3,
+            "hops": 2,
+            "back": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does the number line show?",
+          "answer": "7/8 − 2/8 = 5/8",
+          "wrong": [
+            {
+              "option": "7/8 − 3/8 = 4/8",
+              "text": "That is true, but the number line shows 2/8 taken away, not 3/8. 7 parts take away 2 parts leave 5 parts: 7/8 − 2/8 = 5/8."
+            },
+            {
+              "option": "7/8 − 2/8 = 6/8",
+              "text": "That result is one part too many. 7 parts take away 2 parts leave 5 parts: 7/8 − 2/8 = 5/8."
+            },
+            {
+              "option": "7/8 − 2/8 = 2/8",
+              "text": "That is the part taken away, not the part left. 7 parts take away 2 parts leave 5 parts: 7/8 − 2/8 = 5/8."
+            }
+          ],
+          "right": "7/8 − 2/8 = 5/8. 7 parts take away 2 parts leave 5 parts: 7/8 − 2/8 = 5/8.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 1,
+            "seg": [
+              0,
+              7
+            ],
+            "from": 7,
+            "hops": 2,
+            "back": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the number line. What is 8/5 − 2/5? Write it as a fraction.",
+          "answer": "6/5",
+          "wrong": [
+            {
+              "option": "10/5",
+              "text": "That adds; take the parts away. 8 parts take away 2 parts leave 6 parts: 8/5 − 2/5 = 6/5, which is 1 1/5."
+            },
+            {
+              "option": "2/5",
+              "text": "That is the part taken away, not the part left. 8 parts take away 2 parts leave 6 parts: 8/5 − 2/5 = 6/5, which is 1 1/5."
+            },
+            {
+              "option": "7/5",
+              "text": "That is one part too many. 8 parts take away 2 parts leave 6 parts: 8/5 − 2/5 = 6/5, which is 1 1/5."
+            }
+          ],
+          "right": "6/5. 8 parts take away 2 parts leave 6 parts: 8/5 − 2/5 = 6/5, which is 1 1/5.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 2,
+            "seg": [
+              0,
+              8
+            ],
+            "from": 8,
+            "hops": 2,
+            "back": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the number line. 7/12 − ___ = 4/12. What is the missing fraction?",
+          "answer": "3/12",
+          "wrong": [
+            {
+              "option": "4/12",
+              "text": "4/12 is where the line ends, not the part taken away. From 7/12 back to 4/12 is 3 parts: 7/12 − 3/12 = 4/12."
+            },
+            {
+              "option": "11/12",
+              "text": "That adds the two fractions. From 7/12 back to 4/12 is 3 parts: 7/12 − 3/12 = 4/12."
+            },
+            {
+              "option": "2/12",
+              "text": "That is one part too few. From 7/12 back to 4/12 is 3 parts: 7/12 − 3/12 = 4/12."
+            }
+          ],
+          "right": "3/12. From 7/12 back to 4/12 is 3 parts: 7/12 − 3/12 = 4/12.",
+          "pic": {
+            "kind": "fline",
+            "n": 12,
+            "to": 1,
+            "seg": [
+              0,
+              7
+            ],
+            "dot": 4
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which point on the number line shows 9/5 − 2/5?",
+          "answer": "C",
+          "wrong": [
+            {
+              "option": "D",
+              "text": "Point D is at 9/5, where you start. Point C is at 7/5. 9 parts take away 2 parts leave 7 parts: 9/5 − 2/5 = 7/5, which is 1 2/5."
+            },
+            {
+              "option": "B",
+              "text": "Point B is at 5/5, 2 parts too short. Point C is at 7/5. 9 parts take away 2 parts leave 7 parts: 9/5 − 2/5 = 7/5, which is 1 2/5."
+            },
+            {
+              "option": "A",
+              "text": "Point A is at 2/5, the part taken away. Point C is at 7/5. 9 parts take away 2 parts leave 7 parts: 9/5 − 2/5 = 7/5, which is 1 2/5."
+            }
+          ],
+          "right": "C. Point C is at 7/5. 9 parts take away 2 parts leave 7 parts: 9/5 − 2/5 = 7/5, which is 1 2/5.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 2,
+            "pts": [
+              [
+                2,
+                "A"
+              ],
+              [
+                5,
+                "B"
+              ],
+              [
+                7,
+                "C"
+              ],
+              [
+                9,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point P is at 4/5 and point Q is at 1/5. How far apart are they?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "5/5",
+              "text": "That adds; find the difference. From 1/5 to 4/5 is 3 parts: 4/5 − 1/5 = 3/5."
+            },
+            {
+              "option": "1/5",
+              "text": "That is where Q is. From 1/5 to 4/5 is 3 parts: 4/5 − 1/5 = 3/5."
+            },
+            {
+              "option": "4/5",
+              "text": "That counts the ticks, not the spaces: one too many. From 1/5 to 4/5 is 3 parts: 4/5 − 1/5 = 3/5."
+            }
+          ],
+          "right": "3/5. From 1/5 to 4/5 is 3 parts: 4/5 − 1/5 = 3/5.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 1,
+            "pts": [
+              [
+                1,
+                "Q"
+              ],
+              [
+                4,
+                "P"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

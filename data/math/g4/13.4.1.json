@@ -1,0 +1,303 @@
+{
+  "id": "g4-13.4.1",
+  "number": "13.4.1",
+  "name": "Convert metric units of length",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Convert units of length",
+      "text": "1 kilometer = 1,000 meters, 1 meter = 100 centimeters, 1 centimeter = 10 millimeters. To change a bigger unit into a smaller one, multiply: 150 meters = 15,000 centimeters. A mixed amount: change the bigger unit and add the rest. To go back, take out groups. How many more to make a bigger unit: change it, then subtract. Two steps: 1 kilometer = 1,000 meters = 100,000 centimeters; multiply by both."
+    },
+    {
+      "heading": "Example",
+      "text": "100,000 centimeters = 1 kilometer."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many millimeters are in 18 centimeters?",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Multiply; do not add. 1 centimeter is 10 millimeters, so multiply: 18 × 10 = 180."
+            },
+            {
+              "option": "170",
+              "text": "That is 17 centimeters. 1 centimeter is 10 millimeters, so multiply: 18 × 10 = 180."
+            },
+            {
+              "option": "1,800",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. 1 centimeter is 10 millimeters, so multiply: 18 × 10 = 180."
+            }
+          ],
+          "right": "180. 1 centimeter is 10 millimeters, so multiply: 18 × 10 = 180.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many kilometers are in 13,000 meters?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. Each 1,000 meters make 1 kilometer: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. Each 1,000 meters make 1 kilometer: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too little. Each 1,000 meters make 1 kilometer: 13 × 1,000 = 13,000."
+            }
+          ],
+          "right": "13. Each 1,000 meters make 1 kilometer: 13 × 1,000 = 13,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many meters are in 4 kilometers 710 meters?",
+          "answer": "4,710",
+          "wrong": [
+            {
+              "option": "4,711",
+              "text": "That is 1 too much. 4 kilometers is 4,000 meters; add 710 more: 4,710."
+            },
+            {
+              "option": "4,712",
+              "text": "That is 2 too much. 4 kilometers is 4,000 meters; add 710 more: 4,710."
+            },
+            {
+              "option": "4,713",
+              "text": "That is 3 too much. 4 kilometers is 4,000 meters; add 710 more: 4,710."
+            }
+          ],
+          "right": "4,710. 4 kilometers is 4,000 meters; add 710 more: 4,710.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more millimeters does 2,767 millimeters need to make 4 meters?",
+          "answer": "1,233",
+          "wrong": [
+            {
+              "option": "1,232",
+              "text": "That is 1 too little. 4 meters is 4,000 millimeters: 4,000 − 2,767 = 1,233."
+            },
+            {
+              "option": "1,231",
+              "text": "That is 2 too little. 4 meters is 4,000 millimeters: 4,000 − 2,767 = 1,233."
+            },
+            {
+              "option": "6,767",
+              "text": "That adds; find the difference. 4 meters is 4,000 millimeters: 4,000 − 2,767 = 1,233."
+            }
+          ],
+          "right": "1,233. 4 meters is 4,000 millimeters: 4,000 − 2,767 = 1,233.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 9,479 centimeters in meters and centimeters.",
+          "answer": "94 meters 79 centimeters",
+          "wrong": [
+            {
+              "option": "947 meters 9 centimeters",
+              "text": "There are 100 centimeters in 1 meter, not 10. 94 meters is 9,400 centimeters, and 9,479 − 9,400 = 79 centimeters left."
+            },
+            {
+              "option": "93 meters 79 centimeters",
+              "text": "That is only 9,379 centimeters. 94 meters is 9,400 centimeters, and 9,479 − 9,400 = 79 centimeters left."
+            },
+            {
+              "option": "79 meters 94 centimeters",
+              "text": "The meters come first: 9,479 centimeters make 94 meters. 94 meters is 9,400 centimeters, and 9,479 − 9,400 = 79 centimeters left."
+            }
+          ],
+          "right": "94 meters 79 centimeters. 94 meters is 9,400 centimeters, and 9,479 − 9,400 = 79 centimeters left."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many centimeters are in 8 kilometers?",
+          "answer": "800,000",
+          "wrong": [
+            {
+              "option": "8,000",
+              "text": "That is the number of meters; change them into centimeters too. 8 kilometers is 8,000 meters, and each meter is 100 centimeters: 8,000 × 100 = 800,000."
+            },
+            {
+              "option": "800",
+              "text": "Change the kilometers into meters first. 8 kilometers is 8,000 meters, and each meter is 100 centimeters: 8,000 × 100 = 800,000."
+            },
+            {
+              "option": "8,000,000",
+              "text": "That is 10 times too much. 8 kilometers is 8,000 meters, and each meter is 100 centimeters: 8,000 × 100 = 800,000."
+            }
+          ],
+          "right": "800,000. 8 kilometers is 8,000 meters, and each meter is 100 centimeters: 8,000 × 100 = 800,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Convert units of length",
+        "text": "1 foot = 12 inches, 1 yard = 3 feet = 36 inches, 1 mile = 1,760 yards = 5,280 feet. To change a bigger unit into a smaller one, multiply: 120 yards = 360 feet. A mixed amount: change the bigger unit and add the rest. To go back, take out groups. How many more to make a bigger unit: change it, then subtract. Two steps: 1 mile = 1,760 yards = 63,360 inches; multiply by both."
+      },
+      {
+        "heading": "Example",
+        "text": "1,000 feet = 12,000 inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many inches are in 4 yards?",
+            "answer": "144",
+            "wrong": [
+              {
+                "option": "48",
+                "text": "There are 36 inches in 1 yard, not 12. 1 yard is 36 inches, so multiply: 4 × 36 = 144."
+              },
+              {
+                "option": "40",
+                "text": "Multiply; do not add. 1 yard is 36 inches, so multiply: 4 × 36 = 144."
+              },
+              {
+                "option": "180",
+                "text": "That is 5 yards. 1 yard is 36 inches, so multiply: 4 × 36 = 144."
+              }
+            ],
+            "right": "144. 1 yard is 36 inches, so multiply: 4 × 36 = 144.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many miles are in 12,320 yards?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "12,320",
+                "text": "That is the number of yards; find how many groups of 1,760 it makes. Each 1,760 yards make 1 mile: 7 × 1,760 = 12,320."
+              },
+              {
+                "option": "10,560",
+                "text": "Find how many groups of 1,760; do not take 1,760 away. Each 1,760 yards make 1 mile: 7 × 1,760 = 12,320."
+              },
+              {
+                "option": "8",
+                "text": "That is 1 too much. Each 1,760 yards make 1 mile: 7 × 1,760 = 12,320."
+              }
+            ],
+            "right": "7. Each 1,760 yards make 1 mile: 7 × 1,760 = 12,320.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many feet are in 33 yards 1 foot?",
+            "answer": "100",
+            "wrong": [
+              {
+                "option": "397",
+                "text": "There are 3 feet in 1 yard, not 12. 33 yards is 99 feet; add 1 more: 100."
+              },
+              {
+                "option": "101",
+                "text": "That is 1 too much. 33 yards is 99 feet; add 1 more: 100."
+              },
+              {
+                "option": "102",
+                "text": "That is 2 too much. 33 yards is 99 feet; add 1 more: 100."
+              }
+            ],
+            "right": "100. 33 yards is 99 feet; add 1 more: 100.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many more yards does 6,441 yards need to make 5 miles?",
+            "answer": "2,359",
+            "wrong": [
+              {
+                "option": "19,959",
+                "text": "There are 1,760 yards in 1 mile, not 5,280. 5 miles is 8,800 yards: 8,800 − 6,441 = 2,359."
+              },
+              {
+                "option": "15,241",
+                "text": "That adds; find the difference. 5 miles is 8,800 yards: 8,800 − 6,441 = 2,359."
+              },
+              {
+                "option": "4,119",
+                "text": "That is 1 mile too much. 5 miles is 8,800 yards: 8,800 − 6,441 = 2,359."
+              }
+            ],
+            "right": "2,359. 5 miles is 8,800 yards: 8,800 − 6,441 = 2,359.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Write 488 inches in yards and inches.",
+            "answer": "13 yards 20 inches",
+            "wrong": [
+              {
+                "option": "40 yards 8 inches",
+                "text": "There are 36 inches in 1 yard, not 12. 13 yards is 468 inches, and 488 − 468 = 20 inches left."
+              },
+              {
+                "option": "12 yards 20 inches",
+                "text": "That is only 452 inches. 13 yards is 468 inches, and 488 − 468 = 20 inches left."
+              },
+              {
+                "option": "20 yards 13 inches",
+                "text": "The yards come first: 488 inches make 13 yards. 13 yards is 468 inches, and 488 − 468 = 20 inches left."
+              }
+            ],
+            "right": "13 yards 20 inches. 13 yards is 468 inches, and 488 − 468 = 20 inches left."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many inches are in 9 miles?",
+            "answer": "570,240",
+            "wrong": [
+              {
+                "option": "5,702,400",
+                "text": "That is 10 times too much. 9 miles is 15,840 yards, and each yard is 36 inches: 15,840 × 36 = 570,240."
+              },
+              {
+                "option": "570,241",
+                "text": "That is 1 too much. 9 miles is 15,840 yards, and each yard is 36 inches: 15,840 × 36 = 570,240."
+              },
+              {
+                "option": "570,242",
+                "text": "That is 2 too much. 9 miles is 15,840 yards, and each yard is 36 inches: 15,840 × 36 = 570,240."
+              }
+            ],
+            "right": "570,240. 9 miles is 15,840 yards, and each yard is 36 inches: 15,840 × 36 = 570,240.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

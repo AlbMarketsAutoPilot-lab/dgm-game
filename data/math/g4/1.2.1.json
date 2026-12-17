@@ -1,0 +1,151 @@
+{
+  "id": "g4-1.2.1",
+  "number": "1.2.1",
+  "name": "Relationship between place values",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How places are related",
+      "text": "Each place is worth 10 times as much as the place to its right. So the same digit is worth 10 times as much one place to the left, 100 times two places to the left and 1,000 times three places to the left. 10 times as much as a number moves each digit one place to the left; to go back, move each digit to the right. Ten of a place make one of the next place: 10 thousands make a ten thousand. To find how many of a place make another, multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "In 55,600 the first 5 is worth 50,000 and the second 5,000: 10 times as much. 10 times as much as 31,500 is 315,000. 1,000 ones make a thousand."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10 times as much as 1,590?",
+          "answer": "15,900",
+          "wrong": [
+            {
+              "option": "1,590",
+              "text": "The digits moved one place too few. 10 times as much moves each digit one place to the left: 1,590 becomes 15,900."
+            },
+            {
+              "option": "1,600",
+              "text": "That adds 10. 10 times as much moves each digit one place to the left: 1,590 becomes 15,900."
+            },
+            {
+              "option": "15,800",
+              "text": "That is 100 too little. 10 times as much moves each digit one place to the left: 1,590 becomes 15,900."
+            }
+          ],
+          "right": "15,900. 10 times as much moves each digit one place to the left: 1,590 becomes 15,900.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The 4 in 479,302 is worth how many times as much as the 4 in 643,160?",
+          "answer": "10 times",
+          "wrong": [
+            {
+              "option": "100 times",
+              "text": "100 times as much is for 2 places apart. In 479,302 the 4 is in the hundred thousands place: 400,000. In 643,160 it is in the ten thousands place: 40,000. 1 place to the left is worth 10 times as much."
+            },
+            {
+              "option": "1,000 times",
+              "text": "1,000 times as much is for 3 places apart. In 479,302 the 4 is in the hundred thousands place: 400,000. In 643,160 it is in the ten thousands place: 40,000. 1 place to the left is worth 10 times as much."
+            },
+            {
+              "option": "The same",
+              "text": "The same digit is worth more in a place further left. In 479,302 the 4 is in the hundred thousands place: 400,000. In 643,160 it is in the ten thousands place: 40,000. 1 place to the left is worth 10 times as much."
+            }
+          ],
+          "right": "10 times. In 479,302 the 4 is in the hundred thousands place: 400,000. In 643,160 it is in the ten thousands place: 40,000. 1 place to the left is worth 10 times as much."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "680,000 is 10 times as much as what number?",
+          "answer": "68,000",
+          "wrong": [
+            {
+              "option": "6,800,000",
+              "text": "6,800,000 is 10 times as much as 680,000, not the other way. 10 times as much moves the digits 1 place to the left. So go back 1 place to the right: 680,000 is 10 times as much as 68,000."
+            },
+            {
+              "option": "680,000",
+              "text": "That moved one place too few. 10 times as much moves the digits 1 place to the left. So go back 1 place to the right: 680,000 is 10 times as much as 68,000."
+            },
+            {
+              "option": "69,000",
+              "text": "That is 1,000 too much. 10 times as much moves the digits 1 place to the left. So go back 1 place to the right: 680,000 is 10 times as much as 68,000."
+            }
+          ],
+          "right": "68,000. 10 times as much moves the digits 1 place to the left. So go back 1 place to the right: 680,000 is 10 times as much as 68,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The 7 in 720,838 is worth how many times as much as the 7 in 207,424?",
+          "answer": "100 times",
+          "wrong": [
+            {
+              "option": "10 times",
+              "text": "10 times as much is for 1 place apart. In 720,838 the 7 is in the hundred thousands place: 700,000. In 207,424 it is in the thousands place: 7,000. 2 places to the left is worth 100 times as much."
+            },
+            {
+              "option": "1,000 times",
+              "text": "1,000 times as much is for 3 places apart. In 720,838 the 7 is in the hundred thousands place: 700,000. In 207,424 it is in the thousands place: 7,000. 2 places to the left is worth 100 times as much."
+            },
+            {
+              "option": "The same",
+              "text": "The same digit is worth more in a place further left. In 720,838 the 7 is in the hundred thousands place: 700,000. In 207,424 it is in the thousands place: 7,000. 2 places to the left is worth 100 times as much."
+            }
+          ],
+          "right": "100 times. In 720,838 the 7 is in the hundred thousands place: 700,000. In 207,424 it is in the thousands place: 7,000. 2 places to the left is worth 100 times as much."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "820,000 is how many times as much as 82,000?",
+          "answer": "10 times",
+          "wrong": [
+            {
+              "option": "100 times",
+              "text": "100 times as much is for 2 places apart. 82,000 with its digits moved 1 place to the left is 820,000, so it is 10 times as much."
+            },
+            {
+              "option": "1,000 times",
+              "text": "1,000 times as much is for 3 places apart. 82,000 with its digits moved 1 place to the left is 820,000, so it is 10 times as much."
+            },
+            {
+              "option": "The same",
+              "text": "The same digit is worth more in a place further left. 82,000 with its digits moved 1 place to the left is 820,000, so it is 10 times as much."
+            }
+          ],
+          "right": "10 times. 82,000 with its digits moved 1 place to the left is 820,000, so it is 10 times as much."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "100 thousands make 1 ___. What goes in the blank?",
+          "answer": "hundred thousand",
+          "wrong": [
+            {
+              "option": "ten thousand",
+              "text": "1 ten thousand is 10,000, but 100 thousands are 100,000. 100 thousands are 100 × 1,000 = 100,000: 1 hundred thousand."
+            },
+            {
+              "option": "million",
+              "text": "1 million is 1,000,000, but 100 thousands are 100,000. 100 thousands are 100 × 1,000 = 100,000: 1 hundred thousand."
+            },
+            {
+              "option": "thousand",
+              "text": "1 thousand is 1,000, but 100 thousands are 100,000. 100 thousands are 100 × 1,000 = 100,000: 1 hundred thousand."
+            }
+          ],
+          "right": "hundred thousand. 100 thousands are 100 × 1,000 = 100,000: 1 hundred thousand."
+        }
+      ]
+    }
+  ]
+}

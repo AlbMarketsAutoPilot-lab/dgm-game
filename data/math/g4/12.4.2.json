@@ -1,0 +1,151 @@
+{
+  "id": "g4-12.4.2",
+  "number": "12.4.2",
+  "name": "Identify fraction expressions with a particular sum: denominators of 10 and 100",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which expression makes the sum?",
+      "text": "To check an expression, rename the tenths as hundredths, then add: 9/10 + 1/100 is 90/100 plus 1/100, a sum of 91/100. A sum in tenths can be written in hundredths: 1/10 = 10/100. To find a missing number, take the part you know away from the sum: if 9/10 and some hundredths make 99/100, take 90 hundredths from 99, which leaves 9. A missing number of tenths is the hundredths left, divided by 10."
+    },
+    {
+      "heading": "Example",
+      "text": "9/10 plus 9/100 is 99/100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression has a sum of 59/100?",
+          "answer": "3/10 + 29/100",
+          "wrong": [
+            {
+              "option": "3/100 + 29/100",
+              "text": "3/100 is 3 hundredths, not 3 tenths. Its sum is 0.32. 3/10 = 30/100, and 30 plus 29 is 59 hundredths."
+            },
+            {
+              "option": "4/10 + 29/100",
+              "text": "It has one tenth too many. Its sum is 0.69. 3/10 = 30/100, and 30 plus 29 is 59 hundredths."
+            },
+            {
+              "option": "3/10 + 56/100",
+              "text": "It adds 3 tenths as 3 hundredths. Its sum is 0.86. 3/10 = 30/100, and 30 plus 29 is 59 hundredths."
+            }
+          ],
+          "right": "3/10 + 29/100. 3/10 = 30/100, and 30 plus 29 is 59 hundredths."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5/10 + ___/100 = 63/100. What number goes in the blank?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. 5/10 = 50/100, and 63 minus 50 is 13."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. 5/10 = 50/100, and 63 minus 50 is 13."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too little. 5/10 = 50/100, and 63 minus 50 is 13."
+            }
+          ],
+          "right": "13. 5/10 = 50/100, and 63 minus 50 is 13.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression has a sum of 3/10?",
+          "answer": "2/10 + 10/100",
+          "wrong": [
+            {
+              "option": "2/10 + 10/10",
+              "text": "10/10 is 10 tenths: the sum is 1.2. 3/10 = 30/100, and 2/10 + 10/100 is 20 plus 10 hundredths."
+            },
+            {
+              "option": "2/10 + 1/100",
+              "text": "It adds 2 tenths and 1 hundredths: 0.21. 3/10 = 30/100, and 2/10 + 10/100 is 20 plus 10 hundredths."
+            },
+            {
+              "option": "2/100 + 10/100",
+              "text": "2/100 is 2 hundredths: the sum is 0.12. 3/10 = 30/100, and 2/10 + 10/100 is 20 plus 10 hundredths."
+            }
+          ],
+          "right": "2/10 + 10/100. 3/10 = 30/100, and 2/10 + 10/100 is 20 plus 10 hundredths."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression has a sum of 0.48?",
+          "answer": "4/10 + 8/100",
+          "wrong": [
+            {
+              "option": "4/100 + 8/100",
+              "text": "4/100 is 4 hundredths, not 4 tenths. Its sum is 0.12. 4/10 = 40/100, and 40 plus 8 is 48 hundredths."
+            },
+            {
+              "option": "5/10 + 8/100",
+              "text": "It has one tenth too many. Its sum is 0.58. 4/10 = 40/100, and 40 plus 8 is 48 hundredths."
+            },
+            {
+              "option": "4/10 + 44/100",
+              "text": "It adds 4 tenths as 4 hundredths. Its sum is 0.84. 4/10 = 40/100, and 40 plus 8 is 48 hundredths."
+            }
+          ],
+          "right": "4/10 + 8/100. 4/10 = 40/100, and 40 plus 8 is 48 hundredths."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has a sum of 1 1/100?",
+          "answer": "6/10 + 41/100",
+          "wrong": [
+            {
+              "option": "5/10 + 41/100",
+              "text": "It has one tenth too few. Its sum is 0.91. 6/10 = 60/100, and 60 plus 41 is 101 hundredths."
+            },
+            {
+              "option": "7/10 + 41/100",
+              "text": "It has one tenth too many. Its sum is 1.11. 6/10 = 60/100, and 60 plus 41 is 101 hundredths."
+            },
+            {
+              "option": "6/10 + 95/100",
+              "text": "It adds 6 tenths as 6 hundredths. Its sum is 1.55. 6/10 = 60/100, and 60 plus 41 is 101 hundredths."
+            }
+          ],
+          "right": "6/10 + 41/100. 6/10 = 60/100, and 60 plus 41 is 101 hundredths."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___/10 + 19/100 = 89/100. What number goes in the blank?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "That is 70 hundredths; write it as tenths. 89 minus 19 is 70 hundredths, which is 7/10."
+            },
+            {
+              "option": "8",
+              "text": "That is one tenth too many. 89 minus 19 is 70 hundredths, which is 7/10."
+            },
+            {
+              "option": "9",
+              "text": "That is 2 too much. 89 minus 19 is 70 hundredths, which is 7/10."
+            }
+          ],
+          "right": "7. 89 minus 19 is 70 hundredths, which is 7/10.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

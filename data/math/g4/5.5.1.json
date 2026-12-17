@@ -1,0 +1,154 @@
+{
+  "id": "g4-5.5.1",
+  "number": "5.5.1",
+  "name": "Divide 2-digit numbers by 1-digit numbers using partial quotients",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial quotients",
+      "text": "To divide, take away easy groups of the divisor, one step at a time. First take away tens of groups: ten groups of the divisor is the divisor with a 0. Then divide what is left. Each step's number of groups is a partial quotient; add them to find the quotient. If something is still left that holds a group, keep going."
+    },
+    {
+      "heading": "Example",
+      "text": "98 ÷ 2: take away 40 groups of 2 = 80, leaving 18; then 9 groups of 2 = 18, leaving 0. 40 + 9 = 49."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 84 ÷ 7, first take away 10 groups of 7, which is 70. How much is left?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "77",
+              "text": "10 groups of 7 are 70, not 7. 84 − 70 = 14."
+            },
+            {
+              "option": "154",
+              "text": "Take away; do not add. 84 − 70 = 14."
+            },
+            {
+              "option": "70",
+              "text": "70 is what is taken away. 84 − 70 = 14."
+            }
+          ],
+          "right": "14. 84 − 70 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "96 ÷ 6: 10 groups of 6 make 60, and 36 is left. How many more groups of 6 are in 36?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. 6 × 6 = 36: 6 more groups."
+            },
+            {
+              "option": "16",
+              "text": "16 is the whole quotient. 6 × 6 = 36: 6 more groups."
+            },
+            {
+              "option": "30",
+              "text": "Divide 36 by 6; do not subtract. 6 × 6 = 36: 6 more groups."
+            }
+          ],
+          "right": "6. 6 × 6 = 36: 6 more groups.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use partial quotients to find 99 ÷ 9.",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only the first partial quotient. 99 − 90 = 9 (10 groups of 9), 9 − 9 = 0 (1 group of 9); 10 + 1 = 11."
+            },
+            {
+              "option": "9",
+              "text": "9 is what was left; divide it by 9. 99 − 90 = 9 (10 groups of 9), 9 − 9 = 0 (1 group of 9); 10 + 1 = 11."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too much. 99 − 90 = 9 (10 groups of 9), 9 − 9 = 0 (1 group of 9); 10 + 1 = 11."
+            }
+          ],
+          "right": "11. 99 − 90 = 9 (10 groups of 9), 9 − 9 = 0 (1 group of 9); 10 + 1 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which partial quotients give 98 ÷ 7?",
+          "answer": "10 + 4",
+          "wrong": [
+            {
+              "option": "10 + 28",
+              "text": "28 is what was left; it must be divided by 7. 98 − 70 = 28 (10 groups of 7), 28 − 28 = 0 (4 groups of 7); 10 + 4 = 14."
+            },
+            {
+              "option": "70 + 28",
+              "text": "Those are the parts of the dividend, not the quotients. 98 − 70 = 28 (10 groups of 7), 28 − 28 = 0 (4 groups of 7); 10 + 4 = 14."
+            },
+            {
+              "option": "1 + 4",
+              "text": "1 tens of groups is 10 groups. 98 − 70 = 28 (10 groups of 7), 28 − 28 = 0 (4 groups of 7); 10 + 4 = 14."
+            }
+          ],
+          "right": "10 + 4. 98 − 70 = 28 (10 groups of 7), 28 − 28 = 0 (4 groups of 7); 10 + 4 = 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana took away 10 groups of 5 from 95 and stopped with 45 left. What is 95 ÷ 5?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "45 is still 9 groups of 5: keep going. 95 − 50 = 45 (10 groups of 5), 45 − 45 = 0 (9 groups of 5); 10 + 9 = 19."
+            },
+            {
+              "option": "9",
+              "text": "Add the 10 groups too. 95 − 50 = 45 (10 groups of 5), 45 − 45 = 0 (9 groups of 5); 10 + 9 = 19."
+            },
+            {
+              "option": "55",
+              "text": "45 must be divided by 5. 95 − 50 = 45 (10 groups of 5), 45 − 45 = 0 (9 groups of 5); 10 + 9 = 19."
+            }
+          ],
+          "right": "19. 95 − 50 = 45 (10 groups of 5), 45 − 45 = 0 (9 groups of 5); 10 + 9 = 19.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use partial quotients to find 75 ÷ 3.",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is only the first partial quotient. 75 − 60 = 15 (20 groups of 3), 15 − 15 = 0 (5 groups of 3); 20 + 5 = 25."
+            },
+            {
+              "option": "15",
+              "text": "15 is what was left; divide it by 3. 75 − 60 = 15 (20 groups of 3), 15 − 15 = 0 (5 groups of 3); 20 + 5 = 25."
+            },
+            {
+              "option": "5",
+              "text": "That is only the second partial quotient. 75 − 60 = 15 (20 groups of 3), 15 − 15 = 0 (5 groups of 3); 20 + 5 = 25."
+            }
+          ],
+          "right": "25. 75 − 60 = 15 (20 groups of 3), 15 − 15 = 0 (5 groups of 3); 20 + 5 = 25.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

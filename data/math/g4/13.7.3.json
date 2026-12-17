@@ -1,0 +1,301 @@
+{
+  "id": "g4-13.7.3",
+  "number": "13.7.3",
+  "name": "Multi-step measurement problems with conversions",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Problems with conversions",
+      "text": "Add mixed amounts unit by unit: when the smaller units make a whole bigger unit or more, regroup: 13 meters 75 centimeters + 11 meters 50 centimeters = 24 meters 125 centimeters = 25 meters 25 centimeters. To subtract when there are too few smaller units, rename 1 bigger unit. When a story mixes units, change everything into the smaller unit first, then add, subtract, multiply or divide."
+    },
+    {
+      "heading": "Example",
+      "text": "20 liters fill 200 glasses of 100 milliliters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana pours 9 liters of juice into glasses. Each glass holds 250 milliliters. How many glasses does Ana fill?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That fills from 1 liter only; there are 9. 9 liters is 9,000 milliliters, and 9,000 ÷ 250 = 36."
+            },
+            {
+              "option": "9,000",
+              "text": "That is the juice; divide it by the glass. 9 liters is 9,000 milliliters, and 9,000 ÷ 250 = 36."
+            },
+            {
+              "option": "37",
+              "text": "That is 1 too much. 9 liters is 9,000 milliliters, and 9,000 ÷ 250 = 36."
+            }
+          ],
+          "right": "36. 9 liters is 9,000 milliliters, and 9,000 ÷ 250 = 36.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei ran 6 kilometers. Tao ran 5,633 meters. How many more meters did Mei run than Tao?",
+          "answer": "367",
+          "wrong": [
+            {
+              "option": "366",
+              "text": "That is 1 too little. 6 kilometers is 6,000 meters, and 6,000 − 5,633 = 367."
+            },
+            {
+              "option": "11,633",
+              "text": "That adds; subtract. 6 kilometers is 6,000 meters, and 6,000 − 5,633 = 367."
+            },
+            {
+              "option": "1,367",
+              "text": "That is 1 kilometer too much. 6 kilometers is 6,000 meters, and 6,000 − 5,633 = 367."
+            }
+          ],
+          "right": "367. 6 kilometers is 6,000 meters, and 6,000 − 5,633 = 367.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two jugs of water: one is 5 liters 840 milliliters and the other is 4 liters 470 milliliters. What is the total?",
+          "answer": "10 liters 310 milliliters",
+          "wrong": [
+            {
+              "option": "9 liters 310 milliliters",
+              "text": "1,310 milliliters make 1 liter more. 840 + 470 = 1,310 milliliters = 1 liter 310 milliliters; 5 + 4 + 1 = 10 liters."
+            },
+            {
+              "option": "11 liters 310 milliliters",
+              "text": "Only 1 liter is carried. 840 + 470 = 1,310 milliliters = 1 liter 310 milliliters; 5 + 4 + 1 = 10 liters."
+            },
+            {
+              "option": "10 liters 311 milliliters",
+              "text": "Check the milliliters: 840 + 470 = 1,310. 840 + 470 = 1,310 milliliters = 1 liter 310 milliliters; 5 + 4 + 1 = 10 liters."
+            }
+          ],
+          "right": "10 liters 310 milliliters. 840 + 470 = 1,310 milliliters = 1 liter 310 milliliters; 5 + 4 + 1 = 10 liters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ribbon is 9 meters 8 centimeters long. Mei cuts off 2 meters 25 centimeters. How much is left?",
+          "answer": "6 meters 83 centimeters",
+          "wrong": [
+            {
+              "option": "7 meters 17 centimeters",
+              "text": "The smaller number of centimeters was taken from the bigger one; rename 1 meter instead. Rename 1 meter: 9 meters 8 centimeters is 8 meters 108 centimeters; take away 2 meters 25 centimeters: 6 meters 83 centimeters."
+            },
+            {
+              "option": "7 meters 83 centimeters",
+              "text": "Take away the meter you renamed. Rename 1 meter: 9 meters 8 centimeters is 8 meters 108 centimeters; take away 2 meters 25 centimeters: 6 meters 83 centimeters."
+            },
+            {
+              "option": "6 meters 84 centimeters",
+              "text": "Check the centimeters: 108 − 25 = 83. Rename 1 meter: 9 meters 8 centimeters is 8 meters 108 centimeters; take away 2 meters 25 centimeters: 6 meters 83 centimeters."
+            }
+          ],
+          "right": "6 meters 83 centimeters. Rename 1 meter: 9 meters 8 centimeters is 8 meters 108 centimeters; take away 2 meters 25 centimeters: 6 meters 83 centimeters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 5 kilograms of rice. Ana fills 2 bags with 740 grams each. How many grams of rice are left?",
+          "answer": "3,520",
+          "wrong": [
+            {
+              "option": "1,480",
+              "text": "That is the rice in the bags; take it away. 5 kilograms is 5,000 grams; 2 × 740 = 1,480; 5,000 − 1,480 = 3,520."
+            },
+            {
+              "option": "3,519",
+              "text": "That is 1 too little. 5 kilograms is 5,000 grams; 2 × 740 = 1,480; 5,000 − 1,480 = 3,520."
+            },
+            {
+              "option": "4,260",
+              "text": "Ana fills 2 bags, not 1. 5 kilograms is 5,000 grams; 2 × 740 = 1,480; 5,000 − 1,480 = 3,520."
+            }
+          ],
+          "right": "3,520. 5 kilograms is 5,000 grams; 2 × 740 = 1,480; 5,000 − 1,480 = 3,520.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rope is 6 meters long. Lea cuts it into 8 equal pieces. How many centimeters long is each piece?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "That is 1 too little. 6 meters is 600 centimeters, and 600 ÷ 8 = 75."
+            },
+            {
+              "option": "73",
+              "text": "That is 2 too little. 6 meters is 600 centimeters, and 600 ÷ 8 = 75."
+            },
+            {
+              "option": "72",
+              "text": "That is 3 too little. 6 meters is 600 centimeters, and 600 ÷ 8 = 75."
+            }
+          ],
+          "right": "75. 6 meters is 600 centimeters, and 600 ÷ 8 = 75.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Problems with conversions",
+        "text": "Add mixed amounts unit by unit: when the smaller units make a whole bigger unit or more, regroup: 13 feet 9 inches + 11 feet 5 inches = 24 feet 14 inches = 25 feet 2 inches. To subtract when there are too few smaller units, rename 1 bigger unit. When a story mixes units, change everything into the smaller unit first, then add, subtract, multiply or divide."
+      },
+      {
+        "heading": "Example",
+        "text": "20 quarts fill 80 glasses of 8 fluid ounces."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao pours 3 quarts of juice into glasses. Each glass holds 4 fluid ounces. How many glasses does Tao fill?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "96",
+                "text": "That is the juice; divide it by the glass. 3 quarts is 96 fluid ounces, and 96 ÷ 4 = 24."
+              },
+              {
+                "option": "25",
+                "text": "That is 1 too much. 3 quarts is 96 fluid ounces, and 96 ÷ 4 = 24."
+              },
+              {
+                "option": "26",
+                "text": "That is 2 too much. 3 quarts is 96 fluid ounces, and 96 ÷ 4 = 24."
+              }
+            ],
+            "right": "24. 3 quarts is 96 fluid ounces, and 96 ÷ 4 = 24.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai ran 4 miles. Ana ran 7,037 yards. How many more yards did Kai run than Ana?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That is 1 too little. 4 miles is 7,040 yards, and 7,040 − 7,037 = 3."
+              },
+              {
+                "option": "1",
+                "text": "That is 2 too little. 4 miles is 7,040 yards, and 7,040 − 7,037 = 3."
+              },
+              {
+                "option": "0",
+                "text": "That is 3 too little. 4 miles is 7,040 yards, and 7,040 − 7,037 = 3."
+              }
+            ],
+            "right": "3. 4 miles is 7,040 yards, and 7,040 − 7,037 = 3.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Two boards: one is 2 feet 7 inches and the other is 4 feet 6 inches. What is the total?",
+            "answer": "7 feet 1 inch",
+            "wrong": [
+              {
+                "option": "6 feet 1 inch",
+                "text": "13 inches make 1 foot more. 7 + 6 = 13 inches = 1 foot 1 inch; 2 + 4 + 1 = 7 feet."
+              },
+              {
+                "option": "8 feet 1 inch",
+                "text": "Only 1 foot is carried. 7 + 6 = 13 inches = 1 foot 1 inch; 2 + 4 + 1 = 7 feet."
+              },
+              {
+                "option": "7 feet 3 inches",
+                "text": "There are 12 inches in 1 foot, not 10. 7 + 6 = 13 inches = 1 foot 1 inch; 2 + 4 + 1 = 7 feet."
+              }
+            ],
+            "right": "7 feet 1 inch. 7 + 6 = 13 inches = 1 foot 1 inch; 2 + 4 + 1 = 7 feet."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A ribbon is 9 feet 3 inches long. Mei cuts off 4 feet 7 inches. How much is left?",
+            "answer": "4 feet 8 inches",
+            "wrong": [
+              {
+                "option": "5 feet 4 inches",
+                "text": "The smaller number of inches was taken from the bigger one; rename 1 foot instead. Rename 1 foot: 9 feet 3 inches is 8 feet 15 inches; take away 4 feet 7 inches: 4 feet 8 inches."
+              },
+              {
+                "option": "5 feet 8 inches",
+                "text": "Take away the foot you renamed. Rename 1 foot: 9 feet 3 inches is 8 feet 15 inches; take away 4 feet 7 inches: 4 feet 8 inches."
+              },
+              {
+                "option": "4 feet 6 inches",
+                "text": "There are 12 inches in 1 foot, not 10. Rename 1 foot: 9 feet 3 inches is 8 feet 15 inches; take away 4 feet 7 inches: 4 feet 8 inches."
+              }
+            ],
+            "right": "4 feet 8 inches. Rename 1 foot: 9 feet 3 inches is 8 feet 15 inches; take away 4 feet 7 inches: 4 feet 8 inches."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana has 3 pounds of rice. Ana fills 6 bags with 3 ounces each. How many ounces of rice are left?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "45",
+                "text": "Ana fills 6 bags, not 1. 3 pounds is 48 ounces; 6 × 3 = 18; 48 − 18 = 30."
+              },
+              {
+                "option": "31",
+                "text": "That is 1 too much. 3 pounds is 48 ounces; 6 × 3 = 18; 48 − 18 = 30."
+              },
+              {
+                "option": "32",
+                "text": "That is 2 too much. 3 pounds is 48 ounces; 6 × 3 = 18; 48 − 18 = 30."
+              }
+            ],
+            "right": "30. 3 pounds is 48 ounces; 6 × 3 = 18; 48 − 18 = 30.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A board is 9 feet long. Tao cuts it into 6 equal pieces. How many inches long is each piece?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That shares only 1 foot. 9 feet is 108 inches, and 108 ÷ 6 = 18."
+              },
+              {
+                "option": "108",
+                "text": "Share the 108 inches among 6 pieces. 9 feet is 108 inches, and 108 ÷ 6 = 18."
+              },
+              {
+                "option": "102",
+                "text": "Divide; do not subtract. 9 feet is 108 inches, and 108 ÷ 6 = 18."
+              }
+            ],
+            "right": "18. 9 feet is 108 inches, and 108 ÷ 6 = 18.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

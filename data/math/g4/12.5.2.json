@@ -1,0 +1,149 @@
+{
+  "id": "g4-12.5.2",
+  "number": "12.5.2",
+  "name": "Find the change, price, or amount paid",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Change, price and amount paid",
+      "text": "Three amounts go together: the amount paid is the price plus the change. So the change is the amount paid minus the price, and the price is the amount paid minus the change. Paying $100.00 for something that costs $99.25 gives $0.75 in change. When the payment is made of bills, add the bills first. Regroup when there are too few cents."
+    },
+    {
+      "heading": "Example",
+      "text": "Price $8.80 and change $0.20 make $9.00 paid."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana buys a ball for $3.88 and pays with a $10 bill. How much change does Ana get?",
+          "answer": "$6.12",
+          "wrong": [
+            {
+              "option": "$13.88",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. The change is the bill minus the price: $10.00 − $3.88 = $6.12."
+            },
+            {
+              "option": "$7.12",
+              "text": "That is one dollar too much. The change is the bill minus the price: $10.00 − $3.88 = $6.12."
+            },
+            {
+              "option": "$6.02",
+              "text": "That is 10 cents too little. The change is the bill minus the price: $10.00 − $3.88 = $6.12."
+            }
+          ],
+          "right": "$6.12. The change is the bill minus the price: $10.00 − $3.88 = $6.12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea buys a notebook for $1.30 and pays with a $5 bill. How much change does Lea get?",
+          "answer": "$3.70",
+          "wrong": [
+            {
+              "option": "$4.30",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. The change is the bill minus the price: $5.00 − $1.30 = $3.70."
+            },
+            {
+              "option": "$6.30",
+              "text": "That adds; this needs subtracting. The change is the bill minus the price: $5.00 − $1.30 = $3.70."
+            },
+            {
+              "option": "$4.70",
+              "text": "That is one dollar too much. The change is the bill minus the price: $5.00 − $1.30 = $3.70."
+            }
+          ],
+          "right": "$3.70. The change is the bill minus the price: $5.00 − $1.30 = $3.70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana pays for a jump rope with a $20 bill and gets $7.94 in change. What is the price of the jump rope?",
+          "answer": "$12.06",
+          "wrong": [
+            {
+              "option": "$27.94",
+              "text": "That adds the change; the price is the bill minus the change. The price is the bill minus the change: $20.00 − $7.94 = $12.06."
+            },
+            {
+              "option": "$13.06",
+              "text": "That is one dollar too much. The price is the bill minus the change: $20.00 − $7.94 = $12.06."
+            },
+            {
+              "option": "$11.96",
+              "text": "That is 10 cents too little. The price is the bill minus the change: $20.00 − $7.94 = $12.06."
+            }
+          ],
+          "right": "$12.06. The price is the bill minus the change: $20.00 − $7.94 = $12.06."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A yo-yo costs $14.90. Lea pays and gets $5.10 in change. How much did Lea pay?",
+          "answer": "$20.00",
+          "wrong": [
+            {
+              "option": "$9.80",
+              "text": "That subtracts; the amount paid is the price plus the change. The amount paid is the price plus the change: $14.90 + $5.10 = $20.00."
+            },
+            {
+              "option": "$21.00",
+              "text": "That is one dollar too much. The amount paid is the price plus the change: $14.90 + $5.10 = $20.00."
+            },
+            {
+              "option": "$19.00",
+              "text": "That forgets the dollar made from the cents. The amount paid is the price plus the change: $14.90 + $5.10 = $20.00."
+            }
+          ],
+          "right": "$20.00. The amount paid is the price plus the change: $14.90 + $5.10 = $20.00."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao buys a tent for $59.32 and pays with a $100 bill. How much change does Tao get?",
+          "answer": "$40.68",
+          "wrong": [
+            {
+              "option": "$159.32",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. The change is the bill minus the price: $100.00 − $59.32 = $40.68."
+            },
+            {
+              "option": "$41.68",
+              "text": "That is one dollar too much. The change is the bill minus the price: $100.00 − $59.32 = $40.68."
+            },
+            {
+              "option": "$40.58",
+              "text": "That is 10 cents too little. The change is the bill minus the price: $100.00 − $59.32 = $40.68."
+            }
+          ],
+          "right": "$40.68. The change is the bill minus the price: $100.00 − $59.32 = $40.68."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam pays for a backpack with a $20 bill and a $5 bill and gets $4.72 back. What is the price of the backpack?",
+          "answer": "$20.28",
+          "wrong": [
+            {
+              "option": "$15.28",
+              "text": "That leaves out the $5 bill. Sam pays $20.00 + $5.00 = $25.00, and the price is $25.00 − $4.72 = $20.28."
+            },
+            {
+              "option": "$29.72",
+              "text": "That adds the change; the price is the money paid minus the change. Sam pays $20.00 + $5.00 = $25.00, and the price is $25.00 − $4.72 = $20.28."
+            },
+            {
+              "option": "$21.72",
+              "text": "That takes the smaller digit from the larger in each place; regroup instead. Sam pays $20.00 + $5.00 = $25.00, and the price is $25.00 − $4.72 = $20.28."
+            }
+          ],
+          "right": "$20.28. Sam pays $20.00 + $5.00 = $25.00, and the price is $25.00 − $4.72 = $20.28."
+        }
+      ]
+    }
+  ]
+}

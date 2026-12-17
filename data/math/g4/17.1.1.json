@@ -1,0 +1,149 @@
+{
+  "id": "g4-17.1.1",
+  "number": "17.1.1",
+  "name": "Convert decimals between standard and expanded form",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Standard and expanded form",
+      "text": "Each digit of a decimal has a place: tens, ones, then after the point tenths, hundredths and thousandths. Standard form is the number itself, such as 80.906. Expanded form adds the value of each digit: 80 plus 0.9 plus 0.006. It can also be written with each digit times its place: 8 times 10, plus 9 times 0.1, plus 6 times 0.001. A 0 holds its place: 80.906 has 0 hundredths. In words, the point is read as \"and\": eighty and nine hundred six thousandths."
+    },
+    {
+      "heading": "Example",
+      "text": "0.001 is one thousandth: a tenth cut into 100 parts."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 6.159 in expanded form.",
+          "answer": "6 + 0.1 + 0.05 + 0.009",
+          "wrong": [
+            {
+              "option": "6 + 0.5 + 0.01 + 0.009",
+              "text": "That swaps the tenths and the hundredths. 6.159 is 6 + 0.1 + 0.05 + 0.009: each digit times the value of its place."
+            },
+            {
+              "option": "6 + 0.1 + 0.09 + 0.005",
+              "text": "That swaps the hundredths and the thousandths. 6.159 is 6 + 0.1 + 0.05 + 0.009: each digit times the value of its place."
+            },
+            {
+              "option": "60 + 0.1 + 0.05 + 0.009",
+              "text": "That makes 6 a tens digit; it is in the ones place. 6.159 is 6 + 0.1 + 0.05 + 0.009: each digit times the value of its place."
+            }
+          ],
+          "right": "6 + 0.1 + 0.05 + 0.009. 6.159 is 6 + 0.1 + 0.05 + 0.009: each digit times the value of its place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 9 + 0.6 + 0.007 in standard form.",
+          "answer": "9.607",
+          "wrong": [
+            {
+              "option": "9.67",
+              "text": "That leaves out the 0 in the hundredths place. 9.607: 9 ones, 6 tenths, 0 hundredths, 7 thousandths."
+            },
+            {
+              "option": "9.706",
+              "text": "That swaps two digits after the point. 9.607: 9 ones, 6 tenths, 0 hundredths, 7 thousandths."
+            },
+            {
+              "option": "9.707",
+              "text": "That is one tenth too many. 9.607: 9 ones, 6 tenths, 0 hundredths, 7 thousandths."
+            }
+          ],
+          "right": "9.607. 9.607: 9 ones, 6 tenths, 0 hundredths, 7 thousandths."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the value of the 5 in 76.521?",
+          "answer": "0.5",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "That is the value of a 5 in the tens place. The 5 is in the tenths place: 5 × 0.1 = 0.5."
+            },
+            {
+              "option": "5",
+              "text": "That is the value of a 5 in the ones place. The 5 is in the tenths place: 5 × 0.1 = 0.5."
+            },
+            {
+              "option": "0.05",
+              "text": "That is the value of a 5 in the hundredths place. The 5 is in the tenths place: 5 × 0.1 = 0.5."
+            }
+          ],
+          "right": "0.5. The 5 is in the tenths place: 5 × 0.1 = 0.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is 1 × 10 + 4 × 1 + 3 × 0.01 + 2 × 0.001?",
+          "answer": "14.032",
+          "wrong": [
+            {
+              "option": "14.32",
+              "text": "That leaves out the 0 in the tenths place. 1 × 10 + 4 × 1 + 3 × 0.01 + 2 × 0.001 is 14.032."
+            },
+            {
+              "option": "41.032",
+              "text": "That swaps the tens and the ones. 1 × 10 + 4 × 1 + 3 × 0.01 + 2 × 0.001 is 14.032."
+            },
+            {
+              "option": "15.032",
+              "text": "That is one too many in the ones. 1 × 10 + 4 × 1 + 3 × 0.01 + 2 × 0.001 is 14.032."
+            }
+          ],
+          "right": "14.032. 1 × 10 + 4 × 1 + 3 × 0.01 + 2 × 0.001 is 14.032."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 0.003 + 0.08 + 4 + 0.6 + 10 in standard form.",
+          "answer": "14.683",
+          "wrong": [
+            {
+              "option": "14.863",
+              "text": "That swaps the tenths and the hundredths. Put each part in its place: 14.683."
+            },
+            {
+              "option": "14.638",
+              "text": "That swaps the hundredths and the thousandths. Put each part in its place: 14.683."
+            },
+            {
+              "option": "41.683",
+              "text": "That swaps the tens and the ones. Put each part in its place: 14.683."
+            }
+          ],
+          "right": "14.683. Put each part in its place: 14.683."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write ninety-nine and seven hundred two thousandths in standard form.",
+          "answer": "99.702",
+          "wrong": [
+            {
+              "option": "99.72",
+              "text": "That leaves out the 0 in the hundredths place. ninety-nine and seven hundred two thousandths: 99.702, a 0 in the hundredths place."
+            },
+            {
+              "option": "99.072",
+              "text": "That puts the 0 in the tenths place. ninety-nine and seven hundred two thousandths: 99.702, a 0 in the hundredths place."
+            },
+            {
+              "option": "99.207",
+              "text": "That swaps the tenths and the thousandths. ninety-nine and seven hundred two thousandths: 99.702, a 0 in the hundredths place."
+            }
+          ],
+          "right": "99.702. ninety-nine and seven hundred two thousandths: 99.702, a 0 in the hundredths place."
+        }
+      ]
+    }
+  ]
+}

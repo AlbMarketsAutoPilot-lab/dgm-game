@@ -1,0 +1,154 @@
+{
+  "id": "g4-1.5.2",
+  "number": "1.5.2",
+  "name": "Rounding puzzles",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rounding puzzles",
+      "text": "The numbers that round to a number lie on both sides of it, up to half a step. The least is half a step below; the greatest is one less than half a step above. A number may have to round to two numbers at two places: check each. Round only once, from the number itself: rounding a rounded number can give a wrong answer. For a missing digit, try each digit and round."
+    },
+    {
+      "heading": "Example",
+      "text": "To the nearest thousand, the numbers from 562,500 to 563,499 round to 563,000. To the nearest hundred thousand, 748,215 rounds to 700,000; rounding first to 750,000 would give 800,000, which is wrong."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the greatest whole number that rounds to 66,000 when rounded to the nearest thousand?",
+          "answer": "66,499",
+          "wrong": [
+            {
+              "option": "66,000",
+              "text": "66,000 rounds to itself, but a greater number does too. Numbers from 65,500 to 66,499 round to 66,000: the hundreds digit decides. 66,500 rounds up and 65,499 rounds down to another number."
+            },
+            {
+              "option": "65,500",
+              "text": "That is the least, not the greatest. Numbers from 65,500 to 66,499 round to 66,000: the hundreds digit decides. 66,500 rounds up and 65,499 rounds down to another number."
+            },
+            {
+              "option": "66,498",
+              "text": "That is 1 too little. Numbers from 65,500 to 66,499 round to 66,000: the hundreds digit decides. 66,500 rounds up and 65,499 rounds down to another number."
+            }
+          ],
+          "right": "66,499. Numbers from 65,500 to 66,499 round to 66,000: the hundreds digit decides. 66,500 rounds up and 65,499 rounds down to another number.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the least whole number that rounds to 11,000 when rounded to the nearest thousand?",
+          "answer": "10,500",
+          "wrong": [
+            {
+              "option": "11,000",
+              "text": "11,000 rounds to itself, but smaller numbers do too. Numbers from 10,500 to 11,499 round to 11,000: the hundreds digit decides. 11,500 rounds up and 10,499 rounds down to another number."
+            },
+            {
+              "option": "11,499",
+              "text": "That is the greatest, not the least. Numbers from 10,500 to 11,499 round to 11,000: the hundreds digit decides. 11,500 rounds up and 10,499 rounds down to another number."
+            },
+            {
+              "option": "10,501",
+              "text": "That is 1 too much. Numbers from 10,500 to 11,499 round to 11,000: the hundreds digit decides. 11,500 rounds up and 10,499 rounds down to another number."
+            }
+          ],
+          "right": "10,500. Numbers from 10,500 to 11,499 round to 11,000: the hundreds digit decides. 11,500 rounds up and 10,499 rounds down to another number.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the least whole number that rounds to 570,000 when rounded to the nearest ten thousand?",
+          "answer": "565,000",
+          "wrong": [
+            {
+              "option": "564,999",
+              "text": "564,999 rounds down to 560,000. Numbers from 565,000 to 574,999 round to 570,000: the thousands digit decides. 575,000 rounds up and 564,999 rounds down to another number."
+            },
+            {
+              "option": "560,000",
+              "text": "560,000 rounds to itself, not to 570,000. Numbers from 565,000 to 574,999 round to 570,000: the thousands digit decides. 575,000 rounds up and 564,999 rounds down to another number."
+            },
+            {
+              "option": "564,998",
+              "text": "That is 2 too little. Numbers from 565,000 to 574,999 round to 570,000: the thousands digit decides. 575,000 rounds up and 564,999 rounds down to another number."
+            }
+          ],
+          "right": "565,000. Numbers from 565,000 to 574,999 round to 570,000: the thousands digit decides. 575,000 rounds up and 564,999 rounds down to another number.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number rounds to 950,000 when rounded to the nearest ten thousand and to 900,000 when rounded to the nearest hundred thousand?",
+          "answer": "948,064",
+          "wrong": [
+            {
+              "option": "953,603",
+              "text": "953,603 rounds to 950,000 and to 1,000,000."
+            },
+            {
+              "option": "942,871",
+              "text": "942,871 rounds to 940,000 and to 900,000."
+            },
+            {
+              "option": "935,026",
+              "text": "935,026 rounds to 940,000 and to 900,000."
+            }
+          ],
+          "right": "948,064. It rounds to 950,000 to the nearest ten thousand and to 900,000 to the nearest hundred thousand."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana rounds 14,683 to the nearest ten thousand. First Ana rounds it to 15,000, then rounds 15,000 to 20,000. What is the right answer?",
+          "answer": "10,000",
+          "wrong": [
+            {
+              "option": "20,000",
+              "text": "Rounding twice moved the number up. Round once, from the number itself: Look at the thousands digit: 4, less than 5, so round down: 10,000."
+            },
+            {
+              "option": "15,000",
+              "text": "That is rounded to the nearest thousand. Round once, from the number itself: Look at the thousands digit: 4, less than 5, so round down: 10,000."
+            },
+            {
+              "option": "30,000",
+              "text": "That is 20,000 too much. Round once, from the number itself: Look at the thousands digit: 4, less than 5, so round down: 10,000."
+            }
+          ],
+          "right": "10,000. Round once, from the number itself: Look at the thousands digit: 4, less than 5, so round down: 10,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "75□,937 rounds to 750,000 when rounded to the nearest ten thousand. What is the greatest digit that can go in the box?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 works too, but it is not the greatest. Try the digits: 0, 1, 2, 3 and 4 make a number that rounds to 750,000, so the greatest is 4."
+            },
+            {
+              "option": "5",
+              "text": "With 5, 755,937 rounds to 760,000. Try the digits: 0, 1, 2, 3 and 4 make a number that rounds to 750,000, so the greatest is 4."
+            },
+            {
+              "option": "6",
+              "text": "With 6, 756,937 rounds to 760,000. Try the digits: 0, 1, 2, 3 and 4 make a number that rounds to 750,000, so the greatest is 4."
+            }
+          ],
+          "right": "4. Try the digits: 0, 1, 2, 3 and 4 make a number that rounds to 750,000, so the greatest is 4.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

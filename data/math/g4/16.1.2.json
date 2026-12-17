@@ -1,0 +1,393 @@
+{
+  "id": "g4-16.1.2",
+  "number": "16.1.2",
+  "name": "Identify parallel, perpendicular, and intersecting lines",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Parallel and perpendicular segments in shapes",
+      "text": "A side of a shape is a line segment, named by the letters at its ends. Two segments are parallel when they go the same way, so they would never meet even if they went on. Two segments are perpendicular when they meet at a right angle, a square corner. Check each side against every other side: count the dots across and up for each one. Count each pair once."
+    },
+    {
+      "heading": "Example",
+      "text": "In an octagon with 4 flat sides and 4 slanted sides, each side is parallel to the side across from it: 4 pairs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which segment is parallel to segment NJ?",
+          "answer": "segment LM",
+          "wrong": [
+            {
+              "option": "segment KL",
+              "text": "Segment KL goes another way. Segment LM goes the same way as segment NJ on the dots, so the two would never meet."
+            },
+            {
+              "option": "segment JK",
+              "text": "Segment JK meets it, but not at a right angle. Segment LM goes the same way as segment NJ on the dots, so the two would never meet."
+            },
+            {
+              "option": "segment MN",
+              "text": "Segment MN is perpendicular to it. Segment LM goes the same way as segment NJ on the dots, so the two would never meet."
+            }
+          ],
+          "right": "segment LM. Segment LM goes the same way as segment NJ on the dots, so the two would never meet.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "c": 2,
+              "names": [
+                "J",
+                "K",
+                "L",
+                "M",
+                "N"
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which segment is perpendicular to segment TU?",
+          "answer": "segment ST",
+          "wrong": [
+            {
+              "option": "segment UV",
+              "text": "Segment UV meets it, but not at a right angle. Segment ST meets segment TU at a right angle: a square corner on the dots."
+            },
+            {
+              "option": "segment WS",
+              "text": "Segment WS is parallel to it. Segment ST meets segment TU at a right angle: a square corner on the dots."
+            },
+            {
+              "option": "segment VW",
+              "text": "Segment VW goes another way. Segment ST meets segment TU at a right angle: a square corner on the dots."
+            }
+          ],
+          "right": "segment ST. Segment ST meets segment TU at a right angle: a square corner on the dots.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "c": 1,
+              "names": [
+                "S",
+                "T",
+                "U",
+                "V",
+                "W"
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two lines are perpendicular?",
+          "answer": "lines HP and BA",
+          "wrong": [
+            {
+              "option": "lines HP and WF",
+              "text": "Lines HP and BA meet at a square corner. Lines HP and WF cross, but not at a right angle. Lines BA and WF cross, but not at a right angle."
+            },
+            {
+              "option": "lines BA and WF",
+              "text": "Lines HP and BA meet at a square corner. Lines HP and WF cross, but not at a right angle. Lines BA and WF cross, but not at a right angle."
+            },
+            {
+              "option": "no two lines",
+              "text": "Lines HP and BA meet at a square corner. Lines HP and WF cross, but not at a right angle. Lines BA and WF cross, but not at a right angle."
+            }
+          ],
+          "right": "lines HP and BA. Lines HP and BA meet at a square corner. Lines HP and WF cross, but not at a right angle. Lines BA and WF cross, but not at a right angle.",
+          "pic": {
+            "kind": "lines",
+            "grid": true,
+            "figs": [
+              {
+                "t": "line",
+                "p": [
+                  [
+                    10,
+                    45
+                  ],
+                  [
+                    100,
+                    45
+                  ]
+                ],
+                "names": [
+                  "H",
+                  "P"
+                ]
+              },
+              {
+                "t": "line",
+                "p": [
+                  [
+                    190,
+                    15
+                  ],
+                  [
+                    190,
+                    105
+                  ]
+                ],
+                "names": [
+                  "B",
+                  "A"
+                ]
+              },
+              {
+                "t": "line",
+                "p": [
+                  [
+                    70,
+                    135
+                  ],
+                  [
+                    130,
+                    105
+                  ]
+                ],
+                "names": [
+                  "W",
+                  "F"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which segment is parallel to segment QR?",
+          "answer": "segment TU",
+          "wrong": [
+            {
+              "option": "segment RS",
+              "text": "Segment RS is perpendicular to it. Segment TU goes the same way as segment QR on the dots, so the two would never meet."
+            },
+            {
+              "option": "segment UP",
+              "text": "Segment UP is perpendicular to it. Segment TU goes the same way as segment QR on the dots, so the two would never meet."
+            },
+            {
+              "option": "segment ST",
+              "text": "Segment ST goes another way. Segment TU goes the same way as segment QR on the dots, so the two would never meet."
+            }
+          ],
+          "right": "segment TU. Segment TU goes the same way as segment QR on the dots, so the two would never meet.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ]
+              ],
+              "c": 1,
+              "names": [
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many pairs of parallel segments does this shape have?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. The pairs are PQ and ST; RS and TU: 2."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too little. The pairs are PQ and ST; RS and TU: 2."
+            },
+            {
+              "option": "4",
+              "text": "Each pair was counted twice. The pairs are PQ and ST; RS and TU: 2."
+            }
+          ],
+          "right": "2. The pairs are PQ and ST; RS and TU: 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "c": 0,
+              "names": [
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T",
+                "U"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many pairs of perpendicular segments does this shape have?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Each pair was counted twice. The pairs are PQ and QR; PQ and TP; RS and ST: 3."
+            },
+            {
+              "option": "5",
+              "text": "That is the number of sides. The pairs are PQ and QR; PQ and TP; RS and ST: 3."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too many. The pairs are PQ and QR; PQ and TP; RS and ST: 3."
+            }
+          ],
+          "right": "3. The pairs are PQ and QR; PQ and TP; RS and ST: 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "c": 2,
+              "names": [
+                "P",
+                "Q",
+                "R",
+                "S",
+                "T"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

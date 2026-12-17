@@ -185,7 +185,8 @@ export async function checkScreens(browser, url, sizes = SIZES) {
         if (scr === "gifts-player") { await page.locator(".g-see").nth(1).click(); await page.waitForSelector(".g-player"); }
         if (scr === "nick-delete") { await page.click(".r-details"); await page.click(".r-del"); await page.waitForSelector(".math-layer .guide-panel"); }
         if (scr.startsWith("quizzes")) { await page.click(".r-details"); await page.waitForSelector(".r-gnav"); }
-        if (scr === "quizzes-low") { await page.click('.r-arrow[aria-label="Previous grade"]'); await page.waitForSelector(".r-gsoon"); }
+        // the grade below Grade 5: "Coming soon" until Grade 4 had chapters (M9, 17 Dec 2026), now its Topics
+        if (scr === "quizzes-low") { await page.click('.r-arrow[aria-label="Previous grade"]'); await page.waitForSelector('.r-gname:text-is("Grade 4")'); await page.waitForSelector(".r-topic"); }
         if (scr === "nick-age" || scr === "nick-name") { await page.click(".r-new"); await page.waitForSelector(".math-layer .guide-panel"); }
         if (scr === "nick-name") { await page.locator(".math-layer button", { hasText: /^10$/ }).click(); await page.waitForSelector(".math-layer input"); }
         if (scr.startsWith("guide")) { await page.click(".how-open"); await page.waitForSelector(".howto"); for (let i = 1; i < Number(scr.slice(6)); i++) await page.click(".g-next"); }

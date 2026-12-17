@@ -8,7 +8,8 @@
 //   each from 0 (`hops`);
 // - flines (Topic 13): fraction number lines of the same length one under the other, so equal fractions line up;
 // - flplot: a line plot of lengths in halves or fourths of an inch, an X for each thing over its length, the X's of
-//   `miss` rubbed out (a red question mark).
+//   `miss` rubbed out (a red question mark); Grade 4 Topic 11 adds eighths (q = 8), other units (`w`, the unit's word
+//   under the right end of the line, such as "kilograms", so the plot stays narrow) and what is measured (`of`, such as "weights", for the label).
 // Fractions in a picture are written stacked (top number over the bottom number), as in a book.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -34,7 +35,7 @@ const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const mixedText = (t: number, q: number) => { const w = Math.floor(t / q), r = t % q, g = gcd(r, q); return r ? `${w ? `${w} ` : ""}${r / g}/${q / g}` : String(w); };
 const SHADE = [["#5b8fd9", "#3d6db3"], ["#6fb352", "#4e8c38"], ["#e8862f", "#b8641c"], ["#e8607f", "#b03d5a"]];
 
-export type FBar = { n: number; k: number; lab?: boolean; k2?: number };
+export type FBar = { n: number; k: number; lab?: boolean; k2?: number; k3?: number; x?: number };
 /** Fraction bars of the same length, one under the other; `one`: a whole bar marked 1 on top. */
 export function fbar(bars: FBar[], one = false, c = 0): string {
   const single = bars.length === 1 && !one, L = single && !bars[0].lab ? 200 : 300, bh = single ? 58 : 40, gap = 10, x0 = 14, y0 = 14, rows = bars.length + (one ? 1 : 0), W = L + 2 * x0, H = y0 * 2 + rows * bh + (rows - 1) * gap;
@@ -45,17 +46,20 @@ export function fbar(bars: FBar[], one = false, c = 0): string {
     const u = L / b.n;
     for (let i = 0; i < b.n; i++) {
       const on = i < b.k, on2 = !on && i < b.k + (b.k2 ?? 0); // k2 (Topic 17): the next parts in a second color, an added fraction
-      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+      const on3 = !on && !on2 && i < b.k + (b.k2 ?? 0) + (b.k3 ?? 0); // k3 (Grade 4 Topic 9): a third added fraction
+      s += `<rect x="${f2(x0 + i * u)}" y="${y}" width="${f2(u)}" height="${bh}" fill="${on ? fill : on2 ? SHADE[((c + 2) % 4 + 4) % 4][0] : on3 ? SHADE[((c + 1) % 4 + 4) % 4][0] : "#ffffff"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
       if (b.lab) s += frac(x0 + (i + 0.5) * u, y + bh / 2, 1, b.n, single ? 17 : 13, on ? "#ffffff" : INK);
+      // x (Grade 4 Topic 9): the last x shaded parts are taken away, crossed out
+      if (b.x && i >= b.k - b.x && i < b.k) { const cx = x0 + (i + 0.5) * u, cy = y + bh / 2, r = Math.min(u, bh) * 0.3; s += `<path d="M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><path d="M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`; }
     }
     s += `<rect x="${x0}" y="${y}" width="${L}" height="${bh}" fill="none" ${S}/>`;
     y += bh + gap;
   }
-  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.k2 ? ` and ${b.k2} more in another color` : ""}`).join("; ")}.`;
+  const label = `${one ? "A whole bar marked 1, and under it " : ""}${bars.map((b) => `a bar cut into ${b.n} equal parts, ${b.k} shaded${b.x ? ` (${b.x} of them crossed out)` : ""}${b.k2 ? ` and ${b.k2} more in another color` : ""}${b.k3 ? ` and ${b.k3} more in a third color` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
 
-export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number };
+export type FLine = { n: number; to: number; labs?: number[]; pts?: [number, string][]; dot?: number; seg?: [number, number]; ask?: number; hops?: number; from?: number; back?: boolean; step?: number };
 /** One number line drawn on a card W wide, its axis at height y, tick t at X(t). */
 function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): string {
   const T = p.n * p.to;
@@ -69,7 +73,12 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
     else if (whole) s += txt(X(t), y + 36, t / p.n, 20);
     else if (p.labs?.includes(t)) s += frac(X(t), y + 28, t, p.n, 13);
   }
-  if (p.hops) for (let i = 0; i < p.hops; i++) s += `<path d="M${f2(X(i) + 2)} ${y - 4}Q${f2(X(i + 0.5))} ${y - 30} ${f2(X(i + 1) - 2)} ${y - 4}" fill="none" stroke="#5b8fd9" stroke-width="2.2"/><path d="M${f2(X(i + 1) - 2)} ${y - 4}l-7 -4M${f2(X(i + 1) - 2)} ${y - 4}l-2 -8" stroke="#5b8fd9" stroke-width="2.2" stroke-linecap="round"/>`;
+  // hops of one part each from tick `from` (Grade 4 Topic 9; 0 before), to the right, or to the left (`back`)
+  // `step` (Grade 4 Topic 10): each hop is that many parts long (k × a/n)
+  if (p.hops) for (let j = 0; j < p.hops; j++) {
+    const h = p.step ?? 1, a = (p.from ?? 0) + (p.back ? -j * h : j * h), b = p.back ? a - h : a + h, d = p.back ? 1 : -1, hc = p.back ? C.red : "#5b8fd9";
+    s += `<path d="M${f2(X(a) - 2 * d)} ${y - 4}Q${f2(X((a + b) / 2))} ${y - 30} ${f2(X(b) + 2 * d)} ${y - 4}" fill="none" stroke="${hc}" stroke-width="2.2"/><path d="M${f2(X(b) + 2 * d)} ${y - 4}l${7 * d} -4M${f2(X(b) + 2 * d)} ${y - 4}l${2 * d} -8" stroke="${hc}" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
   for (const [t, l] of p.pts ?? []) s += `<circle cx="${f2(X(t))}" cy="${y}" r="5.5" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(t), y - 14, l, 17, "#3d6db3");
   if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="7.5" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
   return s;
@@ -77,7 +86,7 @@ function lineBody(p: FLine, X: (t: number) => number, y: number, W: number): str
 const lineTop = (p: FLine) => (p.hops ? 40 : p.pts?.length ? 30 : 16);
 const lineLabel = (p: FLine) => {
   const at = (t: number) => mixedText(t, p.n);
-  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} hops from 0` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
+  return `a number line from 0 to ${p.to}, each whole cut into ${p.n} equal parts${p.dot !== undefined ? `, a dot at ${at(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([t, l]) => `${l} at ${at(t)}`).join(", ")}` : ""}${p.seg ? `, a stretch from ${at(p.seg[0])} to ${at(p.seg[1])}` : ""}${p.hops ? `, ${p.hops} ${p.back ? "hops back" : "hops"}${(p.step ?? 1) > 1 ? ` of ${p.step} parts each` : ""} from ${at(p.from ?? 0)}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}`;
 };
 /** A number line from 0 to `to`, each whole cut into n equal parts (ticks numbered 0 to n × to). */
 export function fline(p: FLine): string {
@@ -97,11 +106,11 @@ export function flines(ls: FLine[]): string {
 
 /** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length
  * from + i; `miss`: that length's X's rubbed out and a red question mark over it. */
-export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in"): string {
-  const word = unit === "in" ? "inches" : "centimeters";
-  const span = to - from, u = q === 2 ? 52 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + 48, xe = x0 + span * u + 22, W = xe + (unit === "in" ? 70 : 118);
+export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths"): string {
+  const word = w ?? (unit === "in" ? "inches" : "centimeters");
+  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + (w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (w ? 12 : unit === "in" ? 70 : 118);
   const x = (t: number) => x0 + (t - from) * u;
-  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + txt(xe + 6, y + 30, word, 18, INK, "start");
+  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
   for (let t = from; t <= to; t++) {
     s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + 24, t, q, 13);
     if (t === miss) { s += ask(x(t), y - 24); continue; }
@@ -110,6 +119,55 @@ export function flplot(q: number, from: number, to: number, xs: number[], miss?:
       s += `<path d="M${x(t) - r} ${cy - r}L${x(t) + r} ${cy + r}M${x(t) + r} ${cy - r}L${x(t) - r} ${cy + r}" stroke="#2f5a9e" stroke-width="3.4" stroke-linecap="round"/>`;
     }
   }
-  const label = `A line plot of lengths in ${word} from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
+  const label = `A line plot of ${of} in ${word} from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
+  return svg(W, H, label, s);
+}
+
+// ---- Grade 4 Topic 12 "Understand and Compare Decimals" ----
+/** A decimal written from hundredths: 230 → "2.3", 205 → "2.05", 300 → "3", 7 → "0.07". */
+export const decText = (v: number) => { const w = Math.floor(v / 100), r = v % 100; return r ? `${w}.${String(r).padStart(2, "0").replace(/0$/, "")}` : String(w); };
+/** Decimal models (Grade 4 Topic 12): squares of the same size, each one whole, cut into n = 10 equal strips (tenths)
+ * or n = 100 small squares (hundredths, 10 by 10); ks[i] parts of square i shaded, column by column from the left;
+ * `labs`: a word under each square (A, B). Grade 4 Topic 17: `k2[i]` more parts of square i after its shaded ones in a
+ * second color (a decimal added), `x[i]` of the last shaded parts of square i crossed out (a decimal taken away). */
+export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0, k2?: number[], x?: number[]): string {
+  const one = ks.length === 1, S0 = one ? 150 : ks.length === 2 ? 132 : 116, gap = 18, x0 = 12, y0 = 12, lab = labs ? 30 : 0, W = x0 * 2 + ks.length * S0 + (ks.length - 1) * gap, H = y0 * 2 + S0 + lab;
+  const fill = SHADE[((c % 4) + 4) % 4][0], fill2 = SHADE[(((c + 2) % 4) + 4) % 4][0], u = S0 / 10;
+  let s = card(W, H);
+  ks.forEach((k, g) => {
+    const gx = x0 + g * (S0 + gap);
+    const k2g = k2?.[g] ?? 0, xg = x?.[g] ?? 0, col = (i: number) => (i < k ? fill : i < k + k2g ? fill2 : "#ffffff");
+    let crosses = "";
+    const cross = (cx: number, cy: number, r: number, w: number) => { const d = `M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}`; crosses += `<path d="${d}" stroke="#ffffff" stroke-width="${w + 2.2}" stroke-linecap="round"/><path d="${d}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`; };
+    if (n === 10) for (let i = 0; i < 10; i++) { s += `<rect x="${f2(gx + i * u)}" y="${y0}" width="${f2(u)}" height="${S0}" fill="${col(i)}" stroke="${INK}" stroke-width="1.4"/>`; if (i >= k - xg && i < k) cross(gx + (i + 0.5) * u, y0 + S0 / 2, u * 0.32, 2.4); }
+    else {
+      for (let i = 0; i < 100; i++) { const cl = Math.floor(i / 10), row = i % 10; s += `<rect x="${f2(gx + cl * u)}" y="${f2(y0 + row * u)}" width="${f2(u)}" height="${f2(u)}" fill="${col(i)}" stroke="#8a7a90" stroke-width=".8"/>`; if (i >= k - xg && i < k) cross(gx + (cl + 0.5) * u, y0 + (row + 0.5) * u, u * 0.3, 1.5); }
+      for (let i = 1; i < 10; i++) s += `<path d="M${f2(gx + i * u)} ${y0}V${y0 + S0}" stroke="${INK}" stroke-width="1.3"/>`;
+    }
+    s += crosses;
+    s += `<rect x="${gx}" y="${y0}" width="${S0}" height="${S0}" fill="none" ${S2}/>`;
+    if (labs) s += txt(gx + S0 / 2, y0 + S0 + 25, labs[g], 20);
+  });
+  const part = n === 10 ? "10 equal strips" : "100 equal small squares";
+  const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded${k2?.[g] ? ` and ${k2[g]} more in orange` : ""}${x?.[g] ? ` (${x[g]} of them crossed out)` : ""}`).join("; ")}.`;
+  return svg(W, H, label, s);
+}
+/** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);
+ * the numbers in `labs` written under their ticks (the two ends when left out), letters over ticks (`pts`), a red dot
+ * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. */
+export type DLine = { a: number; b: number; by: number; labs?: number[]; pts?: [number, string][]; dot?: number; ask?: number };
+export function dline(p: DLine): string {
+  const T = (p.b - p.a) / p.by, u = Math.max(16, Math.min(40, 320 / T)), x0 = 30, W = x0 * 2 + T * u, top = p.pts?.length ? 34 : 16, y = top + 14, H = y + 56;
+  const X = (v: number) => x0 + ((v - p.a) / p.by) * u, labs = p.labs ?? [p.a, p.b];
+  let s = card(W, H) + `<path d="M10 ${y}H${W - 10}M18 ${y - 6}l-8 6l8 6M${W - 18} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let i = 0; i <= T; i++) {
+    const v = p.a + i * p.by, h = v % 100 === 0 ? 11 : v % 10 === 0 && p.by < 10 ? 9 : 7;
+    s += `<path d="M${f2(X(v))} ${y - h}V${y + h}" stroke="${INK}" stroke-width="${h > 9 ? 2.4 : h > 7 ? 2 : 1.5}"/>`;
+    if (v === p.ask) s += ask(X(v), y + 30);
+    else if (labs.includes(v)) s += txt(X(v), y + 40, decText(v), 21);
+  }
+  for (const [v, l] of p.pts ?? []) s += `<circle cx="${f2(X(v))}" cy="${y}" r="6" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(v), y - 15, l, 21, "#3d6db3");
+  if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="8" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
+  const label = `A number line from ${decText(p.a)} to ${decText(p.b)} with a tick every ${decText(p.by)}, ${labs.filter((v) => v !== p.ask).map(decText).join(", ")} written${p.dot !== undefined ? `, a dot at ${decText(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([v, l]) => `${l} at ${decText(v)}`).join(", ")}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
   return svg(W, H, label, s);
 }

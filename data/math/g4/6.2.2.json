@@ -1,0 +1,177 @@
+{
+  "id": "g4-6.2.2",
+  "number": "6.2.2",
+  "name": "Divide larger numbers by 1-digit numbers: comparison word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide to compare",
+      "text": "If one amount is some times as many as another, the other amount is smaller: divide. Divide place by place and check with multiplication. If a place cannot be shared, write 0 in the quotient to hold that place. Write an equation with n for the number you want to find. To find both amounts together, find the smaller one first, then add."
+    },
+    {
+      "heading": "Example",
+      "text": "A mall has 9,999 visitors, 9 times as many as a shop: 9,999 ÷ 9 = 1,111, because 1,111 × 9 = 9,999."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam read 588 pages this year. That is 6 times as many pages as Mei read. How many pages did Mei read?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "97",
+              "text": "That is 1 too little. Sam read 6 times as many, so Mei read 588 ÷ 6 = 98. Check: 98 × 6 = 588."
+            },
+            {
+              "option": "3,528",
+              "text": "Mei read fewer pages: divide. Sam read 6 times as many, so Mei read 588 ÷ 6 = 98. Check: 98 × 6 = 588."
+            },
+            {
+              "option": "582",
+              "text": "That takes away 6; divide by 6. Sam read 6 times as many, so Mei read 588 ÷ 6 = 98. Check: 98 × 6 = 588."
+            }
+          ],
+          "right": "98. Sam read 6 times as many, so Mei read 588 ÷ 6 = 98. Check: 98 × 6 = 588.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A pumpkin patch sold 324 pumpkins in October, 9 times as many as in September. How many did it sell in September?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is 1 too little. October is 9 equal boxes and September is 1 box: 324 ÷ 9 = 36."
+            },
+            {
+              "option": "34",
+              "text": "That is 2 too little. October is 9 equal boxes and September is 1 box: 324 ÷ 9 = 36."
+            },
+            {
+              "option": "2,916",
+              "text": "September is 1 box, not 9 more boxes: divide. October is 9 equal boxes and September is 1 box: 324 ÷ 9 = 36."
+            }
+          ],
+          "right": "36. October is 9 equal boxes and September is 1 box: 324 ÷ 9 = 36.",
+          "shuffle": true,
+          "pic": {
+            "kind": "cstrip",
+            "rows": [
+              {
+                "name": "Oct",
+                "segs": [
+                  {
+                    "v": "",
+                    "n": 9
+                  }
+                ],
+                "tot": 324
+              },
+              {
+                "name": "Sep",
+                "segs": [
+                  {
+                    "v": "?"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A science fair has 5,264 visitors this year. That is 7 times as many visitors as last year. Which equation finds n, the number of visitors last year?",
+          "answer": "n = 5,264 ÷ 7",
+          "wrong": [
+            {
+              "option": "n = 5,264 × 7",
+              "text": "Last year had fewer visitors, so do not multiply. This year has 7 times as many, so last year had fewer: divide. n = 5,264 ÷ 7, so n = 752."
+            },
+            {
+              "option": "n = 5,264 − 7",
+              "text": "That takes away 7; \"times as many\" means divide. This year has 7 times as many, so last year had fewer: divide. n = 5,264 ÷ 7, so n = 752."
+            },
+            {
+              "option": "n = 5,264 + 7",
+              "text": "Last year had fewer visitors, so do not add. This year has 7 times as many, so last year had fewer: divide. n = 5,264 ÷ 7, so n = 752."
+            }
+          ],
+          "right": "n = 5,264 ÷ 7. This year has 7 times as many, so last year had fewer: divide. n = 5,264 ÷ 7, so n = 752."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A big toy factory makes 4,975 kites a week. That is 5 times as many kites as a small toy factory makes. How many kites does the small factory make in a week?",
+          "answer": "995",
+          "wrong": [
+            {
+              "option": "985",
+              "text": "That is 10 too little. 4,975 ÷ 5 = 995. Check: 995 × 5 = 4,975."
+            },
+            {
+              "option": "975",
+              "text": "That is 20 too little. 4,975 ÷ 5 = 995. Check: 995 × 5 = 4,975."
+            },
+            {
+              "option": "965",
+              "text": "That is 30 too little. 4,975 ÷ 5 = 995. Check: 995 × 5 = 4,975."
+            }
+          ],
+          "right": "995. 4,975 ÷ 5 = 995. Check: 995 × 5 = 4,975.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A big toy factory makes 3,012 kites a week. That is 6 times as many kites as a small toy factory makes. How many kites does the small factory make in a week?",
+          "answer": "502",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "The 0 in the tens place of the quotient was left out. 3,012 ÷ 6 = 502. Check: 502 × 6 = 3,012."
+            },
+            {
+              "option": "18,072",
+              "text": "The small factory makes fewer kites: divide. 3,012 ÷ 6 = 502. Check: 502 × 6 = 3,012."
+            },
+            {
+              "option": "3,006",
+              "text": "That takes away 6; divide by 6. 3,012 ÷ 6 = 502. Check: 502 × 6 = 3,012."
+            }
+          ],
+          "right": "502. 3,012 ÷ 6 = 502. Check: 502 × 6 = 3,012.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bookstore sells 1,655 books in December. That is 5 times as many books as it sells in June. How many books does it sell in December and June together?",
+          "answer": "1,986",
+          "wrong": [
+            {
+              "option": "331",
+              "text": "331 is June only; add December. June: 1,655 ÷ 5 = 331. Together: 1,655 + 331 = 1,986."
+            },
+            {
+              "option": "1,996",
+              "text": "That is 10 too much. June: 1,655 ÷ 5 = 331. Together: 1,655 + 331 = 1,986."
+            },
+            {
+              "option": "2,006",
+              "text": "That is 20 too much. June: 1,655 ÷ 5 = 331. Together: 1,655 + 331 = 1,986."
+            }
+          ],
+          "right": "1,986. June: 1,655 ÷ 5 = 331. Together: 1,655 + 331 = 1,986.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

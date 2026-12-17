@@ -1,0 +1,338 @@
+{
+  "id": "g4-14.4.1",
+  "number": "14.4.1",
+  "name": "Extend growing shape patterns",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Growing patterns",
+      "text": "A growing pattern adds the same number of squares at each step. Find how many squares each step adds, and how many are always there. Then Step 50 has 50 times the step plus the squares that are always there: no need to draw it. Step 50 is not 50 copies of Step 1. To find which step has a number of squares, take away the ones always there, then divide by what each step adds."
+    },
+    {
+      "heading": "Example",
+      "text": "A pattern of 7, 12, 17 adds 5 each step and always has 2 more: Step 100 has 5 times 100 plus 2 squares."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The pattern grows the same way each step. How many squares will Step 4 have?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is Step 3. Each step adds 3 squares: Step 4 has 3 × 4 = 12 squares."
+            },
+            {
+              "option": "10",
+              "text": "Each step adds 3, not 1. Each step adds 3 squares: Step 4 has 3 × 4 = 12 squares."
+            },
+            {
+              "option": "15",
+              "text": "That is Step 5. Each step adds 3 squares: Step 4 has 3 × 4 = 12 squares."
+            }
+          ],
+          "right": "12. Each step adds 3 squares: Step 4 has 3 × 4 = 12 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#",
+                  "#",
+                  "#"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "##"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many more squares does Step 8 have than Step 5?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "From Step 5 to Step 8 is 3 steps, not 4. Each step adds 4: Step 1 has 8, Step 2 has 12, Step 3 has 16. From Step 5 to Step 8 is 3 steps: 3 × 4 = 12."
+            },
+            {
+              "option": "36",
+              "text": "That is all the squares of Step 8. Each step adds 4: Step 1 has 8, Step 2 has 12, Step 3 has 16. From Step 5 to Step 8 is 3 steps: 3 × 4 = 12."
+            },
+            {
+              "option": "20",
+              "text": "That is 8 too much. Each step adds 4: Step 1 has 8, Step 2 has 12, Step 3 has 16. From Step 5 to Step 8 is 3 steps: 3 × 4 = 12."
+            }
+          ],
+          "right": "12. Each step adds 4: Step 1 has 8, Step 2 has 12, Step 3 has 16. From Step 5 to Step 8 is 3 steps: 3 × 4 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###",
+                  "#.#",
+                  "###"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "####",
+                  "#..#",
+                  "#..#",
+                  "####"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "#####",
+                  "#...#",
+                  "#...#",
+                  "#...#",
+                  "#####"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The pattern grows the same way each step. How many squares will Step 15 have?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "That is Step 14. Each step adds 3 squares: Step 15 has 3 × 15 = 45 squares."
+            },
+            {
+              "option": "10",
+              "text": "Each step adds 3, not 1. Each step adds 3 squares: Step 15 has 3 × 15 = 45 squares."
+            },
+            {
+              "option": "39",
+              "text": "That is 6 too little. Each step adds 3 squares: Step 15 has 3 × 15 = 45 squares."
+            }
+          ],
+          "right": "45. Each step adds 3 squares: Step 15 has 3 × 15 = 45 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#",
+                  "#",
+                  "#"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "##"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The pattern grows the same way each step. How many squares will Step 10 have?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is Step 9. Each step adds 4 squares, and 4 more are always there: Step 10 has 4 × 10 + 4 = 44 squares."
+            },
+            {
+              "option": "17",
+              "text": "Each step adds 4, not 1. Each step adds 4 squares, and 4 more are always there: Step 10 has 4 × 10 + 4 = 44 squares."
+            },
+            {
+              "option": "80",
+              "text": "Step 10 is not 10 copies of Step 1. Each step adds 4 squares, and 4 more are always there: Step 10 has 4 × 10 + 4 = 44 squares."
+            }
+          ],
+          "right": "44. Each step adds 4 squares, and 4 more are always there: Step 10 has 4 × 10 + 4 = 44 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###",
+                  "#.#",
+                  "###"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "####",
+                  "#..#",
+                  "#..#",
+                  "####"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "#####",
+                  "#...#",
+                  "#...#",
+                  "#...#",
+                  "#####"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern grows the same way each step. Which step will have 128 squares?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "Take away the 4 squares that are always there first. Take away the 4 that are always there, then divide by 4: (128 − 4) ÷ 4 = 31."
+            },
+            {
+              "option": "30",
+              "text": "Step 30 has 124 squares. Take away the 4 that are always there, then divide by 4: (128 − 4) ÷ 4 = 31."
+            },
+            {
+              "option": "124",
+              "text": "That is how many squares the steps add. Take away the 4 that are always there, then divide by 4: (128 − 4) ÷ 4 = 31."
+            }
+          ],
+          "right": "31. Take away the 4 that are always there, then divide by 4: (128 − 4) ÷ 4 = 31.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "###",
+                  "#.#",
+                  "###"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "####",
+                  "#..#",
+                  "#..#",
+                  "####"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "#####",
+                  "#...#",
+                  "#...#",
+                  "#...#",
+                  "#####"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern grows the same way each step. How many squares will Step 55 have?",
+          "answer": "165",
+          "wrong": [
+            {
+              "option": "162",
+              "text": "That is Step 54. Each step adds 3 squares: Step 55 has 3 × 55 = 165 squares."
+            },
+            {
+              "option": "10",
+              "text": "Each step adds 3, not 1. Each step adds 3 squares: Step 55 has 3 × 55 = 165 squares."
+            },
+            {
+              "option": "159",
+              "text": "That is 6 too little. Each step adds 3 squares: Step 55 has 3 × 55 = 165 squares."
+            }
+          ],
+          "right": "165. Each step adds 3 squares: Step 55 has 3 × 55 = 165 squares.",
+          "shuffle": true,
+          "pic": {
+            "kind": "figs",
+            "figs": [
+              {
+                "cells": [
+                  "#",
+                  "#",
+                  "#"
+                ],
+                "name": "Step 1"
+              },
+              {
+                "cells": [
+                  "##",
+                  "##",
+                  "##"
+                ],
+                "name": "Step 2"
+              },
+              {
+                "cells": [
+                  "###",
+                  "###",
+                  "###"
+                ],
+                "name": "Step 3"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

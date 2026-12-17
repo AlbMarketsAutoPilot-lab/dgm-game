@@ -1,0 +1,155 @@
+{
+  "id": "g4-4.2.1",
+  "number": "4.2.1",
+  "name": "Multiply a two-digit number by a multiple of ten",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A two-digit number times tens",
+      "text": "A multiple of ten is a number of tens: sixty is 6 tens. So a two-digit number times sixty is that number times 6, made ten times as much. Multiply by the one-digit number first (regroup if you need), then write one zero. The product is that many tens. To find a missing factor, think of the tens. To compare two products, find both and subtract. Do not lose the zero, and multiply both the tens and the ones."
+    },
+    {
+      "heading": "Example",
+      "text": "93 × 70: 93 × 7 = 651, so 93 × 70 = 6,510, which is 651 tens."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To find 23 × 60, first find 23 × 6 = 138. What is 23 × 60?",
+          "answer": "1,380",
+          "wrong": [
+            {
+              "option": "138",
+              "text": "That is 23 × 6; 60 is ten times as much. 23 × 6 = 138, and 60 is ten times 6, so 23 × 60 is ten times as much: 1,380."
+            },
+            {
+              "option": "1,200",
+              "text": "That is only 20 × 60. 23 × 6 = 138, and 60 is ten times 6, so 23 × 60 is ten times as much: 1,380."
+            },
+            {
+              "option": "13,800",
+              "text": "That is one zero too many. 23 × 6 = 138, and 60 is ten times 6, so 23 × 60 is ten times as much: 1,380."
+            }
+          ],
+          "right": "1,380. 23 × 6 = 138, and 60 is ten times 6, so 23 × 60 is ten times as much: 1,380.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "97 × 90 is 97 × 9 tens. How many tens is that?",
+          "answer": "873",
+          "wrong": [
+            {
+              "option": "106",
+              "text": "That adds 97 and 9. 97 × 9 tens is 873 tens, because 97 × 9 = 873: 97 × 90 = 8,730."
+            },
+            {
+              "option": "817",
+              "text": "The 7 ones must be multiplied by 9 too. 97 × 9 tens is 873 tens, because 97 × 9 = 873: 97 × 90 = 8,730."
+            },
+            {
+              "option": "872",
+              "text": "That is 1 too little. 97 × 9 tens is 873 tens, because 97 × 9 = 873: 97 × 90 = 8,730."
+            }
+          ],
+          "right": "873. 97 × 9 tens is 873 tens, because 97 × 9 = 873: 97 × 90 = 8,730.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ × 70 = 3,080. What number goes in the blank?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "440",
+              "text": "440 × 70 is 30,800. 3,080 is 308 tens and 70 is 7 tens: ___ × 7 = 308, and 44 × 7 = 308, so the blank is 44."
+            },
+            {
+              "option": "308",
+              "text": "308 tens is the product; the blank is a factor. 3,080 is 308 tens and 70 is 7 tens: ___ × 7 = 308, and 44 × 7 = 308, so the blank is 44."
+            },
+            {
+              "option": "45",
+              "text": "That is 1 too much. 3,080 is 308 tens and 70 is 7 tens: ___ × 7 = 308, and 44 × 7 = 308, so the blank is 44."
+            }
+          ],
+          "right": "44. 3,080 is 308 tens and 70 is 7 tens: ___ × 7 = 308, and 44 × 7 = 308, so the blank is 44.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai found 77 × 50 = 385. What is the right product?",
+          "answer": "3,850",
+          "wrong": [
+            {
+              "option": "385",
+              "text": "That is Kai's answer: the zero of the tens was lost. 77 × 5 = 385, and 50 is ten times 5, so 77 × 50 is ten times as much: 3,850."
+            },
+            {
+              "option": "3,500",
+              "text": "That is only 70 × 50. 77 × 5 = 385, and 50 is ten times 5, so 77 × 50 is ten times as much: 3,850."
+            },
+            {
+              "option": "38,500",
+              "text": "That is one zero too many. 77 × 5 = 385, and 50 is ten times 5, so 77 × 50 is ten times as much: 3,850."
+            }
+          ],
+          "right": "3,850. 77 × 5 = 385, and 50 is ten times 5, so 77 × 50 is ten times as much: 3,850.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is 83 × 50 than 38 × 70?",
+          "answer": "1,490",
+          "wrong": [
+            {
+              "option": "149",
+              "text": "A zero was lost: both products are tens. 83 × 50 = 4,150 and 38 × 70 = 2,660; 4,150 − 2,660 = 1,490."
+            },
+            {
+              "option": "6,810",
+              "text": "That adds the products; subtract. 83 × 50 = 4,150 and 38 × 70 = 2,660; 4,150 − 2,660 = 1,490."
+            },
+            {
+              "option": "4,150",
+              "text": "That is only 83 × 50. 83 × 50 = 4,150 and 38 × 70 = 2,660; 4,150 − 2,660 = 1,490."
+            }
+          ],
+          "right": "1,490. 83 × 50 = 4,150 and 38 × 70 = 2,660; 4,150 − 2,660 = 1,490.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each of 80 buses carries 64 students to a game. How many students ride the buses?",
+          "answer": "5,120",
+          "wrong": [
+            {
+              "option": "5,130",
+              "text": "That is 10 too much. 64 × 8 = 512, and 80 is ten times 8, so 64 × 80 is ten times as much: 5,120."
+            },
+            {
+              "option": "5,140",
+              "text": "That is 20 too much. 64 × 8 = 512, and 80 is ten times 8, so 64 × 80 is ten times as much: 5,120."
+            },
+            {
+              "option": "5,150",
+              "text": "That is 30 too much. 64 × 8 = 512, and 80 is ten times 8, so 64 × 80 is ten times as much: 5,120."
+            }
+          ],
+          "right": "5,120. 64 × 8 = 512, and 80 is ten times 8, so 64 × 80 is ten times as much: 5,120.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

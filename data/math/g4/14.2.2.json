@@ -1,0 +1,264 @@
+{
+  "id": "g4-14.2.2",
+  "number": "14.2.2",
+  "name": "Input/output tables with addition, subtraction, multiplication, and division",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tables with all four operations",
+      "text": "The rule can add, subtract, multiply or divide. Use it from In to Out; to go back from Out to In, do the opposite operation. One column can fit more than one rule: In 6 and Out 18 fit add 12 and also multiply by 3. So test a rule on every column before you choose it. A wrong Out is the one where the rule does not give the number shown."
+    },
+    {
+      "heading": "Example",
+      "text": "In 2,000, Out 6,000 fits add 4,000 and multiply by 3; In 3,000, Out 9,000 shows that only multiply by 3 fits both."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is divide by 9. What number goes where the question mark is in the Out row?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Check the tens. 342 ÷ 9 = 38."
+            },
+            {
+              "option": "37",
+              "text": "That is 1 too little. 342 ÷ 9 = 38."
+            },
+            {
+              "option": "36",
+              "text": "That is 2 too little. 342 ÷ 9 = 38."
+            }
+          ],
+          "right": "38. 342 ÷ 9 = 38.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 9,
+            "ins": [
+              216,
+              441,
+              360,
+              342
+            ],
+            "outs": [
+              24,
+              49,
+              40,
+              38
+            ],
+            "ask": [
+              "out",
+              3
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is subtract 56. What number goes where the question mark is in the In row?",
+          "answer": "516",
+          "wrong": [
+            {
+              "option": "404",
+              "text": "From Out back to In, do the opposite of the rule: +, not −. Undo the rule: 460 + 56 = 516. Check: 516 − 56 = 460."
+            },
+            {
+              "option": "460",
+              "text": "460 is the Out number. Undo the rule: 460 + 56 = 516. Check: 516 − 56 = 460."
+            },
+            {
+              "option": "526",
+              "text": "Check the tens. Undo the rule: 460 + 56 = 516. Check: 516 − 56 = 460."
+            }
+          ],
+          "right": "516. Undo the rule: 460 + 56 = 516. Check: 516 − 56 = 460.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 56,
+            "ins": [
+              490,
+              217,
+              516,
+              492
+            ],
+            "outs": [
+              434,
+              161,
+              460,
+              436
+            ],
+            "ask": [
+              "in",
+              2
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is divide by 5. What number goes where the question mark is in the In row?",
+          "answer": "455",
+          "wrong": [
+            {
+              "option": "91",
+              "text": "91 is the Out number. Undo the rule: 91 × 5 = 455. Check: 455 ÷ 5 = 91."
+            },
+            {
+              "option": "445",
+              "text": "Check the tens. Undo the rule: 91 × 5 = 455. Check: 455 ÷ 5 = 91."
+            },
+            {
+              "option": "465",
+              "text": "Check the tens. Undo the rule: 91 × 5 = 455. Check: 455 ÷ 5 = 91."
+            }
+          ],
+          "right": "455. Undo the rule: 91 × 5 = 455. Check: 455 ÷ 5 = 91.",
+          "shuffle": true,
+          "pic": {
+            "kind": "io",
+            "rule": 5,
+            "ins": [
+              455,
+              500,
+              220,
+              390
+            ],
+            "outs": [
+              91,
+              100,
+              44,
+              78
+            ],
+            "ask": [
+              "in",
+              0
+            ],
+            "op": "÷"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule fits every column of this table?",
+          "answer": "Divide by 2",
+          "wrong": [
+            {
+              "option": "Subtract 34",
+              "text": "It fails for In 60: 60 − 34 = 26, not 30. A rule must fit every column. Divide by 2 works in every column: 60 ÷ 2 = 30."
+            },
+            {
+              "option": "Subtract 30",
+              "text": "It fails for In 68: 68 − 30 = 38, not 34. A rule must fit every column. Divide by 2 works in every column: 60 ÷ 2 = 30."
+            },
+            {
+              "option": "Divide by 3",
+              "text": "It fails for In 60: 60 ÷ 3 = 20, not 30. A rule must fit every column. Divide by 2 works in every column: 60 ÷ 2 = 30."
+            }
+          ],
+          "right": "Divide by 2 works in every column: 60 ÷ 2 = 30.",
+          "pic": {
+            "kind": "io",
+            "ins": [
+              68,
+              60,
+              66,
+              14
+            ],
+            "outs": [
+              34,
+              30,
+              33,
+              7
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule is subtract 308. One Out number is wrong. Which In number has the wrong Out?",
+          "answer": "717",
+          "wrong": [
+            {
+              "option": "465",
+              "text": "465 − 308 = 157: that Out is right."
+            },
+            {
+              "option": "407",
+              "text": "407 − 308 = 99: that Out is right."
+            },
+            {
+              "option": "700",
+              "text": "700 − 308 = 392: that Out is right."
+            }
+          ],
+          "right": "717 − 308 = 409, not 410.",
+          "pic": {
+            "kind": "io",
+            "rule": 308,
+            "ins": [
+              717,
+              465,
+              407,
+              700
+            ],
+            "outs": [
+              410,
+              157,
+              99,
+              392
+            ],
+            "op": "−"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rule fits every column of this table?",
+          "answer": "Divide by 6",
+          "wrong": [
+            {
+              "option": "Subtract 35",
+              "text": "It fails for In 402: 402 − 35 = 367, not 67. A rule must fit every column. Divide by 6 works in every column: 402 ÷ 6 = 67."
+            },
+            {
+              "option": "Subtract 335",
+              "text": "It fails for In 336: 336 − 335 = 1, not 56. A rule must fit every column. Divide by 6 works in every column: 402 ÷ 6 = 67."
+            },
+            {
+              "option": "Divide by 7",
+              "text": "It fails for In 42: 42 ÷ 7 = 6, not 7. A rule must fit every column. Divide by 6 works in every column: 402 ÷ 6 = 67."
+            }
+          ],
+          "right": "Divide by 6 works in every column: 402 ÷ 6 = 67.",
+          "pic": {
+            "kind": "io",
+            "ins": [
+              42,
+              402,
+              48,
+              336
+            ],
+            "outs": [
+              7,
+              67,
+              8,
+              56
+            ],
+            "op": "−"
+          }
+        }
+      ]
+    }
+  ]
+}
