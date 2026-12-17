@@ -1403,9 +1403,11 @@
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
   so they have none. Only future Topics need Metric and US.
-- **The next session:** Grade 5 (Grade 4 is merged; the units conversion is done);
-  `docs/prompts/MathMode_M9_G4.md` holds every working rule and technical note, and a Grade 5 card is written from it
-  when Grade 5 starts.
+- **Grade 5 card and the token rule (owner, 17 Dec 2026).** Generators stay for Grade 5 and later (Claude's
+  recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
+  (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
+  sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
+- **The next session:** Grade 5 Topic 1, from `docs/prompts/MathMode_M9_G5.md`.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
