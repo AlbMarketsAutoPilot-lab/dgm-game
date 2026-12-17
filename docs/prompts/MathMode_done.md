@@ -1269,7 +1269,30 @@
   under the right end of the line so the plot stays narrow) and `of` (weights or lengths). The quiz screen keeps a
   mixed number on one line (`qz-nb`, every grade): "3 1/4" was split across lines at 360x640. Picture questions with a
   list have 6 to 8 values. Seen at 390x844, 360x640 and 844x390.
-- **The next session** (Grade 4 Topic 12, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 12 "Understand and Compare Decimals" (M9, 17 Dec 2026), 17 chapters, 12.1.1 to 12.6.2, none
+  created:** one file, `src/math/g4/t12.ts`; `checkT12` in `test/math-g4.test.ts` works every answer out again from the
+  question's numbers and its picture (decimals in hundredths, money in cents, fractions and sums as values; money stories
+  by their sentences). Grade 3 writes fractions as "k/n" and Grade 4 Topic 8 shows tenths as hundredths; money stopped at
+  whole dollars. Topic 12 is Common Core 4.NF.C.5-7 and 4.MD.A.2: decimals for tenths and hundredths from models (one
+  square a whole, cut into 10 strips or 100 small squares; whole squares, a zero in the tenths place, the part not
+  shaded, which model shows a decimal), fractions and mixed numbers with 10 and 100 written as decimals and back;
+  decimal number lines (tenths, hundredths, lines that do not start at a whole, 20 hundredths across a whole, steps of
+  0.02, 0.05, 0.2 and 0.25, the step itself, halfway, how many hundredths apart); fractions placed on decimal lines
+  (60/100 on a line of tenths); comparing with models, place by place, on lines and with money, written with >, < or =
+  (only one true comparison among four, the greatest digit for a box, order of three, between); adding tenths and
+  hundredths (renamed, past 1 as a mixed number, mixed numbers, a painted-part story as a decimal) and which expression
+  has a sum (tenths added as hundredths, one tenth off, the blank in either place); money stories that add and subtract,
+  change, price or amount paid (bills of $5, $10, $20, $100, two bills), price lists (`table` with `money`: prices in
+  cents written $4.05), multi-step money problems. Money is the only unit (dollars and cents), so no chapter has a
+  Metric and US version. Wrong answers are the slips: tenths read as hundredths, the zero left out, the part not shaded,
+  a tick off, counted from the other end, 0.7 taken as less than 0.62, the bottom numbers added, the regrouped dollar
+  forgotten, the smaller digit taken from the larger, a step left out. Introductions write "plus" and "minus" in words
+  and no decimal, fraction or price of a chapter's introduction may be one of its answers. New pictures in
+  `src/render/art-frac.ts`: `dgrid` (decimal models, `labs` A and B for two models compared) and `dline` (a decimal
+  number line in hundredths: `a`, `b`, `by`, `labs`, `pts`, `dot`, `ask`; ticks of wholes and tenths taller, at most
+  20 spaces, kept narrow so its numbers stay readable on a phone). Answers to "who has more" read "Lea, $0.23" so they
+  stay on one line at 360x640. Seen at 390x844, 360x640 and 844x390.
+- **The next session** (Grade 4 Topic 13, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

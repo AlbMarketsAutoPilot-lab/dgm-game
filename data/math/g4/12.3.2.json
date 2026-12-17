@@ -1,0 +1,150 @@
+{
+  "id": "g4-12.3.2",
+  "number": "12.3.2",
+  "name": "Compare decimal numbers",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare decimals",
+      "text": "Compare place by place, from the left: first the wholes, then the tenths, then the hundredths. 0.9 and 0.89: the tenths are 9 and 8, so 0.9 > 0.89. A longer decimal is not always greater. To order a list, compare two at a time. To find the greatest digit for a box, try the digits from 9 down until the comparison is true. Compare only decimals of the same whole."
+    },
+    {
+      "heading": "Example",
+      "text": "11.1 > 11.09, because 1 tenth is more than 0 tenths."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "2.15 < 2.3",
+          "wrong": [
+            {
+              "option": "2.15 > 2.3",
+              "text": "The sign points the wrong way. Compare place by place: the wholes are the same, then the tenths: 2.15 < 2.3."
+            },
+            {
+              "option": "2.3 < 2.15",
+              "text": "That swaps the numbers but keeps the sign. Compare place by place: the wholes are the same, then the tenths: 2.15 < 2.3."
+            },
+            {
+              "option": "2.15 = 2.3",
+              "text": "The two decimals are not equal. Compare place by place: the wholes are the same, then the tenths: 2.15 < 2.3."
+            }
+          ],
+          "right": "2.15 < 2.3. Compare place by place: the wholes are the same, then the tenths: 2.15 < 2.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is the greatest: 0.05, 0.2, 0.25, 0.3?",
+          "answer": "0.3",
+          "wrong": [
+            {
+              "option": "0.25",
+              "text": "0.25 is 25 hundredths, less than 0.3, which is 30 hundredths. Compare the tenths first: 3 tenths is the most."
+            },
+            {
+              "option": "0.05",
+              "text": "0.05 is 5 hundredths, less than 0.3, which is 30 hundredths. Compare the tenths first: 3 tenths is the most."
+            },
+            {
+              "option": "0.2",
+              "text": "0.2 is 20 hundredths, less than 0.3, which is 30 hundredths. Compare the tenths first: 3 tenths is the most."
+            }
+          ],
+          "right": "0.3. Compare the tenths first: 3 tenths is the most."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is less than 8.4?",
+          "answer": "8.36",
+          "wrong": [
+            {
+              "option": "8.41",
+              "text": "8.4 has 4 tenths, the same as it, and then more hundredths. 8.36 has fewer tenths than 8.4: 8.36 < 8.4."
+            },
+            {
+              "option": "8.5",
+              "text": "It has more tenths than 8.4. 8.36 has fewer tenths than 8.4: 8.36 < 8.4."
+            },
+            {
+              "option": "9",
+              "text": "It has more wholes than 8.4. 8.36 has fewer tenths than 8.4: 8.36 < 8.4."
+            }
+          ],
+          "right": "8.36. 8.36 has fewer tenths than 8.4: 8.36 < 8.4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "3.11, 3.22, 3.3",
+          "wrong": [
+            {
+              "option": "3.3, 3.11, 3.22",
+              "text": "That orders the digits after the point as whole numbers; compare the tenths first. Compare place by place: 3.11, 3.22, 3.3."
+            },
+            {
+              "option": "3.3, 3.22, 3.11",
+              "text": "That is from greatest to least. Compare place by place: 3.11, 3.22, 3.3."
+            },
+            {
+              "option": "3.11, 3.3, 3.22",
+              "text": "The last two are swapped. Compare place by place: 3.11, 3.22, 3.3."
+            }
+          ],
+          "right": "3.11, 3.22, 3.3. Compare place by place: 3.11, 3.22, 3.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7.□1 < 7.36. What is the greatest digit that can go in the box?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "A greater digit still works: 7.31 < 7.36. Try the digits from 9 down: 7.31 < 7.36 is the first true one."
+            },
+            {
+              "option": "4",
+              "text": "7.41 is not less than 7.36. Try the digits from 9 down: 7.31 < 7.36 is the first true one."
+            },
+            {
+              "option": "5",
+              "text": "7.51 is not less than 7.36. Try the digits from 9 down: 7.31 < 7.36 is the first true one."
+            }
+          ],
+          "right": "3. Try the digits from 9 down: 7.31 < 7.36 is the first true one.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is the least: 5.7, 5.67, 5.76, 5.07?",
+          "answer": "5.07",
+          "wrong": [
+            {
+              "option": "5.7",
+              "text": "5.7 is greater than 5.07: compare the tenths, then the hundredths. 5.07 has the fewest tenths and hundredths."
+            },
+            {
+              "option": "5.76",
+              "text": "5.76 is greater than 5.07: compare the tenths, then the hundredths. 5.07 has the fewest tenths and hundredths."
+            },
+            {
+              "option": "5.67",
+              "text": "5.67 is greater than 5.07: compare the tenths, then the hundredths. 5.07 has the fewest tenths and hundredths."
+            }
+          ],
+          "right": "5.07. 5.07 has the fewest tenths and hundredths."
+        }
+      ]
+    }
+  ]
+}

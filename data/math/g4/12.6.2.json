@@ -1,0 +1,149 @@
+{
+  "id": "g4-12.6.2",
+  "number": "12.6.2",
+  "name": "Multi-step word problems with money: addition and subtraction only",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multi-step money problems",
+      "text": "Read the whole story and plan the steps. First find what you need to know before you can answer: the cost of all the items, the money someone has after earning, the total spent by each person. Then use it in the next step: subtract to find change, what is left or how much more is needed; add to find a total. Check that every amount in the story was used once."
+    },
+    {
+      "heading": "Example",
+      "text": "$99.00 earned plus $1.00 found make $100.00."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana buys a game for $8.76 and a toy car for $3.74. Ana pays with a $20 bill. How much change does Ana get?",
+          "answer": "$7.50",
+          "wrong": [
+            {
+              "option": "$12.50",
+              "text": "That is what the two items cost; take it from $20.00. The items cost $8.76 + $3.74 = $12.50, and $20.00 − $12.50 = $7.50."
+            },
+            {
+              "option": "$11.24",
+              "text": "That leaves out the toy car. The items cost $8.76 + $3.74 = $12.50, and $20.00 − $12.50 = $7.50."
+            },
+            {
+              "option": "$8.50",
+              "text": "That is one dollar too much. The items cost $8.76 + $3.74 = $12.50, and $20.00 − $12.50 = $7.50."
+            }
+          ],
+          "right": "$7.50. The items cost $8.76 + $3.74 = $12.50, and $20.00 − $12.50 = $7.50."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has $10.15. Lea earns $9.85 and then spends $6.68. How much money does Lea have now?",
+          "answer": "$13.32",
+          "wrong": [
+            {
+              "option": "$20.00",
+              "text": "That leaves out the $6.68 spent. $10.15 + $9.85 = $20.00, and $20.00 − $6.68 = $13.32."
+            },
+            {
+              "option": "$3.47",
+              "text": "That leaves out the $9.85 earned. $10.15 + $9.85 = $20.00, and $20.00 − $6.68 = $13.32."
+            },
+            {
+              "option": "$26.68",
+              "text": "That adds what was spent; take it away. $10.15 + $9.85 = $20.00, and $20.00 − $6.68 = $13.32."
+            }
+          ],
+          "right": "$13.32. $10.15 + $9.85 = $20.00, and $20.00 − $6.68 = $13.32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao wants a telescope that costs $66.75. Tao has $33.76 and gets $9.43 more. How much more money does Tao need?",
+          "answer": "$23.56",
+          "wrong": [
+            {
+              "option": "$32.99",
+              "text": "That leaves out the $9.43 Tao gets. Tao has $33.76 + $9.43 = $43.19, and $66.75 − $43.19 = $23.56."
+            },
+            {
+              "option": "$43.19",
+              "text": "That is what Tao has now. Tao has $33.76 + $9.43 = $43.19, and $66.75 − $43.19 = $23.56."
+            },
+            {
+              "option": "$24.56",
+              "text": "That is one dollar too much. Tao has $33.76 + $9.43 = $43.19, and $66.75 − $43.19 = $23.56."
+            }
+          ],
+          "right": "$23.56. Tao has $33.76 + $9.43 = $43.19, and $66.75 − $43.19 = $23.56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei buys a pen for $3.64 and a cap for $4.63. Sam buys a mug for $3.56. How much more does Mei spend than Sam?",
+          "answer": "$4.71",
+          "wrong": [
+            {
+              "option": "$8.27",
+              "text": "That is what Mei spends; take away what Sam spends. Mei spends $3.64 + $4.63 = $8.27, and $8.27 − $3.56 = $4.71."
+            },
+            {
+              "option": "$0.08",
+              "text": "That leaves out the cap. Mei spends $3.64 + $4.63 = $8.27, and $8.27 − $3.56 = $4.71."
+            },
+            {
+              "option": "$11.83",
+              "text": "That adds everything. Mei spends $3.64 + $4.63 = $8.27, and $8.27 − $3.56 = $4.71."
+            }
+          ],
+          "right": "$4.71. Mei spends $3.64 + $4.63 = $8.27, and $8.27 − $3.56 = $4.71."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea buys a kite for $14.18, a mug for $11.66 and a card set for $12.07. Lea pays with a $50 bill. How much change does Lea get?",
+          "answer": "$12.09",
+          "wrong": [
+            {
+              "option": "$37.91",
+              "text": "That is what the items cost; take it from $50.00. The items cost $37.91, and $50.00 − $37.91 = $12.09."
+            },
+            {
+              "option": "$24.16",
+              "text": "That leaves out the card set. The items cost $37.91, and $50.00 − $37.91 = $12.09."
+            },
+            {
+              "option": "$13.09",
+              "text": "That is one dollar too much. The items cost $37.91, and $50.00 − $37.91 = $12.09."
+            }
+          ],
+          "right": "$12.09. The items cost $37.91, and $50.00 − $37.91 = $12.09."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao had $27.28. Tao bought a jump rope for $8.27 and gave Mei $2.55. Then Tao found $4.53. How much money does Tao have now?",
+          "answer": "$20.99",
+          "wrong": [
+            {
+              "option": "$16.46",
+              "text": "That leaves out the $4.53 Tao found. $27.28 − $8.27 − $2.55 = $16.46, and $16.46 + $4.53 = $20.99."
+            },
+            {
+              "option": "$23.54",
+              "text": "That leaves out the $2.55 given to Mei. $27.28 − $8.27 − $2.55 = $16.46, and $16.46 + $4.53 = $20.99."
+            },
+            {
+              "option": "$11.93",
+              "text": "That takes away the $4.53 found; add it. $27.28 − $8.27 − $2.55 = $16.46, and $16.46 + $4.53 = $20.99."
+            }
+          ],
+          "right": "$20.99. $27.28 − $8.27 − $2.55 = $16.46, and $16.46 + $4.53 = $20.99."
+        }
+      ]
+    }
+  ]
+}

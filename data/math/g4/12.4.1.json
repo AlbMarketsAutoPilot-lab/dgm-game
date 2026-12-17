@@ -1,0 +1,150 @@
+{
+  "id": "g4-12.4.1",
+  "number": "12.4.1",
+  "name": "Add fractions: denominators 10 and 100",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add tenths and hundredths",
+      "text": "To add tenths and hundredths, make the bottom numbers the same first. Rename the tenths: multiply the top and the bottom by 10, so 9/10 = 90/100. Then add the tops and keep 100 on the bottom: 9/10 plus 1/100 is 90/100 plus 1/100, which is 91/100. Never add the bottom numbers. When the sum is 100/100 or more, take out 1 whole. For mixed numbers, add the wholes, then the fractions."
+    },
+    {
+      "heading": "Example",
+      "text": "1 9/10 plus 1 1/100 is 2 91/100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 4/10 + 46/100?",
+          "answer": "86/100",
+          "wrong": [
+            {
+              "option": "50/110",
+              "text": "That adds the bottom numbers too; rename the tenths as hundredths first. 4/10 = 40/100, and 40 plus 46 is 86: 86/100."
+            },
+            {
+              "option": "50/100",
+              "text": "That adds 4 tenths as if they were 4 hundredths: 4/10 = 40/100. 4/10 = 40/100, and 40 plus 46 is 86: 86/100."
+            },
+            {
+              "option": "50/10",
+              "text": "That makes the answer tenths; the sum is in hundredths. 4/10 = 40/100, and 40 plus 46 is 86: 86/100."
+            }
+          ],
+          "right": "86/100. 4/10 = 40/100, and 40 plus 46 is 86: 86/100."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7/10 = ___/100. What number goes in the blank?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That keeps 7; each tenth is 10 hundredths. Multiply the top and the bottom by 10: 7/10 = 70/100."
+            },
+            {
+              "option": "17",
+              "text": "That adds 10; multiply by 10. Multiply the top and the bottom by 10: 7/10 = 70/100."
+            },
+            {
+              "option": "97",
+              "text": "That adds 90 to the top; multiply the top and the bottom by 10. Multiply the top and the bottom by 10: 7/10 = 70/100."
+            }
+          ],
+          "right": "70. Multiply the top and the bottom by 10: 7/10 = 70/100.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 6/10 + 58/100? Write it as a mixed number.",
+          "answer": "1 18/100",
+          "wrong": [
+            {
+              "option": "2 18/100",
+              "text": "That is one whole too many. 6/10 = 60/100, and 60 plus 58 is 118 hundredths: 118/100 = 1 18/100."
+            },
+            {
+              "option": "1 18/10",
+              "text": "The part after the whole is in hundredths. 6/10 = 60/100, and 60 plus 58 is 118 hundredths: 118/100 = 1 18/100."
+            },
+            {
+              "option": "1 28/100",
+              "text": "That is one tenth too many. 6/10 = 60/100, and 60 plus 58 is 118 hundredths: 118/100 = 1 18/100."
+            }
+          ],
+          "right": "1 18/100. 6/10 = 60/100, and 60 plus 58 is 118 hundredths: 118/100 = 1 18/100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 28/100 + 3/10?",
+          "answer": "58/100",
+          "wrong": [
+            {
+              "option": "31/110",
+              "text": "That adds the bottom numbers too; rename the tenths as hundredths first. 3/10 = 30/100, and 28 plus 30 is 58: 58/100."
+            },
+            {
+              "option": "31/100",
+              "text": "That adds 3 tenths as if they were 3 hundredths: 3/10 = 30/100. 3/10 = 30/100, and 28 plus 30 is 58: 58/100."
+            },
+            {
+              "option": "31/10",
+              "text": "That makes the answer tenths; the sum is in hundredths. 3/10 = 30/100, and 28 plus 30 is 58: 58/100."
+            }
+          ],
+          "right": "58/100. 3/10 = 30/100, and 28 plus 30 is 58: 58/100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 6 7/10 + 5 17/100?",
+          "answer": "11 87/100",
+          "wrong": [
+            {
+              "option": "11 24/100",
+              "text": "That adds 7 tenths as 7 hundredths. Add the wholes: 6 plus 5 is 11. Then 7/10 = 70/100, and 70 plus 17 is 87: 11 87/100."
+            },
+            {
+              "option": "11 24/110",
+              "text": "That adds the bottom numbers too. Add the wholes: 6 plus 5 is 11. Then 7/10 = 70/100, and 70 plus 17 is 87: 11 87/100."
+            },
+            {
+              "option": "12 87/100",
+              "text": "That is one whole too many. Add the wholes: 6 plus 5 is 11. Then 7/10 = 70/100, and 70 plus 17 is 87: 11 87/100."
+            }
+          ],
+          "right": "11 87/100. Add the wholes: 6 plus 5 is 11. Then 7/10 = 70/100, and 70 plus 17 is 87: 11 87/100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana painted 4/10 of a banner. Mei painted 56/100 of the same banner. What part of the banner did they paint in all? Write it as a decimal.",
+          "answer": "0.96",
+          "wrong": [
+            {
+              "option": "0.6",
+              "text": "That adds 4 tenths as 4 hundredths. 4/10 = 40/100, and 40 plus 56 is 96: 96/100, which is 0.96."
+            },
+            {
+              "option": "0.04",
+              "text": "That is the part not painted. 4/10 = 40/100, and 40 plus 56 is 96: 96/100, which is 0.96."
+            },
+            {
+              "option": "1.06",
+              "text": "That is one tenth too many. 4/10 = 40/100, and 40 plus 56 is 96: 96/100, which is 0.96."
+            }
+          ],
+          "right": "0.96. 4/10 = 40/100, and 40 plus 56 is 96: 96/100, which is 0.96."
+        }
+      ]
+    }
+  ]
+}

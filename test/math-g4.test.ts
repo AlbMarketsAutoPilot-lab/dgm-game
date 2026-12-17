@@ -1286,6 +1286,125 @@ function checkT11(q: Question): boolean | null {
 }
 const sum11 = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
+// ---- Topic 12: decimals (read in hundredths), fractions with 10 and 100, money (read in cents) ----
+/** "2.35", "$2.35", "$10", "7", "3/10", "2 45/100", "3/10 + 45/100" → its value as a number */
+const v12 = (s: string): number => {
+  if (s.includes(" + ")) return s.split(" + ").reduce((t, x) => t + v12(x), 0);
+  let m = /^\$(\d+)(?:\.(\d\d))?$/.exec(s);
+  if (m) return +m[1] + +(m[2] ?? 0) / 100;
+  m = /^(\d+)(?:\.(\d?[1-9]))?$/.exec(s);
+  if (m) return +s;
+  m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s);
+  expect(m, `not a number: ${s}`).not.toBeNull();
+  return +(m![1] ?? 0) + +m![2] / +m![3];
+};
+const same12 = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+const h12 = (s: string) => Math.round(v12(s) * 100);
+/** the things bought in Topic 12's money stories */
+const ITEM12 = "pen|notebook|kite|ball|yo-yo|puzzle|cap|book|paint set|lantern|flashlight|game|mug|toy car|jump rope|card set|backpack|lamp|chess set|jacket|tent|telescope|keyboard|guitar";
+function checkT12(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isV = (x: number) => exactlyOne((o) => same12(v12(o), x));
+  const isH = (x: number) => { expect(Number.isInteger(x) && x > 0, `${Q}: ${x}`).toBe(true); return exactlyOne((o) => h12(o) === x && same12(v12(o) * 100, x)); };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const money = () => opts.forEach((o) => expect(/^\$\d+\.\d\d$/.test(o), `${Q}: ${o}`).toBe(true));
+  const grid = () => { expect(p?.kind, Q).toBe("dgrid"); const g = p as Extract<CountPic, { kind: "dgrid" }>; g.ks.forEach((k, i) => { expect(k, Q).toBeGreaterThanOrEqual(0); expect(k, Q).toBeLessThanOrEqual(g.n); if (!g.labs && i < g.ks.length - 1) expect(k, Q).toBe(g.n); }); return g; };
+  const gv = (g: { n: number; ks: number[] }, i?: number) => (i === undefined ? g.ks.reduce((t, k) => t + k, 0) : g.ks[i]) * (100 / g.n);
+  const line = () => { expect(p?.kind, Q).toBe("dline"); const l = p as Extract<CountPic, { kind: "dline" }>; expect((l.b - l.a) % l.by, Q).toBe(0); expect((l.b - l.a) / l.by, Q).toBeLessThanOrEqual(20); const on = (v: number) => v >= l.a && v <= l.b && (v - l.a) % l.by === 0; for (const [v] of l.pts ?? []) expect(on(v), Q).toBe(true); if (l.ask !== undefined) expect(on(l.ask), Q).toBe(true); return l; };
+  const pt = (L: string) => { const l = line(), f = (l.pts ?? []).filter(([, x]) => x === L); expect(f.length, `${Q}: point ${L}`).toBe(1); return f[0][0]; };
+  const letters = () => { const l = line(), ls = (l.pts ?? []).map(([, x]) => x); expect(ls, Q).toEqual(["A", "B", "C", "D"].slice(0, ls.length)); const vs = (l.pts ?? []).map(([v]) => v); expect(vs, Q).toEqual([...vs].sort((a, b) => a - b)); opts.forEach((o) => expect(ls, Q).toContain(o)); return l; };
+  const cmpTrue = (o: string) => { const m = /^(\S+) ([<>=]) (\S+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); const [x, y] = [h12(m![1]), h12(m![3])]; return m![2] === ">" ? x > y : m![2] === "<" ? x < y : x === y; };
+  const sorted = (o: string, up: boolean) => { const v = o.split(", ").map(h12); return v.every((x, i) => i === 0 || (up ? v[i - 1] < x : v[i - 1] > x)); };
+  const between = (x: number, y: number) => exactlyOne((o) => h12(o) > x && h12(o) < y);
+  let m: RegExpExecArray | null;
+  // ---- models ----
+  if (/^(Each square is one whole\. )?What decimal (does the model show|is shown)\?$/.test(Q)) { const g = grid(); if (Q.startsWith("Each")) expect(g.ks.length, Q).toBeGreaterThan(1); return isH(gv(g)); }
+  if (Q === "What fraction does the model show?") { const g = grid(); opts.forEach((o) => expect(o, Q).toMatch(/^\d+\/\d+$/)); return isV(gv(g) / 100); }
+  if (Q === "Which decimal and fraction does the model show?") { const g = grid(), x = gv(g); return exactlyOne((o) => { const [a, b] = o.split(" = "); return h12(a) === x && same12(v12(b) * 100, x); }); }
+  if ((m = /^Which model shows (\S+)\?$/.exec(Q))) { const x = h12(m[1]), pics = q.optionPics as Record<string, CountPic>; return exactlyOne((o) => { const g = pics[o] as Extract<CountPic, { kind: "dgrid" }>; expect(g.kind, Q).toBe("dgrid"); return gv(g) === x; }); }
+  if (Q === "What decimal of the square is NOT shaded?") { const g = grid(); expect(g.ks.length, Q).toBe(1); return isH(100 - gv(g)); }
+  if (Q === "Which fraction with a bottom number of 100 does the model show?") { const g = grid(); opts.forEach((o) => expect(o, Q).toMatch(/^\d+\/100$/)); return isV(gv(g) / 100); }
+  if (/^Model A and model B show two decimals\. (Is \S+ greater or less than \S+\? )?Which comparison is true\?$/.test(Q)) { const g = grid(), vs = [gv(g, 0), gv(g, 1)]; opts.forEach((o) => { const [x, , y] = o.split(" "); expect([h12(x), h12(y)].sort(), `${Q}: ${o}`).toEqual([...vs].sort()); }); return exactlyOne(cmpTrue); }
+  if (Q === "How many more hundredths are shaded in model A than in model B?") { const g = grid(); expect(g.n, Q).toBe(100); return isN(gv(g, 0) - gv(g, 1)); }
+  if (Q === "Which decimal is greater than model A and less than model B?") { const g = grid(); return between(gv(g, 0), gv(g, 1)); }
+  if ((m = /^(\w+) shaded (\S+) of square A\. (\w+) shaded (\S+) of square B, the same size\. Who shaded more, and by how many hundredths\?$/.exec(Q))) {
+    const g = grid(), [x, y] = [h12(m[2]), h12(m[4])]; expect([gv(g, 0), gv(g, 1)], Q).toEqual([x, y]);
+    return exactlyOne((o) => o === `${x > y ? m![1] : m![3]}, by ${Math.abs(x - y)}`);
+  }
+  // ---- writing fractions as decimals and back ----
+  if ((m = /^Write ((?:\d+ )?\d+\/(?:10|100)) as a decimal\.$/.exec(Q))) { opts.forEach((o) => expect(o, Q).toMatch(/^\d+(\.\d?[1-9])?$/)); return isV(v12(m[1])); }
+  if ((m = /^Write (\d+\.\d+) as a mixed number\.$/.exec(Q))) { opts.forEach((o) => expect(o, Q).toMatch(/^\d+ \d+\/\d+$/)); return isV(v12(m[1])); }
+  // ---- number lines ----
+  if (Q === "What decimal does the dot show?") { const l = line(); return isH(l.dot!); }
+  if ((m = /^Which point shows (?!the )(.+)\?$/.exec(Q))) { const l = letters(), x = h12(m[1]); return exactlyOne((o) => pt(o) === x) && !!l; }
+  if ((m = /^What decimal does point ([A-D]) show\?$/.exec(Q))) return isH(pt(m[1]));
+  if (/^(Each tick is the same step\. )?What decimal goes in the box\?$/.test(Q)) { const l = line(); expect(l.ask, Q).toBeDefined(); return isH(l.ask!); }
+  if (Q === "Each tick is the same step. What is the step?") { const l = line(); return isH(l.by); }
+  if ((m = /^How many hundredths are there from (\S+) to (\S+)\?$/.exec(Q))) return isN(h12(m[2]) - h12(m[1]));
+  if (Q === "Point A shows a fraction. Which fraction is it?") { opts.forEach((o) => expect(o, Q).toMatch(/^\d+\/\d+$/)); return isV(pt("A") / 100); }
+  if (Q === "Point A and point B show two decimals. Which comparison is true?") { const vs = [pt("A"), pt("B")]; opts.forEach((o) => { const [x, , y] = o.split(" "); expect([h12(x), h12(y)].sort(), `${Q}: ${o}`).toEqual([...vs].sort()); }); return exactlyOne(cmpTrue); }
+  if ((m = /^Which point shows the (greatest|least) decimal\?$/.exec(Q))) { const l = letters(), vs = (l.pts ?? []).map(([v]) => v), t = m[1] === "greatest" ? Math.max(...vs) : Math.min(...vs); return exactlyOne((o) => pt(o) === t); }
+  if (Q === "Which decimal is greater than point A and less than point B?" || Q === "Point A and point B are next to each other. Which decimal is between them?") { const [a, b] = [pt("A"), pt("B")]; if (Q.startsWith("Point")) expect(b - a, Q).toBe(line().by); return between(a, b); }
+  if (Q === "Which decimal is less than the decimal at point A?") { const a = pt("A"); return exactlyOne((o) => h12(o) < a); }
+  if (Q === "How many hundredths apart are point A and point B?") return isN(Math.abs(pt("B") - pt("A")));
+  if ((m = /^What decimal is halfway between (\S+) and (\S+)\?$/.exec(Q))) return isH((h12(m[1]) + h12(m[2])) / 2);
+  if ((m = /^A number line starts at (\S+) and has a tick every (\S+)\. What decimal is (\d+) ticks to the right of \1\?$/.exec(Q))) return isH(h12(m[1]) + +m[3] * h12(m[2]));
+  // ---- comparing ----
+  if (Q === "Which comparison is true?") return exactlyOne(cmpTrue);
+  if ((m = /^Which (?:decimal|amount) is the greatest: (.+)\?$/.exec(Q)) || (m = /^Which is the least: (.+)\?$/.exec(Q))) {
+    const l = m[1].split(", "), vs = l.map(h12), t = Q.includes("greatest") ? Math.max(...vs) : Math.min(...vs); opts.forEach((o) => expect(l, Q).toContain(o)); expect(new Set(vs).size, Q).toBe(4); return exactlyOne((o) => h12(o) === t);
+  }
+  if ((m = /^Which decimal is less than (\S+)\?$/.exec(Q))) { const t = h12(m[1]); return exactlyOne((o) => h12(o) < t); }
+  if ((m = /^Which list is in order from (least to greatest|greatest to least)\?$/.exec(Q))) { const set = opts[0].split(", ").map(h12).sort().join(); opts.forEach((o) => expect(o.split(", ").map(h12).sort().join(), Q).toBe(set)); return exactlyOne((o) => sorted(o, m![1].startsWith("least"))); }
+  if ((m = /^(\d+)\.□(\d) < (\S+)\. What is the greatest digit that can go in the box\?$/.exec(Q))) { const t = h12(m[3]), ok = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => +m![1] * 100 + 10 * d + +m![2] < t); return isN(Math.max(...ok)); }
+  if ((m = /^Which amount is more than (\$\S+) and less than (\$\S+)\?$/.exec(Q))) { money(); return between(h12(m[1]), h12(m[2])); }
+  if ((m = /^(\w+) has the money in the picture\. (\w+) has (\$\S+)\. Who has more money, and how much more\?$/.exec(Q))) {
+    expect(p?.kind, Q).toBe("cash"); const c = p as Extract<CountPic, { kind: "cash" }>, CV: Record<string, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 };
+    const x = c.bills.reduce((t, b) => t + 100 * b, 0) + (c.coins ?? []).reduce((t, k) => t + CV[k], 0), y = h12(m[3]);
+    return exactlyOne((o) => o === `${x > y ? m![1] : m![2]}, $${(Math.abs(x - y) / 100).toFixed(2)}`);
+  }
+  // ---- adding tenths and hundredths ----
+  if ((m = /^What is (.+?)\?( Write it as a mixed number\.)?$/.exec(Q))) { if (m[2]) opts.forEach((o) => expect(o, Q).toMatch(/^\d+ \d+\/\d+$/)); expect(m[1], Q).toMatch(/^(\d+ )?\d+\/(10|100) \+ (\d+ )?\d+\/(10|100)$/); return isV(v12(m[1])); }
+  if ((m = /^(.+) = (.+)\. What number goes in the blank\?$/.exec(Q))) { const [l, r] = [m[1], m[2]]; expect((l + r).split("___").length, Q).toBe(2); return exactlyOne((o) => isNum(o) && same12(v12(l.replace("___", o)), v12(r.replace("___", o)))); }
+  if ((m = /^(\w+) painted (\d+\/10) of an? (\w+)\. (\w+) painted (\d+\/100) of the same \3\. What part of the \3 did they paint in all\? Write it as a decimal\.$/.exec(Q))) return isV(v12(m[2]) + v12(m[5]));
+  if ((m = /^Which expression has a sum of (.+)\?$/.exec(Q))) { opts.forEach((o) => expect(o, Q).toMatch(/^\d+\/(10|100) \+ \d+\/(10|100)$/)); return isV(v12(m[1])); }
+  // ---- money: the story's amounts in order, worked out by its sentences ----
+  const tab = () => { expect(p?.kind, Q).toBe("table"); const t = p as Extract<CountPic, { kind: "table" }>; expect(t.money, Q).toBe(true); return (it: string) => { const r = t.rows.find(([l]) => l === it); expect(r, `${Q}: ${it}`).toBeDefined(); return r![1]; }; };
+  if (Q === "Use the price list. Which item costs the least?") { const t = tab(), lo = Math.min(...(p as Extract<CountPic, { kind: "table" }>).rows.map(([, v]) => v)); return exactlyOne((o) => t(o.replace(/^the /, "")) === lo); }
+  if ((m = /^Use the price list\. Which two items cost (\$\S+) together\?$/.exec(Q))) { const P = tab(), t = h12(m[1]); return exactlyOne((o) => { const [x, y] = /^the (.+) and the (.+)$/.exec(o)!.slice(1); return P(x) + P(y) === t; }); }
+  money();
+  const a = [...Q.matchAll(/\$\d+(?:\.\d\d)?/g)].map((x) => h12(x[0])), S = Q.replace(/\$\d+(?:\.\d\d)?/g, "$").replace(new RegExp(`\\b(a|A|an|the|The) (${ITEM12})\\b`, "g"), (_, w) => `${w === "an" ? "a" : w} X`).replace(/\b(Mei|Tao|Ana|Sam|Lea|Kai|Leo)\b/g, "N");
+  const T = (cents: number) => isH(cents);
+  const its = (re: RegExp) => re.exec(Q)!.slice(1);
+  const M: [string, () => boolean][] = [
+    ["N buys a X for $ and a X for $. How much does N spend in all?", () => T(a[0] + a[1])],
+    ["N has $. N spends $ on a X. How much money is left?", () => T(a[0] - a[1])],
+    ["A X costs $. A X costs $ more than the X. How much does the X cost?", () => T(a[0] + a[1])],
+    ["N saved $. N saved $. How much more did N save than N?", () => T(a[0] - a[1])],
+    ["N spent $ on a X and a X. The X cost $. How much did the X cost?", () => T(a[0] - a[1])],
+    ["N has $. N buys a X for $. How much money does N have left?", () => T(a[0] - a[1])],
+    ["N buys a X for $ and pays with a $ bill. How much change does N get?", () => T(a[1] - a[0])],
+    ["N pays for a X with a $ bill and gets $ in change. What is the price of the X?", () => T(a[0] - a[1])],
+    ["A X costs $. N pays and gets $ in change. How much did N pay?", () => T(a[0] + a[1])],
+    ["N pays for a X with a $ bill and a $ bill and gets $ back. What is the price of the X?", () => T(a[0] + a[1] - a[2])],
+    ["N buys a X for $ and a X for $. N pays with a $ bill. How much change does N get?", () => T(a[2] - a[0] - a[1])],
+    ["N has $. N earns $ and then spends $. How much money does N have now?", () => T(a[0] + a[1] - a[2])],
+    ["N wants a X that costs $. N has $ and gets $ more. How much more money does N need?", () => T(a[0] - a[1] - a[2])],
+    ["N buys a X for $ and a X for $. N buys a X for $. How much more does N spend than N?", () => T(a[0] + a[1] - a[2])],
+    ["N buys a X for $, a X for $ and a X for $. N pays with a $ bill. How much change does N get?", () => T(a[3] - a[0] - a[1] - a[2])],
+    ["N had $. N bought a X for $ and gave N $. Then N found $. How much money does N have now?", () => T(a[0] - a[1] - a[2] + a[3])],
+    ["N has $. N has $. How much more money does N have?", () => T(a[0] - a[1])],
+    ["Use the price list. How much do a X and a X cost together?", () => { const P = tab(), [x, y] = its(/a (.+) and a (.+) cost together/); return T(P(x) + P(y)); }],
+    ["Use the price list. How much more does a X cost than a X?", () => { const P = tab(), [x, y] = its(/does a (.+) cost than a (.+)\?/); return T(P(x) - P(y)); }],
+    ["Use the price list. N buys a X and pays with a $ bill. How much change does N get?", () => { const P = tab(), [x] = its(/buys a (.+) and pays/); return T(a[0] - P(x)); }],
+    ["Use the price list. N buys a X, a X and a X. How much does N spend?", () => { const P = tab(), [x, y, z] = its(/buys a (.+), a (.+) and a (.+)\. How/); return T(P(x) + P(y) + P(z)); }],
+    ["Use the price list. N has $ and buys a X. How much more money does N need to buy a X too?", () => { const P = tab(), [x, y] = its(/buys a (.+)\. How much more money does \w+ need to buy a (.+) too\?/); expect(a[0], Q).toBeGreaterThan(P(x)); return T(P(x) + P(y) - a[0]); }],
+  ];
+  for (const [t, f] of M) if (S === t) return f();
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -1299,6 +1418,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g4-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g4-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
+  if (id.startsWith("g4-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   return false;
 }
 

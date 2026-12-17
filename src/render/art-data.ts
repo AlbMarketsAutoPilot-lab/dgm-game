@@ -81,9 +81,10 @@ export function bars(labels: string[], vals: number[], max: number, by: number, 
  * each kind with its number under it (tally marks with `marks`); the number of `ask` a red question mark. `comma`
  * (Grade 4): numbers past 999 written with commas, and the kinds down the side (a number like 345,678 needs a wide cell;
  * across, four of them were too small to read on a 360 × 640 phone). */
-export function table(head: [string, string], rows: [string, number][], marks = false, ask_?: number, comma = false): string {
-  const say = (v: number) => (comma ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : v);
-  if (comma) {
+export function table(head: [string, string], rows: [string, number][], marks = false, ask_?: number, comma = false, money = false): string {
+  // money (Grade 4 Topic 12): the values are cents, written as prices ($4.05)
+  const say = (v: number) => (money ? `$${Math.floor(v / 100)}.${String(v % 100).padStart(2, "0")}` : comma ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : v);
+  if (comma || money) {
     const c1 = Math.max(90, Math.max(...[head[0], ...rows.map(([l]) => l)].map((l) => l.length)) * 14 + 26), c2 = Math.max(140, Math.max(...rows.map(([, v]) => String(say(v)).length)) * 16 + 28);
     const rh = 40, x0 = 8, y0 = 8, W = x0 * 2 + c1 + c2, H = y0 * 2 + (rows.length + 1) * rh;
     let t = card(W, H) + `<rect x="${x0}" y="${y0}" width="${c1 + c2}" height="${rh}" rx="5" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>`

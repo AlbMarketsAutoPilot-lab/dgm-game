@@ -122,3 +122,47 @@ export function flplot(q: number, from: number, to: number, xs: number[], miss?:
   const label = `A line plot of ${of} in ${word} from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
   return svg(W, H, label, s);
 }
+
+// ---- Grade 4 Topic 12 "Understand and Compare Decimals" ----
+/** A decimal written from hundredths: 230 → "2.3", 205 → "2.05", 300 → "3", 7 → "0.07". */
+export const decText = (v: number) => { const w = Math.floor(v / 100), r = v % 100; return r ? `${w}.${String(r).padStart(2, "0").replace(/0$/, "")}` : String(w); };
+/** Decimal models (Grade 4 Topic 12): squares of the same size, each one whole, cut into n = 10 equal strips (tenths)
+ * or n = 100 small squares (hundredths, 10 by 10); ks[i] parts of square i shaded, column by column from the left;
+ * `labs`: a word under each square (A, B). */
+export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0): string {
+  const one = ks.length === 1, S0 = one ? 150 : ks.length === 2 ? 132 : 116, gap = 18, x0 = 12, y0 = 12, lab = labs ? 30 : 0, W = x0 * 2 + ks.length * S0 + (ks.length - 1) * gap, H = y0 * 2 + S0 + lab;
+  const fill = SHADE[((c % 4) + 4) % 4][0], u = S0 / 10;
+  let s = card(W, H);
+  ks.forEach((k, g) => {
+    const gx = x0 + g * (S0 + gap);
+    if (n === 10) for (let i = 0; i < 10; i++) s += `<rect x="${f2(gx + i * u)}" y="${y0}" width="${f2(u)}" height="${S0}" fill="${i < k ? fill : "#ffffff"}" stroke="${INK}" stroke-width="1.4"/>`;
+    else {
+      for (let i = 0; i < 100; i++) { const col = Math.floor(i / 10), row = i % 10; s += `<rect x="${f2(gx + col * u)}" y="${f2(y0 + row * u)}" width="${f2(u)}" height="${f2(u)}" fill="${i < k ? fill : "#ffffff"}" stroke="#8a7a90" stroke-width=".8"/>`; }
+      for (let i = 1; i < 10; i++) s += `<path d="M${f2(gx + i * u)} ${y0}V${y0 + S0}" stroke="${INK}" stroke-width="1.3"/>`;
+    }
+    s += `<rect x="${gx}" y="${y0}" width="${S0}" height="${S0}" fill="none" ${S2}/>`;
+    if (labs) s += txt(gx + S0 / 2, y0 + S0 + 25, labs[g], 20);
+  });
+  const part = n === 10 ? "10 equal strips" : "100 equal small squares";
+  const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded`).join("; ")}.`;
+  return svg(W, H, label, s);
+}
+/** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);
+ * the numbers in `labs` written under their ticks (the two ends when left out), letters over ticks (`pts`), a red dot
+ * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. */
+export type DLine = { a: number; b: number; by: number; labs?: number[]; pts?: [number, string][]; dot?: number; ask?: number };
+export function dline(p: DLine): string {
+  const T = (p.b - p.a) / p.by, u = Math.max(16, Math.min(40, 320 / T)), x0 = 30, W = x0 * 2 + T * u, top = p.pts?.length ? 34 : 16, y = top + 14, H = y + 56;
+  const X = (v: number) => x0 + ((v - p.a) / p.by) * u, labs = p.labs ?? [p.a, p.b];
+  let s = card(W, H) + `<path d="M10 ${y}H${W - 10}M18 ${y - 6}l-8 6l8 6M${W - 18} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
+  for (let i = 0; i <= T; i++) {
+    const v = p.a + i * p.by, h = v % 100 === 0 ? 11 : v % 10 === 0 && p.by < 10 ? 9 : 7;
+    s += `<path d="M${f2(X(v))} ${y - h}V${y + h}" stroke="${INK}" stroke-width="${h > 9 ? 2.4 : h > 7 ? 2 : 1.5}"/>`;
+    if (v === p.ask) s += ask(X(v), y + 30);
+    else if (labs.includes(v)) s += txt(X(v), y + 40, decText(v), 21);
+  }
+  for (const [v, l] of p.pts ?? []) s += `<circle cx="${f2(X(v))}" cy="${y}" r="6" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(v), y - 15, l, 21, "#3d6db3");
+  if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="8" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
+  const label = `A number line from ${decText(p.a)} to ${decText(p.b)} with a tick every ${decText(p.by)}, ${labs.filter((v) => v !== p.ask).map(decText).join(", ")} written${p.dot !== undefined ? `, a dot at ${decText(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([v, l]) => `${l} at ${decText(v)}`).join(", ")}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
+  return svg(W, H, label, s);
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g4-12.1.2",
+  "number": "12.1.2",
+  "name": "Convert fractions and mixed numbers to decimals - denominators of 10 and 100",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions as decimals",
+      "text": "The bottom number tells the place. Tenths take one place after the point: 9/10 = 0.9. Hundredths take two places: 83/100 = 0.83, and 8/100 = 0.08, with a 0 in the tenths place. A mixed number keeps its whole number before the point: 6 9/10 = 6.9 and 21 8/100 = 21.08. To go back, read the places: 5.83 is 5 wholes and 83 hundredths, 5 83/100. Never write the top and the bottom numbers with a point between them."
+    },
+    {
+      "heading": "Example",
+      "text": "70 1/100 = 70.01: 70 wholes, 0 tenths, 1 hundredth."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 3/10 as a decimal.",
+          "answer": "0.3",
+          "wrong": [
+            {
+              "option": "0.03",
+              "text": "That makes it hundredths; a bottom number of 10 means tenths, one place after the point. 3/10 is 3 tenths: 0.3."
+            },
+            {
+              "option": "3.1",
+              "text": "That writes the top and the bottom numbers with a point between them. 3/10 is 3 tenths: 0.3."
+            },
+            {
+              "option": "3",
+              "text": "That leaves out the decimal point: 3 is 3 wholes. 3/10 is 3 tenths: 0.3."
+            }
+          ],
+          "right": "0.3. 3/10 is 3 tenths: 0.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 75/100 as a decimal.",
+          "answer": "0.75",
+          "wrong": [
+            {
+              "option": "7.5",
+              "text": "That makes it tenths: 75/100 is hundredths, two places after the point. 75/100 is 75 hundredths: 0.75."
+            },
+            {
+              "option": "0.57",
+              "text": "That swaps the two digits. 75/100 is 75 hundredths: 0.75."
+            },
+            {
+              "option": "75.1",
+              "text": "That writes the top and the bottom numbers with a point between them. 75/100 is 75 hundredths: 0.75."
+            }
+          ],
+          "right": "0.75. 75/100 is 75 hundredths: 0.75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 2/100 as a decimal.",
+          "answer": "0.02",
+          "wrong": [
+            {
+              "option": "0.2",
+              "text": "That leaves out the zero: 2 hundredths need a 0 in the tenths place. 2/100 is 0 tenths and 2 hundredths: 0.02."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 wholes. 2/100 is 0 tenths and 2 hundredths: 0.02."
+            },
+            {
+              "option": "2.1",
+              "text": "That writes the top and the bottom numbers with a point between them. 2/100 is 0 tenths and 2 hundredths: 0.02."
+            }
+          ],
+          "right": "0.02. 2/100 is 0 tenths and 2 hundredths: 0.02."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 2 8/10 as a decimal.",
+          "answer": "2.8",
+          "wrong": [
+            {
+              "option": "2.08",
+              "text": "That puts 8 in the hundredths place; 8/10 is 8 tenths. 2 wholes and 8 tenths: 2.8."
+            },
+            {
+              "option": "0.28",
+              "text": "That puts the whole number after the point. 2 wholes and 8 tenths: 2.8."
+            },
+            {
+              "option": "8.2",
+              "text": "That swaps the whole number and the tenths. 2 wholes and 8 tenths: 2.8."
+            }
+          ],
+          "right": "2.8. 2 wholes and 8 tenths: 2.8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 19 4/100 as a decimal.",
+          "answer": "19.04",
+          "wrong": [
+            {
+              "option": "19.4",
+              "text": "That leaves out the zero: 4 hundredths need a 0 in the tenths place. 19 wholes, 0 tenths and 4 hundredths: 19.04."
+            },
+            {
+              "option": "4.19",
+              "text": "That swaps the whole number and the hundredths. 19 wholes, 0 tenths and 4 hundredths: 19.04."
+            },
+            {
+              "option": "1.94",
+              "text": "That puts the decimal point one place too far left. 19 wholes, 0 tenths and 4 hundredths: 19.04."
+            }
+          ],
+          "right": "19.04. 19 wholes, 0 tenths and 4 hundredths: 19.04."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 7.93 as a mixed number.",
+          "answer": "7 93/100",
+          "wrong": [
+            {
+              "option": "7 93/10",
+              "text": "Two places after the point are hundredths, so the bottom number is 100. 7.93 is 7 wholes and 93 hundredths: 7 93/100."
+            },
+            {
+              "option": "79 3/10",
+              "text": "That moves the decimal point. 7.93 is 7 wholes and 93 hundredths: 7 93/100."
+            },
+            {
+              "option": "7 39/100",
+              "text": "That swaps the digits after the point. 7.93 is 7 wholes and 93 hundredths: 7 93/100."
+            }
+          ],
+          "right": "7 93/100. 7.93 is 7 wholes and 93 hundredths: 7 93/100."
+        }
+      ]
+    }
+  ]
+}

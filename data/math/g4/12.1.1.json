@@ -1,0 +1,210 @@
+{
+  "id": "g4-12.1.1",
+  "number": "12.1.1",
+  "name": "Model decimals and fractions",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Decimals and fractions",
+      "text": "A decimal is another way to write a fraction with a bottom number of 10 or 100. Cut a square (one whole) into 10 equal strips: each strip is 1/10, one tenth, written 0.1. Cut it into 100 small squares: each is 1/100, one hundredth, written 0.01. One place after the point is tenths, two places are hundredths. 1 tenth is 10 hundredths, so 0.5 = 50/100. When there are whole squares too, write the wholes before the point: 2 whole squares and 9 hundredths make 2.09. Count only the shaded parts."
+    },
+    {
+      "heading": "Example",
+      "text": "Strips: 0.9 is 9/10. Small squares: 0.83 is 83/100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What decimal does the model show?",
+          "answer": "0.6",
+          "wrong": [
+            {
+              "option": "0.06",
+              "text": "That is 6 hundredths; the square is cut into 10 strips, so each strip is one tenth. 6 of the 10 strips are shaded: 6/10, which is 0.6."
+            },
+            {
+              "option": "0.4",
+              "text": "That counts the strips that are not shaded. 6 of the 10 strips are shaded: 6/10, which is 0.6."
+            },
+            {
+              "option": "6",
+              "text": "That is 6 wholes; each strip is only one tenth of the square. 6 of the 10 strips are shaded: 6/10, which is 0.6."
+            }
+          ],
+          "right": "0.6. 6 of the 10 strips are shaded: 6/10, which is 0.6.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 10,
+            "ks": [
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction does the model show?",
+          "answer": "57/100",
+          "wrong": [
+            {
+              "option": "43/100",
+              "text": "That counts the small squares that are not shaded. 57 of the 100 small squares are shaded: 57/100."
+            },
+            {
+              "option": "5/10",
+              "text": "That counts only the 5 full columns and leaves out the other small squares. 57 of the 100 small squares are shaded: 57/100."
+            },
+            {
+              "option": "57/10",
+              "text": "Each small square is one hundredth, so the bottom number is 100. 57 of the 100 small squares are shaded: 57/100."
+            }
+          ],
+          "right": "57/100. 57 of the 100 small squares are shaded: 57/100.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              57
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal and fraction does the model show?",
+          "answer": "0.98 = 98/100",
+          "wrong": [
+            {
+              "option": "0.02 = 2/100",
+              "text": "That is the part not shaded. 98 small squares of 100 are shaded: 98/100, which is 0.98."
+            },
+            {
+              "option": "9.8 = 98/10",
+              "text": "That makes each small square one tenth; there are 100 of them, so each is one hundredth. 98 small squares of 100 are shaded: 98/100, which is 0.98."
+            },
+            {
+              "option": "0.89 = 89/100",
+              "text": "That swaps the tenths digit and the hundredths digit. 98 small squares of 100 are shaded: 98/100, which is 0.98."
+            }
+          ],
+          "right": "0.98 = 98/100. 98 small squares of 100 are shaded: 98/100, which is 0.98.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              98
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which model shows 0.65?",
+          "answer": "65 of 100 small squares shaded",
+          "wrong": [
+            {
+              "option": "56 of 100 small squares shaded",
+              "text": "It shows 0.56: the digits are swapped."
+            },
+            {
+              "option": "35 of 100 small squares shaded",
+              "text": "It shows 0.35: the shaded and the white parts are swapped."
+            },
+            {
+              "option": "6 of 10 strips shaded",
+              "text": "It shows 0.6, only the tenths."
+            }
+          ],
+          "right": "65 of 100 small squares shaded. 0.65 is 65 hundredths: 65 of the 100 small squares.",
+          "optionPics": {
+            "65 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                65
+              ]
+            },
+            "56 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                56
+              ]
+            },
+            "35 of 100 small squares shaded": {
+              "kind": "dgrid",
+              "n": 100,
+              "ks": [
+                35
+              ]
+            },
+            "6 of 10 strips shaded": {
+              "kind": "dgrid",
+              "n": 10,
+              "ks": [
+                6
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is one whole. What decimal does the model show?",
+          "answer": "2.51",
+          "wrong": [
+            {
+              "option": "0.51",
+              "text": "That leaves out the whole squares. 2 whole squares and 51 hundredths: 2.51."
+            },
+            {
+              "option": "3.51",
+              "text": "That counts the partly shaded square as a whole too. 2 whole squares and 51 hundredths: 2.51."
+            },
+            {
+              "option": "2.49",
+              "text": "That counts the small squares that are not shaded. 2 whole squares and 51 hundredths: 2.51."
+            }
+          ],
+          "right": "2.51. 2 whole squares and 51 hundredths: 2.51.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              100,
+              51
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5.2 = 5 ___/100. What number goes in the blank?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That keeps 2; each tenth is 10 hundredths. 0.2 is 2 tenths, and 2 tenths are 20 hundredths: 5.2 = 5 20/100."
+            },
+            {
+              "option": "12",
+              "text": "That adds 10; multiply 2 by 10. 0.2 is 2 tenths, and 2 tenths are 20 hundredths: 5.2 = 5 20/100."
+            },
+            {
+              "option": "200",
+              "text": "That multiplies by 100; each tenth is only 10 hundredths. 0.2 is 2 tenths, and 2 tenths are 20 hundredths: 5.2 = 5 20/100."
+            }
+          ],
+          "right": "20. 0.2 is 2 tenths, and 2 tenths are 20 hundredths: 5.2 = 5 20/100.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

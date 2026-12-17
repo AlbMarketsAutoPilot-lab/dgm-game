@@ -1,0 +1,187 @@
+{
+  "id": "g4-12.3.3",
+  "number": "12.3.3",
+  "name": "Compare money amounts",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare money",
+      "text": "Money amounts are decimals of a dollar: $1.99 is 1 dollar and 99 cents. Compare the dollars first, then the dimes (the tenths), then the pennies (the hundredths): $9.90 > $9.09. To find who has more, compare, then subtract the smaller amount from the larger: $9.90 minus $9.09 is 81 cents. To count money, add the bills, then the coins: a quarter is $0.25, a dime $0.10, a nickel $0.05, a penny $0.01."
+    },
+    {
+      "heading": "Example",
+      "text": "$99.10 > $99.01: 1 dime is more than 1 penny."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which amount is the greatest: $4.99, $5.13, $5.31, $5.01?",
+          "answer": "$5.31",
+          "wrong": [
+            {
+              "option": "$5.13",
+              "text": "$5.13 is less than $5.31. Compare the dollars first, then the dimes, then the pennies."
+            },
+            {
+              "option": "$5.01",
+              "text": "$5.01 is less than $5.31. Compare the dollars first, then the dimes, then the pennies."
+            },
+            {
+              "option": "$4.99",
+              "text": "$4.99 is less than $5.31. Compare the dollars first, then the dimes, then the pennies."
+            }
+          ],
+          "right": "$5.31. Compare the dollars first, then the dimes, then the pennies."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has the money in the picture. Sam has $2.32. Who has more money, and how much more?",
+          "answer": "Lea, $0.23",
+          "wrong": [
+            {
+              "option": "Sam, $0.23",
+              "text": "Sam has less money. Lea has $2.55: $2.55 − $2.32 = $0.23."
+            },
+            {
+              "option": "Lea, $0.33",
+              "text": "That is 10 cents too much. Lea has $2.55: $2.55 − $2.32 = $0.23."
+            },
+            {
+              "option": "Lea, $1.23",
+              "text": "That is one dollar too much. Lea has $2.55: $2.55 − $2.32 = $0.23."
+            }
+          ],
+          "right": "Lea, $0.23. Lea has $2.55: $2.55 − $2.32 = $0.23.",
+          "pic": {
+            "kind": "cash",
+            "bills": [
+              1,
+              1
+            ],
+            "coins": [
+              "q",
+              "q",
+              "n"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has $24.30. Kai has $24.06. How much more money does Mei have?",
+          "answer": "$0.24",
+          "wrong": [
+            {
+              "option": "$48.36",
+              "text": "That adds the two amounts. $24.30 − $24.06 = $0.24."
+            },
+            {
+              "option": "$0.34",
+              "text": "That is 10 cents too much. $24.30 − $24.06 = $0.24."
+            },
+            {
+              "option": "$0.14",
+              "text": "That is 10 cents too little. $24.30 − $24.06 = $0.24."
+            }
+          ],
+          "right": "$0.24. $24.30 − $24.06 = $0.24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the price list. Which item costs the least?",
+          "answer": "the ball",
+          "wrong": [
+            {
+              "option": "the toy car",
+              "text": "The toy car costs $7.52, more than $7.02. The ball costs $7.02: compare the dollars, then the dimes, then the pennies."
+            },
+            {
+              "option": "the game",
+              "text": "The game costs $7.25, more than $7.02. The ball costs $7.02: compare the dollars, then the dimes, then the pennies."
+            },
+            {
+              "option": "the yo-yo",
+              "text": "The yo-yo costs $7.50, more than $7.02. The ball costs $7.02: compare the dollars, then the dimes, then the pennies."
+            }
+          ],
+          "right": "the ball. The ball costs $7.02: compare the dollars, then the dimes, then the pennies.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Item",
+              "Price"
+            ],
+            "rows": [
+              [
+                "toy car",
+                752
+              ],
+              [
+                "ball",
+                702
+              ],
+              [
+                "game",
+                725
+              ],
+              [
+                "yo-yo",
+                750
+              ]
+            ],
+            "money": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which amount is more than $29.40 and less than $29.70?",
+          "answer": "$29.44",
+          "wrong": [
+            {
+              "option": "$29.33",
+              "text": "It is less than $29.40. $29.40 < $29.44 < $29.70."
+            },
+            {
+              "option": "$28.44",
+              "text": "It has one dollar too few. $29.40 < $29.44 < $29.70."
+            },
+            {
+              "option": "$29.75",
+              "text": "It is more than $29.70. $29.40 < $29.44 < $29.70."
+            }
+          ],
+          "right": "$29.44. $29.40 < $29.44 < $29.70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order from greatest to least?",
+          "answer": "$35.80, $35.79, $35.67",
+          "wrong": [
+            {
+              "option": "$35.80, $35.67, $35.79",
+              "text": "The last two are swapped. Compare place by place: $35.80, $35.79, $35.67."
+            },
+            {
+              "option": "$35.79, $35.67, $35.80",
+              "text": "That orders the digits after the point as whole numbers; compare the tenths first. Compare place by place: $35.80, $35.79, $35.67."
+            },
+            {
+              "option": "$35.67, $35.79, $35.80",
+              "text": "That is from least to greatest. Compare place by place: $35.80, $35.79, $35.67."
+            }
+          ],
+          "right": "$35.80, $35.79, $35.67. Compare place by place: $35.80, $35.79, $35.67."
+        }
+      ]
+    }
+  ]
+}
