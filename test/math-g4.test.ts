@@ -1531,6 +1531,139 @@ function checkT13(q: Question): boolean | null {
 }
 
 /** Every Grade 4 question, worked out again by its Topic's checker. */
+// ---- Topic 14: number patterns, In/Out tables, shape patterns, growing patterns ----
+const ORD14 = String.raw`(\d+)(?:st|nd|rd|th)`, NUM14 = String.raw`(\d{1,3}(?:,\d{3})*)`;
+type Sh14 = { s: string; c: number; rot?: number };
+const COL14 = ["blue", "green", "orange", "yellow", "pink", "purple"];
+const sn14 = (s: string) => ({ semicircle: "half circle", triangle2: "triangle" } as Record<string, string>)[s] ?? s;
+const pl14 = (s: string) => (s === "rhombus" ? "rhombuses" : `${sn14(s)}s`);
+const TURN14 = ["same as the 1st", "1/4 turn from the 1st", "1/2 turn from the 1st", "3/4 turn from the 1st"];
+const same14 = (x: Sh14, y: Sh14) => x.s === y.s && x.c === y.c && ((x.rot ?? 0) % 360) === ((y.rot ?? 0) % 360);
+/** the value of one attribute at place n (from 1), from the shortest repeat that fits every shown value; the row must show it twice at least, or once and one more for turns */
+function at14<T>(vals: (T | undefined)[], n: number, eq: (a: T, b: T) => boolean, Q: string): T {
+  for (let p = 1; p <= vals.length; p++) {
+    if (!vals.every((x, i) => vals.every((y, j) => j % p !== i % p || x === undefined || y === undefined || eq(x, y)))) continue;
+    expect(vals.length, `${Q}: the row is too short for a repeat of ${p}`).toBeGreaterThan(p);
+    const v = vals.find((x, i) => x !== undefined && i % p === (n - 1) % p);
+    expect(v, Q).toBeDefined(); return v!;
+  }
+  throw new Error(`${Q}: no repeat`);
+}
+/** the shape at place n of a shown row ("?" unknown): shape, color and turn each on its own repeat */
+function next14(cells: (Sh14 | "?")[], n: number, Q: string): Sh14 {
+  const v = (f: (x: Sh14) => string | number) => cells.map((x) => (x === "?" ? undefined : f(x)));
+  return { s: at14(v((x) => x.s), n, (a, b) => a === b, Q) as string, c: at14(v((x) => x.c), n, (a, b) => a === b, Q) as number, rot: at14(v((x) => (x.rot ?? 0) % 360), n, (a, b) => a === b, Q) as number };
+}
+/** a core written in words: "pink hexagon, pink hexagon, orange pentagon" */
+const core14 = (t: string): Sh14[] => t.split(", ").map((w) => { const [c, ...s] = w.split(" "); expect(COL14, t).toContain(c); return { s: s.join(" "), c: COL14.indexOf(c) }; });
+function statement14(st: string, a: number, d: number, Q: string): boolean {
+  const t = Array.from({ length: 12 }, (_, i) => a + i * d);
+  t.forEach((x) => expect(x, Q).toBeGreaterThan(0));
+  let m: RegExpExecArray | null;
+  if ((m = new RegExp(`^It goes (up|down) ${NUM14} each time\\.$`).exec(st))) return d === (m[1] === "up" ? N(m[2]) : -N(m[2]));
+  if (st === "All the numbers are odd.") return t.every((x) => x % 2 === 1);
+  if (st === "All the numbers are even.") return t.every((x) => x % 2 === 0);
+  if (st === "They go odd, even, odd, even.") return t.every((x, i) => x % 2 === (i % 2 ? 0 : 1));
+  if (st === "They go even, odd, even, odd.") return t.every((x, i) => x % 2 === (i % 2 ? 1 : 0));
+  if ((m = /^All the numbers end in (\d)\.$/.exec(st))) return t.every((x) => x % 10 === Number(m![1]));
+  if ((m = /^Ones digits: (\d), (\d), (\d), (\d), …$/.exec(st))) { expect([m[3], m[4]], st).toEqual([m[1], m[2]]); return m[1] !== m[2] && t.every((x, i) => x % 10 === Number(m![i % 2 ? 2 : 1])); }
+  if ((m = /^All are multiples of (\d+)\.$/.exec(st))) return t.every((x) => x % Number(m![1]) === 0);
+  if ((m = new RegExp(`^The ${ORD14} number is ${NUM14}\\.$`).exec(st))) return a + (Number(m[1]) - 1) * d === N(m[2]);
+  if ((m = new RegExp(`^${NUM14} is in the pattern\\.$`).exec(st))) { const k = (N(m[1]) - a) / d; return Number.isInteger(k) && k >= 0; }
+  throw new Error(`${Q}: a statement this test does not know: ${st}`);
+}
+const OPW14: Record<string, string | undefined> = { add: undefined, subtract: "−", "multiply by": "×", "divide by": "÷" };
+const ap14 = (op: string | undefined, r: number, x: number) => (op === undefined || op === "+" ? x + r : op === "−" ? x - r : op === "×" ? x * r : x / r);
+function checkT14(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const row = () => { expect(p?.kind, Q).toBe("prow"); return (p as Extract<CountPic, { kind: "prow" }>).cells; };
+  const nums = () => row().map((c) => (c === "?" ? "?" : (expect("n" in c, Q).toBe(true), (c as { n: number }).n)));
+  const shapes = () => row().map((c) => (c === "?" ? "?" : (expect("s" in c, Q).toBe(true), c as Sh14)));
+  const io = () => { expect(p?.kind, Q).toBe("io"); return p as Extract<CountPic, { kind: "io" }>; };
+  /** a shape option: its picture, and its name says the picture's color and shape (or its turn) */
+  const optSh = (o: string): Sh14 => {
+    const f = (q.optionPics ?? {})[o] as Extract<CountPic, { kind: "flat" }>; expect(f?.kind, `${Q}: ${o}`).toBe("flat");
+    const tm = /^(.+), (.+)$/.exec(o);
+    if (tm && TURN14.includes(tm[2])) expect([tm[1], TURN14.indexOf(tm[2]) * 90], o).toEqual([sn14(f.s), f.rot % 360]);
+    else expect(o, Q).toBe(`${COL14[f.c]} ${sn14(f.s)}`);
+    return f;
+  };
+  const seqOf = (l: (number | "?")[]) => { const k = l.findIndex((x) => x === "?"); return { l, k }; };
+  let m: RegExpExecArray | null;
+  // ---- number patterns ----
+  if ((m = new RegExp(`^The rule is (add|subtract) ${NUM14}\\. What number goes where the question mark is\\?$`).exec(Q))) {
+    const d = (m[1] === "add" ? 1 : -1) * N(m[2]), { l, k } = seqOf(nums());
+    l.forEach((x, i) => { if (i && x !== "?" && l[i - 1] !== "?") expect(x, Q).toBe((l[i - 1] as number) + d); });
+    return isN(k > 0 ? (l[k - 1] as number) + d : (l[1] as number) - d);
+  }
+  if ((m = new RegExp(`^Start at ${NUM14} and (add|subtract) ${NUM14} each time\\. What is the ${ORD14} number\\?$`).exec(Q))) return isN(N(m[1]) + (Number(m[4]) - 1) * (m[2] === "add" ? 1 : -1) * N(m[3]));
+  const judge = (a: number, d: number, not: boolean) => exactlyOne((o) => statement14(o, a, d, Q) !== not);
+  if ((m = new RegExp(`^Which is (NOT )?true about this pattern: ((?:${NUM14} → ){5})…\\?$`).exec(Q))) {
+    const l = m[2].split(" → ").filter(Boolean).map(N), d = l[1] - l[0]; expect(l.length, Q).toBe(5); l.forEach((x, i) => { if (i) expect(x - l[i - 1], Q).toBe(d); });
+    return judge(l[0], d, !!m[1]);
+  }
+  if ((m = new RegExp(`^The rule is: start at ${NUM14} and (add|subtract) ${NUM14} each time\\. Which is (NOT )?true about the numbers in the pattern\\?$`).exec(Q))) return judge(N(m[1]), (m[2] === "add" ? 1 : -1) * N(m[3]), !!m[4]);
+  if ((m = new RegExp(`^The rule is: start at ${NUM14} and add ${NUM14} each time\\. Which number will be in the pattern\\?$`).exec(Q))) return exactlyOne((o) => statement14(`${o} is in the pattern.`, N(m![1]), N(m![2]), Q));
+  // ---- In/Out tables ----
+  if ((m = new RegExp(`^The rule is (add|subtract|multiply by|divide by) ${NUM14}\\. What number goes where the question mark is in the (Out|In) row\\?$`).exec(Q))) {
+    const t = io(), op = OPW14[m[1]], r = N(m[2]); expect([t.rule, t.op], Q).toEqual([r, op]); expect(t.ask?.[0], Q).toBe(m[3].toLowerCase());
+    t.ins.forEach((x, i) => { if (i !== t.ask![1]) expect(ap14(op, r, x), Q).toBe(t.outs[i]); });
+    const c = t.ask![1];
+    if (m[3] === "Out") return isN(ap14(op, r, t.ins[c]));
+    const back = { undefined: "−", "−": "+", "×": "÷", "÷": "×" } as Record<string, string>;
+    return isN(ap14(back[String(op)], r, t.outs[c]));
+  }
+  if ((m = /^The table's rule is (multiply|divide) by ___\. What number goes in the blank\?$/.exec(Q))) {
+    const t = io(), op = m[1] === "multiply" ? "×" : "÷"; expect([t.rule, t.op], Q).toEqual([undefined, op]);
+    return exactlyOne((o) => isNum(o) && t.ins.every((x, i) => ap14(op, N(o), x) === t.outs[i]));
+  }
+  if (Q === "Which rule fits every column of this table?") {
+    const t = io(); expect([t.rule, t.op], Q).toEqual([undefined, "−"]);
+    return exactlyOne((o) => { const r = new RegExp(`^(Add|Subtract|Multiply by|Divide by) ${NUM14}$`).exec(o); expect(r, `${Q}: ${o}`).not.toBeNull(); return t.ins.every((x, i) => ap14(OPW14[r![1].toLowerCase()] ?? "+", N(r![2]), x) === t.outs[i]); });
+  }
+  if ((m = new RegExp(`^The rule is (add|subtract|multiply by|divide by) ${NUM14}\\. One Out number is wrong\\. Which In number has the wrong Out\\?$`).exec(Q))) {
+    const t = io(), op = OPW14[m[1]], r = N(m[2]); expect([t.rule, t.op, t.ask], Q).toEqual([r, op, undefined]);
+    expect(t.ins.filter((x, i) => ap14(op, r, x) !== t.outs[i]).length, Q).toBe(1);
+    return exactlyOne((o) => { const i = t.ins.indexOf(N(o)); expect(i, `${Q}: ${o}`).toBeGreaterThanOrEqual(0); return ap14(op, r, t.ins[i]) !== t.outs[i]; });
+  }
+  // ---- shape patterns ----
+  if (Q === "Which shape comes next?") { const l = shapes(); expect(l.includes("?"), Q).toBe(false); const x = next14(l, l.length + 1, Q); return exactlyOne((o) => same14(optSh(o), x)); }
+  if ((m = new RegExp(`^The pattern goes on\\. Which shape is the ${ORD14}\\?$`).exec(Q))) { const l = shapes(), x = next14(l, Number(m[1]), Q); expect(Number(m[1]), Q).toBeGreaterThan(l.length + 1); return exactlyOne((o) => same14(optSh(o), x)); }
+  const countIn14 = (core: Sh14[], n: number, c: string, s: string) => { expect(COL14, Q).toContain(c); return Array.from({ length: n }, (_, i) => core[i % core.length]).filter((x) => COL14[x.c] === c && pl14(x.s) === s).length; };
+  if ((m = /^The pattern goes on\. How many (\w+) (\w+) are in the first (\d+) shapes\?$/.exec(Q))) {
+    const l = shapes(), n = Number(m[3]), seen = Array.from({ length: n }, (_, i) => next14(l, i + 1, Q));
+    const k = seen.filter((x) => COL14[x.c] === m![1] && pl14(x.s) === m![2]).length; expect(k, Q).toBeGreaterThan(0); return isN(k);
+  }
+  if (Q === "Which shape goes where the question mark is?") { const l = shapes(); expect(l.filter((x) => x === "?").length, Q).toBe(1); const x = next14(l, l.indexOf("?") + 1, Q); return exactlyOne((o) => same14(optSh(o), x)); }
+  if (Q === "Which two shapes go where the question marks are, in order?") {
+    const l = shapes(), g = l.map((x, i) => (x === "?" ? i : -1)).filter((i) => i >= 0); expect(g.length, Q).toBe(2);
+    const xs = g.map((i) => next14(l, i + 1, Q));
+    return exactlyOne((o) => { const r = (q.optionPics ?? {})[o] as Extract<CountPic, { kind: "prow" }>; expect(r?.kind, o).toBe("prow"); const c = r.cells as Sh14[]; expect(o, Q).toBe(c.map((x) => `${COL14[x.c]} ${sn14(x.s)}`).join(", then ")); return c.length === 2 && same14(c[0], xs[0]) && same14(c[1], xs[1]); });
+  }
+  if ((m = /^\w+ starts with the core (.+) and repeats it\. Which row shows the pattern\?$/.exec(Q))) {
+    const core = core14(m[1]);
+    return exactlyOne((o) => { const r = (q.optionPics ?? {})[o] as Extract<CountPic, { kind: "prow" }>; expect(r?.kind, o).toBe("prow"); const c = r.cells as Sh14[]; expect(o, Q).toBe(c.map((x) => sn14(x.s)).join(", ")); expect(c.length, Q).toBeGreaterThanOrEqual(2 * core.length); return c.every((x, i) => same14(x, core[i % core.length])); });
+  }
+  if (Q === "What is the core of this pattern?") {
+    const l = shapes() as Sh14[]; let k = 1;
+    while (!l.every((x, i) => same14(x, l[i % k]))) k++;
+    expect(l.length, Q).toBeGreaterThanOrEqual(2 * k); return exactlyOne((o) => o === l.slice(0, k).map((x) => sn14(x.s)).join(", "));
+  }
+  if ((m = /^(\w+) makes a pattern with the core (.+), then the core again and again\. \1 makes (\d+) shapes in all\. How many (\w+) (\w+) does \1 use\?$/.exec(Q))) return isN(countIn14(core14(m[2]), Number(m[3]), m[4], m[5]));
+  if ((m = /^\w+ makes a pattern with the core (.+) and stops at the end of a whole core\. How many shapes could the pattern have\?$/.exec(Q))) { const L = core14(m[1]).length; return exactlyOne((o) => N(o) % L === 0); }
+  // ---- growing patterns: the squares of Steps 1, 2 and 3 ----
+  const grow = () => {
+    expect(p?.kind, Q).toBe("figs"); const f = (p as Extract<CountPic, { kind: "figs" }>).figs; expect(f.map((x) => x.name), Q).toEqual(["Step 1", "Step 2", "Step 3"]);
+    const t = f.map((x) => x.cells.join("").split("").filter((c) => c === "#").length), a = t[1] - t[0]; expect(t[2] - t[1], Q).toBe(a); expect(a, Q).toBeGreaterThan(0); return { a, b: t[0] - a };
+  };
+  if ((m = /^The pattern grows the same way each step\. How many squares will Step (\d+) have\?$/.exec(Q))) { const g = grow(); return isN(g.a * Number(m[1]) + g.b); }
+  if ((m = /^How many more squares does Step (\d+) have than Step (\d+)\?$/.exec(Q))) { const g = grow(); return isN(g.a * (Number(m[1]) - Number(m[2]))); }
+  if ((m = new RegExp(`^The pattern grows the same way each step\\. Which step will have ${NUM14} squares\\?$`).exec(Q))) { const g = grow(); return isN((N(m[1]) - g.b) / g.a); }
+  return null;
+}
+
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1545,6 +1678,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g4-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g4-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
+  if (id.startsWith("g4-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   return false;
 }
 

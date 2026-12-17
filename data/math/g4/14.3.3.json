@@ -1,0 +1,522 @@
+{
+  "id": "g4-14.3.3",
+  "number": "14.3.3",
+  "name": "Find the next shape in a pattern",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the next shape",
+      "text": "Look at what changes from one shape to the next. A shape can turn: a 1/4 turn clockwise each time comes back to the start after 4 turns. The shape and the color can each repeat on their own core: find the shape's core and the color's core, then use each one to find the next shape. For a far shape, divide its place by each core's length and use the remainders."
+    },
+    {
+      "heading": "Example",
+      "text": "Shapes star, moon; colors red, white, black. The 100th: 100 divided by 2 leaves 0, a moon; 100 divided by 3 leaves 1, red: a red moon."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape comes next?",
+          "answer": "triangle, 3/4 turn from the 1st",
+          "wrong": [
+            {
+              "option": "triangle, same as the 1st",
+              "text": "That is the shape before. Each shape is the one before turned a 1/4 turn counterclockwise."
+            },
+            {
+              "option": "triangle, 1/4 turn from the 1st",
+              "text": "Turn the other way. Each shape is the one before turned a 1/4 turn counterclockwise."
+            },
+            {
+              "option": "triangle, 1/2 turn from the 1st",
+              "text": "That is one turn too many. Each shape is the one before turned a 1/4 turn counterclockwise."
+            }
+          ],
+          "right": "triangle, 3/4 turn from the 1st. Each shape is the one before turned a 1/4 turn counterclockwise.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "triangle2",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "triangle2",
+                "c": 0,
+                "rot": 270
+              },
+              {
+                "s": "triangle2",
+                "c": 0,
+                "rot": 180
+              },
+              {
+                "s": "triangle2",
+                "c": 0,
+                "rot": 90
+              },
+              {
+                "s": "triangle2",
+                "c": 0,
+                "rot": 0
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "triangle, 3/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 0,
+              "rot": 270
+            },
+            "triangle, same as the 1st": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 0,
+              "rot": 0
+            },
+            "triangle, 1/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 0,
+              "rot": 90
+            },
+            "triangle, 1/2 turn from the 1st": {
+              "kind": "flat",
+              "s": "triangle2",
+              "c": 0,
+              "rot": 180
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape comes next?",
+          "answer": "yellow rectangle",
+          "wrong": [
+            {
+              "option": "pink rectangle",
+              "text": "The shape is right, but the color is not. The shapes repeat every 2 (triangle, rectangle) and the colors every 3 (green, yellow, pink)."
+            },
+            {
+              "option": "yellow triangle",
+              "text": "The color is right, but the shape is not. The shapes repeat every 2 (triangle, rectangle) and the colors every 3 (green, yellow, pink)."
+            },
+            {
+              "option": "green rectangle",
+              "text": "The shape is right, but the color is not. The shapes repeat every 2 (triangle, rectangle) and the colors every 3 (green, yellow, pink)."
+            }
+          ],
+          "right": "yellow rectangle. The shapes repeat every 2 (triangle, rectangle) and the colors every 3 (green, yellow, pink).",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "triangle",
+                "c": 1
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 1
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "triangle",
+                "c": 1
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "pink rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 4,
+              "rot": 0
+            },
+            "yellow triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 3,
+              "rot": 0
+            },
+            "green rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 1,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape comes next?",
+          "answer": "half circle, 3/4 turn from the 1st",
+          "wrong": [
+            {
+              "option": "half circle, same as the 1st",
+              "text": "That is the shape before. Each shape is the one before turned a 1/4 turn counterclockwise."
+            },
+            {
+              "option": "half circle, 1/4 turn from the 1st",
+              "text": "Turn the other way. Each shape is the one before turned a 1/4 turn counterclockwise."
+            },
+            {
+              "option": "half circle, 1/2 turn from the 1st",
+              "text": "That is one turn too many. Each shape is the one before turned a 1/4 turn counterclockwise."
+            }
+          ],
+          "right": "half circle, 3/4 turn from the 1st. Each shape is the one before turned a 1/4 turn counterclockwise.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 270
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 180
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 90
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 0
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "half circle, 3/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 270
+            },
+            "half circle, same as the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 0
+            },
+            "half circle, 1/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 90
+            },
+            "half circle, 1/2 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 180
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape comes next?",
+          "answer": "green square",
+          "wrong": [
+            {
+              "option": "blue square",
+              "text": "The shape is right, but the color is not. The shapes repeat every 4 (triangle, square, rhombus, hexagon) and the colors every 3 (green, blue, yellow)."
+            },
+            {
+              "option": "green rhombus",
+              "text": "The color is right, but the shape is not. The shapes repeat every 4 (triangle, square, rhombus, hexagon) and the colors every 3 (green, blue, yellow)."
+            },
+            {
+              "option": "yellow square",
+              "text": "The shape is right, but the color is not. The shapes repeat every 4 (triangle, square, rhombus, hexagon) and the colors every 3 (green, blue, yellow)."
+            }
+          ],
+          "right": "green square. The shapes repeat every 4 (triangle, square, rhombus, hexagon) and the colors every 3 (green, blue, yellow).",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "triangle",
+                "c": 1
+              },
+              {
+                "s": "square",
+                "c": 0
+              },
+              {
+                "s": "rhombus",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 1
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "square",
+                "c": 3
+              },
+              {
+                "s": "rhombus",
+                "c": 1
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "green square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 1,
+              "rot": 0
+            },
+            "blue square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 0,
+              "rot": 0
+            },
+            "green rhombus": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 1,
+              "rot": 0
+            },
+            "yellow square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern goes on. Which shape is the 52nd?",
+          "answer": "half circle, 3/4 turn from the 1st",
+          "wrong": [
+            {
+              "option": "half circle, same as the 1st",
+              "text": "That is one turn too many. Each shape is the one before turned a 1/4 turn clockwise; the turns repeat every 4 shapes, so the 52nd is turned like the 4th."
+            },
+            {
+              "option": "half circle, 1/4 turn from the 1st",
+              "text": "Turn the same way each time. Each shape is the one before turned a 1/4 turn clockwise; the turns repeat every 4 shapes, so the 52nd is turned like the 4th."
+            },
+            {
+              "option": "half circle, 1/2 turn from the 1st",
+              "text": "That is the shape before. Each shape is the one before turned a 1/4 turn clockwise; the turns repeat every 4 shapes, so the 52nd is turned like the 4th."
+            }
+          ],
+          "right": "half circle, 3/4 turn from the 1st. Each shape is the one before turned a 1/4 turn clockwise; the turns repeat every 4 shapes, so the 52nd is turned like the 4th.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 0
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 90
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 180
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 270
+              },
+              {
+                "s": "semicircle",
+                "c": 0,
+                "rot": 0
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "half circle, 3/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 270
+            },
+            "half circle, same as the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 0
+            },
+            "half circle, 1/4 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 90
+            },
+            "half circle, 1/2 turn from the 1st": {
+              "kind": "flat",
+              "s": "semicircle",
+              "c": 0,
+              "rot": 180
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern goes on. Which shape is the 27th?",
+          "answer": "purple rectangle",
+          "wrong": [
+            {
+              "option": "pink rectangle",
+              "text": "The shape is right, but the color is not. The shapes repeat every 3 and the colors every 4. 27 ÷ 3 leaves 0, so the shape is the 3rd of its core; 27 ÷ 4 leaves 3, so the color is the 3rd of its core."
+            },
+            {
+              "option": "purple hexagon",
+              "text": "The color is right, but the shape is not. The shapes repeat every 3 and the colors every 4. 27 ÷ 3 leaves 0, so the shape is the 3rd of its core; 27 ÷ 4 leaves 3, so the color is the 3rd of its core."
+            },
+            {
+              "option": "yellow rectangle",
+              "text": "The shape is right, but the color is not. The shapes repeat every 3 and the colors every 4. 27 ÷ 3 leaves 0, so the shape is the 3rd of its core; 27 ÷ 4 leaves 3, so the color is the 3rd of its core."
+            }
+          ],
+          "right": "purple rectangle. The shapes repeat every 3 and the colors every 4. 27 ÷ 3 leaves 0, so the shape is the 3rd of its core; 27 ÷ 4 leaves 3, so the color is the 3rd of its core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "circle",
+                "c": 3
+              },
+              {
+                "s": "rectangle",
+                "c": 5
+              },
+              {
+                "s": "hexagon",
+                "c": 4
+              },
+              {
+                "s": "circle",
+                "c": 2
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 5
+              },
+              {
+                "s": "circle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 2
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "purple rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 5,
+              "rot": 0
+            },
+            "pink rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 4,
+              "rot": 0
+            },
+            "purple hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 5,
+              "rot": 0
+            },
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

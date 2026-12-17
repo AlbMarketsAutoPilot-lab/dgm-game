@@ -1,0 +1,485 @@
+{
+  "id": "g4-14.3.1",
+  "number": "14.3.1",
+  "name": "Extend repeating shape patterns",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Repeating shape patterns",
+      "text": "In a repeating pattern, a group of shapes, the core, repeats again and again. Find the core: the shortest part that starts again. To find the next shape, see where the row stops in the core. To find a far shape, like the 100th, divide by the number of shapes in the core: the remainder tells the place in the core; no remainder means the last shape of the core. To count one shape, count it in the whole cores, then in the shapes left over."
+    },
+    {
+      "heading": "Example",
+      "text": "Core: star, moon, moon, sun (4 shapes). 150 divided by 4 is 37 R2, so the 150th is a moon. The first 150 shapes have 37 suns."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape comes next?",
+          "answer": "yellow triangle",
+          "wrong": [
+            {
+              "option": "purple pentagon",
+              "text": "That is the last shape again. The core yellow triangle, blue hexagon, purple pentagon repeats; the 6th shape is the 3rd of the core, so next comes the 1st."
+            },
+            {
+              "option": "blue hexagon",
+              "text": "That one comes after the next. The core yellow triangle, blue hexagon, purple pentagon repeats; the 6th shape is the 3rd of the core, so next comes the 1st."
+            },
+            {
+              "option": "green triangle",
+              "text": "That shape is not in the pattern. The core yellow triangle, blue hexagon, purple pentagon repeats; the 6th shape is the 3rd of the core, so next comes the 1st."
+            }
+          ],
+          "right": "yellow triangle. The core yellow triangle, blue hexagon, purple pentagon repeats; the 6th shape is the 3rd of the core, so next comes the 1st.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              {
+                "s": "pentagon",
+                "c": 5
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              {
+                "s": "pentagon",
+                "c": 5
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "yellow triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 3,
+              "rot": 0
+            },
+            "purple pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 5,
+              "rot": 0
+            },
+            "blue hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 0,
+              "rot": 0
+            },
+            "green triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 1,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The pattern goes on. Which shape is the 28th?",
+          "answer": "pink triangle",
+          "wrong": [
+            {
+              "option": "yellow rectangle",
+              "text": "That is the 29th shape. The core has 2 shapes. 28 ÷ 2 = 14 with no remainder: the 28th shape ends a core, so it is the last shape of the core."
+            },
+            {
+              "option": "purple triangle",
+              "text": "That shape is not in the pattern. The core has 2 shapes. 28 ÷ 2 = 14 with no remainder: the 28th shape ends a core, so it is the last shape of the core."
+            },
+            {
+              "option": "pink circle",
+              "text": "That shape is not in the pattern. The core has 2 shapes. 28 ÷ 2 = 14 with no remainder: the 28th shape ends a core, so it is the last shape of the core."
+            }
+          ],
+          "right": "pink triangle. The core has 2 shapes. 28 ÷ 2 = 14 with no remainder: the 28th shape ends a core, so it is the last shape of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "pink triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 4,
+              "rot": 0
+            },
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "purple triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 5,
+              "rot": 0
+            },
+            "pink circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 4,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The pattern goes on. Which shape is the 30th?",
+          "answer": "purple circle",
+          "wrong": [
+            {
+              "option": "orange pentagon",
+              "text": "That is the 31st shape. The core has 3 shapes. 30 ÷ 3 = 10 with no remainder: the 30th shape ends a core, so it is the last shape of the core."
+            },
+            {
+              "option": "yellow rectangle",
+              "text": "That is the 29th shape. The core has 3 shapes. 30 ÷ 3 = 10 with no remainder: the 30th shape ends a core, so it is the last shape of the core."
+            },
+            {
+              "option": "pink circle",
+              "text": "That shape is not in the pattern. The core has 3 shapes. 30 ÷ 3 = 10 with no remainder: the 30th shape ends a core, so it is the last shape of the core."
+            }
+          ],
+          "right": "purple circle. The core has 3 shapes. 30 ÷ 3 = 10 with no remainder: the 30th shape ends a core, so it is the last shape of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "pentagon",
+                "c": 2
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "circle",
+                "c": 5
+              },
+              {
+                "s": "pentagon",
+                "c": 2
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "circle",
+                "c": 5
+              },
+              {
+                "s": "pentagon",
+                "c": 2
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "purple circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 5,
+              "rot": 0
+            },
+            "orange pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 2,
+              "rot": 0
+            },
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "pink circle": {
+              "kind": "flat",
+              "s": "circle",
+              "c": 4,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The pattern goes on. How many orange triangles are in the first 25 shapes?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "There are only 6 whole cores. 25 ÷ 4 = 6 R1: 6 cores with 2 triangles each make 12, and the 1 shape left over has none."
+            },
+            {
+              "option": "13",
+              "text": "That is how many other shapes there are. 25 ÷ 4 = 6 R1: 6 cores with 2 triangles each make 12, and the 1 shape left over has none."
+            },
+            {
+              "option": "15",
+              "text": "That is 3 too much. 25 ÷ 4 = 6 R1: 6 cores with 2 triangles each make 12, and the 1 shape left over has none."
+            }
+          ],
+          "right": "12. 25 ÷ 4 = 6 R1: 6 cores with 2 triangles each make 12, and the 1 shape left over has none.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "trapezoid",
+                "c": 1
+              },
+              {
+                "s": "trapezoid",
+                "c": 1
+              },
+              {
+                "s": "triangle",
+                "c": 2
+              },
+              {
+                "s": "triangle",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 1
+              },
+              {
+                "s": "trapezoid",
+                "c": 1
+              },
+              {
+                "s": "triangle",
+                "c": 2
+              },
+              {
+                "s": "triangle",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 1
+              },
+              {
+                "s": "trapezoid",
+                "c": 1
+              }
+            ],
+            "nums": true,
+            "more": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern goes on. Which shape is the 115th?",
+          "answer": "yellow trapezoid",
+          "wrong": [
+            {
+              "option": "orange rhombus",
+              "text": "That is the 116th shape. The core has 4 shapes. 115 ÷ 4 = 28 R3: after 28 whole cores comes the 3rd shape of the core."
+            },
+            {
+              "option": "blue triangle",
+              "text": "That is the 114th shape. The core has 4 shapes. 115 ÷ 4 = 28 R3: after 28 whole cores comes the 3rd shape of the core."
+            },
+            {
+              "option": "pink trapezoid",
+              "text": "That shape is not in the pattern. The core has 4 shapes. 115 ÷ 4 = 28 R3: after 28 whole cores comes the 3rd shape of the core."
+            }
+          ],
+          "right": "yellow trapezoid. The core has 4 shapes. 115 ÷ 4 = 28 R3: after 28 whole cores comes the 3rd shape of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "rhombus",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "rhombus",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 0
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "yellow trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 3,
+              "rot": 0
+            },
+            "orange rhombus": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 2,
+              "rot": 0
+            },
+            "blue triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 0,
+              "rot": 0
+            },
+            "pink trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 4,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern goes on. How many yellow trapezoids are in the first 76 shapes?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "There are only 19 whole cores. 76 ÷ 4 = 19: 19 cores with 1 trapezoid each make 19."
+            },
+            {
+              "option": "57",
+              "text": "That is how many other shapes there are. 76 ÷ 4 = 19: 19 cores with 1 trapezoid each make 19."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too much. 76 ÷ 4 = 19: 19 cores with 1 trapezoid each make 19."
+            }
+          ],
+          "right": "19. 76 ÷ 4 = 19: 19 cores with 1 trapezoid each make 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "circle",
+                "c": 0
+              },
+              {
+                "s": "rhombus",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 1
+              },
+              {
+                "s": "circle",
+                "c": 0
+              },
+              {
+                "s": "rhombus",
+                "c": 2
+              },
+              {
+                "s": "trapezoid",
+                "c": 3
+              },
+              {
+                "s": "hexagon",
+                "c": 1
+              },
+              {
+                "s": "circle",
+                "c": 0
+              }
+            ],
+            "nums": true,
+            "more": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,623 @@
+{
+  "id": "g4-14.3.4",
+  "number": "14.3.4",
+  "name": "Complete a repeating pattern",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Complete a repeating pattern",
+      "text": "Find the core from the shapes you can see: the shortest group that repeats. Then count places: a question mark at a place takes the shape of that place in the core. A question mark at the start takes the 1st shape of the core. With two question marks, find each one by its own place, in order."
+    },
+    {
+      "heading": "Example",
+      "text": "Core: star, moon, sun, sun. The 14th place: 14 divided by 4 is 3 R2, so a moon goes there."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape goes where the question mark is?",
+          "answer": "purple pentagon",
+          "wrong": [
+            {
+              "option": "pink rhombus",
+              "text": "That is the shape before it. The core pink rhombus, purple pentagon, purple pentagon repeats; the 5th place is the 2nd of the core."
+            },
+            {
+              "option": "yellow pentagon",
+              "text": "That shape is not in the pattern. The core pink rhombus, purple pentagon, purple pentagon repeats; the 5th place is the 2nd of the core."
+            },
+            {
+              "option": "purple rectangle",
+              "text": "That shape is not in the pattern. The core pink rhombus, purple pentagon, purple pentagon repeats; the 5th place is the 2nd of the core."
+            }
+          ],
+          "right": "purple pentagon. The core pink rhombus, purple pentagon, purple pentagon repeats; the 5th place is the 2nd of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              {
+                "s": "pentagon",
+                "c": 5
+              },
+              {
+                "s": "pentagon",
+                "c": 5
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              "?",
+              {
+                "s": "pentagon",
+                "c": 5
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "purple pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 5,
+              "rot": 0
+            },
+            "pink rhombus": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 4,
+              "rot": 0
+            },
+            "yellow pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 3,
+              "rot": 0
+            },
+            "purple rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 5,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape goes where the question mark is?",
+          "answer": "pink square",
+          "wrong": [
+            {
+              "option": "yellow triangle",
+              "text": "That is the shape after it. The core pink square, yellow triangle, orange trapezoid repeats; the 1st place is the 1st of the core."
+            },
+            {
+              "option": "orange trapezoid",
+              "text": "That is the shape before it. The core pink square, yellow triangle, orange trapezoid repeats; the 1st place is the 1st of the core."
+            },
+            {
+              "option": "purple square",
+              "text": "That shape is not in the pattern. The core pink square, yellow triangle, orange trapezoid repeats; the 1st place is the 1st of the core."
+            }
+          ],
+          "right": "pink square. The core pink square, yellow triangle, orange trapezoid repeats; the 1st place is the 1st of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              "?",
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "trapezoid",
+                "c": 2
+              },
+              {
+                "s": "square",
+                "c": 4
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "trapezoid",
+                "c": 2
+              },
+              {
+                "s": "square",
+                "c": 4
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "pink square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 4,
+              "rot": 0
+            },
+            "yellow triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 3,
+              "rot": 0
+            },
+            "orange trapezoid": {
+              "kind": "flat",
+              "s": "trapezoid",
+              "c": 2,
+              "rot": 0
+            },
+            "purple square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 5,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape goes where the question mark is?",
+          "answer": "yellow rectangle",
+          "wrong": [
+            {
+              "option": "purple square",
+              "text": "That is the shape after it. The core purple square, pink pentagon, orange hexagon, yellow rectangle repeats; the 8th place is the 4th of the core."
+            },
+            {
+              "option": "orange hexagon",
+              "text": "That is the shape before it. The core purple square, pink pentagon, orange hexagon, yellow rectangle repeats; the 8th place is the 4th of the core."
+            },
+            {
+              "option": "pink pentagon",
+              "text": "Find the place in the core. The core purple square, pink pentagon, orange hexagon, yellow rectangle repeats; the 8th place is the 4th of the core."
+            }
+          ],
+          "right": "yellow rectangle. The core purple square, pink pentagon, orange hexagon, yellow rectangle repeats; the 8th place is the 4th of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "square",
+                "c": 5
+              },
+              {
+                "s": "pentagon",
+                "c": 4
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "rectangle",
+                "c": 3
+              },
+              {
+                "s": "square",
+                "c": 5
+              },
+              {
+                "s": "pentagon",
+                "c": 4
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              "?",
+              {
+                "s": "square",
+                "c": 5
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            },
+            "purple square": {
+              "kind": "flat",
+              "s": "square",
+              "c": 5,
+              "rot": 0
+            },
+            "orange hexagon": {
+              "kind": "flat",
+              "s": "hexagon",
+              "c": 2,
+              "rot": 0
+            },
+            "pink pentagon": {
+              "kind": "flat",
+              "s": "pentagon",
+              "c": 4,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shape goes where the question mark is?",
+          "answer": "yellow triangle",
+          "wrong": [
+            {
+              "option": "pink rhombus",
+              "text": "That is the shape before it. The core yellow triangle, yellow triangle, pink rhombus, pink rhombus repeats; the 1st place is the 1st of the core."
+            },
+            {
+              "option": "purple triangle",
+              "text": "That shape is not in the pattern. The core yellow triangle, yellow triangle, pink rhombus, pink rhombus repeats; the 1st place is the 1st of the core."
+            },
+            {
+              "option": "yellow rectangle",
+              "text": "That shape is not in the pattern. The core yellow triangle, yellow triangle, pink rhombus, pink rhombus repeats; the 1st place is the 1st of the core."
+            }
+          ],
+          "right": "yellow triangle. The core yellow triangle, yellow triangle, pink rhombus, pink rhombus repeats; the 1st place is the 1st of the core.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              "?",
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              {
+                "s": "rhombus",
+                "c": 4
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              },
+              {
+                "s": "triangle",
+                "c": 3
+              }
+            ],
+            "nums": true,
+            "more": true
+          },
+          "optionPics": {
+            "yellow triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 3,
+              "rot": 0
+            },
+            "pink rhombus": {
+              "kind": "flat",
+              "s": "rhombus",
+              "c": 4,
+              "rot": 0
+            },
+            "purple triangle": {
+              "kind": "flat",
+              "s": "triangle",
+              "c": 5,
+              "rot": 0
+            },
+            "yellow rectangle": {
+              "kind": "flat",
+              "s": "rectangle",
+              "c": 3,
+              "rot": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two shapes go where the question marks are, in order?",
+          "answer": "orange hexagon, then purple circle",
+          "wrong": [
+            {
+              "option": "purple circle, then orange hexagon",
+              "text": "The two shapes are in the wrong order. The core orange hexagon, orange hexagon, pink pentagon, purple circle repeats: the 2nd place is the 2nd of the core and the 8th the 4th."
+            },
+            {
+              "option": "orange hexagon, then orange hexagon",
+              "text": "Each box has its own place in the core. The core orange hexagon, orange hexagon, pink pentagon, purple circle repeats: the 2nd place is the 2nd of the core and the 8th the 4th."
+            },
+            {
+              "option": "purple circle, then purple circle",
+              "text": "Each box has its own place in the core. The core orange hexagon, orange hexagon, pink pentagon, purple circle repeats: the 2nd place is the 2nd of the core and the 8th the 4th."
+            }
+          ],
+          "right": "orange hexagon, then purple circle. The core orange hexagon, orange hexagon, pink pentagon, purple circle repeats: the 2nd place is the 2nd of the core and the 8th the 4th.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              "?",
+              {
+                "s": "pentagon",
+                "c": 4
+              },
+              {
+                "s": "circle",
+                "c": 5
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "pentagon",
+                "c": 4
+              },
+              "?",
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "hexagon",
+                "c": 2
+              },
+              {
+                "s": "pentagon",
+                "c": 4
+              },
+              {
+                "s": "circle",
+                "c": 5
+              }
+            ],
+            "nums": true,
+            "more": false
+          },
+          "optionPics": {
+            "orange hexagon, then purple circle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 2
+                },
+                {
+                  "s": "circle",
+                  "c": 5
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "purple circle, then orange hexagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "circle",
+                  "c": 5
+                },
+                {
+                  "s": "hexagon",
+                  "c": 2
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "orange hexagon, then orange hexagon": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "hexagon",
+                  "c": 2
+                },
+                {
+                  "s": "hexagon",
+                  "c": 2
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "purple circle, then purple circle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "circle",
+                  "c": 5
+                },
+                {
+                  "s": "circle",
+                  "c": 5
+                }
+              ],
+              "nums": false,
+              "more": false
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two shapes go where the question marks are, in order?",
+          "answer": "pink rectangle, then purple rhombus",
+          "wrong": [
+            {
+              "option": "purple rhombus, then pink rectangle",
+              "text": "The two shapes are in the wrong order. The core pink rectangle, pink rectangle, blue hexagon, purple rhombus repeats: the 9th place is the 1st of the core and the 12th the 4th."
+            },
+            {
+              "option": "pink rectangle, then pink rectangle",
+              "text": "Each box has its own place in the core. The core pink rectangle, pink rectangle, blue hexagon, purple rhombus repeats: the 9th place is the 1st of the core and the 12th the 4th."
+            },
+            {
+              "option": "purple rhombus, then purple rhombus",
+              "text": "Each box has its own place in the core. The core pink rectangle, pink rectangle, blue hexagon, purple rhombus repeats: the 9th place is the 1st of the core and the 12th the 4th."
+            }
+          ],
+          "right": "pink rectangle, then purple rhombus. The core pink rectangle, pink rectangle, blue hexagon, purple rhombus repeats: the 9th place is the 1st of the core and the 12th the 4th.",
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              {
+                "s": "rhombus",
+                "c": 5
+              },
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              {
+                "s": "rhombus",
+                "c": 5
+              },
+              "?",
+              {
+                "s": "rectangle",
+                "c": 4
+              },
+              {
+                "s": "hexagon",
+                "c": 0
+              },
+              "?"
+            ],
+            "nums": true,
+            "more": false
+          },
+          "optionPics": {
+            "pink rectangle, then purple rhombus": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rectangle",
+                  "c": 4
+                },
+                {
+                  "s": "rhombus",
+                  "c": 5
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "purple rhombus, then pink rectangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 5
+                },
+                {
+                  "s": "rectangle",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "pink rectangle, then pink rectangle": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rectangle",
+                  "c": 4
+                },
+                {
+                  "s": "rectangle",
+                  "c": 4
+                }
+              ],
+              "nums": false,
+              "more": false
+            },
+            "purple rhombus, then purple rhombus": {
+              "kind": "prow",
+              "cells": [
+                {
+                  "s": "rhombus",
+                  "c": 5
+                },
+                {
+                  "s": "rhombus",
+                  "c": 5
+                }
+              ],
+              "nums": false,
+              "more": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

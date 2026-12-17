@@ -1,0 +1,231 @@
+{
+  "id": "g4-14.1.1",
+  "number": "14.1.1",
+  "name": "Use a rule to complete an addition or subtraction pattern",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use the rule",
+      "text": "A rule tells how to get from one number to the next. Add 375 means each number is 375 more than the one before; subtract 375 means 375 less. To find a missing number in the middle, use the rule on the number before it. To find a missing first number, go back: do the opposite of the rule. The 1st number is the start, so the 10th number is 9 steps after it: add 9 times the step."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 86,000 and subtract 375: 86,000, 85,625, 85,250, 84,875. The 10th number is 86,000 minus 9 times 375."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is add 64. What number goes where the question mark is?",
+          "answer": "618",
+          "wrong": [
+            {
+              "option": "628",
+              "text": "Add or subtract the tens carefully. 554 + 64 = 618."
+            },
+            {
+              "option": "682",
+              "text": "That is 64 too much. 554 + 64 = 618."
+            },
+            {
+              "option": "746",
+              "text": "That is 128 too much. 554 + 64 = 618."
+            }
+          ],
+          "right": "618. 554 + 64 = 618.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "n": 362
+              },
+              {
+                "n": 426
+              },
+              {
+                "n": 490
+              },
+              {
+                "n": 554
+              },
+              "?"
+            ],
+            "more": false
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rule is subtract 56. What number goes where the question mark is?",
+          "answer": "5,220",
+          "wrong": [
+            {
+              "option": "5,210",
+              "text": "Add or subtract the tens carefully. 5,276 − 56 = 5,220."
+            },
+            {
+              "option": "5,164",
+              "text": "That is 56 too little. 5,276 − 56 = 5,220."
+            },
+            {
+              "option": "5,332",
+              "text": "The rule subtracts; it does not add. 5,276 − 56 = 5,220."
+            }
+          ],
+          "right": "5,220. 5,276 − 56 = 5,220.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "n": 5388
+              },
+              {
+                "n": 5332
+              },
+              {
+                "n": 5276
+              },
+              "?",
+              {
+                "n": 5164
+              }
+            ],
+            "more": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is add 205. What number goes where the question mark is?",
+          "answer": "5,349",
+          "wrong": [
+            {
+              "option": "4,939",
+              "text": "The rule adds; it does not subtract. 5,144 + 205 = 5,349."
+            },
+            {
+              "option": "5,339",
+              "text": "Add or subtract the tens carefully. 5,144 + 205 = 5,349."
+            },
+            {
+              "option": "5,359",
+              "text": "Add or subtract the tens carefully. 5,144 + 205 = 5,349."
+            }
+          ],
+          "right": "5,349. 5,144 + 205 = 5,349.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              {
+                "n": 4734
+              },
+              {
+                "n": 4939
+              },
+              {
+                "n": 5144
+              },
+              "?",
+              {
+                "n": 5554
+              }
+            ],
+            "more": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The rule is subtract 56. What number goes where the question mark is?",
+          "answer": "5,223",
+          "wrong": [
+            {
+              "option": "5,111",
+              "text": "Going back undoes the rule: add, do not subtract. Go back: 5,167 + 56 = 5,223, because the rule subtracts 56 going forward."
+            },
+            {
+              "option": "5,233",
+              "text": "Add or subtract the tens carefully. Go back: 5,167 + 56 = 5,223, because the rule subtracts 56 going forward."
+            },
+            {
+              "option": "5,279",
+              "text": "That is 56 too much. Go back: 5,167 + 56 = 5,223, because the rule subtracts 56 going forward."
+            }
+          ],
+          "right": "5,223. Go back: 5,167 + 56 = 5,223, because the rule subtracts 56 going forward.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prow",
+            "cells": [
+              "?",
+              {
+                "n": 5167
+              },
+              {
+                "n": 5111
+              },
+              {
+                "n": 5055
+              },
+              {
+                "n": 4999
+              }
+            ],
+            "more": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 14,373 and add 195 each time. What is the 10th number?",
+          "answer": "16,128",
+          "wrong": [
+            {
+              "option": "15,933",
+              "text": "That is the 9th number. The 10th number is 9 steps after the 1st: 14,373 + 9 × 195 = 16,128."
+            },
+            {
+              "option": "1,950",
+              "text": "Start at 14,373, not at 0. The 10th number is 9 steps after the 1st: 14,373 + 9 × 195 = 16,128."
+            },
+            {
+              "option": "15,738",
+              "text": "That is 390 too little. The 10th number is 9 steps after the 1st: 14,373 + 9 × 195 = 16,128."
+            }
+          ],
+          "right": "16,128. The 10th number is 9 steps after the 1st: 14,373 + 9 × 195 = 16,128.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at 17,661 and subtract 392 each time. What is the 10th number?",
+          "answer": "14,133",
+          "wrong": [
+            {
+              "option": "13,741",
+              "text": "That is 10 steps: the 1st number is the start, so the 10th is only 9 steps on. The 10th number is 9 steps after the 1st: 17,661 − 9 × 392 = 14,133."
+            },
+            {
+              "option": "14,525",
+              "text": "That is the 9th number. The 10th number is 9 steps after the 1st: 17,661 − 9 × 392 = 14,133."
+            },
+            {
+              "option": "14,917",
+              "text": "That is 784 too much. The 10th number is 9 steps after the 1st: 17,661 − 9 × 392 = 14,133."
+            }
+          ],
+          "right": "14,133. The 10th number is 9 steps after the 1st: 17,661 − 9 × 392 = 14,133.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

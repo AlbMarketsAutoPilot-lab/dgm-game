@@ -1314,7 +1314,25 @@
   skill in the other system, as Grade 2's twin chapters do (13.1.1 Metric converts km, m, cm and mm; 13.4.1 US
   converts mi, yd, ft and in.). No new picture kind: `table` (comma form, upright) and `peri`; no screenshots needed.
   Fractions in the questions are in simplest form; sums and differences of mixed numbers keep their bottom number.
-- **The next session** (Grade 4 Topic 14, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 14 "Algebra: Generate and Analyze Patterns" (M9, 17 Dec 2026), 10 chapters, 14.1.1 to 14.4.1**
+  (owner's list, 4 lessons; "also consider" items made chapters 14.1.2, 14.1.3, 14.2.2, 14.3.2-14.3.4). Grades 2 and 3
+  continue counting patterns within 1,000 and fill add and subtract In/Out tables; Grade 4 Topic 5 fills "divide by 1
+  digit" tables; no grade below makes shape patterns. Topic 14 goes further (Common Core 4.OA.C.5, with 4.NBT.B.4-6):
+  number patterns to ten thousands from a rule (the blank next, in the middle or first, the 8th to 12th number);
+  features the rule does not say, as one-line statements ("It goes up 15 each time.", "They go odd, even, odd, even.",
+  "Ones digits: 5, 0, 5, 0, …", "All are multiples of 5.", the nth number, a number in the pattern), "which is true" and
+  "which is NOT true", for a pattern shown and for a rule only, and which number will be in the pattern; × and ÷ tables
+  (× 1 and 2 digits, ÷ 10, 100, tens, 25 and 50; an Out, an In, the rule); tables with all four operations (an Out, an
+  In, the one rule that fits every column when the first column also fits a trap rule, the wrong Out); repeating shape
+  patterns with cores of 2 to 4 shapes (the next, the 13th to 120th by dividing by the core's length, how many of one
+  shape in the first N), making a pattern (the right row, the core, how many of a shape, a whole number of cores),
+  shapes that turn by quarter turns and shape and color on cores of their own, gaps to complete (one, first, two in
+  order); growing tile patterns (Step 4, Step 8-15, Step 20-60, how many more from one step to another, which step has
+  N squares). No units. New picture kind `prow` (`src/render/art-pat.ts`): a row of shapes, numbers or red question
+  boxes with places under them and "…", wrapping (`per`); answers are its shape pictures (`flat`) or short rows; `io`
+  gained op "×" (commas, "multiply by ___"). Seen at 390x844, 360x640 and 844x390: statement answers kept to one line
+  and the 14.1.2 pattern written in the question (two-line answers were cut sideways), core answers drawn, not listed.
+- **The next session** (Grade 4 Topic 15, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
