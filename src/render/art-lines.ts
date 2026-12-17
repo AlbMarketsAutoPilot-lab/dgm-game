@@ -8,7 +8,9 @@
 //   the side, each part's product written inside or a question mark;
 // - darray (Grade 4 Topic 5): an array of dots, `rows` rows of `cols`, the columns in tens with a small gap after each ten;
 //   `split`: the tens part and the ones part in two colors with a dashed line between them;
-// - cstrip (Grade 4 Topic 6): a strip diagram, one row of equal boxes per name, for comparison and multi-step stories.
+// - cstrip (Grade 4 Topic 6): a strip diagram, one row of equal boxes per name, for comparison and multi-step stories;
+// - prot and afan (Grade 4 Topic 15): a protractor (half, two scales) or a circle dial with red rays, and an angle fan
+//   (rays from one vertex, each angle's measure, x or a question mark written in it).
 // The game's own style: paper card, purple ink outline, soft festival colors; wide and low for small and sideways screens.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -194,4 +196,82 @@ export function cstrip(rows: CRow[], whole?: number | "?", diff?: number | "?"):
   const say = (v: number | "?" | "") => (v === "?" ? "a question mark" : v === "" ? "empty" : cmN(v));
   const said = rows.map((r) => `${r.name}: ${r.segs.map((g) => `${g.n ?? 1} ${g.dash ? "dashed " : ""}box${(g.n ?? 1) > 1 ? "es" : ""} of ${say(g.v)}`).join(" and ")}${r.tot !== undefined ? `, in all ${say(r.tot)}` : ""}`).join("; ");
   return svg(W, H, `A strip diagram. ${said}${diff !== undefined ? `; the difference is ${say(diff)}` : ""}${whole !== undefined ? `; all together ${say(whole)}` : ""}.`, s);
+}
+
+// ---- Grade 4 Topic 15: the protractor and the angle fan ----
+/** A direction in degrees (0 to the right, counterclockwise) at radius r from (cx, cy). */
+const at = (cx: number, cy: number, r: number, deg: number): LPt => [cx + r * Math.cos((deg * Math.PI) / 180), cy - r * Math.sin((deg * Math.PI) / 180)];
+/** An arc from direction a to direction b, counterclockwise. */
+function arc(cx: number, cy: number, r: number, a: number, b: number, col: string, w = 2.6): string {
+  const sw = (((b - a) % 360) + 360) % 360, [x0, y0] = at(cx, cy, r, a), [x1, y1] = at(cx, cy, r, b);
+  return `<path d="M${f2(x0)} ${f2(y0)}A${r} ${r} 0 ${sw > 180 ? 1 : 0} 0 ${f2(x1)} ${f2(y1)}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+}
+const rayTo = (o: LPt, e: LPt, col: string) => seg(o, e, col) + head(o, e, col);
+/** A protractor (Grade 4 Topic 15). Half (`full` false): both scales, every 20° written (large enough for phones), the outer scale from 0 at the
+ * left, the inner (blue) from 0 at the right; long ticks every 10°, short ones every 5°. Full: a circle dial from 0 at the right, counterclockwise,
+ * every 30° written, ticks every 10°. `rays`: red rays from the center at those directions (0 = right,
+ * counterclockwise), letters `names` beside their tips and `v` under the center; `mark`: the angle marked with an arc,
+ * from the first direction to the second, counterclockwise; `pts`: dots with letters just outside the scale. */
+export type Prot = { rays: number[]; names?: string[]; v?: string; mark?: [number, number]; pts?: [number, string][]; full?: boolean };
+/** text with a light halo, so a ray under it does not hide it */
+const htxt = (x: number, y: number, t: string | number, size: number, fill: string, rot = 0) => `<text transform="translate(${f2(x)} ${f2(y)})${rot ? ` rotate(${f2(rot)})` : ""}" y="${f2(size * 0.36)}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${fill}" stroke="#eef6fd" stroke-width="3.2" paint-order="stroke">${t}</text>`;
+export function prot(p: Prot): string {
+  const full = !!p.full, W = full ? 300 : 360, H = full ? 234 : 200, cx = W / 2, cy = full ? 117 : 180, R = full ? 104 : 140;
+  let s = card(W, H), rays = "";
+  p.rays.forEach((d) => { rays += rayTo([cx, cy], at(cx, cy, R + (full ? 7 : 12), d), C.red); });
+  if (full) {
+    s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#e6f1fb" ${S2}/>`;
+    for (let t = 0; t < 360; t += 10) { const [x0, y0] = at(cx, cy, R, t), [x1, y1] = at(cx, cy, R - (t % 30 ? 8 : 14), t); s += `<path d="M${f2(x0)} ${f2(y0)}L${f2(x1)} ${f2(y1)}" stroke="${INK}" stroke-width="${t % 30 ? 1.4 : 2.2}"/>`; }
+    if (p.mark) s += arc(cx, cy, 24, p.mark[0], p.mark[1], C.orange, 3.4);
+    s += rays;
+    for (let t = 0; t < 360; t += 30) { const [x, y] = at(cx, cy, R - 30, t); s += htxt(x, y, t, 17, INK); }
+  } else {
+    s += `<path d="M${cx - R} ${cy}A${R} ${R} 0 0 1 ${cx + R} ${cy}Z" fill="#e6f1fb" ${S2}/>`;
+    for (let t = 0; t <= 180; t += 5) { const [x0, y0] = at(cx, cy, R, t), [x1, y1] = at(cx, cy, R - (t % 20 === 0 ? 14 : t % 10 ? 6 : 10), t); s += `<path d="M${f2(x0)} ${f2(y0)}L${f2(x1)} ${f2(y1)}" stroke="${INK}" stroke-width="${t % 10 ? 1.2 : 2}"/>`; }
+    if (p.mark) s += arc(cx, cy, 28, p.mark[0], p.mark[1], C.orange, 3.4);
+    s += rays;
+    for (let t = 0; t <= 180; t += 20) {
+      const [ox, oy] = at(cx, cy, R - 22, t), [ix, iy] = at(cx, cy, R - 44, t);
+      s += htxt(ox, oy, 180 - t, 16.5, INK, 90 - t) + htxt(ix, iy, t, 14.5, C.deep, 90 - t);
+    }
+  }
+  for (const [d, n] of p.pts ?? []) { const [x, y] = at(cx, cy, R + 7, d), [lx, ly] = at(cx, cy, R + 22, d); s += `<circle cx="${f2(x)}" cy="${f2(y)}" r="5" fill="${INK}"/>${txt(lx, ly + 6, n, 18)}`; }
+  p.rays.forEach((d, i) => {
+    const n = p.names?.[i];
+    if (!n) return;
+    const flat = d % 180 === 0, [x, y] = flat ? [cx + (d === 0 ? R - 6 : -(R - 6)), cy + 19] : at(cx, cy, R + 27, d);
+    s += txt(x, y + 6, n, 18, C.red);
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${INK}"/>`;
+  if (p.v) s += txt(cx, cy + 20, p.v, 18);
+  const label = full ? "A circle dial marked in degrees" : "A protractor with an outer scale and an inner scale";
+  return svg(W, H, `${label}; rays at ${p.rays.map((d) => (full ? d : `${d} on the inner scale`)).join(" and ")}${p.pts ? `; points ${p.pts.map(([d, n]) => `${n} at ${d}`).join(", ")}` : ""}.`, s);
+}
+
+/** An angle fan (Grade 4 Topic 15): rays from one vertex at the directions `dirs` (0 = right, counterclockwise, in
+ * order); `labs[i]` is written in the angle from dirs[i] to the next (the last to the first again when `full`): a
+ * measure like "40°", "x", "?" (a red box) or "" (only the arc); no `labs`: no arcs. `rt`: angles marked with a right-
+ * angle square. `names`: the vertex letter, then a letter at each ray's tip. */
+export type Fan = { dirs: number[]; labs?: string[]; full?: boolean; rt?: number[]; names?: string[] };
+export function afan(f: Fan): string {
+  const full = !!f.full, W = full ? 300 : 320, H = full ? 226 : 168, cx = W / 2, cy = full ? 113 : 146, L = full ? 98 : 118;
+  let s = card(W, H);
+  const n = f.dirs.length, parts = full ? n : n - 1;
+  for (let i = 0; i < parts && f.labs; i++) {
+    const a = f.dirs[i], b = i + 1 < n ? f.dirs[i + 1] : f.dirs[0] + 360, m = (a + b) / 2, lab = f.labs[i] ?? "", small = b - a < 32;
+    if (f.rt?.includes(i)) s += `<path d="M16 0V-16H0" transform="translate(${cx} ${cy}) rotate(${-a})" fill="none" stroke="${C.orange}" stroke-width="2.6"/>`;
+    else s += arc(cx, cy, 24 + (i % 2) * 9, a, b, C.orange);
+    if (!lab) continue;
+    const [x, y] = at(cx, cy, small ? 84 : 60, m);
+    s += lab === "?" ? ask(x, y, 14) : txt(x, y + 7, lab, 19, C.deep);
+  }
+  f.dirs.forEach((d, i) => {
+    s += rayTo([cx, cy], at(cx, cy, L, d), C.red);
+    const nm = f.names?.[i + 1];
+    if (nm) { const [x, y] = at(cx, cy, L + 14, d); s += txt(x, y + 6, nm, 17); }
+  });
+  s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${INK}"/>`;
+  if (f.names?.[0]) s += txt(cx, cy + 20, f.names[0], 17);
+  const said = f.labs ? `; the angles marked ${f.labs.map((l) => (l === "?" ? "a question mark" : l || "with an arc")).join(", ")}` : "";
+  return svg(W, H, `${f.dirs.length} rays from one point${f.names ? ` ${f.names[0]}, to ${f.names.slice(1).join(", ")}` : ""}${said}.`, s);
 }

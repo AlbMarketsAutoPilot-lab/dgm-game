@@ -13,7 +13,7 @@ import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { dgrid, type DLine, dline, type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
-import { amodel, type CRow, cstrip, darray, type LFig, lines, turn } from "./art-lines";
+import { afan, amodel, type CRow, cstrip, darray, type Fan, type LFig, lines, prot, type Prot, turn } from "./art-lines";
 import { type PCell, prow } from "./art-pat";
 export type { PCell } from "./art-pat";
 export type { Share, ShareLook } from "./art-share";
@@ -137,6 +137,8 @@ export type CountPic =
   | { kind: "dial"; max: number; step: number; lab: number; v: number; unit: "g" | "kg" | "oz" | "lb" }
   | { kind: "lines"; figs: LFig[]; rt?: [number, number, number] }
   | { kind: "turn"; n: number; k: number }
+  | ({ kind: "prot" } & Prot)
+  | ({ kind: "afan" } & Fan)
   | { kind: "amodel"; top: number[]; side: number; show: (number | null)[]; wide?: boolean; askTop?: number; askSide?: boolean; blank?: boolean; left?: number[]; askLeft?: number }
   | { kind: "darray"; rows: number; cols: number; split?: boolean }
   | { kind: "cstrip"; rows: CRow[]; whole?: number | "?"; diff?: number | "?" }
@@ -868,6 +870,8 @@ export function countPic(p: CountPic): string {
     case "dial": return dial(p.max, p.step, p.lab, p.v, p.unit);
     case "lines": return lines(p.figs, p.rt);
     case "turn": return turn(p.n, p.k);
+    case "prot": return prot(p);
+    case "afan": return afan(p);
     case "amodel": return amodel(p.top, p.side, p.show, p);
     case "darray": return darray(p.rows, p.cols, !!p.split);
     case "cstrip": return cstrip(p.rows, p.whole, p.diff);

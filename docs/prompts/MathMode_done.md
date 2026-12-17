@@ -1332,7 +1332,28 @@
   boxes with places under them and "…", wrapping (`per`); answers are its shape pictures (`flat`) or short rows; `io`
   gained op "×" (commas, "multiply by ___"). Seen at 390x844, 360x640 and 844x390: statement answers kept to one line
   and the 14.1.2 pattern written in the question (two-line answers were cut sideways), core answers drawn, not listed.
-- **The next session** (Grade 4 Topic 15, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 15 "Geometric Measurement: Understand Concepts of Angles and Angle Measurement" (M9, 17 Dec 2026),
+  12 chapters, 15.1.1 to 15.6.1** (owner's list, 6 lessons, none created). `checkT15` in `test/math-g4.test.ts` works
+  every answer out again from the question and the picture (points on the figure, the fan's ray directions and labels,
+  the protractor's rays, marks and points, the circle's parts). Grade 3 Topic 17 already names points, lines, rays,
+  segments and angles, sorts acute, right, obtuse and straight angles (degrees in fives, clock hands on the hour) and
+  finds 1/n or k/n of a turn with n to 12. Topic 15 goes further (Common Core 4.G.A.1, 4.MD.C.5-7): other names for one
+  line or ray, how many segments, rays and angles points or rays make, the largest angle by its letters; kinds from three
+  letters, from a straight angle or a full turn split into parts, clock hands at :20, :30 and :40, true sentences about
+  angles; k/360, simplest form, minutes as 60ths; measures from fractions (n to 90), the minute hand, compared or left
+  over; unit angles (counted on circles of 12 to 24 parts, the hard ones by the parts not shaded), how many in an angle,
+  a circle dial read from 0 or between two rays; estimates against 45°, 90°, 135° and 180°; both protractor scales (a
+  ray on 0 at the right or the left, neither on 0, three named rays), drawing (the point from the red ray, the next step,
+  the wrong scale, a first ray not on 0); adjacent angles (a whole, a straight line, a right angle, a full turn), word
+  problems and equations with x. **Metric and US:** only 15.6.1 "Choose the appropriate measuring tool" has units
+  (centimeter ruler, meter stick, kilograms, milliliters, Celsius; inch ruler, yardstick, pounds, cups, Fahrenheit); the
+  angle chapters use degrees only. New picture kinds in `src/render/art-lines.ts`: `prot` (a half protractor with two
+  scales, written every 20° so the numbers stay large on a 360x640 phone, long marks every 10° and short ones every 5°;
+  `full`: a circle dial written every 30°; numbers with a light halo over the rays) and `afan` (rays from one vertex,
+  each angle's measure, x or a red question mark; `full` for a full turn). Seen at 390x844, 360x640 and 844x390:
+  labels every 10° ran together, a 36-part circle was too dense to count and 4-line questions shrank the pictures, so
+  the questions were shortened ("How many degrees is the ? angle?") and improper fraction distractors removed.
+- **The next session** (Grade 4 Topic 16, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

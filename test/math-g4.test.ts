@@ -1664,6 +1664,198 @@ function checkT14(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 15: Geometric Measurement: Understand Concepts of Angles and Angle Measurement. */
+const gcd15 = (a: number, b: number): number => (b ? gcd15(b, a % b) : a);
+const kind15 = (d: number) => (d < 90 ? "acute" : d === 90 ? "right" : d < 180 ? "obtuse" : "straight");
+const TRUE15 = ["Two right angles make a straight angle.", "A right angle and an acute angle make an obtuse angle.", "Half of a straight angle is a right angle.", "Half of an obtuse angle is acute.", "An obtuse angle is greater than a right angle.", "Two acute angles can make a right angle."];
+const FALSE15 = ["Two acute angles always make an obtuse angle.", "A straight angle is 90°.", "Two obtuse angles can make a straight angle.", "Two right angles make an obtuse angle.", "Half of a right angle is obtuse.", "An acute angle can be 90°.", "A right angle and an obtuse angle make a straight angle.", "Half of an acute angle is a right angle."];
+/** what each estimate phrase means, a little wider than the generator's own ranges */
+const PHR15: Record<string, [number, number]> = { "a little more than a right angle": [91, 115], "a little less than a right angle": [65, 89], "about half of a right angle": [38, 52], "a little less than a straight angle": [155, 179], "about a third of a right angle": [25, 35], "halfway between a right angle and a straight angle": [125, 145] };
+const STEPS15 = (t: string, A: string, B: string) => [`Draw ray ${A}${B}.`, `Put the center of the protractor on ${A} and its 0 line on ray ${A}${B}.`, `Mark a point at ${t}° on the scale that starts at 0 on ray ${A}${B}.`, `Draw a ray from ${A} through the point at ${t}°.`];
+/** "34 + x = 115", "x = 180 − 54 − 56": true for this x? */
+const eq15 = (e: string, x: number) => {
+  const side = (t: string) => { const k = t.split(" "); let v = k[0] === "x" ? x : Number(k[0]); for (let i = 1; i < k.length; i += 2) { const y = k[i + 1] === "x" ? x : Number(k[i + 1]); expect(["+", "−"], e).toContain(k[i]); v = k[i] === "+" ? v + y : v - y; } return v; };
+  const [l, r] = e.split(" = "); expect(r, e).toBeDefined(); return side(l) === side(r);
+};
+function checkT15(q: Question, us: boolean): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const isKind = (d: number) => { expect(d > 0 && d <= 180, `${Q}: ${d}`).toBe(true); expect([...opts].sort(), Q).toEqual(["acute", "obtuse", "right", "straight"]); return exactlyOne((o) => o === kind15(d)); };
+  /** an option "k/n" worth k0/n0 (in simplest form when asked) */
+  const isFr = (k0: number, n0: number, simplest = false) => exactlyOne((o) => { const m = /^(\d+)\/(\d+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); const [k, n] = [Number(m![1]), Number(m![2])]; return k * n0 === n * k0 && (!simplest || gcd15(k, n) === 1); });
+  const deg = (o: string) => { const m = /^(\d+)°$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); return Number(m![1]); };
+  const fanOf = () => { expect(p?.kind, Q).toBe("afan"); return p as Extract<CountPic, { kind: "afan" }>; };
+  const protOf = (full: boolean) => { expect(p?.kind, Q).toBe("prot"); const r = p as Extract<CountPic, { kind: "prot" }>; expect(!!r.full, Q).toBe(full); return r; };
+  const figOf = (t: string) => { expect(p?.kind, Q).toBe("lines"); const f = (p as Extract<CountPic, { kind: "lines" }>).figs; expect(f.length).toBe(1); expect(f[0].t, Q).toBe(t); return f[0]; };
+  /** the points of a figure lie on the segment between its first two points (a ray: from its endpoint) */
+  const between = (f: { p: [number, number][] }) => { const [a, b] = f.p; for (const c of f.p.slice(2)) { const cr = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), t = ((c[0] - a[0]) * (b[0] - a[0]) + (c[1] - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2); expect(Math.abs(cr) / Math.hypot(b[0] - a[0], b[1] - a[1]), Q).toBeLessThan(1.5); expect(t > 0.1 && t < 0.9, Q).toBe(true); } };
+  const turnOf = () => { expect(p?.kind, Q).toBe("turn"); return p as Extract<CountPic, { kind: "turn" }>; };
+  /** a fan's angles, from each ray to the next (and back to the first when it goes all the way around), with their labels */
+  const parts = () => {
+    const f = fanOf(), d = f.dirs, n = d.length, k = f.full ? n : n - 1, sz = Array.from({ length: k }, (_, i) => (i + 1 < n ? d[i + 1] : d[0] + 360) - d[i]);
+    d.forEach((x, i) => { if (i) expect(x, Q).toBeGreaterThan(d[i - 1]); });
+    if (!f.full) expect(d[0] >= 0 && d[n - 1] <= 180, Q).toBe(true);
+    const labs = f.labs!; expect(labs.length, Q).toBe(k);
+    labs.forEach((l, i) => { if (/°$/.test(l)) expect(deg(l), Q).toBe(sz[i]); });
+    return { f, sz, labs };
+  };
+  /** the angle with the question mark: its size in the picture, and the whole minus the parts written */
+  const askPart = (whole: number) => {
+    const { sz, labs } = parts(); expect(labs.filter((l) => l === "?").length, Q).toBe(1);
+    const j = labs.indexOf("?"); expect(sz.reduce((a, b) => a + b, 0), Q).toBe(whole);
+    expect(whole - labs.filter((l) => l !== "?").reduce((a, l) => a + deg(l), 0), Q).toBe(sz[j]);
+    return isN(sz[j]);
+  };
+  const xPart = (whole: number) => {
+    const { sz, labs } = parts(), xs = sz.filter((_, i) => labs[i] === "x"); expect(xs.length, Q).toBeGreaterThan(1); expect(new Set(xs).size, Q).toBe(1);
+    expect(sz.reduce((a, b) => a + b, 0), Q).toBe(whole);
+    const known = labs.filter((l) => l !== "x").reduce((a, l) => a + deg(l), 0); expect((whole - known) / xs.length, Q).toBe(xs[0]);
+    return isN(xs[0]);
+  };
+  const named = () => { const f = fanOf(); expect(f.names?.length, Q).toBe(f.dirs.length + 1); return (c: string) => { const i = f.names!.indexOf(c); expect(i, `${Q}: ${c}`).toBeGreaterThan(0); return f.dirs[i - 1]; }; };
+  const pointAt = (r: Extract<CountPic, { kind: "prot" }>, d: number) => exactlyOne((o) => { const m = /^point ([A-Z])$/.exec(o); expect(m, o).not.toBeNull(); const pt = r.pts!.find(([, n]) => n === m![1]); expect(pt, o).toBeDefined(); return pt![0] === d; });
+  let m: RegExpExecArray | null;
+  // ---- 15.1.1 ----
+  if ((m = /^Which is another name for line ([A-Z])([A-Z])\?$/.exec(Q))) {
+    const f = figOf("line"); between(f); expect(f.names).toEqual(expect.arrayContaining([m[1], m[2]]));
+    return exactlyOne((o) => { const r = /^line ([A-Z])([A-Z])$/.exec(o); return !!r && r[1] !== r[2] && f.names.includes(r[1]) && f.names.includes(r[2]) && o !== `line ${m![1]}${m![2]}`; });
+  }
+  if ((m = /^Which is another name for ray ([A-Z])([A-Z])\?$/.exec(Q))) {
+    const f = figOf("ray"); between(f); const E = f.names[0]; expect([m[1], f.names.includes(m[2])]).toEqual([E, true]);
+    return exactlyOne((o) => { const r = /^ray ([A-Z])([A-Z])$/.exec(o); return !!r && r[1] === E && r[2] !== E && f.names.includes(r[2]) && o !== `ray ${m![1]}${m![2]}`; });
+  }
+  if (Q === "How many different line segments can be named with these points?") { const f = figOf("segment"); between(f); const n = f.names.length; return isN((n * (n - 1)) / 2); }
+  if (Q === "How many different rays can be named with two of these points?") { const f = figOf("line"); between(f); return isN(2 * (f.names.length - 1)); }
+  if (Q === "How many different angles do these rays make? Count every angle made by two of the rays.") { const d = fanOf().dirs; expect(d[0] > 0 && d[d.length - 1] < 180, Q).toBe(true); return isN((d.length * (d.length - 1)) / 2); }
+  if (Q === "Which angle in the picture is the largest?") {
+    const f = fanOf(), nm = f.names!, k = f.dirs.length; expect(f.dirs[k - 1] - f.dirs[0], Q).toBeLessThan(180);
+    return exactlyOne((o) => o === `angle ${nm[1]}${nm[0]}${nm[k]}` || o === `angle ${nm[k]}${nm[0]}${nm[1]}`);
+  }
+  // ---- 15.1.2 ----
+  if ((m = /^What kind of angle is angle ([A-Z])([A-Z])([A-Z])\?$/.exec(Q))) {
+    const f = fanOf(), dir = named(); expect(f.names![0], Q).toBe(m[2]);
+    const d = Math.abs(dir(m[1]) - dir(m[3])); if (f.dirs.includes(90) && f.dirs.length === 3) expect(f.rt, Q).toEqual([0, 1]); else expect(f.rt, Q).toBeUndefined();
+    return isKind(d);
+  }
+  if ((m = /^Two angles together make a straight angle\. One of them is (\d+)°\. What kind of angle is the other one\?$/.exec(Q))) return isKind(180 - N(m[1]));
+  if ((m = /^At (\d+):(\d\d), what kind of angle do the hands of a clock make\?$/.exec(Q))) {
+    const h = N(m[1]) % 12, mm = N(m[2]), a = Math.abs(30 * h + mm / 2 - 6 * mm); expect(N(m[1]) >= 1 && N(m[1]) <= 12 && mm < 60).toBe(true);
+    return isKind(Math.min(a, 360 - a));
+  }
+  if ((m = /^Three angles together make a straight angle\. Two of them are (\d+)° and (\d+)°\. What kind of angle is the third one\?$/.exec(Q))) return isKind(180 - N(m[1]) - N(m[2]));
+  if ((m = /^Four angles go all the way around a point\. Three of them are (\d+)°, (\d+)° and (\d+)°\. What kind of angle is the fourth one\?$/.exec(Q))) return isKind(360 - N(m[1]) - N(m[2]) - N(m[3]));
+  if (Q === "Which sentence about angles is true?") { for (const o of opts) expect([...TRUE15, ...FALSE15], o).toContain(o); return exactlyOne((o) => TRUE15.includes(o)); }
+  // ---- 15.2.1 ----
+  if (Q === "What fraction of the circle does the shaded angle turn through?") { const t = turnOf(); expect(gcd15(t.k, t.n), Q).toBe(1); return isFr(t.k, t.n); }
+  if ((m = /^A one-degree angle turns through 1\/360 of a circle\. What fraction of a circle does a (\d+)° angle turn through\?$/.exec(Q))) return isFr(N(m[1]), 360);
+  if ((m = /^What fraction of a full turn is an angle of (\d+)°, in simplest form\?$/.exec(Q))) return isFr(N(m[1]), 360, true);
+  if ((m = /^The minute hand of a clock moves (\d+) minutes\. What fraction of a full turn is that, in simplest form\?$/.exec(Q))) return isFr(N(m[1]), 60, true);
+  if (Q === "What fraction of the circle is the shaded angle, in simplest form?") { const t = turnOf(); return isFr(t.k, t.n, true); }
+  // ---- 15.2.2 ----
+  const ofTurn = (k: string, n: string) => { expect((360 * N(k)) % N(n), Q).toBe(0); return (360 * N(k)) / N(n); };
+  if ((m = /^How many degrees is (\d+)\/(\d+) of a full turn\?$/.exec(Q))) return isN(ofTurn(m[1], m[2]));
+  if ((m = /^A (?:sprinkler turns through|lighthouse light sweeps through|robot arm turns through) (\d+)\/(\d+) of a full (?:circle|turn)\. How many degrees does it turn\?$/.exec(Q))) return isN(ofTurn(m[1], m[2]));
+  if ((m = /^The minute hand of a clock moves for (\d+) minutes\. How many degrees does it turn\?$/.exec(Q))) return isN(6 * N(m[1]));
+  if ((m = /^Angle A turns through (\d+)\/(\d+) of a circle\. Angle B turns through (\d+)\/(\d+) of a circle\. How many degrees bigger is angle A than angle B\?$/.exec(Q))) return isN(ofTurn(m[1], m[2]) - ofTurn(m[3], m[4]));
+  if ((m = /^A (?:sprinkler|fan|wheel|robot) turns (\d+)\/(\d+) of a full turn, then (\d+)\/(\d+) of a full turn more\. How many more degrees must it turn to make a full turn\?$/.exec(Q))) return isN(360 - ofTurn(m[1], m[2]) - ofTurn(m[3], m[4]));
+  // ---- 15.3.1 ----
+  if ((m = /^Each small angle in the circle is a unit angle of (\d+)°\. How many degrees is the shaded angle\?$/.exec(Q))) { const t = turnOf(); expect(360 / t.n, Q).toBe(N(m[1])); return isN(t.k * N(m[1])); }
+  if ((m = /^How many unit angles of (\d+)° make an angle of (\d+)°\?$/.exec(Q))) { expect(N(m[2]) % N(m[1]), Q).toBe(0); return isN(N(m[2]) / N(m[1])); }
+  if (Q === "How many degrees is the marked angle on this dial?") { const r = protOf(true); expect(r.mark, Q).toEqual(r.rays); return isN((((r.rays[1] - r.rays[0]) % 360) + 360) % 360); }
+  if ((m = /^Each small angle is 1\/(\d+) of the circle\. How many degrees is the shaded angle\?$/.exec(Q))) { const t = turnOf(); expect(t.n, Q).toBe(N(m[1])); return isN((360 / t.n) * t.k); }
+  // ---- 15.3.2 ----
+  if (Q === "About how many degrees is this angle?") {
+    const f = fanOf(), d = f.dirs[1] - f.dirs[0]; expect(f.dirs.length).toBe(2);
+    expect(Math.abs(deg(q.answer) - d), Q).toBeLessThanOrEqual(3); for (const w of q.wrong) expect(Math.abs(deg(w.option) - d), Q).toBeGreaterThanOrEqual(15);
+    return exactlyOne((o) => Math.abs(deg(o) - d) <= 3);
+  }
+  if ((m = /^An angle is (.+)\. Which measure could it be\?$/.exec(Q))) { const r = PHR15[m[1]]; expect(r, Q).toBeDefined(); return exactlyOne((o) => deg(o) >= r[0] && deg(o) <= r[1]); }
+  if ((m = /^(\w+) says this angle is about (\d+)°\. What is a better estimate\?$/.exec(Q))) {
+    const f = fanOf(), d = f.dirs[1] - f.dirs[0]; expect(Math.abs(N(m[2]) - d), Q).toBeGreaterThan(60);
+    for (const w of q.wrong) expect(Math.abs(deg(w.option) - d), Q).toBeGreaterThanOrEqual(30);
+    return exactlyOne((o) => Math.abs(deg(o) - d) <= 5);
+  }
+  // ---- 15.4.1 and 15.4.2: the protractor ----
+  if (Q === "How many degrees is the marked angle?") { const r = protOf(false); expect(r.rays.length).toBe(2); expect([...r.mark!].sort((a, b) => a - b), Q).toEqual([...r.rays].sort((a, b) => a - b)); return isN(r.mark![1] - r.mark![0]); }
+  if ((m = /^How many degrees is angle ([A-Z])([A-Z])([A-Z])\?$/.exec(Q))) {
+    const r = protOf(false); expect(r.v, Q).toBe(m[2]); const dir = (c: string) => { const i = r.names!.indexOf(c); expect(i, Q).toBeGreaterThanOrEqual(0); return r.rays[i]; };
+    return isN(Math.abs(dir(m[1]) - dir(m[3])));
+  }
+  if ((m = /^(\w+) wanted to draw an? (\d+)° angle but marked the wrong scale\. How many degrees is the angle \1 drew\?$/.exec(Q))) {
+    const r = protOf(false), A = r.mark![1] - r.mark![0]; expect(r.rays.includes(0) || r.rays.includes(180), Q).toBe(true); expect(A, Q).toBe(180 - N(m[2])); return isN(A);
+  }
+  if ((m = /^(\w+) draws an? (\d+)° angle from the red ray\. Which point does the second ray go through\?$/.exec(Q))) {
+    const r = protOf(false), t = N(m[2]); expect(r.rays.length === 1 && r.rays[0] % 180 === 0, Q).toBe(true); return pointAt(r, r.rays[0] === 0 ? t : 180 - t);
+  }
+  if ((m = /^The red ray is on (\d+) of the inner scale\. Which point makes an? (\d+)° angle with it\?$/.exec(Q))) {
+    const r = protOf(false), a = N(m[1]), t = N(m[2]); expect(r.rays, Q).toEqual([a]);
+    return exactlyOne((o) => { const pt = r.pts!.find(([, n]) => `point ${n}` === o); expect(pt, o).toBeDefined(); return Math.abs(pt![0] - a) === t; });
+  }
+  if ((m = /^(\w+) is drawing an? (\d+)° angle with a protractor\. The step just done: "(.+)" What is the next step\?$/.exec(Q))) {
+    const ab = /ray ([A-Z])([A-Z])/.exec(m[3])!, S = STEPS15(m[2], ab[1], ab[2]), i = S.indexOf(m[3]); expect(i >= 0 && i < 3, Q).toBe(true);
+    return exactlyOne((o) => o === S[i + 1]);
+  }
+  // ---- 15.5.1: adjacent angles ----
+  const QM = "How many degrees is the ? angle?";
+  if (Q === "What is the measure of the whole angle?") { const { sz, labs } = parts(); expect(labs.every((l) => /°$/.test(l)), Q).toBe(true); return isN(sz.reduce((a, b) => a + b, 0)); }
+  if ((m = new RegExp(`^The whole angle is (\\d+)°\\. ${QM.replace(/[?.]/g, "\\$&")}$`).exec(Q))) return askPart(N(m[1]));
+  if (Q === `The rays make a straight line. ${QM}`) { expect(fanOf().dirs[0], Q).toBe(0); return askPart(180); }
+  if (Q === `The whole angle is a right angle. ${QM}`) return askPart(90);
+  if (Q === `The angles fill a full turn. ${QM}`) { expect(fanOf().full, Q).toBe(true); return askPart(360); }
+  // ---- 15.5.2: word problems ----
+  const W2: [RegExp, (n: number[]) => number][] = [
+    [/^(?:\w+) opens a door (\d+)°\. Then \w+ opens it (\d+)° more\. How many degrees is the door open now\?$/, ([a, b]) => a + b],
+    [/^A crane's arm turns (\d+)°, then (\d+)° more the same way\. How many degrees does it turn in all\?$/, ([a, b]) => a + b],
+    [/^\w+ tilts a telescope up (\d+)°, then (\d+)° more\. How many degrees has it tilted in all\?$/, ([a, b]) => a + b],
+    [/^\w+'s laptop screen is open (\d+)°\. \w+ closes it (\d+)°\. How many degrees is it open now\?$/, ([a, b]) => a - b],
+    [/^A drawbridge is raised (\d+)°\. It is lowered (\d+)°\. How many degrees is it raised now\?$/, ([a, b]) => a - b],
+    [/^A lamp's arm makes an angle of (\d+)° with the desk\. \w+ lowers it (\d+)°\. What angle does it make now\?$/, ([a, b]) => a - b],
+    [/^A round (?:pizza|pie|cake) is cut into (\d+) equal slices\. \w+ eats (\d+) of them\. What angle do the eaten slices make at the center\?$/, ([n, k]) => (360 * k) / n],
+    [/^A path meets a straight road\. On one side it makes an angle of (\d+)° with the road\. What angle does it make with the road on the other side\?$/, ([x]) => 180 - x],
+    [/^A ladder leans on a straight fence rail\. On one side it makes an angle of (\d+)° with the rail\. What angle does it make with the rail on the other side\?$/, ([x]) => 180 - x],
+    [/^\w+ splits a straight angle into (\d+) equal angles\. How many degrees are (\d+) of them together\?$/, ([n, k]) => (180 * k) / n],
+    [/^A paper fan opens to a straight angle and has (\d+) equal folds\. How many degrees do (\d+) folds make together\?$/, ([n, k]) => (180 * k) / n],
+    [/^A robot turns (\d+)° each time it hears a beep\. It hears (\d+) beeps\. How many degrees does it turn in all\?$/, ([a, k]) => a * k],
+    [/^\w+ skates in a circle, turning (\d+)°, then (\d+)°, then (\d+)°, all the same way\. How many more degrees make a full turn\?$/, ([a, b, c]) => 360 - a - b - c],
+    // ---- 15.5.3 ----
+    [/^Angles of (\d+)° and (\d+)° are side by side\. How many more degrees are needed to make a straight angle\?$/, ([a, b]) => 180 - a - b],
+    // ---- 15.6.1 ----
+    [/^\w+ measures an obtuse angle with a protractor and reads (\d+)° on the wrong scale\. What is the right measure\?$/, ([r]) => { expect(r, Q).toBeLessThan(90); return 180 - r; }],
+  ];
+  for (const [re_, f] of W2) if ((m = re_.exec(Q))) return isN(f(m.slice(1).map(N)));
+  // ---- 15.5.3: equations ----
+  if ((m = /^Angle ([A-Z])([A-Z])([A-Z]) is (\d+)°\. Ray \2([A-Z]) splits it into two angles, and angle \1\2\5 is (\d+)°\. Which equation finds x, the measure of angle \5\2\3\?$/.exec(Q))) { const x = N(m[4]) - N(m[6]); expect(x).toBeGreaterThan(0); return exactlyOne((o) => eq15(o, x)); }
+  if ((m = /^Three angles make a straight angle: (\d+)°, (\d+)° and x\. Which equation finds x\?$/.exec(Q))) { const x = 180 - N(m[1]) - N(m[2]); expect(x).toBeGreaterThan(0); return exactlyOne((o) => eq15(o, x)); }
+  if (Q === "The rays make a straight line. What is the value of x?") { expect(fanOf().dirs[0], Q).toBe(0); return xPart(180); }
+  if (Q === "The angles fill a full turn. What is the value of x?") { expect(fanOf().full, Q).toBe(true); return xPart(360); }
+  if ((m = /^Angle ([A-Z])([A-Z])([A-Z]) is (\d+)°\. Angle \1\2([A-Z]) is (\d+)° and angle \5\2([A-Z]) is (\d+)°\. How many degrees is angle \7\2\3\?$/.exec(Q))) {
+    const dir = named(); expect(fanOf().names![0], Q).toBe(m[2]);
+    const ang = (a: string, b: string) => Math.abs(dir(a) - dir(b));
+    expect([ang(m[1], m[3]), ang(m[1], m[5]), ang(m[5], m[7])], Q).toEqual([N(m[4]), N(m[6]), N(m[8])]);
+    return isN(ang(m[7], m[3]));
+  }
+  // ---- 15.6.1: tools ----
+  if ((m = /^Which tool is best to measure (.+)\?$/.exec(Q))) {
+    const w = m[1], ru = us ? "an inch ruler" : "a centimeter ruler", st = us ? "a yardstick" : "a meter stick";
+    const T: [RegExp, string][] = [[/pencil|width of a book|an ant/, ru], [/classroom/, st], [/tree trunk/, "a measuring tape"], [/watermelon/, "a scale"], [/juice/, "a measuring cup"], [/pool/, "a thermometer"], [/race/, "a stopwatch"], [/angle|door/, "a protractor"]];
+    const hit = T.filter(([r]) => r.test(w)); expect(hit.length, Q).toBe(1);
+    if (/\b(inches|yards|pounds|cups|Fahrenheit)\b/.test(w)) expect(us, Q).toBe(true);
+    if (/\b(centimeters|meters|kilograms|milliliters|Celsius)\b/.test(w)) expect(us, Q).toBe(false);
+    // only one tool is good: a ruler is never offered beside a meter stick or a yardstick for a short thing, nor a measuring tape for a straight one
+    if (hit[0][1] === ru || hit[0][1] === st) expect(opts.includes("a measuring tape"), Q).toBe(false);
+    return exactlyOne((o) => o === hit[0][1]);
+  }
+  if ((m = /^\w+ measures something with (.+)\. Which unit could the answer be in\?$/.exec(Q))) {
+    const U: Record<string, string> = { "a protractor": "degrees", "a centimeter ruler": "centimeters", "an inch ruler": "inches", "a scale": us ? "pounds" : "kilograms", "a measuring cup": us ? "cups" : "milliliters" };
+    expect(U[m[1]], Q).toBeDefined(); return exactlyOne((o) => o === U[m![1]]);
+  }
+  if ((m = /^A (rope|ribbon|hose) lies along a measuring tape from the ([\d,]+) (cm|in\.) mark to the ([\d,]+) \3 mark\. How long is the \1, in (centimeters|inches)\?$/.exec(Q))) {
+    expect([m[3] === "in.", m[5] === "inches"], Q).toEqual([us, us]); return isN(N(m[4]) - N(m[2]));
+  }
+  return null;
+}
+
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -1679,6 +1871,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g4-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   if (id.startsWith("g4-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
+  if (id.startsWith("g4-15.")) { const t15 = checkT15(q, id.endsWith("/us")); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
   return false;
 }
 
