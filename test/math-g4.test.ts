@@ -2158,6 +2158,142 @@ function checkT16(q: Question, us: boolean): boolean | null {
   return null;
 }
 
+// ---- Topic 17: Step-Up to Grade 5 ----
+/** the value of "0.405", "$21", "3/4", "2 1/3", "7" (NaN for other text) */
+const v17 = (s: string): number => {
+  let m: RegExpExecArray | null;
+  if ((m = /^\$?(\d+)(?:\.(\d+))?$/.exec(s))) return Number(m[1]) + (m[2] ? Number(m[2]) / 10 ** m[2].length : 0);
+  if ((m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s))) { expect(Number(m[3]), s).toBeGreaterThan(0); return Number(m[1] ?? 0) + Number(m[2]) / Number(m[3]); }
+  return NaN;
+};
+const eq17 = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+const g17 = (a: number, b: number): number => (b ? g17(b, a % b) : a);
+const lcm17 = (a: number, b: number) => (a / g17(a, b)) * b;
+/** a fraction or mixed number in simplest form */
+const simp17 = (s: string) => { const m = /^(?:\d+ )?(\d+)\/(\d+)$/.exec(s); return !m || (g17(Number(m[1]), Number(m[2])) === 1 && Number(m[1]) < Number(m[2]) + (s.includes(" ") ? 0 : 1e9)); };
+const PN17: Record<string, number> = { halves: 2, thirds: 3, fourths: 4, fifths: 5, sixths: 6, sevenths: 7, eighths: 8, ninths: 9, tenths: 10, twelfths: 12 };
+/** left to right: "6.1 − 1.79 + 3.7" */
+const ev17 = (e: string) => { const t = e.split(" "); let r = v17(t[0]); for (let i = 1; i < t.length; i += 2) r = t[i] === "+" ? r + v17(t[i + 1]) : t[i] === "−" ? r - v17(t[i + 1]) : t[i] === X17 ? r * v17(t[i + 1]) : t[i] === "÷" ? r / v17(t[i + 1]) : NaN; return r; };
+const X17 = "×";
+const terms17 = (e: string) => e.split(" + ").reduce((t, p) => { const m = /^(\d) × (\S+)$/.exec(p); return t + (m ? Number(m[1]) * v17(m[2]) : v17(p)); }, 0);
+const isPlace17 = (p: string) => /^[1-9]0*$|^0\.0*[1-9]$/.test(p);
+function checkT17(q: Question, us: boolean): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isV = (x: number) => { expect(x, Q).toBeGreaterThan(0); return exactlyOne((o) => eq17(v17(o), x)); };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const grid = () => { expect(p?.kind, Q).toBe("dgrid"); const g = p as Extract<CountPic, { kind: "dgrid" }>; g.ks.forEach((k, i) => { expect(k + (g.k2?.[i] ?? 0), Q).toBeLessThanOrEqual(g.n); expect(g.x?.[i] ?? 0, Q).toBeLessThanOrEqual(k); }); return g; };
+  const tot = (g: { n: number }, l: number[] | undefined) => (l ?? []).reduce((t, k) => t + k, 0) / g.n;
+  const fb = (pp: CountPic | undefined = p) => { expect(pp?.kind, Q).toBe("fbar"); return (pp as Extract<CountPic, { kind: "fbar" }>).bars; };
+  const fval = (b: { n: number; k: number }) => b.k / b.n;
+  const cmpT = (o: string) => { const m = /^(\S+) ([<>=]) (\S+)(?::.*)?$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); const [x, y] = [v17(m![1]), v17(m![3])]; return m![2] === ">" ? x > y : m![2] === "<" ? x < y : eq17(x, y); };
+  /** the three strips of an addition or a subtraction: the two fractions, then both in the common parts */
+  const three = (a: number, b: number, add: boolean) => { const bs = fb(); expect(bs.length, Q).toBe(3); const L = bs[2].n; expect([fval(bs[0]), add ? (bs[1].k2 ?? 0) / bs[1].n : fval(bs[1])], Q).toEqual([a, b].map((x) => expect.closeTo(x, 9))); expect(L % bs[0].n + (L % bs[1].n), Q).toBe(0); expect(bs[2].k / L, Q).toBeCloseTo(a, 9); expect((add ? bs[2].k2 ?? 0 : bs[2].x ?? 0) / L, Q).toBeCloseTo(b, 9); expect(L, Q).toBe(lcm17(bs[0].n, bs[1].n)); return L; };
+  let m: RegExpExecArray | null;
+  // ---- 17.1: place value to thousandths ----
+  if ((m = /^Write (\d+\.\d+) in expanded form\.$/.exec(Q))) { const x = v17(m[1]); opts.forEach((o) => o.split(" + ").forEach((t) => expect(isPlace17(t), `${Q}: ${o}`).toBe(true))); return exactlyOne((o) => eq17(terms17(o), x)); }
+  if ((m = /^Write (.+ \+ .+) in standard form\.$/.exec(Q))) { const ts = m[1].split(" + "); ts.forEach((t) => expect(isPlace17(t), Q).toBe(true)); return isV(terms17(m[1])); }
+  if ((m = /^Write ([a-z -]+) and ([a-z -]+) thousandths in standard form\.$/.exec(Q))) { const w = read(m[1]), r = read(m[2]); expect(r > 0 && r < 1000 && w > 0, Q).toBe(true); return isV(w + r / 1000); }
+  if ((m = /^What is the value of the (\d) in (\d+\.\d+)\?$/.exec(Q))) { const s = m[2], i = s.indexOf(m[1]); expect(s.split(m[1]).length, Q).toBe(2); const pt = s.indexOf("."), e = i < pt ? pt - i - 1 : pt - i; return isV(Number(m[1]) * 10 ** e); }
+  if ((m = /^Which number is (.+ × .+)\?$/.exec(Q))) return isV(terms17(m[1]));
+  if ((m = /^Which decimal is equal to (\d+(?:\.\d+)?)\?$/.exec(Q))) { const x = v17(m[1]); return exactlyOne((o) => eq17(v17(o), x)); }
+  if ((m = /^Which decimal is NOT equal to (\S+)\?$/.exec(Q))) { const x = v17(m[1]); return exactlyOne((o) => !eq17(v17(o), x)); }
+  if ((m = /^(\S+) = ___ thousandths\. What number goes in the blank\?$/.exec(Q))) return isN(Math.round(v17(m[1]) * 1000));
+  if (Q === "Which pair shows equivalent decimals?") return exactlyOne((o) => { const [a, b] = o.split(" and "); return eq17(v17(a), v17(b)); });
+  if ((m = /^Which decimal is equal to (\d+) hundredths\?$/.exec(Q))) { const x = Number(m[1]) / 100; return exactlyOne((o) => eq17(v17(o), x)); }
+  if ((m = /^\w+ says (\S+) and (\S+) are not equal, because (\d+) is more than (\d+)\. Which is true\?$/.exec(Q))) { opts.forEach((o) => { const [x, , y] = o.split(" "); expect([x, y].sort(), Q).toEqual([m![1], m![2]].sort()); }); return exactlyOne(cmpT); }
+  // ---- 17.2: compare and order ----
+  if (Q === "Which comparison is true?") return exactlyOne(cmpT);
+  if (Q === "Which decimal is the greatest?" || Q === "Which decimal is the least?") { const vs = opts.map(v17), t = Q.endsWith("greatest?") ? Math.max(...vs) : Math.min(...vs); return exactlyOne((o) => v17(o) === t); }
+  if (Q === "Which list is in order from least to greatest?") return exactlyOne((o) => { const v = o.split(", ").map(v17); return v.every((x, i) => i === 0 || v[i - 1] < x); });
+  if ((m = /^What is the greatest digit that can go in the box\? (\S+) < (\S+)$/.exec(Q))) { const b = v17(m[2]); let best = -1; for (let d = 0; d <= 9; d++) if (v17(m[1].replace("□", String(d))) < b) best = d; return isN(best); }
+  if ((m = /^Which decimal is between (\S+) and (\S+)\?$/.exec(Q))) { const [a, b] = [v17(m[1]), v17(m[2])]; return exactlyOne((o) => v17(o) > a && v17(o) < b); }
+  // ---- 17.3: add and subtract decimals with models, then without ----
+  if ((m = /^The blue part shows (\S+) and the orange part shows (\S+)\. What is \1 \+ \2\?$/.exec(Q))) { const g = grid(); expect([tot(g, g.ks), tot(g, g.k2)], Q).toEqual([v17(m[1]), v17(m[2])]); return isV(tot(g, g.ks) + tot(g, g.k2)); }
+  if ((m = /^Each square is one whole\. What is (\S+) ([+−]) (\S+)\?$/.exec(Q))) {
+    const g = grid(), a = v17(m[1]), b = v17(m[3]); expect(tot(g, g.ks), Q).toBeCloseTo(a, 9); expect(tot(g, m[2] === "+" ? g.k2 : g.x), Q).toBeCloseTo(b, 9);
+    // the parts fill the squares from the first one on
+    const all = g.ks.map((k, i) => k + (g.k2?.[i] ?? 0)); all.forEach((k, i) => { if (i < all.length - 1 && all[i + 1] > 0) expect(k, Q).toBe(g.n); });
+    return isV(m[2] === "+" ? a + b : a - b);
+  }
+  if ((m = /^Which model shows (\S+) \+ (\S+)\?$/.exec(Q))) { const [a, b] = [v17(m[1]), v17(m[2])], pics = q.optionPics as Record<string, CountPic>; return exactlyOne((o) => { const g = pics[o] as Extract<CountPic, { kind: "dgrid" }>; expect(g.kind, Q).toBe("dgrid"); return eq17(tot(g, g.ks), a) && eq17(tot(g, g.k2), b); }); }
+  if ((m = /^The blue part shows (\S+)\. How much must be shaded in orange to make (\S+) in all\?$/.exec(Q))) { const g = grid(); expect(tot(g, g.ks), Q).toBeCloseTo(v17(m[1]), 9); expect(g.ks.length, Q).toBeGreaterThanOrEqual(Math.ceil(v17(m[2]))); return isV(v17(m[2]) - v17(m[1])); }
+  if ((m = /^The model shows (\S+), and (\S+) is crossed out\. What is \1 − \2\?$/.exec(Q))) { const g = grid(); expect([tot(g, g.ks), tot(g, g.x)].map((x) => x.toFixed(2)), Q).toEqual([v17(m[1]), v17(m[2])].map((x) => x.toFixed(2))); return isV(v17(m[1]) - v17(m[2])); }
+  if (Q === "Model A and model B show two decimals. What is A − B?") { const g = grid(); expect(g.labs, Q).toEqual(["A", "B"]); return isV((g.ks[0] - g.ks[1]) / g.n); }
+  if ((m = /^What is (\d+(?:\.\d+)? [+−] \d+\.\d+(?: [+−] \d+\.\d+)?)\?$/.exec(Q))) return isV(ev17(m[1]));
+  if ((m = /^___ \+ (\S+) = (\S+)\. What number goes in the blank\?$/.exec(Q))) return isV(v17(m[2]) - v17(m[1]));
+  // ---- 17.4: estimates ----
+  const rd = (s: string) => { const x = v17(s); expect(Math.abs(x - Math.floor(x) - 0.5) > 1e-9, `${Q}: ${s} rounds one clear way`).toBe(true); return Math.round(x); };
+  if ((m = /^Round (\S+) to the nearest whole number to estimate (\d+) × \1\. What is the estimate\?$/.exec(Q))) return isN(Number(m[2]) * rd(m[1]));
+  if ((m = /^About how much is (\S+) × (\d+)\? Round the decimal to the nearest whole number\.$/.exec(Q))) return isN(Number(m[2]) * rd(m[1]));
+  if ((m = /^Round (\d+) to the nearest ten and (\S+) to the nearest whole number\. About how much is \1 × \2\?$/.exec(Q))) { expect(Number(m[1]) % 10, Q).not.toBe(5); return isN(Math.round(Number(m[1]) / 10) * 10 * rd(m[2])); }
+  if ((m = /^\w+ buys (\d+) [a-z -]+ at \$(\S+) each\. Round the price to the nearest dollar\. About how many dollars does \w+ spend\?$/.exec(Q))) return isN(Number(m[1]) * rd(m[2]));
+  if ((m = /^\w+ buys (\d+) [a-z -]+ at \$(\S+) each and (\d+) [a-z -]+ at \$(\S+) each\. Round each price to the nearest dollar\. About how many dollars does \w+ spend\?$/.exec(Q))) return isN(Number(m[1]) * rd(m[2]) + Number(m[3]) * rd(m[4]));
+  if ((m = /^The estimate of (\d+) × (\S+) is \1 × (\d+) = (\d+)\. Is the exact product greater or less than \4\?$/.exec(Q))) {
+    const k = Number(m[1]), d = v17(m[2]); expect([rd(m[2]), k * rd(m[2])], Q).toEqual([Number(m[3]), Number(m[4])]);
+    const up = Number(m[3]) > d; return exactlyOne((o) => o === `${k * d < Number(m![4]) ? "Less" : "Greater"}: ${m![2]} was rounded ${up ? "up" : "down"}`);
+  }
+  // ---- 17.5: least common denominator ----
+  if ((m = /^What is the least common denominator of (\d+)\/(\d+)(?:, (\d+)\/(\d+))? and (\d+)\/(\d+)\?$/.exec(Q))) return isN([m[2], m[4], m[6]].filter(Boolean).map(Number).reduce(lcm17, 1));
+  if ((m = /^Rename (\d+)\/(\d+) and (\d+)\/(\d+) with their least common denominator\.$/.exec(Q))) {
+    const L = lcm17(Number(m[2]), Number(m[4])), x = v17(`${m[1]}/${m[2]}`), y = v17(`${m[3]}/${m[4]}`);
+    return exactlyOne((o) => { const [a, b] = o.split(" and "); return a.endsWith(`/${L}`) && b.endsWith(`/${L}`) && eq17(v17(a), x) && eq17(v17(b), y); });
+  }
+  if ((m = /^Which pair of fractions has a least common denominator of (\d+)\?$/.exec(Q))) { const T = Number(m[1]); return exactlyOne((o) => { const ds = o.split(" and ").map((f) => Number(f.split("/")[1])); return lcm17(ds[0], ds[1]) === T; }); }
+  // ---- 17.6, 17.7: unlike denominators ----
+  const F = "(\\d+\\/\\d+)", MX = "(\\d+ \\d+\\/\\d+|\\d+\\/\\d+)";
+  if ((m = new RegExp(`^What is ${F} ([+−]) ${F}\\? The last strip shows (?:both|it) in (\\w+)\\.$`).exec(Q))) { const a = v17(m[1]), b = v17(m[3]), add = m[2] === "+", L = three(a, b, add); expect(PN17[m[4]], Q).toBe(L); opts.forEach((o) => expect(o.includes("/"), Q).toBe(true)); return isV(add ? a + b : a - b); }
+  if ((m = new RegExp(`^Which strip shows ${F} ([+−]) ${F} in (\\w+)\\?$`).exec(Q))) {
+    const a = v17(m[1]), b = v17(m[3]), L = PN17[m[4]], pics = q.optionPics as Record<string, CountPic>;
+    return exactlyOne((o) => { const [s] = fb(pics[o]); expect(s.n, Q).toBe(L); return eq17(s.k / L, a) && eq17((m![2] === "+" ? s.k2 ?? 0 : s.x ?? 0) / L, b); });
+  }
+  if ((m = new RegExp(`^The last strip shows ${F} ([+−]) ${F} in (\\w+)\\. How many \\4 are (?:shaded in all|left)\\?$`).exec(Q))) { const a = v17(m[1]), b = v17(m[3]), add = m[2] === "+", L = three(a, b, add); expect(PN17[m[4]], Q).toBe(L); return isN(Math.round((add ? a + b : a - b) * L)); }
+  if ((m = new RegExp(`^What is ${F} \\+ ${F}\\? Write it as a mixed number in (\\w+)\\.$`).exec(Q))) {
+    const a = v17(m[1]), b = v17(m[2]), bs = fb(); expect(bs.length, Q).toBe(4); const L = PN17[m[3]]; expect([fval(bs[0]), (bs[1].k2 ?? 0) / bs[1].n], Q).toEqual([expect.closeTo(a, 9), expect.closeTo(b, 9)]); expect((bs[2].k + (bs[2].k2 ?? 0) + (bs[3].k2 ?? 0)) / L, Q).toBeCloseTo(a + b, 9);
+    opts.forEach((o) => expect(/^\d+ \d+\/\d+$|^\d+\/\d+$|^\d+$/.test(o), Q).toBe(true)); return isV(a + b);
+  }
+  if (Q === "Which addition does the model show?" || Q === "Which subtraction does the model show?") {
+    const bs = fb(), add = Q.includes("addition"), a = fval(bs[0]), b = add ? (bs[1].k2 ?? 0) / bs[1].n : fval(bs[1]); three(a, b, add);
+    return exactlyOne((o) => { const mm = new RegExp(`^${F} ([+−]) ${F} = ${F}$`).exec(o); expect(mm, o).not.toBeNull(); return eq17(v17(mm![1]), a) && eq17(v17(mm![3]), b) && mm![2] === (add ? "+" : "−") && eq17(v17(mm![4]), add ? a + b : a - b); });
+  }
+  if ((m = new RegExp(`^What is 1 ${F} − ${F}\\? The strips show 1 \\1 in (\\w+)\\.$`).exec(Q))) {
+    const a = 1 + v17(m[1]), b = v17(m[2]), L = PN17[m[3]], bs = fb(); expect(bs.map((x) => x.n), Q).toEqual([L, L]); expect((bs[0].k + bs[1].k) / L, Q).toBeCloseTo(a, 9); expect(((bs[0].x ?? 0) + (bs[1].x ?? 0)) / L, Q).toBeCloseTo(b, 9); return isV(a - b);
+  }
+  if ((m = new RegExp(`^What is ${MX} ([+−]) ${MX}\\? Write it (?:as a mixed number )?in simplest form\\.$`).exec(Q))) { const r = m[2] === "+" ? v17(m[1]) + v17(m[3]) : v17(m[1]) - v17(m[3]); expect(simp17(q.answer), Q).toBe(true); if (Q.includes("mixed")) expect(q.answer, Q).toMatch(/^\d+ \d+\/\d+$/); return isV(r); }
+  if ((m = new RegExp(`^\\w+ [a-z]+ ${F} of a ([a-z]+) on Monday and ${F} of it on Tuesday\\. What fraction of the \\2 is done\\? Write it in simplest form\\.$`).exec(Q))) { expect(simp17(q.answer), Q).toBe(true); return isV(v17(m[1]) + v17(m[3])); }
+  if ((m = new RegExp(`^\\w+ has ${F} of an? ([a-z ]+) and [a-z]+ ${F} of the whole ([a-z]+)\\. What fraction of the \\4 is left\\? Write it in simplest form\\.$`).exec(Q))) { expect(m[2].startsWith(m[4]), Q).toBe(true); expect(simp17(q.answer), Q).toBe(true); return isV(v17(m[1]) - v17(m[3])); }
+  // ---- 17.8: a fraction of a whole number ----
+  if ((m = /^What is (\d+)\/(\d+) (?:×|of) (\d+)\?$/.exec(Q))) return isN((Number(m[1]) * Number(m[3])) / Number(m[2]));
+  if ((m = /^What is (\d+)\/(\d+) × (\d+)\? Write it as a mixed number\.$/.exec(Q))) { expect(q.answer, Q).toMatch(/^\d+ \d+\/\d+$/); expect(simp17(q.answer), Q).toBe(true); return isV((Number(m[1]) * Number(m[3])) / Number(m[2])); }
+  if ((m = /^There are (\d+) ([a-z]+)\. (\d+)\/(\d+) of them ([a-z ]+)\. How many \2 \5\?$/.exec(Q))) return isN((Number(m[3]) * Number(m[1])) / Number(m[4]));
+  if ((m = /^(\d+)\/(\d+) × ___ = (\d+)\. What number goes in the blank\?$/.exec(Q))) return isN((Number(m[3]) * Number(m[2])) / Number(m[1]));
+  // ---- 17.9: a whole number divided by a unit fraction ----
+  const wh = (w: number, n: number) => { const bs = fb(); expect(bs.length, Q).toBe(w); bs.forEach((b) => expect([b.n, b.k, b.lab], Q).toEqual([n, n, true])); };
+  if ((m = /^Each rectangle is 1 whole\. What is (\d+) ÷ 1\/(\d+)\?$/.exec(Q))) { wh(Number(m[1]), Number(m[2])); return isN(Number(m[1]) * Number(m[2])); }
+  if ((m = /^Each rectangle is 1 whole\. How many (\w+) are in (\d+)\?$/.exec(Q))) { wh(Number(m[2]), PN17[m[1]]); return isN(Number(m[2]) * PN17[m[1]]); }
+  if (Q === "Each rectangle is 1 whole. Which division does the model show?") { const bs = fb(), w = bs.length, n = bs[0].n; wh(w, n); return exactlyOne((o) => o === `${w} ÷ 1/${n} = ${w * n}`); }
+  if ((m = /^\w+ has (\d+) [a-z ]+\. Each [a-z]+ gets 1\/(\d+) of an? [a-z]+\. How many [a-z]+ get some\?$/.exec(Q))) { if (p) wh(Number(m[1]), Number(m[2])); return isN(Number(m[1]) * Number(m[2])); }
+  if ((m = /^Which model shows (\d+) ÷ 1\/(\d+)\?$/.exec(Q))) { const w = Number(m[1]), n = Number(m[2]), pics = q.optionPics as Record<string, CountPic>; return exactlyOne((o) => { const bs = fb(pics[o]); return bs.length === w && bs.every((b) => b.n === n && b.k === n); }); }
+  if ((m = /^The rectangle is 1 whole\. What is (\d+) ÷ 1\/(\d+)\?$/.exec(Q))) { wh(1, Number(m[2])); return isN(Number(m[1]) * Number(m[2])); }
+  if ((m = new RegExp(`^The strip shows ${"(\\d+\\/\\d+)"} in (\\w+)\\. How many \\2 must be crossed out to take away (\\d+\\/\\d+)\\?$`).exec(Q))) { const L = PN17[m[2]], bs = fb(); expect([bs.length, bs[0].n], Q).toEqual([1, L]); expect(bs[0].k / L, Q).toBeCloseTo(v17(m[1]), 9); return isN(Math.round(v17(m[3]) * L)); }
+  if ((m = /^What is (\d+) ÷ 1\/(\d+)\?$/.exec(Q))) return isN(Number(m[1]) * Number(m[2]));
+  if ((m = /^How many (\w+) are in (\d+) wholes\?$/.exec(Q))) return isN(Number(m[2]) * PN17[m[1]]);
+  if ((m = /^___ ÷ 1\/(\d+) = (\d+)\. What number goes in the blank\?$/.exec(Q))) return isN(Number(m[2]) / Number(m[1]));
+  if ((m = /^Which multiplication checks (\d+) ÷ 1\/(\d+) = (\d+)\?$/.exec(Q))) { const used = [m[1], `1/${m[2]}`, m[3]].sort(); return exactlyOne((o) => { const [l, r] = o.split(" = "); return [...l.split(" × "), r].sort().join() === used.join() && eq17(ev17(l), v17(r)); }); }
+  // ---- 17.10: volume (Metric and US) ----
+  const U = us ? { l: "in\\.", c: "inch", cs: "inches" } : { l: "cm", c: "centimeter", cs: "centimeters" };
+  if ((m = new RegExp(`^Each small cube is 1 cubic ${U.c}\\. What is the volume of (the box|one layer of the box), in cubic ${U.cs}\\?$`).exec(Q))) {
+    expect(p?.kind, Q).toBe("build"); const cells = (p as Extract<CountPic, { kind: "build" }>).cells, d = [0, 1, 2].map((i) => Math.max(...cells.map((c) => c[i])) + 1);
+    expect(cells.length, Q).toBe(d[0] * d[1] * d[2]); expect(new Set(cells.map((c) => c.join())).size, Q).toBe(cells.length); return isN(m[1] === "the box" ? cells.length : d[0] * d[1]);
+  }
+  if ((m = new RegExp(`^A box is (\\d+) ${U.l} long, (\\d+) ${U.l} wide and (\\d+) ${U.l} tall\\. What is its volume, in cubic ${U.cs}\\?$`).exec(Q))) return isN(Number(m[1]) * Number(m[2]) * Number(m[3]));
+  if ((m = new RegExp(`^A box has a volume of (\\d+) cubic ${U.cs}\\. It is (\\d+) ${U.l} long and (\\d+) ${U.l} wide\\. How tall is it, in ${U.cs}\\?$`).exec(Q))) return isN(Number(m[1]) / Number(m[2]) / Number(m[3]));
+  const B = `(\\d+) ${U.l} by (\\d+) ${U.l} by (\\d+) ${U.l}\\.?`;
+  if ((m = new RegExp(`^A shape is made of two boxes\\. One box is ${B.replace(/\\\.\?$/, "")}, the other is ${B} What is the volume of the shape, in cubic ${U.cs}\\?$`).exec(Q))) { const n = m.slice(1, 7).map(Number); return isN(n[0] * n[1] * n[2] + n[3] * n[4] * n[5]); }
+  if ((m = new RegExp(`^Box A is ${B} Box B is ${B} How many cubic ${U.cs} greater is the volume of box A\\?$`).exec(Q))) { const n = m.slice(1, 7).map(Number); return isN(n[0] * n[1] * n[2] - n[3] * n[4] * n[5]); }
+  return null;
+}
+
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("g4-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
@@ -2175,6 +2311,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   if (id.startsWith("g4-15.")) { const t15 = checkT15(q, id.endsWith("/us")); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
   if (id.startsWith("g4-16.")) { const t16 = checkT16(q, id.endsWith("/us")); expect(t16, `a Topic 16 question this test does not know: ${q.question}`).not.toBeNull(); return t16!; }
+  if (id.startsWith("g4-17.")) { const t17 = checkT17(q, id.endsWith("/us")); expect(t17, `a Topic 17 question this test does not know: ${q.question}`).not.toBeNull(); return t17!; }
   return false;
 }
 

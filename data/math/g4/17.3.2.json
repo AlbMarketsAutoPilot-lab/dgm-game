@@ -1,0 +1,217 @@
+{
+  "id": "g4-17.3.2",
+  "number": "17.3.2",
+  "name": "Subtract decimals using blocks",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract decimals with models",
+      "text": "Shade the first decimal, then cross out the part taken away, starting from the last shaded small square. Count what is shaded and not crossed out. When there are too few hundredths, break a tenth into 10 hundredths; when there are too few tenths, break a whole into 10 tenths. To compare two models, take the smaller from the larger."
+    },
+    {
+      "heading": "Example",
+      "text": "One whole minus one hundredth leaves 99 hundredths: 0.99."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The model shows 0.98, and 0.87 is crossed out. What is 0.98 − 0.87?",
+          "answer": "0.11",
+          "wrong": [
+            {
+              "option": "1.85",
+              "text": "That adds; take the crossed-out part away. Count the shaded small squares that are not crossed out: 11 hundredths, 0.11."
+            },
+            {
+              "option": "0.21",
+              "text": "That is one strip too many. Count the shaded small squares that are not crossed out: 11 hundredths, 0.11."
+            },
+            {
+              "option": "0.1",
+              "text": "That is one small square too few. Count the shaded small squares that are not crossed out: 11 hundredths, 0.11."
+            }
+          ],
+          "right": "0.11. Count the shaded small squares that are not crossed out: 11 hundredths, 0.11.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              98
+            ],
+            "x": [
+              87
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is one whole. What is 1.2 − 0.8?",
+          "answer": "0.4",
+          "wrong": [
+            {
+              "option": "1.6",
+              "text": "That takes the smaller digit from the larger. Take 2 tenths from the second square and 6 from the whole: 12 tenths minus 8 tenths is 4 tenths, 0.4."
+            },
+            {
+              "option": "0.04",
+              "text": "That writes 4 tenths as 4 hundredths. Take 2 tenths from the second square and 6 from the whole: 12 tenths minus 8 tenths is 4 tenths, 0.4."
+            },
+            {
+              "option": "2",
+              "text": "That adds; take the crossed-out part away. Take 2 tenths from the second square and 6 from the whole: 12 tenths minus 8 tenths is 4 tenths, 0.4."
+            }
+          ],
+          "right": "0.4. Take 2 tenths from the second square and 6 from the whole: 12 tenths minus 8 tenths is 4 tenths, 0.4.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 10,
+            "ks": [
+              10,
+              2
+            ],
+            "x": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The model shows 0.61, and 0.46 is crossed out. What is 0.61 − 0.46?",
+          "answer": "0.15",
+          "wrong": [
+            {
+              "option": "0.25",
+              "text": "That takes the smaller digit from the larger. There are too few hundredths, so break a tenth into 10 hundredths: 61 − 46 = 15 hundredths, 0.15."
+            },
+            {
+              "option": "0.14",
+              "text": "That is one small square too few. There are too few hundredths, so break a tenth into 10 hundredths: 61 − 46 = 15 hundredths, 0.15."
+            },
+            {
+              "option": "1.07",
+              "text": "That adds; take the crossed-out part away. There are too few hundredths, so break a tenth into 10 hundredths: 61 − 46 = 15 hundredths, 0.15."
+            }
+          ],
+          "right": "0.15. There are too few hundredths, so break a tenth into 10 hundredths: 61 − 46 = 15 hundredths, 0.15.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              61
+            ],
+            "x": [
+              46
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is one whole. What is 2 − 0.79?",
+          "answer": "1.21",
+          "wrong": [
+            {
+              "option": "2.79",
+              "text": "That adds; take the crossed-out part away. Open one whole into 100 hundredths and take 79 away: 21 hundredths are left with 1 whole, 1.21."
+            },
+            {
+              "option": "2.21",
+              "text": "That forgets the whole that was opened. Open one whole into 100 hundredths and take 79 away: 21 hundredths are left with 1 whole, 1.21."
+            },
+            {
+              "option": "0.21",
+              "text": "That crosses out one whole too many. Open one whole into 100 hundredths and take 79 away: 21 hundredths are left with 1 whole, 1.21."
+            }
+          ],
+          "right": "1.21. Open one whole into 100 hundredths and take 79 away: 21 hundredths are left with 1 whole, 1.21.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              100
+            ],
+            "x": [
+              0,
+              79
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is one whole. What is 1.28 − 0.56?",
+          "answer": "0.72",
+          "wrong": [
+            {
+              "option": "1.32",
+              "text": "That takes the smaller digit from the larger. Cross out the 28 hundredths of the second square, then 28 more from the whole: 0.72 is left."
+            },
+            {
+              "option": "1.72",
+              "text": "That leaves the opened whole in. Cross out the 28 hundredths of the second square, then 28 more from the whole: 0.72 is left."
+            },
+            {
+              "option": "0.82",
+              "text": "That is one strip too many. Cross out the 28 hundredths of the second square, then 28 more from the whole: 0.72 is left."
+            }
+          ],
+          "right": "0.72. Cross out the 28 hundredths of the second square, then 28 more from the whole: 0.72 is left.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              28
+            ],
+            "x": [
+              28,
+              28
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Model A and model B show two decimals. What is A − B?",
+          "answer": "0.29",
+          "wrong": [
+            {
+              "option": "0.31",
+              "text": "That takes the smaller digit from the larger. A shows 0.61 and B shows 0.32: 61 − 32 = 29 hundredths, 0.29."
+            },
+            {
+              "option": "0.93",
+              "text": "That adds the two models. A shows 0.61 and B shows 0.32: 61 − 32 = 29 hundredths, 0.29."
+            },
+            {
+              "option": "0.39",
+              "text": "That forgets that a tenth was broken into 10 hundredths. A shows 0.61 and B shows 0.32: 61 − 32 = 29 hundredths, 0.29."
+            }
+          ],
+          "right": "0.29. A shows 0.61 and B shows 0.32: 61 − 32 = 29 hundredths, 0.29.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              61,
+              32
+            ],
+            "labs": [
+              "A",
+              "B"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

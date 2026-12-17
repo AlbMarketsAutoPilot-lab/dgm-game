@@ -147,7 +147,7 @@ export type CountPic =
   | ({ kind: "fline" } & FLine)
   | { kind: "flines"; ls: FLine[] }
   | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number; unit?: "in" | "cm"; w?: string; of?: string }
-  | { kind: "dgrid"; n: 10 | 100; ks: number[]; labs?: string[]; c?: number }
+  | { kind: "dgrid"; n: 10 | 100; ks: number[]; labs?: string[]; c?: number; k2?: number[]; x?: number[] }
   | ({ kind: "dline" } & DLine);
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -880,7 +880,7 @@ export function countPic(p: CountPic): string {
     case "fline": return fline(p);
     case "flines": return flines(p.ls);
     case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss, p.unit, p.w, p.of);
-    case "dgrid": return dgrid(p.n, p.ks, p.labs, p.c ?? 0);
+    case "dgrid": return dgrid(p.n, p.ks, p.labs, p.c ?? 0, p.k2, p.x);
     case "dline": return dline(p);
   }
 }

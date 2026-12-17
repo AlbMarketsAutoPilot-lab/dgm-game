@@ -1371,8 +1371,32 @@
   but readable. The rules check found two Grade 3 question texts again, reworded ("Which name is wrong for this
   quadrilateral?", "Of the 4 angles of this quadrilateral, how many are right angles?"); numbers of 4 or more digits in
   16.6.2 now get commas.
-- **The next session** (Grade 4 Topic 17, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
-  every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
+- **Grade 4 Topic 17 "Step-Up to Grade 5" (M9, 17 Dec 2026), 16 chapters, 17.1.1 to 17.10.1** (owner's list, 10
+  lessons, none created). One file, `src/math/g4/t17.ts`; `checkT17` in `test/math-g4.test.ts` works every answer out
+  again from the question's decimals, fractions and words and from the picture (decimal squares: blue, orange and
+  crossed-out parts; strips: the two fractions and both renamed in the least common parts; wholes cut into unit
+  fractions; the cubes of a box). Grade 4 Topic 12 stops at hundredths and Topics 8-10 add only like fractions and
+  multiply k × a/n; Topic 17 starts Grade 5 (Common Core 5.NBT.A.3, 5.NBT.B.7, 5.NF.A.1-2, 5.NF.B.4a, 5.NF.B.7b-c,
+  5.MD.C.3-5): decimals to thousandths in standard, expanded (also digit × place) and word form, the value of a digit;
+  equivalent decimals (zeros at the end, "NOT equal", thousandths in a blank, a claim that 0.50 > 0.5); comparing and
+  ordering to thousandths (the longer decimal is not always greater, the greatest digit for a box, between); adding and
+  subtracting with decimal squares (orange added parts, crossed-out parts, past a whole, from whole numbers, model A −
+  B) and with the points lined up (missing addend, two steps left to right); estimating a whole number times a decimal
+  (nearest whole and nearest ten, prices, greater or less than the estimate and why, two items); the least common
+  denominator of two or three fractions, renaming with it, which pair has a given one; adding and subtracting unlike
+  fractions with strips (the last strip in the least common parts; sums past 1; 1 r/m minus a fraction; how many parts
+  to cross out), then without models in simplest form (mixed numbers, renaming a whole, stories); a fraction of a whole
+  number (a/b × q, mixed-number products, stories, a missing factor); a whole number divided by a unit fraction (area
+  models of wholes cut into parts, one whole, stories, a missing dividend, checking by multiplying); volume of boxes.
+  **Metric and US:** only 17.10.1 (centimeters and cubic centimeters / inches and cubic inches, each with its own
+  numbers). Strip-model sums are written in the common parts (not simplified), the other fraction answers in simplest
+  form. Introductions write the operations in words. New picture marks: `dgrid` takes `k2` (the next parts in orange)
+  and `x` (the last shaded parts crossed out); cubes use Grade 1's `build`. Seen at 390x844, 360x640 and 844x390:
+  picture answers made of strips or of several wholes were too small in landscape, so 17.7.1 asks how many parts to
+  cross out and 17.9.1 shows one whole instead. `tools/math/dev/probe.ts` no longer reads "+ 0.1" as a zero term.
+- **The next session** (when the owner says Grade 4 is done): the end-of-grade checks of `docs/prompts/MathMode_M9_G4.md`
+  ("End of the grade"), with every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English)
+  and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

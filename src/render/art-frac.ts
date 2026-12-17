@@ -128,23 +128,28 @@ export function flplot(q: number, from: number, to: number, xs: number[], miss?:
 export const decText = (v: number) => { const w = Math.floor(v / 100), r = v % 100; return r ? `${w}.${String(r).padStart(2, "0").replace(/0$/, "")}` : String(w); };
 /** Decimal models (Grade 4 Topic 12): squares of the same size, each one whole, cut into n = 10 equal strips (tenths)
  * or n = 100 small squares (hundredths, 10 by 10); ks[i] parts of square i shaded, column by column from the left;
- * `labs`: a word under each square (A, B). */
-export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0): string {
+ * `labs`: a word under each square (A, B). Grade 4 Topic 17: `k2[i]` more parts of square i after its shaded ones in a
+ * second color (a decimal added), `x[i]` of the last shaded parts of square i crossed out (a decimal taken away). */
+export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0, k2?: number[], x?: number[]): string {
   const one = ks.length === 1, S0 = one ? 150 : ks.length === 2 ? 132 : 116, gap = 18, x0 = 12, y0 = 12, lab = labs ? 30 : 0, W = x0 * 2 + ks.length * S0 + (ks.length - 1) * gap, H = y0 * 2 + S0 + lab;
-  const fill = SHADE[((c % 4) + 4) % 4][0], u = S0 / 10;
+  const fill = SHADE[((c % 4) + 4) % 4][0], fill2 = SHADE[(((c + 2) % 4) + 4) % 4][0], u = S0 / 10;
   let s = card(W, H);
   ks.forEach((k, g) => {
     const gx = x0 + g * (S0 + gap);
-    if (n === 10) for (let i = 0; i < 10; i++) s += `<rect x="${f2(gx + i * u)}" y="${y0}" width="${f2(u)}" height="${S0}" fill="${i < k ? fill : "#ffffff"}" stroke="${INK}" stroke-width="1.4"/>`;
+    const k2g = k2?.[g] ?? 0, xg = x?.[g] ?? 0, col = (i: number) => (i < k ? fill : i < k + k2g ? fill2 : "#ffffff");
+    let crosses = "";
+    const cross = (cx: number, cy: number, r: number, w: number) => { const d = `M${f2(cx - r)} ${f2(cy - r)}L${f2(cx + r)} ${f2(cy + r)}M${f2(cx + r)} ${f2(cy - r)}L${f2(cx - r)} ${f2(cy + r)}`; crosses += `<path d="${d}" stroke="#ffffff" stroke-width="${w + 2.2}" stroke-linecap="round"/><path d="${d}" stroke="${INK}" stroke-width="${w}" stroke-linecap="round"/>`; };
+    if (n === 10) for (let i = 0; i < 10; i++) { s += `<rect x="${f2(gx + i * u)}" y="${y0}" width="${f2(u)}" height="${S0}" fill="${col(i)}" stroke="${INK}" stroke-width="1.4"/>`; if (i >= k - xg && i < k) cross(gx + (i + 0.5) * u, y0 + S0 / 2, u * 0.32, 2.4); }
     else {
-      for (let i = 0; i < 100; i++) { const col = Math.floor(i / 10), row = i % 10; s += `<rect x="${f2(gx + col * u)}" y="${f2(y0 + row * u)}" width="${f2(u)}" height="${f2(u)}" fill="${i < k ? fill : "#ffffff"}" stroke="#8a7a90" stroke-width=".8"/>`; }
+      for (let i = 0; i < 100; i++) { const cl = Math.floor(i / 10), row = i % 10; s += `<rect x="${f2(gx + cl * u)}" y="${f2(y0 + row * u)}" width="${f2(u)}" height="${f2(u)}" fill="${col(i)}" stroke="#8a7a90" stroke-width=".8"/>`; if (i >= k - xg && i < k) cross(gx + (cl + 0.5) * u, y0 + (row + 0.5) * u, u * 0.3, 1.5); }
       for (let i = 1; i < 10; i++) s += `<path d="M${f2(gx + i * u)} ${y0}V${y0 + S0}" stroke="${INK}" stroke-width="1.3"/>`;
     }
+    s += crosses;
     s += `<rect x="${gx}" y="${y0}" width="${S0}" height="${S0}" fill="none" ${S2}/>`;
     if (labs) s += txt(gx + S0 / 2, y0 + S0 + 25, labs[g], 20);
   });
   const part = n === 10 ? "10 equal strips" : "100 equal small squares";
-  const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded`).join("; ")}.`;
+  const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded${k2?.[g] ? ` and ${k2[g]} more in orange` : ""}${x?.[g] ? ` (${x[g]} of them crossed out)` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
 /** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);

@@ -1,0 +1,150 @@
+{
+  "id": "g4-17.2.1",
+  "number": "17.2.1",
+  "name": "Compare and order decimals",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare and order decimals",
+      "text": "Line up the points and compare place by place from the left: first the wholes, then the tenths, the hundredths and the thousandths. 0.9 and 0.898: the tenths are 9 and 8, so 0.9 > 0.898, even though 898 is more than 9. Write zeros at the end to give both decimals the same number of places: 0.900 and 0.898. To order a list, find the least, then the next. To fill a box, try the digits from 9 down."
+    },
+    {
+      "heading": "Example",
+      "text": "0.9 > 0.899 > 0.809."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "5.21 < 5.291",
+          "wrong": [
+            {
+              "option": "5.21 > 5.992",
+              "text": "That is false: 5.21 < 5.992. 5.21 = 5.210; compare it with 5.291 place by place."
+            },
+            {
+              "option": "5.21 = 5.291",
+              "text": "The two decimals are not equal. 5.21 = 5.210; compare it with 5.291 place by place."
+            },
+            {
+              "option": "5.21 > 5.291",
+              "text": "Compare place by place: the tenths match, so look at the hundredths. 5.21 = 5.210; compare it with 5.291 place by place."
+            }
+          ],
+          "right": "5.21 < 5.291. 5.21 = 5.210; compare it with 5.291 place by place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is the greatest?",
+          "answer": "8.896",
+          "wrong": [
+            {
+              "option": "8.47",
+              "text": "8.47 < 8.896: a longer decimal is not always greater. Compare the tenths first, then the hundredths, then the thousandths: 8.896 is the greatest."
+            },
+            {
+              "option": "8.875",
+              "text": "8.875 < 8.896: a longer decimal is not always greater. Compare the tenths first, then the hundredths, then the thousandths: 8.896 is the greatest."
+            },
+            {
+              "option": "8.8",
+              "text": "8.8 < 8.896: a longer decimal is not always greater. Compare the tenths first, then the hundredths, then the thousandths: 8.896 is the greatest."
+            }
+          ],
+          "right": "8.896. Compare the tenths first, then the hundredths, then the thousandths: 8.896 is the greatest."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is the least?",
+          "answer": "1.4",
+          "wrong": [
+            {
+              "option": "1.84",
+              "text": "1.84 > 1.4: compare the tenths first. Compare place by place from the tenths: 1.4 is the least."
+            },
+            {
+              "option": "1.573",
+              "text": "1.573 > 1.4: compare the tenths first. Compare place by place from the tenths: 1.4 is the least."
+            },
+            {
+              "option": "1.411",
+              "text": "1.411 > 1.4: compare the tenths first. Compare place by place from the tenths: 1.4 is the least."
+            }
+          ],
+          "right": "1.4. Compare place by place from the tenths: 1.4 is the least."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list is in order from least to greatest?",
+          "answer": "8.4, 8.678, 8.93",
+          "wrong": [
+            {
+              "option": "8.4, 8.93, 8.678",
+              "text": "That puts the shorter decimals first; a longer decimal is not always greater. Compare the tenths, then the hundredths, then the thousandths: 8.4, 8.678, 8.93."
+            },
+            {
+              "option": "8.678, 8.93, 8.4",
+              "text": "Those are not in order. Compare the tenths, then the hundredths, then the thousandths: 8.4, 8.678, 8.93."
+            },
+            {
+              "option": "8.93, 8.4, 8.678",
+              "text": "Those are not in order. Compare the tenths, then the hundredths, then the thousandths: 8.4, 8.678, 8.93."
+            }
+          ],
+          "right": "8.4, 8.678, 8.93. Compare the tenths, then the hundredths, then the thousandths: 8.4, 8.678, 8.93."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the greatest digit that can go in the box? 7.9□6 < 7.922",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is 1 too little. Try the digits from 9 down: 7.916 < 7.922, but 7.926 is not."
+            },
+            {
+              "option": "2",
+              "text": "With 2, 7.926 is not less than 7.922. Try the digits from 9 down: 7.916 < 7.922, but 7.926 is not."
+            },
+            {
+              "option": "3",
+              "text": "With 3, 7.936 is not less than 7.922. Try the digits from 9 down: 7.916 < 7.922, but 7.926 is not."
+            }
+          ],
+          "right": "1. Try the digits from 9 down: 7.916 < 7.922, but 7.926 is not.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which decimal is between 8.44 and 8.51?",
+          "answer": "8.475",
+          "wrong": [
+            {
+              "option": "8.415",
+              "text": "That is less than 8.44. 8.44 = 8.440 and 8.51 = 8.510: 8.475 is between them."
+            },
+            {
+              "option": "8.515",
+              "text": "That is greater than 8.51. 8.44 = 8.440 and 8.51 = 8.510: 8.475 is between them."
+            },
+            {
+              "option": "8.075",
+              "text": "That is less than both: look at the tenths. 8.44 = 8.440 and 8.51 = 8.510: 8.475 is between them."
+            }
+          ],
+          "right": "8.475. 8.44 = 8.440 and 8.51 = 8.510: 8.475 is between them."
+        }
+      ]
+    }
+  ]
+}

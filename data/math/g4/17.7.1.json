@@ -1,0 +1,247 @@
+{
+  "id": "g4-17.7.1",
+  "number": "17.7.1",
+  "name": "Subtract fractions with unlike denominators using models",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with strip models",
+      "text": "The first strip shows the fraction you start with, the second strip the fraction taken away. The last strip is cut into parts that fit both. Rename the first fraction in those parts, then cross out the second, renamed too. Count what is shaded and not crossed out. To take a fraction from a mixed number, rename the whole as parts as well."
+    },
+    {
+      "heading": "Example",
+      "text": "Two sevenths minus one fourteenth: four fourteenths minus one is 3/14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/2 − 3/8? The last strip shows it in eighths.",
+          "answer": "1/8",
+          "wrong": [
+            {
+              "option": "2/6",
+              "text": "That subtracts the top numbers and the bottom numbers. In eighths: 1/2 = 4/8 and 3/8 = 3/8, so 1/8 is left."
+            },
+            {
+              "option": "2/8",
+              "text": "That subtracts the top numbers without renaming them. In eighths: 1/2 = 4/8 and 3/8 = 3/8, so 1/8 is left."
+            },
+            {
+              "option": "3/8",
+              "text": "That is the part crossed out. In eighths: 1/2 = 4/8 and 3/8 = 3/8, so 1/8 is left."
+            }
+          ],
+          "right": "1/8. In eighths: 1/2 = 4/8 and 3/8 = 3/8, so 1/8 is left.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 2,
+                "k": 1
+              },
+              {
+                "n": 8,
+                "k": 3
+              },
+              {
+                "n": 8,
+                "k": 4,
+                "x": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strip shows 3/5 in tenths. How many tenths must be crossed out to take away 1/2?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is one part too many. 1/2 = 5/10: cross out 5 tenths, and 1/10 is left."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too much. 1/2 = 5/10: cross out 5 tenths, and 1/10 is left."
+            },
+            {
+              "option": "8",
+              "text": "That is 3 too much. 1/2 = 5/10: cross out 5 tenths, and 1/10 is left."
+            }
+          ],
+          "right": "5. 1/2 = 5/10: cross out 5 tenths, and 1/10 is left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 1/3 − 1/4? The last strip shows it in twelfths.",
+          "answer": "1/12",
+          "wrong": [
+            {
+              "option": "2/12",
+              "text": "That is one part too many. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so 1/12 is left."
+            },
+            {
+              "option": "3/12",
+              "text": "That is the part crossed out. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so 1/12 is left."
+            },
+            {
+              "option": "4/12",
+              "text": "That leaves the crossed-out part in. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so 1/12 is left."
+            }
+          ],
+          "right": "1/12. In twelfths: 1/3 = 4/12 and 1/4 = 3/12, so 1/12 is left.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 1
+              },
+              {
+                "n": 4,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 4,
+                "x": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The last strip shows 2/3 − 1/4 in twelfths. How many twelfths are left?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That counts all the shaded parts; leave out the crossed-out ones. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so 5/12 is left."
+            },
+            {
+              "option": "6",
+              "text": "That is one part too many. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so 5/12 is left."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too much. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so 5/12 is left."
+            }
+          ],
+          "right": "5. In twelfths: 2/3 = 8/12 and 1/4 = 3/12, so 5/12 is left.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 2
+              },
+              {
+                "n": 4,
+                "k": 1
+              },
+              {
+                "n": 12,
+                "k": 8,
+                "x": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 1 1/2 − 3/4? The strips show 1 1/2 in fourths.",
+          "answer": "3/4",
+          "wrong": [
+            {
+              "option": "1 1/4",
+              "text": "That takes the smaller fraction from the larger one. 1 1/2 = 6/4 and 3/4 = 3/4: 6/4 − 3/4 = 3/4."
+            },
+            {
+              "option": "4/4",
+              "text": "That is one part too many. 1 1/2 = 6/4 and 3/4 = 3/4: 6/4 − 3/4 = 3/4."
+            },
+            {
+              "option": "1 3/4",
+              "text": "That forgets the whole that was used. 1 1/2 = 6/4 and 3/4 = 3/4: 6/4 − 3/4 = 3/4."
+            }
+          ],
+          "right": "3/4. 1 1/2 = 6/4 and 3/4 = 3/4: 6/4 − 3/4 = 3/4.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 4,
+                "x": 1
+              },
+              {
+                "n": 4,
+                "k": 2,
+                "x": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which subtraction does the model show?",
+          "answer": "3/4 − 1/2 = 1/4",
+          "wrong": [
+            {
+              "option": "3/4 − 1/2 = 2/4",
+              "text": "That is one part too many. In fourths: 3/4 = 3/4 and 1/2 = 2/4, so 1/4 is left."
+            },
+            {
+              "option": "3/4 − 1/2 = 3/4",
+              "text": "That is two parts too many. In fourths: 3/4 = 3/4 and 1/2 = 2/4, so 1/4 is left."
+            },
+            {
+              "option": "3/4 − 1/2 = 2/2",
+              "text": "Subtracting the bottom numbers is not how fractions subtract. In fourths: 3/4 = 3/4 and 1/2 = 2/4, so 1/4 is left."
+            }
+          ],
+          "right": "3/4 − 1/2 = 1/4. In fourths: 3/4 = 3/4 and 1/2 = 2/4, so 1/4 is left.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 3
+              },
+              {
+                "n": 2,
+                "k": 1
+              },
+              {
+                "n": 4,
+                "k": 3,
+                "x": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

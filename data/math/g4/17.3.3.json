@@ -1,0 +1,149 @@
+{
+  "id": "g4-17.3.3",
+  "number": "17.3.3",
+  "name": "Add and subtract decimals",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract decimals",
+      "text": "Line up the decimal points, so that wholes are under wholes, tenths under tenths and hundredths under hundredths. Write zeros so both numbers have the same places: 9 is 9.00 and 9.9 is 9.90. Then add or subtract as with whole numbers, regrouping 10 hundredths as 1 tenth and 10 tenths as 1 whole, and put the point in the answer under the others. Work from left to right."
+    },
+    {
+      "heading": "Example",
+      "text": "9.99 plus 0.01 is 10.00; 10 minus 0.01 is 9.99."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 4.49 + 4.4?",
+          "answer": "8.89",
+          "wrong": [
+            {
+              "option": "4.93",
+              "text": "That lines up the last digits; line up the points. Line up the points: 4.4 = 4.40, so add hundredths, tenths, then ones: 8.89."
+            },
+            {
+              "option": "7.89",
+              "text": "That is one whole too few. Line up the points: 4.4 = 4.40, so add hundredths, tenths, then ones: 8.89."
+            },
+            {
+              "option": "8.99",
+              "text": "That is one tenth too many. Line up the points: 4.4 = 4.40, so add hundredths, tenths, then ones: 8.89."
+            }
+          ],
+          "right": "8.89. Line up the points: 4.4 = 4.40, so add hundredths, tenths, then ones: 8.89."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 6.8 − 6.28?",
+          "answer": "0.52",
+          "wrong": [
+            {
+              "option": "0.68",
+              "text": "That takes the smaller digit from the larger. Write 6.8 as 6.80, line up the points and regroup: 0.52."
+            },
+            {
+              "option": "13.08",
+              "text": "That adds. Write 6.8 as 6.80, line up the points and regroup: 0.52."
+            },
+            {
+              "option": "0.62",
+              "text": "That forgets a regrouped tenth. Write 6.8 as 6.80, line up the points and regroup: 0.52."
+            }
+          ],
+          "right": "0.52. Write 6.8 as 6.80, line up the points and regroup: 0.52."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 12.89 + 9.8?",
+          "answer": "22.69",
+          "wrong": [
+            {
+              "option": "13.87",
+              "text": "That lines up the last digits; line up the points. Line up the points; 10 tenths make 1 whole: 22.69."
+            },
+            {
+              "option": "21.69",
+              "text": "That forgets the whole made from 10 tenths. Line up the points; 10 tenths make 1 whole: 22.69."
+            },
+            {
+              "option": "22.79",
+              "text": "That is one tenth too many. Line up the points; 10 tenths make 1 whole: 22.69."
+            }
+          ],
+          "right": "22.69. Line up the points; 10 tenths make 1 whole: 22.69."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 28 − 5.79?",
+          "answer": "22.21",
+          "wrong": [
+            {
+              "option": "23.79",
+              "text": "That takes the smaller digit from the larger. Write 28 as 28.00, then regroup across the zeros: 22.21."
+            },
+            {
+              "option": "23.21",
+              "text": "That forgets the whole that was regrouped. Write 28 as 28.00, then regroup across the zeros: 22.21."
+            },
+            {
+              "option": "33.79",
+              "text": "That adds. Write 28 as 28.00, then regroup across the zeros: 22.21."
+            }
+          ],
+          "right": "22.21. Write 28 as 28.00, then regroup across the zeros: 22.21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ + 2.17 = 11.5. What number goes in the blank?",
+          "answer": "9.33",
+          "wrong": [
+            {
+              "option": "13.67",
+              "text": "That adds; take the part you know away from the sum. 11.5 − 2.17 = 9.33; check: 9.33 + 2.17 = 11.5."
+            },
+            {
+              "option": "11.47",
+              "text": "That takes the smaller digit from the larger. 11.5 − 2.17 = 9.33; check: 9.33 + 2.17 = 11.5."
+            },
+            {
+              "option": "9.43",
+              "text": "That is one tenth too many. 11.5 − 2.17 = 9.33; check: 9.33 + 2.17 = 11.5."
+            }
+          ],
+          "right": "9.33. 11.5 − 2.17 = 9.33; check: 9.33 + 2.17 = 11.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 6.1 − 1.79 + 3.7?",
+          "answer": "8.01",
+          "wrong": [
+            {
+              "option": "0.61",
+              "text": "That takes 1.79 and 3.7 away; add 3.7. From left to right: 6.1 − 1.79 = 4.31, and 4.31 + 3.7 = 8.01."
+            },
+            {
+              "option": "8.11",
+              "text": "That is one tenth too many. From left to right: 6.1 − 1.79 = 4.31, and 4.31 + 3.7 = 8.01."
+            },
+            {
+              "option": "7.01",
+              "text": "That is one whole too few. From left to right: 6.1 − 1.79 = 4.31, and 4.31 + 3.7 = 8.01."
+            }
+          ],
+          "right": "8.01. From left to right: 6.1 − 1.79 = 4.31, and 4.31 + 3.7 = 8.01."
+        }
+      ]
+    }
+  ]
+}

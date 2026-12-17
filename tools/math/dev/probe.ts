@@ -25,7 +25,7 @@ for (const ch of G2) {
       for (const w of q.wrong) if (w.text.length <= 15 || w.text[0] !== w.text[0].toUpperCase()) note(ch.id, `${tag} short/lowercase correction: ${w.text}`);
       const all = JSON.stringify(q);
       if (/undefined|NaN|null,|Infinity/.test(all.replace(/"pic":\{[^}]*\}/g, ""))) note(ch.id, `${tag} undefined/NaN: ${q.question}`);
-      for (const o of opts) if (/(^|[^\d])-\d/.test(o) || /\b0 [+−]|[+−] 0\b/.test(o)) note(ch.id, `${tag} negative or zero term: ${o} :: ${q.question}`);
+      for (const o of opts) if (/(^|[^\d])-\d/.test(o) || /(^|[^\d.])0 [+−]|[+−] 0(?![.\d])/.test(o)) note(ch.id, `${tag} negative or zero term: ${o} :: ${q.question}`);
       if (q.say || q.speak) note(ch.id, `${tag} has audio`);
       const has = (e: string, t: string, start = false) => new RegExp(`${start ? "^" : "(?:^|[^\\d])"}${e.replace(/[+]/g, "\\+")}(?!\\d)`).test(t); // whole numbers only
       for (const e of introEx) { if (has(e, dc(q.question)) || opts.some((o: string) => has(e, dc(o), true))) note(ch.id, `${tag} intro expression ${e} in question/answer`); }
