@@ -1394,9 +1394,14 @@
   and `x` (the last shaded parts crossed out); cubes use Grade 1's `build`. Seen at 390x844, 360x640 and 844x390:
   picture answers made of strips or of several wholes were too small in landscape, so 17.7.1 asks how many parts to
   cross out and 17.9.1 shows one whole instead. `tools/math/dev/probe.ts` no longer reads "+ 0.1" as a zero term.
-- **The next session** (when the owner says Grade 4 is done): the end-of-grade checks of `docs/prompts/MathMode_M9_G4.md`
-  ("End of the grade"), with every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English)
-  and every technical note.
+- **Grade 4 end-of-grade checks (owner, 17 Dec 2026: "Run grade checks"):** Grade 4 is complete (Topics 1-17).
+  `MATH_ALL=1` unit tests: 33 files, 244 tests passed, rules log empty. Browser checks: 35 of 35 passed after one change
+  to `tools/browser/screens.mjs`: the "quizzes-low" screen (the grade below a 10-year-old's Grade 5) waited for "Coming
+  soon", which no grade shows now that Grade 4 has chapters; it now waits for the Grade 4 page and its Topics. Grade 4
+  stays on `claude/math-M9` until the owner asks for the merge.
+- **The next session:** the owner says what comes next (the Grade 4 merge, Grade 5, or the Metric and US conversion of
+  the older Topics); `docs/prompts/MathMode_M9_G4.md` holds every working rule and technical note, and a Grade 5 card is
+  written from it when Grade 5 starts.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
