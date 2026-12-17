@@ -1194,6 +1194,98 @@ function checkT10(q: Question): boolean | null {
 }
 const gcdT = (a: number, b: number): number => (b ? gcdT(b, a % b) : a);
 
+// ---- Topic 11: line plots in eighths; every amount is worked out in eighths (13 is 1 5/8) ----
+const NUM11 = String.raw`(\d+ \d+\/\d+|\d+\/\d+|\d+)`, UN11 = String.raw`(kilograms?|meters?|pounds?|inch|inches)`, AU11 = `${NUM11} ${UN11}`;
+const plural11 = (u: string) => (u === "inch" ? "inches" : u.endsWith("s") ? u : `${u}s`);
+/** a value in eighths, written in simplest form */
+const e8 = (s: string) => { const v = F9(s); expect((v[0] * 8) % v[1], s).toBe(0); expect(v[0] % v[1] === 0 || gcdT(v[0] % v[1], v[1]) === 1, `${s} in simplest form`).toBe(true); return (v[0] * 8) / v[1]; };
+const xsOf11 = (from: number, ts: number[]) => Array.from({ length: 9 }, (_, i) => ts.filter((t) => t === from + i).length);
+const on11 = (from: number, xs: number[]) => xs.flatMap((k, i) => Array.from({ length: k }, () => from + i));
+function checkT11(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const is = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  let U = "", wt = false;
+  /** an amount with its unit: the question's unit, singular up to 1 */
+  const au = (n: string, u: string) => { expect(plural11(u), Q).toBe(U); const t = e8(n); expect(t <= 8, `${Q}: ${n} ${u}`).toBe(u !== plural11(u)); return t; };
+  /** an amount answer: the question asks "…, in <unit>?" and the options are numbers only */
+  const bare = (s: string) => { expect(new RegExp(`^${NUM11}$`).test(s), `${Q}: ${s}`).toBe(true); return e8(s); };
+  const amtIs = (t: number) => { expect(t, Q).toBeGreaterThan(0); expect(new RegExp(`\\b(${U}|${U === "inches" ? "inch" : U.slice(0, -1)})\\b`).test(Q), `${Q}: no unit`).toBe(true); return exactlyOne((o) => bare(o) === t); };
+  const claimIs = (said: number, right: number, num: boolean) => {
+    const val = (s: string) => (num ? N(s) : bare(s));
+    opts.forEach((o) => { if (o !== "Yes") { const m = /^No, it is (.+)$/.exec(o); expect(m, `${Q}: ${o}`).not.toBeNull(); expect(val(m![1]), `${Q}: ${o} repeats the claim`).not.toBe(said); } });
+    return exactlyOne((o) => (o === "Yes" ? said === right : val(o.slice(10)) === right));
+  };
+  const flp = () => { expect(p?.kind, Q).toBe("flplot"); const f = p as Extract<CountPic, { kind: "flplot" }>; expect([f.q, f.to - f.from, f.xs.length, f.from % 8], Q).toEqual([8, 8, 9, 0]); return f; };
+  const setU = (u: string, w: boolean) => { U = u; wt = w; expect(wt ? ["kilograms", "pounds"] : ["meters", "inches"], Q).toContain(U); };
+  let m: RegExpExecArray | null;
+  // ---- a list and a picture made from it ----
+  if ((m = new RegExp(String.raw`^\w+ plotted these (weights|lengths), in (\w+): ([^.]+)\. How many X's go over ${NUM11}\?$`).exec(Q))) {
+    setU(m[2], m[1] === "weights"); const f = flp(), ts = m[3].split(", ").map(e8), t = e8(m[4]), xs = xsOf11(f.from, ts);
+    expect(f.miss, Q).toBe(t); expect(sum11(xs), Q).toBe(ts.length); xs.forEach((k, i) => { if (f.from + i !== t) expect(f.xs[i], Q).toBe(k); });
+    return is(xs[t - f.from]);
+  }
+  if ((m = /^\w+ plotted all but one of these (weights|lengths): ([^.]+)\. Which (weight|length) is missing, in (\w+)\?$/.exec(Q))) {
+    const f = flp(); setU(m[4], m[1] === "weights"); expect([f.w, f.of], Q).toEqual([U, m[1]]); const xs = xsOf11(f.from, m[2].split(", ").map(e8)), d = xs.map((k, i) => k - f.xs[i]);
+    expect(d.filter((x) => x !== 0), Q).toEqual([1]); return amtIs(f.from + d.indexOf(1));
+  }
+  if ((m = /^\w+ plotted these (weights|lengths): ([^.]+)\. One X is on the wrong mark\. Which (weight|length) is it, in (\w+)\?$/.exec(Q))) {
+    const f = flp(); setU(m[4], m[1] === "weights"); expect([f.w, f.of], Q).toEqual([U, m[1]]); const xs = xsOf11(f.from, m[2].split(", ").map(e8)), d = xs.map((k, i) => k - f.xs[i]), i = d.indexOf(1);
+    expect(d.filter((x) => x !== 0).sort(), Q).toEqual([-1, 1]); expect(Math.abs(d.indexOf(-1) - i), Q).toBe(1); return amtIs(f.from + i);
+  }
+  // ---- the data: a line plot, or a list ----
+  let ts: number[], rest: string;
+  if ((m = /^The line plot shows the (weights|lengths) of \w+'s \w+\. (.*)$/.exec(Q))) {
+    const f = flp(); expect(f.miss, Q).toBeUndefined(); setU(f.w!, m[1] === "weights"); expect(f.of, Q).toBe(m[1]); ts = on11(f.from, f.xs); rest = m[2];
+  } else if ((m = /^(\w+) (weighs|measures) (\d+) \w+, in (\w+): ([^.]+)\. (.*)$/.exec(Q))) {
+    expect(p, Q).toBeUndefined(); setU(m[4], m[2] === "weighs"); ts = m[5].split(", ").map(e8); expect(ts.length, Q).toBe(N(m[3])); rest = m[6];
+    expect(Math.max(...ts) - Math.min(...ts) <= 8, Q).toBe(true);
+  } else return null;
+  rest = rest.replace(/^(Make a line plot of the data|\w+ makes a line plot)\. /, "").replace(new RegExp(`, in ${U}\\?$`), "?");
+  const H = Math.max(...ts), L = Math.min(...ts), n = ts.length, at = (t: number) => ts.filter((x) => x === t).length;
+  const gt = (t: number) => ts.filter((x) => x > t), lt = (t: number) => ts.filter((x) => x < t);
+  const counts = [...new Set(ts)].map((t) => [t, at(t)]), top = Math.max(...counts.map(([, k]) => k)), modes = counts.filter(([, k]) => k === top);
+  const mode = () => { expect(modes.length, `${Q}: one most common value`).toBe(1); return modes[0][0]; };
+  const W = wt ? ["weigh", "weighs"] : ["are", "is"];
+  const EQ = wt ? String.raw`weigh ${AU11}` : String.raw`are ${AU11} long`, GT = wt ? String.raw`weighs? more than ${AU11}` : String.raw`(?:is|are) longer than ${AU11}`, LT = wt ? String.raw`weigh less than ${AU11}` : String.raw`are shorter than ${AU11}`;
+  const HI = wt ? "heaviest" : "longest", LO = wt ? "lightest" : "shortest", MORE = wt ? "heavier" : "longer", WHAT = wt ? "weight" : "length";
+  void W;
+  const R: [string, (m: string[]) => boolean][] = [
+    [String.raw`How many \w+ ${EQ}\?`, ([a, u]) => is(at(au(a, u)))],
+    [String.raw`How many \w+ did \w+ (?:weigh|measure)\?`, () => is(n)],
+    [String.raw`How many \w+ ${GT}\?`, ([a, u]) => is(gt(au(a, u)).length)],
+    [wt ? String.raw`How many \w+ weigh more than ${AU11} but less than ${AU11}\?` : String.raw`How many \w+ are longer than ${AU11} but shorter than ${AU11}\?`, ([a, u, b, v]) => is(gt(au(a, u)).filter((x) => x < au(b, v)).length)],
+    [`Which ${WHAT} is the most common\\?`, () => amtIs(mode())],
+    [`Which ${WHAT} will have the tallest column of X's\\?`, () => amtIs(mode())],
+    [String.raw`How much ${MORE} is the ${HI} \w+ than the ${LO} one\?`, () => amtIs(H - L)],
+    [String.raw`What is the total ${WHAT} of the \w+ that ${EQ}\?`, ([a, u]) => { const t = au(a, u); expect(at(t), Q).toBeGreaterThan(1); return amtIs(at(t) * t); }],
+    [String.raw`What is the total ${WHAT} of the ${HI} \w+ and the ${LO} \w+\?`, () => amtIs(H + L)],
+    [wt ? String.raw`What is the total weight of the \w+ that weigh ${AU11} or ${AU11}\?` : String.raw`What is the total length of the \w+ that are ${AU11} or ${AU11} long\?`, ([a, u, b, v]) => { const x = au(a, u), y = au(b, v); expect(at(x) * at(y), Q).toBeGreaterThan(0); return amtIs(at(x) * x + at(y) * y); }],
+    [String.raw`How much ${MORE} are all the \w+ of ${AU11} together than all the \w+ of ${AU11} together\?`, ([a, u, b, v]) => { const x = au(a, u), y = au(b, v); expect(Math.min(at(x), at(y)), Q).toBeGreaterThan(1); return amtIs(at(x) * x - at(y) * y); }],
+    [String.raw`What is the total ${WHAT} of the \w+ that ${LT}\?`, ([a, u]) => amtIs(sum11(lt(au(a, u))))],
+    [String.raw`What is the total ${WHAT} of the \w+ that ${GT}\?`, ([a, u]) => amtIs(sum11(gt(au(a, u))))],
+    [String.raw`Each \w+ that weighs ${AU11} gains ${AU11}\. What do those \w+ weigh in all now\?`, ([a, u, b, v]) => { const t = au(a, u); expect(wt && at(t) > 1, Q).toBe(true); return amtIs(at(t) * (t + au(b, v))); }],
+    [String.raw`\w+ cuts ${AU11} off each \w+ that is ${AU11} long\. What is the total length of those \w+ now\?`, ([b, v, a, u]) => { const t = au(a, u); expect(!wt && at(t) > 1, Q).toBe(true); return amtIs(at(t) * (t - au(b, v))); }],
+    [String.raw`How much less than (\d+) (\w+) is the total ${WHAT} of the \w+ that ${EQ}\?`, ([w, u0, a, u]) => { expect(u0, Q).toBe(U); const t = au(a, u); return amtIs(N(w) * 8 - at(t) * t); }],
+    [String.raw`What is the total ${WHAT} of the 2 ${HI} \w+\?`, () => { const s = [...ts].sort((a, b) => b - a); return amtIs(s[0] + s[1]); }],
+    [String.raw`What is the total ${WHAT} of all the \w+\?`, () => amtIs(sum11(ts))],
+    [String.raw`How much ${MORE} are all the \w+ of ${AU11} together than the ${HI} \w+\?`, ([a, u]) => { const t = au(a, u); expect(at(t), Q).toBeGreaterThan(1); return amtIs(at(t) * t - H); }],
+    [String.raw`What is the difference between the total ${WHAT} of the \w+ that ${GT} and the total ${WHAT} of the \w+ that ${LT}\?`, ([a, u, b, v]) => amtIs(Math.abs(sum11(gt(au(a, u))) - sum11(lt(au(b, v)))))],
+    [String.raw`In a line plot of the data, how many X's go over ${NUM11}\?`, ([a]) => is(at(e8(a)))],
+    [String.raw`\w+ wants a line plot with every value on a mark and the marks as far apart as they can be\. How far apart should the marks be\?`, () => { const s = [8, 4, 2, 1].find((s) => ts.every((t) => t % s === 0))!; return amtIs(s); }],
+    [String.raw`A line plot with a mark every 1/8 (\w+) goes from the ${LO} to the ${HI} ${WHAT}\. How many marks does it have\?`, ([u]) => { expect(plural11(u), Q).toBe(U); return is(H - L + 1); }],
+    [String.raw`What is the total ${WHAT} of the \w+ in the tallest column\?`, () => { const t = mode(); return amtIs(at(t) * t); }],
+    [String.raw`\w+ (?:weighs|measures) 2 more \w+: ${AU11} and ${AU11}\. How many \w+ ${GT} now\?`, ([a, u, b, v, c, w]) => { const t = au(c, w); return is([...ts, au(a, u), au(b, v)].filter((x) => x > t).length); }],
+    [String.raw`(\w+) says (\d+) \w+ ${GT}\. Is \1 right\?`, ([, k, a, u]) => claimIs(N(k), gt(au(a, u)).length, true)],
+    [String.raw`(\w+) says the \w+ that ${EQ} (?:weigh|measure) ${AU11} in all\. Is \1 right\?`, ([, a, u, b, v]) => { const t = au(a, u); return claimIs(au(b, v), at(t) * t, false); }],
+    [String.raw`(\w+) says the ${HI} \w+ is ${AU11} ${MORE} than the ${LO} one\. Is \1 right\?`, ([, a, u]) => claimIs(au(a, u), H - L, false)],
+    [String.raw`(\w+) says the most common ${WHAT} is ${AU11}\. Is \1 right\?`, ([, a, u]) => claimIs(au(a, u), mode(), false)],
+  ];
+  for (const [re, f] of R) { const mm = new RegExp(`^${re}$`).exec(rest); if (mm) return f(mm.slice(1)); }
+  return null;
+}
+const sum11 = (a: number[]) => a.reduce((x, y) => x + y, 0);
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -1206,6 +1298,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-8.")) { const t8 = checkT8(q); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   if (id.startsWith("g4-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g4-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
+  if (id.startsWith("g4-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   return false;
 }
 

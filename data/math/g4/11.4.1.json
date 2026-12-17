@@ -1,0 +1,445 @@
+{
+  "id": "g4-11.4.1",
+  "number": "11.4.1",
+  "name": "Create and interpret line plots with fractions II",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Check someone's reasoning",
+      "text": "When someone gives an answer from a line plot, work it out yourself before you agree. Common mistakes: counting the X's over the mark itself when the question says \"more than\"; counting marks instead of spaces for a difference (from 6 1/8 to 6 5/8 there are 5 marks but 4 eighths); adding one ribbon of a column instead of all of them; taking the longest length for the most common one; an X over the wrong mark, found by counting each value of the list again. If the claim is right, say \"Yes\"; if not, give the right answer."
+    },
+    {
+      "heading": "Example",
+      "text": "\"6 1/8 to 6 5/8 is 5/8 meter\" is wrong: it is 4 eighths."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the weights of Kai's pumpkins. Lea says 11 pumpkins weigh more than 4 1/4 kilograms. Is Lea right?",
+          "answer": "No, it is 10",
+          "wrong": [
+            {
+              "option": "Yes",
+              "text": "Lea is not right: that counts the X's over 4 1/4 too. 10 X's are to the right of 4 1/4."
+            },
+            {
+              "option": "No, it is 9",
+              "text": "That leaves out one X. 10 X's are to the right of 4 1/4."
+            },
+            {
+              "option": "No, it is 4",
+              "text": "That counts the X's on the left. 10 X's are to the right of 4 1/4."
+            }
+          ],
+          "right": "No, it is 10. 10 X's are to the right of 4 1/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 32,
+            "to": 40,
+            "xs": [
+              4,
+              0,
+              1,
+              1,
+              3,
+              1,
+              3,
+              2,
+              0
+            ],
+            "w": "kilograms",
+            "of": "weights"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam measures 8 ribbons, in meters: 2 7/8, 2 1/8, 3, 2 1/8, 2 3/8, 2 7/8, 2 7/8, 2. Sam makes a line plot. Mei says 5 ribbons are longer than 2 1/8 meters. Is Mei right?",
+          "answer": "Yes",
+          "wrong": [
+            {
+              "option": "No, it is 4",
+              "text": "That leaves out one X. The claim is right: 5 X's are to the right of 2 1/8."
+            },
+            {
+              "option": "No, it is 7",
+              "text": "That counts the X's over 2 1/8 too. The claim is right: 5 X's are to the right of 2 1/8."
+            },
+            {
+              "option": "No, it is 1",
+              "text": "That counts the X's on the left. The claim is right: 5 X's are to the right of 2 1/8."
+            }
+          ],
+          "right": "Yes. The claim is right: 5 X's are to the right of 2 1/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the weights of Lea's puppies. Tao says the puppies that weigh 2 7/8 kilograms weigh 8 5/8 kilograms in all. Is Tao right?",
+          "answer": "No, it is 5 3/4",
+          "wrong": [
+            {
+              "option": "Yes",
+              "text": "Tao is not right: that is one too many. 2 × 2 7/8 = 5 3/4."
+            },
+            {
+              "option": "No, it is 2 7/8",
+              "text": "That is one puppy; there are 2. 2 × 2 7/8 = 5 3/4."
+            },
+            {
+              "option": "No, it is 5 7/8",
+              "text": "That is 1/8 too much. 2 × 2 7/8 = 5 3/4."
+            }
+          ],
+          "right": "No, it is 5 3/4. 2 × 2 7/8 = 5 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 16,
+            "to": 24,
+            "xs": [
+              0,
+              3,
+              0,
+              1,
+              4,
+              1,
+              4,
+              2,
+              0
+            ],
+            "w": "kilograms",
+            "of": "weights"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the lengths of Kai's ropes. Tao says the longest rope is 7/8 meter longer than the shortest one. Is Tao right?",
+          "answer": "Yes",
+          "wrong": [
+            {
+              "option": "No, it is 3/4",
+              "text": "That leaves out one eighth. The claim is right: 2 7/8 − 2 = 7/8."
+            },
+            {
+              "option": "No, it is 1",
+              "text": "That counts the marks; count the spaces. The claim is right: 2 7/8 − 2 = 7/8."
+            },
+            {
+              "option": "No, it is 4 7/8",
+              "text": "That adds them. The claim is right: 2 7/8 − 2 = 7/8."
+            }
+          ],
+          "right": "Yes. The claim is right: 2 7/8 − 2 = 7/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 16,
+            "to": 24,
+            "xs": [
+              2,
+              2,
+              0,
+              0,
+              3,
+              4,
+              1,
+              3,
+              0
+            ],
+            "w": "meters",
+            "of": "lengths"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam measures 11 ropes, in meters: 2 3/8, 2 7/8, 2 7/8, 2 7/8, 2 3/4, 2 7/8, 2 3/4, 2 1/8, 2 3/4, 2 3/8, 3. Tao says the most common length is 2 1/8 meters. Is Tao right?",
+          "answer": "No, it is 2 7/8",
+          "wrong": [
+            {
+              "option": "Yes",
+              "text": "Tao is not right: that is the shortest, not the most common. 2 7/8 is in the list 4 times, more than any other."
+            },
+            {
+              "option": "No, it is 3",
+              "text": "That is the longest, not the most common. 2 7/8 is in the list 4 times, more than any other."
+            },
+            {
+              "option": "No, it is 2 3/4",
+              "text": "That column is shorter. 2 7/8 is in the list 4 times, more than any other."
+            }
+          ],
+          "right": "No, it is 2 7/8. 2 7/8 is in the list 4 times, more than any other."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei plotted these weights: 3 7/8, 3, 3 3/4, 3 1/2, 3, 4, 3, 3. One X is on the wrong mark. Which weight is it, in kilograms?",
+          "answer": "3 3/4",
+          "wrong": [
+            {
+              "option": "3 5/8",
+              "text": "That mark has one X too many: it belongs over 3 3/4. The list has 1 of 3 3/4, but the plot has 0; the X is over 3 5/8."
+            },
+            {
+              "option": "3 7/8",
+              "text": "The plot has every 3 7/8 of the list. The list has 1 of 3 3/4, but the plot has 0; the X is over 3 5/8."
+            },
+            {
+              "option": "3",
+              "text": "The plot has every 3 of the list. The list has 1 of 3 3/4, but the plot has 0; the X is over 3 5/8."
+            }
+          ],
+          "right": "3 3/4 kilograms. The list has 1 of 3 3/4, but the plot has 0; the X is over 3 5/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 24,
+            "to": 32,
+            "xs": [
+              4,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            "w": "kilograms",
+            "of": "weights"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Check someone's reasoning",
+        "text": "When someone gives an answer from a line plot, work it out yourself before you agree. Common mistakes: counting the X's over the mark itself when the question says \"more than\"; counting marks instead of spaces for a difference (from 6 1/8 to 6 5/8 there are 5 marks but 4 eighths); adding one shell of a column instead of all of them; taking the longest length for the most common one; an X over the wrong mark, found by counting each value of the list again. If the claim is right, say \"Yes\"; if not, give the right answer."
+      },
+      {
+        "heading": "Example",
+        "text": "\"6 1/8 to 6 5/8 is 5/8 inch\" is wrong: it is 4 eighths."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the lengths of Tao's feathers. Sam says 4 feathers are longer than 2 1/2 inches. Is Sam right?",
+            "answer": "No, it is 3",
+            "wrong": [
+              {
+                "option": "Yes",
+                "text": "Sam is not right: that counts the X's over 2 1/2 too. 3 X's are to the right of 2 1/2."
+              },
+              {
+                "option": "No, it is 7",
+                "text": "That counts the X's on the left. 3 X's are to the right of 2 1/2."
+              },
+              {
+                "option": "No, it is 2",
+                "text": "That leaves out one X. 3 X's are to the right of 2 1/2."
+              }
+            ],
+            "right": "No, it is 3. 3 X's are to the right of 2 1/2.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                1,
+                3,
+                0,
+                3,
+                1,
+                0,
+                1,
+                2,
+                0
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai measures 11 leaves, in inches: 2 1/2, 2 1/8, 2 3/4, 3, 2 3/4, 2 1/4, 2 1/8, 2 1/4, 2 3/4, 2 1/4, 2 3/4. Kai makes a line plot. Sam says 5 leaves are longer than 2 1/2 inches. Is Sam right?",
+            "answer": "Yes",
+            "wrong": [
+              {
+                "option": "No, it is 6",
+                "text": "That counts the X's over 2 1/2 too. The claim is right: 5 X's are to the right of 2 1/2."
+              },
+              {
+                "option": "No, it is 4",
+                "text": "That leaves out one X. The claim is right: 5 X's are to the right of 2 1/2."
+              },
+              {
+                "option": "No, it is 7",
+                "text": "That counts two X's too many. The claim is right: 5 X's are to the right of 2 1/2."
+              }
+            ],
+            "right": "Yes. The claim is right: 5 X's are to the right of 2 1/2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the weights of Tao's pumpkins. Kai says the pumpkins that weigh 3 7/8 pounds weigh 11 5/8 pounds in all. Is Kai right?",
+            "answer": "No, it is 7 3/4",
+            "wrong": [
+              {
+                "option": "Yes",
+                "text": "Kai is not right: that is one too many. 2 × 3 7/8 = 7 3/4."
+              },
+              {
+                "option": "No, it is 3 7/8",
+                "text": "That leaves out one. 2 × 3 7/8 = 7 3/4."
+              },
+              {
+                "option": "No, it is 7 7/8",
+                "text": "That is 1/8 too much. 2 × 3 7/8 = 7 3/4."
+              }
+            ],
+            "right": "No, it is 7 3/4. 2 × 3 7/8 = 7 3/4.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 24,
+              "to": 32,
+              "xs": [
+                3,
+                3,
+                1,
+                1,
+                0,
+                4,
+                1,
+                2,
+                0
+              ],
+              "w": "pounds",
+              "of": "weights"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the lengths of Tao's beetles. Mei says the longest beetle is 2 7/8 inches longer than the shortest one. Is Mei right?",
+            "answer": "No, it is 7/8",
+            "wrong": [
+              {
+                "option": "Yes",
+                "text": "Mei is not right: that adds them. 1 7/8 − 1 = 7/8."
+              },
+              {
+                "option": "No, it is 3/4",
+                "text": "That leaves out one eighth. 1 7/8 − 1 = 7/8."
+              },
+              {
+                "option": "No, it is 1",
+                "text": "That counts the marks; count the spaces. 1 7/8 − 1 = 7/8."
+              }
+            ],
+            "right": "No, it is 7/8. 1 7/8 − 1 = 7/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 8,
+              "to": 16,
+              "xs": [
+                1,
+                0,
+                3,
+                1,
+                1,
+                4,
+                0,
+                1,
+                0
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai measures 10 shells, in inches: 1 1/4, 1 1/2, 1 7/8, 1 5/8, 1 5/8, 1 1/4, 1, 1 1/2, 1 5/8, 2. Ana says the most common length is 1 5/8 inches. Is Ana right?",
+            "answer": "Yes",
+            "wrong": [
+              {
+                "option": "No, it is 1 1/4",
+                "text": "That column is shorter. The claim is right: 1 5/8 is in the list 3 times, more than any other."
+              },
+              {
+                "option": "No, it is 1",
+                "text": "That is the shortest, not the most common. The claim is right: 1 5/8 is in the list 3 times, more than any other."
+              },
+              {
+                "option": "No, it is 2",
+                "text": "That is the longest, not the most common. The claim is right: 1 5/8 is in the list 3 times, more than any other."
+              }
+            ],
+            "right": "Yes. The claim is right: 1 5/8 is in the list 3 times, more than any other."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao plotted these lengths: 2 3/8, 3, 3, 2 1/2, 2 3/4, 2 3/8, 2 1/8, 2 1/8. One X is on the wrong mark. Which length is it, in inches?",
+            "answer": "2 1/2",
+            "wrong": [
+              {
+                "option": "2 5/8",
+                "text": "That mark has one X too many: it belongs over 2 1/2. The list has 1 of 2 1/2, but the plot has 0; the X is over 2 5/8."
+              },
+              {
+                "option": "2 1/8",
+                "text": "The plot has every 2 1/8 of the list. The list has 1 of 2 1/2, but the plot has 0; the X is over 2 5/8."
+              },
+              {
+                "option": "2 3/8",
+                "text": "The plot has every 2 3/8 of the list. The list has 1 of 2 1/2, but the plot has 0; the X is over 2 5/8."
+              }
+            ],
+            "right": "2 1/2 inches. The list has 1 of 2 1/2, but the plot has 0; the X is over 2 5/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                0,
+                2,
+                0,
+                2,
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -8,7 +8,8 @@
 //   each from 0 (`hops`);
 // - flines (Topic 13): fraction number lines of the same length one under the other, so equal fractions line up;
 // - flplot: a line plot of lengths in halves or fourths of an inch, an X for each thing over its length, the X's of
-//   `miss` rubbed out (a red question mark).
+//   `miss` rubbed out (a red question mark); Grade 4 Topic 11 adds eighths (q = 8), other units (`w`, the unit's word
+//   under the right end of the line, such as "kilograms", so the plot stays narrow) and what is measured (`of`, such as "weights", for the label).
 // Fractions in a picture are written stacked (top number over the bottom number), as in a book.
 import { C, INK, S, S2 } from "./art-kit";
 
@@ -105,11 +106,11 @@ export function flines(ls: FLine[]): string {
 
 /** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length
  * from + i; `miss`: that length's X's rubbed out and a red question mark over it. */
-export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in"): string {
-  const word = unit === "in" ? "inches" : "centimeters";
-  const span = to - from, u = q === 2 ? 52 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + 48, xe = x0 + span * u + 22, W = xe + (unit === "in" ? 70 : 118);
+export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths"): string {
+  const word = w ?? (unit === "in" ? "inches" : "centimeters");
+  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + (w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (w ? 12 : unit === "in" ? 70 : 118);
   const x = (t: number) => x0 + (t - from) * u;
-  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + txt(xe + 6, y + 30, word, 18, INK, "start");
+  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
   for (let t = from; t <= to; t++) {
     s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + 24, t, q, 13);
     if (t === miss) { s += ask(x(t), y - 24); continue; }
@@ -118,6 +119,6 @@ export function flplot(q: number, from: number, to: number, xs: number[], miss?:
       s += `<path d="M${x(t) - r} ${cy - r}L${x(t) + r} ${cy + r}M${x(t) + r} ${cy - r}L${x(t) - r} ${cy + r}" stroke="#2f5a9e" stroke-width="3.4" stroke-linecap="round"/>`;
     }
   }
-  const label = `A line plot of lengths in ${word} from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
+  const label = `A line plot of ${of} in ${word} from ${mixedText(from, q)} to ${mixedText(to, q)}: ${xs.map((k, i) => (from + i === miss ? `the X's over ${mixedText(from + i, q)} rubbed out` : `${k} X's over ${mixedText(from + i, q)}`)).join(", ")}.`;
   return svg(W, H, label, s);
 }

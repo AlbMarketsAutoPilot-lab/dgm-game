@@ -1,0 +1,521 @@
+{
+  "id": "g4-11.4.2",
+  "number": "11.4.2",
+  "name": "Interpret line plots with fractions: multi-step problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "More multi-step problems",
+      "text": "Some questions need three steps: read the plot, find the totals, then compare. To find how much less than a whole number a total is, subtract: 24 − 19 1/8 = 4 7/8 meters. To compare a column's total with the longest ribbon, find the total first. To compare two groups, add the lengths in each group, then subtract the smaller total from the larger one. The 2 longest ribbons are the 2 X's farthest right: they can be in the same column. To add every X, add the X's of each column."
+    },
+    {
+      "heading": "Example",
+      "text": "6 1/8, 6 1/8 and 6 7/8 make 19 1/8 meters in all."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the lengths of Ana's ropes. How much less than 12 meters is the total length of the ropes that are 2 3/8 meters long?",
+          "answer": "2 1/2",
+          "wrong": [
+            {
+              "option": "9 1/2",
+              "text": "That is the total itself; subtract it. 4 × 2 3/8 = 9 1/2; 12 − 9 1/2 = 2 1/2."
+            },
+            {
+              "option": "9 5/8",
+              "text": "That takes away one rope only. 4 × 2 3/8 = 9 1/2; 12 − 9 1/2 = 2 1/2."
+            },
+            {
+              "option": "3 1/2",
+              "text": "That is a whole too much. 4 × 2 3/8 = 9 1/2; 12 − 9 1/2 = 2 1/2."
+            }
+          ],
+          "right": "2 1/2 meters. 4 × 2 3/8 = 9 1/2; 12 − 9 1/2 = 2 1/2.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 16,
+            "to": 24,
+            "xs": [
+              3,
+              1,
+              0,
+              4,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "w": "meters",
+            "of": "lengths"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the weights of Ana's pumpkins. What is the total weight of the 2 heaviest pumpkins, in kilograms?",
+          "answer": "9 7/8",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That counts the heaviest one twice. The 2 X's farthest right: 5 + 4 7/8 = 9 7/8."
+            },
+            {
+              "option": "9 1/4",
+              "text": "That adds the lightest one. The 2 X's farthest right: 5 + 4 7/8 = 9 7/8."
+            },
+            {
+              "option": "5",
+              "text": "That is the heaviest one only. The 2 X's farthest right: 5 + 4 7/8 = 9 7/8."
+            }
+          ],
+          "right": "9 7/8 kilograms. The 2 X's farthest right: 5 + 4 7/8 = 9 7/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 32,
+            "to": 40,
+            "xs": [
+              0,
+              0,
+              2,
+              0,
+              4,
+              3,
+              0,
+              3,
+              1
+            ],
+            "w": "kilograms",
+            "of": "weights"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the lengths of Lea's ribbons. What is the total length of all the ribbons, in meters?",
+          "answer": "11 3/4",
+          "wrong": [
+            {
+              "option": "7 1/8",
+              "text": "That adds each mark once; add every X. 2 + 2 + 2 1/2 + 2 5/8 + 2 5/8 = 11 3/4."
+            },
+            {
+              "option": "9 3/4",
+              "text": "That leaves out one X. 2 + 2 + 2 1/2 + 2 5/8 + 2 5/8 = 11 3/4."
+            },
+            {
+              "option": "10 3/4",
+              "text": "That leaves out a whole: 8/8 is 1. 2 + 2 + 2 1/2 + 2 5/8 + 2 5/8 = 11 3/4."
+            }
+          ],
+          "right": "11 3/4 meters. 2 + 2 + 2 1/2 + 2 5/8 + 2 5/8 = 11 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 16,
+            "to": 24,
+            "xs": [
+              2,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "w": "meters",
+            "of": "lengths"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the weights of Lea's kittens. How much heavier are all the kittens of 1 7/8 kilograms together than the heaviest kitten?",
+          "answer": "3 5/8",
+          "wrong": [
+            {
+              "option": "5 5/8",
+              "text": "That is the total only; subtract. 3 × 1 7/8 = 5 5/8; 5 5/8 − 2 = 3 5/8."
+            },
+            {
+              "option": "1/8",
+              "text": "That compares one kitten of 1 7/8. 3 × 1 7/8 = 5 5/8; 5 5/8 − 2 = 3 5/8."
+            },
+            {
+              "option": "7 5/8",
+              "text": "That adds; subtract. 3 × 1 7/8 = 5 5/8; 5 5/8 − 2 = 3 5/8."
+            }
+          ],
+          "right": "3 5/8 kilograms. 3 × 1 7/8 = 5 5/8; 5 5/8 − 2 = 3 5/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 8,
+            "to": 16,
+            "xs": [
+              0,
+              1,
+              2,
+              0,
+              1,
+              0,
+              1,
+              3,
+              2
+            ],
+            "w": "kilograms",
+            "of": "weights"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the lengths of Sam's ropes. What is the difference between the total length of the ropes that are longer than 3 7/8 meters and the total length of the ropes that are shorter than 3 1/2 meters?",
+          "answer": "1 3/4",
+          "wrong": [
+            {
+              "option": "14 1/4",
+              "text": "That adds the totals; subtract. 4 + 4 = 8; 3 1/8 + 3 1/8 = 6 1/4; the difference is 1 3/4."
+            },
+            {
+              "option": "7/8",
+              "text": "That compares one of each group. 4 + 4 = 8; 3 1/8 + 3 1/8 = 6 1/4; the difference is 1 3/4."
+            },
+            {
+              "option": "8",
+              "text": "That is one total only. 4 + 4 = 8; 3 1/8 + 3 1/8 = 6 1/4; the difference is 1 3/4."
+            }
+          ],
+          "right": "1 3/4 meters. 4 + 4 = 8; 3 1/8 + 3 1/8 = 6 1/4; the difference is 1 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 24,
+            "to": 32,
+            "xs": [
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              2,
+              4,
+              2
+            ],
+            "w": "meters",
+            "of": "lengths"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the lengths of Lea's boards. What is the total length of the boards that are longer than 1 1/2 meters?",
+          "answer": "3 5/8",
+          "wrong": [
+            {
+              "option": "8 1/8",
+              "text": "The boards of 1 1/2 are not more than 1 1/2. 2 boards: 1 5/8 + 2 = 3 5/8."
+            },
+            {
+              "option": "2",
+              "text": "That is one board; there are 2. 2 boards: 1 5/8 + 2 = 3 5/8."
+            },
+            {
+              "option": "2 5/8",
+              "text": "That leaves out a whole: 8/8 is 1. 2 boards: 1 5/8 + 2 = 3 5/8."
+            }
+          ],
+          "right": "3 5/8 meters. 2 boards: 1 5/8 + 2 = 3 5/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 8,
+            "to": 16,
+            "xs": [
+              0,
+              4,
+              3,
+              1,
+              3,
+              1,
+              0,
+              0,
+              1
+            ],
+            "w": "meters",
+            "of": "lengths"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "More multi-step problems",
+        "text": "Some questions need three steps: read the plot, find the totals, then compare. To find how much less than a whole number a total is, subtract: 24 − 19 1/8 = 4 7/8 inches. To compare a column's total with the longest shell, find the total first. To compare two groups, add the lengths in each group, then subtract the smaller total from the larger one. The 2 longest shells are the 2 X's farthest right: they can be in the same column. To add every X, add the X's of each column."
+      },
+      {
+        "heading": "Example",
+        "text": "6 1/8, 6 1/8 and 6 7/8 make 19 1/8 inches in all."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the lengths of Ana's feathers. How much less than 21 inches is the total length of the feathers that are 4 3/4 inches long?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "19",
+                "text": "That is the total itself; subtract it. 4 × 4 3/4 = 19; 21 − 19 = 2."
+              },
+              {
+                "option": "16 1/4",
+                "text": "That takes away one feather only. 4 × 4 3/4 = 19; 21 − 19 = 2."
+              },
+              {
+                "option": "3",
+                "text": "That is a whole too much. 4 × 4 3/4 = 19; 21 − 19 = 2."
+              }
+            ],
+            "right": "2 inches. 4 × 4 3/4 = 19; 21 − 19 = 2.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 32,
+              "to": 40,
+              "xs": [
+                0,
+                3,
+                0,
+                0,
+                4,
+                1,
+                4,
+                1,
+                1
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the lengths of Sam's beetles. What is the total length of the 2 longest beetles, in inches?",
+            "answer": "3 5/8",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That counts the longest one twice. The 2 X's farthest right: 2 + 1 5/8 = 3 5/8."
+              },
+              {
+                "option": "3",
+                "text": "That adds the shortest one. The 2 X's farthest right: 2 + 1 5/8 = 3 5/8."
+              },
+              {
+                "option": "2",
+                "text": "That is the longest one only. The 2 X's farthest right: 2 + 1 5/8 = 3 5/8."
+              }
+            ],
+            "right": "3 5/8 inches. The 2 X's farthest right: 2 + 1 5/8 = 3 5/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 8,
+              "to": 16,
+              "xs": [
+                4,
+                0,
+                0,
+                3,
+                3,
+                4,
+                0,
+                0,
+                1
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the lengths of Ana's feathers. What is the total length of all the feathers, in inches?",
+            "answer": "21 5/8",
+            "wrong": [
+              {
+                "option": "13 1/8",
+                "text": "That adds each mark once; add every X. 4 1/8 + 4 1/8 + 4 3/8 + 4 3/8 + 4 5/8 = 21 5/8."
+              },
+              {
+                "option": "17 1/2",
+                "text": "That leaves out one X. 4 1/8 + 4 1/8 + 4 3/8 + 4 3/8 + 4 5/8 = 21 5/8."
+              },
+              {
+                "option": "20 5/8",
+                "text": "That leaves out a whole: 8/8 is 1. 4 1/8 + 4 1/8 + 4 3/8 + 4 3/8 + 4 5/8 = 21 5/8."
+              }
+            ],
+            "right": "21 5/8 inches. 4 1/8 + 4 1/8 + 4 3/8 + 4 3/8 + 4 5/8 = 21 5/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 32,
+              "to": 40,
+              "xs": [
+                0,
+                2,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the lengths of Lea's shells. How much longer are all the shells of 2 7/8 inches together than the longest shell?",
+            "answer": "2 3/4",
+            "wrong": [
+              {
+                "option": "5 3/4",
+                "text": "That is the total only; subtract. 2 × 2 7/8 = 5 3/4; 5 3/4 − 3 = 2 3/4."
+              },
+              {
+                "option": "1/8",
+                "text": "That compares one shell of 2 7/8. 2 × 2 7/8 = 5 3/4; 5 3/4 − 3 = 2 3/4."
+              },
+              {
+                "option": "8 3/4",
+                "text": "That adds; subtract. 2 × 2 7/8 = 5 3/4; 5 3/4 − 3 = 2 3/4."
+              }
+            ],
+            "right": "2 3/4 inches. 2 × 2 7/8 = 5 3/4; 5 3/4 − 3 = 2 3/4.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                3,
+                3,
+                0,
+                1,
+                2,
+                0,
+                0,
+                2,
+                1
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The line plot shows the weights of Mei's puppies. What is the difference between the total weight of the puppies that weigh more than 2 7/8 pounds and the total weight of the puppies that weigh less than 2 1/8 pounds?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That adds the totals; subtract. 3 + 3 + 3 = 9; one is 2; the difference is 7."
+              },
+              {
+                "option": "1",
+                "text": "That compares one of each group. 3 + 3 + 3 = 9; one is 2; the difference is 7."
+              },
+              {
+                "option": "9",
+                "text": "That is one total only. 3 + 3 + 3 = 9; one is 2; the difference is 7."
+              }
+            ],
+            "right": "7 pounds. 3 + 3 + 3 = 9; one is 2; the difference is 7.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                1,
+                3,
+                1,
+                0,
+                3,
+                0,
+                0,
+                2,
+                3
+              ],
+              "w": "pounds",
+              "of": "weights"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The line plot shows the lengths of Tao's shells. What is the total length of the shells that are longer than 1 3/4 inches?",
+            "answer": "5 3/4",
+            "wrong": [
+              {
+                "option": "9 1/4",
+                "text": "The shells of 1 3/4 are not more than 1 3/4. 3 shells: 1 7/8 + 1 7/8 + 2 = 5 3/4."
+              },
+              {
+                "option": "2",
+                "text": "That is one shell; there are 3. 3 shells: 1 7/8 + 1 7/8 + 2 = 5 3/4."
+              },
+              {
+                "option": "4 3/4",
+                "text": "That leaves out a whole: 8/8 is 1. 3 shells: 1 7/8 + 1 7/8 + 2 = 5 3/4."
+              }
+            ],
+            "right": "5 3/4 inches. 3 shells: 1 7/8 + 1 7/8 + 2 = 5 3/4.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 8,
+              "to": 16,
+              "xs": [
+                1,
+                3,
+                0,
+                0,
+                3,
+                0,
+                2,
+                2,
+                1
+              ],
+              "w": "inches",
+              "of": "lengths"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

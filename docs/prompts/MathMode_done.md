@@ -1250,7 +1250,26 @@
   "Which fraction product is ...". Pictures: `fline` takes `step` (each hop that many parts); `shares` takes `plain`
   (no letters under equal groups); picture answers of "Which model shows k × a/n?" are one wide strip with each group
   in its own color (k ≤ 3): stacked strips were too small at 844x390. Seen at 390x844, 360x640 and 844x390.
-- **The next session** (Grade 4 Topic 11, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 11 "Represent and Interpret Data on Line Plots" (M9, 17 Dec 2026), 6 chapters, 11.1.1 to 11.4.2,
+  none created (11.4.2 has the same title as 11.1.2, the owner's hidden word being "multi-step"):** one file,
+  `src/math/g4/t11.ts`; `checkT11` in `test/math-g4.test.ts` works every answer out again in eighths from the line plot's
+  columns or the data list (and checks a picture made from a list against the list). Grade 2 reads whole-number line
+  plots and Grade 3 Topic 12 reads line plots in halves and fourths; Topic 11 is Common Core 4.MD.B.4: line plots in
+  eighths (marks named in simplest form), lengths and weights; reading them (how many at, more than, between, the most
+  common, the difference of the extremes); multi-step problems (a column's total, two columns, column totals compared,
+  each one cut or grown, how much less than a whole number, the 2 longest, all the X's, a column against the longest,
+  two groups compared); making line plots from lists (X's over a mark, a rubbed-out column, how far apart the marks can
+  be, how many marks, the tallest column, a missing X); a plot made from a list, new data added; critiquing claims
+  ("Yes" or "No, it is ...": "more than" counted with the mark, marks counted for spaces, one of a column, the longest
+  taken for the most common, an X on the wrong mark). Every chapter has units: Metric (meters, kilograms) and US
+  (inches, pounds), each with its own numbers; each chapter and each US version reads the seed with its own stride
+  (skipping a few numbers was not enough: plot retries brought the same numbers back). Amount answers are numbers only;
+  the question names the unit or ends "..., in kilograms?". Introductions use whole numbers from 6 on and no
+  introduction's mixed number may be an answer. Pictures: `flplot` takes eighths (q = 8), `w` (the unit's word, written
+  under the right end of the line so the plot stays narrow) and `of` (weights or lengths). The quiz screen keeps a
+  mixed number on one line (`qz-nb`, every grade): "3 1/4" was split across lines at 360x640. Picture questions with a
+  list have 6 to 8 values. Seen at 390x844, 360x640 and 844x390.
+- **The next session** (Grade 4 Topic 12, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
